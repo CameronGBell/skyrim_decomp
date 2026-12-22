@@ -39,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_code_rules import PLACEHOLDERS  # noqa: E402
+import progress_io  # noqa: E402
 
 OUTPUT = 'data/name-corroboration.json'
 NAMES_OUTPUT = 'data/symbol-names.json'
@@ -284,7 +285,7 @@ def main(argv=None):
         if root.resolve() in Path(path).resolve().parents:
             parser.error(f'{label}: keep symbol files outside the repository')
         sources[label], objects[label], described[label] = read_source(path)
-    progress = json.loads((root / 'data/progress.json').read_text(encoding='utf-8'))
+    progress = progress_io.load(root / 'data/progress.json')
     functions = corroborate(progress, sources)
     classes = class_names(progress, sources, objects, functions)
     counts, per_source = summary(progress, functions, sources)

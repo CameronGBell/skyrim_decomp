@@ -28,6 +28,7 @@ import runners
 import toolsets
 from source_digest import include_closure
 from digest_v2 import DIGEST_METHOD, tu_digest
+import progress_io
 import target_hashes
 
 import repo_slug
@@ -181,7 +182,7 @@ def run(root, task_dirs, replace=False, out=None, log=print):
     targets = {r['rva']: r for r in manifest['functions']}
     request = dict(schema=1, base_sha=trusted, build_id=manifest['build_id'], files={}, units=[])
     saved = {}
-    inventory = {f['rva']: f for f in json.loads((root / 'data/progress.json').read_text())['functions']}
+    inventory = {f['rva']: f for f in progress_io.load(root / 'data/progress.json')['functions']}
     for task in tasks:
         evidence.require(task['symbols_repo'] is not None, 'confirm requires a public unit symbol map')
         unit, reports, build = local_inputs(root, task, base)

@@ -99,6 +99,7 @@ import mapping_check  # noqa: E402
 import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
+import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
 import source_digest  # noqa: E402
 import static_helper_task  # noqa: E402
@@ -2885,14 +2886,14 @@ class Bot:
         path = tree / 'data/progress.json'
         st = path.stat()
         if not (tree / '.git').exists():
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         cache_lock = getattr(self, 'progress_cache_lock', None)
         cache = getattr(self, 'progress_cache', None)
         tree_cache = getattr(self, 'progress_tree_cache', None)
         if cache_lock is None or cache is None or tree_cache is None:
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         path_key = str(path)
@@ -2924,7 +2925,7 @@ class Bot:
             blob_key = None
 
         if blob_key is None:
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             return inventory, _progress_report_rows(inventory)
 
         with cache_lock:
@@ -2933,7 +2934,7 @@ class Bot:
                 cache.move_to_end(blob_key)
                 tree_cache[path_key] = (fast_key, blob_key)
                 return entry
-            inventory = json.loads(path.read_text())
+            inventory = progress_io.load(path)
             entry = (inventory, _progress_report_rows(inventory))
             cache[blob_key] = entry
             cache.move_to_end(blob_key)
@@ -3304,8 +3305,8 @@ class Bot:
     def gh_json(self, *args, **kwargs):
         return json.loads(self.run(['gh', *args], **kwargs).stdout)
 
-    def self_review_expected(self, pr):
-        """{unit: {rva: claimed on base}} the PR's changed units claim at head, as `self-review` lists them."""
+    def changed_unit_texts(self, pr):
+        """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
         units = self_review.changed_units(self.changed_files(number))
         if not units:
@@ -3320,7 +3321,32 @@ class Bot:
                                      if (shown := self.run(['git', 'show', f'{ref}:{unit[:-4]}{suffix}'],
                                                            check=False)).returncode == 0]
                                     for ref in (head, base))
-        return self_review.expected_functions(texts)
+        return texts
+
+    def self_review_expected(self, pr):
+        """{unit: {rva: claimed on base}} the PR's changed units claim at head, as `self-review` lists them."""
+        return self_review.expected_functions(self.changed_unit_texts(pr))
+
+    def inherited_functions(self, pr):
+        """RVAs the PR's changed units already named at the merge base and whose own definition the PR leaves alone.
+
+        They came with a file the PR extends: the author is not working on them, so they need no claim. One that is
+        renamed, edited, or named in another changed unit too is the author's work, and one whose definition cannot
+        be located on both sides is left out rather than guessed.
+        """
+        kept, touched = set(), set()
+        for unit, (head, base) in self.changed_unit_texts(pr).items():
+            names, before = ({rva: text.split('(')[0].strip() for part in side
+                              for rva, text in rva_headers.compact_claims(part)} for side in (head, base))
+            # Without its #include lines, which would otherwise count as part of the first definition below them.
+            now, then = ([(unit, re.sub(r'(?m)^[ \t]*#[ \t]*include\b.*$', '', part).encode('utf-8'))
+                          for part in side] for side in (head, base))
+            for rva in rva_headers.claimed_rvas(head):
+                name = names.get(rva)
+                same = (name and name == before.get(rva)
+                        and (text := function_text(then, name)) is not None and text == function_text(now, name))
+                (kept if same else touched).add(rva)
+        return kept - touched
 
     REVIEWED_PATHS = ('reconstruction/', 'drafts/')
 
@@ -3458,7 +3484,9 @@ class Bot:
         `functions` is the head's function set as read from its changed units (`state_functions`). When not
         yet cached in `state['units']`, resolve the real changed-unit RVAs from git via `self_review_expected`
         so initial intake and `recheck_self_review` apply the same already-matched exemption without trusting
-        the PR description. Only non-matched RVAs are checked against prior claims and `effective_min_age`.
+        the PR description. Only non-matched RVAs are checked against prior claims and `effective_min_age`; when
+        that finds a problem, the functions the PR only inherited (`inherited_functions`) are left out and the
+        rest is judged again.
         """
         number = pr['number']
         if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
@@ -3503,9 +3531,17 @@ class Bot:
                     continue  # reported as unreadable by prior_claim_problems
                 issues[linked] = issue
         entries = None if effective_functions else held['entries']
-        return batch_claims.prior_claim_problems(
-            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
-            opened_at=raw.get('created_at'), entries=entries)
+
+        def judge(wanted):
+            return batch_claims.prior_claim_problems(
+                wanted, build, (raw.get('user') or {}).get('login'), held['body'], issues,
+                opened_at=raw.get('created_at'), entries=entries)
+        problems = judge(rvas)
+        if problems and rvas and hasattr(self, 'inherited_functions'):
+            own = sorted(set(rvas) - self.inherited_functions(pr))
+            if own != rvas:
+                problems = judge(own) if own else []
+        return problems
 
     def check_claim_first(self, pr, state=None):
         problems = self.claim_first_problems(pr, functions=state_functions(state))
@@ -6488,8 +6524,8 @@ class Bot:
         def load(rev, name):
             blob = show(rev, name)
             try:
-                return json.loads(blob) if blob is not None else None
-            except ValueError:
+                return progress_io.loads(blob) if blob is not None else None
+            except (AttributeError, KeyError, TypeError, ValueError):  # the head's file is the contributor's
                 return None
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         found = {}

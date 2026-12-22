@@ -11,6 +11,8 @@ import json
 from pathlib import Path
 import sys
 
+import progress_io
+
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / 'data/costs.json'
 PROGRESS = ROOT / 'data/progress.json'
@@ -469,7 +471,7 @@ def main(argv=None):
     est.add_argument('--profile', default='second-batch')
     args = parser.parse_args(argv)
 
-    progress = load_json(args.progress)
+    progress = progress_io.load(args.progress)
     ledger = load_json(args.ledger, empty_ledger())
     try:
         if args.command in {'validate', 'report', 'estimate'}:

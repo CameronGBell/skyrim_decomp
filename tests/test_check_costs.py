@@ -9,8 +9,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import check  # noqa: E402
+import progress_io  # noqa: E402
 
-PROGRESS = json.loads((ROOT / 'data/progress.json').read_text())
+PROGRESS = progress_io.load(ROOT / 'data/progress.json')
 
 
 def ledger_for(target):

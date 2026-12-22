@@ -17,10 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
 import contrib  # noqa: E402
 import check_labels  # noqa: E402
+import progress_io  # noqa: E402
 from local_paths import local_path  # noqa: E402
 from test_contrib import FakeGitHub  # noqa: E402
 
-MAPPED_TWO = [f['rva'] for f in json.loads((ROOT / 'data/progress.json').read_text())['functions']
+MAPPED_TWO = [f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['functions']
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or '')][:2]
 
 

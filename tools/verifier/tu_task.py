@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from source_digest import include_closure, recipe_flag_problem  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402
+import progress_io  # noqa: E402
 
 
 def sha256(path):
@@ -62,7 +63,7 @@ def main():
         raise SystemExit(f'--unit must list each file of the include closure of {a.compiled} once; '
                          f'missing: {missing or "none"}; not included: {extra or "none"}')
     target = json.loads((repo / 'builds/target.json').read_text())
-    progress = json.loads((repo / 'data/progress.json').read_text())
+    progress = progress_io.load(repo / 'data/progress.json')
     fns = [f for f in progress['functions'] if f['id'] == a.function_id]
     if len(fns) != 1:
         raise SystemExit(f'no single inventory entry {a.function_id!r}')

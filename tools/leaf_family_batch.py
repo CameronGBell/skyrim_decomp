@@ -10,6 +10,7 @@ import tempfile
 import contrib
 import pdb_types
 from pecoff import PeImage, Reject, SCN_MEM_EXECUTE
+import progress_io
 import target_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,7 +118,7 @@ def run(description, discover, emit, *, split=None):
     image = args.exe.read_bytes()
     if manifest['status'] != 'pinned' or hashlib.sha256(image).hexdigest() != manifest['image_sha256']:
         parser.error('image differs from the pinned build')
-    progress = json.loads((ROOT / 'data/progress.json').read_text())
+    progress = progress_io.load(ROOT / 'data/progress.json')
     inventory = {f['rva']: f for f in progress['functions'] if f['build_id'] == manifest['build_id']}
     members = discover(PeImage(image), boundaries(ROOT), inventory)
     if split and args.split:

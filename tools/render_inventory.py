@@ -22,6 +22,7 @@ from pathlib import Path
 import re
 import sys
 
+import progress_io
 import ready_queue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -256,7 +257,7 @@ def build(root, claims=None):
     root = Path(root)
     pdb = load_names(root)
     sizes = load_sizes(root)
-    progress = load_json(root / 'data/progress.json')
+    progress = progress_io.load(root / 'data/progress.json')
     queue = ready_queue.read_queue(root, progress.get('target_build_id'))
     symbols = load_json(root / 'data/symbol-names.json').get('classes', {})
     giveups = load_giveups(root)
