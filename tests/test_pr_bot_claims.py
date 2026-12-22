@@ -178,7 +178,7 @@ class PrClaimTests(unittest.TestCase):
         bot.main_watch.red_sha = moved
         with bot.claim_pr({'number': 1}), patch.object(subprocess, 'run') as runner:
             with self.assertRaisesRegex(pr_claims.ClaimError, 'lost or expired'):
-                bot.merge_pr(1, 'a' * 40, 'title', 'body')
+                bot.merge_pr(1, 'a' * 40, 'title', 'body', judged=None)
             runner.assert_not_called()
 
     def test_claim_recheck_also_guards_ci_worker_writes(self):

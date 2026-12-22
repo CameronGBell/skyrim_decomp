@@ -1517,7 +1517,7 @@ class HeadCheckTests(Replay):
     def test_merge_checks_before_asking_main_watch(self):
         self.w.github.prs[7]['head'] = self.NEW
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(pr_bot.HeadMoved):
-            self.bot.merge_pr(7, self.OLD, 's', 'b')
+            self.bot.merge_pr(7, self.OLD, 's', 'b', judged=None)
         self.assertEqual(self.w.github.merges, [])
 
 

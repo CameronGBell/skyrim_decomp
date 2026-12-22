@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeacc40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flat branches",
+        "allocate and reallocate helpers with one free test"
+      ],
+      "still_differs": "only the order in which the arguments of the reallocate call are stored",
+      "suspected_cause": "how the inline allocator helpers are layered",
+      "best_similarity": 92.04,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

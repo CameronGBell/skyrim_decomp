@@ -6,13 +6,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
 import ci_target_hash_check as ci
 import pr_bot
+import progress_io
+import record_store
 import unit_deletion
+from test_pr_bot import FakeBot, PR
 
 DIR = 'reconstruction/skyrim_shared/forms'
 OLD, NEW = f'{DIR}/Old_1.cpp', f'{DIR}/New_1.cpp'
@@ -73,6 +77,95 @@ class ProblemsTests(unittest.TestCase):
         self.assertEqual(unit_deletion.problems(self.root, [], lambda n: None, lambda n: True), [])
 
 
+BUILD = 'sse-steam-1-7-104'
+
+
+def store_packed(root, rows):
+    """An inventory and records for `rows`, {rva: (status, compiled unit)}, with every record in a shard."""
+    build = root / 'reports' / BUILD
+    build.mkdir(parents=True, exist_ok=True)
+    (root / 'data').mkdir(exist_ok=True)
+    functions = []
+    for rva, (status, compiled) in rows.items():
+        report = f'reports/{BUILD}/0x{rva:x}.json'
+        (root / report).write_text(json.dumps({'source': {'compiled': compiled}}))
+        functions.append(dict(id=f'{BUILD}-0x{rva:x}', build_id=BUILD, rva=rva, size=7, status=status, name='A::f',
+                              name_origin='GUESS', owner='someone', evidence=report, report=report))
+    record_store.pack_build(build)
+    assert not list(build.glob('*.json'))
+    progress_io.write(root / 'data/progress.json',
+                      dict(functions=functions, target_build_id=BUILD, updated_at='2026-01-01T00:00:00Z'))
+
+
+class PackedRecordTests(unittest.TestCase):
+    """Records as main stores them: in shards, with no loose file to open."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def tree(self, rows):
+        """`rows` is {rva: (status, compiled unit)}."""
+        store_packed(self.root, rows)
+
+    def problems(self, *deleted):
+        return unit_deletion.problems(self.root, deleted, lambda n: None, lambda n: n == NEW)
+
+    def test_a_packed_record_of_an_accepted_function_protects_its_unit(self):
+        self.tree({0x100: ('matched', OLD), 0x200: ('matched', NEW)})
+        found = self.problems(OLD)
+        self.assertEqual(len(found), 1)
+        self.assertIn('accepted function 0x100', found[0])
+
+    def test_an_old_record_of_an_unaccepted_function_is_named_with_the_way_out(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('mapped', NEW)})
+        found = self.problems(OLD)
+        self.assertEqual(len(found), 1)
+        self.assertIn('unit_deletion.py release 0x100', found[0])
+
+    def test_a_record_that_cannot_be_read_is_not_taken_as_safe(self):
+        self.tree({0x100: ('matched', OLD)})
+        record_store.remove(self.root / f'reports/{BUILD}/0x100.json')
+        self.assertIn('could not be read', self.problems(OLD)[0])
+
+    def test_a_damaged_shard_counts_as_unreadable(self):
+        self.tree({0x100: ('matched', OLD)})
+        (self.root / f'reports/{BUILD}/packs/match-000.xz').write_bytes(b'not xz')
+        self.assertIn('could not be read', self.problems(OLD)[0])
+
+    def test_release_drops_the_record_and_the_unit_may_go(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
+        changed = unit_deletion.release(self.root, [0x100])
+        self.assertEqual(changed, ['data/progress.json', f'reports/{BUILD}/packs/match-000.xz'])
+        freed, kept = progress_io.load(self.root / 'data/progress.json')['functions']
+        self.assertEqual((freed['rva'], freed['size'], freed['status'], freed['name']), (0x100, 7, 'mapped', 'Function100'))
+        self.assertNotIn('report', freed)
+        self.assertFalse(freed['evidence'].startswith('reports/'))
+        self.assertEqual((kept['status'], kept['report']), ('matched', f'reports/{BUILD}/0x200.json'))
+        self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x200.json'])
+        self.assertEqual(self.problems(OLD), [])
+
+    def test_release_checks_the_index_before_it_changes_anything(self):
+        self.tree({0x100: ('mapped', OLD)})
+        (self.root / 'reconstruction').mkdir()
+        (self.root / 'reconstruction/INDEX.md').write_text('no such line\n')
+        before = (self.root / 'data/progress.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'nothing was changed'):
+            unit_deletion.release(self.root, [0x100])
+        self.assertEqual((self.root / 'data/progress.json').read_bytes(), before)
+        self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x100.json'])
+
+    def test_release_refuses_an_accepted_or_unknown_function_and_changes_nothing(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
+        before = (self.root / 'data/progress.json').read_bytes()
+        for rva in (0x200, 0x300):
+            with self.assertRaises(ValueError):
+                unit_deletion.release(self.root, [0x100, rva])
+        self.assertEqual((self.root / 'data/progress.json').read_bytes(), before)
+        self.assertEqual(sorted(record_store.names(self.root / 'reports' / BUILD, 'match')), ['0x100.json', '0x200.json'])
+
+
 class PrepareBase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -110,6 +203,134 @@ class PrepareTests(PrepareBase):
             self.prepare({0x100: NEW, 0x200: OLD})
         self.assertIn('would orphan an accepted function', str(caught.exception))
         self.assertIn('0x200', str(caught.exception))
+
+
+class PackedPrepareTests(PrepareBase):
+    """The CI job on records stored as main stores them."""
+
+    def start(self, rows):
+        """`rows` is {rva: (status, compiled unit)}; leaves the repo on branch `pr`."""
+        make_tree(self.root, {})
+        store_packed(self.root, rows)
+        self.git('init', '-q', '-b', 'main')
+        self.commit('base')
+        self.git('checkout', '-q', '-b', 'pr')
+
+    def commit(self, message):
+        self.git('add', '-A')
+        self.git('commit', '-qm', message)
+        return self.git('rev-parse', 'HEAD')
+
+    def prepare(self, base=None):
+        head = self.commit('pr')
+        base = base or self.git('rev-parse', 'main')
+        self.git('checkout', '-q', base)
+        with mock.patch.object(ci.lint, 'lint_file', lambda *args: []):
+            return ci.prepare(self.root, base, head, Path(self.tmp.name) / 'work')[1]
+
+    def remove_old(self):
+        for name in (OLD, OLD.replace('.cpp', '.h')):
+            (self.root / name).unlink()
+
+    def test_the_refusal_names_the_function_and_is_reported(self):
+        self.start({0x200: ('matched', OLD)})
+        self.remove_old()
+        with self.assertRaises(ci.DeletionRefused) as caught:
+            self.prepare()
+        self.assertIn('0x200', str(caught.exception))
+
+    def test_the_job_prints_the_reason(self):
+        self.start({0x200: ('mapped', OLD)})
+        self.remove_old()
+        head, base = self.commit('pr'), self.git('rev-parse', 'main')
+        out = Path(self.tmp.name) / 'intake.json'
+        with mock.patch.object(ci, 'ROOT', self.root), mock.patch('builtins.print'), \
+                mock.patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': '', 'GITHUB_OUTPUT': ''}):
+            code = ci.main(['prepare', '--base', base, '--head', head, '--work', str(Path(self.tmp.name) / 'work'),
+                            '--out', str(out)])
+        self.assertEqual(code, 1)
+        self.assertIn('unit_deletion.py release 0x200', json.loads(out.read_text())['error'])
+
+    def test_a_pr_that_carries_records_gets_no_exception_for_a_moved_function(self):
+        self.start({0x200: ('matched', OLD)})
+        self.remove_old()
+        (self.root / f'{DIR}/Moved_1.cpp').write_text(HEADER.format(rva=0x200) + 'void g();\n')
+        (self.root / 'reconstruction/INDEX.md').write_text('index\n')
+        with self.assertRaises(ci.DeletionRefused):
+            self.prepare()
+
+    def test_a_function_the_pr_moves_to_another_unit_may_leave_the_old_one(self):
+        for status in ('matched', 'mapped'):
+            with self.subTest(status):
+                self.setUp()
+                self.start({0x100: ('matched', NEW), 0x200: (status, OLD)})
+                self.remove_old()
+                moved = f'{DIR}/Moved_1.cpp'
+                (self.root / moved).write_text(HEADER.format(rva=0x200) + 'void g();\n')
+                self.assertEqual(self.prepare(), [moved])
+
+    def test_a_replacement_that_main_gained_after_the_branch_was_cut_counts(self):
+        self.start({0x100: ('matched', NEW), 0x200: ('matched', f'{DIR}/Late_1.cpp')})
+        self.git('checkout', '-q', 'main')
+        (self.root / f'{DIR}/Late_1.cpp').write_text(HEADER.format(rva=0x200) + 'void g();\n')
+        base = self.commit('late')
+        self.git('checkout', '-q', 'pr')
+        self.remove_old()
+        self.assertEqual(self.prepare(base), [])
+
+    def test_deleting_only_the_header_leaves_the_compiled_file_the_record_names(self):
+        self.start({0x200: ('matched', OLD)})
+        (self.root / OLD.replace('.cpp', '.h')).unlink()
+        self.assertEqual(self.prepare(), [])
+
+
+class LandingTests(unittest.TestCase):
+    """What the bot does right before it merges."""
+
+    def bot(self, status, review):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        bot = FakeBot(Path(tmp.name), files=[{'filename': 'reconstruction/a/B.cpp', 'status': 'added'},
+                                             {'filename': OLD, 'status': 'removed'}],
+                      review=json.dumps({'leak': 'no', 'functions': {
+                          '0x10': {'verdict': 'approve'},
+                          '0x20': {'verdict': review, 'ground': 'plausibility', 'why': 'no'}}}))
+        bot.tree = Path(tmp.name) / 'tree'
+        store_packed(bot.tree, {0x20: (status, OLD)})
+        return bot
+
+    def test_a_moved_function_that_was_turned_down_keeps_the_pr_from_deleting_its_unit(self):
+        for status in ('matched', 'mapped'):
+            with self.subTest(status):
+                bot = self.bot(status, 'reject')
+                with mock.patch.object(bot, 'land_with_records', return_value=True) as land, \
+                        self.assertRaisesRegex(pr_bot.Rejected, 'orphan-record'):
+                    bot.process(PR)
+                land.assert_not_called()
+                self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+                self.assertIn('0x20', bot.comments[-1]['body'])
+                self.assertIn('nothing was merged', bot.comments[-1]['body'])
+                self.assertIn('the review did not approve it', bot.comments[-1]['body'])
+
+    def test_a_moved_function_that_was_accepted_may_leave_its_old_unit(self):
+        bot = self.bot('matched', 'approve')
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            bot.process(PR)
+        land.assert_called_once()
+
+    def test_both_ways_to_merge_ask_whether_the_merge_changes_unreviewed_files(self):
+        stop = pr_bot.Rejected('undoes-main', 'would undo V.cpp')
+        for answers, attempts in (([stop], 0), ([None, stop], 1)):
+            with self.subTest(attempts=attempts):
+                bot = self.bot('matched', 'approve')
+                with mock.patch.object(bot, 'land_with_records', return_value=False) as land, \
+                        mock.patch.object(bot, 'refuse_unreviewed', side_effect=list(answers)) as asked, \
+                        self.assertRaisesRegex(pr_bot.Rejected, 'undoes-main'):
+                    bot.process(PR)
+                self.assertEqual(land.call_count, attempts)
+                self.assertEqual([call.args[2] for call in asked.call_args_list], [bot.files] * (attempts + 1))
+                self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+                self.assertIn('would undo V.cpp', bot.comments[-1]['body'])
 
 
 class CarriedRecordsPrepareTests(PrepareBase):
@@ -175,7 +396,6 @@ class ReboundRecordsTests(PrepareBase):
 
 class IncludeResolutionTests(unittest.TestCase):
     def problems(self, files, deleted):
-        from unittest import mock
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
             for name, text in files.items():
