@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120a420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "each triangle computed first",
+        "an inline filter helper that takes both triangles",
+        "explicit returns"
+      ],
+      "still_differs": "the two triangle addresses are formed in the other order",
+      "suspected_cause": "an inline accessor or helper",
+      "best_similarity": 39.13,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

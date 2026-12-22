@@ -1,0 +1,20 @@
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x1230670 Obj1230670::TryTake
+// CI hash: 0x1230670 ?TryTake@Obj1230670@@QEAA_NAEAV1@@Z
+// Adapted bodies: none
+#include "Obj1230670.h"
+
+// Copies a ready value and object into `out` and marks this empty; says whether there was one.
+bool Obj1230670::TryTake(Obj1230670& out)
+{
+    // atomic: claim the slot only while it is ready
+    const bool ready = _InterlockedCompareExchange(&state, kStateTaken, kStateReady) == kStateReady;
+    if (ready) {
+        out.value = value;
+        out.object = object;
+        _InterlockedExchange(&state, kStateEmpty);  // atomic: publish the empty slot
+    }
+    return ready;
+}

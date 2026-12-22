@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1232870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a point assignment member by member",
+        "an array struct with an index operator",
+        "a helper for each entry",
+        "untyped array storage"
+      ],
+      "still_differs": "the loop alignment and the element address",
+      "suspected_cause": "the array access form in the loop",
+      "best_similarity": 86.67,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

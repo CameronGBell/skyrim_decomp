@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120ea80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "both float recipes",
+        "an early return for a zero total",
+        "local x and y values"
+      ],
+      "still_differs": "the draft is shorter and saves one register fewer",
+      "suspected_cause": "an inline helper that is not identified",
+      "best_similarity": 25.14,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
