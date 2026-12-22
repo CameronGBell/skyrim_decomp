@@ -4,7 +4,7 @@
 // ReferenceEffectController, TESObjectREFR, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the virtual slots this unit needs
 // ReferenceEffectController::HandleEvent..GetAttachRoot, TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OwnedController, OwnedController::GetAttachRoot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view
-// OwnedController::unk28: GUESS(low); unk08 and Unk_00 to Unk_6F are undeclared members and slots
+// OwnedController::unk28: GUESS(low); unk08 and Unk_00 to Unk_6F are members and slots of unknown meaning
 #pragma once
 
 #include <cstddef>

@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "CombatBehaviorTreeManager_8748a0.h"
 
-// Gives every registered combat behavior tree its setup call.
+// Calls the first virtual function of every registered combat behavior tree.
 void CombatBehaviorTreeManager::InitializeTrees()
 {
     for (auto it = trees.begin(); it != trees.end(); ++it)

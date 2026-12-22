@@ -16,8 +16,8 @@ class BSPathingLOSGrid
 public:
     virtual ~BSPathingLOSGrid();  // 00
 
-    BSTArray<void*>           cells;  // 08; each element is a BSPathingLOSGridCell the grid owns
-    PathingGridExtra_1201c10* extra;  // 20
+    BSTArray<BSPathingLOSGridCell*> cells;  // 08; the grid owns its cells
+    PathingGridExtra_1201c10*       extra;  // 20
 };
 static_assert(offsetof(BSPathingLOSGrid, extra) == 0x20, "BSPathingLOSGrid::extra offset");
-static_assert(sizeof(BSPathingLOSGrid) == 0x28, "the size its deleting destructor passes to the delete");
+static_assert(sizeof(BSPathingLOSGrid) == 0x28, "BSPathingLOSGrid size");

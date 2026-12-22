@@ -6,7 +6,7 @@
 // CombatBehaviorTreeManager, trees: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // CombatBehaviorTreeManager::InitializeTrees, CombatBehaviorTree, CombatBehaviorTreeNode, name, root: CRASHLOGGER_PDB(59818@2026.10.24)
 // value, next, entries, begin, end, BSTScatterTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatBehaviorTreeManager, CombatBehaviorTree: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the 874660 header has neither this method nor the tree's virtual table
+// CombatBehaviorTree: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the 874660 header does not give the tree its virtual table
 // BSTSingletonImplicit: STANDIN GUESS(low)
 // Entry, Iterator, CombatBehaviorTreeMap, key, capacity, cur, endPtr, GetValue, Unk_00, unk00, unk10: GUESS(low)
 #pragma once
@@ -45,10 +45,13 @@ public:
 
     struct Iterator
     {
+        // Starts at a_cur; a_end is one past the last entry.
         Iterator(Entry* a_cur, Entry* a_end) : cur(a_cur), endPtr(a_end) {}
 
+        // Whether the two iterators stand on different entries.
         bool operator!=(const Iterator& a_rhs) const { return cur != a_rhs.cur; }
 
+        // Moves to the next entry in use, or to the end.
         Iterator& operator++()
         {
             do
@@ -58,6 +61,7 @@ public:
             return *this;
         }
 
+        // Returns the value of the current entry.
         Value GetValue() const
         {
             Value result = nullptr;
@@ -72,6 +76,7 @@ public:
         Entry* endPtr;
     };
 
+    // Returns the first entry in use, or the end.
     Iterator begin() const
     {
         Entry* cur = nullptr;
@@ -96,6 +101,7 @@ public:
         return Iterator(cur, endPtr);
     }
 
+    // Returns the position after the last entry.
     Iterator end() const
     {
         Entry* endPtr = entries ? entries + capacity : nullptr;

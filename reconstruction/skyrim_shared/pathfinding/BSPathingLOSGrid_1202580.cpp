@@ -4,8 +4,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1202580 BSPathingLOSGrid::~BSPathingLOSGrid
 // CI hash: 0x1202580 ??1BSPathingLOSGrid@@UEAA@XZ
-// The CrashLogger PDB (59818@2026.10.24) has BSPathingLOSGrid::ctor at this address; the table stored first and the deleting
-// destructor of the same class show that it is this destructor.
+// 0x1202670 BSPathingLOSGrid::~BSPathingLOSGrid
+// CI hash: 0x1202670 ??_GBSPathingLOSGrid@@UEAAPEAXI@Z
+// The CrashLogger PDB (59818@2026.10.24) calls 0x1202580 a constructor, but the body destroys the grid; 0x1202670 is its deleting form.
 // Adapted bodies: none
 #include "BSPathingLOSGrid_1202580.h"
 
