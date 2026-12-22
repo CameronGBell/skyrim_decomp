@@ -1,0 +1,15 @@
+// Source exposure: mixed (community headers; sibling game-code names and body through the shared header bscore/BSTArray_3aa130.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header. The array append declarations are those of bscore/BSTArray_3aa130.h, which credits its own sibling source.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x18fc50 Function18fc50
+// CI hash: 0x18fc50 ?Function18fc50@@YAIAEAV?$BSTArray@UElement18fc50@@VBSTArrayHeapAllocator@@@@AEBUElement18fc50@@@Z
+// Adapted bodies: none
+#include "FreeFunction_18fc50.h"
+
+// Appends a copy of the element; a failed growth is not checked for.
+std::uint32_t Function18fc50(BSTArray<Element18fc50, BSTArrayHeapAllocator>& a_array, const Element18fc50& a_value)
+{
+    const std::uint32_t index = a_array.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_array), a_array.QAllocSize(), sizeof(Element18fc50));
+    static_cast<Element18fc50*>(a_array.QBuffer())[index] = a_value;
+    return index;
+}
