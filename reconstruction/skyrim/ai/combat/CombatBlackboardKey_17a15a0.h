@@ -19,6 +19,7 @@ struct BSTTuple;
 class CombatBlackboardKeyBase
 {
 public:
+    // callee at 0x810230, not compared here
     virtual ~CombatBlackboardKeyBase();
 };
 

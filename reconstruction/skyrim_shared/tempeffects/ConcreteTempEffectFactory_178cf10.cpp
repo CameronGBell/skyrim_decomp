@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included header).
 // Code origin: original; one static object of each factory type
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // g_debrisFactory, g_decalFactory, g_defaultFactory, g_geometryDecalFactory, g_weaponBloodFactory: GUESS(low); named after the effect type of each
 // 0x178cf10 g_debrisFactory (teardown)

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the listing of the pinned image and its run-time type information; community event declarations).
 // Code origin: original; the adapter types are declared with the base order the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PathManagerPositionPlayerAdapter, PlayerSleepWaitMovementControllerAdapter, PositionPlayerEvent, TESSleepStartEvent, TESSleepStopEvent, TESWaitStartEvent, TESWaitStopEvent: EXE_RTTI
+// PathManagerPositionPlayerAdapter, PlayerSleepWaitMovementControllerAdapter, PositionPlayerEvent, TESSleepStartEvent, TESSleepStopEvent, TESWaitStartEvent, TESWaitStopEvent: EXE_RTTI; the image's type descriptors carry these class names
 // PositionPlayerEvent::EVENT_TYPE, kPre, kPreUpdatePackages, kPostUpdatePackages, kPost, kFinish, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessEvent: GUESS(low); both adapters override the function that BSTEventSink declares
+// BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); both adapters override it once for each event
 // PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -32,6 +32,7 @@ struct PositionPlayerEvent
 };
 
 // The path manager adapter: one sink for each event it listens to.
+// Overrides without an address are declared for the function table only; they are not compared here.
 class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent>,
                                         public BSTEventSink<TESSleepStartEvent>,
                                         public BSTEventSink<TESSleepStopEvent>,
@@ -47,6 +48,7 @@ public:
 };
 
 // The sleep and wait movement controller adapter: the same five events in its own base order.
+// Its overrides are declared for the function table only; they are not compared here.
 class PlayerSleepWaitMovementControllerAdapter : public BSTEventSink<TESSleepStartEvent>,
                                                  public BSTEventSink<TESSleepStopEvent>,
                                                  public BSTEventSink<TESWaitStartEvent>,

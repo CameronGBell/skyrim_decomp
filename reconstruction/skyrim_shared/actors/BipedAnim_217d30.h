@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BipedAnim, BIPOBJECT: CRASHLOGGER_PDB(59818@2026.10.24)
-// ~BipedAnim, RemoveAllParts, root, objects, bufferedObjects, actorRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ~BIPOBJECT, BIPOBJECT::unk00, BipedAnim::DecRef, refCount, NiNode, kBipedSlotCount, actorRefBits, unk2774: GUESS(low)
+// ~BipedAnim, RemoveAllParts, BipedAnim::DecRef, root, objects, bufferedObjects, actorRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ~BIPOBJECT, BIPOBJECT::unk00, refCount, NiNode, kBipedSlotCount, actorRefBits, unk2774: GUESS(low)
 // ~BipedAnim: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 #pragma once
 
@@ -30,7 +30,7 @@ public:
 
     void RemoveAllParts();
 
-    // Gives one reference back and returns the references that remain.
+    // Gives one reference back and returns the references that remain. BSTSmartPointer<BipedAnim> calls it.
     std::uint32_t DecRef()
     {
         // volatile: the interlocked intrinsic takes the count through a pointer to volatile long

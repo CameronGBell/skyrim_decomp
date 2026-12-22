@@ -2,7 +2,7 @@
 // Code origin: original; the static objects are declared with the types the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_combatBlackboardKey3254a30, g_combatBlackboardKey3254a50, g_combatBlackboardKey3254a40, g_combatBlackboardKey3254a10, g_combatBlackboardKey3254a60, g_combatBlackboardKey3254a20, g_combatBlackboardKey20b9d48, g_combatBlackboardKey20b9e80, g_combatBlackboardKey20b9ea8, g_combatBlackboardKey20b9ee8, g_combatBlackboardKey20b9ff0: GUESS(low)
-// CombatMagicCasterDisarm, CombatMagicCasterParalyze, CombatMagicCasterRestore, CombatMagicCasterScript, CombatMagicCasterSummon: CRASHLOGGER_PDB(59818@2026.10.24); cited in comments only
+// CombatMagicCasterDisarm, CombatMagicCasterParalyze, CombatMagicCasterRestore, CombatMagicCasterScript, CombatMagicCasterSummon: CRASHLOGGER_PDB(59818@2026.10.24); cited in comments only, as the likely readers of the keys
 // 0x17a15a0 g_combatBlackboardKey3254a30 (teardown)
 // CI hash: 0x17a15a0 ??__Fg_combatBlackboardKey3254a30@@YAXXZ
 // 0x17a15c0 g_combatBlackboardKey3254a50 (teardown)
@@ -28,22 +28,22 @@
 // Adapted bodies: none.
 #include "CombatBlackboardKey_17a15a0.h"
 
-// Read by CombatMagicCasterDisarm.
+// Guess: read by CombatMagicCasterDisarm.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a30;
 
-// Read by CombatMagicCasterParalyze.
+// Guess: read by CombatMagicCasterParalyze.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a50;
 
 // Its reader is unknown.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a40;
 
-// Read by CombatMagicCasterRestore.
+// Guess: read by CombatMagicCasterRestore.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a10;
 
-// Read by CombatMagicCasterScript.
+// Guess: read by CombatMagicCasterScript.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a60;
 
-// Read by CombatMagicCasterSummon.
+// Guess: read by CombatMagicCasterSummon.
 static CombatBlackboardKey<AITimer> g_combatBlackboardKey3254a20;
 
 // The readers of the keys below are unknown.
