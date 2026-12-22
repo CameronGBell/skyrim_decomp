@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; community headers).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; community headers; the FNV and Fallout 3 siblings, named by the origin check only).
 // Code origin: declarations follow BSPathingLocation_11b6900 and the CrashLogger layout; bodies are original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -8,15 +8,15 @@
 // BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingLocation::Function11b6cf0, BSPathingLocation::Function11b83e0, BSPathingLocation::Flag, BSPathingLocation::kHasNavMeshInfo, BSPathingLocation::kNoTriangle: GUESS(low)
 // BSNavmeshInfo::unk00, BSNavmeshInfoArray::data, BSNavmeshInfoArray::capacity, BSNavmeshInfoArray::size, PathingCellInfoMap, PathingCellInfoMap::Unk_00, PathingCellInfoMap::Lookup, g_pathingCellInfoMap, NavMeshTrianglePoint11b66b0, NavMeshTrianglePoint11b66b0::navMesh, NavMeshTrianglePoint11b66b0::triangle, NavMeshTrianglePoint11b66b0::unk0A, NavMeshTrianglePoint11b66b0::point, NavMeshTrianglePoint11b6760, NavMeshTrianglePoint11b6760::navMesh, NavMeshTrianglePoint11b6760::triangle, NavMeshTrianglePoint11b6760::unk0A, NavMeshTrianglePoint11b6760::point: GUESS(low)
 // Adapted bodies: none known. The origin check reports NiPoint3::operator=, NiPoint3::operator*, NiPoint3::operator+ and NiPoint3::operator+= as similar to
-// CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28, :43 and :58 (MIT), momusdigital/fnv_decomp@2b07cb3 and momusdigital/f3_decomp@f5bac1b (CC0-1.0);
+// CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28, :43 and :58 (MIT), momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0);
 // those files were not opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3 include/NiPoint3.h:36 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b include/NiPoint3.h:16 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
