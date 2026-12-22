@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing, except the vector helpers named under Adapted bodies; declarations follow the labelled names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionPlane, BSOcclusionShape, UpdateCorners, NiPoint3, NiPoint2, NiMatrix3, translation, rotation, visibilityState, updateFacesOrVertices, size, corners: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiMatrix3::GetColumn, frustumPlanes, unk00, unk50: GUESS(low)
+// NiPoint3::operator=, NiPoint3::operator-: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::operator+, NiPoint3::operator*, NiMatrix3::GetColumn, unk00, unk50: GUESS(low)
 // NiMatrix3::entry, NiPoint2::x, NiPoint2::y, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: NiPoint3::operator= and NiPoint3::operator- (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp, MIT; seen in unit BSOcclusionPlane_fe8950). The origin check also reports the NiPoint3 constructor, operator+ and operator* as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (include/RE/N/NiPoint3.h:13, src/RE/N/NiPoint3.cpp:28 and :43, MIT); those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- and :1387 NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)

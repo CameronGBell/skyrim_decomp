@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTransformData: EXE_RTTI
 // NiTransformData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// KeyType, KeyContent, kFloat, kPos, kRot, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// rotationCount, translationCount, scaleCount, rotationType, translationType, scaleType, the strides, the key pointers, NiAnimationKey, SaveKeysFunction, gSaveKeysFunctions: GUESS(low) STANDIN
+// KeyType, KeyContent, kNoInterp, kFloat, kPos, kRot, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// rotationCount, translationCount, scaleCount, rotationType, translationType, scaleType, rotationStride, translationStride, scaleStride, rotationKeys, translationKeys, scaleKeys, NiAnimationKey, SaveKeysFunction, gSaveKeysFunctions, NiTransformData::SaveKeys: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names; sibling member names; the pinned image listing).
 // Code origin: original declarations; class layout follows the pinned field accesses, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineInterpolator: EXE_RTTI STANDIN

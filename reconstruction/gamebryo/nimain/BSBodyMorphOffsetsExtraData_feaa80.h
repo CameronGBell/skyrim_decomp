@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBodyMorphOffsetsExtraData, BSBodyMorphOffsetsExtraData::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiExtraData, name, SaveBinary, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiStreamSaveBinary: GUESS(low)
 // BodyMorphOffset, value, offsetCount, unk1C, offsets: GUESS(low) STANDIN
 #pragma once
 

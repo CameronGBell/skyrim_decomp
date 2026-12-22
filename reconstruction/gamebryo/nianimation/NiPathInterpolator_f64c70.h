@@ -3,7 +3,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nipathinterpolator.cpp:857
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPathInterpolator, NiKeyBasedInterpolator: EXE_RTTI
-// NiPathInterpolator::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPathInterpolator::IsEqual: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the CrashLogger PDB has the same name
 // GetBit: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // pathData, percentData, partialLengths, totalLength, maxBankAngle, smoothing, followAxis, bankDirection: GUESS(low); spelled after the sibling's m_ members
 // NiPosData, numKeys, flags, lastPathIndex, lastPercentIndex, GetPathKeyCount and the flag names: GUESS(low) STANDIN

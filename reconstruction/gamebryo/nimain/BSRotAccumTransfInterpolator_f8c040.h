@@ -3,7 +3,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp:101
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream, NiTransformInterpolator, BSRotAccumTransfInterpolator: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// BSRotAccumTransfInterpolator::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSRotAccumTransfInterpolator::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name from the first, the body from the second
 // NiQuaternion, NiTransformData, BSRotAccumTransfInterpolator::GetRotData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiRotKey, numRotKeys, rotKeys, data, accumRot, NiTransformInterpolator::LinkObject, unk00, unk40, time, value: GUESS(low)
 // NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
