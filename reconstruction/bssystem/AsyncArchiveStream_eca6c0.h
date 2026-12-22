@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::AsyncArchiveStream: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // BSResource::StreamBase, BSResource::Stream, BSResource::AsyncStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StreamBase::DoOpen, StreamBase::DoClose, StreamBase::DoGetKey, StreamBase::DoGetInfo, StreamBase::totalSize, StreamBase::flags, StreamBase::kRefCountBeg, StreamBase::kRefCountMask, StreamBase::IncRef, StreamBase::DecRef, AsyncStream::minPacketSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBase::unk0C: GUESS(low); not read here, it places the reference count at the offset the image uses
 // AsyncStream::Unk_05, AsyncStream::Unk_06, AsyncStream::Unk_07, AsyncStream::Unk_08, AsyncStream::Unk_09, AsyncStream::Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AsyncArchiveStream::source, AsyncArchiveStream::unk28, AsyncArchiveStream::unk30: GUESS(low); offsets from the image

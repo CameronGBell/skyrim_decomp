@@ -34,7 +34,7 @@ namespace BSResource
     class Location
     {
     public:
-        virtual ~Location();          // 00
+        virtual ~Location() { Unmount(); }  // 00
         virtual ErrorCode DoMount();  // 01
         virtual void      DoUnmount();  // 02
         virtual ErrorCode DoCreateStream(const char* a_path, BSTSmartPointer<Stream>& a_stream, Location*& a_location, bool a_readOnly) = 0;  // 03
@@ -46,6 +46,14 @@ namespace BSResource
         virtual const char* DoGetName() const;                                                                       // 09
         virtual std::uint32_t DoQBufferHint() const;                                                                 // 0A
         virtual std::uint32_t DoGetMinimumAsyncPacketSize() const;                                                   // 0B
+
+        // Unmounts the location if it is mounted.
+        inline void Unmount()
+        {
+            if (mounted) {
+                DoUnmount();
+            }
+        }
 
         // Opens a stream, rejecting a missing path first.
         inline ErrorCode CreateStream(const char* a_path, BSTSmartPointer<Stream>& a_stream, Location*& a_location, bool a_readOnly)
@@ -68,20 +76,6 @@ namespace BSResource
         bool mounted;  // 08
     };
     static_assert(sizeof(Location) == 0x10, "Location size");
-
-    // Calls DoUnmount on a mounted location; kept outside the destructor so the call stays virtual.
-    inline void Unmount(Location& a_location)
-    {
-        if (a_location.mounted) {
-            a_location.DoUnmount();
-        }
-    }
-
-    // Unmounts the location before it goes away.
-    inline Location::~Location()
-    {
-        Unmount(*this);
-    }
 
     // Two locations searched in order: the second is asked when the first does not succeed.
     struct LocationTree : public Location

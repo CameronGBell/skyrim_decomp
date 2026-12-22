@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "AsyncArchiveStream_ecbad0.h"
 
-// Forwards to the held stream; on success the pending byte count is taken off the counter.
+// Forwards to the held stream, takes unk28 off the counter on success, then lets go of the counter.
 BSResource::ErrorCode BSResource::AsyncArchiveStream::Unk_0A()
 {
     const ErrorCode result = source.ptr->Unk_0A();

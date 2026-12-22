@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::GlobalPaths: CRASHLOGGER_PDB(59818@2026.10.24); the class sits in an unnamed namespace in the image
 // GlobalPaths::DoDelete, GlobalPaths::names, GlobalPaths::rootLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GlobalPaths::unk10, GlobalPaths::kMaxPath: GUESS(low)
+// GlobalPaths::unk10, GlobalPaths::kMaxPath, GlobalPaths::GetPrefix: GUESS(low)
 // strcpy_s, strcat_s: the C runtime's secure string functions, as declared in the standard headers
 #pragma once
 
@@ -28,6 +28,12 @@ namespace BSResource
         ErrorCode DoTraversePrefix(const char* a_path, LocationTraverser& a_traverser) override;  // 05
         ErrorCode DoGetInfo1(const char* a_path, Info& a_info, Location*& a_location) override;   // 06
         ErrorCode DoDelete(const char* a_path) override;                                          // 08
+
+        // Returns the prefix at a_index.
+        inline const char* GetPrefix(std::uint32_t a_index) const
+        {
+            return static_cast<const BSFixedString*>(names.data)[a_index].value;
+        }
 
         std::uint64_t unk10;            // 10
         BSTArray<BSFixedString> names;  // 18; the prefixes

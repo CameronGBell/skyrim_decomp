@@ -19,7 +19,7 @@ BSResource::ErrorCode BSResource::GlobalPaths::DoGetInfo1(
             break;
         }
         char path[kMaxPath];
-        strcpy_s(path, sizeof(path), static_cast<const BSFixedString*>(names.data)[i].value);
+        strcpy_s(path, sizeof(path), GetPrefix(i));
         strcat_s(path, sizeof(path), a_path);
         result = rootLocation->DoGetInfo1(path, a_info, a_location);
     }

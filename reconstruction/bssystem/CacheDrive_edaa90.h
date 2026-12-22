@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LooseFileLocation, prefix, minimumAsyncPacketSize, asyncSupported: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); prefix is a BSFixedString there
 // CacheDrive: CRASHLOGGER_PDB(59818@2026.10.24)
-// CacheDrive::Impl: GUESS(low); the pointee of impl, taken from the RTTI name BSResource::CacheDrive::Impl in the community headers
+// CacheDrive::Impl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // impl, unk18, locations, locationCount, unk08, refCount, DecRef: GUESS(low)
 #pragma once
 

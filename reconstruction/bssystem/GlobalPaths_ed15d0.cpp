@@ -20,14 +20,12 @@ BSResource::ErrorCode BSResource::GlobalPaths::DoCreateStream(
             break;
         }
         char path[kMaxPath];
-        strcpy_s(path, sizeof(path), static_cast<const BSFixedString*>(names.data)[i].value);
+        strcpy_s(path, sizeof(path), GetPrefix(i));
         strcat_s(path, sizeof(path), a_path);
         result = rootLocation->DoCreateStream(path, a_stream, a_location, a_readOnly);
     }
     if (result != ErrorCode::kNone) {
-        // The target is read before the path test, so it has its own local.
-        Location* const target = rootLocation;
-        result = a_path ? target->DoCreateStream(a_path, a_stream, a_location, a_readOnly) : ErrorCode::kInvalidPath;
+        result = rootLocation->CreateStream(a_path, a_stream, a_location, a_readOnly);
     }
     return result;
 }

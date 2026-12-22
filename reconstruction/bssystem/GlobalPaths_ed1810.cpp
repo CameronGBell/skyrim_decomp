@@ -17,7 +17,7 @@ namespace BSResource
         ErrorCode result = ErrorCode::kNotExist;
         for (std::uint32_t i = 0; i < names.size && result != ErrorCode::kNone; ++i) {
             char fullPath[kMaxPath];
-            strcpy_s(fullPath, kMaxPath, static_cast<const BSFixedString*>(names.data)[i].value);
+            strcpy_s(fullPath, kMaxPath, GetPrefix(i));
             strcat_s(fullPath, kMaxPath, a_path);
             result = rootLocation->DoDelete(fullPath);
         }
