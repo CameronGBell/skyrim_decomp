@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a98a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct hash table lookup loop with entries local",
+        "Swapped mask operand order and void hash helper",
+        "Extracted inline FindHandler helper and size_t index"
+      ],
+      "still_differs": "Compiler assigns the table-entries base pointer and capacity value to different registers than the target (causing an extended-register encoding shift that adds 2 bytes of instruction prefixes in the lookup loop)",
+      "suspected_cause": "Inlined BSTScatterTable::find template or iterator wrapper shifts register allocation priority in MSVC 19.16",
+      "best_similarity": 33.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

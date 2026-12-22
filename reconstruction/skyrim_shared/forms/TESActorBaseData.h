@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
@@ -26,6 +27,24 @@ static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
 // BGSVoiceType, TESLevItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only used by pointer
 class BGSVoiceType;
 class TESLevItem;
+
+// TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); minimal layout for flag check at 0x58
+// A partial view of TESFaction; CrashLogger gives 0x100 bytes.
+class TESFaction
+{
+public:
+	std::uint8_t unk00[0x58];  // 00
+	std::uint32_t flags;       // 58
+};
+
+// FACTION_RANK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+struct FACTION_RANK
+{
+	TESFaction* faction;    // 00
+	std::int8_t rank;       // 08
+	std::uint8_t unk09[7];  // 09
+};
+static_assert(sizeof(FACTION_RANK) == 0x10, "layout");
 
 // ACTOR_BASE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); fields and offsets from the community header, flags kept as a plain word
 struct ACTOR_BASE_DATA
@@ -60,11 +79,32 @@ struct FactionRankArray
 		}
 	}
 
+	// iterator, begin, end: GUESS(low); a checked array iterator, null for an empty array
+	struct iterator
+	{
+		FACTION_RANK* ptr;
+		iterator(FACTION_RANK* a_ptr) : ptr(a_ptr) {}
+		~iterator() {}
+		bool operator!=(const iterator& a_rhs) const { return a_rhs.ptr != ptr; }
+		iterator& operator++() { ++ptr; return *this; }
+		FACTION_RANK* operator->() const { return ptr; }
+	};
+
+	iterator begin() const
+	{
+		return iterator(_size == 0 ? nullptr : static_cast<FACTION_RANK*>(_data));
+	}
+
+	iterator end() const
+	{
+		return iterator(_size == 0 ? nullptr : (static_cast<FACTION_RANK*>(_data) + _size));
+	}
+
 	void* _data;  // 00
 	std::uint32_t _capacity;  // 08
-	std::uint32_t _pad0C;  // 0C
+	std::uint32_t unk0C;  // 0C
 	std::uint32_t _size;  // 10
-	std::uint32_t _pad14;  // 14
+	std::uint32_t unk14;  // 14
 };
 static_assert(sizeof(FactionRankArray) == 0x18, "layout");
 
@@ -91,6 +131,9 @@ public:
 	virtual bool Unk_07();  // 07
 	// TESActorBaseData::GetVoiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 8, target 0x1de5f0
 	virtual BGSVoiceType* GetVoiceType();  // 08
+
+	// Function1dd650: GUESS(low); searches factions for a matching entry
+	std::int8_t Function1dd650(const TESFaction* a_faction, bool a_flag) const;
 
 		// actorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	ACTOR_BASE_DATA actorData;  // 08

@@ -35,6 +35,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "read both prior give-ups; target keeps an exception-state slot with no handler and the enclosing construct is unknown"
+      ],
+      "still_differs": "no known spelling produces the state slot without a handler",
+      "suspected_cause": "cleanup removed after frame layout; triage per cookbook rule 13",
+      "model": "qwen4-35b-a3b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

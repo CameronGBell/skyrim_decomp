@@ -294,6 +294,22 @@ class RefusalRowTest(unittest.TestCase):
         self.assertEqual(rules.refusals('reconstruction/area/Widget.cpp', 'int param_1;\n'), [])
         self.assertEqual(rules.refusals('reconstruction/generated/crashlogger_pdb/A.h', 'int undefined4;\n'), [])
 
+    def test_a_comment_the_base_already_has_is_not_refused(self):
+        name, old = 'reconstruction/area/Widget.cpp', '// Drafted by claude-x.\nint a;\n'
+        moved = 'int b;\n\n    // Drafted by claude-x.\nint a;\n'
+        self.assertEqual(len(rules.refusals(name, moved)), 1)
+        self.assertEqual(rules.refusals(name, moved, old), [])
+        # Another copy, a changed comment and a new one are the PR's own.
+        for text in (old + '// Drafted by claude-x.\n', '// Drafted by claude-y.\nint a;\n', old + '// Codex\n'):
+            self.assertEqual(len(rules.refusals(name, text, old)), 1, text)
+
+    def test_the_base_does_not_excuse_code_findings_or_hide_noinline_evidence(self):
+        name = 'reconstruction/area/Widget.cpp'
+        debt = 'int x = undefined4;\n#pragma optimize("", off)\n'
+        self.assertEqual(len(rules.refusals(name, debt, debt)), 2)
+        noted = '// noinline: call in the listing\n__declspec(noinline) void f();\n'
+        self.assertEqual(rules.refusals(name, noted, noted), [])
+
     def test_the_pr_gate_checks_changed_files_only(self):
         import contrib_validation
         with tempfile.TemporaryDirectory() as tmp:
@@ -305,6 +321,10 @@ class RefusalRowTest(unittest.TestCase):
             refused = [p for p in problems if 'R40' in p]
             self.assertEqual(len(refused), 1)
             self.assertIn('Widget.h', refused[0])
+            base = HEADER + '// Claude\n'
+            problems = contrib_validation.source_problems(root, ['reconstruction/area/Widget.h'], 'build',
+                                                          base_text=lambda name: base)
+            self.assertFalse([p for p in problems if 'R40' in p])
 
 
 class TotalsTest(unittest.TestCase):

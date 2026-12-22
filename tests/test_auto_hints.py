@@ -181,6 +181,23 @@ class Derive(unittest.TestCase):
         before = {'g_a': '0x5000', auto_hints.DERIVED_NOTE: 'g_a'}
         self.assertEqual(self.forget(before, {'g_a': {'rva': 0x5000, 'size': None}}), ([], before, ['g_a']))
 
+    def test_forget_drops_what_bind_bound_and_keeps_the_rest(self):
+        _repo, tdir, _dest = make_task(self.tmp.name, [])
+        path = tdir / 'symbols.json'
+        path.write_text(json.dumps({'schema': 1, 'symbols': {
+            'g_a': {'rva': 0x5000, 'size': None}, 't_a': {'kind': 'thread-local', 'tls_offset': 0x768, 'size': None},
+            'changed': {'rva': 0x7000, 'size': None}, 'given': {'rva': 0x1, 'size': None}}}))
+        auto_hints.note_bound(tdir, {'references': []})
+        self.assertNotIn(auto_hints.BOUND_NOTE, json.loads(path.read_text()))
+        auto_hints.note_bound(tdir, {'references': [{'symbol': 'g_a', 'rva': '0x5000', 'how': 'position'},
+                                                    {'symbol': 't_a', 'tls_offset': '0x768', 'how': 'thread-local name'}]})
+        auto_hints.note_bound(tdir, {'references': [{'symbol': 'changed', 'rva': '0x6000', 'how': 'member name'}]})
+        self.assertFalse((tdir / 'bind-hints.json').exists())
+        self.assertEqual(auto_hints.forget(tdir), ['g_a', 't_a'])
+        self.assertEqual(json.loads(path.read_text()), {'schema': 1, 'symbols': {
+            'changed': {'rva': 0x7000, 'size': None}, 'given': {'rva': 0x1, 'size': None}}})
+        self.assertEqual(auto_hints.forget(tdir), [])
+
     def test_disagreeing_votes_write_nothing(self):
         pairs = {'references': {'g_a': {'0x5000': 1, '0x6000': 1}}, 'thread_locals': {}}
         repo, tdir, dest = make_task(self.tmp.name, [0x5000, 0x6000], with_pairs=pairs)

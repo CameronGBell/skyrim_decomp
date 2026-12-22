@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x187820",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared array, erase helper",
+        "count local",
+        "count reread",
+        "local array with RemoveAt",
+        "derived from shared count base",
+        "typed storage base",
+        "count struct member"
+      ],
+      "still_differs": "the array count is copied once more and other registers are saved",
+      "suspected_cause": "how the array type exposes its count",
+      "best_similarity": 66.94,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

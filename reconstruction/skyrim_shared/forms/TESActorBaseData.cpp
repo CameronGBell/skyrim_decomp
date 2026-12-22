@@ -1,11 +1,14 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from the local instruction listings of the
-// pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
+// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations).
+// Code origin: original reconstruction from the pinned image listing,
+// with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
 // 0x1de5e0 TESActorBaseData::Unk_07
 // 0x1de5f0 TESActorBaseData::GetVoiceType
 // 0x1de5c0 TESActorBaseData::GetInvulnerable
 // 0x1de5d0 TESActorBaseData::GetIsGhost
 // 0x1dc630 TESActorBaseData::ClearDataComponent
 // 0x1dc5e0 TESActorBaseData::InitializeDataComponent
+// 0x1dd650 TESActorBaseData::Function1dd650
+// CI hash: 0x1dd650 ?Function1dd650@TESActorBaseData@@QEBACPEBVTESFaction@@_N@Z
 #include "TESActorBaseData.h"
 
 // gDefaultBaseDisposition: GUESS(low); a byte global at 0x20780f8 copied into baseDisposition
@@ -67,4 +70,18 @@ void TESActorBaseData::InitializeDataComponent()
 // TESActorBaseData::CopyFromTemplateForms: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 void TESActorBaseData::CopyFromTemplateForms()
 {
+}
+
+// Return the rank held in a_faction, or -2 when it is absent or a_flag excludes it.
+std::int8_t TESActorBaseData::Function1dd650(const TESFaction* a_faction, bool a_flag) const
+{
+    std::int8_t rank = -2;
+    bool found = false;
+    for (auto it = factions.begin(); !found && it != factions.end(); ++it) {
+        found = (a_faction == it->faction && (!a_flag || !TestBit(it->faction->flags, 2)));
+        if (found) {
+            rank = it->rank;
+        }
+    }
+    return rank;
 }

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf408f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "value-initialised matrices",
+        "clearing the axes as a block",
+        "a matrix constructor with loops",
+        "a matrix constructor with nine assignments",
+        "assigning a temporary matrix"
+      ],
+      "still_differs": "the target clears part of the second box again; the candidate drops that and merges neighbouring stores of the first",
+      "suspected_cause": "a box constructor that clears twice",
+      "best_similarity": 85.24,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

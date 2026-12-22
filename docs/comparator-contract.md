@@ -618,3 +618,20 @@ and requires both hosts to report the same runtime dependencies. Mixed engines a
 The original `compare.py` and `compare_internal.py` remain unchanged: existing records continue
 to require their exact original engine hashes; new support does not relabel earlier reports or
 turn any old failure into a pass without a fresh deterministic comparison.
+
+## Ordinary functions with a negative ADDR32NB addend
+
+The separately pinned `compare_signed.py` engine (`0.6.2-signed-addr32nb`, contract 2) is the
+runtime engine above with one difference: it reads an `ADDR32NB` addend as a signed 32-bit value,
+as the relocation is defined, and the resulting RVA must still fit an unsigned 32-bit field. A sum
+below zero or above it is refused as `relocation-overflow`. MSVC writes such an addend when it folds
+a negative index bias into an image-relative table access.
+
+It is used only when it is needed. `compare_signed.select` picks it when the candidate function's
+own code has a negative `ADDR32NB` addend, and the engine refuses a function without one
+(`signed-addend-not-used`). The signed reading applies to relocations in the function's code and its
+funclets' code. Exception-data fields keep the unsigned reading and refuse a negative addend. A
+function whose only negative addend is in a funclet, and an internal function with a negative addend,
+are still refused. The engine's reports count the negative fields in the function's own code, not in
+its funclets, in `coverage.signed_addr32nb_fields`, and the match gate refuses a report of this engine that counts none. The three older engines and
+their source hashes are unchanged, so existing records keep validating as they are.

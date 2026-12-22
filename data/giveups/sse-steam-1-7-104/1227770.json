@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1227770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct expressions",
+        "the state read before the first store",
+        "an inline getter",
+        "a separate multiply statement"
+      ],
+      "still_differs": "the draft reads one member at another point of the calculation; the run-time type information says the owner is MovementPathManagerAgentLoadedAreaMonitor",
+      "suspected_cause": "how the scaled value reaches the store",
+      "best_similarity": 94.81,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

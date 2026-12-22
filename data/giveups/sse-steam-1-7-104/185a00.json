@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x185a00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "iterator fix",
+        "rank parameter as int32",
+        "post-increment in the loop"
+      ],
+      "still_differs": "one compiler temporary has another stack slot",
+      "suspected_cause": "unknown",
+      "best_similarity": 95.58,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

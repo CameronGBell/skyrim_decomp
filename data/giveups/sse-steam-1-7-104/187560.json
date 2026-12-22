@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x187560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "pointer loop",
+        "range for",
+        "while loop",
+        "post increment",
+        "cursor struct",
+        "data local in begin/end"
+      ],
+      "still_differs": "the compiler turns the delete loop into a counted loop",
+      "suspected_cause": "the loop form in the original source",
+      "best_similarity": 29.82,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

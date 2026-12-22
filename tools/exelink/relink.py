@@ -22,6 +22,7 @@ from compare import (ADDR32NB, REL32_TAIL, SECREL, Function, code_section_sha256
                      find_function, load_symbol_map)
 from compare_internal import InternalFunction, find_internal_function, internal_code_sha256  # noqa: E402
 from compare_runtime import RuntimeFunction  # noqa: E402
+import compare_signed  # noqa: E402
 from pecoff import (RUNTIME_FUNCTION_SIZE, SCN_CNT_CODE, CoffObject, PeImage, Reject, rel_name)  # noqa: E402
 
 ADDR64 = 0x01
@@ -166,7 +167,8 @@ class Linker:
             target = fn.resolve(sym)
             return struct.pack('<Q', self.image.image_base + target + struct.unpack('<Q', addend_bytes)[0])
         if kind == ADDR32NB or kind in REL32_TAIL:
-            return expected_field(rel, addend_bytes, fn.resolve(sym), place_rva)
+            encode = compare_signed.expected_field if isinstance(fn, compare_signed.SignedFunction) else expected_field
+            return encode(rel, addend_bytes, fn.resolve(sym), place_rva)
         raise Reject('unsupported-relocation', f'relocation {rel_name(kind)} is not linked')
 
     def resolved(self, fn, res, sec, base, lo=0, hi=None):
@@ -261,7 +263,8 @@ class Linker:
         entries, _folds, tls_entries = symbol_map
         if internal:
             self.prime()
-        engine = InternalFunction if internal else RuntimeFunction if spec.get('engine') == 'runtime' else Function
+        ordinary = {'runtime': RuntimeFunction, 'signed': compare_signed.SignedFunction}
+        engine = InternalFunction if internal else ordinary.get(spec.get('engine'), Function)
         fn = engine(obj, sec, task, entries, self.image, new_coverage(), tls_entries)
         try:
             self.bind_exception_data(fn, sec)

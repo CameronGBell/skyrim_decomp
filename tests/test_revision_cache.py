@@ -163,6 +163,16 @@ class RevisionTests(unittest.TestCase):
         names = git_context.lint_dependencies(sources)
         self.assertFalse(any(n.startswith('/') or '..' in Path(n).parts for n in names))
 
+    def test_quoted_dependencies_stay_inside_the_reconstruction_tree(self):
+        name = 'reconstruction/a/A.h'
+        inside = git_context.lint_dependencies({name: b'#include "../b/B.h"\n#include "c/C.h"\n'})
+        self.assertEqual(inside, {name, 'reconstruction/b/B.h', 'reconstruction/a/c/C.h',
+                                  'reconstruction/c/C.h'})
+        for target in ('/etc/passwd', '../../tools/check.py', '../../../private.h', 'C:/private.h',
+                       '..\\..\\private.h'):
+            with self.subTest(target=target):
+                self.assertEqual(git_context.lint_dependencies({name: f'#include "{target}"\n'.encode()}), {name})
+
     def test_blob_hits_scan_only_new_content_and_bind_path_mode_tools_and_policy(self):
         with patch.object(check, 'inspect_payload', wraps=check.inspect_payload) as scan:
             check.check_git(self.root)

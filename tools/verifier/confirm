@@ -155,9 +155,14 @@ def source_state(task, closure):
     if head.returncode != 0:
         raise PipelineError('git rev-parse failed; run from a git checkout')
     internal = any('internal_selector' in fn for fn in task['functions'])
-    engine = check.compare_internal if internal else check.compare_runtime
+    if internal:
+        comparator = check.compare_internal.comparator_source_sha256()
+    else:
+        # Chosen per function after the compile (tools/compare_signed.py select).
+        comparator = (f'{check.compare_runtime.comparator_source_sha256()}, or for a function with a negative ADDR32NB '
+                      f'addend {check.compare_signed.comparator_source_sha256()}')
     return (head.stdout.strip(), pipeline.git_dirty(closure + [task['recipe'], task['symbols_repo']] + RESULT_TOOLS),
-            engine.comparator_source_sha256())
+            comparator)
 
 
 def source_note(base, dirty, comparator):

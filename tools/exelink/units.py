@@ -43,6 +43,9 @@ def function_spec(rec):
     elif run['comparator']['version'].endswith('-runtime'):
         # Ordinary functions with a verified CRT termination action bind through the runtime engine.
         spec['engine'] = 'runtime'
+    elif run['comparator']['version'].endswith('-signed-addr32nb'):
+        # A negative ADDR32NB addend is read as signed (tools/compare_signed.py).
+        spec['engine'] = 'signed'
     hashes = {r['report'].get('candidate', {}).get('code_section_sha256') for r in rec['runs']}
     hashes.discard(None)
     if len(hashes) == 1:
