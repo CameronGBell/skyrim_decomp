@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BSQueuedResourceCollectionBase_fc8610.h"
 
-// Releases the reference the collection holds on itself once the post-flush work is over.
+// Drops one reference to the collection, destroying it when that was the last.
 void BSQueuedResourceCollectionBase::DoOnFinalize()
 {
     DecRefCount();

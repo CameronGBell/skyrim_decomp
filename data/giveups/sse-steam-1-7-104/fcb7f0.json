@@ -13,7 +13,7 @@
         "pointer cast for lane 1",
         "inline helper by value"
       ],
-      "still_differs": "the draft reads the second lane of the vector from a register and not from a stack copy",
+      "still_differs": "the draft reads the second lane of the vector from a register",
       "suspected_cause": "the vector accessor used by the original source",
       "best_similarity": 37.5,
       "similarity_basis": "aligned matching bytes (unverified)",

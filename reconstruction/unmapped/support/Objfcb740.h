@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objfcb740, Objfcb740::Functionfcb740, Countedfcb740, Pointerfcb740, unk00, unk28, refCount, object, a_source: GUESS(low) STANDIN
+// Objfcb740, Objfcb740::Functionfcb740, Countedfcb740, Pointerfcb740, unk00, unk28, refCount, IncRefCount, DecRefCount, DeleteThis, object, a_source: GUESS(low) STANDIN
 // The owner is not identified: the only callers found are in an unnamed function at 0xfcb560, and no table refers to it.
 // The counted type keeps its count at 0x08 and is released through its second virtual slot.
 #pragma once
@@ -33,6 +33,7 @@ public:
         }
     }
 
+    // volatile: the interlocked intrinsic takes a pointer to a volatile long
     volatile long refCount;  // 08
 };
 

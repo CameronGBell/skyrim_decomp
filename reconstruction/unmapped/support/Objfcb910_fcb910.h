@@ -6,8 +6,8 @@
 // kFunctionfcb910KindEnd, kFunctionfcb910KindSingle, kFunctionfcb910KindPairA, kFunctionfcb910KindPairB: GUESS(low)
 // VectorBits, VectorLanes, VectorLaneBits, value, bits, x, y, z, w, gVectorZero, LoadInt, SetVectorW: GUESS(low)
 // Objfcb910::GetKind, Objfcb910::SetKind, Objfcb910::Init, Objfcb910::InitEnd: GUESS(low)
-// Functionfcbcb0, Functionfcbe20: GUESS(low)
-// Evidence: functions 0xfcb910-0xfcbe20 and 0xfcc8a0 share this layout and the kind stored at offset 0x2c.
+// Functionfcbcb0: GUESS(low)
+// Evidence: functions 0xfcb910-0xfcbcb0 and 0xfcc8a0 share this layout and the kind stored at offset 0x2c.
 #pragma once
 
 #include <cstdint>
@@ -112,7 +112,6 @@ struct Objfcb910 : Objfcb910Base
     void Init(const __m128* a_data, const __m128* a_extra, int a_kind);
 
     void Functionfcbcb0(int a_kind);
-    bool Functionfcbe20(const __m128& a_point, __m128* a_out) const;
 
     __m128 unk20;
 };
