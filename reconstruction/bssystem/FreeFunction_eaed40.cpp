@@ -27,6 +27,7 @@ void Functioneaed40(std::uint32_t a_threadId, const char* a_name)
 
     __try {
         RaiseException(kSetThreadNameException, 0,
+            // NOTE: original counts in 32-bit words although each argument is 64 bits wide.
             sizeof(info) / sizeof(std::uint32_t),
             reinterpret_cast<const unsigned long long*>(&info));
     } __except (kContinueExecution) {

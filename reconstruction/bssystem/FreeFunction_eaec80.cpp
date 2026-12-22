@@ -26,5 +26,6 @@ void Functioneaec80(DeferredCallbackeaec40 a_callback, void* a_userData)
         gDeferredCallbacks[index] = gDeferredCallbacks[index + 1];
         gDeferredUserData[index] = gDeferredUserData[index + 1];
     }
+    // BUG: the count also drops when the pair was not found.
     --gDeferredCallbackCount;
 }
