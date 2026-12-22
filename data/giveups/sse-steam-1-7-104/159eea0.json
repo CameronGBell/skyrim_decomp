@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159eea0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a bool parameter",
+        "a byte mode compared with 1",
+        "inline state predicates"
+      ],
+      "still_differs": "the draft reads the state member once",
+      "suspected_cause": "a member type that forces a second read",
+      "best_similarity": 92.13,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
