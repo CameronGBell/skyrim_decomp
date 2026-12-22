@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; a matched unit's array declarations).
+// Source exposure: mixed (community headers; the pinned image listing; a matched unit's array declarations; the Fallout 4 sibling, through that unit).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function787b00, g_references3245540: GUESS(low)

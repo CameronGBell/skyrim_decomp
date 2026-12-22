@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing and its run-time type information; a matched unit's array declarations; the Fallout 4 sibling, through that unit).
-// Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
+// Code origin: push_back is adapted from the sibling BSTArray::Add body and checked against the pinned image listing; the element is original; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7c00f0 BSTArray<Element7c00f0,BSTArrayHeapAllocator>::push_back
 // CI hash: 0x7c00f0 ?push_back@?$BSTArray@UElement7c00f0@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement7c00f0@@@Z

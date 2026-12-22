@@ -5,5 +5,3 @@
 #pragma once
 
 #include "CombatEquipment_823250.h"
-
-class CombatEquipment;  // defined in the header included above

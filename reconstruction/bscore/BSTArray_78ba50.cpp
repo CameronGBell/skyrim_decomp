@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing and its run-time type information; a matched unit's array declarations; the Fallout 4 sibling, through that unit).
-// Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
+// Code origin: emplace_back is adapted from the sibling BSTArray::Add body and checked against the pinned image listing; the element is original; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x78ba50 BSTArray<Element78ba50,BSTArrayHeapAllocator>::emplace_back
 // CI hash: 0x78ba50 ?emplace_back@?$BSTArray@UElement78ba50@@VBSTArrayHeapAllocator@@@@QEAAIXZ
