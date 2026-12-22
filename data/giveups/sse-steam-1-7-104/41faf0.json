@@ -19,6 +19,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a static member with early returns",
+        "the fast float recipe, which fixes the branch direction",
+        "nested ifs",
+        "an interpolation helper",
+        "a full draw time helper"
+      ],
+      "still_differs": "the target updates the draw time in place and loads the full power early; the candidate copies the draw time and is six bytes longer",
+      "suspected_cause": "lifetime of the draw time and of the full power constant",
+      "best_similarity": 15.31,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

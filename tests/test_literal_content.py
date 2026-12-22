@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
 import synthetic_pecoff as fx  # noqa: E402
 import auto_hints  # noqa: E402
 import bind  # noqa: E402
+import compare_signed  # noqa: E402
 import literal_check  # noqa: E402
 import literal_content as lc  # noqa: E402
 import verify_function as vf  # noqa: E402
@@ -72,6 +73,15 @@ def loader(*items):
             unit.external(target)
             unit.reloc(section, offset, target, kind)
         unit.reloc(function, len(LEA) * i + 3, name, fx.REL32)
+    return unit
+
+
+def biased_loader(name, data, addend):
+    """The loader of one datum, with its field written as an image-relative one that holds `addend`."""
+    unit = loader((name, data))
+    code, relocs = unit.sections[0][1], unit.sections[0][2]
+    relocs[0] = (relocs[0][0], name, fx.ADDR32NB)
+    struct.pack_into('<i', code, relocs[0][0], addend)
     return unit
 
 
@@ -175,6 +185,18 @@ class GateTests(unittest.TestCase):
             args['symbol_map']['symbols'] = {}
             self.assertEqual(gated(args)['reason'], reason)
 
+    def test_an_image_relative_field_with_a_negative_addend_is_read_at_the_right_place(self):
+        name = '?kSynthetic@@3QBMB'
+        for addend in (-8, 0, 8):
+            for held, reason in ((ONE, 'unresolved-symbol'), (TWO, lc.REASON)):
+                with self.subTest(addend=addend, held=held):
+                    unit = biased_loader(name, ONE, addend)
+                    args = comparison(unit, patches={places(unit)[name]: held})
+                    args['symbol_map']['symbols'] = {}
+                    engine = compare_signed.select(args['task'], args['object_bytes'])
+                    self.assertIs(engine is compare_signed, addend < 0)
+                    self.assertEqual(gated(args, engine.compare(**args))['reason'], reason)
+
     def test_other_failures_are_returned_unchanged(self):
         unit = loader((literal(TEXT), TEXT))
         args = comparison(unit)
@@ -243,10 +265,11 @@ class BindingTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def prepare(self, name, data, held, listed=None, mapped=None, hint=None, spare=False):
+    def prepare(self, name, data, held, listed=None, mapped=None, hint=None, spare=False,
+                addend=None):
         """A task for one function that loads `name`; the image holds `held` where the target addresses it,
-        and with `spare` a second, right copy of `data` at SPARE."""
-        unit = loader((name, data))
+        and with `spare` a second, right copy of `data` at SPARE. `addend` makes the field image-relative."""
+        unit = loader((name, data)) if addend is None else biased_loader(name, data, addend)
         rva = places(unit)[name]
         args = comparison(unit, patches={rva: held, **({SPARE: data} if spare else {})})
         (self.root / 'obj').write_bytes(args['object_bytes'])
@@ -295,6 +318,17 @@ class BindingTests(unittest.TestCase):
                 report, symbols = self.check_refused(name, rva, 'position')
                 self.assertNotIn(name, symbols)
                 self.assertEqual(report['unbound_references'], [name])
+
+    def test_position_binds_an_image_relative_field_with_a_negative_addend(self):
+        name = '?kSynthetic@@3QBMB'
+        rva = places(biased_loader(name, ONE, 0))[name]
+        for addend in (-8, 0, 8):
+            for listed in (rva, rva + addend):  # the pack lists the datum or the address the code uses
+                with self.subTest(addend=addend, listed=listed):
+                    self.prepare(name, ONE, ONE, listed=[listed], addend=addend)
+                    report, symbols = self.run_bind()
+                    self.assertEqual(symbols[name]['rva'], rva)
+                    self.assertEqual(report['unbound_references'], [])
 
     def test_wrong_position_does_not_stop_the_right_listed_address(self):
         name = literal(LONG)

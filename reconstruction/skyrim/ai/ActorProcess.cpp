@@ -75,6 +75,8 @@
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
+// 0x7272c0 ActorProcess::Function7272c0
+// CI hash: 0x7272c0 ?Function7272c0@ActorProcess@@QEAAXPEAVNiAVObject@@PEAVBGSBodyPartData@@@Z
 #include "ActorProcess.h"
 
 extern std::uint32_t defaultUnk114;
@@ -114,6 +116,24 @@ struct FormHolder
 // pad188, pad240, pad250, pad2BC, pad2D0: STANDIN GUESS(low)
 // pad31B, pad320, pad322, pad326, pad32B: STANDIN GUESS(low)
 // Function733f00, Function736230, Function736a30, Function736c00: GUESS(low)
+// BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, name, partIndex: GUESS(low)
+struct BodyPartEntry
+{
+    const char*  name;           // 00
+    std::uint8_t unknown08[0x75];// 08
+    std::uint8_t partIndex;      // 7D
+};
+
+struct BodyPartSub
+{
+    std::uint8_t unknown00[0x08];// 00
+    const char*  name;           // 08
+};
+
+BodyPartEntry** GetBodyPartArray(BGSBodyPartData* a_data);
+BodyPartSub* GetBodyPartByIndex(BGSBodyPartData* a_data, std::int32_t a_index);
+NiAVObject* GetBoneFromName(NiAVObject* a_root, const char* const& a_name, bool a_flag);
+
 struct ActorProcess::ProcessData
 {
     std::uint8_t pad000[0x58];
@@ -699,4 +719,35 @@ void* ActorProcess::Function7220d0()
     ProcessData* data = middleHigh;
     void* second = data ? data->unk60 : nullptr;
     return second ? &data->unk58 : &fallbackRecord;
+}
+
+// Cache the bones a_root has for the six body-part entries, then the head and torso nodes.
+void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData)
+{
+    if (!middleHigh) {
+        return;
+    }
+
+    BodyPartEntry** entries = GetBodyPartArray(a_bodyPartData);
+    std::uint64_t remaining = 6;
+    do {
+        BodyPartEntry* entry = *entries;
+        if (entry) {
+            NiAVObject* bone = entry->name ? GetBoneFromName(a_root, entry->name, true) : nullptr;
+            middleHigh->damageRootNode[entry->partIndex] = reinterpret_cast<NiNode*>(bone);
+        }
+        ++entries;
+        --remaining;
+    } while (remaining != 0);
+
+    if (a_bodyPartData) {
+        BodyPartSub* head = GetBodyPartByIndex(a_bodyPartData, 1);
+        if (head && head->name) {
+            middleHigh->headNode = GetBoneFromName(a_root, head->name, true);
+        }
+        BodyPartSub* torso = GetBodyPartByIndex(a_bodyPartData, 0);
+        if (torso && torso->name) {
+            middleHigh->torsoNode = GetBoneFromName(a_root, torso->name, true);
+        }
+    }
 }

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11fdc50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a nested if",
+        "a for loop with a break",
+        "a found flag",
+        "an inline helper for the second part"
+      ],
+      "still_differs": "the draft has a single exit where a second one is needed",
+      "suspected_cause": "where the original function returns early",
+      "best_similarity": 70.75,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

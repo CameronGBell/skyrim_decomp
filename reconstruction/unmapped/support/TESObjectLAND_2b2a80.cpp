@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x2b2a80 TESObjectLAND::AllocateLoadedData
+// CI hash: 0x2b2a80 ?AllocateLoadedData@TESObjectLAND@@QEAA_NXZ
+// Adapted bodies: none.
+#include "TESObjectLAND_2b2a80.h"
+
+#include <cstring>
+
+// Allocate terrain data and initialize each quadrant with flat, unpainted vertices.
+bool TESObjectLAND::AllocateLoadedData()
+{
+    TESObjectLANDLoadScope scope;
+    if (loaded) {
+        if (TESObjectLANDLoadReplace) {
+            TESObjectLANDLoadRelease(this);
+            TESObjectLANDLoadReplaced = true;
+        } else {
+            return false;
+        }
+    }
+
+    loaded = TESObjectLANDLoadNew();
+    TESObjectLANDLoadCoordinates(cell, loaded->x, loaded->y);
+    float height = TESObjectLANDLoadDefaultHeight;
+    if (cell && !(cell->flags & 1) && cell->world) {
+        height = TESObjectLANDLoadHeight(cell->world);
+    }
+
+    for (unsigned quadrant = 0; quadrant < 4; ++quadrant) {
+        for (unsigned vertex = 0; vertex < 289; ++vertex) {
+            loaded->heights[quadrant * 289 + vertex] = height;
+            loaded->normals[quadrant][vertex].x = 0;
+            loaded->normals[quadrant][vertex].y = 0;
+            loaded->normals[quadrant][vertex].z = 127;
+            loaded->colors[quadrant][vertex].x = 255;
+            loaded->colors[quadrant][vertex].y = 255;
+            loaded->colors[quadrant][vertex].z = 255;
+// The entire weight array is cleared for every vertex.
+            std::memset(loaded->weights, 0, sizeof(loaded->weights));
+        }
+        std::memset(loaded->textures[quadrant], 0, sizeof(loaded->textures[quadrant]));
+    }
+    return true;
+}

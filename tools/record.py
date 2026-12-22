@@ -207,8 +207,12 @@ def _patch_index(root, fns):
     return True
 
 
-def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, records=None, when=None, drafter=None):
-    """Record what the validator accepts. Returns {'recorded': [rva], 'refused': {rva: reason}, 'files': [...]}."""
+def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, records=None, when=None, drafter=None,
+          credits=None):
+    """Record what the validator accepts. Returns {'recorded': [rva], 'refused': {rva: reason}, 'files': [...]}.
+
+    `credits` maps an RVA to the handles that wrote the function before `author` offered it again; the record then
+    lists all of them as matchers, and each gets the credit (tools/build_leaderboard.py)."""
     root = Path(root)
     when = when or datetime.now(timezone.utc).replace(microsecond=0)
     data = _load(root, PROGRESS)
@@ -252,6 +256,9 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
                 if not handle(author):
                     raise ValueError('author has no valid public handle')
                 record['submitter'] = handle(author)
+                names = [handle(author), *filter(None, map(handle, (credits or {}).get(rva, ())))]
+                if len(set(names)) > 1:
+                    record['matchers'] = [{'handle': name} for name in dict.fromkeys(names)]
             # The contributor's own statement of who drafted it, kept with the record so the
             # attribution chart never has to go back to the PR; an existing field is not overwritten.
             if drafter and not record.get('drafter_model'):
@@ -388,13 +395,15 @@ def main(argv=None):
     p.add_argument('--task-id', required=True)
     p.add_argument('--author')
     p.add_argument('--drafter', help="the PR summary's drafter claim, stored in each record")
+    p.add_argument('--credits', type=Path, help='JSON file {rva: [handle]}: who wrote a function --author offers again')
     p.add_argument('--records', type=Path)
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--message')
     p.add_argument('--push', action='store_true')
     a = p.parse_args(argv)
     kwargs = dict(model=a.model, task_id=a.task_id, author=a.author, records=a.records,
-                  drafter=a.drafter)
+                  drafter=a.drafter, credits=a.credits and {
+                      int(rva, 16): names for rva, names in json.loads(a.credits.read_text(encoding='utf-8')).items()})
     blob = a.review.read_bytes()
     if a.push:
         message = a.message or ('Record ' + ', '.join(f'0x{r:x}' for r in a.rva) +

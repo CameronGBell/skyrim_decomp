@@ -71,7 +71,8 @@ class FakeBot:
 
 
 def listing(number, head=None, updated='2026-12-20T00:00:00Z'):
-    return {'number': number, 'headRefOid': head or f'{number:040x}', 'mergeable': 'MERGEABLE', 'updatedAt': updated}
+    return {'number': number, 'headRefOid': head or f'{number:040x}', 'mergeable': 'MERGEABLE',
+            'updatedAt': updated, 'isDraft': False, 'baseRefName': 'main'}
 
 
 class Base(unittest.TestCase):
@@ -93,13 +94,14 @@ class Base(unittest.TestCase):
         for key, value in keys.items():
             state.set(key, value)
 
-    def tell(self, pr, text='finding text', meta=None, login=LOGIN, notice=True, head=None):
+    def tell(self, pr, text='finding text', meta=None, login=LOGIN, notice=True, head=None, updated_at=None):
         meta = meta or dict(head=pr['headRefOid'], kind='settled', retry='0', author='1')
         body = pr_bot.sticky_body(head or pr['headRefOid'], text, meta=meta)
         if not notice:
             body = body.replace('\n\n' + pr_bot.FIX_DEADLINE_NOTICE, '')
-        self.bot.comments[pr['number']] = [{'login': login, 'body': body}]
-        self.bot.live[pr['number']] = {'state': 'OPEN', 'headRefOid': pr['headRefOid']}
+        self.bot.comments[pr['number']] = [{'login': login, 'body': body, 'updated_at': updated_at}]
+        self.bot.live[pr['number']] = {'state': 'OPEN', 'headRefOid': pr['headRefOid'], 'isDraft': False,
+                                       'baseRefName': 'main', 'updatedAt': pr['updatedAt']}
 
     def sweep(self, prs, now, inflight=()):
         """The pass at `now`, after the passes a running poll makes every half hour since the last call."""
@@ -267,19 +269,92 @@ class FixDeadline(Base):
         self.assertEqual(self.state(other).get('waiting')['since'], 20.0)
         self.assertEqual(self.sweep([same, other], now=DAY), [64])
 
-    def test_a_head_not_seen_for_an_hour_or_a_reopened_pr_starts_again(self):
+    def test_restart_preserves_an_active_clock_and_a_reopened_pr_starts_again(self):
         gone, reopened = listing(66), listing(67)
         for pr in (gone, reopened):
             self.finish(pr, FINDING)
             self.tell(pr)
         self.sweep([gone, reopened], now=0.0)
         self.state(reopened).set('closed_overdue', 5.0)
-        # No passes in between: the bot was down, or the PRs were drafts and left out of the listing.
+        # No passes in between: the bot was down before the next sweep.
         pr_bot.close_overdue_prs(self.bot, [gone, reopened], self.dir, set(), None, self.gh,
                                  now=pr_bot.FIX_DEADLINE_RESUME_GAP + 1)
-        self.assertEqual(self.state(gone).get('waiting')['since'], pr_bot.FIX_DEADLINE_RESUME_GAP + 1)
+        self.assertEqual(self.state(gone).get('waiting')['since'], 0.0)
         self.assertEqual(self.state(reopened).get('waiting')['since'], pr_bot.FIX_DEADLINE_RESUME_GAP + 1)
         self.assertIsNone(self.state(reopened).get('closed_overdue'))
+
+    def test_an_observed_draft_or_base_move_pauses_its_clock(self):
+        draft, other_base = listing(79), listing(80)
+        for pr in (draft, other_base):
+            self.finish(pr, FINDING)
+            self.tell(pr)
+        draft.update(author={'login': LOGIN}, reconstruction_head=draft['headRefOid'])
+        maintainers = {LOGIN}
+        self.sweep(pr_bot.pollable([draft, other_base], maintainers), now=0.0)
+        draft_listing = dict(draft, isDraft=True)
+        draft_listing.pop('reconstruction_head')  # the shape check skips inactive PRs
+        paused = [draft_listing, dict(other_base, baseRefName='dev')]
+        self.assertEqual(pr_bot.pollable(paused, maintainers), [])
+        self.assertEqual(pr_bot.pollable(paused, maintainers, include_inactive=True), paused)
+        self.assertEqual(self.sweep(paused, now=1.0), [])
+        for pr in (draft, other_base):
+            self.assertTrue(self.state(pr).get('waiting')['paused'])
+        self.sweep(paused, now=DAY - 1)
+        self.assertEqual(self.sweep([draft, other_base], now=DAY), [])
+        for pr in (draft, other_base):
+            self.assertEqual(self.state(pr).get('waiting')['since'], DAY)
+
+    def test_missing_deadline_state_recovers_from_the_current_notice(self):
+        pr = listing(68, updated='2026-12-20T19:21:00Z')
+        self.finish(pr, {'blocked': 'self-review'}, self_review_said='post a self-review')
+        self.tell(pr, 'post a self-review', meta=dict(head=pr['headRefOid'], kind='self-review'),
+                  updated_at='2026-12-20T19:20:59Z')
+        since = 1797794460  # 2026-12-20 19:21:00 UTC, the last visible activity
+        self.assertEqual(self.sweep([pr], now=since + DAY + 1), [])
+        self.assertEqual(self.state(pr).get('waiting')['since'], since)
+        self.assertEqual(self.sweep([pr], now=since + DAY + 2), [])  # no fresh hold recheck yet
+        self.state(pr).set('recheck_seen', {'updated': pr['updatedAt'], 'at': since + DAY + 2})
+        self.assertEqual(self.sweep([pr], now=since + DAY + 3), [68])
+
+    def test_an_active_legacy_clock_reset_by_a_restart_is_recovered(self):
+        pr = listing(77, updated='2026-12-20T19:21:00Z')
+        since = 1797794460
+        now = since + DAY + 100
+        self.finish(pr, FINDING, waiting={'since': now - 30, 'seen': now - 1, 'text': 'finding text'})
+        self.tell(pr, updated_at='2026-12-20T19:20:59Z')
+        self.assertEqual(self.sweep([pr], now=now), [])
+        self.assertEqual(self.state(pr).get('waiting')['since'], since)
+        self.assertEqual(self.sweep([pr], now=now + 1), [77])
+
+    def test_a_same_head_answer_after_the_listing_defers_the_close(self):
+        pr = listing(78)
+        self.finish(pr, {'blocked': 'self-review'}, self_review_said='post a self-review',
+                    recheck_seen={'updated': pr['updatedAt'], 'at': 0})
+        self.tell(pr)
+        self.sweep([pr], now=0.0)
+        self.bot.live[78]['updatedAt'] = '2026-12-21T00:00:00Z'
+        self.assertEqual(self.sweep([pr], now=DAY), [])
+        self.assertEqual(self.bot.ran, [])
+
+    def test_an_invalid_or_other_head_timestamp_does_not_backdate_a_clock(self):
+        for n, updated_at, metadata_head in (
+                (69, 'not a date', None),
+                (73, '2026-12-20T19:20:59', None),
+                (74, '2099-12-20T19:20:59Z', None),
+                (75, '2026-12-20T19:20:59Z', 'e' * 40)):
+            with self.subTest(number=n):
+                pr = listing(n)
+                self.finish(pr, FINDING)
+                meta = dict(head=metadata_head or pr['headRefOid'], kind='settled', retry='0', author='1')
+                self.tell(pr, meta=meta, updated_at=updated_at)
+                now = 1797794459 + DAY + 1
+                result = pr_bot.close_overdue_prs(self.bot, [pr], self.dir, set(), None, self.gh, now=now)
+                self.assertEqual(result, [])
+                waiting = self.state(pr).get('waiting')
+                if metadata_head:
+                    self.assertIsNone(waiting)
+                else:
+                    self.assertEqual(waiting['since'], now)
 
     def test_a_failed_close_says_nothing_and_backs_off(self):
         prs = [listing(70), listing(71)]
@@ -384,12 +459,12 @@ class SecondReview(Base):
         self.tell(pr, 'finding A')
         self.sweep([pr], now=0.0)
         self.assertEqual(self.sweep([pr], now=DAY), [96])
-        self.bot.live[96] = {'state': 'CLOSED', 'headRefOid': pr['headRefOid']}
+        self.bot.live[96]['state'] = 'CLOSED'
         said = len(self.bot.said)
         self.sweep([pr], now=DAY + 60)  # the listing still shows it open
         self.assertEqual(len(self.bot.said), said)
         self.assertIsNotNone(self.state(pr).get('closed_overdue'))
-        self.bot.live[96] = {'state': 'OPEN', 'headRefOid': pr['headRefOid']}
+        self.bot.live[96]['state'] = 'OPEN'
         self.sweep([pr], now=DAY + 120)
         body = self.bot.comments[96][0]['body']
         self.assertNotIn(pr_bot.OVERDUE_CLOSE_COMMENT, body)

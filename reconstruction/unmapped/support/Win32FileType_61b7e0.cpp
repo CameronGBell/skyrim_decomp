@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// 0x61b7e0 Win32FileType::SaveGlobalDataChunks
+// Adapted bodies: none.
+#include "Win32FileType_61b7e0.h"
+
+// Write buffered chunks and backfill the length of the separately streamed chunk.
+unsigned Win32FileType::SaveGlobalDataChunks(unsigned first, unsigned end)
+{
+    unsigned saved = 0;
+    Win32FileTypeBuffer buffer;
+    for (unsigned id = first; id < end; ++id) {
+        if (Win32FileTypePrepare(id, &buffer)) {
+            Win32FileTypeWrite(this, &id, sizeof(id));
+            buffer.flush(this);
+            buffer.size = 0;
+            ++saved;
+        } else if (id == 1001) {
+            Win32FileTypeWrite(this, &id, sizeof(id));
+            unsigned size = 0;
+            Win32FileTypeWrite(this, &size, sizeof(size));
+            unsigned start = Win32FileTypePosition(this);
+            {
+                unsigned type = id;
+                Win32FileTypeStream stream(this);
+                if (type != 1001) {
+                    Win32FileTypeReport(g_Win32FileTypeMessage, type);
+                } else {
+                    Win32FileTypeSaveSpecial(g_Win32FileTypeManager, &stream);
+                }
+            }
+            size = Win32FileTypePosition(this) - start;
+            table->seek(this, start - sizeof(size), g_Win32FileTypeBegin);
+            Win32FileTypeWrite(this, &size, sizeof(size));
+            unsigned resume = start + size;
+            table->seek(this, resume, g_Win32FileTypeBegin);
+        }
+    }
+    return saved;
+}

@@ -145,6 +145,30 @@ class BotMethods(unittest.TestCase):
             found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.cpp', status='added')])
         self.assertTrue(any('R38' in line and 'W.cpp' in line for line in found), found)
 
+    def test_the_hold_leaves_out_a_comment_the_base_already_has(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            (tree / 'builds').mkdir()
+            (tree / 'builds/target.json').write_text(json.dumps(dict(build_id='sse-steam-1-7-104')))
+            (tree / 'reconstruction/area').mkdir(parents=True)
+            (tree / 'reconstruction/area/W.cpp').write_text('// Drafted by claude-x.\nint f() { return 0; }\n')
+            asked = []
+
+            def run(argv, check=True, cwd=None):
+                asked.append(argv[-1])
+                known = argv[-1] in ('abc:reconstruction/area/W.cpp', 'abc:reconstruction/old/W.cpp')
+                return types.SimpleNamespace(returncode=0 if known else 128, stdout=b'// Drafted by claude-x.\n')
+            bot = types.SimpleNamespace(tree=tree, root=tree, run=run)
+
+            def refused(base, **extra):
+                files = [dict(filename='reconstruction/area/W.cpp', status='modified', **extra)]
+                return [p for p in pr_bot.Bot.lint_problems(bot, files, base) if 'R40' in p]
+            self.assertEqual(refused('abc'), [])
+            self.assertEqual(refused('abc', previous_filename='reconstruction/old/W.cpp'), [])
+            self.assertEqual(asked[-1], 'abc:reconstruction/old/W.cpp')
+            self.assertEqual(len(refused('def')), 1)
+            self.assertEqual(len(refused(None)), 1)
+
     def test_drafts_beside_units_are_neither_linted_nor_read_as_unit_claims(self):
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)

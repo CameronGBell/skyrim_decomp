@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import posixpath
 import subprocess
 
 
@@ -82,6 +83,10 @@ def lint_dependencies(sources):
             for kind, target in quoted_includes(blob, name):
                 if kind == '<':
                     names.update(str(PurePosixPath(base) / target) for base in INCLUDE_ROOTS)
+                else:  # the candidates of lint_reconstruction.declared_by_include, which picks the first that exists
+                    found = (posixpath.normpath(posixpath.join(base, target))
+                             for base in (posixpath.dirname(name), *INCLUDE_ROOTS))
+                    names.update(n for n in found if n.startswith('reconstruction/'))
         except ValueError:
             pass  # lint emits the original failure
     return {n for n in names if not PurePosixPath(n).is_absolute()

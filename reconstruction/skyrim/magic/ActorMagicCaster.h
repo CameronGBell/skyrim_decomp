@@ -25,12 +25,15 @@
 // ActorCastFlags, ActorCastFlags::all, ActorCastFlags::low: GUESS(low); the flags dword at +0xF8, read as a dword in three functions and as its low byte in GetIsDualCasting
 // ActorMagicCaster::PlaySpellSound: GUESS(low); the callee at RVA 0x5cd990 that PrepareSound tail-calls with the resolved spell
 // ActorMagicCaster::StartCast: GUESS(low); the callee at RVA 0x5cda50 that Cast tail-calls with true
+// SoundName5c15e0, Function5c12a0, Function5caca0: GUESS(low); names invented for this unit
+// vslot_60, vslot_68, vslot_70, vslot_78, vslot_80, vslot_88, vslot_90, vslot_98, vslot_A0: GUESS(low); virtual slots named by their vtable offset
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
 class MagicItem;
+class SoundName5c15e0;
 
 namespace MagicSystem { enum class SoundID : int; }
 
@@ -140,8 +143,20 @@ public:
     virtual void ClearMagicNode();  // compared: 0x5c2b80
     virtual void SetDualCasting(bool a_set);  // compared: 0x5c3110
     virtual void PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);  // compared: 0x5c1800
+    virtual void vslot_60();
+    virtual void vslot_68();
+    virtual void vslot_70();
+    virtual void vslot_78();
+    virtual void vslot_80(MagicItem* a_spell);
+    virtual void vslot_88();
+    virtual void vslot_90();
+    virtual void vslot_98();
+    virtual void vslot_A0(MagicItem* a_spell);
     void Cast();  // compared: 0x5cdb80
     void Function5c15e0();  // compared: 0x5c15e0
+    SoundName5c15e0* Function5c12a0();  // compared: 0x5c12a0
+    void sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4);  // compared: 0x5ca5e0
+    void Function5caca0(float a_arg1, std::uint32_t* a_arg2, void* a_arg3, bool a_arg4, bool a_arg5);
     void PlaySpellSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);
     void StartCast(std::uint32_t a_flag);
 
