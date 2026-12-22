@@ -26,6 +26,32 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/bd55e0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a 64 bit slot index and pointer addition",
+        "a found flag with break",
+        "an early return form",
+        "a mutable entry pointer and raw key pointer compare",
+        "the mask in a named local",
+        "the entries in a named local",
+        "the slot from an inline helper and swapped compare operands",
+        "a named 32 bit index",
+        "for loop and while true forms (longer)",
+        "recipe sweep"
+      ],
+      "still_differs": "calls, branch layout and the found path agree; the chain table entries pointer and the capacity mask sit in other registers than in the target",
+      "suspected_cause": "register colouring in the hash chain lookup; leads not tried: a template scatter table with a hash policy, the lookup as a free function",
+      "best_similarity": 53.8,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/bd55e0.cpp"
+      }
     }
   ]
 }
