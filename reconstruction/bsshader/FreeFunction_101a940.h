@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function101a940, WithAttributeOffset, a_desc, a_source, a_offset, a_streamSizes, a_vertexDesc, a_attribute, a_size, a_dynamicAttributes: GUESS(low)
 // kOffsetMask, kOffsetBits, kOffsetShift, kOffsetUnitShift, kAttributeFlag, kDynamicFlagShift: GUESS(low)
 #pragma once

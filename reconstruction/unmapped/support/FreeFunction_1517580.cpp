@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Code origin: original reconstruction from pinned-image observations; the traversal shape follows community headers.
+// Code origin: original reconstruction from pinned-image observations; types come from community headers.
 // 0x1517580 SetModelSpaceProjectionFlag
 // CI hash: 0x1517580 ?SetModelSpaceProjectionFlag@@YA?AW4BSVisitControl@@PEAVBSGeometry@@@Z
 // Adapted bodies: none

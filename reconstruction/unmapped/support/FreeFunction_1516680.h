@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from pinned-image observations, declarations included.
 // NamedValue: GUESS(low) STANDIN
 // AppendNamedValues, name, value, kMaxNamedValues: GUESS(low)
+// gNameValueSeparator, gEntrySeparator: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -14,5 +15,8 @@ struct NamedValue
 };
 
 constexpr std::uint32_t kMaxNamedValues = 20;
+
+extern const char gNameValueSeparator[];  // stands between a name and its value
+extern const char gEntrySeparator[];      // follows every entry
 
 void AppendNamedValues(const NamedValue* a_entries, char* a_buffer, std::uint32_t a_bufferSize);  // compared: 0x1516680

@@ -28,7 +28,7 @@ struct ResourceOwner1532490
 static_assert(offsetof(ResourceOwner1532490, unk70) == 0x70, "ResourceOwner1532490 layout");
 
 // Releases the three objects of a set, then forgets the set itself.
-__forceinline void ReleaseResourceSet1532490(ResourceSet1532490*& a_set)
+inline void ReleaseResourceSet1532490(ResourceSet1532490*& a_set)
 {
     if (a_set)
     {

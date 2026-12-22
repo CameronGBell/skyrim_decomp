@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; repo unit declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; BSTArray and its Add are the declarations in reconstruction/bscore/BSTArray_3aa130.h, adapted there from the sibling named below.
+// Code origin: original reconstruction from the pinned image listing; BSTArray and its Add come from reconstruction/bscore/BSTArray_3aa130.h, which credits its own source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function153b0e0, a_object, CountedPointer153b0e0, Object153b0e0, unk00, refCount, ptr, g_collecting153b0e0, g_collected153b0e0: GUESS(low) STANDIN
 #pragma once

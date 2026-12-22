@@ -62,12 +62,14 @@ public:
     // Takes one more reference.
     void IncRefCount()
     {
+        // volatile: the interlocked intrinsic takes a volatile pointer
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // atomic reference count increment
     }
 
     // Drops one reference and deletes the object at zero.
     void DecRefCount()
     {
+        // volatile: the interlocked intrinsic takes a volatile pointer
         const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount));  // atomic reference count decrement
         if (count == 0) {
             DeleteThis();

@@ -8,7 +8,7 @@
 
 #include <cstring>
 
-// Append "name=value, " for each entry up to the first without a name; the short separators are literals the match needs.
+// Append each name, its value if it has one, and a separator, up to the first entry without a name.
 void AppendNamedValues(const NamedValue* a_entries, char* a_buffer, std::uint32_t a_bufferSize)
 {
     for (std::uint32_t i = 0; i < kMaxNamedValues; ++i) {
@@ -17,9 +17,9 @@ void AppendNamedValues(const NamedValue* a_entries, char* a_buffer, std::uint32_
         }
         strcat_s(a_buffer, a_bufferSize, a_entries[i].name);
         if (a_entries[i].value && a_entries[i].value[0] != 0) {
-            strcat_s(a_buffer, a_bufferSize, "=");
+            strcat_s(a_buffer, a_bufferSize, gNameValueSeparator);
             strcat_s(a_buffer, a_bufferSize, a_entries[i].value);
         }
-        strcat_s(a_buffer, a_bufferSize, ", ");
+        strcat_s(a_buffer, a_bufferSize, gEntrySeparator);
     }
 }

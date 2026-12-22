@@ -8,11 +8,11 @@
 #include <cstddef>
 #include <cstdint>
 
-extern bool  g_saoEnableSetting;      // value of bSAO_CS_Enable:Display, at 0x20d8a60
-extern bool  g_saoDownscaledSetting;  // value of bSAO_CS_Downscaled:Display, at 0x20d8ac0
-extern float g_saoRadiusSetting;      // value of fSAO_CS_Radius:Display, at 0x20d8a90
-extern float g_saoBiasSetting;        // value of fSAO_CS_Bias:Display, at 0x20d8aa8
-extern float g_saoIntensitySetting;   // value of fSAO_CS_Intensity:Display, at 0x20d8a78
+extern bool  g_saoEnableSetting;      // whether the effect is on, at 0x20d8a60
+extern bool  g_saoDownscaledSetting;  // whether it runs at a reduced size, at 0x20d8ac0
+extern float g_saoRadiusSetting;      // its sampling radius, at 0x20d8a90
+extern float g_saoBiasSetting;        // its depth bias, at 0x20d8aa8
+extern float g_saoIntensitySetting;   // its strength, at 0x20d8a78
 
 extern bool  g_saoDownscaled;  // external: 0x34363ac
 extern float g_saoRadius;      // external: 0x34363a8

@@ -9,6 +9,42 @@
 // Releases both resource sets of the owner.
 void Function1532490(ResourceOwner1532490* a_owner)
 {
-    ReleaseResourceSet1532490(a_owner->unk68);
-    ReleaseResourceSet1532490(a_owner->unk70);
+    if (a_owner->unk68)
+    {
+        if (a_owner->unk68->resource)
+        {
+            if (a_owner->unk68->unk10)
+            {
+                a_owner->unk68->unk10->Release();
+                a_owner->unk68->unk10 = nullptr;
+            }
+            if (a_owner->unk68->unk08)
+            {
+                a_owner->unk68->unk08->Release();
+                a_owner->unk68->unk08 = nullptr;
+            }
+            a_owner->unk68->resource->Release();
+            a_owner->unk68->resource = nullptr;
+        }
+        a_owner->unk68 = nullptr;
+    }
+    if (a_owner->unk70)
+    {
+        if (a_owner->unk70->resource)
+        {
+            if (a_owner->unk70->unk10)
+            {
+                a_owner->unk70->unk10->Release();
+                a_owner->unk70->unk10 = nullptr;
+            }
+            if (a_owner->unk70->unk08)
+            {
+                a_owner->unk70->unk08->Release();
+                a_owner->unk70->unk08 = nullptr;
+            }
+            a_owner->unk70->resource->Release();
+            a_owner->unk70->resource = nullptr;
+        }
+        a_owner->unk70 = nullptr;
+    }
 }

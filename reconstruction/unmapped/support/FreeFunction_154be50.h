@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; repo unit declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function154be50, a_buffer, a_matrix, a_space, ConstantBuffer154be50, buffer, data, D3DXMATRIX, a_out, a_in, unk00, g_currentVertexShader, g_currentPixelShader, kEyePositionSlot, kModelSpace, kEyePositionOffset: GUESS(low) STANDIN
+// Function154be50, a_buffer, a_matrix, a_space, ConstantBuffer154be50, buffer, data, D3DXMATRIX, a_out, a_in, unk00, g_currentVertexShader, g_currentPixelShader, kEyePositionSlot, kModelSpace: GUESS(low) STANDIN
 // VertexShader, PixelShader, constantTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // D3DXVec3TransformCoord: CRASHLOGGER_PDB(59818@2026.10.24); the name of the import thunk
 #pragma once
@@ -46,8 +46,6 @@ extern BSGraphics::PixelShader*  g_currentPixelShader;   // external: 0x20cff50
 constexpr std::uint32_t kEyePositionSlot = 2;
 // The space value that asks for the eye position in model space.
 constexpr std::uint32_t kModelSpace = 1;
-// Offset of the eye position within the accumulator's unnamed bytes.
-constexpr std::size_t kEyePositionOffset = 0x18;
 
 // Writes the eye position constant, either moved into model space or relative to the stored position.
 void Function154be50(ConstantBuffer154be50& a_buffer, const D3DXMATRIX* a_matrix, std::uint32_t a_space);
