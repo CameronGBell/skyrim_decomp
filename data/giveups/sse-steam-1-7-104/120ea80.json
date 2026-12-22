@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120ea80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "default recipe, fabsf",
+        "fast recipe, std::fabs",
+        "early return for zero total",
+        "local x and y",
+        "default recipe, std::fabs",
+        "first body",
+        "fast floating point recipe",
+        "math.h fabsf under default recipe",
+        "local intrinsic absolute value",
+        "fast recipe, ternary minimum"
+      ],
+      "still_differs": "the draft merges two return blocks",
+      "suspected_cause": "the original minimum and absolute value helpers",
+      "best_similarity": 25.14,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
