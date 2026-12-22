@@ -2,6 +2,7 @@
 // Code origin: original; two static holders of the shared smart pointer type
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_preloadParent31ecc18: GUESS(low); CrashLogger names its filler InitGlobalPreloadParent
+// InitGlobalPreloadParent, GiftMenu: CRASHLOGGER_PDB(59818@2026.10.24); cited in comments only
 // g_giftMenuObject3256690: GUESS(low); read by GiftMenu code
 // 0x178d1f0 g_preloadParent31ecc18 (teardown)
 // CI hash: 0x178d1f0 ??__Fg_preloadParent31ecc18@@YAXXZ

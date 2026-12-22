@@ -4,6 +4,4 @@
 // JobList: CRASHLOGGER_PDB(59818@2026.10.24); the class is declared in the header TES_1a9660.h
 #pragma once
 
-#include <memory>
-
 #include "TES_1a9660.h"

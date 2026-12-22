@@ -1,34 +1,34 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; community event-sink declarations copied from BSMusicManager_11b46e0.h).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community event declarations).
 // Code origin: original; the adapter types are declared with the base order the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathManagerPositionPlayerAdapter, PlayerSleepWaitMovementControllerAdapter, PositionPlayerEvent, TESSleepStartEvent, TESSleepStopEvent, TESWaitStartEvent, TESWaitStopEvent: EXE_RTTI
-// BSTEventSink, BSTEventSource, BSEventNotifyControl, kContinue, kStop, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PositionPlayerEvent::EVENT_TYPE, kPre, kPreUpdatePackages, kPostUpdatePackages, kPost, kFinish, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessEvent: GUESS(low); both adapters override the function that BSTEventSink declares
+// PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
 
-struct PositionPlayerEvent;
+#include "../../bscore/BSTEventSink.h"
+
 struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
 
-template <class Event>
-class BSTEventSource;
-
-enum class BSEventNotifyControl : std::uint32_t
+// Tells the listeners which step of placing the player is running.
+struct PositionPlayerEvent
 {
-    kContinue = 0,
-    kStop = 1
-};
+    enum class EVENT_TYPE : std::uint32_t
+    {
+        kPre = 0,
+        kPreUpdatePackages = 1,
+        kPostUpdatePackages = 2,
+        kPost = 3,
+        kFinish = 4
+    };
 
-// One event sink interface: a virtual destructor and one notification entry point.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event* incoming, BSTEventSource<Event>* sender) = 0;
+    EVENT_TYPE type;  // 00
 };
 
 // The path manager adapter: one sink for each event it listens to.
@@ -39,7 +39,7 @@ class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent
                                         public BSTEventSink<TESWaitStopEvent>
 {
 public:
-    BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>* sender) override;
+    BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>* sender) override;  // compared: 0x650a10
     BSEventNotifyControl ProcessEvent(const TESSleepStartEvent* incoming, BSTEventSource<TESSleepStartEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESSleepStopEvent* incoming, BSTEventSource<TESSleepStopEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESWaitStartEvent* incoming, BSTEventSource<TESWaitStartEvent>* sender) override;
@@ -54,6 +54,8 @@ class PlayerSleepWaitMovementControllerAdapter : public BSTEventSink<TESSleepSta
                                                  public BSTEventSink<PositionPlayerEvent>
 {
 public:
+    void SwitchToLoadedSet();  // compared: 0x664190
+
     BSEventNotifyControl ProcessEvent(const TESSleepStartEvent* incoming, BSTEventSource<TESSleepStartEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESSleepStopEvent* incoming, BSTEventSource<TESSleepStopEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESWaitStartEvent* incoming, BSTEventSource<TESWaitStartEvent>* sender) override;

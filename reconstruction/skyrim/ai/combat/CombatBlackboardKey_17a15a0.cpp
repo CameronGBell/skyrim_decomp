@@ -2,6 +2,7 @@
 // Code origin: original; the static objects are declared with the types the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_combatBlackboardKey3254a30, g_combatBlackboardKey3254a50, g_combatBlackboardKey3254a40, g_combatBlackboardKey3254a10, g_combatBlackboardKey3254a60, g_combatBlackboardKey3254a20, g_combatBlackboardKey20b9d48, g_combatBlackboardKey20b9e80, g_combatBlackboardKey20b9ea8, g_combatBlackboardKey20b9ee8, g_combatBlackboardKey20b9ff0: GUESS(low)
+// CombatMagicCasterDisarm, CombatMagicCasterParalyze, CombatMagicCasterRestore, CombatMagicCasterScript, CombatMagicCasterSummon: CRASHLOGGER_PDB(59818@2026.10.24); cited in comments only
 // 0x17a15a0 g_combatBlackboardKey3254a30 (teardown)
 // CI hash: 0x17a15a0 ??__Fg_combatBlackboardKey3254a30@@YAXXZ
 // 0x17a15c0 g_combatBlackboardKey3254a50 (teardown)
