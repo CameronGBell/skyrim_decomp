@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xead950",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a conditional expression for the drive suffix",
+        "an inverted test",
+        "a switch on the third character"
+      ],
+      "still_differs": "the draft merges two return paths",
+      "suspected_cause": "a source shape that keeps the two returns apart",
+      "best_similarity": 85.71,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
