@@ -9,10 +9,10 @@
 #include "FreeFunction_120e1e0.h"
 
 // The turn from one heading to another, the short way round, divided by the time step; zero without a time step.
-float StepAngle120e1e0(float current, float limit, float timeStep)
+float StepAngle120e1e0(float current, float target, float timeStep)
 {
     if (timeStep > 0.0f) {
-        return NormalizeAngle(limit - current) / timeStep;
+        return NormalizeSignedAngle(target - current) / timeStep;
     }
     return 0.0f;
 }

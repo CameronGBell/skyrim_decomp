@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (the executable's RTTI; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x11fe030 BSNavmeshTriangle::Read
 // CI hash: 0x11fe030 ?Read@BSNavmeshTriangle@@QEAAXAEAVBSPathingStreamRead@@@Z
 // Adapted bodies: none

@@ -4,7 +4,7 @@
 // 0x120f140 Function120f140
 // CI hash: 0x120f140 ?Function120f140@@YA_NMMMAEAM0@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the square root, absolute value and comparisons match only under the fast floating-point recipe.
+// Recipe reason: the square root and comparisons match only under the fast floating-point recipe.
 // Adapted bodies: none
 #include "FreeFunction_120f140.h"
 

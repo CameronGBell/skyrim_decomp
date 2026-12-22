@@ -1,19 +1,13 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB type headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SPDX-License-Identifier: CC0-1.0
+// NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function120e560, a_from, a_to, difference, GetElevation, a_direction, horizontal, kPi, kTwoPi: GUESS(low)
 #pragma once
 
-#include <cmath>
+#include "../../generated/crashlogger_pdb/types/NiPoint3.h"
 
-// A point or direction in space.
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include <cmath>
 
 // The angle of a direction above the horizontal plane.
 inline float GetElevation(const NiPoint3& a_direction)

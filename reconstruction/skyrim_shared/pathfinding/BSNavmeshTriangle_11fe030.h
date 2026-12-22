@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (the executable's RTTI; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // BSPathingStreamRead: EXE_RTTI STANDIN; a partial view up to the last slot used here
 // BSNavmeshTriangle::Read, ReadFlags, ReadIndex, Unk_01, Unk_02, Unk_03, Unk_05, a_value, a_stream, i: GUESS(low)
 #pragma once

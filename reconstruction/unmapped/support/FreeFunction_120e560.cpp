@@ -1,6 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB type headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // 0x120e560 Function120e560
 // CI hash: 0x120e560 ?Function120e560@@YAMAEBUNiPoint3@@0@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json

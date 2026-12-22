@@ -4,7 +4,7 @@
 // Obj1230670, RefObject1230670, TryTake, out, value, object, state, ptr, refCount: GUESS(low)
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kStateTaken, kStateReady, kStateEmpty: GUESS(low)
-// Owner: called only from two MovementPathManagerAgentAvoidBox functions (0x122f430, 0x122f8f0); the class of the object itself is unknown.
+// Owner: movement path code; the class of the object itself is unknown.
 #pragma once
 
 #include <cstddef>

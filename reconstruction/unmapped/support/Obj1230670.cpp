@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1230670 Obj1230670::TryTake
 // CI hash: 0x1230670 ?TryTake@Obj1230670@@QEAA_NAEAV1@@Z
-// Adapted bodies: none
+// Adapted bodies: BSTSmartPointer::operator= (in the header) follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT)
 #include "Obj1230670.h"
 
 // Copies a ready value and object into `out` and marks this empty; says whether there was one.

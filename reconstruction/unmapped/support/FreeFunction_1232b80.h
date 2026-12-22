@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiMatrix3, NiTransform, entry, rotate, translate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FreeFunction_1232b80, WriteTransform, WritePoint, GetColumn, BSPathingStreamWrite, Slot01, stream, transform, point, column: GUESS(low)
-// Owner: called three times from one unnamed movement function (0x1231512); no class is known.
+// Owner: movement code; no class is known.
 #pragma once
 
 #include "../../skyrim_shared/pathfinding/BSPathingNode_1203e70.h"

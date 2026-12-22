@@ -12,7 +12,7 @@
 float Function120e280(float angle, float timeStep)
 {
     if (timeStep > 0.0f) {
-        return NormalizeAngle(angle) / timeStep;
+        return NormalizeSignedAngle(angle) / timeStep;
     }
     return 0.0f;
 }
