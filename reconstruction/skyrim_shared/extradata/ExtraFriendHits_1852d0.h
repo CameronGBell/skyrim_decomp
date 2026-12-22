@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; type and member names are adapted from community declarations.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; type and member names are adapted from the CrashLogger PDB and community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraFriendHits: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSExtraData, BSExtraData::next, AITimeStamp, AITimeStamp::timeStamp, ExtraFriendHits::hits: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); reduced to the members the code needs
 // BSTArrayBase, BSTArrayBase::_size, BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24)
-// FriendHitArray, FriendHitArray::erase, BSTArrayStorage, data, capacity, unk0C, ExtraFriendHits::RemoveExpiredHits, gFriendHitTime, gFriendHitLifetime, kFriendHitsMemoryContext: GUESS(low)
+// FriendHitArray, FriendHitArray::erase, BSTArrayStorage, data, capacity, unk0C, ExtraFriendHits::RemoveExpiredHits, g_currentTime324430c, gFriendHitLifetime, kFriendHitsMemoryContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -71,8 +71,8 @@ public:
 };
 static_assert(sizeof(ExtraFriendHits) == 0x28, "ExtraFriendHits size");
 
-// The current time the hits are measured against.
-extern float gFriendHitTime;  // global: 0x324430c
+// The current time that hits and reservations are measured against.
+extern float g_currentTime324430c;  // global: 0x324430c
 
 // How long a hit is remembered.
 extern float gFriendHitLifetime;  // global: 0x209f7e8

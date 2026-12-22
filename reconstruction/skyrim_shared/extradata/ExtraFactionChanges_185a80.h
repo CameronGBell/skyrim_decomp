@@ -55,6 +55,7 @@ class BSTArrayIterator
 {
 public:
     explicit BSTArrayIterator(T* a_element) : element(a_element) {}
+    // User-provided, so a position is not trivially destructible.
     ~BSTArrayIterator() {}
 
     // Returns the element at this position.

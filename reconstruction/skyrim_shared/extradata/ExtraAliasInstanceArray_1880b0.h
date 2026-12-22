@@ -4,6 +4,7 @@
 // ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock, BGSRefAliasInstanceData, BGSRefAliasInstanceData::quest, BGSRefAliasInstanceData::alias, BGSRefAliasInstanceData::instancedPackages, TESQuest, TESPackage, BGSBaseAlias, BGSBaseAlias::aliasName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSRefAliasInstanceData, BGSBaseAlias: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArray::data, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock: CRASHLOGGER_PDB(59818@2026.10.24); the same layout
 // AliasNameString, AliasNameString::c_str, AliasNameString::_data: GUESS(low) STANDIN
 // ExtraAliasInstanceArray::Function1880b0, DebugOutput, DebugOutput::Print, BSTArray::_data, BSTArray::_capacity, BSTArray::_unk0C, BSTArray::_unk14, a_index, a_output, a_first, a_second, a_format, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, g_questAliasFormat, g_packageFormat: GUESS(low)
 // The owner is inferred from the layout this function shares with the other ExtraAliasInstanceArray members. No table refers to it.

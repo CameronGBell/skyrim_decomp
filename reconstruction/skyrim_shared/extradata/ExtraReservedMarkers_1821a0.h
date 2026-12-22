@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraReservedMarkers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); class of the extra data type 0x7E that TESObjectREFR::Function2ff030 asks
 // MarkerUsedData, MarkerUsedData::actorinMarker, markerID, expiration, BSPointerHandle, BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); expiration is read as a float here
-// BSTArrayBase, BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the callee BSTArray::RemoveElements
-// ExtraReservedMarkers::Function1821a0, MarkerUsedArray, data, capacity, unk0C, size, count, RemoveAt, nativeHandle, g_currentTime324430c, markers, lock, vtable, next, a_markerID, a_index, after, moved, reserved, entry: GUESS(low)
+// BSTArrayBase, BSTArrayBase::_size, BSTArrayBase::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the callee BSTArray::RemoveElements
+// ExtraReservedMarkers::Function1821a0, MarkerUsedArray, data, capacity, unk0C, size, RemoveAt, nativeHandle, g_currentTime324430c, markers, lock, vtable, next, a_markerID, a_index, after, moved, reserved, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTArrayBase_86e2a0.h"
 
 // The game time the expiry of a reservation is compared with.
 extern float g_currentTime324430c;
@@ -30,19 +31,11 @@ struct MarkerUsedData
 };
 static_assert(sizeof(MarkerUsedData) == 0xC, "MarkerUsedData size");
 
-// The element count of an array and the shared removal helper.
-struct BSTArrayBase
-{
-    void RemoveElements(void* a_data, std::uint32_t a_first, std::uint32_t a_from, std::uint32_t a_moved, std::uint32_t a_stride);
-
-    std::uint32_t count;  // 00
-};
-
 // The array of reservations.
 struct MarkerUsedArray
 {
     // Returns the number of reservations.
-    std::uint32_t GetSize() const { return size.count; }
+    std::uint32_t GetSize() const { return size._size; }
 
     // Returns the reservation at the given index.
     MarkerUsedData& operator[](std::uint32_t a_index) { return data[a_index]; }
@@ -50,10 +43,10 @@ struct MarkerUsedArray
     // Removes one element by moving the last one into its place.
     void RemoveAt(std::uint32_t a_index)
     {
-        const std::uint32_t after = size.count - a_index - 1;
+        const std::uint32_t after = size._size - a_index - 1;
         const std::uint32_t moved = after < 1 ? after : 1;
-        size.RemoveElements(data, a_index, size.count - moved, moved, sizeof(MarkerUsedData));
-        --size.count;
+        size.RemoveElements(data, a_index, size._size - moved, moved, sizeof(MarkerUsedData));
+        --size._size;
     }
 
     MarkerUsedData* data;      // 00
