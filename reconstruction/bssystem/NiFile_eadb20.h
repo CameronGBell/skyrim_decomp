@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from community headers, CrashLogger and merged units; the pinned image listing).
+// Source exposure: mixed (names from community headers, CrashLogger and merged units; the pinned image listing; FNV and Fallout 3 sibling names).
 // Code origin: stand-in declarations; class names from the community headers, layout from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFile, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
