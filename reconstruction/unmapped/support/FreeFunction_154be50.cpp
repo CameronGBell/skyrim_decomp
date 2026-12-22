@@ -12,7 +12,8 @@
 void Function154be50(ConstantBuffer154be50& a_buffer, const D3DXMATRIX* a_matrix, std::uint32_t a_space)
 {
     float* constant = a_buffer.data + g_currentVertexShader->constantTable[kEyePositionSlot];
-    const NiPoint3* eyePosition = &BSShaderAccumulator::GetCurrentAccumulator()->eyePosition;
+    // the shared declaration holds the position as three floats
+    const NiPoint3* eyePosition = reinterpret_cast<const NiPoint3*>(BSShaderAccumulator::GetCurrentAccumulator()->eyePosition);
 
     NiPoint3* out = reinterpret_cast<NiPoint3*>(constant);  // three floats of the buffer
     if (a_space == kModelSpace)
