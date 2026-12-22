@@ -60,10 +60,12 @@ compared by the ordinary comparator. A generated unit is a candidate, never a pa
 [generator-leaves-selection](../findings/generator-leaves-selection.md) and
 [static-context-resource-lineage](../findings/static-context-resource-lineage.md).
 
-A generator that adds inventory rows writes `data/progress.json` with `json.dumps(indent=2)`, which
-`tools/check.py` refuses. Run `python3 tools/progress_io.py` once afterwards: it rewrites the file in the
-canonical form without changing the data. The generators keep their own writer because accepted family specs
-pin their SHA-256 (#3116). A new generator should call `progress_io.write()`.
+A generator that adds inventory rows reads `data/progress.json` itself and writes it with
+`json.dumps(indent=2)`, which `tools/check.py` refuses. Run `python3 tools/progress_io.py` once afterwards: it
+rewrites the file in the canonical form without changing the data. If the file starts with `"row_format": 3`
+([progress-format.md](progress-format.md)), also run `python3 tools/progress_io.py --form 2` before the generator.
+The generators keep their own reader and writer because accepted family specs pin their SHA-256 (#3116). A new
+generator should call `progress_io.load()` and `progress_io.write()`.
 
 | Generator | Family it emits | Verification | Command | Credit | Findings |
 | --- | --- | --- | --- | --- | --- |

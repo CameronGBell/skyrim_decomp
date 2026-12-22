@@ -1193,14 +1193,14 @@ def _load_uncached(staged=False):
 
 
 def inventory_document(text):
-    """The parsed data/progress.json, refused unless it is in the one canonical form (tools/progress_io.py).
+    """data/progress.json with full rows, refused unless it is canonical in the form it has (tools/progress_io.py).
 
     A tool that writes it with `json.dumps(indent=2)` adds about 6.6 MB, so the next writer would grow the file
     back towards its size cap (#3116); this names the fix instead.
     """
     import progress_io
-    data = json.loads(text)
-    require(text == progress_io.dumps(data),
+    data, canonical = progress_io.document(text)
+    require(canonical,
             'data/progress.json is not in the canonical form; write it with progress_io.write() '
             '(tools/progress_io.py), or rewrite it once with python3 tools/progress_io.py')
     return data

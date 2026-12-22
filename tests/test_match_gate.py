@@ -18,6 +18,7 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
 import check
+import progress_io
 from check import BUILD_ADDED_FLAGS, BUILD_CLEARED_ENV, MATCH_RECORD_SCHEMA, validate, validate_match
 from compare import compare
 from source_digest import tu_digest
@@ -885,7 +886,7 @@ class RecipeFlagTests(unittest.TestCase):
 
 
 def inventory_record_paths(root):
-    return sorted(root / f['report'] for f in json.loads((root / 'data/progress.json').read_text())['functions']
+    return sorted(root / f['report'] for f in progress_io.load(root / 'data/progress.json')['functions']
                   if f.get('report'))
 
 

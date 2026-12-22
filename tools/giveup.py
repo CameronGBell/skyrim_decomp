@@ -35,6 +35,7 @@ import leakgrep  # noqa: E402
 import draft_bundle  # noqa: E402
 from draft_bundle import DRAFT_DIR, DRAFT_FILE  # noqa: E402
 from flow_state import atomic_write  # noqa: E402
+import progress_io  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = 'data/giveups'
@@ -299,7 +300,7 @@ def lines_for(root, rvas, cli='python3 tools/giveup.py'):
 
 
 def matched_keys(blob):
-    return {(row['build_id'], norm_rva(row['rva'])) for row in json.loads(blob)['functions']
+    return {(row['build_id'], norm_rva(row['rva'])) for row in progress_io.loads(blob)['functions']
             if row['status'] == 'matched'}
 
 

@@ -24,6 +24,8 @@ from pathlib import Path
 import re
 import sys
 
+import progress_io
+
 ROOT = Path(__file__).resolve().parents[1]
 COOKBOOK = Path('docs/matching-cookbook.md')
 HITS = Path('docs/cookbook-hits.json')
@@ -117,7 +119,7 @@ def rendered(text, hits):
 
 
 def matched_rvas(root):
-    data = json.loads((Path(root) / PROGRESS).read_text())
+    data = progress_io.load(Path(root) / PROGRESS)
     return {f'0x{fn["rva"]:x}' for fn in data['functions'] if fn.get('status') == 'matched'}
 
 

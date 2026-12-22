@@ -1774,6 +1774,10 @@
       "rva": 22714360,
       "size": null
     },
+    "__C_specific_handler": {
+      "rva": 22714402,
+      "size": null
+    },
     "__imp_FormatMessageA": {
       "rva": 24937088,
       "size": null
@@ -5195,6 +5199,13 @@
         "size_from": null,
         "community_name": "memset",
         "note": "Address Library id 109694, the C runtime memset (meh321 AddressLibraryDatabase 0379cb6 lists it by that name)"
+      },
+      {
+        "name": "__C_specific_handler",
+        "rva": "0x15a9822",
+        "size_from": null,
+        "community_name": null,
+        "note": "structured exception handler the compiler names in the unwind data of a function with __try; RVA the handler the target unwind info of ten functions names in the pinned image, where it is the import thunk of the VCRUNTIME140.dll export of that name"
       },
       {
         "name": "__imp_FormatMessageA",

@@ -10,7 +10,6 @@ tools/accept_function.py rewrites it. The output holds no time stamp, so it chan
 data does.
 """
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -18,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import ROOT, _json_or_none, acceptance_staleness, review_record_path  # noqa: E402
 
 from check_source_digest import source_digest_cache  # noqa: E402
+import progress_io  # noqa: E402
 
 INDEX = 'reconstruction/INDEX.md'
 HEADER = """# Reconstruction index
@@ -78,7 +78,7 @@ def main(argv=None):
     p.add_argument('--check', action='store_true', help='Exit 1 if the index is out of date; write nothing')
     p.add_argument('--root', type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = p.parse_args(argv)
-    data = json.loads((args.root / 'data/progress.json').read_text())
+    data = progress_io.load(args.root / 'data/progress.json')
     path = args.root / INDEX
     if args.check:
         current = path.read_text() if path.is_file() else None

@@ -31,6 +31,7 @@ from rva_headers import claimed_rvas, compact_claims
 from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
+import progress_io
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -269,7 +270,7 @@ def units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
     if not comment_only:
         return set()
     try:
-        inventory = json.loads((Path(trusted) / 'data/progress.json').read_text())
+        inventory = progress_io.load(Path(trusted) / 'data/progress.json')
     except (OSError, ValueError):
         return set()
     matched = {fn['rva'] for fn in inventory.get('functions', []) if fn.get('status') == 'matched'}
@@ -320,7 +321,7 @@ def without_rebound(known, rebound):
 
 def bindings(root):
     """Only public main records provide existing symbol/recipe bindings."""
-    inventory = json.loads((root / 'data/progress.json').read_text())
+    inventory = progress_io.load(root / 'data/progress.json')
     result = {}
     for fn in inventory['functions']:
         if not fn.get('report') or not record_store.is_file(root / fn['report']):
