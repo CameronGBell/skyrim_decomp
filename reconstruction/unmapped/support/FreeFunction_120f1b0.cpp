@@ -16,7 +16,7 @@ namespace
 }
 
 // For a change of speed that ends at the target speed: the time spent covering the last stretch of the given length,
-// and the speed at its start. Fails when the rate is too small or the stretch is longer than the change allows.
+// and the speed at its start. Fails when the rate is too small or the start speed would have no real solution.
 bool Function120f1b0(float a_acceleration, float a_deceleration, float a_fromSpeed, float a_toSpeed, float a_distance,
     float& a_time, float& a_startSpeed)
 {

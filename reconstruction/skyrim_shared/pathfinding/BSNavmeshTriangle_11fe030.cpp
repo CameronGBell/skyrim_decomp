@@ -15,5 +15,5 @@ void BSNavmeshTriangle::Read(BSPathingStreamRead& a_stream)
     for (int i = 0; i < 3; ++i) {
         a_stream.ReadIndex(triangles[i]);
     }
-    a_stream.ReadFlags(flags);
+    a_stream.ReadState(flags);
 }
