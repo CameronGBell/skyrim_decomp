@@ -1,7 +1,8 @@
-// Source exposure: mixed (another repo unit; community headers; the pinned image listing).
-// Code origin: original visitor from the pinned image listing; the array and its Add come from bscore/BSTArray_3aa130.h.
+// Source exposure: mixed (another repo unit; community headers; the Fallout 4 sibling, through that unit; the pinned image listing).
+// Code origin: original visitor from the pinned image listing; the array comes from bscore/BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj53c650, Obj53c650::Function53c650, id, target, Candidate53c650, unk00, unk24, unk38, kFirstListFlag, kSecondListShift, lowFlags, flags, GetId, WantsSecondList, Lists31df408, unk80, unk98, g_lists31df408, kContinueVisit, a_candidate, kNoRoom, Append53c650, a_list: GUESS(low) STANDIN
+// Obj53c650::Function53c650: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); its append steps follow BSTArray::Add
+// Obj53c650, id, target, Candidate53c650, unk00, unk24, unk38, kFirstListFlag, kSecondListShift, lowFlags, flags, GetId, WantsSecondList, Lists31df408, unk80, unk98, g_lists31df408, kContinueVisit, kNoRoom, index, list, a_candidate: GUESS(low) STANDIN
 #pragma once
 
 #include "../../bscore/BSTArray_3aa130.h"
@@ -53,16 +54,6 @@ constexpr std::uint32_t kNoRoom = 0xFFFFFFFF;
 
 // The visitor result that keeps the walk going.
 constexpr std::uint32_t kContinueVisit = 1;
-
-// Appends one object to a list; the same steps as BSTArray::Add, always expanded at the call.
-__forceinline void Append53c650(BSTArray<Candidate53c650*, BSTArrayHeapAllocator>& a_list, Candidate53c650* a_candidate)
-{
-    const std::uint32_t index = a_list.AddUninitialized(
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_list), a_list.QAllocSize(), sizeof(Candidate53c650*));
-    if (index != kNoRoom) {
-        static_cast<Candidate53c650**>(a_list.QBuffer())[index] = a_candidate;
-    }
-}
 
 // Collects the objects that carry one id, optionally only a given one.
 class Obj53c650

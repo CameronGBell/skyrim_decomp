@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; sibling game-code names and body through the shared header bscore/BSTArray_3aa130.h; the pinned image listing).
+// Source exposure: mixed (community headers; the Fallout 4 sibling, names and body through the shared header bscore/BSTArray_3aa130.h; the pinned image listing).
 // Code origin: original declarations for the compared function. The array append declarations are those of bscore/BSTArray_3aa130.h, which credits its own sibling source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
-// Function18fc50, a_array, a_value, index: GUESS(low)
+// Function18fc50: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); shape of BSTArray::Add
+// a_array, a_value, index: GUESS(low)
 // Element18fc50, value: STANDIN GUESS(low); only the element size is known
 #pragma once
 

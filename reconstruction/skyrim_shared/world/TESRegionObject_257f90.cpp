@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; form declarations from the shared community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the zero tests of the shared extent carry no unordered branch, which the default float model adds.
+// Recipe reason: the comparisons with zero need the fast float model, which ignores NaN.
 // 0x257f90 TESRegionObject::Function257f90
 // CI hash: 0x257f90 ?Function257f90@TESRegionObject@@QEBAM_N0@Z
 // Adapted bodies: none

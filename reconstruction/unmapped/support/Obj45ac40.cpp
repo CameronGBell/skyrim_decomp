@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: CC0-1.0
 // 0x45ac40 Obj45ac40::FirstResult
 // CI hash: 0x45ac40 ?FirstResult@Obj45ac40@@QEAAPEAXXZ
 // Adapted bodies: none

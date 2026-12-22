@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: CC0-1.0
 // Obj45ac40, Entry45ac40, Source45ac40, V00, V01, V02, Query, unk00, source, data, size, unk10: GUESS(low)
 // Begin, End, FirstResult: GUESS(low)
 #pragma once
