@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FinishActiveEffectVisitor_5ba820.h"
 
-// Stops the walk at another effect of the same archetype that changes the same actor value.
+// Stops the walk at another effect that has the same archetype and the same value at 0x90.
 BSContainer::ForEachResult FinishActiveEffectVisitor::Accept(ActiveEffect* a_effect)
 {
     BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;

@@ -7,15 +7,15 @@
 // Adapted bodies: none
 #include "FreeFunction_ff6780.h"
 
-// Makes the first segment slot draw the whole shape and marks every other non-empty slot as enabled.
+// Gives the first segment slot the whole shape's triangle count and flags it, then flags every other slot that has triangles.
 void FinalizeSegments(BSSubIndexTriShape* a_shape)
 {
-    a_shape->segmentData[0].drawHead = true;
-    a_shape->segmentData[0].drawCount = a_shape->triangleCount;
+    a_shape->segmentData[0].flags = 1;
+    a_shape->segmentData[0].numTris = a_shape->triangleCount;
     for (std::uint32_t index = 1; index < a_shape->numSegments; ++index) {
-        a_shape->segmentData[index].drawHead = false;
-        if (a_shape->segmentData[index].numPrimitives != 0) {
-            a_shape->segmentData[index].enabled = true;
+        a_shape->segmentData[index].flags = 0;
+        if (a_shape->segmentData[index].unkTriCount != 0) {
+            a_shape->segmentData[index].unkFlags = 1;
         }
     }
     a_shape->unk170 = false;

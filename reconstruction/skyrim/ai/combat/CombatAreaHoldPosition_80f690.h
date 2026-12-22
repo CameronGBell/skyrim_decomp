@@ -2,8 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaHoldPosition, CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject, NiRefObject: EXE_RTTI STANDIN; only what the constructor needs
-// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::refCount, NiRefObject::unk0C, gRefObjectCount, gAreaTimerClock, AreaTimer, AreaTimer::aiTimer, AreaTimer::timer, AreaTimer::Start, AreaPoint, AreaPoint::x, AreaPoint::y, AreaPoint::z, AreaPlace, AreaPlace::position, AreaPlace::space, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::reference, CombatAreaReference::unk54, kRadiusAreaType, kHoldPositionAreaType, kTimerSeconds, a_owner, a_location, a_radius, a_duration: GUESS(low)
+// AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatAreaHoldPosition::CombatAreaHoldPosition: EXE_RTTI; CrashLogger names this address after the base CombatAreaReference, but the object ends up with the CombatAreaHoldPosition vtable
+// NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::refCount, NiRefObject::unk0C, gRefObjectCount, gAITimerClock, AITimer::Start, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::reference, CombatAreaReference::unk54, kRadiusAreaType, kHoldPositionAreaType, kTimerSeconds, a_owner, a_location, a_radius, a_duration: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,17 +17,17 @@ class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 extern volatile long gRefObjectCount;  // volatile: the interlocked intrinsic takes a volatile long pointer; live reference-counted objects
-extern float         gAreaTimerClock;  // the clock an area timer starts from
+extern float         gAITimerClock;  // the clock an area timer starts from
 
-struct AreaTimer
+struct AITimer
 {
     // Starts stopped.
-    AreaTimer() : aiTimer(0.0f), timer(0.0f) {}
+    AITimer() : aiTimer(0.0f), timer(0.0f) {}
 
     // Starts the timer at the current clock for the given time.
     void Start(float a_duration)
     {
-        aiTimer = gAreaTimerClock;
+        aiTimer = gAITimerClock;
         timer = a_duration;
     }
 
@@ -33,7 +35,7 @@ struct AreaTimer
     float timer;    // 04
 };
 
-struct AreaPoint
+struct NiPoint3
 {
     float x;  // 00
     float y;  // 04
@@ -41,12 +43,13 @@ struct AreaPoint
 };
 
 // A position and the space that holds it.
-struct AreaPlace
+struct AreaLocation
 {
-    AreaPoint position;  // 00
-    TESForm*  space;     // 10
+    NiPoint3      position;  // 00
+    std::uint32_t unk0C;     // 0C
+    TESForm*      space;     // 10
 };
-static_assert(sizeof(AreaPlace) == 0x18, "AreaPlace size");
+static_assert(sizeof(AreaLocation) == 0x18, "AreaLocation size");
 
 class NiRefObject
 {
@@ -80,7 +83,7 @@ public:
 
     void*         unk10;     // 10
     TESForm*      areaForm;  // 18
-    AreaTimer     unk20;     // 20
+    AITimer       unk20;     // 20
     std::uint32_t unk28;     // 28
     std::uint8_t  unk2C;     // 2C
     std::uint8_t  unk2D;     // 2D
@@ -93,7 +96,7 @@ class CombatAreaRadius : public CombatArea
 {
 public:
     // Builds an area of the given radius around the location.
-    CombatAreaRadius(void* a_owner, const AreaPlace& a_location, float a_radius) : CombatArea(a_owner)
+    CombatAreaRadius(void* a_owner, const AreaLocation& a_location, float a_radius) : CombatArea(a_owner)
     {
         unk28 = kRadiusAreaType;
         unk2C = 1;
@@ -105,8 +108,8 @@ public:
         radius = a_radius;
     }
 
-    AreaPlace location;  // 30
-    float     radius;    // 48
+    AreaLocation location;  // 30
+    float        radius;    // 48
 };
 static_assert(offsetof(CombatAreaRadius, radius) == 0x48, "CombatAreaRadius::radius offset");
 
@@ -116,20 +119,20 @@ class CombatAreaReference : public CombatAreaRadius
 {
 public:
     // Builds a radius area with no reference and starts its timer.
-    CombatAreaReference(void* a_owner, const AreaPlace& a_location, float a_radius)
+    CombatAreaReference(void* a_owner, const AreaLocation& a_location, float a_radius)
         : CombatAreaRadius(a_owner, a_location, a_radius), reference(0)
     {
         unk20.Start(kTimerSeconds);
     }
 
     std::uint32_t reference;  // 50
-    AreaTimer     unk54;      // 54
+    AITimer     unk54;      // 54
 };
 
 class CombatAreaHoldPosition : public CombatAreaReference
 {
 public:
     // Builds the hold-position area; defined in the .cpp.
-    CombatAreaHoldPosition(void* a_owner, const AreaPlace& a_location, float a_radius);  // compared: 0x80f690
+    CombatAreaHoldPosition(void* a_owner, const AreaLocation& a_location, float a_radius);  // compared: 0x80f690
 };
 static_assert(sizeof(CombatAreaHoldPosition) == 0x60, "CombatAreaHoldPosition size");

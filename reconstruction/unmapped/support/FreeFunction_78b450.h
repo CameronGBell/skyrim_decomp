@@ -26,7 +26,7 @@ extern float         gValue3245514;
 extern bool          gFlag3245518;
 extern bool          gFlag3245519;
 
-// Marks one low-process update as running; its destructor ends it.
+// The object the caller holds while one low-process update runs.
 struct LowActorUpdate78b450
 {
     ~LowActorUpdate78b450();

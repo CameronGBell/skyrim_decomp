@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x80f690 CombatAreaHoldPosition::CombatAreaHoldPosition
-// CI hash: 0x80f690 ??0CombatAreaHoldPosition@@QEAA@PEAXAEBUAreaPlace@@M@Z
+// CI hash: 0x80f690 ??0CombatAreaHoldPosition@@QEAA@PEAXAEBUAreaLocation@@M@Z
 // Adapted bodies: none
 #include "CombatAreaHoldPosition_80f690.h"
 
 // Builds a reference area that marks a position to hold.
-CombatAreaHoldPosition::CombatAreaHoldPosition(void* a_owner, const AreaPlace& a_location, float a_radius)
+CombatAreaHoldPosition::CombatAreaHoldPosition(void* a_owner, const AreaLocation& a_location, float a_radius)
     : CombatAreaReference(a_owner, a_location, a_radius)
 {
     unk28 = kHoldPositionAreaType;
