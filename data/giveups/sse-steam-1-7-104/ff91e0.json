@@ -11,7 +11,7 @@
         "a pointer loop with std::min",
         "the minimum written as an if, both ways round"
       ],
-      "still_differs": "the target compares the array size in memory when taking the minimum; the candidate loads it first",
+      "still_differs": "the draft takes the minimum of two values and not of two references",
       "suspected_cause": "a minimum taken over references",
       "best_similarity": 65.15,
       "similarity_basis": "aligned matching bytes (unverified)",

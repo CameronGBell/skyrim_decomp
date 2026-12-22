@@ -9,7 +9,7 @@
         "a conditional expression and a plain if",
         "two spellings of the array element access"
       ],
-      "still_differs": "the index and base of two array loads are used in the opposite order",
+      "still_differs": "two array elements are addressed in another way",
       "suspected_cause": "the original element accessor of the plane set array",
       "best_similarity": 96.35,
       "similarity_basis": "aligned matching bytes (unverified)",

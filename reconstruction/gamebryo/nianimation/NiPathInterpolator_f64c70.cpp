@@ -17,36 +17,36 @@ bool NiPathInterpolator::IsEqual(NiObject* a_object)
 
     auto* other = static_cast<NiPathInterpolator*>(a_object);
 
-    if ((pathData && !other->pathData) || (!pathData && other->pathData) ||
-        (pathData && !pathData->IsEqual(other->pathData))) {
+    if ((m_spPathData && !other->m_spPathData) || (!m_spPathData && other->m_spPathData) ||
+        (m_spPathData && !m_spPathData->IsEqual(other->m_spPathData))) {
         return false;
     }
 
-    if ((percentData && !other->percentData) || (!percentData && other->percentData) ||
-        (percentData && !percentData->IsEqual(other->percentData))) {
+    if ((m_spPctData && !other->m_spPctData) || (!m_spPctData && other->m_spPctData) ||
+        (m_spPctData && !m_spPctData->IsEqual(other->m_spPctData))) {
         return false;
     }
 
-    if ((partialLengths && !other->partialLengths) || (!partialLengths && other->partialLengths) ||
-        (partialLengths &&
-         std::memcmp(partialLengths, other->partialLengths, GetPathKeyCount() * static_cast<std::uint32_t>(sizeof(float))) != 0)) {
+    if ((m_pfPartialLength && !other->m_pfPartialLength) || (!m_pfPartialLength && other->m_pfPartialLength) ||
+        (m_pfPartialLength &&
+         std::memcmp(m_pfPartialLength, other->m_pfPartialLength, GetPathKeyCount() * static_cast<std::uint32_t>(sizeof(float))) != 0)) {
         return false;
     }
 
-    if (totalLength != other->totalLength) {
+    if (m_fTotalLength != other->m_fTotalLength) {
         return false;
     }
 
     if (GetBit(kCVDataNeedsUpdate) != other->GetBit(kCVDataNeedsUpdate) ||
         GetBit(kCurveTypeOpen) != other->GetBit(kCurveTypeOpen) ||
-        bankDirection != other->bankDirection ||
+        m_eBankDir != other->m_eBankDir ||
         GetBit(kAllowFlip) != other->GetBit(kAllowFlip) ||
         GetBit(kBank) != other->GetBit(kBank) ||
         GetBit(kConstantVelocity) != other->GetBit(kConstantVelocity) ||
         GetBit(kFollow) != other->GetBit(kFollow) ||
-        maxBankAngle != other->maxBankAngle ||
-        smoothing != other->smoothing ||
-        followAxis != other->followAxis ||
+        m_fMaxBankAngle != other->m_fMaxBankAngle ||
+        m_fSmoothing != other->m_fSmoothing ||
+        m_sFollowAxis != other->m_sFollowAxis ||
         GetBit(kFlip) != other->GetBit(kFlip)) {
         return false;
     }

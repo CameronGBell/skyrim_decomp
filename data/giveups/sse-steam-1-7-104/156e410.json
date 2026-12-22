@@ -11,7 +11,7 @@
         "the length set in an if",
         "an early return in the helper"
       ],
-      "still_differs": "the target reads the length at full width into the register that held the empty handle, then adds one at 32 bits",
+      "still_differs": "the draft reads the string length at another width before adding one",
       "suspected_cause": "the original string length accessor",
       "best_similarity": 92.21,
       "similarity_basis": "aligned matching bytes (unverified)",
