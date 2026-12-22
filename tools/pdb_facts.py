@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import local_paths  # noqa: E402
 import pdb_types  # noqa: E402
+import progress_io  # noqa: E402
 import symbol_align  # noqa: E402
 
 # Sizes and SHA-256 values as recorded in docs/authorizations.md (four-group spelling).
@@ -117,7 +118,7 @@ def _loaded(path):
             kept = _LOADED.get(str(path))
             if kept and kept[:2] == (stat.st_size, stat.st_mtime_ns):
                 return kept[2], kept[3]
-            parsed = json.loads(path.read_text())
+            parsed = progress_io.unpack(json.loads(path.read_text()))
             derived = {}
             if path.name == 'progress.json' and isinstance(parsed, dict):
                 rows = parsed.get('functions', [])

@@ -5,8 +5,8 @@
   "normalization_version": "relocation-masked-sha256-v1",
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
-  "normalizer_sha256": "09246595f3dc9a06cc03e201f38c4dd4d5e551fbb1dde6f723263f1cbaabe4f9",
-  "inventory_sha256": "10bf6560d2d5fd0dfd8c8d6aa6e4a014e109cf534f0a4238f70e1bbca1b6ccea",
+  "normalizer_sha256": "6552c9b81d09ab60bf2d4e744023cdb299f3beffb4c9044f8f51b2aa8b5d9975",
+  "inventory_sha256": "5314b64d4546767c2d119ba6c65c55ad7f7cce884eb40488471c052c649ac71b",
   "offered_inventory_sha256": "01166977e72271ab2eca45e6fba0582fd11f891c9a6930b8ee882026dc3bdd1a",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {

@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import digest_v2  # noqa: E402
 import lint_reconstruction as lint  # noqa: E402
 import lint_review_readiness as readiness  # noqa: E402
+import progress_io  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELD = re.compile(r'//\s*[A-Z][A-Za-z ]{2,24}:')
@@ -123,7 +124,7 @@ def keep_line(line):
 
 
 def inventory_names(root):
-    data = json.loads((Path(root) / 'data/progress.json').read_text())
+    data = progress_io.load(Path(root) / 'data/progress.json')
     return {fn['rva']: fn['name'] for fn in data['functions'] if fn.get('name')}
 
 

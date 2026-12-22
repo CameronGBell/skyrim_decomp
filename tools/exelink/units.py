@@ -18,6 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 
 PLAN_SCHEMA = 1
@@ -58,7 +59,7 @@ def make_plan(repo=ROOT, units=None, sample=None, seed=0, shard=None):
     """
     repo = Path(repo)
     target = json.loads((repo / 'builds/target.json').read_text())
-    progress = json.loads((repo / 'data/progress.json').read_text())
+    progress = progress_io.load(repo / 'data/progress.json')
     matched = {f['id'] for f in progress['functions'] if f.get('status') == 'matched'}
     build = repo / 'reports' / target['build_id']
     groups = {}

@@ -190,6 +190,60 @@ class MappingCheckTests(unittest.TestCase):
         self.assertNotEqual(self.repo.rev(), head)
         self.assertEqual(mapping_check.check(self.repo.root, self.repo.base_sha, self.repo.rev(), None, False), ['json'])
 
+    def test_a_mapping_in_a_packed_form_is_judged_like_the_full_one_and_may_not_switch_forms(self):
+        base = dict(self.repo.base, target_build_id=BUILD)
+
+        def commit(doc, form):
+            self.repo.write('data/progress.json', progress_io.dumps(doc, form))
+            self.repo.git('add', '-A')
+            self.repo.commit('step')
+            return self.repo.rev()
+
+        added = dict(base, functions=base['functions'] + [entry(0x3000)])
+        bad = dict(base, functions=base['functions'] + [dict(entry(0x3000), status='matched')])
+        full, packed = commit(base, 1), commit(base, 2)
+        for start, doc, form, expected in ((packed, added, 2, []), (packed, bad, 2, ['status']),
+                                           (packed, added, 1, ['json']), (full, added, 2, ['json'])):
+            with self.subTest(expected=expected, form=form):
+                self.repo.git('checkout', '-q', '-B', 'pr', start)
+                head = commit(doc, form)
+                self.assertEqual(mapping_check.check(self.repo.root, start, head, None, False), expected)
+        # A damaged packed file is a refusal, not a crash.
+        self.repo.git('checkout', '-q', '-B', 'pr', packed)
+        self.repo.write('data/progress.json', '{"row_format": 2, "functions": [{"rva": 1, "name_source": "@0"}]}')
+        self.repo.git('add', '-A')
+        self.repo.commit('damaged')
+        self.assertEqual(mapping_check.check(self.repo.root, packed, self.repo.rev(), None, False), ['json'])
+
+    def test_a_text_main_dropped_since_the_pr_was_cut_is_refused_although_git_merges_it(self):
+        text = 'Community name, not verified: another pinned header.'
+        rows = [entry(0x1000 + 0x100 * i) for i in range(12)] + [entry(0x2000, name_source=text)]
+        rows += [entry(0x3000 + 0x100 * i) for i in range(12)]
+        base = dict(self.repo.base, target_build_id=BUILD, functions=rows)
+
+        def commit(branch, start, functions):
+            self.repo.git('checkout', '-q', '-B', branch, start)
+            self.repo.write('data/progress.json', progress_io.dumps(dict(base, functions=functions), 2))
+            self.repo.git('add', '-A')
+            self.repo.commit(branch)
+            return self.repo.rev()
+
+        start = commit('main', self.repo.base_sha, rows)
+        renamed = [dict(row, name_source=rows[0]['name_source']) if row['rva'] == 0x2000 else row for row in rows]
+        moved = commit('main', start, renamed)
+        lost = commit('pr', start, rows + [entry(0x5000, name_source=text)])
+        self.assertEqual(mapping_check.check(self.repo.root, start, lost, None, False), [])
+        self.assertEqual(mapping_check.check(self.repo.root, start, lost, start, False), [])
+        self.assertEqual(mapping_check.check(self.repo.root, start, lost, moved, False), ['json'])
+        self.repo.git('checkout', '-q', '-B', 'merged', moved)
+        self.repo.git('merge', '-q', '--no-edit', lost)  # no conflict, which is why the check has to see it
+        with self.assertRaisesRegex(ValueError, 'names no entry of name_sources'):
+            progress_io.load(self.repo.root / 'data/progress.json')
+        # A text the PR brings itself, or one main still has, is fine.
+        for source in ('Community name, not verified: a header of its own.', rows[0]['name_source']):
+            head = commit('pr', start, rows + [entry(0x5000, name_source=source)])
+            self.assertEqual(mapping_check.check(self.repo.root, start, head, moved, False), [])
+
     @unittest.skipIf(sys.platform == 'win32', 'the workflow filter is awk, which a Windows host does not have')
     def test_workflow_shape_filter_agrees_with_the_python_shape(self):
         """The awk that picks the lane in both workflows must accept exactly what shape() accepts."""

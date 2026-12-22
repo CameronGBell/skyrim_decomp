@@ -8,6 +8,7 @@ refused even if no header names it, because the record would point at a file tha
 import json
 from pathlib import Path
 
+import progress_io
 from rva_headers import claimed_rvas
 
 
@@ -30,7 +31,7 @@ def problems(root, deleted, read_base, exists, read_file=None):
     def load(path):
         text = read_file(path) if read_file else None
         return text if text is not None else (root / path).read_text()
-    inventory = json.loads(load('data/progress.json'))['functions']
+    inventory = progress_io.loads(load('data/progress.json'))['functions']
     accepted = {}
     for fn in inventory:
         if fn.get('status') != 'matched' or not fn.get('report'):
