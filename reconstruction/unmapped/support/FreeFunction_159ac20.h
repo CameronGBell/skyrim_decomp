@@ -1,12 +1,17 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function159ac20, gSavePrefix, gAutosavePrefix, gQuicksavePrefix, HasPrefix: GUESS(low)
+// Function159ac20, gSavePrefix, gAutosavePrefix, gQuicksavePrefix, HasPrefix, kSavePrefixLength, kAutosavePrefixLength, kQuicksavePrefixLength: GUESS(low)
 // Owner: none established; its callers are near the save file entry code.
 #pragma once
 
 #include <cstddef>
 #include <cstring>
+
+// Lengths of the three prefixes, without the terminator.
+constexpr std::size_t kSavePrefixLength = 4;
+constexpr std::size_t kAutosavePrefixLength = 8;
+constexpr std::size_t kQuicksavePrefixLength = 9;
 
 extern const char gSavePrefix[];
 extern const char gAutosavePrefix[];

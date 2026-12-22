@@ -4,7 +4,7 @@
 // BSInputDeviceManager, BSInputDeviceManager::DestroyInputDevices, BSInputDeviceManager::devices: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIInputDevice, BSIInputDevice::Initialize, BSIInputDevice::Process, BSIInputDevice::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSInputDeviceManager::kDeviceCount, BSInputDeviceManager::unk00: GUESS(low)
-// a_timeDelta: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the name only
+// a_elapsed: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,7 @@ class BSIInputDevice
 public:
     virtual ~BSIInputDevice();                    // 00
     virtual void Initialize() = 0;                // 01
-    virtual void Process(float a_timeDelta) = 0;  // 02
+    virtual void Process(float a_elapsed) = 0;  // 02
     virtual void Release() = 0;                   // 03
 };
 

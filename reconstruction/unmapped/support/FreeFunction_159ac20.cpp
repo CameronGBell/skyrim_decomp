@@ -1,7 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Function159ac20, gSavePrefix, gAutosavePrefix, gQuicksavePrefix, HasPrefix: GUESS(low)
 // 0x159ac20 Function159ac20
 // CI hash: 0x159ac20 ?Function159ac20@@YA_NPEBD@Z
 // Adapted bodies: none
@@ -10,13 +9,13 @@
 // True for any name that is not a numbered save, an autosave or a quicksave.
 bool Function159ac20(const char* a_name)
 {
-    if (HasPrefix(a_name, gSavePrefix, 4)) {
+    if (HasPrefix(a_name, gSavePrefix, kSavePrefixLength)) {
         return false;
     }
-    if (HasPrefix(a_name, gAutosavePrefix, 8)) {
+    if (HasPrefix(a_name, gAutosavePrefix, kAutosavePrefixLength)) {
         return false;
     }
-    if (HasPrefix(a_name, gQuicksavePrefix, 9)) {
+    if (HasPrefix(a_name, gQuicksavePrefix, kQuicksavePrefixLength)) {
         return false;
     }
     return true;

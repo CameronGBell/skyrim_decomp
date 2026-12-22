@@ -4,7 +4,7 @@
 // Win32FileType: EXE_RTTI
 // Win32FileType::Seek, Win32FileType::Reserve, unk000, unk170, size174, unk178, buffer, committedEnd, position, gSeekSet, gSeekCurrent, gSeekEnd, kCommitGranularity, kMemoryCommit, kPageReadWrite: GUESS(low)
 // VirtualAlloc: GUESS(high) STANDIN; public Windows function
-// Owner: Seek is slot 6 of the Win32FileType vtable (run-time type information), and slot 19 is a jump to Reserve.
+// Owner: placed by the run-time type information of Win32FileType.
 #pragma once
 
 #include "Win32FileType_159d8c0.h"

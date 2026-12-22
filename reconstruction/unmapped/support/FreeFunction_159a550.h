@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function159a550, gNamePrefixes, NamePrefixList, NamePrefixList::size, NamePrefixList::operator[], NamePrefixList::data_, NamePrefixList::capacity_, NamePrefixList::unk0C, NamePrefixList::size_: GUESS(low)
 // BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSString::c_str, BSString::length, BSString::data_, BSString::size_, BSString::capacity_: GUESS(low)

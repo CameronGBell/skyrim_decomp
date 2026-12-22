@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing and a merged unit's destructor).
+// Source exposure: mixed (the pinned image listing; the two sibling decompilations).
 // Code origin: constructor original from the pinned image listing; destructor as noted under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // 0xeadb20 NiFile::NiFile
 // CI hash: 0xeadb20 ??0NiFile@@QEAA@PEBDW4OpenMode@0@I@Z
 // 0xeadbf0 NiFile::~NiFile
 // CI hash: 0xeadbf0 ??1NiFile@@UEAA@XZ
-// Adapted bodies: NiFile::~NiFile follows reconstruction/bssystem/NiFile_eae0b0.cpp, itself adapted from
-// momusdigital/fnv_decomp@91e1b6e8 and momusdigital/f3_decomp@f5bac1b5; neither sibling file was opened here
-// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:7
+// NiFile::~NiFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Adapted bodies: NiFile::~NiFile follows momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:10
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:8
 #include "NiFile_eadb20.h"
 #include "../bscore/Unlockeac790.h"

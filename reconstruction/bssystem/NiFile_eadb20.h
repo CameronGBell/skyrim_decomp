@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFile, NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiBinaryStream::NiBinaryStream, NiBinaryStream::~NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiFile::FlushBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiFile::~NiFile: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
+// NiFile::FlushBuffer: CRASHLOGGER_PDB(59818@2026.10.24); the noexcept is inferred from the destructor
+// NiFile::~NiFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiFile::OpenMode, kReadOnly, kWriteOnly, kAppendOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFile::NiFile: GUESS(low)
 // NiFile::buffer, NiFile::file, NiFile::mode, NiFile::good: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
