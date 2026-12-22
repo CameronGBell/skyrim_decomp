@@ -89,7 +89,8 @@ initializer or teardown at that RVA, the bot passes it to
 `target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; at most 256 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
-function. `NOT_A_START` in the tool lists table rows that start inside another function; they are never offered. Claims are read by `tools/rva_headers.py`: the compact
+function. `NOT_A_START` in the tool lists table rows that start inside another function; they are never offered.
+`data/reviewed-boundaries.json` holds sizes measured again where a table is wrong; they win over the table and are always offered. Claims are read by `tools/rva_headers.py`: the compact
 `// 0x<rva> <Name>` lines, `RVA 0x<rva>, <n> bytes` records and `compared at RVA ...` labels, never an address in prose.
 Offer eligibility publishes hash metadata only. The comparison and review requirements in
 [`verification.md`](verification.md) apply to every function. A claim that still has no row is listed in the sticky comment. Install the

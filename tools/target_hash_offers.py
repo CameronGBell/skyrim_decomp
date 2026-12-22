@@ -33,6 +33,7 @@ PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as aband
 # Rows a function table lists that start inside another function. Never offered, so no refill or PR header brings them back.
 NOT_A_START = frozenset({0x3e71c0, 0x15a6f2b, 0x15a6f51, 0x15a6f71, 0x15a6f93})
 MIN_RVA = 0x1000  # nothing below the first section holds a function; keeps sizes in plan files from reading as RVAs
+REVIEWED = 'data/reviewed-boundaries.json'  # boundaries measured again where the function table is wrong; they win over it
 PDB_DIR = 'reconstruction/generated/crashlogger_pdb'  # generated layout headers, label CRASHLOGGER_PDB(59818@version)
 
 
@@ -239,7 +240,7 @@ def select_on_demand(metadata, known, extra, retained=()):
         fn = metadata.get(rva)
         if rva in known:
             refused[rva] = 'already-recorded'
-        elif not fn or rva < MIN_RVA:
+        elif not fn or rva < MIN_RVA or rva in NOT_A_START:
             refused[rva] = 'not-a-function-start'
         elif fn.get('outside_text'):
             refused[rva] = 'outside-text'
@@ -277,6 +278,17 @@ def published_sizes(root):
     return {row['rva']: row.get('size') or 0 for row in rows}
 
 
+def reviewed_boundaries(root):
+    """{rva: size} of the functions whose boundary REVIEWED records."""
+    try:
+        data = json.loads((Path(root) / REVIEWED).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    if data['build_id'] != contrib.target_manifest(root)['build_id']:
+        raise ValueError(f'{REVIEWED} is for another build')
+    return {int(row['rva'], 16): row['size'] for row in data['functions']}
+
+
 def row_extent(rva, fn, published, pdata, resize=()):
     """(size, source) of an offered row; (0, None) when nothing knows the function's extent.
 
@@ -311,6 +323,8 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
     progress=contrib.inventory(root)
     known={f['rva']:f for f in progress['functions']}
     metadata={f['rva']:f for f in map(json.loads,function_table.read_text().splitlines()) if f['rva'] not in NOT_A_START}
+    reviewed=reviewed_boundaries(root)
+    metadata.update((r,dict(rva=r,size=n,kind='ordinary',v2=dict(verdict='caution'))) for r,n in reviewed.items())
     image=PeImage(image_bytes);pdata={a:b-a for a,b,_ in image.runtime_functions()}
     selected=[c for c in claims if not c.get('pull_request') and c.get('build_id')==target['build_id']]
     wanted=set()
@@ -323,7 +337,7 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
     claimed=len(wanted)
     on_demand,refused=select_on_demand(metadata,known,extra,retained_on_demand(root))
     # a claimed row keeps the mark: without it the row, and its hash, would go when the claim lapses
-    on_demand=set(on_demand)-set(classes)
+    on_demand=(set(on_demand)|reviewed.keys()-known.keys())-set(classes)  # a reviewed function is always offered
     wanted|=on_demand
     rows=[];unresolved=[]
     published=published_sizes(root)
@@ -332,7 +346,7 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
         raise ValueError('--resize names no offered function: '+', '.join(hex(r) for r in sorted(set(resize)-offered)))
     for rva in sorted(offered):
         fn=metadata.get(rva)
-        size,source=row_extent(rva,fn,published,pdata,resize)
+        size,source=(reviewed[rva],'reviewed-boundary') if rva in reviewed else row_extent(rva,fn,published,pdata,resize)
         if not size:unresolved.append(rva);continue
         image.read(rva,size,'offered target boundary')
         rows.append(dict(rva=rva,size=size,extent_source=source,**({'class':classes[rva]} if classes.get(rva) else {}),
