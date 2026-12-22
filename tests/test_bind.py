@@ -270,6 +270,64 @@ class BindTests(unittest.TestCase):
         self.assertEqual(loaded(names[0]), 'Demangled::FSynthetic0x')
 
 
+class EarlierDraftBindTests(unittest.TestCase):
+    """What `compare` keeps of the bindings an earlier draft of the same private task left behind."""
+
+    setUp = BindTests.setUp
+    tearDown = BindTests.tearDown
+    write_task = BindTests.write_task
+
+    def compare_drafts(self, person_hint=None, rebind=False):
+        """Bind a shifted first draft, then the right one, the way `compare` does; the second bind's map.
+
+        In the first draft the alignment pairs the counter's name with the base's address, so that
+        address is derived for it. `person_hint` is written over the derived hint between the two,
+        and with `rebind` applied to the first draft at once, as `contrib.py bind` does.
+        """
+        import contrib
+        pack = self.root / 'packs' / 'p' / 'pack.json'
+        refs = json.loads(pack.read_text())['references']
+        pack.write_text(json.dumps({'references': refs + [{'target_rva': fx.LAYOUT[fx.COUNTER], 'community_names': []}]}))
+        public = self.root / 'public-map.json'
+        public.write_text(json.dumps({'schema': 1, 'symbols': {}}))
+        shifted = fx.coff_object(code=b'\x90' + fx.CODE, relocs=[(at + 1, name, kind) for at, name, kind in fx.RELOCS])
+        votes = {fx.COUNTER: {hex(fx.LAYOUT[fx.BASE]): 1}}
+        for number, (blob, pairs) in enumerate([(shifted, votes), (fx.coff_object(), {})], 1):
+            out = self.root / f'run{number}'
+            (out / hex(fx.LAYOUT[fx.FUNCTION])).mkdir(parents=True)
+            (out / 'candidate.obj').write_bytes(blob)
+            (out / hex(fx.LAYOUT[fx.FUNCTION]) / 'align.json').write_text(json.dumps({'reference_pairs': {'references': pairs}}))
+            with mock.patch.object(contrib, 'symbol_map_path', return_value=public), \
+                    mock.patch.object(contrib, 'find_objdump', return_value='unused'):
+                contrib.refresh_symbols(SimpleNamespace(repo=self.root), self.task_dir, 'synthetic-fixture')
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
+            if number == 1:
+                self.assertEqual(bind.load_hints(self.task_dir)[fx.COUNTER], fx.LAYOUT[fx.BASE])
+                if person_hint is not None:
+                    path = self.task_dir / bind.HINTS
+                    path.write_text(json.dumps(dict(json.loads(path.read_text()), **{fx.COUNTER: person_hint})))
+                    if rebind:
+                        contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
+        return json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
+
+    def test_an_address_derived_for_an_earlier_draft_does_not_bind_a_later_one(self):
+        symbols = self.compare_drafts()
+        args = fx.inputs()
+        args['symbol_map']['symbols'] = symbols
+        result = compare(**args)
+        self.assertEqual(result['result'], 'pass', result.get('reason'))
+        self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.COUNTER])
+
+    def test_a_hint_a_person_wrote_over_a_derived_one_is_kept(self):
+        # Wrong on purpose: a person's statement is applied and shown, never replaced.
+        for rebind in (False, True):
+            with self.subTest(rebind=rebind):
+                self.tearDown()
+                self.setUp()
+                symbols = self.compare_drafts(person_hint=hex(fx.LAYOUT[fx.CALLEE]), rebind=rebind)
+                self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.CALLEE])
+
+
 # Listings in the pack format, written by hand for these tests (no tool or game output).
 SCALAR_LISTING = """Function FUN_1 at rva 0x1000
   +0x000  PUSH RBX

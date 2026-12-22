@@ -1587,7 +1587,14 @@ def readiness_symbol_map(ctx, build_id):
 
 
 def refresh_symbols(ctx, tdir, build_id):
-    """symbols.json = the public map plus the entries bind added for this task earlier."""
+    """symbols.json = the public map plus the entries bind added for this task earlier.
+
+    Entries derived from an earlier candidate's alignment are dropped first, when the tool that derives them
+    again is there: the next candidate is bound from its own evidence.
+    """
+    if find_objdump(ctx):
+        import auto_hints
+        auto_hints.forget(tdir)
     public = json.loads(symbol_map_path(ctx.repo, build_id).read_text())
     path = tdir / 'symbols.json'
     try:

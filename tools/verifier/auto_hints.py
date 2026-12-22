@@ -30,8 +30,8 @@ lies inside the image's TLS template.
 
 Nothing here decides a match. A wrong hint makes the comparator report a relocation difference and
 the next attempt starts from the same alignment; the hints file stays private under the task
-directory. The file records which names were derived (`_derived` note) so a later reader can tell
-them from hints a person wrote.
+directory. The file records which names were derived (`_derived` note) and their
+values (`_derived_values`), so a later reader can tell them from hints a person wrote or changed.
 """
 import json
 from pathlib import Path
@@ -44,6 +44,7 @@ import bind  # noqa: E402
 import literal_content  # noqa: E402
 
 DERIVED_NOTE = '_derived'
+DERIVED_VALUES = '_derived_values'
 
 
 def read_pairs(fdir):
@@ -218,8 +219,55 @@ def write(task_dir, added):
         before = {n for n in str(raw.get(DERIVED_NOTE) or '').split(', ') if n}
         raw.update(fresh)
         raw[DERIVED_NOTE] = ', '.join(sorted(before | set(fresh)))
+        values = raw.get(DERIVED_VALUES)
+        raw[DERIVED_VALUES] = dict(values if isinstance(values, dict) else {}, **fresh)
         path.write_text(json.dumps(raw, indent=1) + '\n')
     return fresh
+
+
+def forget(task_dir):
+    """Drop what was derived for an earlier candidate: its hints and the private map entries that hold them.
+
+    A derived hint is a reading of one candidate's alignment. Kept, it would override the evidence of the
+    next candidate, because bind takes a hint before a position. A hint that no longer holds the derived value
+    was changed by a person: it stays and is no longer listed as derived. A hint line a person deleted takes the
+    map entry it left behind with it. A name listed without its value (a file from before values were kept)
+    cannot be told from an edited one, so it stays as it is. Returns the names dropped.
+    """
+    task_dir = Path(task_dir)
+    path, map_path = task_dir / bind.HINTS, task_dir / 'symbols.json'
+    try:
+        raw, smap = json.loads(path.read_text()), json.loads(map_path.read_text())
+    except (OSError, ValueError):
+        return []
+    symbols = smap.get('symbols') if isinstance(smap, dict) else None
+    if not isinstance(raw, dict) or not isinstance(symbols, dict):
+        return []
+    names = [n for n in str(raw.pop(DERIVED_NOTE, None) or '').split(', ') if n]
+    values = raw.pop(DERIVED_VALUES, None)
+    values = values if isinstance(values, dict) else {}
+    dropped, unknown = [], []
+    for name in names:
+        value = values.get(name)
+        if value is None:
+            unknown.append(name)
+            continue
+        if raw.get(name, value) != value:
+            continue
+        raw.pop(name, None)
+        rvas, offsets = bind.split_hints({name: value})
+        entry = symbols.get(name)
+        if isinstance(entry, dict) and rvas.get(name, offsets.get(name)) == entry.get('rva', entry.get('tls_offset')):
+            del symbols[name]
+        dropped.append(name)
+    if unknown:
+        raw[DERIVED_NOTE] = ', '.join(unknown)
+    # The map first: stopped in between, the next call still finds the names listed and finishes.
+    if dropped:
+        map_path.write_text(json.dumps(smap, indent=2) + '\n')
+    if names:
+        path.write_text(json.dumps(raw, indent=1) + '\n')
+    return dropped
 
 
 def describe(added, skipped, notes=()):
