@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "AIProcess_6fefa0.h"
 
-// True when no head track other than the script one is active and the head track timer has run out.
+// True when none of the head tracks above the default one is active, the script one aside, and the head track timer has run out.
 bool AIProcess::Function6fefa0() const
 {
     bool result = false;

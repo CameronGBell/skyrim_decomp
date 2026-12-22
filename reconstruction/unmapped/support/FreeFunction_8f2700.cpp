@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis.
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x8f2700 Callee8f2700

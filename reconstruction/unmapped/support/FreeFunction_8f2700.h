@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis.
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Callee8f2700, a_type, kType24, kType25, gFloat20a2db8, gFloat20a2dd0: GUESS(low); the function name is the one reconstruction/unmapped/support/Obj847100.h declares

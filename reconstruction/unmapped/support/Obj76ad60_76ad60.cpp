@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis.
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x76ad60 Obj76ad60::Function76ad60
@@ -10,7 +10,7 @@
 
 constexpr float kHalfPi = 1.5707964f;
 
-// The weight left in the fade, from zero to one; marks the fade done once its end has passed.
+// The weight of the fade, which rises from zero to one; marks the fade done once its end has passed.
 float Obj76ad60::Function76ad60()
 {
     if (unk1C) {

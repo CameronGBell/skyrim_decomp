@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: binary-analysis.
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Obj76ad60, Obj76ad60::Function76ad60, Obj76ad60::unk00, Obj76ad60::unk14, Obj76ad60::unk18, Obj76ad60::unk1C, gUint3275610, kHalfPi: GUESS(low) STANDIN; the owner is not identified, only the reads and writes the function makes

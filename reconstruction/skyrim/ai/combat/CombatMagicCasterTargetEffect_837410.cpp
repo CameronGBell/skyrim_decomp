@@ -12,7 +12,7 @@
 constexpr std::uint32_t kResult4 = 4;
 constexpr std::uint32_t kResult5 = 5;
 
-// Picks an answer from the item's value: one for zero or at least the tuning value, the other between.
+// Picks an answer from the item's value: one for zero or at least the tuning value, the other for every other value.
 std::uint32_t CombatMagicCasterTargetEffect::Function837410() const
 {
     const float value = inventoryItem->unk38;

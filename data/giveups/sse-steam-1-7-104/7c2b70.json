@@ -6,7 +6,7 @@
     {
       "category": "control-flow",
       "tried": [
-        "destructor detaches node from parent, resets smart pointer; constructor and destructor inlined into range loop",
+        "constructor and destructor of the element inlined into a range loop",
         "pointer walking loops, two words grouped in a struct, point members copied component by component",
         "destructor declared able to throw",
         "pointer cleared by assigning an empty temporary; point members initialised from component lists",

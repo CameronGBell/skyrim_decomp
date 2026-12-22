@@ -9,7 +9,7 @@
         "plain first draft from the listing",
         "reshaped branches and loops after reading the candidate listing",
         "pointer locals for the append slot, inline element helpers, other case and branch order",
-        "inline helper for the package test, array lookup member, getter in one branch, pointer loop over the records"
+        "a round over several functions, logged together: inline helpers, one getter per branch, a pointer loop"
       ],
       "still_differs": "one byte longer; the package pointer moves to its call register later in the original",
       "suspected_cause": "an inline wrapper on the package or process class",

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; another repository unit; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorMagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMagicCaster::Unk_00 to ActorMagicCaster::Unk_17, ActorMagicCaster::Function18, Obj6bbc70, Obj6bbc70::Visit, Obj6bbc70::unk00, Obj6bbc70::actor, Obj6bbc70::sources, Obj6bbc70::unk18, Obj6bbc70::collect, a_castingSource, a_argument: GUESS(low)
 #pragma once
 

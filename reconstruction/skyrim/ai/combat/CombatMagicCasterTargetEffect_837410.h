@@ -17,7 +17,7 @@ struct CombatInventoryItemMagic
     float unk38;               // 38
 };
 
-// Slot 5 of the class's virtual table is the compared function.
+// The compared function is slot 5 of the class's virtual table; this partial view declares it as a plain method.
 class CombatMagicCasterTargetEffect
 {
 public:

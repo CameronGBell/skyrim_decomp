@@ -11,7 +11,7 @@
 // The shared allocator interface needs a body for its destructor here.
 inline ResearchLayouts::IAllocatorFunctor::~IAllocatorFunctor() {}
 
-// Drops expired places and says whether none of the others is near the given one.
+// Goes through the places, dropping expired ones, and stops with false at the first that is near the given one.
 bool Obj8567a0::Function8567a0(const BGSWorldLocation& a_location)
 {
     for (std::uint32_t i = 0; i < entries.size.size; ++i) {
