@@ -78,6 +78,11 @@ class OnDemandSelectionTests(unittest.TestCase):
         self.assertTrue(set(retained) <= set(got))
         self.assertEqual(len(got), 50)
 
+    def test_a_pr_header_cannot_bring_back_a_false_start(self):
+        rva = max(offers.NOT_A_START)
+        table = {rva: dict(rva=rva, kind='ordinary', size=6, v2={'verdict': 'supported'})}
+        self.assertEqual(offers.select_on_demand(table, {}, [rva]), ([], {rva: 'not-a-function-start'}))
+
     def test_a_published_size_stays_unless_the_run_names_the_function(self):
         published, pdata = {0x2000: 81, 0x2100: 40, 0x2200: 50}, {0x2300: 60, 0x2100: 99}
         extent = lambda rva, size=0, resize=(): offers.row_extent(rva, {'size': size} if size else None, published, pdata, resize)
@@ -97,7 +102,7 @@ class OnDemandSelectionTests(unittest.TestCase):
         select = lambda metadata, known, extra, kept: (set(kept) & set(metadata), {})
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.multiple(offers.contrib, candidates=mock.Mock(return_value=[]),
-                                    inventory=mock.Mock(return_value={'functions': []}),
+                                    inventory=mock.Mock(return_value={'functions': [{'rva': 0x2300}]}),
                                     target_manifest=mock.Mock(return_value=dict(build_id='b', image_sha256=offers.hashes.digest(b'x')))), \
                 mock.patch.multiple(offers, PeImage=mock.Mock(return_value=mock.Mock(runtime_functions=lambda: [])),
                                     plan_window=mock.Mock(return_value=({}, [], 0)), select_on_demand=select,
@@ -105,8 +110,14 @@ class OnDemandSelectionTests(unittest.TestCase):
                                     retained_on_demand=mock.Mock(return_value={0x2000, false_start})):
             path = Path(tmp) / 'table.jsonl'
             path.write_text('\n'.join(map(json.dumps, table)), encoding='utf-8')
+            (Path(tmp) / 'data').mkdir()
+            (Path(tmp) / offers.REVIEWED).write_text(json.dumps(
+                {'build_id': 'b', 'functions': [{'rva': '0x2200', 'size': 9}, {'rva': '0x2100', 'size': 12}, {'rva': '0x2300', 'size': 7}]}), encoding='utf-8')
             rows = offers.collect(tmp, b'x', path, [claim])[0]['functions']
-            self.assertEqual([(r['rva'], r.get('on_demand')) for r in rows], [(0x2000, True), (0x2100, None)])
+            # A reviewed boundary is offered although the table does not have the function, and its size wins over the
+            # table's. One that has been recorded (0x2300) is not offered again.
+            self.assertEqual(rows.pop(), dict(rva=0x2200, size=9, extent_source='reviewed-boundary', on_demand=True))
+            self.assertEqual([(r['rva'], r['size'], r.get('on_demand')) for r in rows], [(0x2000, 20, True), (0x2100, 12, True)])
             with self.assertRaisesRegex(ValueError, 'no offered function: 0x9000'):
                 offers.collect(tmp, b'x', path, [claim], resize=[0x9000])
 
