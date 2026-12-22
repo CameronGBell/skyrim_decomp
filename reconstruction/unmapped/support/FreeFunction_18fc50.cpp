@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the Fallout 4 sibling, names and body through the shared header bscore/BSTArray_3aa130.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header. The array append declarations are those of bscore/BSTArray_3aa130.h, which credits its own sibling source.
+// Code origin: adapted from the sibling BSTArray::Add body and checked against the pinned image listing; names as labelled in the header. The array append declarations are those of bscore/BSTArray_3aa130.h, which credits its own sibling source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through bscore/BSTArray_3aa130)
 // 0x18fc50 Function18fc50

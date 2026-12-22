@@ -1,6 +1,6 @@
 // CI hash: 0x4d1540 ?Function4d1540@@YAIAEAV?$BSTArray@UElement4d1540@@VBSScrapArrayAllocator@@@@AEBUHead4d1540@@AEBVRefPointer4d1540@@@Z
 // Source exposure: mixed (the pinned image listing; the engine array declarations from another repository unit; the Fallout 4 sibling, through that unit).
-// Code origin: original reconstruction from the pinned image listing; the append shape follows BSTArray::Add in bscore/BSTArray_3aa130.
+// Code origin: adapted from the sibling BSTArray::Add body and checked against the pinned image listing; the append shape follows BSTArray::Add in bscore/BSTArray_3aa130.
 // SPDX-License-Identifier: CC0-1.0
 // Function4d1540: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); shape of BSTArray::Add
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through bscore/BSTArray_3aa130)

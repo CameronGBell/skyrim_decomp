@@ -19,7 +19,7 @@ BGSStoryEvent& BGSStoryEvent::operator=(const BGSStoryEvent& a_other)
     return *this;
 }
 
-// Builds a copy: the members are initialised first, then assigned like any other copy.
+// Builds a copy: the id and index are initialised first, then everything is assigned like any other copy.
 BGSStoryEvent::BGSStoryEvent(const BGSStoryEvent& a_other) :
     id(a_other.id),
     index(a_other.index)
