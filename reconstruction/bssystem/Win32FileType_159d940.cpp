@@ -17,7 +17,7 @@ bool Win32FileType::Reserve(std::size_t a_size)
     if (end > committedEnd) {
         const std::size_t growth = (end - committedEnd + kCommitGranularity - 1) & ~(kCommitGranularity - 1);
         committed = VirtualAlloc(committedEnd, growth, kMemoryCommit, kPageReadWrite) != nullptr;
-        committedEnd += growth;
+        committedEnd += growth;  // also moves when the commit failed; the result reports the failure
     }
     size174 = static_cast<std::uint32_t>(a_size);
     return committed;

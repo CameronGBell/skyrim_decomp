@@ -23,6 +23,7 @@ bool Function159f570()
             manager->Release();
         }
     } catch (...) {
+        // Being offline and being unable to ask are reported the same way.
     }
     return connected;
 }

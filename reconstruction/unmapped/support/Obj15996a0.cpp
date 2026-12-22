@@ -13,7 +13,7 @@ namespace
 }
 
 // Records a change of the on/off state, reports it to the registered callback, and runs the
-// slot 0x13 virtual while the state is on.
+// slot 0x13 virtual when the state has just been switched on.
 void Obj15996a0::Function15996a0(bool a_enabled)
 {
     if (a_enabled == enabled) {

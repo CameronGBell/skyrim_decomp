@@ -20,6 +20,7 @@ void BSWin32SystemUtility::OnGamepadTextInputDismissed(GamepadTextInputDismissed
         return;
     }
     char text[kTextCapacity];
+    // The length Steam reports is passed on as is; it is not checked against the buffer.
     const std::uint32_t length = steamUtils->GetEnteredGamepadTextLength();
     if (steamUtils->GetEnteredGamepadTextInput(text, length) && virtualKeyboardDone) {
         virtualKeyboardDone(virtualKeyboardUserParam, text);

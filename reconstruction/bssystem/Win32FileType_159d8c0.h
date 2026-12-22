@@ -23,7 +23,7 @@ constexpr unsigned long kPageReadWrite = 4;
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     void* a_address, std::size_t a_size, unsigned long a_type, unsigned long a_protect);
 
-// The in-memory file of the Win32 save data utility.
+// A file held in a memory buffer that grows as it is written.
 class Win32FileType
 {
 public:

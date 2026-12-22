@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_159ac20.h"
 
-// True for any name that is not a numbered save, an autosave or a quicksave.
+// True for any name that starts with none of the three save, autosave and quicksave prefixes.
 bool Function159ac20(const char* a_name)
 {
     if (HasPrefix(a_name, gSavePrefix, kSavePrefixLength)) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the two sibling decompilations).
+// Source exposure: mixed (community declarations; the two sibling decompilations; the pinned image listing).
 // Code origin: constructor original from the pinned image listing; destructor as noted under Adapted bodies.
 // SPDX-License-Identifier: CC0-1.0
 // 0xeadb20 NiFile::NiFile

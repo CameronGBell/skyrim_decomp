@@ -11,7 +11,7 @@
 constexpr std::int32_t kLanguageCodeCount = 21;
 constexpr std::int32_t kUnknownLanguage = kLanguageCodeCount - 1;
 
-// Short language codes such as "en" and "fr".
+// The short language codes the game supports.
 extern const char* const gLanguageCodes[kLanguageCodeCount];
 
 // Returns the table index of a language code.

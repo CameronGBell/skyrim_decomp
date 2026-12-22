@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Function159ac20, gSavePrefix, gAutosavePrefix, gQuicksavePrefix, HasPrefix, kSavePrefixLength, kAutosavePrefixLength, kQuicksavePrefixLength: GUESS(low)
-// Owner: none established; its callers are near the save file entry code.
+// Owner: none established.
 #pragma once
 
 #include <cstddef>
