@@ -8,6 +8,7 @@ import re
 import urllib.request
 
 from build_leaderboard import handle, standings
+import progress_io
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = 'data/contributor-strikes.json'
@@ -108,7 +109,7 @@ def main(argv=None):
         (ROOT / LEDGER).write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
     result = standing(data, author)
     progress = ROOT / 'data/progress.json'
-    result['verified_matches'] = next((row['functions'] for row in standings(ROOT, json.loads(progress.read_text()))
+    result['verified_matches'] = next((row['functions'] for row in standings(ROOT, progress_io.load(progress))
                                        if row['contributor'] == '@' + result['handle']), 0) if progress.exists() else 0
     if args.apply_label and result['label']:
         # pull_request_target job reads only the trusted default-branch ledger; it never

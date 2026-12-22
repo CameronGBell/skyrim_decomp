@@ -15,6 +15,7 @@ import giveup
 import leakgrep
 import lint_reconstruction
 import prereview
+import progress_io
 import unit_paths
 from source_digest import include_closure, _repo_file
 from digest_v2 import tu_digest
@@ -322,7 +323,7 @@ def _accepted_records(root):
     path = root / 'data/progress.json'
     if not path.is_file():
         return
-    functions = sorted((fn for fn in json.loads(path.read_text())['functions']
+    functions = sorted((fn for fn in progress_io.load(path)['functions']
                         if fn.get('status') == 'matched' and fn.get('report')), key=lambda fn: fn['rva'])
     from sparse_checkouts import reports
     for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):

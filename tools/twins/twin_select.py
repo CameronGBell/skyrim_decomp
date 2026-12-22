@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
+import progress_io
 import twin_shapes as shapes
 import twin_unit as U
 
@@ -16,7 +17,7 @@ INDEX_ROW = re.compile(r'^\| `([^`]+)` \| `?([^|`]*?)`? \((\w+)\) \| `[^`]+` / `
 
 
 def load_progress(root):
-    data = json.loads((Path(root) / 'data/progress.json').read_text())
+    data = progress_io.load(Path(root) / 'data/progress.json')
     return {f['rva']: f for f in data['functions']}
 
 

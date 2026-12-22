@@ -68,6 +68,8 @@ import re
 import sys
 from pathlib import Path
 
+import progress_io
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = 'reconstruction'
 # Machine-generated declarations (reconstruction/generated/crashlogger_pdb/README.md) are not reconstructed units.
@@ -713,7 +715,7 @@ def unit_status(units):
 def totals(root, status):
     """Counts for `matched` inventory entries: bytes matched, matched under the rules, and of those
     the ones with no open naming finding (R7)."""
-    progress = json.loads((Path(root) / 'data/progress.json').read_text(encoding='utf-8'))
+    progress = progress_io.load(Path(root) / 'data/progress.json')
     by_rva = {}
     for functions in status.values():
         by_rva.update(functions)

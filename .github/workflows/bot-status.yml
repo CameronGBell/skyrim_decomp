@@ -1,0 +1,25 @@
+name: PR bot status
+# Says on the board issue which PR bots went quiet or stayed behind (tools/bot_status.py).
+# It runs here because a stopped bot cannot report itself.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: bot-status
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - run: python3 tools/bot_status.py check --post

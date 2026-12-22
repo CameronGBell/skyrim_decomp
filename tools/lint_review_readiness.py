@@ -13,6 +13,7 @@ import re
 
 import record_store
 import lint_reconstruction as existing
+import progress_io
 
 
 def origin_statement_problems(name, text):
@@ -100,7 +101,7 @@ def main(argv=None):
     names = list(args.files)
     try:
         if args.functions:
-            data = json.loads((args.root / 'data/progress.json').read_text())
+            data = progress_io.load(args.root / 'data/progress.json')
             wanted = set(args.functions)
             selected = []
             by_name = {}

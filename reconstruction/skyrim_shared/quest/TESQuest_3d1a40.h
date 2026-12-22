@@ -5,11 +5,12 @@
 // TESQuest: EXE_RTTI
 // TESQuest::formEditorID, TESQuest::SetFormEditorID, BSStringT, BSStringT::_data, BSStringT::_size, BSStringT::_capacity, BSStringT::c_str, BSStringT::EMPTY: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSStringT is reduced to the members used here
 // TESQuest::SetFormEditorID: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESQuest::unk20, BSStringT::unk0C, BSStringT::AssignText: GUESS(low)
+// TESQuest::unk20, BSStringT::unk0C, BSStringT::AssignText, BSStringT::EqualsNoCase: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <string.h>
 
 #include "../forms/TESForm.h"
 
@@ -20,6 +21,20 @@ public:
     static const char EMPTY[1];
 
     const char* c_str() const { return _data ? _data : EMPTY; }
+
+    // Reports whether the stored text equals the given text ignoring case; a null text equals an unset string.
+    bool EqualsNoCase(const char* a_text) const
+    {
+        const char* current = c_str();
+        if (a_text) {
+            if (_stricmp(current, a_text) == 0) {
+                return true;
+            }
+        } else if (!_data) {
+            return true;
+        }
+        return false;
+    }
 
     // Copies the text in; callee at 0x10d710.
     bool AssignText(const char* a_text, std::uint32_t a_length = 0);

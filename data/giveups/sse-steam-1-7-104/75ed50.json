@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x75ed50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the fast float recipe (best of the 10 standard settings) and the 19.00 compiler",
+        "a member by member point copy, plain sinf and cosf, a temporary forward vector, row order matrix fill",
+        "inline helpers for the cell checks, the world space getter, singletons, accessors and statement groups",
+        "the cell parameter as pointer, const reference and local copy; named interior flags",
+        "loop forms, counter type, declaration place, names and copies of the settle loop counter",
+        "every exit test spelling; nesting, inverting or flattening each cell check",
+        "point and matrix helper shapes with and without user constructors and destructors",
+        "declaration order and constness of locals and globals; named call results",
+        "a one member class around the counter, the flying flag or a 3D pointer (overshoots)"
+      ],
+      "still_differs": "only the two callee saved registers that hold the incoming cell and the settle loop group (counter, flying flag, exterior position, a 3D pointer, the player) are swapped; size, control flow, calls, frame and store order agree",
+      "suspected_cause": "an exact use count tie between the cell and the loop counter in register allocation: one extra counter use or one fewer cell use flips it, a paired use does not; no inlined refcount release here (rule 29 does not apply); needs the permuter",
+      "best_similarity": 98.27,
+      "similarity_basis": "similar bytes from align.py for the best draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/75ed50.cpp"
+      }
+    }
+  ]
+}

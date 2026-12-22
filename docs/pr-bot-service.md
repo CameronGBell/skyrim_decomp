@@ -146,6 +146,25 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+### Status board
+
+Every running bot keeps one comment on [the board issue](https://github.com/Mudcrab-Team/skyrim_decomp/issues/3534)
+with the revision it runs, the one it approved last, what it is doing about updates and why the last update failed.
+It posts when something changes and at least every 15 minutes. Give each bot a name with `SR_BOT_NAME` in
+`[extra_env]` (letters, digits, `-` and `_`); without one it is `bot-` plus a random ID kept in
+`.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
+
+An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
+failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
+or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision
+or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
+bare `--poll`), answers that it cannot, and keeps running.
+
+The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
+host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
+that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
+days. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
 edit and the last log line.

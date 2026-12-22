@@ -12,6 +12,7 @@ import re
 import subprocess
 import record_store
 from digest_v2 import run_revision
+import progress_io
 from validation_reads import read_bytes, read_text
 
 ID = re.compile(r'[a-z0-9][a-z0-9-]*\Z')
@@ -46,7 +47,7 @@ def read(root, name):
     if name.startswith('reports/') and not record_store.is_file(Path(root) / name):
         from sparse_checkouts import ensure
         ensure(root, [name])
-    return json.loads(read_text(Path(root) / name), object_pairs_hook=unique_fields)
+    return progress_io.unpack(json.loads(read_text(Path(root) / name), object_pairs_hook=unique_fields))
 
 
 def write(root, name, value):
@@ -263,7 +264,7 @@ def committed(root, path, value, ref='HEAD'):
 
 def no_prior_acceptance(root, population, ref, members):
     for rev in git(root, 'log', '--format=%H', ref, '--', 'data/progress.json').splitlines():
-        data = json.loads(git(root, 'show', f'{rev}:data/progress.json'))
+        data = progress_io.loads(git(root, 'show', f'{rev}:data/progress.json'))
         for fn in data['functions']:
             if fn['id'] in population and fn['status'] == 'matched':
                 record = json.loads(git(root, 'show', f'{rev}:{fn["report"]}'))

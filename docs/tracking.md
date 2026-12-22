@@ -3,7 +3,8 @@
 The public report is generated from `data/progress.json` at each push to `main` and manual
 workflow dispatch. It needs no accounts, trackers, backend, third-party fonts or external APIs.
 It links to GitHub issues for discussion. Edit the JSON and submit a reviewed commit to change
-the displayed state; GitHub issue edits alone do not change it.
+the displayed state; GitHub issue edits alone do not change it. Tools read and write the file through
+`tools/progress_io.py` only; [progress-format.md](progress-format.md) describes its forms.
 
 ```sh
 python3 tools/check.py

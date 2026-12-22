@@ -1,0 +1,32 @@
+// Source exposure: binary-analysis
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// 0xe9f5f0 Functione9f5f0
+// Adapted bodies: none
+// Functione9f5f0, SlotTarget_e9f5f0, SlotEntry_e9f5f0, TableOwner_e9f5f0, target_00, width_00, height_04, entries_58, vfn_00, vfn_01, vfn_02: GUESS(low) STANDIN
+#pragma once
+
+#include <cstdint>
+
+struct SlotTarget_e9f5f0
+{
+    virtual void vfn_00();
+    virtual void vfn_01();
+    virtual void vfn_02(std::uint32_t a_width, std::uint32_t a_height, std::uint32_t a_mode, std::uint32_t a_flags, std::uint32_t a_depth);
+};
+
+struct SlotEntry_e9f5f0
+{
+    SlotTarget_e9f5f0* target_00;
+    std::uint8_t unk_08[0x20];
+};
+
+struct TableOwner_e9f5f0
+{
+    std::uint32_t width_00;
+    std::uint32_t height_04;
+    std::uint8_t unk_08[0x50];
+    SlotEntry_e9f5f0 entries_58[1];
+};
+
+void Functione9f5f0(TableOwner_e9f5f0* a_owner, std::uint32_t a_index);

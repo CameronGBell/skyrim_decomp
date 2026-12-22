@@ -16,6 +16,7 @@ import sys
 import time
 import tempfile
 
+import progress_io
 import record_store
 import agent_advice
 import repo_slug
@@ -260,7 +261,7 @@ def git_json(root, ref='HEAD'):
         raise ValueError(f'git timed out reading tracked inventory at {ref}') from exc
     if p.returncode:
         raise ValueError(f'cannot read tracked inventory at {ref}')
-    return json.loads(p.stdout)
+    return progress_io.loads(p.stdout)
 
 
 def activity(api, repo, raw):
@@ -522,7 +523,7 @@ def planned_family(root, path):
         return set()
     found = members(doc)
     import family_review as fr
-    inventory = load_json(Path(root) / 'data/progress.json')
+    inventory = progress_io.unpack(load_json(Path(root) / 'data/progress.json'))
     for fn in inventory.get('functions', []):
         if not fn.get('report') or fn['build_id'] != doc.get('binding', {}).get('build_id'):
             continue

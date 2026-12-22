@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf19770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the member initialised constructor",
+        "a static helper",
+        "typed array pointers",
+        "a delegating constructor and a cast",
+        "compiler setting variants (fast float, security checks, 19.00, no exception handling)"
+      ],
+      "still_differs": "calls, branches, exception data and the funclet agree; the callee saved registers are rotated: the target keeps this, the third and fourth arguments and the count in other registers than ours",
+      "suspected_cause": "register allocation for the constructor arguments; same wall as the records for 0xf19870 and 0xf19a60; compilers 19.11 to 19.15 were not available",
+      "best_similarity": 83.06,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/f19770.cpp"
+      }
+    }
+  ]
+}
