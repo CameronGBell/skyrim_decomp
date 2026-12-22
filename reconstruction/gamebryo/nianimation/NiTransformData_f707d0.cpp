@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf707d0 NiTransformData::SaveBinary
+// CI hash: 0xf707d0 ?SaveBinary@NiTransformData@@UEAAXAEAVNiStream@@@Z
 // Adapted bodies: none
 #include "NiTransformData_f707d0.h"
 

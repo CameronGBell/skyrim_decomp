@@ -5,8 +5,8 @@
 // CI hash: 0x2d6430 ?assign_value@?$NiTMapBase@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@@QEAAXPEAU?$NiTMapItem@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@Z
 // Adapted bodies: none
 // Origin note: NiPointer follows reconstruction/gamebryo/nimain/NiTMapBase_NiTPointerAllocator_uint64__char__NiPointer_NiSequence___f7e360.h; it and BSPointerHandle resemble the sources below, not opened while drafting.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadermanager.cpp:2760
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/bsshadermanager.cpp:2805
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadermanager.cpp:2760 (CC0-1.0; not opened while drafting)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp:2805 (CC0-1.0; not opened while drafting)
 // Also resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT), not opened while drafting.
 #include "NiTMapBase_2d6430.h"
 

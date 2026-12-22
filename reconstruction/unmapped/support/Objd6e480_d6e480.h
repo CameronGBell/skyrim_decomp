@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Objd6e480, Objd6e480::Functiond6e480: STANDIN GUESS(low)
 // Listenerd6e480, Listenerd6e480::Unk_00, Listenerd6e480::Unk_01, Linksd6e480, Noded6e480, Objd6e480::GetEndLinks, unk00, unk10, next: STANDIN GUESS(low)
-// Owner: unidentified, so the stand-in is named after its address. The CrashLogger PDB names this address
-// BSEffectShaderProperty::CreateClone, but the body clones nothing and returns nothing: it calls every node of a list.
+// BSEffectShaderProperty::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24); the recorded name, not used: the body clones nothing, it calls every node of a list
+// Owner: unidentified, so the stand-in is named after its address.
 #pragma once
 
 #include <cstddef>

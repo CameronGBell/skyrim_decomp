@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; declarations follow the labelled names
+// Code origin: original reconstruction from the pinned image listing, except the vector helpers named under Adapted bodies; declarations follow the labelled names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionPlane, BSOcclusionShape, UpdateCorners, NiPoint3, NiPoint2, NiMatrix3, translation, rotation, visibilityState, updateFacesOrVertices, size, corners: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiMatrix3::GetColumn, frustumPlanes, unk00, unk50: GUESS(low)

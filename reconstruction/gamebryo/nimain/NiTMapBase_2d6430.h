@@ -45,14 +45,16 @@ template <class T>
 class NiPointer
 {
 public:
+    // Shares the object and takes a reference to it.
     NiPointer(const NiPointer& other) :
         object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->_refCount));  // take a counted reference atomically
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->_refCount));  // volatile: counted atomically, shared between threads
         }
     }
 
+    // Drops the reference it holds.
     ~NiPointer()
     {
         if (object) {
@@ -60,13 +62,14 @@ public:
         }
     }
 
+    // Takes a reference to the other object, then drops the old one.
     NiPointer& operator=(const NiPointer& other)
     {
         if (object != other.object) {
             T* const previous = object;
             T* const incoming = other.object;
             if (incoming) {
-                _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->_refCount));  // take a counted reference atomically
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->_refCount));  // volatile: counted atomically, shared between threads
             }
             object = incoming;
             if (previous) {
@@ -82,7 +85,7 @@ private:
     // Drops one counted reference atomically; the last one deletes the object.
     static inline void Release(T* target)
     {
-        // Drop one counted reference atomically.
+        // volatile: the count is shared between threads and changed only through the interlocked intrinsics
         if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&target->_refCount), -1) == 1) {
             target->DeleteThis();
         }

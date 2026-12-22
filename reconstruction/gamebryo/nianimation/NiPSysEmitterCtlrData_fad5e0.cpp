@@ -12,7 +12,6 @@
 constexpr std::uint32_t BirthRateContent = 0;
 constexpr std::uint32_t ActiveContent = 5;
 
-// Saves the birth rate keys and then the active state keys.
 // Saves the base object, the birth-rate keys, then the emitter-active keys.
 void NiPSysEmitterCtlrData::SaveBinary(NiStream& a_stream)
 {

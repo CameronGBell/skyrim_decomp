@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf64c70 NiPathInterpolator::IsEqual
+// CI hash: 0xf64c70 ?IsEqual@NiPathInterpolator@@UEAA_NPEAVNiObject@@@Z
 #include "NiPathInterpolator_f64c70.h"
 
 // Returns true if a_object is a path interpolator with equal keys, cached lengths and settings.
