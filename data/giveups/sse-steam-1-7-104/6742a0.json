@@ -18,6 +18,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a speed pair with a zeroing constructor in an array of five",
+        "default member initialisers",
+        "clearing in the pair constructor",
+        "a clearing loop in the outer constructor",
+        "an index loop assigning a default pair: higher score but larger than the target"
+      ],
+      "still_differs": "only the clearing of the max-speeds block and the saved registers differ; the target keeps a loop, the candidate unrolls it",
+      "suspected_cause": "how the original constructor clears the block",
+      "best_similarity": 74.43,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6742a0.cpp"
+      }
     }
   ]
 }

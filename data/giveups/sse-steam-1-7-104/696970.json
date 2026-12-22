@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x696970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early-return chain with extern float scale",
+        "nested null checks with inline world-scale position conversion helper",
+        "single boolean result variable with literal scale constant (matched size and branch layout)"
+      ],
+      "still_differs": "shrink-wrapped saved general register uses the second home slot instead of the first, and the scaled position height uses a different scratch floating-point register",
+      "suspected_cause": "inlined helper or local value reserving the first home slot and shifting floating-point scratch register numbering",
+      "best_similarity": 83.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gemini-4-neon-high",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

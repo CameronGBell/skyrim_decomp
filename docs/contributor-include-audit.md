@@ -2,7 +2,8 @@
 
 Audit baseline: `b6665865b997d767fbb6dfb8e288055289d6eabe` (2026-11-16).
 
-The contributor deterministic screen also applies to existing headers in the compile closure.
+The contributor deterministic screen also applies to existing headers in the compile closure, except
+that a header the change does not touch has no size or line-style finding, include spelling included.
 Use a same-directory include such as `"NiNode.h"`, or a path relative to the
 `reconstruction/` include root such as `"forms/TESForm.h"`. Parent-directory spelling is
 rejected even when it resolves inside the repository. Standard headers must belong to

@@ -17,7 +17,7 @@
 // Function727e10, Function727e30, Function727e50, Function727e70, Function727e90: GUESS(low)
 // Function727ee0, Function727f00, Function727f20, Function727f40, Function727f60: GUESS(low)
 // Function7284e0, Function728500, Function728520, Function728540, Function728560: GUESS(low)
-// Function728580: GUESS(low)
+// Function728580, Function7272c0, BGSBodyPartData: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -48,6 +48,7 @@ class BSFaceGenNiNode;
 class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+class BGSBodyPartData;
 namespace MagicSystem
 {
     enum class WardState;
@@ -175,4 +176,5 @@ public:
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData);
 };

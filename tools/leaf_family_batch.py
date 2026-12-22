@@ -72,7 +72,7 @@ def write_unit(root, family, build_id, header, source, symbols, functions, *, ar
 
 
 def compare_members(ctx, root, manifest, image, tasks, build):
-    import compare_runtime
+    import compare_signed
     import literal_content
     import unit_build
     import verify_function
@@ -90,7 +90,7 @@ def compare_members(ctx, root, manifest, image, tasks, build):
         spec = dict(task, image_sha256=manifest['image_sha256'])
         for fn in task['functions']:
             request = unit_build.make_task(spec, fn, built['digest'], built['recipe_sha256'])
-            report = verify_function.check_report(literal_content.gate_report(compare_runtime.compare(
+            report = verify_function.check_report(literal_content.gate_report(compare_signed.select(request, obj).compare(
                 request, manifest, recipe, record, obj, image, symbols), request, obj, image, symbols))
             counts[report['result']] += 1
             (directory / f'{fn["rva"]:x}.json').write_text(json.dumps(report, indent=2) + '\n')

@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "24-byte record, inline operator==, several spellings"
+      ],
+      "still_differs": "the running result is kept in another register",
+      "suspected_cause": "the shape of the element comparison",
+      "best_similarity": 35.38,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "24-byte record, inline operator==, several spellings",
         "flag loop with select"
       ],

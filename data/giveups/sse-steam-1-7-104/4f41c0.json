@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4f41c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a struct for the pointer and the number after it, which breaks the offsets",
+        "a handle class with a constructor",
+        "an untyped pointer member"
+      ],
+      "still_differs": "the candidate keeps a second zero in a register and is two bytes longer",
+      "suspected_cause": "types of the members that start at zero",
+      "best_similarity": 93.75,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

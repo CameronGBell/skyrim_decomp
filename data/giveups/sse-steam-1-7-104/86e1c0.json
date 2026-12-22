@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x86e1c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an index helper with a conditional result",
+        "a break inside the loop",
+        "a while loop",
+        "a signed index"
+      ],
+      "still_differs": "the candidate splits the search index into two counters and saves one register fewer",
+      "suspected_cause": "the original array find function",
+      "best_similarity": 64.25,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

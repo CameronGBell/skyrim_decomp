@@ -252,6 +252,8 @@ class UnitTests(unittest.TestCase):
         self.assertNotIn('engine', spec)
         report['comparator'] = {'version': '0.6.1-runtime'}
         self.assertEqual(units.function_spec(rec)['engine'], 'runtime')
+        report['comparator'] = {'version': '0.6.2-signed-addr32nb'}
+        self.assertEqual(units.function_spec(rec)['engine'], 'signed')
         rec['runs'][1]['report'] = dict(report, candidate={'code_section_sha256': 'd' * 64})
         self.assertNotIn('record_code_section_sha256', units.function_spec(rec))
         report['function']['internal_identity'] = {'entry_offset': 0}

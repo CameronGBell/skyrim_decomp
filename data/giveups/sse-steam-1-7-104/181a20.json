@@ -9,6 +9,25 @@
         "body assignments, bool bitfields",
         "initialiser list",
         "byte parameters",
+        "explicit clear of flag0 first"
+      ],
+      "still_differs": "one store and one flag update are in another order",
+      "suspected_cause": "how the flag bitfield is declared",
+      "best_similarity": 83.33,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "body assignments, bool bitfields",
+        "initialiser list",
+        "byte parameters",
         "explicit clear of flag0 first",
         "find loop reads through the array; search shape; padding member",
         "cached count; data pointer read first; or-assign flag",

@@ -1,4 +1,4 @@
-"""Parent-hop includes and the changed-files-only scope of line-style findings; synthetic sources."""
+"""Parent-hop includes and the changed-files-only scope of line-style and size findings; synthetic sources."""
 from pathlib import Path
 import sys
 import tempfile
@@ -10,6 +10,8 @@ import contrib_screen
 import contrib_validation
 
 HEADER = '#pragma once\nstruct Widget\n{\n    int count;\n};\n'
+ESCAPE = "inline void Clear(char* text)\n{\n    text[0] = '\\0';\n}\n"
+LARGE = ('// ' + 'x' * 96 + '\n') * 700  # over the byte cap, under the line-count and line-length caps
 
 
 def write(root, name, text):
@@ -68,6 +70,41 @@ class Hops(unittest.TestCase):
             self.make(root, '__asm__("nop");\n')
             problems = contrib_validation.source_problems(root, ['reconstruction/a/Widget.h'], 'build')
             self.assertTrue(any('assembly-or-pragma-operator' in p for p in problems), problems)
+
+    def problems(self, dependent_line, *changed, unit_line=''):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make(root, dependent_line)
+            unit = root / 'reconstruction/a/Widget.cpp'
+            unit.write_text(unit.read_text() + unit_line)
+            return style(contrib_validation.source_problems(
+                root, ['reconstruction/a/' + name for name in changed], 'build'))
+
+    def test_an_escape_in_an_unchanged_header_does_not_fail_the_unit_that_includes_it(self):
+        self.assertEqual(self.problems(ESCAPE, 'Widget.cpp'), [])
+        found = self.problems(ESCAPE, 'Dep.h')
+        self.assertTrue(any('Dep.h' in p and 'path-or-encoded-escape' in p for p in found), found)
+
+    def test_an_unresolved_angle_include_fails_only_the_change_that_writes_it(self):
+        unresolved = '#include <windows.h>\n'
+        self.assertEqual(self.problems(unresolved, 'Widget.cpp'), [])
+        found = self.problems(unresolved, 'Dep.h', 'Widget.cpp')
+        self.assertTrue(any('include-outside-roots' in p for p in found), found)
+        # Findings of the unchanged header that are left out must not hide the one of the changed unit.
+        for name, dependent_line in (('plain', ''), ('escape', ESCAPE), ('large', LARGE)):
+            with self.subTest(name):
+                found = self.problems(dependent_line, 'Widget.cpp', unit_line=unresolved)
+                self.assertTrue(any('Widget.cpp' in p and 'include-outside-roots' in p for p in found), found)
+
+    def test_the_size_cap_applies_only_to_a_file_the_change_touches(self):
+        self.assertGreater(len(LARGE), contrib_screen.MAX_BYTES)
+        self.assertEqual(self.problems(LARGE, 'Widget.cpp'), [])
+        found = self.problems(LARGE, 'Dep.h')
+        self.assertTrue(any('Dep.h' in p and 'file-size-cap' in p for p in found), found)
+
+    def test_an_unchanged_large_header_still_gets_the_other_checks(self):
+        found = self.problems(LARGE + '__asm__("nop");\n', 'Widget.cpp')
+        self.assertTrue(any('Dep.h' in p and 'assembly-or-pragma-operator' in p for p in found), found)
 
     def test_unchanged_companion_without_code_origin_and_paired_header_match_prereview(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned listing and labelled declarations.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -9,11 +9,18 @@
 // 0xffc810 BSProceduralLightningController::LoadBinary
 // 0xffe540 BSProceduralLightningController::InterpolatorIsCorrectType
 // 0xffc920 BSProceduralLightningController::RegisterStreamables
-// 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
-// SPDX-License-Identifier: CC0-1.0
+// 0xffd8f0 BSProceduralLightningController::CreatePoseInterpolator
+// CI hash: 0xffd8f0 ?CreatePoseInterpolator@BSProceduralLightningController@@UEAAPEAVNiInterpolator@@G@Z
+// CI hash: 0xffd900 ?SynchronizePoseInterpolator@BSProceduralLightningController@@UEAAXPEAVNiInterpolator@@G@Z
+// CI hash: 0xffd9e0 ?GuaranteeTimeRange@BSProceduralLightningController@@UEAAXMM@Z
+// 0xffdb70 BSProceduralLightningController::Functionffdb70
+// CI hash: 0xffdb70 ?Functionffdb70@BSProceduralLightningController@@QEAAXM@Z
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// 0xffe000 LightningDataffe000::LightningDataffe000
+// CI hash: 0xffe000 ??0LightningDataffe000@@QEAA@XZ
+// Reconstructed from the pinned image listing.
 #include "BSProceduralLightningController.h"
 
 // RVA 0xffd880, 12 bytes.
@@ -51,7 +58,7 @@ void BSProceduralLightningController::LoadBinary(NiStream& a_stream)
     for (std::size_t i = 9; i != 0; --i) {
         StreamReadSlot(a_stream);
     }
-    ReadStreamSubA(subA, a_stream);
+    ReadStreamSubA(&subA, a_stream);
     ReadStreamSubB(subB, a_stream);
     StreamReadSlot(a_stream);
 }
@@ -114,4 +121,40 @@ void BSProceduralLightningController::SendGeomEvent()
 {
     BSProceduralGeomEvent event{geometry};
     geometryEvents.SendEvent(event);
+}
+
+// Set up empty lightning data with the default start point and room for 32 points.
+LightningDataffe000::LightningDataffe000()
+    : unk00()
+    , unk08(0)
+    , unk10(0)
+    , unk18(0)
+    , unk20(0)
+    , unk28(0)
+    , unk2C(g_lightningX)
+    , unk30(g_lightningY)
+    , unk34(g_lightningZ)
+    , unk38(0)
+    , points(32)
+{
+}
+
+// Functionffdb70: GUESS(low); evaluates interpolators 2 to 4 at a_time into the three 16-bit values of subA
+void BSProceduralLightningController::Functionffdb70(float a_time)
+{
+    if (interpolators[2]) {
+        float value = 0.0f;
+        interpolators[2]->Update5(a_time, nullptr, value);
+        subA.unk00 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
+    }
+    if (interpolators[3]) {
+        float value = 0.0f;
+        interpolators[3]->Update5(a_time, nullptr, value);
+        subA.unk02 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
+    }
+    if (interpolators[4]) {
+        float value = 0.0f;
+        interpolators[4]->Update5(a_time, nullptr, value);
+        subA.unk04 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
+    }
 }

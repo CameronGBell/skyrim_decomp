@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4da620",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "nested null tests",
+        "a helper that compares the two spaces",
+        "a result variable",
+        "early returns"
+      ],
+      "still_differs": "the draft merges its early exits",
+      "suspected_cause": "where the original function splits its early exits",
+      "best_similarity": 74.53,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x1404390 Function1404390
+// CI hash: 0x1404390 ?Function1404390@@YAPEAUElem1404390@@PEAUSmallVec1404390@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1404390.h"
 
@@ -10,7 +11,8 @@ Elem1404390* Function1404390(SmallVec1404390* a_self)
 {
     const std::size_t count = a_self->unk18;
     Elem1404390* data = a_self->unk00;
-    if (data != a_self->unk08) {
+    if (data != a_self->unk08)
+    {
         return data + count - 1;
     }
     return a_self->unk20 + count - 1;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and pinned image).
+// Source exposure: mixed (community headers and pinned image; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: existing unit plus original reconstruction of format and rate helpers.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Adapted bodies: none
@@ -7,6 +7,9 @@
 // 0xcdc240 BSXAudio2DataSrc::Functioncdc240
 // 0xcdc280 BSXAudio2DataSrc::MillisecondsToSamples
 // 0xcdc2b0 BSXAudio2DataSrc::Functioncdc2b0
+// 0xcdc0f0 BSXAudio2DataSrc::Functioncdc0f0
+// CI hash: 0xcdc0f0 ?Functioncdc0f0@BSXAudio2DataSrc@@QEBAXPEAI0@Z
+// Cookbook: 0xcdc0f0 16
 #include "BSXAudio2DataSrc.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
@@ -56,5 +59,43 @@ void BSXAudio2DataSrc::Functioncdc2b0(std::uint32_t* a_samples) const
     }
     if (align > 1u) {
         *a_samples &= ~(align - 1u);
+    }
+}
+
+// Return the start and end sample of the play region for the source's format.
+void BSXAudio2DataSrc::Functioncdc0f0(std::uint32_t* a_outStart, std::uint32_t* a_outEnd) const
+{
+    switch (formatTag) {
+    case 0x0001:
+        if (TestBitcdc0f0(flags78, 2)) {
+            *a_outStart = field70;
+            *a_outEnd = field74;
+            return;
+        }
+        *a_outStart = 0u;
+        {
+            std::uint32_t end = 0u;
+            switch (formatTag) {
+            case 0x0001:
+                end = field64 / blockAlign;
+                break;
+            case 0x0161:
+                end = (packetSizes[field6C - 1] << 3) / (bitsPerSample * channels);
+                break;
+            case 0x0166:
+                end = field38;
+                break;
+            default:
+                break;
+            }
+            *a_outEnd = end;
+        }
+        return;
+    case 0x0166:
+        *a_outStart = field48;
+        *a_outEnd = field4C + field48;
+        return;
+    default:
+        return;
     }
 }

@@ -20,6 +20,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a life state getter called again in every comparison of one or-chain per branch",
+        "one inline predicate per life state",
+        "the state word returned by value",
+        "plain integer bitfield compared directly"
+      ],
+      "still_differs": "the target isolates the life state again before every comparison; the compiler does it once and merges two of the tests",
+      "suspected_cause": "an accessor shape that keeps the comparisons separate, not found",
+      "best_similarity": 15.52,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

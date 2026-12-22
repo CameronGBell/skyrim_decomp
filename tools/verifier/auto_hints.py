@@ -45,6 +45,7 @@ import literal_content  # noqa: E402
 
 DERIVED_NOTE = '_derived'
 DERIVED_VALUES = '_derived_values'
+BOUND_NOTE = '_bound'  # in a private symbols.json: name -> value of each reference `bind` bound there
 
 
 def read_pairs(fdir):
@@ -225,6 +226,32 @@ def write(task_dir, added):
     return fresh
 
 
+def note_bound(task_dir, report):
+    """List in the private map the references `bind` bound, so that `forget` can drop them.
+
+    An address read by position from a misaligned candidate is an ordinary map entry once written, and it
+    overrides the evidence of every later candidate (#3649). The note is kept in the map, beside the entries,
+    so it holds when the hints file is replaced.
+    """
+    fresh = {row['symbol']: row['rva'] if 'rva' in row else f'tls:{row["tls_offset"]}' for row in report['references']}
+    if not fresh:
+        return
+    path = Path(task_dir) / 'symbols.json'
+    smap = json.loads(path.read_text())
+    smap[BOUND_NOTE] = dict(smap.get(BOUND_NOTE) or {}, **fresh)
+    path.write_text(json.dumps(smap, indent=2) + '\n')
+
+
+def drop_entry(symbols, name, value):
+    """Delete the map entry of `name` if it still holds `value` (as a hint is written); True when it did."""
+    rvas, offsets = bind.split_hints({name: value})
+    entry = symbols.get(name)
+    if isinstance(entry, dict) and rvas.get(name, offsets.get(name)) == entry.get('rva', entry.get('tls_offset')):
+        del symbols[name]
+        return True
+    return False
+
+
 def forget(task_dir):
     """Drop what was derived for an earlier candidate: its hints and the private map entries that hold them.
 
@@ -232,12 +259,14 @@ def forget(task_dir):
     next candidate, because bind takes a hint before a position. A hint that no longer holds the derived value
     was changed by a person: it stays and is no longer listed as derived. A hint line a person deleted takes the
     map entry it left behind with it. A name listed without its value (a file from before values were kept)
-    cannot be told from an edited one, so it stays as it is. Returns the names dropped.
+    cannot be told from an edited one, so it stays as it is. The references `note_bound` listed go too: bind
+    finds them again, from the next candidate or from a person's hint. Returns the names dropped.
     """
     task_dir = Path(task_dir)
     path, map_path = task_dir / bind.HINTS, task_dir / 'symbols.json'
     try:
-        raw, smap = json.loads(path.read_text()), json.loads(map_path.read_text())
+        smap = json.loads(map_path.read_text())
+        raw = json.loads(path.read_text()) if path.is_file() else {}
     except (OSError, ValueError):
         return []
     symbols = smap.get('symbols') if isinstance(smap, dict) else None
@@ -255,15 +284,14 @@ def forget(task_dir):
         if raw.get(name, value) != value:
             continue
         raw.pop(name, None)
-        rvas, offsets = bind.split_hints({name: value})
-        entry = symbols.get(name)
-        if isinstance(entry, dict) and rvas.get(name, offsets.get(name)) == entry.get('rva', entry.get('tls_offset')):
-            del symbols[name]
+        drop_entry(symbols, name, value)
         dropped.append(name)
+    bound = smap.pop(BOUND_NOTE, None) or {}
+    dropped += [name for name, value in bound.items() if drop_entry(symbols, name, value) and name not in dropped]
     if unknown:
         raw[DERIVED_NOTE] = ', '.join(unknown)
     # The map first: stopped in between, the next call still finds the names listed and finishes.
-    if dropped:
+    if dropped or bound:
         map_path.write_text(json.dumps(smap, indent=2) + '\n')
     if names:
         path.write_text(json.dumps(raw, indent=1) + '\n')
