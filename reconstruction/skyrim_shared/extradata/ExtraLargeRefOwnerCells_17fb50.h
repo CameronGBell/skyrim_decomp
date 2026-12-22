@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraLargeRefOwnerCells, TESForm: EXE_RTTI
 // ownerCells, BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OwnerCellCount, OwnerCellCount::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the callee BSTArray::RemoveElements
-// ExtraLargeRefOwnerCells::RemoveCell17fb50, OwnerCellArray, Find, Data, data, OwnerCellStorage, capacity, unk0C, size, count, BSSpinLockGuard, lock, g_ownerCellLock219e580, vtable, next, a_data, a_first, a_from, a_moved, a_cell, index, after, moved, i, total: GUESS(low)
+// RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the PDB places it on BSTArray
+// OwnerCellCount, OwnerCellArray, OwnerCellStorage: STANDIN GUESS(low); partial views of the engine array
+// ExtraLargeRefOwnerCells::RemoveCell17fb50, Find, Data, data, capacity, unk0C, size, count, BSSpinLockGuard, lock, g_ownerCellLock219e580, vtable, next, a_data, a_first, a_from, a_moved, a_cell, index, after, moved, i, total: GUESS(low)
 #pragma once
 
 #include <cstddef>

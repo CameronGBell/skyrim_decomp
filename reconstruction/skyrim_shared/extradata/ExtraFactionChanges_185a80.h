@@ -55,7 +55,8 @@ class BSTArrayIterator
 {
 public:
     explicit BSTArrayIterator(T* a_element) : element(a_element) {}
-    // User-provided, so a position is not trivially destructible.
+    // User-provided, as in the engine array iterators of the matched units bsshader/ShadowSceneNode_1539b10.h and
+    // bsscript/Script_3463b0.h: the engine's iterator has a destructor of its own.
     ~BSTArrayIterator() {}
 
     // Returns the element at this position.
