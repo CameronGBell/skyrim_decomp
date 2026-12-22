@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj4e97f0, Obj4e97f0::Insert, Obj4e97f0::unk00, Obj4e97f0::unk08, kBucketCount4e97f0, kLastBucket4e97f0, a_item: GUESS(low)
 // Node4e97f0, Node4e5d80, Node4ebfb0, GetEnd, unk00, unk04, unk08, prevLink, next: STANDIN GUESS(low); three node types whose owners are not known, only the fields the insert touches
-// The owner has no name in any database; the three functions are one insert into 20 buckets ordered by the sum of the first two floats of a node.
+// The owner is not identified. The three functions are one insert into 20 buckets ordered by the sum of the first two floats of a node.
 #pragma once
 
 #include <cstddef>

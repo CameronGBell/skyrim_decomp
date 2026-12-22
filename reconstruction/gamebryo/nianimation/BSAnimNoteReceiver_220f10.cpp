@@ -6,6 +6,7 @@
 // Adapted bodies: BSAnimNoteReceiver::~BSAnimNoteReceiver from reconstruction/gamebryo/nianimation/BSAnimNoteReceiver_221470.cpp (this repository, CC0-1.0)
 #include "BSAnimNoteReceiver_220f10.h"
 
+// The unit for 0x221470 defines the same destructor only so that the compiler emits its deleting form.
 // Deletes all remaining note entries before the array and the base are destroyed.
 BSAnimNoteReceiver::~BSAnimNoteReceiver()
 {

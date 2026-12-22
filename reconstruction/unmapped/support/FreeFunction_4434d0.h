@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers, through PlayerCharacter_75c0a0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the actor value types come from PlayerCharacter_75c0a0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function4434d0, a_stat, a_value, kZeroDefaultBit, kOneDefaultBit, kHundredDefaultBit: GUESS(low)

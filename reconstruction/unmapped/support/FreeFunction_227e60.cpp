@@ -16,5 +16,6 @@ void Function227e60()
     {
         changes = extraList->GetInventoryChanges();
     }
+    // BUG: the inventory is null here when there is no player, and the loop reads it unchecked.
     ForEachEntry(changes, visitor);
 }

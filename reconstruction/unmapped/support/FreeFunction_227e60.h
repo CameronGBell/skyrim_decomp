@@ -4,7 +4,8 @@
 // Function227e60: GUESS(low); free function, runs a statistics visitor over the player's inventory
 // Inventory, StatInventoryVisitor: EXE_RTTI
 // Visit: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// PlayerExtraList227e60, PlayerRef227e60, PlayerExtraList227e60::GetInventoryChanges, PlayerRef227e60::unk00, PlayerRef227e60::extraList, g_player3230778: STANDIN GUESS(low); partial views of the player reference and its extra data list, the shared ExtraDataList declaration lacks the lookup
+// PlayerExtraList227e60::GetInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24); the name of the function at 0x164c20
+// PlayerExtraList227e60, PlayerRef227e60, PlayerRef227e60::unk00, PlayerRef227e60::extraList, g_player3230778: STANDIN GUESS(low); partial views of the player reference and its extra data list, the shared ExtraDataList declaration lacks the lookup
 #pragma once
 
 #include "FreeFunction_22b460.h"

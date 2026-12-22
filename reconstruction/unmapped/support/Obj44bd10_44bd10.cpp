@@ -18,7 +18,9 @@ void Obj44bd10::Function44bd10(Item44bd10* a_item)
                 ids[next - 1] = ids[next];
             }
             delete a_item;
-            i = count--;  // past the shortened list, so the search ends
+            // Past the shortened list, so the search ends.
+            i = count;
+            --count;
         }
     }
 }
@@ -31,6 +33,7 @@ std::uint8_t Obj44bd10::Function44c930()
     bool used = true;
     do {
         if (tries >= kNoId) {
+            // NOTE: original tests the flag again here, although it is always set at this point.
             return used ? kNoId : id;
         }
         ++tries;
