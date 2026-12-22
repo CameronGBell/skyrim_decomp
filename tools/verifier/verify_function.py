@@ -196,6 +196,18 @@ def content_gate(report, task, obj, image, symbols_blob):
     return literal_content.gate_report(report, task, Path(obj).read_bytes(), Path(image).read_bytes(), symbols_blob)
 
 
+def ordinary_engine(task, obj):
+    """The script that compares an ordinary function (tools/compare_signed.py select)."""
+    if str(COMPARE.parent) not in sys.path:
+        sys.path.insert(0, str(COMPARE.parent))
+    import compare_signed
+    try:
+        engine = compare_signed.select(task, Path(obj).read_bytes())
+    except OSError:
+        return COMPARE.with_name('compare_runtime.py')  # It reports the unreadable input.
+    return COMPARE.with_name(Path(engine.__file__).name)
+
+
 def run(task_file, obj, build_record, image, report_path, diagnostics=None, python=sys.executable):
     """Return (exit status, summary text). Writes the report (or an error record) to report_path."""
     task, recipe, symbols, manifest = load_task_file(task_file)
@@ -236,7 +248,7 @@ def run(task_file, obj, build_record, image, report_path, diagnostics=None, pyth
         unpacked.write_bytes(record_store.read_bytes(symbols))
         symbols = unpacked
     # Not isolated mode: compare.py imports pecoff from its own directory.
-    comparator = COMPARE.with_name('compare_internal.py') if 'internal_identity' in task else COMPARE.with_name('compare_runtime.py')
+    comparator = COMPARE.with_name('compare_internal.py') if 'internal_identity' in task else ordinary_engine(task, obj)
     cmd = [python, str(comparator), '--task', str(flat_task), '--manifest', str(manifest),
            '--recipe', str(recipe), '--build-record', str(build_record), '--object', str(obj),
            '--image', str(image), '--symbols', str(symbols), '--report', str(report_path),
