@@ -17,12 +17,7 @@ bool TESQuest::SetFormEditorID(const char* a_str)
     ++length;
     char* copy = static_cast<char*>(_alloca(length));
     strcpy_s(copy, length, a_str);
-    const char* current = formEditorID.c_str();
-    if (copy) {
-        if (_stricmp(current, copy) == 0) {
-            return false;
-        }
-    } else if (!formEditorID._data) {
+    if (formEditorID.EqualsNoCase(copy)) {
         return false;
     }
     formEditorID.AssignText(copy, 0);

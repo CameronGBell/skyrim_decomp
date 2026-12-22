@@ -9,6 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import cost_hooks
 import cost_ledger as cl
+import progress_io
 from build_site import cost_section
 
 B = 'synthetic-build'
@@ -187,7 +188,7 @@ class CostLedgerTests(unittest.TestCase):
     def test_tracked_ledger_is_valid(self):
         root = Path(__file__).resolve().parents[1]
         ledger = json.loads((root / 'data/costs.json').read_text())
-        cl.validate(ledger, json.loads((root / 'data/progress.json').read_text()))
+        cl.validate(ledger, progress_io.load(root / 'data/progress.json'))
         prices = json.loads((root / 'data/prices.json').read_text())
         self.assertIn('ASSUMPTIONS', prices['comment'])
 

@@ -33,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_code_rules import PLACEHOLDERS  # noqa: E402
+import progress_io  # noqa: E402
 
 OUTPUT = 'data/symbol-alignment.json'
 SOURCE = 'tesv-2013-map'
@@ -222,7 +223,7 @@ def holdout(aligners, sample, seed=1):
 
 
 def load_inventory(path):
-    data = json.loads(Path(path).read_text())
+    data = progress_io.load(path)
     return [(f['rva'], f.get('name') or '') for f in data['functions']]
 
 

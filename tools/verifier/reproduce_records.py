@@ -31,6 +31,7 @@ import pipeline  # noqa: E402
 import record_store  # noqa: E402
 import runners  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402  (pipeline puts tools/ on the path)
+import progress_io  # noqa: E402
 
 REPO = pipeline.REPO
 
@@ -166,7 +167,7 @@ def main():
             raise runners.RunnerError(f'{a.host} is not a local or ssh host in {runners.config_path()}')
         host = runners.with_image(config['hosts'][a.host])
         target, recs = records()
-        progress = json.loads((REPO / 'data/progress.json').read_text())
+        progress = progress_io.load(REPO / 'data/progress.json')
         matched = {f['id'] for f in progress['functions'] if f.get('status') == 'matched'}
         out_root = a.out or (runners.main_root() / '.local' / 'verifier' / 'reproduce' / host['host_id'])
         pipeline.private_root(out_root)

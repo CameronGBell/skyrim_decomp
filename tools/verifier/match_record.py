@@ -27,6 +27,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 from check import MATCH_RECORD_SCHEMA, ROOT, file_sha256, recipe_toolchain_pin, validate_match  # noqa: E402
 from digest_v2 import DIGEST_METHOD, tu_digest  # noqa: E402
+import progress_io  # noqa: E402
 
 
 def build(args, root=ROOT):
@@ -73,7 +74,7 @@ def main():
     p.add_argument('--out', required=True, type=Path)
     args = p.parse_args()
     record = build(args)
-    progress = json.loads((ROOT / 'data/progress.json').read_text())
+    progress = progress_io.load(ROOT / 'data/progress.json')
     target = json.loads((ROOT / 'builds/target.json').read_text())
     fns = [f for f in progress['functions'] if f['id'] == args.function_id]
     if len(fns) != 1:

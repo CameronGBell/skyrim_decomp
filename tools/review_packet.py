@@ -46,6 +46,7 @@ from check import (ROOT, STALE_UNIT, _json_or_none, acceptance_staleness,  # noq
 import record_store
 from source_digest import include_closure  # noqa: E402
 from digest_v2 import DIGEST_METHODS, review_binds, tu_digest, unit_digest  # noqa: E402
+import progress_io  # noqa: E402
 
 
 def git(root, *args):
@@ -515,7 +516,7 @@ def main(argv=None):
         return 0
     if args.prior_ref and not args.prior_review:
         p.error('--prior-ref needs --prior-review')
-    data = json.loads((root / 'data/progress.json').read_text())
+    data = progress_io.load(root / 'data/progress.json')
     try:
         prior = prior_reviews(root, args.prior_review) if args.prior_review else None
     except (OSError, UnicodeDecodeError) as exc:

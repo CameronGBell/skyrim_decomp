@@ -50,6 +50,7 @@ import crashlogger_pdb  # noqa: E402
 from pecoff import (EH_HANDLERS, EH_LAYOUTS, FUNCINFO_MAGIC, TYPE_DESCRIPTOR_NAME, UNW_FLAG_CHAININFO,  # noqa: E402
                     UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, CoffObject, PeImage, Reject, eh_size, unwind_header)
 import community_ids  # noqa: E402
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 import unit_paths  # noqa: E402
 from analysis import x64  # noqa: E402
@@ -1704,7 +1705,7 @@ def shared_unit_functions(root=None):
     """Index accepted functions by translation unit so edits re-open their matches."""
     root = Path(root or REPO)
     out = defaultdict(list)
-    progress = json.loads((root / 'data/progress.json').read_text())
+    progress = progress_io.load(root / 'data/progress.json')
     for fn in progress['functions']:
         path = fn.get('report')
         if not path:
@@ -2136,7 +2137,7 @@ UNIT_TABLE_HEADING = '## Units and tasks'
 
 def progress_rows(root=None):
     """{function id: inventory row} of data/progress.json."""
-    data = json.loads((Path(root or REPO) / 'data/progress.json').read_text())
+    data = progress_io.load(Path(root or REPO) / 'data/progress.json')
     return {f['id']: f for f in data['functions']}
 
 
@@ -2600,7 +2601,7 @@ def cmd_plan(args):
     target, img, addrlib, comms = setup(cfg)
     survey = Path(args.survey or REPO / '.local/packs/_survey' / f'{target["build_id"]}-named')
     gmeta, grefs = load_ghidra(survey / 'ghidra')
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     # Entries citing --reuse-evidence came from this plan earlier; counting them as claimed would make
     # a re-run propose a different batch instead of reproducing the recorded one.
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']
@@ -2907,7 +2908,7 @@ def cmd_plan_table(args):
     if not t:
         raise SystemExit(f'no function table under {args.table or ANALYSIS}; run tools/ghidra/build_function_table.py')
     fns, _, classes, meta = t
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']}
     claimed |= open_claim_rvas()
     opts = {'classes': args.classes, 'total': args.total or 150, 'eh': args.eh, 'max_eh_states': args.max_eh_states,
@@ -2976,7 +2977,7 @@ def cmd_plan_cheap(args):
     if not t:
         raise SystemExit(f'no function table under {args.table or ANALYSIS}; run tools/ghidra/build_function_table.py')
     fns, _, classes, meta = t
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / 'data/progress.json')
     claimed = {fn['rva'] for fn in progress['functions'] if fn['build_id'] == target['build_id']}
     claimed |= open_claim_rvas()
     blob = Path(cfg['image']).read_bytes()

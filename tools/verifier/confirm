@@ -58,6 +58,7 @@ sys.path.insert(0, str(HERE))
 import boatctl  # noqa: E402
 import pipeline  # noqa: E402
 import check  # noqa: E402  (pipeline puts tools/ on the path)
+import progress_io  # noqa: E402
 from pipeline import REPO, PipelineError  # noqa: E402
 from runners import RunnerError  # noqa: E402
 
@@ -171,7 +172,7 @@ def source_note(base, dirty, comparator):
 def preflight(task, closure, replace):
     if task['symbols_repo'] is None:
         raise PipelineError('confirm needs the repository symbol map (task.json "symbols": "reports/<build id>/...")')
-    progress = json.loads((REPO / 'data/progress.json').read_text())
+    progress = progress_io.load(REPO / progress_io.PROGRESS)
     entries = {f['id']: f for f in progress['functions']}
     for fn in task['functions']:
         fid = f'{task["build_id"]}-0x{fn["rva"]:x}'
