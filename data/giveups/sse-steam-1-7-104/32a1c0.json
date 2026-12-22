@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x32a1c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a loop with break",
+        "a found flag loop",
+        "a const local for the entries",
+        "an index local and pointer plus index",
+        "an inline find on the registry returning the entry",
+        "a find that hashes inside",
+        "the index computed before loading the entries",
+        "a scatter table template with a hash functor",
+        "a bucket helper member",
+        "a for loop and a while loop (longer)",
+        "the bucket formed before the entries null test (worse)",
+        "recipe sweep and the 19.00 recipes"
+      ],
+      "still_differs": "five bytes in the bucket address: the target keeps the entries pointer in its own register and uses another as the scaled index; ours swaps the two",
+      "suspected_cause": "register coalescing choice for the entries temporary; the merged deleting destructors 0x327560 and 0x32ab60 inline this same body; the permuter was not available here",
+      "best_similarity": 97.7,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/32a1c0.cpp"
+      }
+    }
+  ]
+}
