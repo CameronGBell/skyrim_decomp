@@ -209,6 +209,16 @@ class MainWatcher:
         self.refused = None  # (head, clock time before which it is not replayed again)
         self.deferred = None  # (head, clock time before which it is not replayed again)
         self.skipped = None
+        self.retry = False  # set by retry_now on another thread; only `check` clears it
+        # What the status board (bot_status.py) shows; written here and by pr_bot.watch_main.
+        self.testing = None  # the head whose replay is running
+        self.last_error = None  # why the newest head is not pinned
+        self.last_result, self.looks = None, 0  # the latest look's outcome and how many have finished
+
+    def retry_now(self):
+        """Forget the retry delay of a failed or skipped head at the next look, also when a replay that is running now
+        fails first. Called from another thread, so it only leaves a mark."""
+        self.retry = True
 
     def _git(self, *args):
         return self.run(['git', '-C', str(self.source), *map(str, args)], capture_output=True, text=True,
@@ -228,6 +238,8 @@ class MainWatcher:
         candidate = done.stdout.strip()
         if done.returncode or not candidate:
             return 'unreachable'
+        if self.retry:
+            self.retry, self.refused, self.deferred = False, None, None
         pinned = self.pinned()
         if candidate == pinned:
             self.refused = None  # (head, clock time before which it is not replayed again)
@@ -247,20 +259,25 @@ class MainWatcher:
         if self.deferred and self.deferred[0] == candidate and self.clock() < self.deferred[1]:
             return 'failed'
         began = self.clock()
+        self.testing = candidate
         try:
             self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit,
                            allow_stale=True, dry_run_timeout=self.dry_run_timeout)
         except ReplaySkipped as exc:
             self.deferred = (candidate, self.clock() + REPLAY_RETRY_AFTER)
+            self.last_error = str(exc)
             self.log(f'auto-deploy: {candidate[:10]} not pinned yet ({exc}); '
                      f'trying again in {REPLAY_RETRY_AFTER // 60} min', file=sys.stderr, flush=True)
             return 'failed'
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             self.refused = (candidate, self.clock() + REFUSED_RETRY_AFTER)
+            self.last_error = f'{type(exc).__name__}: {exc}'
             self.log(f'auto-deploy: {candidate[:10]} not pinned ({type(exc).__name__}: {exc}); '
                      f'retrying in {REFUSED_RETRY_AFTER // 60} min or on a newer origin/main',
                      file=sys.stderr, flush=True)
             return 'failed'
+        finally:
+            self.testing = None
         self.refused = None  # (head, clock time before which it is not replayed again)
         self.skipped = None
         self.deferred = None
