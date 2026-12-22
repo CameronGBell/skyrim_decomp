@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4e4470",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a value swap helper",
+        "a swap through a reference",
+        "a memcpy of the bits",
+        "the value wrapped in a class"
+      ],
+      "still_differs": "the draft keeps the value in a register while its bytes are swapped",
+      "suspected_cause": "the byte swap helper",
+      "best_similarity": 72.45,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

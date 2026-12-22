@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4412e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a push written inline",
+        "the slot reserved in a helper",
+        "a float matrix element",
+        "the whole push in a helper"
+      ],
+      "still_differs": "the returned index is kept in another register",
+      "suspected_cause": "the array push helper",
+      "best_similarity": 73.11,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
