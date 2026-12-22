@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17faa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "erase with position copy, bitfield capacity"
+      ],
+      "still_differs": "the draft saves more registers",
+      "suspected_cause": "the shape of one local variable",
+      "best_similarity": 74.56,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

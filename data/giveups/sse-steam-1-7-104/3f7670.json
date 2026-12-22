@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f7670",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a while loop with a compound condition",
+        "an inline find helper, with and without an early return",
+        "a for loop with a break"
+      ],
+      "still_differs": "the null test after the search loop is optimised away",
+      "suspected_cause": "a find function whose result the original compiler could not prove",
+      "best_similarity": 84.93,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

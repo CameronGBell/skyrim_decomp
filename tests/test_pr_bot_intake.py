@@ -242,6 +242,8 @@ if root.joinpath('refuse').exists():
 (root / 'reports').mkdir(exist_ok=True)
 if '--drafter' in args:
     (root / 'drafter').write_text(args[args.index('--drafter') + 1])
+if '--credits' in args:
+    (root / 'credits').write_text(Path(args[args.index('--credits') + 1]).read_text())
 for r in rvas:
     (root / 'reports' / (r + '.json')).write_text('{}')
 print(json.dumps({'recorded': rvas, 'refused': {}, 'files': ['reports/' + r + '.json' for r in rvas]}))
@@ -364,6 +366,29 @@ class LandWithRecordsTests(WorkDir):
     def test_a_pr_that_states_no_drafter_passes_none(self):
         self.assertTrue(self.land())
         self.assertFalse((self.tree / 'drafter').exists())
+
+    def accept_on_main(self):
+        """A squash on main that accepted 0x1000 from someone else."""
+        subject, body = pr_bot.squash_message(5, 'writer', 12, [0x1000])
+        git(self.root, 'commit', '-q', '--allow-empty', '-m', subject, '-m', body)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+
+    def test_a_comment_only_pr_credits_who_wrote_the_function(self):
+        self.accept_on_main()
+        self.state.set('comment_only_pr', True)
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'credits').read_text()), {'0x1000': ['writer']})
+
+    def test_a_pr_that_changes_code_credits_only_its_author(self):
+        self.accept_on_main()
+        self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
+
+    def test_a_failed_look_at_the_authors_does_not_hold_up_the_record(self):
+        self.state.set('comment_only_pr', True)
+        with mock.patch.object(pr_bot.original_authors, 'find', side_effect=pr_bot.Stop('git failed')):
+            self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
 
     def test_a_refused_record_leaves_main_alone_and_asks_for_the_plain_merge(self):
         (self.tree / 'refuse').write_text('')

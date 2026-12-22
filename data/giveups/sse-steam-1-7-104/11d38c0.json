@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11d38c0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the shared write lock guard",
+        "a local guard holding a pointer",
+        "a guard whose constructor does not throw, which gives the exact code"
+      ],
+      "still_differs": "with the exact code, the exception data lacks an unused clean-up state for the guard",
+      "suspected_cause": "a call in the guarded scope that the original compiler could not prove non-throwing",
+      "best_similarity": 98.67,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

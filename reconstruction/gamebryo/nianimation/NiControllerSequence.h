@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
 // Code origin: names and declarations from CharmedBaryon/CommonLibSSE-NG b93280e (MIT); the body is the compiler-generated scalar deleting destructor from the listing; Functionf5a030 and Functionf57cb0 come from the listing with CrashLogger PDB member layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
@@ -7,6 +7,8 @@
 // arraySize, arrayGrowBy, interpArray, state, InterpArrayItem, interpolator, interpCtlr, blendInterp, blendIdx: CRASHLOGGER_PDB(59818@2026.10.24)
 // link: GUESS(low); offset 0x80 and pointer type inferred from the listing
 // Functionf5a030, Functionf57cb0: GUESS(low); name is an address placeholder, signature inferred from the listing
+// Functionf56d70: GUESS(low); name is an address placeholder, signature inferred from the listing
+// NiTextKeyEntry, NiTextKeyData, NiKeySyncTarget, MatchKey, textKeyData: GUESS(low); member offsets and element stride inferred from the listing
 #pragma once
 
 #include <cstdint>
@@ -22,6 +24,28 @@ struct InterpArrayItem
     std::uint8_t unknown19[7];  // 19
 };
 static_assert(sizeof(InterpArrayItem) == 0x20, "InterpArrayItem size");
+
+struct NiTextKeyEntry
+{
+    float time;  // 00
+    void* text;  // 08
+};
+static_assert(sizeof(NiTextKeyEntry) == 0x10, "NiTextKeyEntry size");
+
+struct NiTextKeyData
+{
+    std::uint8_t unknown00[0x18];  // 00
+    std::uint32_t numKeys;  // 18
+    std::uint8_t unknown1C[4];  // 1C
+    NiTextKeyEntry* keys;  // 20
+};
+
+struct NiKeySyncTarget
+{
+    virtual void Reserved0();
+    virtual void Reserved1();
+    virtual bool MatchKey(void* a_text);
+};
 
 class NiControllerSequence : public NiObject
 {
@@ -39,13 +63,16 @@ public:
     virtual bool Deactivate(float a_easeOutTime, bool a_transition);  // 25
     NiControllerSequence();
     bool Functionf5a030(NiControllerSequence* a_other);
+    float Functionf56d70(NiKeySyncTarget* a_other);
     void Functionf57cb0();
 
     std::uint8_t unknown10[0x8];  // 10
     std::uint32_t arraySize;  // 18
     std::uint32_t arrayGrowBy;  // 1C
     InterpArrayItem* interpArray;  // 20
-    std::uint8_t unknown28[0x40];  // 28
+    std::uint8_t unknown28[0x10];  // 28
+    NiTextKeyData* textKeyData;  // 38
+    std::uint8_t unknown40[0x28];  // 40
     std::uint32_t state;  // 68
     std::uint8_t unknown6C[0x14];  // 6C
     NiControllerSequence* link;  // 80

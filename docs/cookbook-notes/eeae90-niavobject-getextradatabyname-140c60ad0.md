@@ -4,9 +4,9 @@
 
 - Function: 0xeeae90 NiAVObject::GetExtraDataByName_140C60AD0
 - Label: CRASHLOGGER_PDB(59818@2026.10.24)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
-- Best score: 186/222 (aligned_matching_bytes)
+- Best score: 186/222 (aligned_matching_bytes) before the fix
 - Attempts: 6
 
 ## What differed
@@ -22,4 +22,4 @@ The candidate reproduced the exact size, all sixty-eight instruction shapes, and
 
 ## Spelling that fixed it
 
-none
+Put the read-lock guard and the whole search inside `if (!key.empty())`, with no early return for an empty key.

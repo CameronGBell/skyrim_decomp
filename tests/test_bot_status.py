@@ -565,6 +565,63 @@ class OutsideCheckTests(BoardCase):
         self.hub.say('boss', '<!-- bot-status v1 {"id": "<b>", "name": "x", "running": 1} -->')
         self.assertEqual(self.check(), {})
 
+    def test_only_update_comments_older_than_a_day_are_deleted(self):
+        self.board(running=NEW, watcher=Watcher(NEW)).tick()
+        kept = [self.hub.say('boss', body)['id'] for body in (
+            'please run /update', '/update alpha now', '/update\n\nthanks', '/updates', 'C:/Program Files/Git/update')]
+        old = [self.hub.say(login, body)['id'] for login, body in (
+            ('boss', '/update'), ('writer', '/update alpha '), ('stranger', '/update'))]
+        self.hub.now += bot_status.COMMAND_KEPT - 60
+        recent = self.hub.say('boss', '/update')['id']
+        self.check(post=True)
+        self.assertLessEqual({*kept, *old, recent}, {r['id'] for r in self.hub.rows})
+        self.hub.now += 120
+        self.check()
+        self.assertLessEqual(set(old), {r['id'] for r in self.hub.rows}, 'only --post may delete')
+        self.check(post=True)
+        left = {r['id'] for r in self.hub.rows}
+        self.assertFalse(left & set(old))
+        self.assertLessEqual({*kept, recent}, left)
+        self.assertTrue(self.status(), 'the bot comment stays')
+
+    def test_an_update_comment_that_is_already_gone_stops_nothing(self):
+        rows = [self.hub.say('boss', '/update') for _ in range(2)]
+        self.hub.now += bot_status.COMMAND_KEPT + 60
+        gone = dict(rows[0])
+        self.hub.rows.remove(rows[0])
+        bot_status.drop_old_commands(self.api, [gone, rows[1]], self.hub.now)
+        self.assertEqual(self.hub.rows, [])
+
+    def test_a_comment_that_cannot_be_deleted_keeps_neither_the_warning_nor_the_others(self):
+        self.board(running=OLD, watcher=Watcher()).tick()
+        stuck, other = (self.hub.say('boss', '/update')['id'] for _ in range(2))
+        self.hub.now += bot_status.COMMAND_KEPT + 60
+        api = self.api
+
+        def refusing(method, path, payload):
+            if (method, path) == ('DELETE', f'issues/comments/{stuck}'):
+                raise RuntimeError('DELETE failed: HTTP 403')
+            return api(method, path, payload)
+        self.api = refusing
+        with self.assertRaisesRegex(RuntimeError, f'^1 old .*comment {stuck}: .*HTTP 403'):
+            self.check(post=True)
+        self.assertEqual(len(self.warnings()), 1)
+        left = {r['id'] for r in self.hub.rows}
+        self.assertIn(stuck, left)
+        self.assertNotIn(other, left)
+
+    def test_a_deleted_command_that_a_bot_took_is_still_answered(self):
+        watcher = Watcher()
+        self.board(watcher=watcher).tick()
+        self.hub.say('boss', '/update')
+        self.hub.now += bot_status.TICK_EVERY
+        self.board(watcher=watcher).tick()
+        self.hub.now += bot_status.COMMAND_KEPT + 60
+        self.check(post=True)
+        self.assertFalse([r for r in self.hub.rows if r['body'] == '/update'])
+        self.board(running=NEW, watcher=Watcher(NEW)).tick()
+        self.assertIn('updated from', self.status())
+
     def test_without_post_nothing_is_written(self):
         self.board(running=OLD, watcher=Watcher()).tick()
         self.hub.calls.clear()

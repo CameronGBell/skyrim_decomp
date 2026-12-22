@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x156e410",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a length helper returning 32 bits",
+        "a length helper returning a full size",
+        "the length set in an if",
+        "an early return in the helper"
+      ],
+      "still_differs": "the draft reads the string length at another width before adding one",
+      "suspected_cause": "the original string length accessor",
+      "best_similarity": 92.21,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

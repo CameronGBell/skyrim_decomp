@@ -25,6 +25,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/41ef20.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the weapon type in a local passed to inline two-handed and melee helpers",
+        "a switch in the two-handed helper",
+        "a helper for the usable multiplier",
+        "different signedness of the type in the two helpers"
+      ],
+      "still_differs": "the target copies the type byte again and keeps the multiplier in another register",
+      "suspected_cause": "the helper that reads the weapon type, not found",
+      "best_similarity": 46.26,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

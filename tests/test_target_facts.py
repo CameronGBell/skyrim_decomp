@@ -21,6 +21,14 @@ class TargetFacts(unittest.TestCase):
             'object': 'x.obj', 'source': 'tesv-2013-map'}}}))
         (self.tmp / target_facts.OFFERED).write_text(json.dumps({'build_id': 'b', 'functions': [
             {'rva': 0x2000, 'size': 20}, {'rva': 0x3000, 'size': 30}]}))
+        self.names = self.tmp / target_facts.pdb_types.GENERATED / target_facts.pdb_types.NAMES_DIR
+        self.names.mkdir(parents=True)
+        (self.names / '00.tsv').write_text('0x9000\tOther::Name\n')
+
+    def test_missing_generated_names_are_refused(self):
+        shutil.rmtree(self.names)
+        with self.assertRaisesRegex(ValueError, 'has no names here'):
+            target_facts.build(self.tmp)
 
     def test_only_targets_with_facts_appear(self):
         data = target_facts.build(self.tmp)

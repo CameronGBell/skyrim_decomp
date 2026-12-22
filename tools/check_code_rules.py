@@ -35,8 +35,9 @@ It changes no gate. `matched` stays the two-host comparison plus one review
       line, `Sibling source:` and `CI hash:` are exempt).
 
 R38-R40 are also refused for the files a PR changes (`refusals`, called from
-tools/lint_review_readiness.py), so new code cannot add to the count while the existing units
-stay as debt in the totals.
+tools/contrib_validation.py and tools/pr_bot.py), so new code cannot add to the count while the
+existing units stay as debt in the totals. A comment the file already had at the PR's base is not
+refused (R40).
 
 Advisory rows never make a function pending: R7 placeholder and address-derived names, R25
 prototypes declared in a .cpp, R33 function definitions with no comment above them, R35 bodies
@@ -460,8 +461,8 @@ COMMENT_REFUSED = (
 )
 
 
-def refusal_rows(unit):
-    """R38-R40: codegen steering, decompiler leftovers and non-clean comments."""
+def refusal_rows(unit, comments=None):
+    """R38-R40: codegen steering, decompiler leftovers and non-clean comments (`comments`, or all)."""
     code = unit.code
     for m in PRAGMA_STEERING.finditer(unit.with_directives):
         unit.add(m.start(), 'R38', 'pragma', f'`#pragma {m.group(1)}` steers code generation; remove it')
@@ -477,7 +478,7 @@ def refusal_rows(unit):
                                                       'write the real type or expression')
     for m in DECOMPILER_NAME.finditer(code):
         unit.add(m.start(), 'R39', 'decompiler-name', f'`{m.group()}` is a decompiler-style name; name what it holds')
-    for line, parts in unit.comments.items():
+    for line, parts in (unit.comments if comments is None else comments).items():
         for part in parts:
             text = COMMENT_EXEMPT.sub(' ', part)
             for rx, what, fix in COMMENT_REFUSED:
@@ -486,13 +487,32 @@ def refusal_rows(unit):
                     unit.findings.append((line, 'R40', 'comment', f'{what} `{hit.group()}` in a comment; {fix}', None))
 
 
-def refusals(name, text):
+def added_comments(unit, base_text):
+    """The unit's comments by line without those `base_text` already has; all of them when it is None."""
+    if base_text is None:
+        return unit.comments
+    inherited = collections.Counter(
+        part.strip() for parts in Unit(unit.name, base_text).comments.values() for part in parts)
+    added = {}
+    for line, parts in sorted(unit.comments.items()):
+        for part in parts:
+            if inherited[part.strip()]:
+                inherited[part.strip()] -= 1
+            else:
+                added.setdefault(line, []).append(part)
+    return added
+
+
+def refusals(name, text, base_text=None):
     """Diagnostics for the [match] rows R38-R40 in one file, for the PR gate. Each names the rule,
-    file, line, offending text and the fix. Generated trees are not reconstructed units."""
+    file, line, offending text and the fix. Generated trees are not reconstructed units.
+
+    `base_text` is the file at the PR's base, or None for a new file. A comment that is already there
+    is not the PR's, so R40 leaves it out, as many times as the base has it; another copy is refused."""
     if name.startswith(SKIPPED_ROOTS) or not name.endswith(('.h', '.cpp')):
         return []
     unit = Unit(name, text)
-    refusal_rows(unit)
+    refusal_rows(unit, added_comments(unit, base_text))
     return [f'{name}:{line}: {rule} {code}: {message}' for line, rule, code, message, _f in sorted(
         unit.findings, key=lambda f: f[:3]) if rule in ('R38', 'R39', 'R40') and is_match(rule, code)]
 

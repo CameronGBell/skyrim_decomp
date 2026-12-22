@@ -2,6 +2,7 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x13dd780 Function13dd780
+// CI hash: 0x13dd780 ?Function13dd780@@YAPEAULeaf13dd780@@XZ
 // Adapted bodies: none
 #include "FreeFunction_13dd780.h"
 

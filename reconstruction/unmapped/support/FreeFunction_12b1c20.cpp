@@ -2,6 +2,7 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x12b1c20 Function12b1c20
+// CI hash: 0x12b1c20 ?Function12b1c20@@YAPEAUItem12b1c20@@PEAUBuffer12b1c20@@@Z
 // Adapted bodies: none
 #include "FreeFunction_12b1c20.h"
 
@@ -10,7 +11,8 @@ Item12b1c20* Function12b1c20(Buffer12b1c20* a_self)
 {
     Item12b1c20* data = a_self->unk00;
     const std::size_t count = a_self->unk18;
-    if (data != a_self->unk08) {
+    if (data != a_self->unk08)
+    {
         return data + count;
     }
     return a_self->unk20 + count;

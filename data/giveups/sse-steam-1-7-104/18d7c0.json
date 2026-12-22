@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18d7c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline pair operator==, several loop and compare spellings"
+      ],
+      "still_differs": "the draft merges the return for empty arrays with the final return",
+      "suspected_cause": "a source shape that keeps the two returns apart",
+      "best_similarity": 87.43,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

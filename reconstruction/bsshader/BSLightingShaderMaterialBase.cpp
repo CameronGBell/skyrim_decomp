@@ -1,5 +1,5 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image, with the class layout from the header beside this file.
+// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image, with the class layout from the header beside this file.
 // 0x4b4ad0 BSLightingShaderMaterialBase::GetType
 // 0x1523d10 BSLightingShaderMaterialBase::GetDefault
 // 0x1523f00 BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial
@@ -7,6 +7,9 @@
 // 0x15241d0 BSLightingShaderMaterialBase::LoadBinary
 // 0x15237e0 BSLightingShaderMaterialBase::CopyMembers
 // 0x1523e50 BSLightingShaderMaterialBase::ClearTextures
+// ~BSLightingShaderMaterialBase: CRASHLOGGER_PDB(59818@2026.10.24); the destructor name recorded at 0x1523680
+// 0x1523680 BSLightingShaderMaterialBase::~BSLightingShaderMaterialBase
+// CI hash: 0x1523680 ??1BSLightingShaderMaterialBase@@UEAA@XZ
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
 #include "BSLightingShaderMaterialBase.h"
 
@@ -73,6 +76,12 @@ void BSLightingShaderMaterialBase::LoadBinary(NiStream& a_stream)
 
 // constructor: GUESS(low)
 BSLightingShaderMaterialBase::BSLightingShaderMaterialBase() {}
+
+// Drop the textures; the members then release their own references.
+BSLightingShaderMaterialBase::~BSLightingShaderMaterialBase()
+{
+	ClearTextures();
+}
 
 // GetFeature: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 BSLightingShaderMaterialBase::Feature BSLightingShaderMaterialBase::GetFeature() const

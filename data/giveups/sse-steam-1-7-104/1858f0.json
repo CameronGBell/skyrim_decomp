@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1858f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft",
+        "iterator fix",
+        "construct the element in place",
+        "static append; base reference"
+      ],
+      "still_differs": "the order of one append argument, and the place of one temporary and the saved registers",
+      "suspected_cause": "the shape of the array append helper",
+      "best_similarity": 87.5,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

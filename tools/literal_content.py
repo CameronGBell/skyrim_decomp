@@ -265,10 +265,10 @@ def positional_problems(obj, section, image, rva, size, rvas):
             continue
         if value_kind(sym.name) is None and definition(obj, sym) is None:
             continue
-        fmt = '<I' if rel.kind == ADDR32NB else '<i'
+        # The linked field of an image-relative reference is an RVA; the addend is signed for every kind.
         try:
-            (field,) = struct.unpack_from(fmt, target, rel.offset)
-            (addend,) = struct.unpack_from(fmt, sec.data, rel.offset)
+            (field,) = struct.unpack_from('<I' if rel.kind == ADDR32NB else '<i', target, rel.offset)
+            (addend,) = struct.unpack_from('<i', sec.data, rel.offset)
         except struct.error:
             continue
         place = field - addend

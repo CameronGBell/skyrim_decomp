@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1856a0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "first draft",
+        "iterator fix",
+        "range-for loop",
+        "named local functors, static append, other element copies (several tries)"
+      ],
+      "still_differs": "the two array helper objects share one stack slot in the draft",
+      "suspected_cause": "the reserve and append helpers have separate scopes in the original source",
+      "best_similarity": 49.31,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

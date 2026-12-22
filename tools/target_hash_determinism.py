@@ -10,6 +10,7 @@ import record_store
 import ci_hash_check as public
 import compare
 import compare_runtime
+import compare_signed
 import contrib
 from pecoff import CoffObject, PeImage, Reject
 import progress_io
@@ -39,7 +40,8 @@ def audit(root, image_path, msvc, work):
         record = json.loads(record_store.read_text(root / inventory[rva]['report']))
         version = record['runs'][0]['report']['comparator']['version']
         engine = {compare.COMPARATOR_VERSION: compare,
-                  compare_runtime.COMPARATOR_VERSION: compare_runtime}[version]
+                  compare_runtime.COMPARATOR_VERSION: compare_runtime,
+                  compare_signed.COMPARATOR_VERSION: compare_signed}[version]
         target_data = image.read(rva, ref['size'], 'target sample')[1]
         inferred = hashes.layout(hashes.target_section(target_data, rva))
         values, passes, layout_equal = [], [], []
