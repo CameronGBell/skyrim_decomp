@@ -79,8 +79,7 @@ def add_spdx(text):
     if '\r' in text:
         return None
     header = lint.leading_comment(text)
-    if ('CharmedBaryon/CommonLibSSE-NG@' not in header or 'SPDX-License-Identifier: MIT' in header
-            or lint.FULL_LICENCE.search(header)):
+    if not lint.lacks_ng_notice(header):
         return None
     lines = text.split('\n')
     if not lines or not lines[0].startswith('//'):

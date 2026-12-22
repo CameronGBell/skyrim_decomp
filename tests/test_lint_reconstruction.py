@@ -531,6 +531,51 @@ class CompactHeaderTests(LintTests):
         self.write(header=one)
         self.assertTrue(any('licenses/CommonLibSSE-NG.txt is missing' in p for p in self.problems()))
 
+    def library_header(self, repo, line=None, names=None):
+        """A header whose names are adapted from the MIT library `repo`, with its exact line or `line`."""
+        line = lint.MIT_LIBRARIES[repo][0] if line is None else line
+        label = names or f'COMMUNITY({repo}@0123abc, MIT)'
+        return HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+
+    def copy_licence(self, path):
+        (self.root / 'licenses').mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / path, self.root / path)
+
+    def test_mit_library_line_is_accepted(self):
+        for repo, (_line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            self.copy_licence(path)
+            self.assertEqual(self.compact(self.library_header(repo)), [], repo)
+
+    def test_misspelt_mit_library_line_is_refused_with_its_own_form(self):
+        for repo, (line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            self.copy_licence(path)
+            problems = self.compact(self.library_header(repo, line.replace('Copyright (c)', 'Copyright')))
+            self.assertTrue(any(f'write the MIT notice as "// {line}"' in p for p in problems), repo)
+
+    def test_missing_or_incomplete_mit_library_text_is_reported(self):
+        for repo, (_line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            header = self.library_header(repo)
+            self.assertTrue(any(f'{path} is missing' in p for p in self.compact(header)), repo)
+            self.copy_licence(path)
+            text = (self.root / path).read_text()
+            (self.root / path).write_text(text.replace('Microsoft Corporation', 'Somebody Else'))
+            self.assertTrue(any(f'{path} is not the complete MIT licence' in p for p in self.compact(header)), repo)
+            (self.root / path).write_text(text[:len(text) // 2])
+            self.assertTrue(any(f'{path} is not the complete MIT licence' in p for p in self.compact(header)), repo)
+
+    def test_mit_library_label_needs_its_own_line(self):
+        self.copy_licence('licenses/CommonLibSSE-NG.txt')
+        for repo, (line, _path, _copyright) in lint.MIT_LIBRARIES.items():
+            header = self.library_header(repo, lint.SPDX_MIT)
+            self.write(header=header)
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.problems()), repo)
+
+    def test_mit_library_line_does_not_stand_in_for_the_ng_notice(self):
+        for repo, (_line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            self.copy_licence(path)
+            problems = self.compact(self.library_header(repo, names=self.NG))
+            self.assertTrue(any('NG declarations need the line' in p for p in problems), repo)
+
     def test_long_header_is_refused_but_labels_and_functions_do_not_count(self):
         padding = ''.join(f'// prose line {i}\n' for i in range(lint.HEADER_LIMIT + 1))
         self.assertTrue(any('keep at most' in p for p in self.compact(source=padding + SOURCE)))

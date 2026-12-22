@@ -447,6 +447,8 @@ COMMUNITY_LICENCES = {
     'CharmedBaryon/CommonLibSSE-NG': 'MIT',
     'powerof3/CommonLibSSE': 'GPL-3.0',
     'meh321/AddressLibraryDatabase': 'permission',
+    'microsoft/DirectXMath': 'MIT',
+    'microsoft/DirectXTex': 'MIT',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -520,6 +522,19 @@ SPDX_GPL_PO3 = ('SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSS
 # header carries another SPDX line (NG MIT, powerof3 GPL) keep that licence and take no CC0 line.
 SPDX_CC0 = 'SPDX-License-Identifier: CC0-1.0'
 LICENCE_TEXT = 'licenses/CommonLibSSE-NG.txt'
+NG_COPYRIGHT = 'Copyright (c) 2018 Ryan-rsm-McKenzie'
+# Other MIT libraries whose code a unit may adapt: repository -> (exact line, licence text, copyright
+# line at the cited revision). Code that only includes a library's header adapts nothing and takes no
+# line. Add a library here together with its text in licenses/ and its row in PROVENANCE.md.
+MICROSOFT_COPYRIGHT = 'Copyright (c) Microsoft Corporation.'
+MIT_LIBRARIES = {
+    repo: (f'SPDX-License-Identifier: MIT ({library}, {copyright_line.rstrip(".")}; full text: {path})',
+           path, copyright_line)
+    for repo, library, path, copyright_line in (
+        ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
+        ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
+    )
+}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
 # Header lines that carry per-unit information and do not count against the header budget.
@@ -529,12 +544,47 @@ FULL_LICENCE = re.compile(r'Permission is hereby granted|THE SOFTWARE IS PROVIDE
                           r'GNU GENERAL PUBLIC LICENSE|Apache License', re.M)
 
 
+def cited_licence_texts(header):
+    """{(licence text, copyright line)} that the exact one-line MIT notices in `header` point at."""
+    known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *MIT_LIBRARIES.values()]
+    return {(path, copyright_line) for line, path, copyright_line in known if line in header}
+
+
+def lacks_ng_notice(header):
+    """True when `header` names NG declarations but has no NG notice: no MIT line except a library's
+    own, and no licence text. A misspelt MIT line counts as present; spdx_problems reports it."""
+    others = header
+    for line, _path, _copyright in MIT_LIBRARIES.values():
+        others = others.replace(line, '')
+    return ('CharmedBaryon/CommonLibSSE-NG@' in header and 'SPDX-License-Identifier: MIT' not in others
+            and not FULL_LICENCE.search(header))
+
+
+def expected_mit_line(line):
+    """The exact MIT line a misspelt `line` most likely means: the library it names, else NG."""
+    for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items():
+        if repo.split('/')[1].casefold() in line.casefold():
+            return exact
+    return SPDX_MIT
+
+
+def mit_library_problems(name, text, header):
+    """A `COMMUNITY(<repo>@<rev>, MIT)` label for a library in MIT_LIBRARIES needs that library's line."""
+    cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)}
+    lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
+    return [f'{name}: code adapted from {repo} needs the line "// {exact}"'
+            for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items()
+            if repo.casefold() in cited and exact not in lines]
+
+
 def spdx_problems(name, header):
-    """A `SPDX-License-Identifier: MIT` line is the exact one-line NG notice; a CC0 line is exact
-    and does not share a unit with an MIT or GPL line (those units keep their own licence)."""
+    """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
+    MIT_LIBRARIES; a CC0 line is exact and does not share a unit with an MIT or GPL line (those units
+    keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
-    problems = [f'{name}: write the MIT notice as "// {SPDX_MIT}"' for line in lines
-                if line.startswith('SPDX-License-Identifier: MIT') and line != SPDX_MIT]
+    accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
+    problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
+                if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
     if any('CC0' in line and line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
@@ -546,16 +596,18 @@ def spdx_problems(name, header):
     return problems
 
 
-def licence_text_problems(root):
-    """The one full copy of the NG licence that SPDX_MIT points at is present and complete."""
-    path = Path(root) / LICENCE_TEXT
+def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COPYRIGHT):
+    """The one full copy of the MIT licence that a one-line notice points at is present and complete."""
+    path = Path(root) / licence_text
     if not path.is_file():
-        return [f'{LICENCE_TEXT} is missing; the one-line notice in unit headers points at it']
+        return [f'{licence_text} is missing; the one-line notice in unit headers points at it']
     joined = normalised(path.read_text(encoding='utf-8'))
+    if joined.endswith(MIT_BODY_END.rstrip('.')):
+        joined += '.'  # Microsoft's LICENSE files leave out the final full stop; the copies stay verbatim.
     start, end = joined.find(MIT_BODY_START), joined.find(MIT_BODY_END)
-    if (start < 0 or end < 0 or 'Copyright (c) 2018 Ryan-rsm-McKenzie' not in joined[:start]
+    if (start < 0 or end < 0 or copyright_line not in joined[:start]
             or hashlib.sha256(joined[start:end + len(MIT_BODY_END)].encode()).hexdigest() != MIT_BODY_SHA256):
-        return [f'{LICENCE_TEXT} is not the complete MIT licence with the Ryan-rsm-McKenzie copyright line']
+        return [f'{licence_text} is not the complete MIT licence with the line "{copyright_line}"']
     return []
 
 
@@ -588,8 +640,7 @@ def header_budget_problems(name, header, old_header=None):
     if FULL_LICENCE.search(header):
         problems.append(f'{name}: remove the licence text from the header; use the one line "// {SPDX_MIT}" '
                         '(docs/contributor-lessons.md, compact headers)')
-    if 'CharmedBaryon/CommonLibSSE-NG@' in header and 'SPDX-License-Identifier: MIT' not in header \
-            and not FULL_LICENCE.search(header):
+    if lacks_ng_notice(header):
         problems.append(f'{name}: NG declarations need the line "// {SPDX_MIT}"')
     numbered = numbered_header_lines(header)
     counted = [ln for _n, ln in numbered]
@@ -801,8 +852,9 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     problems += licence_problems(name, spliced, header)
     problems += notice_problems(name, text)
     problems += spdx_problems(name, header)
-    if spdx_files is not None and SPDX_MIT in header:
-        spdx_files.add(name)
+    problems += mit_library_problems(name, spliced, header)
+    if spdx_files is not None:
+        spdx_files.update(cited_licence_texts(header))
     if compact:
         problems += header_budget_problems(name, header)
         problems += source_exposure_problems(name, spliced, header)
@@ -893,8 +945,8 @@ def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
     problems, spdx_files = [], set()
     for name in names:
         problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    if spdx_files:
-        problems += licence_text_problems(root)
+    for licence_text, copyright_line in sorted(spdx_files):
+        problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 
 

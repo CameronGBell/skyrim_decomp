@@ -43,6 +43,15 @@ The anonymous `fo4-private@1b765c70` game-code sibling is separately permitted w
 permission conditional on anonymity (`docs/authorizations.md`, `LEGAL.md`); use its anonymous
 label and per-body citation only. Excluded folders and mixed generated aggregates stay excluded,
 and its private identity mapping must never enter tracked files, commit messages or CI.
+Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
+label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
+`tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
+
+| Library | Revision of the licence text | Licence | Full text |
+|---|---|---|---|
+| `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
+| `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.
 
