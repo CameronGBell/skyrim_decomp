@@ -17,6 +17,7 @@ import record_store
 from source_digest import include_closure
 
 from digest_v2 import tu_digest
+import progress_io
 import sparse_checkouts as sparse
 
 
@@ -28,7 +29,7 @@ def git(root, *args):
 
 
 def read(path, default=None):
-    return json.loads(record_store.read_text(path)) if record_store.is_file(path) else default
+    return progress_io.unpack(json.loads(record_store.read_text(path))) if record_store.is_file(path) else default
 
 
 def save(path, value):
@@ -149,7 +150,7 @@ def carry_legacy_passes(root, unit, tier, state):
     for queue in (root / '.local/queue').glob('*/queue.tsv'):
         if any(u['dir'] == unit['dir'] for u in wq.read_queue(queue.parent)):
             retained.update(passing_before(queue.parent, unit, tier))
-    data = json.loads(git(root, 'show', 'origin/main:data/progress.json'))
+    data = progress_io.loads(git(root, 'show', 'origin/main:data/progress.json'))
     integrated = {f['rva'] for f in data['functions'] if f['status'] == 'matched'}
     retained -= integrated
     if not retained:
@@ -513,7 +514,7 @@ def accepted_baseline_emissions(tree, base, closure, symbols, final, bind):
     if not symbols:
         return set()
     from review_packet import digest_at
-    data = json.loads(git(tree, 'show', f'{base}:data/progress.json'))
+    data = progress_io.loads(git(tree, 'show', f'{base}:data/progress.json'))
     compared = {int(str(fn['rva']), 0) for fn in final['functions']}
     for fn in data.get('functions', []):
         if (fn.get('status') != 'matched' or fn['build_id'] != final['build_id']
@@ -714,7 +715,7 @@ def cleanup(root, unit):
 
 def cleanup_integrated(root):
     import work_queue as wq
-    origin = json.loads(git(root, 'show', 'origin/main:data/progress.json'))
+    origin = progress_io.loads(git(root, 'show', 'origin/main:data/progress.json'))
     matched = {(f['build_id'], f['rva']) for f in origin['functions'] if f.get('status') == 'matched'}
     for queue in (Path(root) / '.local/queue').glob('*/queue.tsv'):
         for unit in wq.read_queue(queue.parent):
@@ -770,7 +771,9 @@ def confirm_one(root, directory, args, env=None):
                     dest = tree / evidence
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(Path(root) / evidence, dest)
-        save(tree / 'data/progress.json', data)
+        # The tree's own tools are those of the harvest commit, so its file keeps the form it has.
+        path = tree / 'data/progress.json'
+        progress_io.write(path, data, progress_io.file_form(path))
         binding_list = tree / '.local/harvest-bind.txt'
         binding_list.write_text(h['task'] + '\n')
         command = [sys.executable, str(tree / 'tools/verifier/bind.py'), '--list', str(binding_list), '--unit-maps']

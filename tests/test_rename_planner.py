@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import progress_io  # noqa: E402
 import rename_planner as rp  # noqa: E402
 
 CL = rp.CRASHLOGGER_LABEL
@@ -203,7 +204,7 @@ class Fixture(unittest.TestCase):
         self.assertEqual(doc['summary']['verdicts'], {'rename': 1})
         self.assertNotIn('00401000', json.dumps(doc))
         self.assertEqual(rp.apply_inventory(doc, self.root), 1)
-        entry = json.loads((self.root / 'data/progress.json').read_text())['functions'][0]
+        entry = progress_io.load(self.root / 'data/progress.json')['functions'][0]
         self.assertEqual((entry['name'], entry['name_origin']), ('Widget::Spin', 'CRASHLOGGER_PDB'))
         self.assertIn(rp.SYMBOLS_LABEL, entry['name_source'])
 

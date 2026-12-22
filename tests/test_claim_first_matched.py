@@ -94,9 +94,74 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
             with mock.patch.object(bot, 'progress_inventory', return_value=inv):
                 self.assertEqual(bot.claim_first_problems(pr, functions={0x1000, 0x2000}), [])
             # 2 unmatched (0x2000 mapped + 0x3000 wrong build_id) -> 15 min wait rejects 2 min old claim.
-            with mock.patch.object(bot, 'progress_inventory', return_value=inv):
+            with mock.patch.object(bot, 'progress_inventory', return_value=inv), \
+                    mock.patch.object(bot, 'inherited_functions', return_value=set()):
                 probs = bot.claim_first_problems(pr, functions={0x1000, 0x2000, 0x3000})
             self.assertTrue(any('15 minutes' in p or 'before the PR' in p for p in probs), probs)
+
+    def _gate(self, functions, claimed, texts, *, body='Claim: #5'):
+        """claim_first_problems for changed units `texts`, with a day-old claim #5 on `claimed`; nothing is matched."""
+        number = max(9999, batch_claims.CLAIM_FIRST_FROM_PR + 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            def gh(_cmd, path):
+                if path.endswith(f'/pulls/{number}'):
+                    return {'user': {'login': 'contrib'}, 'body': body, 'created_at': '2026-12-20T00:00:00Z'}
+                if path.endswith('/issues/5'):
+                    return _claim_issue(5, 'contrib', 'toy', claimed, '2026-12-19T00:00:00Z')
+                if '/timeline?' in path:
+                    return []
+                raise AssertionError(f'unexpected gh path: {path}')
+
+            bot, inv = self._make_bot(tmp, [], gh_json=gh)
+            with mock.patch.object(bot, 'progress_inventory', return_value=inv), \
+                    mock.patch.object(bot, 'changed_unit_texts', return_value=texts):
+                return bot.claim_first_problems({'number': number, 'author': {'login': 'contrib'}}, functions=functions)
+
+    HEADER = 'class A { void Old(); void New(); };\n'
+    BASE = '// 0x1000 A::Old\n#include "A.h"\nvoid A::Old()\n{\n    Call(1);\n}\n'
+    ADDED = BASE.replace('#include', '// 0x2000 A::New\n#include') + 'void A::New()\n{\n    Call(2);\n}\n'
+
+    def test_a_function_the_extended_file_already_had_needs_no_claim(self):
+        texts = {'a.cpp': ([self.HEADER, self.ADDED], [self.HEADER, self.BASE])}
+        self.assertEqual(self._gate([0x1000, 0x2000], ['0x2000'], texts), [])
+        # The function the PR adds still needs one.
+        problems = self._gate([0x1000, 0x2000], ['0x1000'], texts)
+        self.assertEqual(len(problems), 1)
+        self.assertIn('0x2000', problems[0])
+        self.assertIn('no `Claim:', self._gate([0x1000, 0x2000], [], texts, body='')[0])
+
+    def test_comments_and_line_breaks_do_not_make_it_the_authors_function(self):
+        head = self.ADDED.replace('    Call(1);', '    // Why.\n\n        Call(1);')
+        self.assertEqual(self._gate([0x1000, 0x2000], ['0x2000'],
+                                    {'a.cpp': ([self.HEADER, head], [self.HEADER, self.BASE])}), [])
+
+    def test_an_include_or_declaration_above_the_first_function_does_not_either(self):
+        for line in ('#include "B.h"\n', '#include <cfloat>\n', 'class B;\n'):
+            with self.subTest(line.strip()):
+                head = self.ADDED.replace('#include "A.h"\n', '#include "A.h"\n' + line)
+                self.assertEqual(self._gate([0x1000, 0x2000], ['0x2000'],
+                                            {'a.cpp': ([self.HEADER, head], [self.HEADER, self.BASE])}), [])
+
+    def test_only_inherited_functions_need_no_claim_at_all(self):
+        texts = {'a.cpp': ([self.HEADER + '// note\n', self.BASE], [self.HEADER, self.BASE])}
+        self.assertEqual(self._gate([0x1000], [], texts, body=''), [])
+
+    def test_an_edited_renamed_or_unlocated_function_still_needs_a_claim(self):
+        base = [self.HEADER, self.BASE]
+        for case, head in (('edited', self.ADDED.replace('Call(1)', 'Call(3)')),
+                           ('renamed', self.ADDED.replace('A::Old', 'A::Older')),
+                           ('no definition', self.ADDED.replace('void A::Old()\n{\n    Call(1);\n}\n', ''))):
+            with self.subTest(case):
+                problems = self._gate([0x1000, 0x2000], ['0x2000'], {'a.cpp': ([self.HEADER, head], base)})
+                self.assertEqual(len(problems), 1)
+                self.assertIn('0x1000', problems[0])
+
+    def test_a_function_also_named_in_another_changed_unit_still_needs_a_claim(self):
+        texts = {'a.cpp': ([self.HEADER, self.BASE], [self.HEADER, self.BASE]),
+                 'b.cpp': (['// 0x1000 B::Other\nvoid B::Other()\n{\n}\n'], [])}
+        problems = self._gate([0x1000], ['0x2000'], texts)
+        self.assertEqual(len(problems), 1)
+        self.assertIn('0x1000', problems[0])
 
     def test_no_functions_and_no_expected_still_checks_body_entries(self):
         number = max(9999, batch_claims.CLAIM_FIRST_FROM_PR + 1)

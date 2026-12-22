@@ -75,6 +75,7 @@ from digest_v2 import review_binds  # noqa: E402
 import review_packet  # noqa: E402
 import family_review as fr  # noqa: E402
 from flow_state import state_lock, require_complete  # noqa: E402
+import progress_io  # noqa: E402
 
 PROGRESS = 'data/progress.json'
 TARGET = 'builds/target.json'
@@ -476,7 +477,7 @@ def load(root):
     state = _batch(root)
     if state is not None and state['loaded'] is not None:
         return state['loaded']
-    result = json.loads((root / PROGRESS).read_text()), json.loads((root / TARGET).read_text())
+    result = progress_io.load(root / PROGRESS), json.loads((root / TARGET).read_text())
     if state is not None:
         state['loaded'] = result
     return result
@@ -547,7 +548,6 @@ def now_utc():
 
 
 def write_progress(root, data):
-    import progress_io
     progress_io.write(root / PROGRESS, data)
 
 

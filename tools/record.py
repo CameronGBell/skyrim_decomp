@@ -47,7 +47,7 @@ PUSH_ATTEMPTS = 6
 
 
 def _load(root, name):
-    return json.loads(record_store.read_text(Path(root) / name))
+    return progress_io.unpack(json.loads(record_store.read_text(Path(root) / name)))
 
 
 def review_blob_digest(blob):

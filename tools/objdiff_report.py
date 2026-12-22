@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+import progress_io
+
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_CATEGORY = 'text'
 TEXT_LABEL = 'Lower bound (% of .text, includes CRT/import code)'
@@ -31,7 +33,7 @@ def measures(functions, total_code=None, total_functions=None):
 
 
 def build_report(root):
-    progress = json.loads((root / 'data/progress.json').read_text(encoding='utf-8'))
+    progress = progress_io.load(root / 'data/progress.json')
     census = json.loads((root / 'data/scope.json').read_text(encoding='utf-8'))
     build_id = census['build_id']
     code_section = census.get('image', {}).get('pe_code_virtual_size')

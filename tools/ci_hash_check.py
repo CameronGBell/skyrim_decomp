@@ -22,6 +22,7 @@ from compare import check_relocation_layout, code_section_sha256, find_function
 from pecoff import CoffObject, Reject
 from source_digest import include_closure
 from digest_v2 import tu_digest
+import progress_io
 
 SELF_TEST_RVAS = (contrib.SELF_TEST_RVA, 0x405a50, 0x1f3560)
 
@@ -51,7 +52,7 @@ def probe(root, bindir, toolset=toolsets.DEFAULT):
 
 def reference(root, rva):
     """Only an accepted, currently bound, single-code-section public record is a reference."""
-    inventory = json.loads((root / 'data/progress.json').read_text())
+    inventory = progress_io.load(root / 'data/progress.json')
     fn = next(f for f in inventory['functions'] if f['rva'] == rva)
     if fn['status'] != 'matched':
         raise ValueError('self-test reference is no longer matched')

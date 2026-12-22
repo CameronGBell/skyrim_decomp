@@ -21,6 +21,7 @@ from pathlib import Path
 import sys
 
 from claimable import sharded_json, write_sharded
+import progress_io
 
 SCHEMA = 1
 QUEUE_PATH = 'data/ready-queue.json'
@@ -183,7 +184,7 @@ def load_hubs(repo):
 
 def _keyed(repo, key):
     try:
-        progress = json.loads((Path(repo) / 'data/progress.json').read_text())
+        progress = progress_io.load(Path(repo) / 'data/progress.json')
         queue = read_queue(repo, progress.get('target_build_id'))
         return {int(e['rva'], 16): e for e in queue.get(key, [])}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -201,7 +202,7 @@ def main(argv=None):
     publishing = args.out is None or args.out.resolve() == published.resolve()
     if args.limit is not None and (publishing or args.limit < 0):
         ap.error('--limit requires a separate --out path and a nonnegative count')
-    progress = json.loads((Path(args.repo) / 'data/progress.json').read_text())
+    progress = progress_io.load(Path(args.repo) / 'data/progress.json')
     doc = build(load_rows(args.function_table), progress, args.limit)
     if publishing:
         write_sharded(args.repo, QUEUE_PATH, doc, 'entries', ROWS_PER_PART)

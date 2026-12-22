@@ -18,6 +18,7 @@ import tempfile
 
 import draft_bundle
 import giveup
+import progress_io
 import record_store
 from source_digest import INCLUDE_ROOTS, include_closure, quoted_includes
 
@@ -41,7 +42,7 @@ def rva(value):
 
 def integrated(repo):
     subprocess.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=repo, check=True)
-    data = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/progress.json'], cwd=repo))
+    data = progress_io.loads(subprocess.check_output(['git', 'show', 'origin/main:data/progress.json'], cwd=repo))
     return {(f['build_id'], rva(f['rva'])) for f in data['functions'] if f['status'] == 'matched'}
 
 

@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 from _common import BUILD, REPO, private
+import progress_io
 
 args = sys.argv[1:]
 
@@ -36,7 +37,7 @@ def git(*a):
 
 matched = set()
 try:
-    for v in json.loads(git('show', 'origin/main:data/progress.json')).get('functions') or []:
+    for v in progress_io.loads(git('show', 'origin/main:data/progress.json')).get('functions') or []:
         if v.get('status') == 'matched' and v.get('build_id') == BUILD:
             rva = v.get('rva')
             matched.add(hex(rva) if isinstance(rva, int) else str(rva).lower())

@@ -12,6 +12,7 @@ import compare
 import compare_runtime
 import contrib
 from pecoff import CoffObject, PeImage, Reject
+import progress_io
 import target_hashes as hashes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ def audit(root, image_path, msvc, work):
     tool = contrib.check_toolchain(ctx)
     if tool['status'] != 'ok':
         raise ValueError('toolchain pin differs')
-    inventory = {f['rva']: f for f in json.loads((root / 'data/progress.json').read_text())['functions']}
+    inventory = {f['rva']: f for f in progress_io.load(root / 'data/progress.json')['functions']}
     targets = {f['rva']: f for f in manifest['functions']}
     rvas = json.loads((root / 'data/target-hashes/determinism-sample.json').read_text())['rvas']
     if len(rvas) != 50 or len(set(rvas)) != 50:

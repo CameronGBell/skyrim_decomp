@@ -2477,6 +2477,13 @@
         "__security_check_cookie",
         "__security_cookie"
       ]
+    },
+    {
+      "sha256": "254df8520871d738cca3a046b6b7177f38cd6ef1f8852b6c24db3b5ef5c268ab",
+      "base": 91,
+      "added": [
+        "__C_specific_handler"
+      ]
     }
   ]
 }
