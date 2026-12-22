@@ -11,7 +11,7 @@
         "a found flag",
         "an inline helper for the second part"
       ],
-      "still_differs": "the target saves one float register late and has a second exit",
+      "still_differs": "the draft has a single exit where a second one is needed",
       "suspected_cause": "where the original function returns early",
       "best_similarity": 70.75,
       "similarity_basis": "aligned matching bytes (unverified)",

@@ -11,7 +11,7 @@
         "an inline getter",
         "a separate multiply statement"
       ],
-      "still_differs": "a member is reloaded before a multiplication instead of after it; the run-time type information says the owner is MovementPathManagerAgentLoadedAreaMonitor",
+      "still_differs": "the draft reads one member at another point of the calculation; the run-time type information says the owner is MovementPathManagerAgentLoadedAreaMonitor",
       "suspected_cause": "how the scaled value reaches the store",
       "best_similarity": 94.81,
       "similarity_basis": "aligned matching bytes (unverified)",

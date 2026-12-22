@@ -11,7 +11,7 @@
         "an inline setter",
         "an explicit read, or and store of the flags"
       ],
-      "still_differs": "the virtual table is stored after the first member update",
+      "still_differs": "the draft completes the base before the first member update",
       "suspected_cause": "order of base and member initialisation",
       "best_similarity": 64.18,
       "similarity_basis": "aligned matching bytes (unverified)",

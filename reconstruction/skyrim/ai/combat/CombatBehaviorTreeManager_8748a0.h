@@ -5,7 +5,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorTreeManager, trees: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // CombatBehaviorTreeManager::InitializeTrees, CombatBehaviorTree, CombatBehaviorTreeNode, name, root: CRASHLOGGER_PDB(59818@2026.10.24)
-// value, next, entries, begin, end, BSTScatterTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// value, next, entries, begin, end: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTScatterTable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view
 // CombatBehaviorTree: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the 874660 header does not give the tree its virtual table
 // BSTSingletonImplicit: STANDIN GUESS(low)
 // Entry, Iterator, CombatBehaviorTreeMap, key, capacity, cur, endPtr, GetValue, Unk_00, unk00, unk10: GUESS(low)
@@ -123,6 +124,6 @@ class CombatBehaviorTreeManager : public BSTSingletonImplicit
 public:
     void InitializeTrees();  // compared: 0x8748a0
 
-    BSTScatterTable<BSFixedString, CombatBehaviorTree*> trees;  // 00
+    CombatBehaviorTreeMap trees;  // 00
 };
 static_assert(sizeof(CombatBehaviorTreeManager) == 0x30, "CombatBehaviorTreeManager size");

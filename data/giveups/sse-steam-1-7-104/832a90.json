@@ -11,7 +11,7 @@
         "smart pointer members",
         "a nested struct with its own constructor"
       ],
-      "still_differs": "the target clears a second register for the later members; the candidate reuses the first",
+      "still_differs": "the draft initialises the later members slightly more compactly",
       "suspected_cause": "a member type with its own inline constructor",
       "best_similarity": 48.41,
       "similarity_basis": "aligned matching bytes (unverified)",

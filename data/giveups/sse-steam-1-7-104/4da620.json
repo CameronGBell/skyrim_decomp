@@ -11,7 +11,7 @@
         "a result variable",
         "early returns"
       ],
-      "still_differs": "the target saves one register late and keeps its early exits separate",
+      "still_differs": "the draft merges its early exits",
       "suspected_cause": "where the original function splits its early exits",
       "best_similarity": 74.53,
       "similarity_basis": "aligned matching bytes (unverified)",

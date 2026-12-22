@@ -11,7 +11,7 @@
         "separate globals instead of one struct",
         "a local copy of one counter"
       ],
-      "still_differs": "the two counters are loaded in the opposite order before they are added",
+      "still_differs": "the draft reads the two counters in the other order",
       "suspected_cause": "operand order chosen by the compiler",
       "best_similarity": 89.09,
       "similarity_basis": "aligned matching bytes (unverified)",
