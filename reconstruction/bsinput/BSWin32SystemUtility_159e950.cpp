@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSWin32SystemUtility: EXE_RTTI
 // steamAPIInitialized, virtualKeyboardDone, virtualKeyboardCancel, virtualKeyboardUserParam, steamUtils: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSWin32SystemUtility::RequestEncryptedAppTicket, BSWin32SystemUtility::OnEncryptedAppTicket, BSWin32SystemUtility::OnGamepadTextInputDismissed, Callback, kTextCapacity, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, unk128, encryptedTicketResult, unk1E9, gSteamUserContext, gUnk143699EE0: GUESS(low)
-// SteamUser, ISteamUser, ISteamUser::RequestEncryptedAppTicket, ISteamUtils, ISteamUtils::GetEnteredGamepadTextLength, ISteamUtils::GetEnteredGamepadTextInput, GamepadTextInputDismissed_t, m_bSubmitted, CCallResult, CCallResult::Set, Function, CCallbackBase, Unk_00, apiCall, object, callback, unk08, EncryptedAppTicketResponse_t, SteamInternal_ContextInit, SteamAPI_RegisterCallResult, SteamAPI_UnregisterCallResult: GUESS(high) STANDIN; public Steamworks names
+// BSWin32SystemUtility::RequestEncryptedAppTicket, BSWin32SystemUtility::OnEncryptedAppTicket, BSWin32SystemUtility::OnGamepadTextInputDismissed, Callback, kTextCapacity, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, unk08, unk128, encryptedTicketResult, unk1E9, gSteamUserContext, gUnk143699EE0, apiCall, object, callback: GUESS(low)
+// SteamUser, ISteamUser, ISteamUser::RequestEncryptedAppTicket, ISteamUtils, ISteamUtils::GetEnteredGamepadTextLength, ISteamUtils::GetEnteredGamepadTextInput, GamepadTextInputDismissed_t, m_bSubmitted, CCallResult, CCallResult::Set, Function, CCallbackBase, EncryptedAppTicketResponse_t, SteamInternal_ContextInit, SteamAPI_RegisterCallResult, SteamAPI_UnregisterCallResult: GUESS(high) STANDIN; public Steamworks names
 // 0x159e950 BSWin32SystemUtility::RequestEncryptedAppTicket
 // CI hash: 0x159e950 ?RequestEncryptedAppTicket@BSWin32SystemUtility@@UEAAXXZ
 // Adapted bodies: none
