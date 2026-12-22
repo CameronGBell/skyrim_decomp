@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AStarSearch, NavMeshSearchClosePoint, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // NavMeshSearchClosePoint::unk08, NavMeshSearchClosePoint::unk160, NavMeshSearchClosePoint::unk168: GUESS(low); offsets from the image, purposes unknown
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through BSTSmartPointer.h
 #pragma once
 
 #include <cstddef>

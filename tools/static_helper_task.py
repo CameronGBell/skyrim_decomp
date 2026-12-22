@@ -21,12 +21,13 @@ for _path in (HERE, HERE / 'verifier'):
 
 import bind  # noqa: E402
 import compare_internal  # noqa: E402
-from pecoff import STORAGE_EXTERNAL, STORAGE_STATIC, CoffObject, Reject  # noqa: E402
+from pecoff import STORAGE_EXTERNAL, STORAGE_STATIC, SYM_UNDEFINED, CoffObject, Reject  # noqa: E402
 
 # Byte offset of the symbol-table pointer in a COFF header, and of the storage class in a symbol record.
 SYMTAB_POINTER = 8
 STORAGE_OFFSET = 16
 RECORD_SIZE = 18
+FRAME_HANDLER = '__CxxFrameHandler3'
 
 
 def _admitted(obj, name):
@@ -88,6 +89,23 @@ def binding_config(repo, task_dir):
     return {}
 
 
+def frame_handler(repo, build_id, obj):
+    """{name: entry} of the C++ frame handler from the build's committed symbol map, {} when `obj` does not use it.
+
+    Only unwind info names the handler, and bind reads code references, so it neither binds the handler nor
+    lists it as unbound. The family generators take it from the same map. A map without it raises KeyError:
+    contrib reads a ValueError or OSError from here as "not a static helper" and would hide the cause.
+    """
+    if not any(s.name == FRAME_HANDLER and s.section == SYM_UNDEFINED for s in obj.symbols.values()):
+        return {}
+    name = f'reports/{build_id}/symbol-map.json'
+    path = Path(repo) / name
+    symbols = json.loads(path.read_text())['symbols'] if path.is_file() else {}
+    if FRAME_HANDLER not in symbols:
+        raise KeyError(f'{name} does not name {FRAME_HANDLER}, which the static helper\'s object needs')
+    return {FRAME_HANDLER: symbols[FRAME_HANDLER]}
+
+
 def build(repo, task, fn, symbol, obj_blob, dest, revision, config, hints_from=None):
     """Write `dest/task.json` (schema 2, one internal function) and its private `dest/symbols.json`.
 
@@ -102,6 +120,7 @@ def build(repo, task, fn, symbol, obj_blob, dest, revision, config, hints_from=N
     helper = found[0]
     selector = compare_internal.selector(obj, helper)
     compare_internal.check_selector(selector)
+    handler = frame_handler(repo, task['build_id'], obj)
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     one = dict(fn, symbol=symbol)
@@ -129,7 +148,7 @@ def build(repo, task, fn, symbol, obj_blob, dest, revision, config, hints_from=N
             raise ValueError(f'{name} names several static symbols of the object')
         scoped[compare_internal.local_key(revision, task['compiled'], name,
                                           compare_internal.selector(obj, statics[name][0]))] = entry
-    smap['symbols'] = scoped
+    smap['symbols'] = {**scoped, **handler}
     (dest / 'symbols.json').write_text(json.dumps(smap, indent=2) + '\n')
     final = json.loads((dest / 'task.json').read_text())
     final['task_schema'] = 2

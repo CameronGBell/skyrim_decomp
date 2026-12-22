@@ -141,6 +141,62 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(next(s.storage for s in CoffObject(blob).symbols.values() if s.name == HELPER), 3)
 
 
+class FrameHandlerTests(unittest.TestCase):
+    """A helper with a C++ exception frame gets the frame handler's address from the build's committed symbol map."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        unit = fx.Unit()
+        fx.packed_parent(unit, HELPER, fx.LEAF_FUNCLET)
+        unit.symbols = [(name, value, section, kind, 3 if name == HELPER else storage)
+                        for name, value, section, kind, storage in unit.symbols]
+        self.args = fx.unit_inputs(unit, HELPER, fx.image_externals())
+        self.revision = fx.sha256(b'synthetic unit digest')
+        self.args['task']['source_revision'] = self.args['build_record']['source_revision'] = self.revision
+        self.task, self.fn = task_for(self.args['task']['rva'], self.args['task']['size'])
+        write_hints(self.dir / 'orig', **{HELPER: self.fn['rva']})
+
+    def commit_table(self, symbols):
+        path = self.dir / 'reports/synthetic-fixture/symbol-map.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({'schema': 1, 'build_id': 'synthetic-fixture', 'symbols': symbols, 'folds': []}))
+
+    def compare(self, handler_rva):
+        self.commit_table({'__CxxFrameHandler3': {'rva': handler_rva, 'size': None}, 'unrelated': {'rva': 1, 'size': None}})
+        obj = self.args['object_bytes']
+        report = sht.build(self.dir, self.task, self.fn, HELPER, obj, self.dir / 'helper', self.revision, {},
+                           hints_from=self.dir / 'orig')
+        smap = (self.dir / 'helper/symbols.json').read_bytes()
+        self.assertEqual(json.loads(smap)['symbols']['__CxxFrameHandler3'], {'rva': handler_rva, 'size': None})
+        self.assertNotIn('unrelated', json.loads(smap)['symbols'])
+        task = dict(self.args['task'], task_schema=2, internal_identity=ci.make_identity(
+            obj, HELPER, report['selector'], self.revision, self.args['task']['source_path']))
+        return ci.compare(task, self.args['manifest'], self.args['recipe_bytes'], self.args['build_record'], obj,
+                          self.args['image_bytes'], smap)
+
+    def test_the_handler_comes_from_the_committed_table(self):
+        got = self.compare(fx.HANDLER_THUNKS['__CxxFrameHandler3'])
+        self.assertEqual(got['result'], 'pass', got['detail'])
+        self.assertEqual(got['coverage']['eh']['handlers'], {'__CxxFrameHandler3': 1})
+
+    def test_the_comparator_still_checks_the_handler(self):
+        self.assertEqual(self.compare(fx.OTHER_THUNK)['reason'], 'eh-handler-mismatch')
+
+    def test_a_table_without_the_handler_stops_the_compare(self):
+        path = self.dir / 'candidate.obj'
+        path.write_bytes(self.args['object_bytes'])
+        ctx = types.SimpleNamespace(env={}, local=self.dir)
+        for symbols in (None, {}):
+            if symbols is not None:
+                self.commit_table(symbols)
+            with self.subTest(symbols=symbols), mock.patch.object(contrib, 'find_objdump', return_value=None), \
+                    self.assertRaisesRegex(KeyError, 'symbol-map.json does not name __CxxFrameHandler3'):
+                contrib.static_helper_inputs(ctx, self.dir, self.dir / 'orig', self.task, self.fn,
+                                             {'object': path, 'digest': self.revision}, self.dir / 'image.exe', self.dir)
+
+
 class ContribCompareTests(unittest.TestCase):
     """compare_function routes a helper through the internal comparator and every other function as before."""
 

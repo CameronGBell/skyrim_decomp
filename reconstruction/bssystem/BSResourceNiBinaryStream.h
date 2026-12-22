@@ -5,12 +5,13 @@
 // NiBinaryStream, BufferInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream: EXE_RTTI
 // good, seek, tell, get_info, set_endian_swap, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// buffer, totalSize, bufferAllocSize, bufferReadSize, bufferPos, streamPos, pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// buffer, totalSize, bufferAllocSize, bufferReadSize, bufferPos, streamPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSResourceNiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetEndianSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG names the slot set_endian_swap
 // Stream, StreamBuffer: STANDIN GUESS(low); BSResource::Stream is the NG name of the pointee, its members are unnamed here
-// refCount, flags, owner, data, begin, limit, position: GUESS(low)
+// unk1C, unk0C, refCount, flags, owner, data, begin, limit, position: GUESS(low)
+// BSResource::Stream::Close: GUESS(low); called before releasing the stream reference
 #pragma once
 
 #include <cstdint>
@@ -24,7 +25,7 @@ struct BufferInfo
 	std::uint32_t bufferReadSize;   // 10
 	std::uint32_t bufferPos;        // 14
 	std::uint32_t streamPos;        // 18
-	std::uint32_t pad1C;            // 1C
+	std::uint32_t unk1C;            // 1C
 };
 static_assert(sizeof(BufferInfo) == 0x20, "BufferInfo size");
 
@@ -44,18 +45,17 @@ public:
 	virtual void          set_endian_swap(bool a_doSwap) = 0;  // 05
 
 	std::uint32_t _absoluteCurrentPos;  // 08
-	std::uint32_t _pad0C;               // 0C
+	std::uint32_t unk0C;               // 0C
 	ReadFn*       _readFn;              // 10
 	WriteFn*      _writeFn;             // 18
 };
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
-// WrittenCount: GUESS(low); the byte count the stream write reports back, with an empty destructor
+// WrittenCount: GUESS(low); the byte count the stream write reports back
 struct WrittenCount
 {
 	std::uint64_t value;
 	WrittenCount() : value(0) {}
-	~WrittenCount() {}
 };
 
 namespace BSResource
@@ -65,7 +65,7 @@ namespace BSResource
 	public:
 		virtual ~Stream();            // 00
 		virtual void Unk_01();        // 01
-		virtual void Unk_02();        // 02
+		virtual void Close();         // 02
 		virtual void Unk_03();        // 03
 		virtual void Unk_04();        // 04
 		virtual void Unk_05();        // 05
@@ -73,8 +73,8 @@ namespace BSResource
 		virtual void Unk_07(void* a_data, std::uint64_t a_size, WrittenCount* a_out);  // 07
 
 		std::uint32_t totalSize;  // 08
-		std::uint32_t pad0C;      // 0C
-		std::uint32_t refCount;   // 10
+		std::uint32_t unk0C;      // 0C
+		long          refCount;   // 10
 	};
 }
 
@@ -95,9 +95,21 @@ public:
 	void*               data;      // 28
 	std::uint32_t       flags;     // 30
 
+	// TestBufferRelease, ReleaseBuffer: GUESS(low); buffer ownership helpers
+	bool TestBufferRelease();
+	void ReleaseBuffer();
+
 	// FillInfo: GUESS(low); callee of get_info
 	void FillInfo(BufferInfo* a_info, std::uint32_t* a_readSize, std::uint64_t a_posAndError);
 };
+
+// BufferHeap: GUESS(low) STANDIN
+// StreamBufferHeap, BufferHeapState, EnsureBufferHeap, FreeStreamBuffer: GUESS(low)
+struct BufferHeap;
+extern BufferHeap StreamBufferHeap;
+extern std::uint32_t BufferHeapState;
+void EnsureBufferHeap(BufferHeap*, std::uint32_t*);
+void FreeStreamBuffer(BufferHeap*, StreamBuffer*, bool);
 
 class BSResourceNiBinaryStream : public NiBinaryStream
 {

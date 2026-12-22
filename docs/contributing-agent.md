@@ -307,6 +307,9 @@ deletion-only branch. Remove the unit first, in a pull request that does nothing
   the same pull request takes it out of this route.
 - No `matched` function may lose its unit: each function the files name is not `matched`, or its record names
   another unit that stays.
+- A function that is not `matched` can still keep the record of an older attempt. The check then names it: ask a
+  maintainer to run `python3 tools/unit_deletion.py release 0x<rva>` in a separate pull request, and then update
+  your branch from `main`.
 - Claim the functions that are not `matched` first, and wait until the claim is at least 15 minutes old, also for
   a single function. Then open the pull request with `gh pr create`, with the `Claim: #<issue>` line and the
   reason in its description, and post a self-review (`python3 tools/contrib.py self-review <PR>`,
