@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MovementPathManagerAgentAvoidBox, MovementPathManagerAgent, MovementAgent, BSIntrusiveRefCounted, IMovementPathManagerAgent, IPipelineStageInterface, BSPathingStreamRead: EXE_RTTI
 // MovementAgent::LoadGame, MovementAgent::movementState, MovementAvoidBoxQuery, MovementAvoidBoxQuery::Read: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadPathManagerState, ReadFloat, ReadState, ReadStateInto, field, ReadBool, ReadOwnerLink, ReadTargetLink, avoidState, avoidRadius, query, ownerLink, targetLink, avoidEnabled, stream, readState, readValue, readFlag, link, refCount, unk*, Slot*: GUESS(low)
+// LoadPathManagerState, ReadFloat, ReadState, ReadStateInto, field, ReadBool, ReadIndex, readIndex, ReadOwnerLink, ReadTargetLink, avoidState, avoidRadius, query, ownerLink, targetLink, avoidEnabled, stream, readState, readValue, readFlag, link, refCount, unk*, Slot*: GUESS(low)
 // AvoidBoxOwnerLink, AvoidBoxTargetLink: STANDIN GUESS(low)
 #pragma once
 
@@ -18,7 +18,7 @@ public:
     virtual void Slot03() = 0;
     virtual void ReadState(std::uint32_t& readState) = 0;
     virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
+    virtual void ReadIndex(std::uint16_t& readIndex) = 0;
     virtual void Slot07() = 0;
     virtual void Slot08() = 0;
     virtual void Slot09() = 0;

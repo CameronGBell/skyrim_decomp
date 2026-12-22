@@ -4,22 +4,17 @@
   "rva": "0x120a420",
   "records": [
     {
-      "category": "control-flow",
+      "category": "register-schedule",
       "tried": [
-        "to computed first",
-        "from computed first",
-        "inline filter helper taking both triangles",
-        "if and explicit returns",
-        "first body",
-        "swap declaration order",
-        "inline filter helper taking both pointers",
-        "early return form instead of helper"
+        "each triangle computed first",
+        "an inline filter helper that takes both triangles",
+        "explicit returns"
       ],
-      "still_differs": "the draft tests the first pointer before forming the second",
-      "suspected_cause": "the original adapter's inline helpers",
+      "still_differs": "the two triangle addresses are formed in the other order",
+      "suspected_cause": "an inline accessor or helper",
       "best_similarity": 39.13,
       "similarity_basis": "aligned matching bytes (unverified)",
-      "model": "claude-opus-5-6",
+      "model": "claude-sonnet-5-6",
       "harness": "sr",
       "lane": "contributor",
       "best_code": {

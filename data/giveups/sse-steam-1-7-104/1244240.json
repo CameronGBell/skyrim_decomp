@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1244240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "five separate reads",
+        "a loop over the three middle values"
+      ],
+      "still_differs": "the draft saves fewer registers",
+      "suspected_cause": "unknown; only two forms were tried",
+      "best_similarity": 40.16,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11fe0d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an early return with std::min",
+        "a guard block with a ternary clamp",
+        "an unsigned shift",
+        "an in-place clamp"
+      ],
+      "still_differs": "the draft saves its registers before the early exit and keeps one fewer",
+      "suspected_cause": "unknown",
+      "best_similarity": 19.58,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
