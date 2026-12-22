@@ -101,6 +101,7 @@ struct Head4d1540
 
     std::uint64_t unk00;             // 00
     std::uint16_t unk08;             // 08
+    // alignas: GUESS(low); places the field at 10, the four bytes before it are not identified
     alignas(8) std::uint32_t unk10;  // 10
 };
 

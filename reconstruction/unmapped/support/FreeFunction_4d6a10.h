@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations from other repository units).
+// Source exposure: mixed (the pinned image listing; sibling-derived array declarations through bscore/BSTArray_3aa130.h; other repository units).
 // Code origin: original reconstruction from the pinned image listing; the array and element come from FreeFunction_4d6960.
 // SPDX-License-Identifier: CC0-1.0
 // Function4d6a10, a_array, a_first, a_count: GUESS(low) STANDIN; owner is not identified

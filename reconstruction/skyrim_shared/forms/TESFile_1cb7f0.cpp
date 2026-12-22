@@ -4,6 +4,8 @@
 // 0x1cb7f0 TESFile::SetInteriorOffsetForCell
 // CI hash: 0x1cb7f0 ?SetInteriorOffsetForCell@TESFile@@QEAAXPEBVTESObjectCELL@@I@Z
 // Adapted bodies: none
+// TESFile::SetInteriorOffsetForCell: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); inlines BSTArray::Add
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #include "TESFile_1cb7f0.h"
 
 // Stores the file offset of the cell, adding its record when it is missing.

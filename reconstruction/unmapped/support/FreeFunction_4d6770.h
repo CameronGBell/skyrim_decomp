@@ -7,5 +7,5 @@
 #include "FreeFunction_4d6960.h"
 
 // Destroy one element in place, releasing both of its references.
-// noexcept: the target has no exception table for this function, as a destructor call needs none.
+// noexcept: GUESS(low); without it the compiled function differs in its unwind data.
 void Function4d6770(Element4d6960& a_element) noexcept;

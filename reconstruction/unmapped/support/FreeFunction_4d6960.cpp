@@ -1,5 +1,5 @@
 // CI hash: 0x4d6960 ?Function4d6960@@YAXAEAV?$BSTArray@UElement4d6960@@VBSTArrayHeapAllocator@@@@_N@Z
-// Source exposure: mixed (the pinned image listing; declarations from other repository units).
+// Source exposure: mixed (the pinned image listing; sibling-derived array declarations through bscore/BSTArray_3aa130.h; other repository units).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function4d6960: GUESS(low) STANDIN

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations from other repository units).
+// Source exposure: mixed (the pinned image listing; sibling-derived array declarations through bscore/BSTArray_3aa130.h; other repository units).
 // Code origin: original reconstruction from the pinned image listing; the array comes from bscore/BSTArray_3aa130, the smart pointers from FreeFunction_4d1540 and bscore/BSTSmartPointer.
 // SPDX-License-Identifier: CC0-1.0
 // Element4d6960, Element4d6960::node, Element4d6960::unk08, Element4d6960::owned, Function4d6960, a_array, a_deallocate: GUESS(low) STANDIN; owner and element type are not identified

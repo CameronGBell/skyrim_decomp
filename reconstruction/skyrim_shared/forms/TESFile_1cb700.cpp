@@ -4,6 +4,8 @@
 // 0x1cb700 TESFile::Function1cb700
 // CI hash: 0x1cb700 ?Function1cb700@TESFile@@QEAAXPEBVTESObjectCELL@@I@Z
 // Adapted bodies: none
+// TESFile::Function1cb700: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); inlines BSTArray::Add
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #include "TESFile_1cb700.h"
 
 // Stores a value in the record of the cell, adding the record when it is missing.

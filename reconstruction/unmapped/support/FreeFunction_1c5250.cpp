@@ -4,6 +4,8 @@
 // 0x1c5250 Function1c5250
 // CI hash: 0x1c5250 ?Function1c5250@@YAIAEAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AEBVBSFixedString@@@Z
 // Adapted bodies: none
+// Function1c5250: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); inlines BSTArray::Add
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #include "FreeFunction_1c5250.h"
 
 // Appends the string to the array unless an element already points at the same pooled text.

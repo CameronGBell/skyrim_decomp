@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the engine array declarations from another repository unit).
+// Source exposure: mixed (the pinned image listing; sibling game-code names and body through the shared header bscore/BSTArray_3aa130.h).
 // Code origin: original reconstruction from the pinned image listing; calls BSTArray::Add as declared in bscore/BSTArray_3aa130, the element is declared in FreeFunction_4d1540.
 // SPDX-License-Identifier: CC0-1.0
 // Function4d3a50, a_array, a_head: GUESS(low) STANDIN; owner and element type are not identified
+// Function4d3a50: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low); inlines BSTArray::Add
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #pragma once
 
 #include "FreeFunction_4d1540.h"
