@@ -181,7 +181,14 @@ class AgyBackendTests(unittest.TestCase):
         pr = {'number': 42, 'headRefOid': 'a' * 40, 'author': {'login': 'contrib'}}
         bot.record(pr, state, [0x10])
         self.assertEqual(len(recorded_argv), 1)
+        self.assertNotIn('--credits', recorded_argv[0])
         self.assertEqual(recorded_argv[0][recorded_argv[0].index('--model') + 1], 'gemini-4-neon-high')
+        state = FakeState({'records': str(self.dir / 'recs'), 'comment_only_pr': True, 'units': {'reconstruction/A.cpp': [0x10]}})
+        with mock.patch.object(pr_bot.original_authors, 'find', return_value={0x10: ['writer']}) as find:
+            bot.record(pr, state, [0x10])
+        self.assertEqual(find.call_args.args[2], {0x10: 'reconstruction/A.cpp'})
+        credits = Path(recorded_argv[1][recorded_argv[1].index('--credits') + 1])
+        self.assertEqual(json.loads(credits.read_text()), {'0x10': ['writer']})
 
 
 if __name__ == '__main__':

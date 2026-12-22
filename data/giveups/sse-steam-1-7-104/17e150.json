@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17e150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Find and Append as array members"
+      ],
+      "still_differs": "only the order of the four call arguments",
+      "suspected_cause": "unknown",
+      "best_similarity": 98.94,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

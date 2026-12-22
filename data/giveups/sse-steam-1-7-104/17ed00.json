@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17ed00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "out-of-line template lookup, several reset and condition spellings"
+      ],
+      "still_differs": "one branch keeps a pointer in another register and is merged differently",
+      "suspected_cause": "the shape of the smart pointer reset",
+      "best_similarity": 93.61,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -670,6 +670,42 @@ class IntakeTests(Base):
         self.assertIn('tools/x.py:1: outside contributor scope', text)
         self.assertIn('file-size-cap', text)
 
+    def test_a_refused_comment_already_at_the_base_does_not_block(self):
+        cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
+        cpp.write_text(cpp.read_text() + '// Drafted by claude-x.\n')
+        self.commit()
+        cpp.write_text(cpp.read_text() + '// Reads the flag.\n')
+        self.commit()
+        ctx = self.ctx(repo=self.repo)
+        self.assertEqual(contrib.intake_problems(ctx, 'HEAD~1', 'HEAD'), [])
+        self.assertTrue(any('R40' in p for p in contrib.intake_problems(ctx, 'HEAD~2', 'HEAD')))
+        # Main drops the comment after the branch left it: the branch still did not add it.
+        self.git('branch', '-q', 'work')
+        self.git('switch', '-q', '-c', 'upstream', 'HEAD~1')
+        cpp.write_text(cpp.read_text().replace('// Drafted by claude-x.\n', ''))
+        self.commit()
+        self.git('switch', '-q', 'work')
+        self.assertEqual(contrib.intake_problems(ctx, 'upstream', 'HEAD'), [])
+        rows = [('M', 'reconstruction/forms/TESActorBaseData.cpp')]
+        tree = subprocess.run(['git', 'rev-parse', 'HEAD^{tree}'], cwd=self.repo, check=True, capture_output=True,
+                              text=True).stdout.strip()
+        for head in (None, tree):
+            problems = contrib.intake_problems(ctx, 'upstream', head, files=rows)
+            self.assertFalse([p for p in problems if 'R40' in p], head)
+
+    def test_deleting_a_unit_names_the_route_that_allows_it(self):
+        self.commit()
+        self.git('rm', '-q', 'reconstruction/forms/TESActorBaseData.h', 'reconstruction/forms/TESActorBaseData.cpp')
+        self.commit()
+        problems = contrib.intake_problems(self.ctx(repo=self.repo), 'HEAD~1', 'HEAD')
+        self.assertEqual(len(problems), 2)
+        for problem in problems:
+            self.assertRegex(problem, r'^reconstruction/forms/TESActorBaseData\.(h|cpp):1: delete a unit file in a pull '
+                                      r'request of its own')
+            self.assertIn('"Deletion-only PRs"', problem)
+            self.assertTrue(problem.endswith('; fix: restore the file here and follow that section'), problem)
+        self.assertIn('\n## Deletion-only PRs\n', (ROOT / 'docs/contributing-agent.md').read_text(encoding='utf-8'))
+
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
         cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
         cpp.write_text(cpp.read_text().replace(

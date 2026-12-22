@@ -50,6 +50,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "confirmed the unsolved frame-layout pattern; searched cookbook and near-tier lessons for a matched spelling of a dead stack frame around a zero return"
+      ],
+      "still_differs": "no honest O2 spelling keeps a dead stack slot around a zero return",
+      "suspected_cause": "frame kept from code removed late in compilation; triage this shape",
+      "model": "qwen4-35b-a3b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

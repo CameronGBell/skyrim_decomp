@@ -4,10 +4,18 @@
 // NiStream::Unk_07, NiStream::Save1, NiStream::~NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::LoadObjectSizeTable, NiStream::iStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Code origin: original; the listing and community declarations, except the adapted body named below
-// Adapted bodies: NiBinaryStream::read, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/N/NiBinaryStream.h:70 (kept in the stand-in NiBinaryStream, with the read-function call inlined)
+// Adapted bodies: NiBinaryStream::read, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/N/NiBinaryStream.h:70 (kept in the stand-in NiBinaryStream, with the read-function call inlined); NiBinaryStream::binary_write, from the same checkout, src/RE/N/NiBinaryStream.cpp:33 (write-function call inlined)
 // NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::read, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::WriteFn, NiBinaryStream::_writeFn, NiBinaryStream::binary_write, NiBinaryStream::write: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::AdvanceChars: GUESS(low); the out-of-line C-string writer at 0xeae250
+// SaveHeaderWords, NiStream::header: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream::saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C
+// NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_acNifHeaderLine: STANDIN GUESS(low); the header line, whose text is not recovered
+// g_unk1420CEDE4, g_unk1420CEDE8: GUESS(low); the version words and header line SaveHeader
+// references, bound by address
 // unk01..unk0F, Unk_10: GUESS(low); placeholder vtable slots that put Unk_10 at slot 16 (offset 0x80), the slot Save1 calls
-// streamPtr2A0, unknown0C, unknown008..unknown210, unknown2A8..unknown618: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
+// unknown0C, unkC4, unknown0D0, unknown100, unknown108, unk20D, unknown210, unknown2A8, unknown408, unknown410: GUESS(low); the unrecovered words and ranges
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTLargeArray::SetEntryCount: GUESS(low); the out-of-line call that gives the table room for a count of entries
 // the complete destructor ??1NiStream: GUESS(low); declared only, bound by address through bind-hints.json
@@ -17,19 +25,37 @@
 #include <cstddef>
 
 class NiObject;
+
 class BSFixedString;
 
 // NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Another unit (bssystem/NiBinaryStream.h) holds a different partial view of this class; one shared
 // declaration is open header work. Only the members the compared body reads are declared here.
+// BufferInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the
+// get_info slot is declared here, its body is left to another unit.
+class BufferInfo;
+
 class NiBinaryStream
 {
 public:
-    // ReadFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    // ReadFn, WriteFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     using ReadFn = std::uint32_t(NiBinaryStream* a_this, void* a_buffer, std::uint32_t a_bytes,
         std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
+    using WriteFn = std::uint32_t(NiBinaryStream* a_this, const void* a_buffer, std::uint32_t a_bytes,
+        std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);
 
-    virtual ~NiBinaryStream();  // 00
+    // set_endian_swap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual slots
+    // before it are declared in the same order, and only their order matters here.
+    virtual ~NiBinaryStream();                     // 00
+    virtual bool good() const;                     // 01
+    virtual void seek(std::int32_t a_numBytes);    // 02
+    virtual std::uint32_t tell() const;             // 03
+    virtual void get_info(BufferInfo& a_info);     // 04
+    virtual void set_endian_swap(bool a_doSwap);    // 05
+
+    // AdvanceChars: GUESS(low); the out-of-line writer at 0xeae250. It walks a
+    // NUL-terminated line and sends it through the stream one character at a time.
+    void AdvanceChars(const char* a_line);
 
     // read: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     // NiBinaryStream::read and binary_read, inlined: the read advances the stream position by the byte count.
@@ -42,11 +68,36 @@ public:
         return bytesRead == toRead;
     }
 
+    // binary_write, write: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    // NiBinaryStream::write and binary_write, inlined: the write advances the stream position by the byte count.
+    std::uint32_t binary_write(const void* a_buffer, std::uint32_t a_totalBytes,
+        std::uint32_t* a_componentSizes, std::uint32_t a_numComponents)
+    {
+        const std::uint32_t bytesWritten = _writeFn(this, a_buffer, a_totalBytes, a_componentSizes, a_numComponents);
+        _absoluteCurrentPos += bytesWritten;
+        return bytesWritten;
+    }
+
+    template <class T>
+    std::uint32_t write(const T* a_value)
+    {
+        std::uint32_t size = sizeof(T);
+        return binary_write(a_value, sizeof(T), &size, 1);
+    }
+
+    template <class T>
+    std::uint32_t write(const T* a_array, std::uint32_t a_count)
+    {
+        std::uint32_t size = sizeof(T);
+        return binary_write(a_array, sizeof(T) * a_count, &size, 1);
+    }
+
     std::uint32_t _absoluteCurrentPos;  // 08
     std::uint32_t unknown0C;            // 0C
     ReadFn* _readFn;                    // 10
+    WriteFn* _writeFn;                  // 18
 };
-static_assert(sizeof(NiBinaryStream) == 0x18, "NiBinaryStream size");
+static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
 // NiTLargeArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The four element arrays of NiStream share this layout; each differs only in its element type.
@@ -67,6 +118,19 @@ public:
 };
 static_assert(sizeof(NiTLargeArray<std::uint32_t>) == 0x20, "NiTLargeArray size");
 
+// SaveHeaderWords: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The NIF header words SaveHeader writes: a version word and the three 64-byte strings.
+struct SaveHeaderWords
+{
+    std::uint32_t version;      // 00
+    char author[0x40];          // 04
+    char processScript[0x40];   // 44
+    char exportScript[0x40];    // 84
+    std::uint32_t unkC4;        // C4
+};
+static_assert(sizeof(SaveHeaderWords) == 0xC8, "SaveHeaderWords size");
+
+// A partial view of NiStream; CrashLogger gives 0x620 bytes.
 class NiStream
 {
 public:
@@ -87,7 +151,8 @@ public:
     virtual void unk0B();
     virtual void unk0C();
     virtual void unk0D();
-    virtual void unk0E();
+    // SaveHeader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 14 (offset 0x70).
+    virtual void SaveHeader();  // compared: 0xee5ed0
     virtual void unk0F();
     virtual void Unk_10();  // slot 16 (offset 0x80), called by Save1
 
@@ -97,35 +162,11 @@ public:
     // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bool LoadObjectSizeTable();  // compared: 0xee6f60
 
-    // The stream header fields between the vftable and 0x218 are not recovered, and the compared
-    // body reads nothing below 0x22C. Each member below is one typed unrecovered slot at its
-    // observed offset: the word size follows from the offset column.
-    // unknown008..unknown210: GUESS(low); unrecovered stream header words, named by offset only.
-    std::uint64_t unknown008;  // 008
-    std::uint64_t unknown010;  // 010
-    std::uint64_t unknown018;  // 018
-    std::uint64_t unknown020;  // 020
-    std::uint64_t unknown028;  // 028
-    std::uint64_t unknown030;  // 030
-    std::uint64_t unknown038;  // 038
-    std::uint64_t unknown040;  // 040
-    std::uint64_t unknown048;  // 048
-    std::uint64_t unknown050;  // 050
-    std::uint64_t unknown058;  // 058
-    std::uint64_t unknown060;  // 060
-    std::uint64_t unknown068;  // 068
-    std::uint64_t unknown070;  // 070
-    std::uint64_t unknown078;  // 078
-    std::uint64_t unknown080;  // 080
-    std::uint64_t unknown088;  // 088
-    std::uint64_t unknown090;  // 090
-    std::uint64_t unknown098;  // 098
-    std::uint64_t unknown0A0;  // 0A0
-    std::uint64_t unknown0A8;  // 0A8
-    std::uint64_t unknown0B0;  // 0B0
-    std::uint64_t unknown0B8;  // 0B8
-    std::uint64_t unknown0C0;  // 0C0
-    std::uint64_t unknown0C8;  // 0C8
+    // The stream header fields between the vftable and 0x218 are only partly recovered. Each
+    // member below is one typed slot at its observed offset: the word size follows from the
+    // offset column, and the header itself is bound by the offsets SaveHeader reads.
+    SaveHeaderWords header;  // 008
+    // unknown0D0, unknown100: GUESS(low); unknown0D0 to unknown100 are unrecovered stream header words, named by offset only.
     std::uint64_t unknown0D0;  // 0D0
     std::uint64_t unknown0D8;  // 0D8
     std::uint64_t unknown0E0;  // 0E0
@@ -133,39 +174,12 @@ public:
     std::uint64_t unknown0F0;  // 0F0
     std::uint64_t unknown0F8;  // 0F8
     std::uint64_t unknown100;  // 100
-    std::uint64_t unknown108;  // 108
-    std::uint64_t unknown110;  // 110
-    std::uint64_t unknown118;  // 118
-    std::uint64_t unknown120;  // 120
-    std::uint64_t unknown128;  // 128
-    std::uint64_t unknown130;  // 130
-    std::uint64_t unknown138;  // 138
-    std::uint64_t unknown140;  // 140
-    std::uint64_t unknown148;  // 148
-    std::uint64_t unknown150;  // 150
-    std::uint64_t unknown158;  // 158
-    std::uint64_t unknown160;  // 160
-    std::uint64_t unknown168;  // 168
-    std::uint64_t unknown170;  // 170
-    std::uint64_t unknown178;  // 178
-    std::uint64_t unknown180;  // 180
-    std::uint64_t unknown188;  // 188
-    std::uint64_t unknown190;  // 190
-    std::uint64_t unknown198;  // 198
-    std::uint64_t unknown1A0;  // 1A0
-    std::uint64_t unknown1A8;  // 1A8
-    std::uint64_t unknown1B0;  // 1B0
-    std::uint64_t unknown1B8;  // 1B8
-    std::uint64_t unknown1C0;  // 1C0
-    std::uint64_t unknown1C8;  // 1C8
-    std::uint64_t unknown1D0;  // 1D0
-    std::uint64_t unknown1D8;  // 1D8
-    std::uint64_t unknown1E0;  // 1E0
-    std::uint64_t unknown1E8;  // 1E8
-    std::uint64_t unknown1F0;  // 1F0
-    std::uint64_t unknown1F8;  // 1F8
-    std::uint64_t unknown200;  // 200
-    std::uint64_t unknown208;  // 208
+    std::uint8_t unknown108[0x104];  // 108
+
+    // saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C that SaveHeader writes and
+    // hands back to the stream. The remaining bytes to 0x210 are unrecovered.
+    bool saveLittleEndian;  // 20C
+    char unk20D[3];         // 20D
     std::uint64_t unknown210;  // 210
     // objects, objectSizes, topObjects, fixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     NiTLargeArray<NiObject*> objects;          // 218
@@ -174,9 +188,11 @@ public:
     NiTLargeArray<BSFixedString> fixedStrings;  // 278
     // iStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     NiBinaryStream* iStr;  // 298
-    // streamPtr2A0: GUESS(low); set to the argument for the duration of the virtual call in Save1
-    NiBinaryStream* streamPtr2A0;  // 2A0
-    // unknown2A8..unknown618: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
+
+    // oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the output stream Save1 sets
+    // for the duration of the save
+    NiBinaryStream* oStr;  // 2A0
+    // unknown2A8, unknown408, unknown410: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
     // so each remaining slot is a typed unrecovered word at its observed offset.
     std::uint64_t unknown2A8;  // 2A8
     std::uint64_t unknown2B0;  // 2B0
@@ -223,71 +239,15 @@ public:
     std::uint64_t unknown3F8;  // 3F8
     std::uint64_t unknown400;  // 400
     std::uint64_t unknown408;  // 408
-    std::uint64_t unknown410;  // 410
-    std::uint64_t unknown418;  // 418
-    std::uint64_t unknown420;  // 420
-    std::uint64_t unknown428;  // 428
-    std::uint64_t unknown430;  // 430
-    std::uint64_t unknown438;  // 438
-    std::uint64_t unknown440;  // 440
-    std::uint64_t unknown448;  // 448
-    std::uint64_t unknown450;  // 450
-    std::uint64_t unknown458;  // 458
-    std::uint64_t unknown460;  // 460
-    std::uint64_t unknown468;  // 468
-    std::uint64_t unknown470;  // 470
-    std::uint64_t unknown478;  // 478
-    std::uint64_t unknown480;  // 480
-    std::uint64_t unknown488;  // 488
-    std::uint64_t unknown490;  // 490
-    std::uint64_t unknown498;  // 498
-    std::uint64_t unknown4A0;  // 4A0
-    std::uint64_t unknown4A8;  // 4A8
-    std::uint64_t unknown4B0;  // 4B0
-    std::uint64_t unknown4B8;  // 4B8
-    std::uint64_t unknown4C0;  // 4C0
-    std::uint64_t unknown4C8;  // 4C8
-    std::uint64_t unknown4D0;  // 4D0
-    std::uint64_t unknown4D8;  // 4D8
-    std::uint64_t unknown4E0;  // 4E0
-    std::uint64_t unknown4E8;  // 4E8
-    std::uint64_t unknown4F0;  // 4F0
-    std::uint64_t unknown4F8;  // 4F8
-    std::uint64_t unknown500;  // 500
-    std::uint64_t unknown508;  // 508
-    std::uint64_t unknown510;  // 510
-    std::uint64_t unknown518;  // 518
-    std::uint64_t unknown520;  // 520
-    std::uint64_t unknown528;  // 528
-    std::uint64_t unknown530;  // 530
-    std::uint64_t unknown538;  // 538
-    std::uint64_t unknown540;  // 540
-    std::uint64_t unknown548;  // 548
-    std::uint64_t unknown550;  // 550
-    std::uint64_t unknown558;  // 558
-    std::uint64_t unknown560;  // 560
-    std::uint64_t unknown568;  // 568
-    std::uint64_t unknown570;  // 570
-    std::uint64_t unknown578;  // 578
-    std::uint64_t unknown580;  // 580
-    std::uint64_t unknown588;  // 588
-    std::uint64_t unknown590;  // 590
-    std::uint64_t unknown598;  // 598
-    std::uint64_t unknown5A0;  // 5A0
-    std::uint64_t unknown5A8;  // 5A8
-    std::uint64_t unknown5B0;  // 5B0
-    std::uint64_t unknown5B8;  // 5B8
-    std::uint64_t unknown5C0;  // 5C0
-    std::uint64_t unknown5C8;  // 5C8
-    std::uint64_t unknown5D0;  // 5D0
-    std::uint64_t unknown5D8;  // 5D8
-    std::uint64_t unknown5E0;  // 5E0
-    std::uint64_t unknown5E8;  // 5E8
-    std::uint64_t unknown5F0;  // 5F0
-    std::uint64_t unknown5F8;  // 5F8
-    std::uint64_t unknown600;  // 600
-    std::uint64_t unknown608;  // 608
-    std::uint64_t unknown610;  // 610
-    std::uint64_t unknown618;  // 618
+    std::uint8_t unknown410[0x210];  // 410
 };
 static_assert(sizeof(NiStream) == 0x620, "NiStream size");
+
+// g_unk1420CEDE4, g_unk1420CEDE8: GUESS(low); the two NIF version words SaveHeader writes,
+// at 0x1420CEDE4 and 0x1420CEDE8, bound by address.
+extern std::uint32_t g_unk1420CEDE4;
+extern std::uint32_t g_unk1420CEDE8;
+
+// g_acNifHeaderLine: STANDIN GUESS(low); the NUL-terminated header line SaveHeader sends through
+// AdvanceChars, at 0x1a474e8. Its text is not recovered from the image.
+extern const char g_acNifHeaderLine[];

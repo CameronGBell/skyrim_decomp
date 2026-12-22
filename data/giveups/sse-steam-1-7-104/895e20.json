@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x895e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a 32-bit result",
+        "a negated comparison",
+        "the dot product operands swapped",
+        "the dot product written out in two orders",
+        "a named side vector"
+      ],
+      "still_differs": "the first two terms of the dot product are paired in the other order",
+      "suspected_cause": "the original vector dot product helper",
+      "best_similarity": 78.49,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

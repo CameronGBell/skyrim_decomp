@@ -283,7 +283,7 @@ class Unit:
             for off, sym, kind in rels:
                 addend = struct.unpack_from('<i' if kind not in (ADDR32NB, SECREL) else '<I', data, off)[0]
                 if kind == ADDR32NB:
-                    struct.pack_into('<I', out, off, address(sym) + addend)
+                    struct.pack_into('<I', out, off, (address(sym) + addend) & 0xFFFFFFFF)  # a negative addend wraps
                 elif kind == SECREL:
                     struct.pack_into('<I', out, off, tls['offsets'][sym] + addend)
                 else:

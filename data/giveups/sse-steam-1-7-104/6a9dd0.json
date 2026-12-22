@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the smart pointer definition used by the matched ActorMover units",
+        "the count as a ref-counted base class",
+        "separate add-use and drop-use helpers",
+        "a reference manager with attach and detach",
+        "a by-value accessor for the controller"
+      ],
+      "still_differs": "the object pointer and the count address are held in swapped registers",
+      "suspected_cause": "the original smart pointer copy is shaped differently",
+      "best_similarity": 51.82,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

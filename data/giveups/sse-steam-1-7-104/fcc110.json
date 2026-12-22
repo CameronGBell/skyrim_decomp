@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfcc110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first",
+        "reciprocal before depth, any-false test",
+        "lane assignment order"
+      ],
+      "still_differs": "two lanes of a vector are written in the other order",
+      "suspected_cause": "the form of the helper that replaces a lane",
+      "best_similarity": 93.97,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

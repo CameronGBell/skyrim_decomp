@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfcb7f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "m128i locals",
+        "union with integer register",
+        "union with float register",
+        "__m128 member arrays",
+        "pointer cast for lane 1",
+        "inline helper by value"
+      ],
+      "still_differs": "the draft reads the second lane of the vector from a register",
+      "suspected_cause": "the vector accessor used by the original source",
+      "best_similarity": 37.5,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

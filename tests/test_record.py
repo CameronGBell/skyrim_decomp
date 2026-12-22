@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_index  # noqa: E402
+import build_leaderboard  # noqa: E402
 import record  # noqa: E402
 import record_store  # noqa: E402
 from check import validate  # noqa: E402
@@ -65,6 +66,28 @@ class RecordTests(GateFixture, unittest.TestCase):
         # A second claim on an already-held record is refused as a repeat before it could replace the first.
         self.apply(drafter='claude-opus-5-5')
         self.assertEqual(json.loads(record_store.read_text(record_path))['drafter_model'], 'gpt-6.2-sol')
+
+    def test_the_first_authors_are_listed_with_the_one_who_offered_the_function_again(self):
+        self.assertEqual(self.apply(author='Again', credits={
+            self.fn['rva']: ['Writer', 'again', 'not a handle', 'Second'], 0x3000: ['other']})['recorded'], [self.fn['rva']])
+        stored = json.loads(record_store.read_text(self.root / RECORD))
+        self.assertEqual((stored['submitter'], stored['matchers']),
+                         ('again', [{'handle': 'again'}, {'handle': 'writer'}, {'handle': 'second'}]))
+        data = json.loads((self.root / 'data/progress.json').read_text())
+        validate(data, self.target, self.root)
+        self.assertEqual(build_leaderboard.credit(data['functions'][0], stored, self.root), {'@again', '@writer', '@second'})
+
+    def test_a_record_with_one_author_has_no_list(self):
+        self.apply(author='writer', credits={self.fn['rva']: ['Writer']})
+        self.assertNotIn('matchers', json.loads(record_store.read_text(self.root / RECORD)))
+
+    def test_the_credits_file_is_read_from_the_command_line(self):
+        path = self.root / 'credits.json'
+        path.write_text(json.dumps({hex(self.fn['rva']): ['writer']}))
+        with mock.patch.object(record, 'apply', return_value=dict(recorded=[1], refused={}, files=[])) as apply:
+            for extra in (['--credits', str(path)], []):
+                record.main(['--build', 'b', '--rva', '0x1', '--review', str(path), '--task-id', 't', *extra])
+        self.assertEqual([call.kwargs['credits'] for call in apply.call_args_list], [{self.fn['rva']: ['writer']}, None])
 
     def test_index_patch_equals_full_render(self):
         self.apply()

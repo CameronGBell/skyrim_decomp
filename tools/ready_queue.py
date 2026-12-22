@@ -43,7 +43,8 @@ HUB_TOP = 500
 # them by these names and never reconstructs them. Kept only where matched functions or unit symbol
 # maps on main already bind the RVA by that name. The /GS helpers (__security_check_cookie,
 # __report_rangecheckfailure) are left out until a /GS match (a `-gs` recipe, #2107) is merged and
-# binds them; __security_check_cookie is in the public symbol map meanwhile. Every RVA in
+# binds them; __security_check_cookie is in the public symbol map meanwhile. _CxxThrowException is
+# named by reconstruction/generated/crashlogger_pdb instead. Every RVA in
 # data/crt-bind-defaults.json for a build is listed here too.
 CRT_CALLEES = {
     'sse-steam-1-7-104': {
@@ -54,6 +55,7 @@ CRT_CALLEES = {
         0x15a7e5c: '??_M@YAXPEAX_K1P6AX0@Z@Z',  # `eh vector destructor iterator'
         0x15a7f70: '__chkstk',
         0x15a7fc4: '??_L@YAXPEAX_K1P6AX0@Z2@Z',  # `eh vector constructor iterator'
+        0x15a981c: '_CxxThrowException',
     },
 }
 
