@@ -342,7 +342,7 @@ def unit_claims(root=ROOT):
 
 def build_context(root=ROOT, map_path=None, progress_path=None):
     names, protos, bounds = load_crashlogger(root)
-    progress = json.loads(Path(progress_path or Path(root) / 'data/progress.json').read_text(encoding='utf-8'))
+    progress = progress_io.load(progress_path or Path(root) / 'data/progress.json')
     by_name = collections.defaultdict(list)
     for rva, name in names.items():
         by_name[name].append(rva)
@@ -507,8 +507,7 @@ def name_source(rva, corroborated):
 
 def apply_inventory(doc, root=ROOT):
     path = Path(root) / 'data/progress.json'
-    text = path.read_text(encoding='utf-8')
-    progress = json.loads(text)
+    progress = progress_io.load(path)
     verdicts = {r['rva']: r for r in doc['rows'] if r['verdict'] in ('rename', 'label-source', 'sync-inventory')}
     count = 0
     for entry in progress['functions']:
@@ -539,7 +538,7 @@ def verify(host_name, jobs, rows, since='HEAD', out=None):
         raise runners.RunnerError(f'{host_name} is not a local or ssh host in {runners.config_path()}')
     host = runners.with_image(config['hosts'][host_name])
     target, recs = rr.records()
-    progress = json.loads((ROOT / 'data/progress.json').read_text(encoding='utf-8'))
+    progress = progress_io.load(ROOT / 'data/progress.json')
     matched = {f['id'] for f in progress['functions'] if f.get('status') == 'matched'}
     out_root = Path(out) if out else runners.main_root() / '.local' / 'rename-verify' / host['host_id']
     pipeline.private_root(out_root)

@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import literal_content  # noqa: E402
 from pecoff import PeImage, Reject  # noqa: E402
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 
 REPO = HERE.parent
@@ -85,7 +86,7 @@ def map_entries(image, symbols):
 def check_records(repo, image):
     """The report over every `matched` inventory entry of `repo` against the parsed image."""
     repo = Path(repo)
-    inventory = json.loads((repo / 'data/progress.json').read_text())
+    inventory = progress_io.load(repo / 'data/progress.json')
     matched = [f for f in inventory['functions'] if f.get('status') == 'matched']
     maps, findings, addressed, unreadable = {}, [], set(), []
     for fn in matched:

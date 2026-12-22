@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from check import (LARGE_INVENTORY_MIB, LARGE_INVENTORY_WARN_MIB, ROOT, check_git, index_blob, inspect_payload,
                    large_inventory_warnings, validate)
 from check_source_digest import source_digest_cache
+import progress_io
 from fingerprint import fingerprint
 from build_site import render
 
@@ -25,7 +26,7 @@ validate = source_digest_cache()(validate)
 
 class IntegrityTests(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((ROOT / 'data/progress.json').read_text())
+        self.data = progress_io.load(ROOT / 'data/progress.json')
         self.target = json.loads((ROOT / 'builds/target.json').read_text())
 
     def pin(self):

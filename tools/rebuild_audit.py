@@ -21,6 +21,8 @@ import subprocess
 import sys
 import time
 
+import progress_io
+
 TOOL_FILES = ('tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py',
               'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py', 'tools/literal_content.py',
               'tools/verifier/verify_function.py',
@@ -79,7 +81,7 @@ def prepare(repo, out, revision):
     from digest_v2 import tu_digest
     from check_source_digest import include_closure, source_digest_cache
     target = json.loads((repo / 'builds/target.json').read_text())
-    progress = json.loads((repo / 'data/progress.json').read_text())
+    progress = progress_io.load(repo / 'data/progress.json')
     matched = [f for f in progress['functions'] if f['status'] == 'matched']
     groups, seen = {}, set()
     file_hashes, generated = {}, {}

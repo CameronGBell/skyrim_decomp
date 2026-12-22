@@ -69,6 +69,7 @@ import crashlogger_pdb
 import wine_env
 import cookbook_notes
 import giveup
+import progress_io
 from local_paths import local_dir, local_path, main_checkout_local, main_worktree_local, no_sibling_names
 
 REPO = Path(__file__).resolve().parents[1]
@@ -395,7 +396,7 @@ def uncommitted(ctx, paths):
 # ------------------------------------------------------------------ inventory
 
 def inventory(repo):
-    return json.loads((Path(repo) / 'data/progress.json').read_text())
+    return progress_io.load(Path(repo) / 'data/progress.json')
 
 
 def find_function(data, rva):
@@ -1587,7 +1588,14 @@ def readiness_symbol_map(ctx, build_id):
 
 
 def refresh_symbols(ctx, tdir, build_id):
-    """symbols.json = the public map plus the entries bind added for this task earlier."""
+    """symbols.json = the public map plus the entries bind added for this task earlier.
+
+    Entries derived from an earlier candidate's alignment are dropped first, when the tool that derives them
+    again is there: the next candidate is bound from its own evidence.
+    """
+    if find_objdump(ctx):
+        import auto_hints
+        auto_hints.forget(tdir)
     public = json.loads(symbol_map_path(ctx.repo, build_id).read_text())
     path = tdir / 'symbols.json'
     try:
@@ -4650,7 +4658,7 @@ def cmd_submit(ctx, args):
         matched_rvas = set()
         try:
             target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
-            progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+            progress = progress_io.load(ctx.repo / 'data/progress.json')
             matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
                             if fn.get('build_id') == target_build and fn.get('status') == 'matched'
                             and isinstance(fn.get('rva'), int)}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x474400",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the flag as bool, as a byte, through a read helper and inside an 8 byte struct",
+        "the hash as a word, as two words and as a 64 bit value",
+        "a hash and name struct, also with a user destructor, a user constructor and 16 byte alignment",
+        "the kind declared at the top",
+        "separate locals for hash and name",
+        "a split find entry and find pool",
+        "several index spellings and the pools pointer in a local",
+        "a one member hash struct",
+        "recipe sweep"
+      ],
+      "still_differs": "the body matches; the frame order differs: the target places the hash, the kind and the unwind help slot in another order and keeps the flag in the fourth home slot",
+      "suspected_cause": "frame layout of the locals; an extra unused parameter reproduces it, but the slot callers pass only the buffer, so that form is not real; owner type of the hash and name pair not found",
+      "best_similarity": 91.06,
+      "similarity_basis": "matched bytes of the best compare of the draft",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/474400.cpp"
+      }
+    }
+  ]
+}

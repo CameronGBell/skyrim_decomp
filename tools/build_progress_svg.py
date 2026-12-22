@@ -23,6 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import progress_io  # noqa: E402
 import record_store  # noqa: E402
 from scoped_memo import memoized  # noqa: E402
 
@@ -102,7 +103,7 @@ def wrap(text, width):
 
 
 def load(root):
-    progress = json.loads((root / 'data/progress.json').read_text())
+    progress = progress_io.load(root / 'data/progress.json')
     scope = json.loads((root / 'data/scope.json').read_text())
     path = root / SCOPE_MAP
     scope['map'] = json.loads(path.read_text()) if path.is_file() else None

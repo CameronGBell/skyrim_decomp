@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE / 'ghidra'))
 import harvest_handlers as hh  # noqa: E402
+import progress_io  # noqa: E402
 
 CL_NAMES = 'reconstruction/generated/crashlogger_pdb/names'
 NATIVE_CLASS_RE = re.compile(r'^NativeFunction(?P<n>\d+)<(?P<args>.*)@BSScript>$')
@@ -321,7 +322,7 @@ def main(argv=None):
             c = json.loads(line)
             classes[c['vftable']] = c['class']
             all_classes.append(c)
-        progress = json.loads((ROOT / 'data/progress.json').read_text())
+        progress = progress_io.load(ROOT / 'data/progress.json')
         matched = {f['rva'] for f in progress['functions'] if f['status'] == 'matched'}
         rows, stats, leads = join(sites, natives, img, classes, matched, load_cl_names(), ctors)
         (out / 'registrations.json').write_text(json.dumps(rows, indent=1))

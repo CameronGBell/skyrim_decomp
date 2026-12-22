@@ -14,6 +14,7 @@ import sys
 
 import claimable
 import compare
+import progress_io
 import target_hash_store as store
 from pecoff import CoffObject, PeImage, Reject, Reloc, Section
 
@@ -320,7 +321,7 @@ def generate(root, image_path, overrides=None):
     image = PeImage(image_bytes)
     tls_start, tls_end, tls_index = image.tls_template() if image.tls_dir[0] else (0, 0, None)
     inventory_bytes = (root / 'data/progress.json').read_bytes()
-    inventory = json.loads(inventory_bytes)
+    inventory = progress_io.loads(inventory_bytes)
     offered_bytes = (root / OFFERED).read_bytes()  # binds the parts by their digests
     offered = claimable.sharded_json(root, OFFERED, 'functions')
     if offered['build_id'] != target['build_id'] or offered['unresolved_rvas']:

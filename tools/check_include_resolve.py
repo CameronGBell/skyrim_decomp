@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import record_store
 import sparse_checkouts as sparse
 from check_source_digest import include_closure, source_digest_cache
+import progress_io
 from verifier.pipeline import recipe_include_roots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def accepted_units(root):
     """{(compiled, recipe path): [function ids]} for every matched inventory entry with a record."""
     root = Path(root)
-    data = json.loads((root / 'data/progress.json').read_text())
+    data = progress_io.load(root / 'data/progress.json')
     units = {}
     for fn in data['functions']:
         if fn.get('status') != 'matched' or not fn.get('report'):

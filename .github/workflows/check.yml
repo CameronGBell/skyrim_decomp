@@ -126,6 +126,7 @@ jobs:
         with:
           sparse-checkout: |
             tools/objdiff_report.py
+            tools/progress_io.py
             data/progress.json
             data/scope.json
             reconstruction/INDEX.md

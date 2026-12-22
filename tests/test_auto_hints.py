@@ -130,6 +130,7 @@ class Derive(unittest.TestCase):
         written = json.loads((tdir / 'bind-hints.json').read_text())
         self.assertEqual(written['g_a'], '0x5000')
         self.assertEqual(written[auto_hints.DERIVED_NOTE], 'g_a')
+        self.assertEqual(written[auto_hints.DERIVED_VALUES], {'g_a': '0x5000'})
         import bind
         self.assertEqual(bind.load_hints(tdir), {'g_a': 0x5000})
 
@@ -148,6 +149,37 @@ class Derive(unittest.TestCase):
         written = json.loads((tdir / 'bind-hints.json').read_text())
         self.assertEqual(written[auto_hints.DERIVED_NOTE], 'g_b, old')
         self.assertEqual(written['old'], '0x1')
+
+    def forget(self, hints, symbols):
+        """(dropped, bind-hints.json, names left in symbols.json) after `forget` on such a task."""
+        _repo, tdir, _dest = make_task(self.tmp.name, [], hints=hints)
+        (tdir / 'symbols.json').write_text(json.dumps({'symbols': symbols}))
+        dropped = auto_hints.forget(tdir)
+        self.assertEqual(auto_hints.forget(tdir), [])
+        return (dropped, json.loads((tdir / 'bind-hints.json').read_text()),
+                sorted(json.loads((tdir / 'symbols.json').read_text())['symbols']))
+
+    def test_forget_drops_derived_hints_and_keeps_a_persons(self):
+        # `edited` was changed and then bound, so its map entry already holds the person's value.
+        dropped, hints, symbols = self.forget(
+            {'g_a': '0x5000', 't_a': 'tls:0x768', 'edited': '0x7000', 'unapplied': '0x6000', 'own': '0x1',
+             auto_hints.DERIVED_NOTE: 'edited, g_a, t_a, unapplied',
+             auto_hints.DERIVED_VALUES: {'g_a': '0x5000', 't_a': 'tls:0x768', 'edited': '0x5000', 'unapplied': '0x6000'}},
+            {'g_a': {'rva': 0x5000, 'size': None}, 't_a': {'kind': 'thread-local', 'tls_offset': 0x768, 'size': None},
+             'edited': {'rva': 0x7000, 'size': None}, 'own': {'rva': 0x1, 'size': None}})
+        self.assertEqual(dropped, ['g_a', 't_a', 'unapplied'])
+        self.assertEqual(hints, {'edited': '0x7000', 'own': '0x1'})
+        self.assertEqual(symbols, ['edited', 'own'])
+
+    def test_forget_clears_the_map_entry_of_a_derived_hint_a_person_deleted(self):
+        dropped, hints, symbols = self.forget(
+            {auto_hints.DERIVED_NOTE: 'g_a, g_b', auto_hints.DERIVED_VALUES: {'g_a': '0x5000', 'g_b': '0x6000'}},
+            {'g_a': {'rva': 0x5000, 'size': None}, 'g_b': {'rva': 0x7000, 'size': None}})
+        self.assertEqual((dropped, hints, symbols), (['g_a', 'g_b'], {}, ['g_b']))
+
+    def test_forget_keeps_a_name_listed_without_its_value(self):
+        before = {'g_a': '0x5000', auto_hints.DERIVED_NOTE: 'g_a'}
+        self.assertEqual(self.forget(before, {'g_a': {'rva': 0x5000, 'size': None}}), ([], before, ['g_a']))
 
     def test_disagreeing_votes_write_nothing(self):
         pairs = {'references': {'g_a': {'0x5000': 1, '0x6000': 1}}, 'thread_locals': {}}

@@ -5,7 +5,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import re
 import unittest
 from unittest.mock import patch
 
@@ -237,11 +236,29 @@ std::uint32_t flags;
         self.assertEqual(info['gaps'][1]['reason'], 'unknown placeholder signature')
 
     def test_index_reports_existing_header_gaps_without_editing(self):
-        advice = hi.advice(ROOT, 'NiNode', 'AsNode', 3)
-        # The class is split over several units; whichever NiNode header the index reads, a gap in it is reported.
-        self.assertTrue(any(re.search(r'/NiNode(_[0-9a-f]+)?\.h', line) and 'reconstruction/declarations/' not in line
-                            and ('signature differs' in line or 'missing here' in line) for line in advice))
-        self.assertTrue(any('reconstruction/declarations/NiNode.h' in line for line in advice))
+        # Headers of its own: the real tree's duplicates are being merged away, and with them their gaps (#3223).
+        headers = {
+            'reconstruction/declarations/Example.h': 'class Example {\npublic:\n    virtual Example* AsExample(); // 03\n};\n',
+            'reconstruction/one/Example.h': 'class Example {\npublic:\n    virtual void Other(); // 02\n};\n',
+            'reconstruction/two/Example.h': 'class Example {\npublic:\n    // community declaration: virtual Example* AsExample();\n'
+                                            '    virtual void AsExample(); // 03\n};\n',
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for name, text in headers.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(text, encoding='utf-8')
+            advice = hi.advice(root, 'Example', 'AsExample', 3)
+            self.assertEqual({name: (root / name).read_text(encoding='utf-8') for name in headers}, headers)
+        self.assertEqual(advice, [
+            'use reconstruction/declarations/Example.h, slot 3 declared: virtual Example* AsExample();',
+            'use reconstruction/one/Example.h, slot 3 missing here (check inherited declarations)',
+            'use reconstruction/two/Example.h, slot 3 declared: virtual void AsExample();',
+            'reconstruction/two/Example.h: AsExample: signature differs from community declaration'])
+
+    def test_index_reads_the_published_kit_header(self):
+        self.assertTrue(any(line.startswith('use reconstruction/declarations/NiNode.h, slot 3 declared')
+                            for line in hi.advice(ROOT, 'NiNode', 'AsNode', 3)))
 
 
 if __name__ == '__main__':

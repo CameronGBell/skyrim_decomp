@@ -8,6 +8,7 @@ import re
 
 import record_store
 import build_model_trend as attribution
+import progress_io
 import site_chrome as chrome
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +154,7 @@ def write(root, data):
 
 
 def main():
-    data = json.loads((ROOT / 'data/progress.json').read_text())
+    data = progress_io.load(ROOT / 'data/progress.json')
     rows = write(ROOT, data)
     print(f'Built LEADERBOARD.md; {len(rows)} contributor entries; accepted records only.')
 

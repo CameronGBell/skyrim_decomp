@@ -152,6 +152,9 @@ claim is what stops someone else spending those hours on the same function. So t
 - Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
   refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
   15-minute wait.
+- When you add functions to an existing file, the unmatched ones it already had do not need a claim as
+  long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
+  is in a header, a helper or the recipe.
 
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.

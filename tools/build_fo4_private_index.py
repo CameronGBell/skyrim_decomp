@@ -18,6 +18,7 @@ import subprocess
 import check_origin
 from fo4_private import GAME_DIRS, INDEX, REVISION, SOURCE, allowed_path
 from local_paths import local_dir
+import progress_io
 import sibling_cpp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,7 +83,7 @@ def main():
         p.error('output must stay under the private local directory')
     bodies = source_bodies(args.source)
     private = [json.loads(line) for line in args.inventory.read_text().splitlines() if line]
-    public = json.loads((ROOT / 'data/progress.json').read_text())['functions']
+    public = progress_io.load(ROOT / 'data/progress.json')['functions']
     build_id = json.loads((ROOT / 'builds/target.json').read_text())['build_id']
     anchors = [row for path in args.anchors for row in json.loads(path.read_text())]
     rows = join(bodies, private, public, build_id, anchors)

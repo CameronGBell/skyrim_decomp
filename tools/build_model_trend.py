@@ -8,7 +8,9 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[1]
+import progress_io
+
+ROOT =Path(__file__).resolve().parents[1]
 CONTRIBUTORS = 'Contributors (human / unstated)'
 COLORS = {'Claude': '#e5796b', 'GPT / Codex': '#58a6ff', 'Other models': '#a371f7',
           CONTRIBUTORS: '#3fb950', 'Scripts and tools': '#d29922', 'Not reported': '#6e7681'}
@@ -171,7 +173,7 @@ def history(revision, blobs, pending=None, on_gap=None):
     for line in lines:
         commit, timestamp = line.split()
         day = datetime.fromisoformat(timestamp).astimezone(timezone.utc).date().isoformat()
-        data = json.loads(blobs.read(commit, 'data/progress.json'))
+        data = progress_io.loads(blobs.read(commit, 'data/progress.json'))
         matched = {(fn['build_id'], fn['rva']): fn for fn in data['functions'] if fn['status'] == 'matched'}
         row = rows[day]
         for key in current.keys() - matched.keys():

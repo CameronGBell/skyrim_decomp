@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import contrib  # noqa: E402
+import progress_io  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import synthetic_pecoff as sp  # noqa: E402
 
@@ -31,7 +32,7 @@ SHARD_TEST_CLASSES = True
 STUB = json.dumps([sys.executable, str(ROOT / 'tests' / 'stub_cl.py')])
 TARGET = json.loads((ROOT / 'builds/target.json').read_text())
 # A function still open for claims; the inventory changes as functions are accepted.
-MAPPED = next(f['rva'] for f in json.loads((ROOT / 'data/progress.json').read_text())['functions']
+MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['functions']
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or ''))
 
 
