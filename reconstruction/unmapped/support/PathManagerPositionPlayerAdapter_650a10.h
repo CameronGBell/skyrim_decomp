@@ -1,11 +1,13 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// PathManagerPositionPlayerAdapter, PathManagerPositionPlayerAdapter::Func2, ScopedCtx_147420, PlayerState_650a10, g_tlsMemCtx, Function4d45c0, Function11f3cc0: GUESS(low)
+// ScopedCtx_147420, PlayerState_650a10, g_tlsMemCtx, Function4d45c0, Function11f3cc0: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../skyrim/ai/PathManagerPositionPlayerAdapter_1796310.h"
 
 extern __declspec(thread) std::uint32_t g_tlsMemCtx;
 
@@ -34,9 +36,3 @@ static_assert(offsetof(PlayerState_650a10, activeFlag) == 0x09, "PlayerState_650
 
 PlayerState_650a10* Function4d45c0();
 void Function11f3cc0(PlayerState_650a10* a_state);
-
-class PathManagerPositionPlayerAdapter
-{
-public:
-    std::uint32_t Func2(const std::uint32_t* a_code);  // compared: 0x650a10
-};

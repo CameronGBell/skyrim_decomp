@@ -9,13 +9,8 @@ void TES::Function1a9660()
 {
     AutoMemContext context(kShutdownMemoryContext);
 
-    JobList* list = g_jobList219e7d8;
-    g_jobList219e7d8 = nullptr;
-    delete list;
-
-    list = g_jobList219e7e0;
-    g_jobList219e7e0 = nullptr;
-    delete list;
+    g_jobList219e7d8.reset();
+    g_jobList219e7e0.reset();
 
     Function3ce9c0();
     Function50aa60();
