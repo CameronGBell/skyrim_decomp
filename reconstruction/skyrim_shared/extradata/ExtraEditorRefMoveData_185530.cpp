@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the Fallout 3 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; type and member names are adapted from community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraEditorRefMoveData: EXE_RTTI
