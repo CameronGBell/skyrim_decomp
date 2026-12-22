@@ -46,11 +46,11 @@ After 24 hours the sweep checks three things before it closes:
 It then closes the PR and says why in the sticky, keeping the status it waited on. Every sticky write takes the PR
 claim and gives it back at once, so waiting PRs never hold the operator's claim cap.
 
-A head that stops waiting pauses its clock. It resumes with its old start only with the same status text and within
-an hour of last being seen waiting (a deploy that reruns a rejection). A head unseen for longer (bot down, draft, other
-base, a long bot-side hold) starts again. A PR reopened after a deadline close gets the status it waited on back in
-its sticky and starts again. The sweep reads the comments of every waiting PR whose clock has not started yet, one call
-per PR per tick.
+A restart or missed sweep preserves an active deadline for the same head and status. When the bot observes
+a draft, a move off main, or a bot-side hold, it pauses the clock. A paused clock keeps its start only if
+the same status is seen again within an hour of last waiting. If the local clock is missing, the bot can
+recover it from its same-head notice and the PR's latest activity. A PR reopened after a deadline close
+gets the status it waited on back in its sticky and starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.

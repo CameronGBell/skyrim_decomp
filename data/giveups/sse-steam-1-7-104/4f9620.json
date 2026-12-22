@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4f9620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "mask constants for the flags",
+        "a union with bit-fields",
+        "an inline setter",
+        "an explicit read, or and store of the flags"
+      ],
+      "still_differs": "the draft completes the base before the first member update",
+      "suspected_cause": "order of base and member initialisation",
+      "best_similarity": 64.18,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

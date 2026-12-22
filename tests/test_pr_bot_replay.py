@@ -497,7 +497,7 @@ class ReplayBot(pr_bot.Bot):
     def header_problems(self, base, head):
         return []
 
-    def lint_problems(self, files):
+    def lint_problems(self, files, base=None):
         return []
 
     def leakgrep(self, base, head):

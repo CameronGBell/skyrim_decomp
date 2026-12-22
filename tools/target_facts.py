@@ -31,6 +31,9 @@ def build(root):
     root = Path(root)
     offered = claimable.sharded_json(root, OFFERED, 'functions')
     tree = pdb_types.load_tree(root)
+    if not tree[0]:
+        # Without the names every entry would come out empty and `write` would delete the parts.
+        raise ValueError(f'{pdb_types.GENERATED} has no names here (sparse checkout?); facts not derived')
     alignment = pdb_facts._load(root / 'data/symbol-alignment.json')
     facts = {}
     for row in offered['functions']:

@@ -1,10 +1,13 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, FNV and Fallout 3 siblings).
 // Class, member and method names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT): include/RE/B/BSLightingShaderMaterialBase.h, BSShaderMaterial.h, NiBinaryStream.h, NiStream.h, NiSmartPointer.h, NiRefObject.h, NiColor.h. The declarations are minimal stand-ins, with two exceptions. The BSLightingShaderMaterialBase class declaration reproduces NG's full virtual and member list from include/RE/B/BSLightingShaderMaterialBase.h (MIT). The NiBinaryStream ReadFn and WriteFn aliases and the read, write, binary_read and binary_write bodies are adapted from NG b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp under that project's MIT terms (asserts dropped, binary_read and binary_write defined inline). NiRefObject's IncRefCount and DecRefCount follow the logic of NG src/RE/N/NiRefObject.cpp, written here with compiler intrinsics; they also closely parallel the inline NiRefObject reference-count bodies of momusdigital/fnv_decomp 91e1b6e8 (no licence; used by maintainer decision, docs/authorizations.md), which tools/check_origin.py reports at similarity 0.86 and 0.78. The
-// Sibling source lines below declare that parallel; they do not record a copy.
+// Sibling source lines below declare that parallel (including NiRefObject::IncRefCount and NiPointer::~NiPointer); they do not record a copy.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice, from its LICENSE at b93280e, is kept as it requires:
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsshader/boltshader.cpp:27
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/bsshader/boltshader.cpp:31
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // BSLightingShaderMaterialBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
 
@@ -53,6 +56,13 @@ template <class T>
 class NiPointer
 {
 public:
+	~NiPointer()
+	{
+		if (_ptr) {
+			_ptr->DecRefCount();
+		}
+	}
+
 	NiPointer& operator=(const NiPointer& a_rhs)
 	{
 		T* old = _ptr;
@@ -218,8 +228,8 @@ extern NiPointer<NiSourceTexture> g_defaultBackLightingTexture;
 // BSLightingShaderMaterialBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; class name and base from the image RTTI, 14 primary vftable slots
 // sizeof BSLightingShaderMaterialBase 0xA0: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
 // Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, GetType, OnLoadTextureSet, ClearTextures, ReceiveValuesFromRootMaterial, GetTextures, SaveBinary, LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 01 to 0D
-// specularColor, pad44, diffuseTexture, diffuseRenderTargetSourceIndex, pad54, normalTexture, rimSoftLightingTexture, specularBackLightingTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
-// textureClampMode, pad74, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
+// specularColor, unk44, diffuseTexture, diffuseRenderTargetSourceIndex, unk54, normalTexture, rimSoftLightingTexture, specularBackLightingTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
+// textureClampMode, unk74, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
 class BSLightingShaderMaterialBase : public BSShaderMaterial
 {
 public:
@@ -241,15 +251,15 @@ public:
 	virtual void LoadBinary(NiStream& a_stream);  // 0D
 
 	NiColor                    specularColor;                   // 38
-	std::uint32_t              pad44;                           // 44
+	std::uint32_t              unk44;                           // 44
 	NiPointer<NiSourceTexture> diffuseTexture;                  // 48
 	std::int32_t               diffuseRenderTargetSourceIndex;  // 50
-	std::uint32_t              pad54;                           // 54
+	std::uint32_t              unk54;                           // 54
 	NiPointer<NiSourceTexture> normalTexture;                   // 58
 	NiPointer<NiSourceTexture> rimSoftLightingTexture;          // 60
 	NiPointer<NiSourceTexture> specularBackLightingTexture;     // 68
 	std::int32_t               textureClampMode;                // 70
-	std::int32_t               pad74;                           // 74
+	std::int32_t               unk74;                           // 74
 	NiPointer<BSTextureSet>    textureSet;                      // 78
 	float                      materialAlpha;                   // 80
 	float                      refractionPower;                 // 84

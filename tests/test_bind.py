@@ -318,6 +318,45 @@ class EarlierDraftBindTests(unittest.TestCase):
         self.assertEqual(result['result'], 'pass', result.get('reason'))
         self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.COUNTER])
 
+    def test_an_address_bound_by_position_for_an_earlier_draft_does_not_bind_a_later_one(self):
+        import contrib
+        pack = self.root / 'packs' / 'p' / 'pack.json'
+        refs = json.loads(pack.read_text())['references']
+        pack.write_text(json.dumps({'references': refs + [{'target_rva': fx.LAYOUT[fx.COUNTER], 'community_names': []}]}))
+        public = self.root / 'public-map.json'
+        public.write_text(json.dumps({'schema': 1, 'symbols': {}}))
+        # The first draft uses the two data references the other way round, so each binds at the other's address.
+        swap = {fx.COUNTER: fx.BASE, fx.BASE: fx.COUNTER}
+        swapped = fx.coff_object(relocs=[(at, swap.get(name, name), kind) for at, name, kind in fx.RELOCS])
+        for number, (blob, objdump) in enumerate([(swapped, 'unused'), (fx.coff_object(), None),
+                                                  (fx.coff_object(), 'unused')], 1):
+            out = self.root / f'run{number}'
+            (out / hex(fx.LAYOUT[fx.FUNCTION])).mkdir(parents=True)
+            (out / 'candidate.obj').write_bytes(blob)
+            with mock.patch.object(contrib, 'symbol_map_path', return_value=public), \
+                    mock.patch.object(contrib, 'find_objdump', return_value=objdump):
+                contrib.refresh_symbols(SimpleNamespace(repo=self.root), self.task_dir, 'synthetic-fixture')
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', objdump)
+            symbols = json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
+            right = {name: symbols.get(name, {}).get('rva') == fx.LAYOUT[name] for name in swap}
+            if number == 3:
+                self.assertEqual(right, {fx.COUNTER: True, fx.BASE: True})
+                self.assertFalse((self.task_dir / bind.HINTS).is_file() and bind.load_hints(self.task_dir))
+            else:  # without objdump nothing is dropped, and the note must survive for a run that has it
+                self.assertNotEqual(right, {fx.COUNTER: True, fx.BASE: True})
+
+    def test_what_bind_bound_is_noted_before_the_hints_are_derived(self):
+        import auto_hints
+        import contrib
+        out = self.root / 'run'
+        out.mkdir()
+        (out / 'candidate.obj').write_bytes(fx.coff_object())
+        with mock.patch.object(auto_hints, 'write', side_effect=KeyboardInterrupt), \
+                mock.patch.object(auto_hints, 'derive', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
+        self.assertTrue(json.loads((self.task_dir / 'symbols.json').read_text()).get(auto_hints.BOUND_NOTE))
+
     def test_a_hint_a_person_wrote_over_a_derived_one_is_kept(self):
         # Wrong on purpose: a person's statement is applied and shown, never replaced.
         for rebind in (False, True):
@@ -764,6 +803,43 @@ class FuncletTests(unittest.TestCase):
         found = bind.funclets(obj, defined[fx.CATCH_FUNCTION], set(defined.values()))
         x = next(i for i, sec in enumerate(self.unit.sections, 1) if sec[0] == '.text$x')
         self.assertEqual(found, {x: (0, 0x21)})
+
+    def test_catch_handler_is_placed_by_the_try_block_map(self):
+        obj = bind.CoffObject(self.unit.coff())
+        section = bind.defined_functions(obj)[fx.CATCH_FUNCTION]
+        self.assertEqual([(key, sym.name) for key, sym in bind.catch_handlers(obj, section)],
+                         [(('catch', 0, c), '?catch$0@?0??SyntheticCatch@@4HA') for c in (0, 1)])
+        rva = fx.section_rva(self.unit, fx.CATCH_FUNCTION)
+        places = bind.image_unwind_places(bind.PeImage(self.image), rva, len(fx.CATCH_CODE))
+        self.assertEqual(places[('catch', 0, 0)], fx.section_rva(self.unit, '?catch$0@?0??SyntheticCatch@@4HA'))
+
+    def test_catch_handler_reference_binds_from_the_target_field(self):
+        self.setup_task([])
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        # The handler's global is a listed reference; the unwind funclet is not described, so only the
+        # try-block map can say where the handler sits in the target.
+        pack['references'].append({'target_rva': self.externals[fx.BASE], 'community_names': []})
+        pack['object_lifetimes']['states'] = []
+        path.write_text(json.dumps(pack))
+        with mock.patch.object(bind, 'unwind_actions', return_value=[]):
+            report, symbols = self.run_bind()
+        got = {r['symbol']: r for r in report['references']}
+        self.assertEqual((got[fx.BASE]['how'], got[fx.BASE]['from']), ('position', 'funclet'))
+        self.assertEqual(symbols[fx.BASE]['rva'], self.externals[fx.BASE])
+
+    def test_unlisted_callee_of_a_catch_handler_stays_unbound(self):
+        # A drafter writes the handler's calls, so a known function start at the position is no evidence for one.
+        self.setup_task([])
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        pack['object_lifetimes']['states'] = []
+        path.write_text(json.dumps(pack))
+        with mock.patch.object(bind, 'unwind_actions', return_value=[]), \
+                mock.patch.object(bind, 'function_starts', return_value={DTOR_RVA}):
+            report, symbols = self.run_bind()
+        self.assertIn(DTOR, report['unbound_references'])
+        self.assertNotIn(DTOR, symbols)
 
     def test_lifetime_callee_bound_by_funclet_position(self):
         self.setup_task([hex(DTOR_RVA)], hints={fx.BASE: hex(self.externals[fx.BASE])})

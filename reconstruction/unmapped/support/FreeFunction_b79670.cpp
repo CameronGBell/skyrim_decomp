@@ -2,15 +2,15 @@
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // 0xb79670 Functionb79670
+// CI hash: 0xb79670 ?Functionb79670@@YAXPEAUOwnerb79670@@PEAUOutb79670@@@Z
 // Adapted bodies: none
 #include "FreeFunction_b79670.h"
 
-// guess: populates an output descriptor with a member pointer, fixed size, and copied sixteen-byte payload
+// guess: populates a Havok constraint-info descriptor via the base atoms initializer, then copies the owner's 16-byte scheme info.
 void Functionb79670(Ownerb79670* a_self, Outb79670* a_out)
 {
-    a_out->unk18 = 24u;
-    a_out->unk10 = &a_self->unk18;
-    a_out->unk00.unk00 = 0u;
-    a_out->unk00.unk08 = 0u;
-    a_out->unk00 = a_self->unk30;
+    // The shared initializer stores the atom array and clears the 16-byte info field before the
+    // owner's scheme info is copied over it.
+    InitConstraintInfoUtil(&a_self->atoms, sizeof(a_self->atoms), a_out);
+    a_out->info = a_self->schemeInfo;
 }

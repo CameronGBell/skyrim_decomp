@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1824d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "accessor form"
+      ],
+      "still_differs": "register choice, and one address of the element count is not kept",
+      "suspected_cause": "how the array type exposes its count",
+      "best_similarity": 82.04,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

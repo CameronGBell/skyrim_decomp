@@ -1005,6 +1005,28 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
+def switch_table_offset(image_bytes, code, rva, stopped):
+    """Offset of the first switch table in the function's own range, or None.
+
+    MSVC puts the tables after the code, and the recorded range can hold them. `stopped` is where decoding
+    failed. A table is what an image-base-relative operand of an instruction before it names, inside the
+    range, when it starts with a run of addresses in the range (`export_pack.tables_in_range`).
+    """
+    import export_pack
+    import imagemodel
+    img = export_pack.ImageFacts(blob=image_bytes)
+    end = rva + len(code)
+    fields = imagemodel.field_records(code, rva, len(code), img.pe.image_base, end, table_start=stopped)[0]
+    first = None
+    for offset, _width, kind, _tail, target in fields:
+        if first is not None and offset >= first:
+            break  # table data that happened to decode
+        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
+                and export_pack.tables_in_range(img, rva, end, {target})):
+            first = min(target - rva, first if first is not None else target - rva)
+    return first
+
+
 def build_pack(image_bytes, rva, size, identity, names):
     """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
     calls, jumps and rip-relative references with any public name. Private (game-derived)."""
@@ -1017,6 +1039,17 @@ def build_pack(image_bytes, rva, size, identity, names):
         insns = x64.decode_range(code, 0, size, rva)
     except x64.DecodeError as exc:
         insns, note = [], f'instruction decoding stopped: {exc}'
+        decoded, stopped = {}, 0
+        try:
+            while True:
+                decoded[stopped] = x64.decode(code, stopped, rva + stopped, size)
+                stopped += decoded[stopped].length
+        except x64.DecodeError:
+            pass
+        table = switch_table_offset(image_bytes, code, rva, stopped)
+        if table == stopped or table in decoded:  # never inside an instruction
+            insns = [(off, ins) for off, ins in decoded.items() if off < table]
+            note = f'instructions end at the switch table at +0x{table:x}'
     for off, ins in insns:
         field, target, kind = None, None, None
         if ins.rel is not None and not (rva <= ins.target < rva + size):
@@ -1588,10 +1621,10 @@ def readiness_symbol_map(ctx, build_id):
 
 
 def refresh_symbols(ctx, tdir, build_id):
-    """symbols.json = the public map plus the entries bind added for this task earlier.
+    """symbols.json = the public map plus the task's own entries.
 
-    Entries derived from an earlier candidate's alignment are dropped first, when the tool that derives them
-    again is there: the next candidate is bound from its own evidence.
+    What was derived from an earlier candidate's alignment, or bound by `bind` for it, is dropped first, when
+    the tool that derives it again is there: the next candidate is bound from its own evidence.
     """
     if find_objdump(ctx):
         import auto_hints
@@ -1605,6 +1638,8 @@ def refresh_symbols(ctx, tdir, build_id):
     extra = {k: v for k, v in (private.get('symbols') or {}).items() if k not in public['symbols']}
     merged = dict(public)
     merged['symbols'] = dict(public['symbols'], **extra)
+    if private.get('_bound'):  # `forget` did not run here: a later compare that can derive again still needs it
+        merged['_bound'] = private['_bound']
     path.write_text(json.dumps(merged, indent=2) + '\n')
     return extra
 
@@ -3528,7 +3563,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_internal
-    import compare_runtime
+    import compare_signed
     import literal_content
     import verify_function
     from pecoff import Reject
@@ -3542,8 +3577,8 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
             stale.unlink()
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
-        # The internal comparator has compare_runtime's signature; it is the one that accepts a static helper.
-        engine = compare_internal if 'internal_identity' in task else compare_runtime
+        # The internal comparator has the ordinary engines' signature; it is the one that accepts a static helper.
+        engine = compare_internal if 'internal_identity' in task else compare_signed.select(task, object_blob)
         report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
@@ -3757,6 +3792,7 @@ def bind_attempt(root, tdir, out, exe, objdump):
     task = json.loads((tdir / 'task.json').read_text())
     if task.get('symbols', 'symbols.json').startswith('reports/'):
         return report, bind.describe(report, tdir)
+    auto_hints.note_bound(tdir, report)  # now too: the steps below can fail or be stopped
     default_rvas, default_tls = bind.split_hints(bind.crt_defaults(root, task.get('build_id')))
     definitions = {parse_rva(fn['rva']) for fn in task['functions']}
     resolved = {}
@@ -3788,6 +3824,7 @@ def bind_attempt(root, tdir, out, exe, objdump):
         if added:
             second = bind.bind(tdir, candidate, exe, objdump, repo=root)
             report = auto_hints.merge_reports(report, second)
+    auto_hints.note_bound(tdir, report)
     return report, lines + bind.describe(report, tdir)
 
 
@@ -4175,7 +4212,17 @@ def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=F
     """Shared deterministic submission checks; acceptance remains the project's separate gate."""
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
-    problems = validate(ctx, rows, head, details)
+
+    def base_text(name):
+        # Where the branch left `base`, as the bot reads it: a comment removed from main since is not the branch's.
+        # `head` may be an index tree, which has no merge base; its commit is HEAD.
+        for tip in (head, 'HEAD'):
+            fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
+            if fork:
+                break
+        blob = git_blob(ctx, fork or base, name)
+        return None if blob is None else blob.decode('utf-8', 'replace')
+    problems = validate(ctx, rows, head, details, base_text)
     if not problems:
         problems += publication_problems(ctx, base, rows, head, scope=scope)
     return problems

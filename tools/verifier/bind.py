@@ -66,7 +66,9 @@ state's funclet RVA when the decoded value is one of them, by community name, or
 lists exactly one call and the funclet leaves exactly one name unbound, that call. A destructor the
 compiler generates for a local is often not in the pack at all; a call from an unwind funclet whose
 decoded target is a function start of the private function table (`SR_FUNCTION_TABLE`, else
-`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too.
+`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too. A reference
+from a catch handler binds by position only to a target the pack lists: the handler's place in the try-block
+map gives its address in the target. A callee the pack does not list stays unbound there.
 
 5. a compiler-made literal whose name spells its value (`__real@<hex>`, `__xmm@<hex>`, or a narrow
    string `??_C@_0...`): the address the target's own field holds when the image holds exactly those
@@ -116,7 +118,7 @@ the Drafter wrote them (`BSTimer::QGlobalTimeMultiplier`, `GetArmorKind`), value
 
 Keys may start with `_` (the CRT's `_Init_thread_epoch`); only a `_` key whose value is neither an
 RVA nor a `tls:` value is skipped, as a note. `data/crt-bind-defaults.json` ({build id: {name: value}})
-supplies the CRT thread-safe-static symbols of a build as hints of lowest priority, used only when the
+supplies the CRT thread-safe-static symbols and the throw helper of a build as hints of lowest priority, used only when the
 object references them; a unit's `// CI hash:` line and a private hint override it.
 
 A hint whose RVA is a compared function's RVA names that function's decorated or qualified name.
@@ -143,6 +145,7 @@ import local_load  # noqa: E402
 import symbol_map as symbol_maps  # noqa: E402
 
 UNBOUND = 'unbound:'
+MAX_EH_ROWS = 4096  # a larger count in exception data is a misread, not a real table
 HINTS = 'bind-hints.json'
 CRT_DEFAULTS = 'data/crt-bind-defaults.json'
 # Comparator reasons that mean "nothing was compared because a name is not bound", not a code difference.
@@ -322,7 +325,8 @@ def funclets(obj, section, defined_sections):
     is not the function itself and does not define another function. This is the set the
     comparator compares as funclet code, so a reference made only from a funclet is bound too.
     The state is the unwind-map index of an unwind (destructor) funclet when the FH3 map is
-    readable, which ties it to the pack's object-lifetime state of the same index.
+    readable, which ties it to the pack's object-lifetime state of the same index. A catch handler
+    has the key `('catch', try block, handler)` instead, its place in the FH3 try-block map.
     """
     group, found = [section], {}
     seen_data = set()
@@ -351,6 +355,10 @@ def funclets(obj, section, defined_sections):
     for state, target in unwind_actions(obj, section):
         if target.section in found:
             found[target.section] = (state, target.value)
+    for state, target in catch_handlers(obj, section):
+        # An unwind funclet in the same section already places it, and its state also names lifetime calls.
+        if target.section in found and found[target.section] is None:
+            found[target.section] = (state, target.value)
     return found
 
 
@@ -369,7 +377,7 @@ def unwind_actions(obj, section):
         except struct.error:
             continue
         umap = rels.get(sym.value + 8)
-        if umap is None or umap.section <= 0 or max_state > 4096:
+        if umap is None or umap.section <= 0 or max_state > MAX_EH_ROWS:
             continue
         msec = obj.section(umap.section)
         mrels = {r.offset: obj.symbols[r.symbol] for r in msec.relocs}
@@ -377,6 +385,38 @@ def unwind_actions(obj, section):
             action = mrels.get(umap.value + 8 * i + 4)
             if action is not None and action.section > 0:
                 out.append((i, action))
+    return out
+
+
+def catch_handlers(obj, section):
+    """[(('catch', try block, handler), funclet symbol)] from the FH3 try-block map of the function in `section`."""
+    out = []
+    for sym in obj.symbols.values():
+        if not sym.name.startswith('$cppxdata$') or sym.section <= 0:
+            continue
+        info = obj.section(sym.section)
+        if info.data is None or not _reaches(obj, sym, section):
+            continue
+        rels = {r.offset: obj.symbols[r.symbol] for r in info.relocs}
+        tries = rels.get(sym.value + 16)
+        try:
+            n_try = struct.unpack_from('<I', info.data, sym.value + 12)[0]
+            if tries is None or tries.section <= 0 or n_try > MAX_EH_ROWS:
+                continue
+            tsec = obj.section(tries.section)
+            trels = {r.offset: obj.symbols[r.symbol] for r in tsec.relocs}
+            for t in range(n_try):
+                n_catch = struct.unpack_from('<I', tsec.data, tries.value + 20 * t + 12)[0]
+                array = trels.get(tries.value + 20 * t + 16)
+                if array is None or array.section <= 0 or n_catch > MAX_EH_ROWS:
+                    continue
+                hrels = {r.offset: obj.symbols[r.symbol] for r in obj.section(array.section).relocs}
+                for c in range(n_catch):
+                    handler = hrels.get(array.value + 20 * c + 12)
+                    if handler is not None and handler.section > 0:
+                        out.append((('catch', t, c), handler))
+        except (struct.error, TypeError):
+            continue
     return out
 
 
@@ -424,6 +464,8 @@ def _handler_data_names(obj, section, target):
 def image_unwind_places(image, fn_rva, fn_size=None, entries=None):
     """{state: funclet_rva} from the target image's own .pdata/UNWIND_INFO/FH3 FuncInfo for `fn_rva`.
 
+    A catch handler's key is `('catch', try block, handler)`, as in `funclets`.
+
     Used when a pack's `object_lifetimes` omits a state's funclet address (for example, a member destructor
     called only from an unwind funclet), so position-based binding can still inspect the target funclet.
     `entries` is the image's `.pdata` sorted by start RVA, so a caller binding many functions reads it once.
@@ -458,13 +500,20 @@ def image_unwind_places(image, fn_rva, fn_size=None, entries=None):
             funcinfo_rva = struct.unpack_from('<I', image.read(unwind_rva + length + 4, 4, 'bind')[1])[0]
             if not funcinfo_rva:
                 continue
-            magic, max_state, umap_rva = struct.unpack_from('<III', image.read(funcinfo_rva, 12, 'bind')[1])
-            if magic != FUNCINFO_MAGIC or not umap_rva or max_state > 4096:
+            magic, max_state, umap_rva, n_try, try_rva = struct.unpack_from(
+                '<5I', image.read(funcinfo_rva, 20, 'bind')[1])
+            if magic != FUNCINFO_MAGIC or not umap_rva or max_state > MAX_EH_ROWS:
                 continue
             for state in range(max_state):
                 _to_state, action_rva = struct.unpack_from('<iI', image.read(umap_rva + 8 * state, 8, 'bind')[1])
                 if action_rva:
                     places.setdefault(state, action_rva)
+            for t in range(n_try if try_rva and n_try <= MAX_EH_ROWS else 0):
+                n_catch, array_rva = struct.unpack_from('<II', image.read(try_rva + 20 * t + 12, 8, 'bind')[1])
+                for c in range(n_catch if array_rva and n_catch <= MAX_EH_ROWS else 0):
+                    handler_rva = struct.unpack_from('<I', image.read(array_rva + 20 * c + 12, 4, 'bind')[1])[0]
+                    if handler_rva:
+                        places.setdefault(('catch', t, c), handler_rva)
         except (Reject, struct.error):
             continue
     return places
@@ -622,13 +671,13 @@ def constant_at(image, rva, want):
 
 
 def field_addend(obj, section, rel):
-    """The addend the candidate object stores in a relocation's field (a member offset into a global), or 0."""
+    """The signed addend the candidate object stores in a relocation's field (a member offset into a global, or a
+    negative index bias), or 0."""
     if rel.kind not in REL32_TAIL and rel.kind != ADDR32NB:
         return 0
     data = obj.section(section).data
-    fmt = '<I' if rel.kind == ADDR32NB else '<i'
     try:
-        return struct.unpack_from(fmt, data, rel.offset)[0]
+        return struct.unpack_from('<i', data, rel.offset)[0]
     except struct.error:
         return 0
 
@@ -1125,7 +1174,7 @@ def load_tls_hints(task_dir):
 
 
 def crt_defaults(repo, build_id):
-    """Hints for the CRT's thread-safe-static support symbols in this build, from data/crt-bind-defaults.json.
+    """Hints for the CRT's thread-safe-static support symbols and its throw helper in this build, from data/crt-bind-defaults.json.
 
     Their addresses are properties of the image (the CRT is linked in), not of any unit, and none has
     a community name, so without defaults every unit with a function-local static would need the
@@ -1703,10 +1752,12 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                         label = 'object lifetime position' if shown in life_known and shown not in known else 'position'
                         if not contradicts(target, pos - addend, label):
                             how, value = label, pos - addend
-                    elif (pos is not None and is_funclet and state is not None and rel.kind in REL32_TAIL
+                    elif (pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL
                           and starts is not None and pos in starts):
                         # The compiler's own destructor of a local is a function of the image the pack
                         # need not list; the relocated target being a known function start is the evidence.
+                        # Not for a catch handler (a tuple state): the Drafter writes its calls, so only a
+                        # target the pack lists is evidence for those.
                         how, value = 'unwind funclet position', pos
                     contradicted = value is None and pos is not None and pos not in accept and pos - addend not in accept
                 want = pool_constant_bytes(ref) or (string_literal_bytes(ref) or (None,))[0]

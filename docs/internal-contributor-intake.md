@@ -25,7 +25,8 @@ Intake operators: [docs/watcher.md](watcher.md).
    `tools/contrib.py intake --base origin/main --head contrib/pr-<n>` against blobs read as data.
    Intake failures receive `needs-changes`. It never checks out a PR tree, executes its code,
    or uses its workflows, tools or hooks. A deterministic screen bounds input paths, directives,
-   macros/templates, size, line count and encoding, including the complete include closure.
+   macros/templates, size, line count and encoding, including the complete include closure. A file the
+   change does not touch has no size or line-style finding; every other check still runs on it.
    A fresh `gpt-6.1-sol` Engineer run then reads the squashed diff and tip source in a read-only
    sandbox with a fixed screening checklist; anything except SAFE stops before compiling.
    **Maintainer decision (awarebayes, 2026-11-14): routine contributor intake,
@@ -120,8 +121,8 @@ admission reservations rather than a measurement of executed compiles. Each host
 counts separately, including attempts and sampling reruns. `standard_headers` may narrow the
 fixed compiler-header allowlist; community headers must resolve inside the repository's
 `reconstruction/` include closure, never a private source checkout. Input screens cap each file
-at 64 KiB, 2,000 lines, 4,096 characters per line, nesting at 32, macros at 128 and estimated
-macro expansion at 100,000 tokens. Unpublished histories are limited to 100 ordinary commits
+at 64 KiB (only files the change touches), 2,000 lines, 4,096 characters per line, nesting at 32,
+macros at 128 and estimated macro expansion at 100,000 tokens. Unpublished histories are limited to 100 ordinary commits
 and a 1 MiB diff. These are intake/resource limits, not changes to the match gate.
 
 Unknown contributor drafting prompts get a separate first-20 component per PR head.

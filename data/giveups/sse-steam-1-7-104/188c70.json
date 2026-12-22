@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x188c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flag loop",
+        "increment in body",
+        "ternary",
+        "break then assign",
+        "named position, post increment",
+        "separate next index",
+        "named position, for increment"
+      ],
+      "still_differs": "the register shape of the search loop",
+      "suspected_cause": "an inlined find or visitor helper",
+      "best_similarity": 77.37,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

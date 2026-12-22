@@ -1,10 +1,13 @@
 // Code origin: hand-written class layouts and declarations adapted from the CommonLibSSE-NG headers named below; compared bodies are written from the local listing.
-// Source exposure: mixed (community declarations; bases, sizes and slots are community hypotheses).
+// Source exposure: mixed (community declarations; bases, sizes and slots are community hypotheses; sibling symbol-file names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // NiSourceTexture, NiTexture and their slots 02, 25-2A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTexture, FormatPrefs, BSFixedString and all data members: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture::NiSourceTexture, NiTexture::NiTexture, AddTextureToList: SYMBOLS(tesv-2013-map)
+// NiTextureFormatPrefs: GUESS(low) STANDIN
+// TextureFlags: GUESS(low); the flags bitfield at 0x50, bit positions observed in the pinned image listing.
 #pragma once
 
 #include <cstdint>
@@ -45,13 +48,14 @@ public:
     virtual void DeleteThis();  // 01
 
     std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiObject : public NiRefObject
 {
 public:
+    NiObject();
     ~NiObject() override;  // 00
     virtual const NiRTTI* GetRTTI() const;  // 02
     virtual NiNode* AsNode();  // 03
@@ -93,21 +97,41 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiTextureFormatPrefs
 {
+    NiTextureFormatPrefs() : pixelLayout(6), alphaFormat(3), mipMapped(2) {}
+
     std::uint32_t pixelLayout;  // 00
     std::uint32_t alphaFormat;  // 04
     std::uint32_t mipMapped;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(NiTextureFormatPrefs) == 0x10, "FormatPrefs size");
 
 struct BSFixedString
 {
+    BSFixedString() : data(nullptr) {}
+
     const char* data;  // 00
 };
+
+// TextureListCriticalSection, g_textureListLock, g_textureListHead, g_textureListTail, TexturePointer, isStatic, isDirect, isPersistent: GUESS(low)
+// Texture list globals (shared by every unit that links textures); declared here, defined by the image.
+class NiTexture;
+struct TextureListCriticalSection;
+extern TextureListCriticalSection g_textureListLock;
+extern NiTexture* g_textureListHead;
+extern NiTexture* g_textureListTail;
+
+// TextureLookupState, g_textureLookupState: STANDIN GUESS(low); names invented.
+struct TextureLookupState;
+extern TextureLookupState g_textureLookupState;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(TextureListCriticalSection* a_cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(TextureListCriticalSection* a_cs);
 
 class NiTexture : public NiObject
 {
 public:
+    // Inlined into NiSourceTexture::NiSourceTexture (0xef3c00); no separate target.
+    NiTexture() : unk28(0xFFFFFF) { AddTextureToList(); }
     const NiRTTI* GetRTTI() const override;  // 02
     virtual std::uint64_t Unk_25(void);  // 25 (result type is a low-confidence guess)
     virtual std::uint64_t Unk_26(void);  // 26 (result type is a low-confidence guess)
@@ -115,6 +139,24 @@ public:
     virtual void Unk_28(void);  // 28
     virtual void Unk_29(void);  // 29
     virtual void Unk_2A(void);  // 2A
+
+    // Inlined into NiSourceTexture::NiSourceTexture (0xef3c00); no separate target.
+    void AddTextureToList()
+    {
+        EnterCriticalSection(&g_textureListLock);
+        if (!g_textureListHead) {
+            g_textureListHead = this;
+        }
+        if (g_textureListTail) {
+            g_textureListTail->next = this;
+            prev = g_textureListTail;
+        } else {
+            prev = nullptr;
+        }
+        g_textureListTail = this;
+        next = nullptr;
+        LeaveCriticalSection(&g_textureListLock);
+    }
 
     NiTextureFormatPrefs formatPrefs;  // 10
     BSFixedString name;  // 20
@@ -125,9 +167,30 @@ public:
 };
 static_assert(sizeof(NiTexture) == 0x40, "NiTexture size");
 
+template <class T>
+class TexturePointer
+{
+public:
+    TexturePointer() : ptr(nullptr) {}
+
+    T* ptr;
+};
+
 class NiSourceTexture : public NiTexture
 {
 public:
+    struct TextureFlags
+    {
+        std::uint8_t isStatic : 1;
+        std::uint8_t isDirect : 1;
+        std::uint8_t isPersistent : 1;
+        std::uint8_t unk3 : 1;
+        std::uint8_t unk4 : 1;
+        std::uint8_t unk5 : 1;
+        std::uint8_t unk6 : 2;
+    };
+
+    NiSourceTexture();
     ~NiSourceTexture() override;  // 00
     const NiRTTI* GetRTTI() const override;  // 02
     std::uint64_t Unk_25() override;  // compared: 0xef3500  // slot 25
@@ -137,12 +200,12 @@ public:
     void Unk_29(void) override;  // 29
     void Unk_2A(void) override;  // 2A
 
-    BSResourceStream* unk40;  // 40
+    TexturePointer<BSResourceStream> unk40;  // 40
     BSGraphicsTexture* rendererTexture;  // 48
-    std::uint8_t flags;  // 50
-    std::uint8_t pad51;  // 51
-    std::uint16_t pad52;  // 52
-    std::uint32_t pad54;  // 54
+    TextureFlags flags;  // 50
+    std::uint8_t unknown51;  // 51
+    std::uint16_t unknown52;  // 52
+    std::uint32_t unknown54;  // 54
 };
 static_assert(sizeof(NiSourceTexture) == 0x58, "NiSourceTexture size");
 static_assert(offsetof(NiSourceTexture, rendererTexture) == 0x48, "NiSourceTexture members");

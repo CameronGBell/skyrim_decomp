@@ -448,7 +448,8 @@ class FakeBot(pr_bot.Bot):
     def header_sizes(self, units):
         return dict(self.sizes)
 
-    def lint_problems(self, files):
+    def lint_problems(self, files, base=None):
+        self.lint_base = base
         return list(self.lint)
 
     def companions(self, units, files, functions):
@@ -2638,6 +2639,8 @@ class StickyCommentTests(unittest.TestCase):
         body = bot.comments[0]['body']
         self.assertIn('reconstruction/a/B.cpp:9: label outside the v2 grammar', body)
         self.assertIn('source lint', body)
+        # The lint needs the merge base to tell the PR's comments from those already in the file.
+        self.assertEqual(bot.lint_base, BASE)
 
     def test_the_batching_request_is_a_line_in_the_sticky_comment(self):
         bot = FakeBot(self.work)
