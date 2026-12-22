@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing; the FNV and Fallout 3 siblings, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing, except the vector helpers named under Adapted bodies; declarations follow the labelled names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionPlane, BSOcclusionShape, UpdateCorners, NiPoint3, NiPoint2, NiMatrix3, translation, rotation, visibilityState, updateFacesOrVertices, size, corners: CRASHLOGGER_PDB(59818@2026.10.24)
