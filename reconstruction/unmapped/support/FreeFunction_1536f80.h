@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; repo unit declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; ImageSpaceBaseData is the declaration in TESImageSpace_2a61c0.h, adapted there from CommonLibSSE-NG.
+// Code origin: original reconstruction from the pinned image listing; ImageSpaceBaseData is the declaration in TESImageSpace_1536c70.h, adapted there from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ImageSpaceBaseData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function1536f80, a_state, a_data, ScaleTint1536f80, a_color, a_scale, ImageSpaceState1536f80, baseData, unk50, unk60, unk84, unk94, unk98, unk9C: GUESS(low) STANDIN; the owning class is not identified
@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/world/TESImageSpace_2a61c0.h"
+#include "../../skyrim_shared/world/TESImageSpace_1536c70.h"
 
 // Scales a tint colour.
 inline void ScaleTint1536f80(ImageSpaceBaseData::Tint::ColorF& a_color, const float& a_scale)

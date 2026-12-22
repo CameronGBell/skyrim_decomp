@@ -8,8 +8,6 @@
 // Adapted bodies: none.
 #include "FreeFunction_1536ff0.h"
 
-#include <cstring>
-
 // Restores the unscaled tint colours, and takes the depth of field settings when none are kept yet.
 void Function1536ff0(ImageSpaceState1536f80* a_state)
 {
@@ -21,7 +19,6 @@ void Function1536ff0(ImageSpaceState1536f80* a_state)
         a_state->unk84.strength = settings.strength;
         a_state->unk84.distance = settings.distance;
         a_state->unk84.range = settings.range;
-        // the flags and the sky blur radius are carried over together as one word
-        std::memcpy(&a_state->unk84.flags, &settings.flags, sizeof(settings.flags) + sizeof(settings.skyBlurRadius));
+        a_state->unk84.unk4C = settings.unk4C;
     }
 }

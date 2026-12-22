@@ -1,5 +1,5 @@
 // CI hash: 0xfdd820 ?Functionfdd820@BSRangeNode@@QEAA_NE@Z
-// Source exposure: mixed (the pinned image listing; community declarations through NiAVObject.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through NiAVObject.h).
 // Code origin: original reconstruction from the pinned image listing; base classes from the shared NiAVObject.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
