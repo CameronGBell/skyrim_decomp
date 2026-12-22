@@ -569,12 +569,13 @@ def expected_mit_line(line):
 
 
 def mit_library_problems(name, text, header):
-    """A `COMMUNITY(<repo>@<rev>, MIT)` label for a library in MIT_LIBRARIES needs that library's line."""
+    """A file that cites a library in MIT_LIBRARIES needs that library's line: a `COMMUNITY(<repo>@<rev>, MIT)`
+    label anywhere, or `<repo>@<rev>` in the header, such as an `Adapted bodies:` line."""
     cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)}
     lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
     return [f'{name}: code adapted from {repo} needs the line "// {exact}"'
             for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items()
-            if repo.casefold() in cited and exact not in lines]
+            if (repo.casefold() in cited or f'{repo}@'.casefold() in header.casefold()) and exact not in lines]
 
 
 def spdx_problems(name, header):
@@ -638,7 +639,7 @@ def header_budget_problems(name, header, old_header=None):
     makes nothing longer and is not held to the line count."""
     problems = []
     if FULL_LICENCE.search(header):
-        problems.append(f'{name}: remove the licence text from the header; use the one line "// {SPDX_MIT}" '
+        problems.append(f'{name}: remove the licence text from the header; use the one line "// {expected_mit_line(header)}" '
                         '(docs/contributor-lessons.md, compact headers)')
     if lacks_ng_notice(header):
         problems.append(f'{name}: NG declarations need the line "// {SPDX_MIT}"')

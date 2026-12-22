@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import giveup  # noqa: E402
+import lint_reconstruction  # noqa: E402
 import pr_bot  # noqa: E402
 
 BUILD = 'sse-steam-1-7-104'
@@ -188,6 +189,15 @@ class Tool(Repo):
         self.assertEqual(giveup.pair_problems(self.root, [name], read, set(), BUILD), [])
         header.write_text('// Source exposure: black-box\nconst int Value = 2;\n')
         self.assertEqual(giveup.pair_problems(self.root, [name], read, set(), BUILD), [(name, ['draft-header'])])
+
+    def test_a_draft_that_adapts_an_mit_library_needs_its_line(self):
+        for repo, (line, _path, _copyright) in lint_reconstruction.MIT_LIBRARIES.items():
+            def text(notice, repo=repo):
+                return (f'// {notice}\n// Source exposure: black-box\n// Value: COMMUNITY({repo}@0123abc, MIT)\n'
+                        'const int Value = 2;\n').encode()
+            name = f'drafts/{BUILD}/include/1000/Toy.h'
+            self.assertEqual(giveup.draft_problems(name, text(line)), [], repo)
+            self.assertEqual(giveup.draft_problems(name, text(lint_reconstruction.SPDX_MIT)), ['draft-header'], repo)
         header.unlink()
         self.assertEqual(giveup.pair_problems(self.root, [name], read, set(), BUILD),
                          [(f'drafts/{BUILD}/1000.cpp', ['draft-includes'])])

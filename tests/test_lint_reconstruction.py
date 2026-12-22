@@ -570,6 +570,20 @@ class CompactHeaderTests(LintTests):
             self.write(header=header)
             self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.problems()), repo)
 
+    def test_a_file_that_only_cites_an_mit_library_needs_its_line_too(self):
+        for repo, (line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            self.copy_licence(path)
+            cite = f'GUESS(low)\n// Adapted bodies: {repo}@0123abc Source/File.cpp (MIT)'
+            self.write(header=self.library_header(repo, lint.SPDX_CC0, names=cite))
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.problems()), repo)
+            self.assertEqual(self.compact(self.library_header(repo, names=cite)), [], repo)
+
+    def test_a_pasted_library_licence_is_answered_with_that_librarys_line(self):
+        for repo, (line, path, _copyright) in lint.MIT_LIBRARIES.items():
+            self.copy_licence(path)
+            pasted = self.library_header(repo, 'MIT License')
+            self.assertTrue(any('remove the licence text' in p and line in p for p in self.compact(pasted)), repo)
+
     def test_mit_library_line_does_not_stand_in_for_the_ng_notice(self):
         for repo, (_line, path, _copyright) in lint.MIT_LIBRARIES.items():
             self.copy_licence(path)
