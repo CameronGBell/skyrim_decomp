@@ -1,16 +1,13 @@
-// Source exposure: mixed (pinned image listing and RTTI; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and RTTI; CrashLogger PDB names; the Fallout 3 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; class and virtual names also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // DoOnNotify, DoOnFinalize: CRASHLOGGER_PDB(59818@2026.10.24)
 // refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk0C, DecRefCount: GUESS(low)
 // QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
-// Adapted bodies: none known. The origin check reports QueuedFile::DecRefCount as similar to
-// momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:8291 (CC0-1.0); that file was not opened while drafting and nothing was
-// adapted from it.
+// Adapted bodies: none known; the sibling helper below was found by the origin check after drafting.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00aa0000_o2.cpp:8291 resembles QueuedFile::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// The RTTI locators place this body in the third slot of the table at offset 0x38 of BSQueuedResourceCollectionBase
-// and of the classes derived from it; the PDB calls that slot PostFlushNotify::DoOnFinalize.
+// The RTTI locators place this body in the third slot of the table at offset 0x38 of the class and its derived classes; the PDB calls that slot PostFlushNotify::DoOnFinalize.
 #pragma once
 
 #include <cstddef>
