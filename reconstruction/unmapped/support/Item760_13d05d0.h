@@ -19,6 +19,6 @@ using ItemVector13d05d0 = std::vector<Item760, StdAllocator_1342f80<Item760>>;
 static_assert(sizeof(ItemVector13d05d0) == 0x18, "ItemVector13d05d0 size");
 
 // Not reconstructed here: the library's step that moves the elements to the new block. callee: 0x13ceb90
-// It is declared extern template because the game has its body at that address of its own, so this unit calls it and makes no copy.
+// The game defines this instance in another file, so it is only declared here.
 extern template Item760* std::_Uninitialized_move<Item760*, Item760*, StdAllocator_1342f80<Item760>>(
     Item760* const, Item760* const, Item760*, StdAllocator_1342f80<Item760>&);

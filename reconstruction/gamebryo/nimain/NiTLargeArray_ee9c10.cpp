@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xee9c10 NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::RemoveAll
 // CI hash: 0xee9c10 ?RemoveAll@?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@QEAAXXZ
-// Adapted bodies: NiPointer::~NiPointer and NiRefObject::IncRefCount, inlined here, from repository unit 0xee3980 (bssystem/NiStream_ee3980.h), which names their sources.
+// Adapted bodies: none in this file. NiPointer::~NiPointer and NiRefObject::IncRefCount stand in bssystem/NiStream_ee3980.h (repository unit 0xee3980), which names their sources.
 // std::uint32_t: the standard library's own names
 #include "NiTLargeArray_ee9c10.h"
 

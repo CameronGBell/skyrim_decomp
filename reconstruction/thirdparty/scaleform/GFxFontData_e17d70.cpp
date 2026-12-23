@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "GFxFontData_e17d70.h"
 
-// Starts with one reference, an empty glyphShapes, and every other member at zero.
+// Starts with an empty glyphShapes and every other member at zero.
 GFxFontData_e17d70::GFxFontData_e17d70() :
     unk20(0),
     unk28(0),

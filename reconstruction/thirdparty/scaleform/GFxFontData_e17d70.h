@@ -31,7 +31,7 @@ static_assert(sizeof(FontBasee17d70) == 0x20, "FontBasee17d70 size");
 class GFxFontData_e17d70 : public FontBasee17d70
 {
 public:
-    // Starts with one reference, an empty glyphShapes, and every other member at zero.
+    // Starts with an empty glyphShapes and every other member at zero.
     GFxFontData_e17d70();  // compared: 0xe17d70
     ~GFxFontData_e17d70() override;
 

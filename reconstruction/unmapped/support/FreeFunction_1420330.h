@@ -20,8 +20,7 @@
 // Where a text is and how long it is; the text is not copied.
 struct TextView1420330
 {
-    // Views a_text, which has to live as long as the view is used. The compared function uses it, inlined: the view of a header
-    // makes its value view through it.
+    // Views a_text, which has to live as long as the view is used. The view of a header makes its value view through it.
     TextView1420330(const WideString141d140& a_text) :
         characters(a_text.data()),
         length(a_text.size())
@@ -59,6 +58,7 @@ struct Headers1420330
 // Where the name and the value of a header are and how long they are.
 struct HeaderView1420330
 {
+    // Takes over where the two viewed texts are and how long they are.
     HeaderView1420330(const TextView1420330& a_name, const TextView1420330& a_value) :
         name(a_name.characters),
         nameLength(a_name.length),

@@ -17,7 +17,7 @@
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "ProcessLists.h"
 
-// guess: actors, each held with a reference. The release of a reference needs no more of an actor than TESObjectREFR has.
+// guess: actors, each held with a reference.
 using ReferenceArray787c50 = BSScrapArray<NiPointer<TESObjectREFR>>;
 
 // guess: a point in the world. It is only passed on here.

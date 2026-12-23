@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing, except the allocator's test of the hooks and its release of a block, which are those of repository unit 0x1342f80; the vector is the compiler's standard header template, its element that of repository unit 0x13cf8e0.
 // 0x13d05d0 std::vector<Item760, StdAllocator_1342f80<Item760>>::_Reallocate_exactly
 // CI hash: 0x13d05d0 ?_Reallocate_exactly@?$vector@UItem760@@V?$StdAllocator_1342f80@UItem760@@@@@std@@AEAAX_K@Z
-// Adapted bodies: HooksAreSet1342f80 and StdAllocator_1342f80::deallocate, inlined here, from repository unit 0x1342f80 (unmapped/support/StdAllocator_1342f80.h).
+// Adapted bodies: none in this file. HooksAreSet1342f80 and StdAllocator_1342f80::deallocate stand in unmapped/support/StdAllocator_1342f80.h (repository unit 0x1342f80).
 // std::size_t: the standard library's own names
 #include "Item760_13d05d0.h"
 
