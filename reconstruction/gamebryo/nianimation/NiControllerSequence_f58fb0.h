@@ -17,6 +17,7 @@
 class NiStream;
 
 // Base of every engine object; only the link step this unit calls is modelled.
+// The slot number is the one CommonLibSSE-NG gives for NiObject::PostLinkObject.
 class NiObject : public NiRefObject
 {
 public:

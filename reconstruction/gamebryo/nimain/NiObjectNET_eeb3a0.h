@@ -16,7 +16,7 @@ class NiObjectNET;
 class NiTimeController : public NiRefObject
 {
 public:
-    // Moves the controller to another object. Virtual in the game, slot 28; its table isn't declared here.
+    // Moves the controller to another object. CommonLibSSE-NG declares it virtual; this partial view has no table.
     void SetTarget(NiObjectNET* a_target);   // compared: 0xef8370
     void SetNext(NiTimeController* a_next);  // callee at 0xeebee0
 
