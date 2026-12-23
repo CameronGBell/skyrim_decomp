@@ -58,7 +58,7 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 class BSTableCurve : public NiRefObject
 {
 public:
-    ~BSTableCurve() override;  // compared: 0x1007970
+    ~BSTableCurve() override;  // compared: 0x1007670, and 0x1007970 for the deleting form
 
     CurveSample* tableData;  // 0x10
     std::uint32_t count;     // 0x18
