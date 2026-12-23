@@ -10,6 +10,7 @@
 #include <functional>
 
 // One entry of a chain of callbacks.
+// RULE-EXCEPTION: R1, the shared CallbackNode129e00.h declares the destructor only and belongs to an accepted unit.
 struct CallbackNode129e00
 {
     CallbackNode129e00(std::uint32_t a_id, std::function<void()> a_callback, std::uint32_t a_priority, void* a_userData);  // compared: 0x129d60

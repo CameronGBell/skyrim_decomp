@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray: EXE_RTTI
 // BSScrapArrayAllocator: EXE_RTTI STANDIN
-// Allocate, Reallocate, Deallocate, QBuffer, QAllocSize, pAllocator, pBuffer, iAllocSize: GUESS(low); the names BSTArray_3aa130.h uses
+// BSTArray::Add, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as labelled in BSTArray_3aa130.h, where the Add body stands
+// Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// pAllocator, pBuffer, iAllocSize: GUESS(low); the names BSTArray_3aa130.h uses
 // Element79a7f0, path, unk30, unk34, unk38, unk3C, a_source: STANDIN GUESS(low)
 #pragma once
 
@@ -36,7 +38,7 @@ public:
 // A path block followed by four words.
 struct Element79a7f0
 {
-    // Copies the path, sharing its owner, then the four words.
+    // Copies the path through its own copy function, then the four words.
     Element79a7f0(const Element79a7f0& a_source)
     {
         Unlock11b6600::Function11b6600(&path, &a_source.path);

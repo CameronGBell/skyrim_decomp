@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuTopicManager, BSSimpleList, BSSimpleList::empty, item, next, TESTopicInfo, TESTopic, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Dialogue, dialogueList, rootTopicInfo, currentTopicInfo, lastTopicInfo, parentQuest, parentTopic, ownerQuest: CRASHLOGGER_PDB(59818@2026.10.24)
-// MenuTopicManager::IsQuestInDialogue, unk00, unk28, unk38: GUESS(low)
+// MenuTopicManager::IsQuestInDialogue, unk00, unk38: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -49,7 +49,7 @@ public:
     bool IsQuestInDialogue(const TESQuest* a_quest) const;  // compared: 0x5f1250
 
     std::uint8_t unk00[0x20];  // 00
-    // the current list of responses, followed by the stacked earlier ones
+    // a list whose entries are lists of responses
     BSSimpleList<BSSimpleList<Dialogue*>*> dialogueList;      // 20
     TESTopicInfo*                          rootTopicInfo;     // 30
     std::uint8_t                           unk38[0x38];       // 38

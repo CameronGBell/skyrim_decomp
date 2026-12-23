@@ -6,7 +6,8 @@
 // Adapted bodies: BGSAIWorldLocationPointRadius::Initialize follows reconstruction/skyrim/ai/BGSAIWorldLocationPointRadius.cpp, Function448ee0
 #include "BGSAIWorldLocationPointRadius_448c10.h"
 
-// Returns a new location with the same centre, cell, world space and radius.
+// Returns a new location made from the same centre, cell, world space and radius. An exterior cell is
+// not kept, and it gives its world space when none is set.
 BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Clone() const
 {
     AutoMemContext context(kPointRadiusMemoryContext);

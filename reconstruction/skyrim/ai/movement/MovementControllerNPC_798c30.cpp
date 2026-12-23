@@ -6,7 +6,8 @@
 // CI hash: 0x798c30 ?Function798c30@MovementControllerNPC@@QEAAXXZ
 #include "MovementControllerNPC_798c30.h"
 
-// Hands the pending movement data to its receiver, when there is one, and then drops it.
+// Hands the pending movement data to its receiver, when there is one, and drops it either way. While the
+// global is set, this waits until both counters are above zero.
 void MovementControllerNPC::Function798c30()
 {
     if (data && (!g_unk31e0b30 || (unk1A8 > 0 && unk198 > 0))) {

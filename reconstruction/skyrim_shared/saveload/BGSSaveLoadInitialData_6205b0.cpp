@@ -13,7 +13,7 @@ inline bool IsFlagBitSet6205b0(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// Picks the initial data block for a form from its type and change flags.
+// Picks the initial data block for a form from its ID, type and change flags.
 BGSSaveLoadInitialData::InitialDataType BGSSaveLoadInitialData::GetInitialDataType(std::uint32_t a_formID, std::uint32_t a_formType, std::uint32_t a_changeFlags)
 {
     if (TESObjectREFR::Function2e3a80(a_formType)) {

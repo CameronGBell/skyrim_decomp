@@ -26,9 +26,9 @@ void Obj196ad0::Function196ad0()
 
         if (tasks == 0 && background == 0 && references == 0 && postProcessing == 0)
         {
-            if (g_titleShowsProgress196ad0)
+            if (g_titleNeedsReset196ad0)
             {
-                g_titleShowsProgress196ad0 = false;
+                g_titleNeedsReset196ad0 = false;
                 SetWindowTextA(g_windowData196ad0->window, g_windowTitle196ad0);
             }
         }
@@ -37,7 +37,7 @@ void Obj196ad0::Function196ad0()
             // NOTE: original formats the progress line and then does not use it.
             char text[kTextSize196ad0];
             Unlock118990::Function118990(text, kTextSize196ad0, gProgressFormat196ad0, references, background, tasks, postProcessing);
-            g_titleShowsProgress196ad0 = true;
+            g_titleNeedsReset196ad0 = true;
         }
     }
 }

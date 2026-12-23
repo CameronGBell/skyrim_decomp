@@ -7,8 +7,8 @@
 #include "TESRegionObjectList_258c00.h"
 
 // True when the object is in this list, or in a child list that the two switches let the search enter:
-// every child list, or those of objects with a texture source whose form is a land texture. A child
-// search ends at the first empty node. A null object is never found.
+// every child list, or those of objects with a texture source whose form is a land texture. The walk
+// that enters child lists stops at the first empty node. A null object is never found.
 bool TESRegionObjectList::Contains(TESRegionObject* a_object, bool a_searchAll, bool a_searchTextures)
 {
     if (a_object)

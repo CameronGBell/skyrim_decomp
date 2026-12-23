@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8fda40 ThirdPersonState::Function8fda40
 // CI hash: 0x8fda40 ?Function8fda40@ThirdPersonState@@QEAAXAEAVNiPoint3@f3m_008e2480@@_N@Z
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:14731
-// Adapted bodies: none. The origin check reports operator* as similar to the sibling body below; that source was not opened and no reuse is known.
+// Adapted bodies: none
 #include "ThirdPersonState_8fda40.h"
 
 // Writes the three coordinates of a point.

@@ -7,6 +7,7 @@
 #include "PlayerSkills_78dc10.h"
 
 // Copies out one skill's level, experience and threshold, and its legendary count when asked for.
+// NOTE: original tests the looked-up record for null, although the lookup never returns null.
 void PlayerSkills::GetSkillData(std::uint32_t a_actorValue, float& a_level, float& a_xp, float& a_levelThreshold, std::uint32_t* a_legendaryLevel) const
 {
     const std::uint32_t skill = a_actorValue - kOneHanded;

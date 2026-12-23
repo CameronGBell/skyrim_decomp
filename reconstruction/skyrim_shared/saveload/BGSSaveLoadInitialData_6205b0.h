@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // kCellDetachTimeBit, kCellExteriorCharBit, kCellExteriorShortBit, kRefMoved, kRefHavokMoved, kRefCellChanged, kRefPromoted, kCellFormType: GUESS(low); local names for the change flags and the form type that the community header declares for cells and references
-// BGSSaveLoadInitialData, BGSSaveLoadInitialData::GetInitialDataType, InitialDataType, kNone, kExteriorCellChar, kExteriorCellShort, kInteriorCell, kRefMovedData, kRefCreated, kRefCellChangedData, g_dataHandler219ded8: GUESS(low)
+// IsFlagBitSet6205b0, BGSSaveLoadInitialData, BGSSaveLoadInitialData::GetInitialDataType, InitialDataType, kNone, kExteriorCellChar, kExteriorCellShort, kInteriorCell, kRefMovedData, kRefCreated, kRefCellChangedData, g_dataHandler219ded8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,6 @@
 #include "../refs/TESObjectREFR_2df5b0.h"
 
 // The data handler singleton.
-// IsFlagBitSet6205b0: GUESS(low)
 extern TESDataHandler* g_dataHandler219ded8;
 
 class BGSSaveLoadInitialData
