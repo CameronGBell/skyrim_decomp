@@ -55,7 +55,8 @@ destructor. Do not count it; if it has any other body, or no compared deleting d
 unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
 at most. A function that is a compiler-generated static initialiser or teardown (`??__E`/`??__F` on its `// CI hash:` line) has no hand-written
 body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
-global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper.
+global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper;
+a static inside a function must sit in its real function.
 Keep the
 unit and RVA lists as given and only replace the placeholders.
 
