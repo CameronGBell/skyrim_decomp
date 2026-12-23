@@ -311,7 +311,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
         data['updated_at'] = when.strftime('%Y-%m-%dT%H:%M:%SZ')
         progress_io.write(root / PROGRESS, data)
         if created:
-            build_index.write_index(data, root)
+            build_index.update_index(data, changed, root)
             out['files'].append(build_index.INDEX)
         elif _patch_index(root, changed):
             out['files'].append(build_index.INDEX)

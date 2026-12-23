@@ -18,6 +18,7 @@ import argparse
 import bisect
 from collections import Counter, defaultdict
 from contextlib import contextmanager
+import functools
 import hashlib
 import json
 import os
@@ -2176,6 +2177,12 @@ def progress_rows(root=None):
     return {f['id']: f for f in data['functions']}
 
 
+@functools.lru_cache(maxsize=4)
+def brief_rows(root):
+    """`progress_rows`, read once per run for the briefs."""
+    return progress_rows(root)
+
+
 def function_id(task, f):
     return f.get('function_id') or f'{task["build_id"]}-{f["rva"]}'
 
@@ -2194,7 +2201,7 @@ def task_evidence(task, rows):
 
 def evidence_brief_lines(task, rows=None):
     try:
-        rows = progress_rows() if rows is None else rows
+        rows = brief_rows(REPO) if rows is None else rows
     except (OSError, ValueError, KeyError):
         return []
     files = task_evidence(task, rows)
@@ -2328,9 +2335,12 @@ def listing_traits(listing, function):
     return traits
 
 
-def repository_headers(root=None):
-    """{class: 'area/Class.h'} for every header under reconstruction/."""
-    root = Path(root or REPO)
+@functools.lru_cache(maxsize=4)
+def repository_headers(root):
+    """{class: 'area/Class.h'} for every header under reconstruction/.
+
+    Read once per run: every brief asks for it, and listing the whole tree takes seconds.
+    """
     return {p.stem: p.relative_to(root / 'reconstruction').as_posix() for p in (root / 'reconstruction').rglob('*.h')}
 
 

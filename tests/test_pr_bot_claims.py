@@ -566,6 +566,20 @@ class OperatorTests(unittest.TestCase):
                 self.assertIn('The verdict.', live['body'])
                 self.assertNotIn('pr-step', live['body'])
 
+    def test_a_result_that_was_there_already_does_not_count_as_written(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = FakeBot(Path(path))
+            bot.maintainers = MAINTAINERS
+            progress = pr_bot.Progress(Path(path), 1, 'a' * 40)
+            bot.progress_by_tag = {'1-aaaaaaaa': progress}
+            body = pr_bot.sticky_body('a' * 40, 'The verdict.')
+            bot.say(1, body, create=False)
+            self.assertFalse(progress.said)
+            bot.say(1, body)
+            self.assertTrue(progress.said)
+            bot.say(1, body)
+            self.assertFalse(progress.said)
+
     def test_another_bots_step_line_is_not_kept(self):
         with tempfile.TemporaryDirectory() as path:
             bot = FakeBot(Path(path))

@@ -941,6 +941,19 @@ class PoolTests(WorkDir):
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
 
+    def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
+        prs = self.prs(1, 2)
+        prs[0]['author'] = {'login': FakeBot(self.work).login}
+        prs[0]['labels'] = [{'name': pr_bot.OPT_IN_LABEL}]
+        for setting, expected in (('', [2]), ('1', [1, 2])):
+            with self.subTest(setting=setting), mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': setting}):
+                taken = []
+                bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
+                view = bot.gh_json
+                bot.gh_json = lambda *a: dict(view(*a), labels=prs[0]['labels']) if a[:2] == ('pr', 'view') else view(*a)
+                self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=lambda s: None, rounds=1), 0)
+                self.assertEqual(sorted(taken), expected)
+
     def test_a_new_pin_stops_new_work_and_the_bot_exits_once_the_running_prs_finish(self):
         marker = Path(tempfile.mkdtemp()) / 'pin'
         marker.write_text('old')
@@ -1284,6 +1297,7 @@ class PoolTests(WorkDir):
         self.assertEqual(calls.count(1), 1)
         self.assertEqual(calls.count(2), 1)
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_oldest_prs_fill_all_slots_without_reserving_for_later_outside_pr(self):
         release, calls, listing = threading.Event(), [], []
 
@@ -1311,6 +1325,7 @@ class PoolTests(WorkDir):
         self.assertEqual(sorted(calls[:2]), [1, 2])
         self.assertNotIn(3, calls[:2])
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_free_slots_go_to_oldest_prs_regardless_of_author(self):
         release, calls = threading.Event(), []
 
@@ -1345,6 +1360,7 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):
         release, calls = threading.Event(), []
 
