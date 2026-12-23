@@ -20,7 +20,7 @@ public:
 class Obj7aca20
 {
 public:
-    // Drops the reference and deletes the object when it was the last one.
+    // Deletes the held object when its fourth slot answers zero.
     ~Obj7aca20();  // compared: 0x7aca20
 
     Target7aca20* unk00;  // 00

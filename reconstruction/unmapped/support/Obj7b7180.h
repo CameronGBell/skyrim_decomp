@@ -1,8 +1,10 @@
-// Source exposure: mixed (community headers; Fallout 4 sibling game-code names and body through the included array header; the pinned image listing).
+// Source exposure: mixed (community headers; Fallout 4 sibling game-code names and body in the included array header, not used here; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/skyrim/controls/MessageHandler_fdca20.h, which credits its own sibling source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj7b7180, Obj7b7180::count, Obj7b7180::unk04, Obj7b7180::ids, Obj7b7180::unk40, Obj7b7180::lock, Obj7b7180::HasId, Obj7b7180::RemoveId, RemoveIds, a_ids, a_start, a_count, a_id: GUESS(low)
 #pragma once
+
+// This unit uses only Find, Move, pBuffer and iSize of the array. The append in the array header has a sibling source and is not used.
 
 #include <cstddef>
 #include <cstdint>
@@ -23,7 +25,7 @@ inline void RemoveIds(BSTArray<std::uint32_t, BSTArrayHeapAllocator>& a_ids, std
     }
 }
 
-// A partial view of an object that keeps a locked list of distinct identifiers.
+// A partial view of an object that keeps a locked list of identifiers.
 class Obj7b7180
 {
 public:

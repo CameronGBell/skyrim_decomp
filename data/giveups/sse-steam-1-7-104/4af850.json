@@ -12,7 +12,7 @@
         "made the helper prefer the left value on equality",
         "took the larger child value with the standard library's maximum"
       ],
-      "still_differs": "the draft is four bytes shorter; it takes the larger value with one instruction where the original compares and branches",
+      "still_differs": "the draft gives the right result, but it does not have the form in which the original takes the larger lifetime of the child nodes",
       "suspected_cause": "the form of the maximum over the child nodes",
       "best_similarity": 74.2,
       "similarity_basis": "best aligned matching bytes over the task compares",

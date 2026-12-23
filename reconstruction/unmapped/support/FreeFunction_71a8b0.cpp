@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers and repository declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (community headers; Fallout 4 sibling game-code names through the included array header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x71a8b0 Function_71a8b0

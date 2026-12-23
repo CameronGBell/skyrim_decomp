@@ -19,7 +19,7 @@
         "unsigned arguments; remainder operator",
         "recipe o2-os, first source; recipe VS2015 o2"
       ],
-      "still_differs": "same length; the draft scales the row with an add and an address step where the original shifts and adds",
+      "still_differs": "the draft does not reproduce how the original forms the index of the bit; every variant gives the same function",
       "suspected_cause": "how the original forms the bit index",
       "best_similarity": 55.3,
       "similarity_basis": "best aligned matching bytes over the task compares",

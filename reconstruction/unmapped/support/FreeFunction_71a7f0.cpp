@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; Fallout 4 sibling game-code names and body through the included array header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the append adapts BSTArray::Add of MessageHandler_fdca20.h, which has a sibling source; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x71a7f0 Function_71a7f0
 // CI hash: 0x71a7f0 ?Function_71a7f0@@YAIAEAV?$BSTArray@UElement_71a7f0@@VBSTArrayHeapAllocator@@@@AEBUNiPoint3@@MMI@Z
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: Function_71a7f0 follows BSTArray::Add in reconstruction/skyrim/controls/MessageHandler_fdca20.h, with the element built from four values.
 #include "FreeFunction_71a7f0.h"
 

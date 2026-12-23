@@ -11,7 +11,7 @@
         "used a swap helper that takes a pointer and a size",
         "swapped through a helper that returns the float"
       ],
-      "still_differs": "the draft loads the value before testing the flag; the original swaps the bytes in memory and reads them again",
+      "still_differs": "the draft does not reproduce how the original swaps the byte order of the value",
       "suspected_cause": "the byte swap helper of the original",
       "best_similarity": 71.7,
       "similarity_basis": "best aligned matching bytes over the task compares",

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Obj7aca20.h"
 
-// Drops the reference and deletes the object when it was the last one.
+// Asks the held object for its references left (an assumption, see the header) and deletes it when there are none.
 Obj7aca20::~Obj7aca20()
 {
     Target7aca20* held = unk00;

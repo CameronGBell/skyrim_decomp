@@ -19,7 +19,7 @@ bool ActorLockData::Function268420(const TESKey* a_key) const
             for (std::uint32_t i = 0; i < count; ++i) {
                 if (pOtherKeysA[i] == a_key) {
                     found = true;
-                    i = count;
+                    i = count;  // ends the walk; the compare rejects a break and a found test in the loop condition
                 }
             }
         }

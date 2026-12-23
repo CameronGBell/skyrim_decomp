@@ -18,7 +18,7 @@
         "recipe o2-os, first source",
         "recipe VS2015 o2"
       ],
-      "still_differs": "the draft keeps the object in a second register and loads the base vector before the sum",
+      "still_differs": "the draft does not reproduce how the original keeps the object and the base vector at hand for the sum",
       "suspected_cause": "the inline vector helpers of the original",
       "best_similarity": 55.6,
       "similarity_basis": "best aligned matching bytes over the task compares",

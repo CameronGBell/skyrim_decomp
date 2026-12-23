@@ -15,7 +15,7 @@
         "add-slot helper made a template over the array taking a pointer",
         "append wrapped in its own helper above the add-slot helper"
       ],
-      "still_differs": "the steps agree; the address of the array size is taken before the other arguments, not after",
+      "still_differs": "the draft matches except for the call that grows the array",
       "suspected_cause": "the append form of the engine array",
       "best_similarity": 98.1,
       "similarity_basis": "best aligned matching bytes over the task compares",
