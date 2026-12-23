@@ -5,6 +5,7 @@
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h, for MovementControllerNPC::Release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // ActorMover, Actor, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMover::Function7918b0, Request3350988, Request3350988::AddReference, Request3350988::Release, Request3350988::references, MovementStateQuery3350988::Query01, MovementStateQuery3350988::Query03, MovementStateQuery3350988::Query04, a_request, a_outFlag: GUESS(low)
 // ActorMover::Function791b50, Actor::CurrentMovementController, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementStateQuery3350988, MovementStateQuery3350988::Query0D, MovementInterfaceKey, g_movementInterfaceKey3350988, controller, UnkNN, unk*: GUESS(low)
 #pragma once
 
@@ -15,14 +16,41 @@
 struct MovementInterfaceKey;
 extern const MovementInterfaceKey g_movementInterfaceKey3350988;
 
+template <class T>
+class BSTSmartPointer;
+
+// The reference-counted object that Query01 stores.
+class Request3350988
+{
+public:
+    virtual ~Request3350988();  // 00
+
+    // Adds one reference.
+    void AddReference()
+    {
+        _InterlockedIncrement(&references);  // shared across threads
+    }
+
+    // Drops one reference and returns how many remain.
+    long Release()
+    {
+        return _InterlockedDecrement(&references);  // shared across threads
+    }
+
+    // 08
+    // volatile: updated with interlocked operations in this unit
+    volatile long references;
+};
+
 class MovementStateQuery3350988
 {
 public:
     virtual ~MovementStateQuery3350988();  // 00
-    virtual void Unk01();  // 01
+    // Stores a counted object in the argument.
+    virtual bool Query01(BSTSmartPointer<Request3350988>& a_request);  // 01
     virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
+    virtual std::int32_t Query03(const BSTSmartPointer<Request3350988>& a_request);  // 03
+    virtual std::int32_t Query04(const BSTSmartPointer<Request3350988>& a_request);  // 04
     virtual void Unk05();  // 05
     virtual void Unk06();  // 06
     virtual void Unk07();  // 07
@@ -63,6 +91,8 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    BSTSmartPointer() : _ptr(nullptr) {}
+
     BSTSmartPointer(const BSTSmartPointer& other) :
         _ptr(other._ptr)
     {
@@ -73,8 +103,9 @@ public:
 
     ~BSTSmartPointer()
     {
-        if (_ptr && _ptr->Release() == 0) {
-            delete _ptr;
+        T* const object = _ptr;
+        if (object && object->Release() == 0) {
+            delete object;
         }
     }
 
@@ -97,6 +128,9 @@ public:
     virtual ~ActorMover();
 
     bool Function791b50();  // compared: 0x791b50
+
+    // Asks the controller about the given request and returns the first answer; the second goes to the flag when there is one.
+    bool Function7918b0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag);  // compared: 0x7918b0
 
     // 08
     Actor* actor;
