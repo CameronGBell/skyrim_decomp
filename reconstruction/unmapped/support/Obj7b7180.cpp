@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; Fallout 4 sibling game-code names and body in the included array header, not used here; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: RemoveIds adapts BSTArray::Remove of reconstruction/skyrim/ai/ObjectListItem_4511d0.h (no sibling source); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7b7180 Obj7b7180::HasId
 // 0x7b72f0 Obj7b7180::RemoveId

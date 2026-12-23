@@ -12,7 +12,7 @@
         "moved the bit test into a numbered-bit helper",
         "put the word first in the bit test",
         "kept the eight bit shift inside the numbered-bit helper",
-        "wrote the bit test as the older game's two-return form",
+        "wrote the bit test with two returns, after SeenData::IsBitSet of momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)",
         "worked out the bit place first and indexed with the shifted number directly",
         "index as parameter arithmetic",
         "shift then add on the parameter",

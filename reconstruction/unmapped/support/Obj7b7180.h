@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; Fallout 4 sibling game-code names and body in the included array header, not used here; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/skyrim/controls/MessageHandler_fdca20.h, which credits its own sibling source.
+// Code origin: RemoveIds adapts BSTArray::Remove of reconstruction/skyrim/ai/ObjectListItem_4511d0.h (no sibling source); the rest is written from the pinned image listing; the array declarations come from reconstruction/skyrim/controls/MessageHandler_fdca20.h, which credits its own sibling source.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj7b7180, Obj7b7180::count, Obj7b7180::unk04, Obj7b7180::ids, Obj7b7180::unk40, Obj7b7180::lock, Obj7b7180::HasId, Obj7b7180::RemoveId, RemoveIds, a_ids, a_start, a_count, a_id: GUESS(low)
 #pragma once

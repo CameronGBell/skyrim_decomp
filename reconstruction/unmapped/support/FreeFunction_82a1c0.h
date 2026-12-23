@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and repository declarations through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the scrap array declarations come from the included header.
+// Code origin: the append adapts BSScrapArray::Append of reconstruction/skyrim_shared/refs/TESObjectREFR_71a570.h (no sibling source); the rest is written from the pinned image listing; the scrap array declarations come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function_82a1c0, Element_82a1c0, unk00, unk04, unk08, unk0C, a_array, a_first, a_second, a_third: GUESS(low)
 #pragma once

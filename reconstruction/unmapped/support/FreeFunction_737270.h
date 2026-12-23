@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the array, its iterator and its append come from reconstruction/bsshader/ShadowSceneNode.h, which credits its own sibling declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function_737270, Obj737270, Obj737270::unk00, Obj737270::name, gObj32309c8, kRecorded, a_object: GUESS(low)
+// BSTArray, BSTArrayIterator, BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); through reconstruction/bsshader/ShadowSceneNode.h
 #pragma once
 
 #include <cstddef>

@@ -10,6 +10,6 @@
 // Records the object's string in the global list; always returns kRecorded.
 std::int32_t Function_737270(Obj737270& a_object)
 {
-    AddNameIfMissing(*gObj32309c8, a_object.name);
+    gObj32309c8->AddNameIfMissing(a_object.name);
     return kRecorded;
 }

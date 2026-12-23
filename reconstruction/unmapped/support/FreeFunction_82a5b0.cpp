@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and repository declarations through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the search adapts FindInsertIndex of reconstruction/gamebryo/nimain/BSBoneLODExtraData_fffbf0.h (no sibling source); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x82a5b0 Function_82a5b0
 // CI hash: 0x82a5b0 ?Function_82a5b0@@YAIAEAV?$BSTArray@UElement_82a5b0@@@@AEBUKey_82a5b0@@AEBQ6AH1AEBUElement_82a5b0@@@ZAEA_N@Z

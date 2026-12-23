@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and repository declarations through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the array declarations come from the included header.
+// Code origin: the search adapts FindInsertIndex of reconstruction/gamebryo/nimain/BSBoneLODExtraData_fffbf0.h (no sibling source); the rest is written from the pinned image listing; the array declarations come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function_82a5b0, Element_82a5b0, unk00, Key_82a5b0, Compare_82a5b0, a_array, a_key, a_compare, a_found, kNotFound_82a5b0: GUESS(low)
 #pragma once

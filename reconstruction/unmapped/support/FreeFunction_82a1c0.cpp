@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and repository declarations through the included headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the append adapts BSScrapArray::Append of reconstruction/skyrim_shared/refs/TESObjectREFR_71a570.h (no sibling source); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x82a1c0 Function_82a1c0
 // CI hash: 0x82a1c0 ?Function_82a1c0@@YAIAEAV?$BSScrapArray@UElement_82a1c0@@@@IMM@Z

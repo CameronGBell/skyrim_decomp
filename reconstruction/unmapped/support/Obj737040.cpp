@@ -22,5 +22,5 @@ bool Obj737040::HasName(const BSFixedString& a_name)
 // Appends the string unless the list already holds it.
 void Obj737040::AddName(const BSFixedString& a_name)
 {
-    AddNameIfMissing(*this, a_name);
+    AddNameIfMissing(a_name);
 }

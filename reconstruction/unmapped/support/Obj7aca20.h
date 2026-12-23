@@ -16,7 +16,7 @@ public:
     virtual std::int32_t Function18();  // 03
 };
 
-// A holder of one counted reference.
+// Holds one object, probably through a counted reference.
 class Obj7aca20
 {
 public:
