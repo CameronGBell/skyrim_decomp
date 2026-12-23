@@ -1,4 +1,4 @@
-"""The Skyrim look shared by the README pictures: frame, title scrolls, framed bars and letters.
+"""The Skyrim look shared by the README and class overview pictures: frame, title scrolls, framed bars and letters.
 
 It is the look of the report site (site/style.css, site/ui/), drawn as plain SVG. An image on GitHub loads nothing,
 so the letters travel inside each picture. They are the regular face of site/fonts.css (Hearth Condensed, derived

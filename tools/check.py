@@ -1036,7 +1036,7 @@ def check_index(root, data):
 
 
 def check_progress_svg(root):
-    """The README pictures must be what tools/build_progress_svg.py (its --check) renders from this tree."""
+    """The class overview's pictures (docs/class-overview.md) must be what tools/build_progress_svg.py (its --check) renders from this tree."""
     import build_progress_svg  # here, not at the top: it reads the same data files and is optional to load
     for name, render in (('docs/progress.svg', build_progress_svg.render),
                          ('docs/progress-map.svg', build_progress_svg.render_map)):

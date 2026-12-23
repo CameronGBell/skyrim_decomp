@@ -214,7 +214,7 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(len(self.logged), 1)
         # Charts, reports, drafts, giveups and inventory updates also keep the pin.
         for path in ('reports/sse-steam-1-7-104/0x100.json', 'data/progress.json', 'docs/progress.svg',
-                     'docs/progress-trend.svg', 'docs/model-trend.svg', 'docs/leaderboard.svg', 'docs/summary.svg',
+                     'docs/progress-trend.svg', 'docs/leaderboard.svg', 'docs/summary.svg',
                      'docs/cookbook-notes/0x100-note.md',
                      'docs/milestones/rendering.md', 'data/giveups/sse-steam-1-7-104/0x100.json',
                      'data/target-hashes/sse-steam-1-7-104-part-000.json', 'data/ready-queue-part-000.json',

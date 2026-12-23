@@ -163,13 +163,14 @@ Resume a failed check or pending CI with `lane-run`; it retains the candidate an
 A red CI stops the lane before any later push.
 
 The lane regenerates these fully derived tracked files on the merged tree instead of textually
-merging them: `reconstruction/INDEX.md`, `docs/progress.svg`, `docs/progress-map.svg`,
-`docs/model-trend.svg`, and `docs/progress-trend.svg`. It uses that tree's `build_index.py`,
-`build_progress_svg.py` and `build_model_trend.py`; `build_site.py` rebuilds the ignored `dist/`
-site. Only the totals between README's `model-trend-totals` markers are derived; prose still
-merges normally. `data/progress.json` is source data: function rows merge atomically by ID,
+merging them: `reconstruction/INDEX.md`, `docs/progress.svg` and
+`docs/progress-map.svg`. It uses that tree's `build_index.py` and `build_progress_svg.py`; `build_site.py` rebuilds the ignored `dist/`
+site. README prose merges normally. `data/progress.json` is source data: function rows merge atomically by ID,
 disjoint additions/edits survive, competing edits to one row or other source data refuse, and
 `updated_at` takes the latest input timestamp. No match record or symbol map is derived away.
+The README's own pictures, `docs/summary.svg`, `docs/progress-trend.svg` and `docs/leaderboard.svg`, are not the lane's: with
+`LEADERBOARD.md` and `data/contributors.json` they are redrawn on main by
+`.github/workflows/refresh-trend.yml`.
 
 A lane selection may carry its own new inventory rows, so mapped enrollment and acceptance
 need no separate pushes. The lane carries only selected new rows, initially `mapped` with no

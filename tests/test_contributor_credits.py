@@ -244,8 +244,6 @@ class SiteCreditRendering(unittest.TestCase):
                   patch.object(site.subprocess, 'check_output', side_effect=[b'synthetic-revision', b'']),
                   patch.object(site.build_model_trend, 'GitBlobs'),
                   patch.object(site.build_model_trend, 'history', return_value=([], [])),
-                  patch.object(site.build_model_trend, 'render', return_value='<svg/>'),
-                  patch.object(site.build_model_trend, 'render_cumulative', return_value='<svg/>'),
                   patch.object(site, 'render', return_value='<main>synthetic report</main>'),
                   patch.object(site, 'render_join', return_value='<main>synthetic guide</main>'),
                   patch('builtins.print')):

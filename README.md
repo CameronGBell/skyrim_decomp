@@ -31,34 +31,12 @@ Tiny jump stubs and exception-handling pieces are not counted.
 
 [![Contributor leaderboard: everyone by matched bytes](docs/leaderboard.svg)](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html)
 
-### Daily accepted code
+### Daily progress
 
-![Cumulative accepted bytes and functions by UTC day](docs/progress-trend.svg)
+![Daily progress: bytes and functions matched so far, and new bytes per day](docs/progress-trend.svg)
 
-![New accepted bytes by model family and UTC day](docs/model-trend.svg)
-
-Bars show gross acceptances on the accepting commit's UTC date; reacceptances count again.
-The cumulative charts reflect revocations and size corrections. Attribution is a recorded
-claim about the Drafter model or generating tool, not proof of authorship; review and acceptance
-models are not counted. The model comes from the contributor's PR summary (kept in each record), the
-unit header or the generating tool; a contributor who states no model or no AI is charted as
-"Contributors (human / unstated)", and tool-stamped units as scripts and tools. Distinct model
-counts exclude those and unreported claims. One KiB is
-1,024 bytes. The [report site](https://mudcrab-team.github.io/skyrim_decomp/) has daily details.
-
-<!-- model-trend-totals -->
-| Model family | Gross accepted bytes |
-| --- | ---: |
-| Claude | 39,731 |
-| GPT / Codex | 131,361 |
-| Other models | 8,762 |
-| Contributors (human / unstated) | 4,289 |
-| Scripts and tools | 1,440,901 |
-| Not reported | 4,320,054 |
-<!-- /model-trend-totals -->
-
-Regenerate from tracked first-parent history in a full checkout with
-`python3 tools/build_model_trend.py`. Attribution does not affect the acceptance rule.
+Days are UTC. The [report site](https://mudcrab-team.github.io/skyrim_decomp/index.html#daily) has every day's
+numbers and which models and tools wrote the code.
 
 ## Contribute in 3 commands
 

@@ -130,6 +130,43 @@ class ProgressSvgTests(unittest.TestCase):
         unknown = re.findall(r'<text[^>]*>([^<]*)</text>', summary.render(now, None, dict(functions=8, bytes=6000), day))
         self.assertIn('–', unknown)
 
+    def test_matched_today_starts_from_the_last_commit_before_the_utc_day(self):
+        import datetime
+        import os
+        import subprocess
+        import tempfile
+        import build_summary_svg as summary
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+
+            def git(*args, when='2026-12-01T00:00:00+00:00'):
+                env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false',
+                                '-c', 'core.hooksPath=', *args], cwd=root, env=env, check=True, capture_output=True)
+
+            def commit(size, when):
+                (root / summary.DATA).write_text(json.dumps(dict(functions=[dict(rva=1, size=size)])))
+                git('add', '-A')
+                git('commit', '-m', str(size), when=when)
+
+            git('init', '-q', '-b', 'main')
+            commit(1, '2026-12-01T12:00:00+00:00')
+            commit(2, '2026-12-02T23:59:00+00:00')
+            # Still the 2nd in New York, already the 3rd in UTC.
+            commit(3, '2026-12-02T19:30:00-05:00')
+            commit(4, '2026-12-03T09:00:00+00:00')
+            # A branch commit dated the 2nd reaches main on the 3rd, so it is part of the 3rd.
+            git('checkout', '-q', '-b', 'side')
+            commit(5, '2026-12-02T10:00:00+00:00')
+            git('checkout', '-q', 'main')
+            git('merge', '--no-ff', '-m', 'merge', 'side', when='2026-12-03T10:00:00+00:00')
+
+            def start(day):
+                found = summary.before(datetime.date(2026, 12, day), root)
+                return found and found['functions'][0]['size']
+            self.assertEqual([start(day) for day in (1, 2, 3, 4)], [None, 1, 2, 5])
+
     def test_shares_never_round_a_small_part_to_zero(self):
         self.assertEqual([gen.share(0, 10), gen.share(1, 1000), gen.share(3, 4), gen.share(1, 0)],
                          ['0%', '<1%', '75%', '–'])
