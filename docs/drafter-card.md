@@ -68,8 +68,11 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   inline asm (`asm`, `__asm`, `__asm__`), `__emit`, `__pragma`/`_Pragma`, `##`, digit separators
   (`1'000`), byte arrays or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
   `once`/`pack`/`warning`, `__declspec(naked|code_seg|allocate|safebuffers)` or a `#define`
-  naming any of these. No dead code or odd control flow only to force bytes; justify anything
-  unusual in a comment.
+  naming any of these. The word `allocate` is accepted only as an allocator's member
+  (`T* allocate(std::size_t a_count)`) and in whole-line `//` comments such as labels; no `#define`
+  may name `size_t`, `size_type`, `std` or `const` or have a `/*` comment after it on its line; no
+  control characters besides tabs and line ends. No
+  dead code or odd control flow only to force bytes; justify anything unusual in a comment.
 - `__forceinline`, `[[msvc::...]]` attributes and codegen intrinsics (`_BitScanForward`,
   `_Interlocked*`, `__assume`, `_mm_*`, ...) only with a justification comment of a few words on
   the same or the previous line, saying why a programmer would have written it

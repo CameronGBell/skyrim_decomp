@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1cec70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three fields",
+        "array and loops",
+        "pointer swap helper",
+        "word-wise copy assignment"
+      ],
+      "still_differs": "the draft reads the words once instead of again before the swap",
+      "suspected_cause": "the original swap helper and its type",
+      "best_similarity": 50.68,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

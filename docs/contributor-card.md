@@ -230,8 +230,15 @@ global of its real type in the unit (its constructor and destructor are what the
 `// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
 `compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
 functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
-hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
-spellings are admitted; any other static function stays refused.
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row.
+
+The teardown of a static inside a function is admitted too. Write the static in the function it really belongs to, not in
+one made up to produce the helper. Its decorated name holds the function's name and ends in one `@` before `YAXXZ`, so for
+`static Registry registry;` in `Registry* GetRegistry()` the line is
+`// CI hash: 0x<rva> ??__Fregistry@?1??GetRegistry@@YAPEAURegistry@@XZ@YAXXZ`. Only these spellings are admitted; any other
+static function stays refused. A unit with several teardowns of one size needs the line for each of them. If the function is
+inline (a member body in the class, a lambda), the compiler makes the teardown external, and it is compared like any
+other function.
 
 ## If you can't match it
 

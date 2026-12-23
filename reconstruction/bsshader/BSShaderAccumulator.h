@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // the compared functions from the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSShaderAccumulator: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI
 // NiAccumulator, NiBackToFrontAccumulator, NiAlphaAccumulator: STANDIN EXE_RTTI
@@ -10,6 +11,7 @@
 // BSBatchRenderer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSBatchRenderer::GeometryGroup: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared here only as a forward class
 // PrepareDepth, BuildAlphaGroups: GUESS(low); the two helpers the listings call
+// BSShaderAccumulator::eyePosition: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // unknown10, unknown18, unknown51, unknown130, unknown150: GUESS(low)
 #pragma once
 
@@ -84,6 +86,8 @@ public:
     std::uint64_t unknown130;      // 130
     std::uint8_t unknown138[0x18];  // 138
     std::uint32_t unknown150;      // 150
-    std::uint8_t unknown154[0x2C];  // 154
+    std::uint8_t unknown154[0x18];  // 154
+    float eyePosition[3];           // 16C, x, y and z
+    std::uint8_t unknown178[0x8];   // 178
 };
 static_assert(sizeof(BSShaderAccumulator) == 0x180, "BSShaderAccumulator size");

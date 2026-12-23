@@ -285,7 +285,8 @@ def admitted_static_helper(obj, name):
     Such a helper is not an external definition, so this binder cannot bind it by name; it is compared on its
     own through the internal boundary (tools/static_helper_task.py), and is neither unbound nor an ignored hint.
     """
-    if not name.startswith('??__') or not name.endswith('@@YAXXZ'):
+    from static_helper_name import STATIC_HELPER
+    if not STATIC_HELPER.fullmatch(name):
         return False
     from ci_target_hash_check import static_helper  # lazy: that module imports this one's callers
     try:

@@ -193,10 +193,12 @@ class Tool(Repo):
         self.assertEqual(giveup.pair_problems(self.root, [name], read, set(), BUILD),
                          [(f'drafts/{BUILD}/1000.cpp', ['draft-includes'])])
 
-    def test_a_draft_that_adapts_an_mit_library_needs_its_line(self):
-        for repo, (line, _path, _copyright) in lint_reconstruction.MIT_LIBRARIES.items():
-            def text(notice, repo=repo):
-                return (f'// {notice}\n// Source exposure: black-box\n// Value: COMMUNITY({repo}@0123abc, MIT)\n'
+    def test_a_draft_that_adapts_a_library_needs_its_line(self):
+        for repo, (line, _path, _copyright) in lint_reconstruction.LIBRARY_NOTICES.items():
+            licence = lint_reconstruction.COMMUNITY_LICENCES[repo]
+
+            def text(notice, repo=repo, licence=licence):
+                return (f'// {notice}\n// Source exposure: black-box\n// Value: COMMUNITY({repo}@0123abc, {licence})\n'
                         'const int Value = 2;\n').encode()
             name = f'drafts/{BUILD}/include/1000/Toy.h'
             self.assertEqual(giveup.draft_problems(name, text(line)), [], repo)

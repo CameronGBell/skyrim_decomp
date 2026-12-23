@@ -1874,6 +1874,7 @@ def wants_batching(functions, sizes):
 
 
 BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+STICKY_HEAD_RE = re.compile(r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\nBot status for head ([0-9a-f]{7,40}) ')
 STICKY_HEADER_RE = re.compile(
     r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'
     r'Bot status for head [0-9a-f]{7,40} \(this comment is updated in place on each push\)\.\s*\n\n'
@@ -3908,10 +3909,25 @@ class Bot:
                 body += activity[0]
         self.write_sticky(number, comments, body, create)
 
+    def pushed_since(self, number, head):
+        """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
+        try:
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid')
+        except (GhFailure, OSError, ValueError):
+            return False
+        return bool(live) and not live.startswith(head)
+
     def note_claim_activity(self, number, *, lapsed=False):
+        """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
+        in a new comment, or with a new edit time, it reads like a verdict on the current one."""
         comments = self.bot_comments(number)
         body = (pr_claims.ACTIVITY.sub('', comments[-1]['body']) if comments else
                 STICKY + '\n\nPR claim active. Bot results pending.')
+        old = STICKY_HEAD_RE.match(body)
+        if old and self.pushed_since(number, old[1]):
+            # Without the "Bot status for head" line, which contrib_feedback.py reads as a result for that head.
+            body = (f'{STICKY}\n\nPR claim active. Bot results for the latest version of this PR are pending. The last '
+                    f'status was about an earlier version ({old[1][:8]}).')
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
