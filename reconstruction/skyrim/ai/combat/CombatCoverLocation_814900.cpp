@@ -1,0 +1,35 @@
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations through the included headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the class layout is from reconstruction/skyrim/ai/combat/CombatCoverLocation_816230.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x814900 CombatCoverLocation::CombatCoverLocation
+// CI hash: 0x814900 ??0CombatCoverLocation@@QEAA@AEBUCombatCover_814900@@AEBUCombatCoverSource814900@@M@Z
+// Adapted bodies: none
+#include "CombatCoverLocation_814900.h"
+
+// Returns a point with all three components zero.
+inline NiPoint3 MakeZeroPoint814900()
+{
+    NiPoint3 point;
+    point.x = 0.0f;
+    point.y = 0.0f;
+    point.z = 0.0f;
+    return point;
+}
+
+// Takes a copy of the cover and the values from the source, and sets the two flags from the cover's bytes.
+CombatCoverLocation::CombatCoverLocation(const CombatCover_814900& a_cover, const CombatCoverSource814900& a_source, float a_value) :
+    cover(a_cover),
+    unk68(0),
+    unk6C(g_pointOrigin331c458),
+    unk78(g_pointOrigin331c458),
+    unk84(MakeZeroPoint814900()),
+    unk90(0),
+    flags(0),
+    unk98(a_value)
+{
+    unk68 = a_source.unk00;
+    unk84 = a_source.unk28;
+    unk90 = a_cover.unk20;
+    SetFlag(kCoverFlag2, a_cover.unk00[3] != 0);
+    SetFlag(kCoverFlag1, a_cover.unk00[3] != 0 || a_cover.unk00[0] < a_source.unk10);
+}
