@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the Fallout 3 and New Vegas siblings, named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Obj43f9d0, Obj43f9d0::Function43fae0: GUESS(low) STANDIN; the class of the tree object, named as in reconstruction/unmapped/support/Obj43f9d0.h
