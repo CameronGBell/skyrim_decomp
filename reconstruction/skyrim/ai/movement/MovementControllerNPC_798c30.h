@@ -1,0 +1,96 @@
+// Source exposure: mixed (community declarations and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// MovementControllerNPC, unk198, unk1A8, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Obj798c30Data, Obj798c30Receiver, MovementKey: STANDIN GUESS(low)
+// MovementControllerNPC::Function798c30, FunctionSlot01, FunctionSlot02, FunctionSlot03, FunctionSlot00, ptr, refCount, DecRefCount, Release, unk008, unk19C, data, g_movementKey3350a40, g_unk31e0b30: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+
+struct MovementKey;
+
+// A reference-counted block of movement data.
+class Obj798c30Data
+{
+public:
+    virtual ~Obj798c30Data();  // 00
+
+    long refCount;  // 08
+};
+
+// An owning reference to a reference-counted object.
+template <class T>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(const BSTSmartPointer& a_rhs) :
+        ptr(a_rhs.ptr)
+    {
+        if (ptr) {
+            _InterlockedIncrement(&ptr->refCount);  // take a reference
+        }
+    }
+
+    ~BSTSmartPointer()
+    {
+        Release(ptr);
+    }
+
+    // Clears the pointer and drops its reference.
+    void reset()
+    {
+        T* old = ptr;
+        if (old) {
+            ptr = nullptr;
+            Release(old);
+        }
+    }
+
+    // Drops one reference and deletes the object when it was the last one.
+    static void Release(T* a_object)
+    {
+        if (a_object) {
+            if (_InterlockedExchangeAdd(&a_object->refCount, -1) == 1) {  // drop a reference
+                delete a_object;
+            }
+        }
+    }
+
+    explicit operator bool() const { return ptr != nullptr; }
+
+    T* ptr;  // 00
+};
+
+// The receiver of the movement data, found through the controller's query.
+class Obj798c30Receiver
+{
+public:
+    virtual void FunctionSlot00();                                                   // 00
+    virtual void FunctionSlot01();                                                   // 01
+    virtual void FunctionSlot02(const BSTSmartPointer<Obj798c30Data>& a_data);       // 02
+};
+
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+class MovementControllerNPC
+{
+public:
+    virtual void FunctionSlot00();                                          // 00
+    virtual void FunctionSlot01();                                          // 01
+    virtual void FunctionSlot02();                                          // 02
+    virtual Obj798c30Receiver* FunctionSlot03(const MovementKey& a_key);    // 03
+
+    void Function798c30();  // compared: 0x798c30
+
+    std::uint8_t                   unk008[0x190];  // 008
+    std::uint32_t                  unk198;         // 198
+    std::uint8_t                   unk19C[0x0C];   // 19C
+    std::uint64_t                  unk1A8;         // 1A8
+    BSTSmartPointer<Obj798c30Data> data;           // 1B0
+};
+static_assert(offsetof(MovementControllerNPC, data) == 0x1B0, "data offset");
+
+extern const MovementKey g_movementKey3350a40;
+extern void*             g_unk31e0b30;
