@@ -1,7 +1,7 @@
 // Source exposure: mixed (community lock declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj196ad0, Function196ad0, Obj196ad0Counter, Obj196ad0Manager, Obj196ad0Thread, Obj196ad0Window, Count, TaskCount, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, postProcessing, unk00, unk08, unkE0, unk68, unk70, unk14, unk18, unk1C, unkA0, lock, thread, window, loaderThread: GUESS(low)
+// Obj196ad0, Function196ad0, Obj196ad0Counter, Obj196ad0Manager, Obj196ad0Thread, Obj196ad0Window, Count, TaskCount, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, postProcessing, unk00, unk08, unk68, unk70, unk14, unk18, unk1C, unkA0, lock, thread, window, loaderThread: GUESS(low)
 // SetWindowTextA: OBSERVED; Windows function the image imports
 // g_state196ad0, kSkippedState196ad0, g_titleNeedsReset196ad0, g_manager196ad0, g_windowData196ad0, g_windowTitle196ad0, gProgressFormat196ad0, kTextSize196ad0: GUESS(low)
 #pragma once

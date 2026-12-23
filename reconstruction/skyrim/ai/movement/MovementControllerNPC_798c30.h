@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementControllerNPC, unk198, unk1A8, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MovementControllerNPC, unk198, unk1A8, BSTSmartPointer, BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Obj798c30Data, Obj798c30Receiver, MovementKey: STANDIN GUESS(low)
-// MovementControllerNPC::Function798c30, FunctionSlot01, FunctionSlot02, FunctionSlot03, FunctionSlot00, ptr, refCount, DecRefCount, Release, unk008, unk19C, data, g_movementKey3350a40, g_unk31e0b30: GUESS(low)
+// MovementControllerNPC::Function798c30, FunctionSlot01, FunctionSlot02, FunctionSlot03, FunctionSlot00, ptr, refCount, Release, unk008, unk19C, data, g_movementKey3350a40, g_unk31e0b30: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -26,6 +26,7 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    // Shares the object and takes a reference.
     BSTSmartPointer(const BSTSmartPointer& a_rhs) :
         ptr(a_rhs.ptr)
     {
@@ -34,6 +35,7 @@ public:
         }
     }
 
+    // Drops the reference.
     ~BSTSmartPointer()
     {
         Release(ptr);
@@ -59,6 +61,7 @@ public:
         }
     }
 
+    // Whether an object is held.
     explicit operator bool() const { return ptr != nullptr; }
 
     T* ptr;  // 00

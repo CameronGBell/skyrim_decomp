@@ -12,7 +12,7 @@ void ImageSpaceModifierInstanceForm::PrintInfo(char* a_dstBuf)
     // The shared declaration keeps the second modifier at 0x30 as a plain integer.
     if (unk30)
     {
-        Unlock118990::Function118990(a_dstBuf, kInfoLength2a4540, gCrossFadeInfoFormat2a4540,
+        Unlock118990::Function118990(a_dstBuf, kInfoLength2a4540, gTwoFormsInfoFormat2a4540,
             imod ? imod->GetFormEditorID() : gNullName2a4540,
             reinterpret_cast<TESImageSpaceModifier*>(unk30)->GetFormEditorID());
         return;

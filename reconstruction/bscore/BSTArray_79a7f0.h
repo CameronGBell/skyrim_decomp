@@ -5,7 +5,7 @@
 // BSScrapArrayAllocator: EXE_RTTI STANDIN
 // BSTArray::Add, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as labelled in BSTArray_3aa130.h, where the Add body stands
 // Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pAllocator, pBuffer, iAllocSize: GUESS(low); the names BSTArray_3aa130.h uses
+// ScrapHeap, pAllocator, pBuffer, iAllocSize: GUESS(low); the names BSTArray_3aa130.h uses
 // Element79a7f0, path, unk30, unk34, unk38, unk3C, a_source: STANDIN GUESS(low)
 #pragma once
 

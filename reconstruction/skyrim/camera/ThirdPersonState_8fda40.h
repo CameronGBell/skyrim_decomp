@@ -4,7 +4,7 @@
 // TESCameraState, ThirdPersonState, PlayerInputHandler, GetRotation, UpdateRotation, Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuaternion: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in reconstruction/gamebryo/nimain/NiQuaternion_2fbdf0.h
 // NiMatrix3, NiPoint3: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in the same header
-// ThirdPersonState::Function8fda40, Unk_0D, Unk_0C, Unk_0B, Unk_09, Unk_05, Unk_06, Unk_07, Unk_08, Unk_03, Unk_02, Unk_01, unk08, unk28, unk68, a_offset, a_flattenY: GUESS(low)
+// ThirdPersonState::Function8fda40, SetPoint8fda40, a_x, a_y, a_z, a_point, Unk_0D, Unk_0C, Unk_0B, Unk_09, Unk_05, Unk_06, Unk_07, Unk_08, Unk_03, Unk_02, Unk_01, unk08, unk28, unk68, a_offset, a_flattenY: GUESS(low)
 // ToRotation, m_pEntry: GUESS(low); the names reconstruction/gamebryo/nimain/NiQuaternion_2fbdf0.h gives the callee and the matrix member
 #pragma once
 

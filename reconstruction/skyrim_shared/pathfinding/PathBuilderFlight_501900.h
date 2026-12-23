@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathBuilderFlight, PathBuilderFlight::GetMaximumHeightAtLocation, PathingRequestFly, NiPoint3, arRequest, arLocation, afRadius, arHeight: SIBLING(fo4-private@1b765c70, author-permission); declarations follow the unit of the caller
 // CountedPtr501900, HeightQuery501900, HeightSource501900, SourceSlot501900, FlyRequestData501900, data, source, pointer, refCount: GUESS(low)
-// AddRef, DeleteThis, Unk00, Unk01, Unk02, Unk03, Unk04, GetQuery, GetSource, QueryHeight, Release, unk00, unk10: GUESS(low)
+// AddRef, DeleteThis, Unk00, Unk01, Unk02, Unk03, Unk04, GetQuery, GetSource, QueryHeight, Release, unk00: GUESS(low)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: fo4-private@1b765c70 src/Shared/Pathfinding/Builders/PathBuilderFlight.cpp:52
 #pragma once

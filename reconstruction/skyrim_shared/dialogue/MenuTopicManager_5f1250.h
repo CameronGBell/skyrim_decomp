@@ -49,7 +49,7 @@ public:
     bool IsQuestInDialogue(const TESQuest* a_quest) const;  // compared: 0x5f1250
 
     std::uint8_t unk00[0x20];  // 00
-    // a list whose entries are lists of responses
+    // a list whose entries are lists of dialogue entries
     BSSimpleList<BSSimpleList<Dialogue*>*> dialogueList;      // 20
     TESTopicInfo*                          rootTopicInfo;     // 30
     std::uint8_t                           unk38[0x38];       // 38

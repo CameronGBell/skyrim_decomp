@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing; the Fallout 3 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AIProcess, HighProcessData, AIProcess::high, AIProcess::unk00, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// AIProcess, HighProcessData, AIProcess::high, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// AIProcess::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community header declares the member under this name
 // AIProcess::Function702ee0, Obj702ee0, unk0, points, unk000, unk088: GUESS(low)
 #pragma once
 

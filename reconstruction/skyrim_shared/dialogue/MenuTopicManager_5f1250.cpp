@@ -6,7 +6,7 @@
 // CI hash: 0x5f1250 ?IsQuestInDialogue@MenuTopicManager@@QEBA_NPEBVTESQuest@@@Z
 #include "MenuTopicManager_5f1250.h"
 
-// Tells whether the root, current or last topic, or any listed response, belongs to the quest.
+// Tells whether the root, current or last topic, or any listed dialogue entry, belongs to the quest.
 bool MenuTopicManager::IsQuestInDialogue(const TESQuest* a_quest) const
 {
     bool notFound = !(rootTopicInfo && rootTopicInfo->parentTopic && rootTopicInfo->parentTopic->ownerQuest == a_quest);
