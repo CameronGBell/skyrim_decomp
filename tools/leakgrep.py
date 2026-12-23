@@ -56,6 +56,13 @@ MAX_FINDING_DIGESTS = 16
 RECIPE_FILE = re.compile(r'reconstruction/recipes/[A-Za-z0-9._-]+\.json\Z')
 RECIPE_DIGEST_LINE = re.compile(r'\s*"[A-Za-z0-9_]*(?:sha256|digest|hash)[A-Za-z0-9_]*"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*\Z', re.I)
 MAX_RECIPE_DIGESTS = 4
+# MSVC names a lambda by 32 hex digits, and a template instantiated over one has that name in its symbol. It is
+# allowed on the `// CI hash:` line of a unit's .cpp only, the line that has to hold the symbol, and like the
+# digests above only up to a budget per file: `lambda_line` counts, and a line scanned alone gets no exemption.
+UNIT_FILE = re.compile(r'reconstruction/[A-Za-z0-9_./-]+\.cpp\Z')
+CI_HASH_LINE = re.compile(r'//[ \t]*CI hash:[ \t]*0x[0-9a-fA-F]+[ \t]+\S+\s*\Z')
+LAMBDA_NAME = re.compile(r'(?<=<lambda_)[0-9a-f]{32}(?=>)')
+MAX_FILE_LAMBDAS = 16
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"]*)[>"]')
 
 
@@ -78,10 +85,23 @@ def include_problem(line, path=None, headers=STANDARD_HEADERS):
     return not target.endswith('.h')
 
 
-def scan_line(line, private=(), path=None, digests_ok=False):
+def lambda_line(path, line, seen):
+    """Whether `line` of `path` may hold its lambda names; `seen` collects the file's names between calls."""
+    if not (path and UNIT_FILE.fullmatch(path) and CI_HASH_LINE.fullmatch(line)):
+        return False
+    names = seen | set(LAMBDA_NAME.findall(line))
+    if len(names) > MAX_FILE_LAMBDAS:
+        return False
+    seen |= names
+    return True
+
+
+def scan_line(line, private=(), path=None, digests_ok=False, lambdas_ok=False):
     scanned = PINNED_REVISION.sub('', line) if COMMENT.match(line) else line
     if digests_ok:
         scanned = DIGEST.sub('', scanned)
+    if lambdas_ok:
+        scanned = LAMBDA_NAME.sub('', scanned)
     hits = [code for code, rx in RULES if rx.search(scanned)]
     if include_problem(line, path):
         hits.append('include-outside-roots')
@@ -133,7 +153,7 @@ def added_lines(diff):
 
 def scan_diff(diff, private=()):
     """Return sorted (file, line, code); file names that are not plain paths are replaced by an index."""
-    found, aliases, used = [], {}, {}
+    found, aliases, used, lambdas = [], {}, {}, {}
     for name, number, text in added_lines(diff):
         digests_ok = False
         if RECIPE_FILE.fullmatch(name) and RECIPE_DIGEST_LINE.fullmatch(text):
@@ -145,7 +165,8 @@ def scan_diff(diff, private=()):
             if count and used.get(name, 0) + count <= MAX_FINDING_DIGESTS:
                 used[name] = used.get(name, 0) + count
                 digests_ok = True
-        for code in scan_line(text, private, name, digests_ok):
+        lambdas_ok = lambda_line(name, text, lambdas.setdefault(name, set()))
+        for code in scan_line(text, private, name, digests_ok, lambdas_ok):
             if not re.fullmatch(r'[A-Za-z0-9_./-]+', name):
                 name = '<file %d>' % aliases.setdefault(name, len(aliases) + 1)
             found.append((name, number, code))

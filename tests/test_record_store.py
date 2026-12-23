@@ -53,6 +53,24 @@ class RecordStoreTests(unittest.TestCase):
         self.assertEqual(len(calls), 6 + 3)
         self.assertTrue(all(path.name.startswith('sym-') for path in rs._symbol_cache))
 
+    def test_reading_many_answers_like_reading_one_at_a_time_and_unpacks_a_shard_once(self):
+        for rva in (0x1010, 0x20010):
+            (self.build / f'0x{rva:x}.json').write_text(f'{{"n": {rva}}}\n', newline='\n')
+        rs.pack_build(self.build)
+        (self.build / '0x1000.json').write_text('{"a": "loose wins"}\n', newline='\n')
+        paths = [f'reports/b1/{n}' for n in ('0x1000.json', '0x20000.json', '0x1010.json', '0x20010.json', '0x1020.json',
+                                             '0x90000.json', '0x1000.review.json', 'symbol-map.json', 'none.json',
+                                             f'unit-symbols/{DIGEST}.json')] + ['reports/other/0x1000.json']
+        expected = {p: rs.read_text(self.root / p) for p in paths if rs.is_file(self.root / p)}
+        self.assertEqual(len(expected), 7)
+        rs._cache.clear()
+        calls, real = [], rs.lzma.decompress
+        with mock.patch.object(rs, 'CACHE_SHARDS', 1), \
+                mock.patch.object(rs.lzma, 'decompress', lambda payload: calls.append(1) or real(payload)):
+            self.assertEqual(dict(rs.read_many(self.root, paths[:6])), {p: expected[p] for p in paths[:4]})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(dict(rs.read_many(self.root, paths)), expected)
+
     def test_rewriting_a_pack_drops_it_from_either_cache(self):
         rs.pack_build(self.build)
         for name in ('0x1000.json', f'unit-symbols/{DIGEST}.json'):

@@ -86,6 +86,12 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   `413ed2824658e4ee850fb2543973b3c221f7f006` (tag `v1.2.18`): upstream source of the libpng code in the
   target. libpng licence, verified from `LICENSE` and `png.h` at that revision
   (`licenses/libpng-1.2.18.txt`); details in `PROVENANCE.md`. Nothing is imported yet.
+- [microsoft/DirectXMath](https://github.com/microsoft/DirectXMath), pinned at
+  `d9639569f69b0c3557ccfeeccca0c84f251555ab`,
+  [microsoft/DirectXTex](https://github.com/microsoft/DirectXTex), pinned at
+  `95231b6eec2af31d74ef71454059efcac9402849`, and [nothings/stb](https://github.com/nothings/stb), pinned at
+  `21866938dc8288aec83f31bb02e655a0d3847cd7`: a unit may adapt their code under MIT with the library's one-line
+  notice (`PROVENANCE.md`; texts in `licenses/`). stb is also offered as public domain; this project uses the MIT option.
 - [Mudcrab](https://github.com/Mudcrab-Team/mudcrab): independent Rust engine implementation;
   contextual link only. No source or research material has been transferred between repos.
 

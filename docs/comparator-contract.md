@@ -635,3 +635,23 @@ function whose only negative addend is in a funclet, and an internal function wi
 are still refused. The engine's reports count the negative fields in the function's own code, not in
 its funclets, in `coverage.signed_addr32nb_fields`, and the match gate refuses a report of this engine that counts none. The three older engines and
 their source hashes are unchanged, so existing records keep validating as they are.
+
+## Ordinary functions with a compiler lambda name in a symbol
+
+MSVC names a lambda `<lambda_` + 32 hex digits + `>`, and a template instantiated over that lambda has the
+name in its symbol, `std::vector<T>::_Resize` for example. The engines above take the digits for leaked bytes
+and write no report. The separately pinned `compare_lambda.py` engine (`0.6.3-lambda-names`, contract 2)
+compares such a function exactly as the engine above that `compare_signed.select` picks for it. Only the leak
+check of the report differs: a name of that exact form is allowed when the candidate object's own symbol table
+holds it, so it comes from the compiler, never from the target image. Every other long hex run is refused.
+
+`compare_lambda.select` picks it when the function's own symbol, or a symbol its code refers to, contains such
+a name. The report counts the names in `coverage.lambda_names`, and the match gate refuses a report of this
+engine that counts none. The older engines and their source hashes are unchanged.
+
+A check that has only the stored report, the match gate for example, allows the names in the function's symbol
+and its declared aliases, and nothing else of that form in a passing report.
+
+Some cases still stop with the old "long hex run" error: an internal function with such a name or with an
+unresolved reference to one, an unresolved reference that only a funclet makes, and a declared alias whose
+lambda name the object does not hold.
