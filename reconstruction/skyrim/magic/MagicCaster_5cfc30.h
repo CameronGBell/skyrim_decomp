@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h).
 // Code origin: the constructor is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MagicTarget, MagicTarget::IPostCreationModification, MagicCaster::PostCreationCallback: EXE_RTTI
+// MagicTarget: STANDIN EXE_RTTI; only its nested interface is declared
+// MagicTarget::IPostCreationModification, MagicCaster::PostCreationCallback: EXE_RTTI
 // caster, casterActor, unk10, unk18, unk28, unk30, unk38, unk40, unk41, unk42: GUESS(low)
 // a_caster, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7, a_arg8, a_arg9: GUESS(low)
 #pragma once

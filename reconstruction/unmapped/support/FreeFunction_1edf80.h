@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; partial scene object views
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFixedString, BSGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Obj1edf80, Node1edf80, Slot00, DeleteThis, GetRTTI, Slot04, Slot05, Slot06, name, unk00, unk08, childData, unk120, childCount, Function1edf80, object, shapeName, gShapeSearchDepth_tls_0x5e0, gShapeSearchIndex_tls_0x5e4, kShapeNotFound, node, count, i, child, found, index: GUESS(low)
+// Obj1edf80, Node1edf80: STANDIN GUESS(low)
+// Slot00, DeleteThis, GetRTTI, Slot04, Slot05, Slot06, name, unk00, unk08, childData, unk120, childCount, Function1edf80, object, shapeName, gShapeSearchDepth_tls_0x5e0, gShapeSearchIndex_tls_0x5e4, kShapeNotFound, node, count, i, child, found, index: GUESS(low)
 // AsNode, AsGeometry: GUESS(low); named after the NiObject slots at the same positions
 #pragma once
 

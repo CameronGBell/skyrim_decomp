@@ -8,7 +8,7 @@
 // Adapted bodies: none written here; the pointer handling is NiPointer of reconstruction/gamebryo/nimain/NiPointer.h
 #include "Obj1b3670_1b3670.h"
 
-// Takes the reference if it has the wanted base object and is closer than the best one so far,
+// Records the reference as the nearest if it has the wanted base object and is closer than the best one so far,
 // then lets the caller go on with the next one.
 std::uint32_t Obj1b3670::Function1b3670(TESObjectREFR* a_ref)
 {

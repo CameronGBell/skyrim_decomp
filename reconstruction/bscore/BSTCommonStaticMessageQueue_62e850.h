@@ -1,7 +1,8 @@
 // Source exposure: mixed (the image's RTTI and listing; community declarations through BSTSmartPointer.h).
 // Code origin: the member is written from the pinned image listing; the smart pointer is that of reconstruction/bscore/BSTSmartPointer.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTCommonStaticMessageQueue, bgs, saveload, Request: EXE_RTTI; the class whose virtual table holds this function at slot 6
+// BSTCommonStaticMessageQueue, bgs, saveload, Request: STANDIN EXE_RTTI; the class whose virtual table holds this function at slot 6. The class is
+//   a partial view without its virtual functions
 // Function62e850, unk00, queue, size, unk54, head, a_holder, a_value, hasValue, held, previous, AssignReference62e850: GUESS(low)
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #pragma once

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
 // NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// BSFaceGenModel, BSFaceGenModelMeshData, BSFaceGenModelMeshData::unk00, modelMeshData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
+// BSFaceGenModel, BSFaceGenModelMeshData, BSFaceGenModelMeshData::unk00, modelMeshData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
 // BSFaceGenModel::Function4350b0, BSFaceGenModel::Function4351a0, BSFaceGenModel::useLock, BSFaceGenModelMeshData::model, BSFaceGenModelMeshData::entry, BSFaceGenModelMeshData::GetEntryObject, Model4350b0, Model4350b0::unk00, Model4350b0::object130, Entry4350b0, Entry4350b0::unk00, Entry4350b0::flags, Entry4350b0::unk10, Entry4350b0::data, Entry4350b0::IsReady, EntryData4350b0, EntryData4350b0::unk00, EntryData4350b0::object58, TryLockGuard4350b0, TryLock4350b0, taken, lock, locked, a_lock, a_object, kStateMask, kStateThree, kStateFour, state, guard: GUESS(low)
 #pragma once
 
@@ -29,6 +29,7 @@ inline bool TryLock4350b0(volatile long* a_lock)
 class TryLockGuard4350b0
 {
 public:
+    // Tries once to take the lock.
     // volatile: the lock word is changed by other threads through interlocked intrinsics
     explicit TryLockGuard4350b0(volatile long* a_lock) :
         lock(a_lock),
@@ -36,6 +37,7 @@ public:
     {
     }
 
+    // Frees the lock if this guard took it.
     ~TryLockGuard4350b0()
     {
         if (locked) {
@@ -66,7 +68,7 @@ struct EntryData4350b0
 // A shared resource entry with its load state in the flags.
 struct Entry4350b0
 {
-    // True in the two states in which the callers read the data.
+    // True when the state bits of the flags are three or four.
     bool IsReady() const
     {
         constexpr std::uint32_t kStateMask = 0x70000000;
@@ -77,7 +79,7 @@ struct Entry4350b0
     }
 
     std::uint8_t unk00[0x0C];  // 00
-    // Atomic because loading threads probably change the state.
+    // Atomic as a guess: the state is taken to be changed by loading threads.
     std::atomic<std::uint32_t> flags;  // 0C
     std::uint8_t unk10[0x18];  // 10
     EntryData4350b0* data;     // 28

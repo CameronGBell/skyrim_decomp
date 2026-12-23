@@ -51,5 +51,5 @@ static_assert(offsetof(List419fa0, members) == 0x08, "List419fa0::members offset
 // The list in use.
 extern List419fa0* gCurrentList419fa0;
 
-// Makes another list the current one.
+// Releases what the members of the current list hold, makes another list the current one and calls slot 2 of its members.
 void Function419fa0(List419fa0* a_list);  // compared: 0x419fa0

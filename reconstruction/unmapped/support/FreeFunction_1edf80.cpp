@@ -7,7 +7,7 @@
 #include "FreeFunction_1edf80.h"
 
 // Depth-first search for a shape by name; returns how many shapes the search passed before it, or kShapeNotFound.
-// The outermost call resets the running count.
+// The running count is reset by the outermost call, before the search and after one that finds nothing, and by a match.
 std::int32_t Function1edf80(Obj1edf80* object, const BSFixedString& shapeName)
 {
     if (gShapeSearchDepth_tls_0x5e0 == 0) {
