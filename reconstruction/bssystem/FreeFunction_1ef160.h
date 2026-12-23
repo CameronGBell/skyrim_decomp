@@ -17,7 +17,8 @@ class BSTArrayHeapAllocator
 {
 public:
     BSTArrayHeapAllocator();
-    ~BSTArrayHeapAllocator();
+    ~BSTArrayHeapAllocator();  // callee at 0xce0f30, declared only
+    void Free();               // callee at 0xce0ed0, declared only
 
     void*         _data;      // 00
     std::uint32_t _capacity;  // 08
@@ -38,6 +39,13 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     BSTArray() {}
+    ~BSTArray()
+    {
+        if (_data) {
+            Free();
+            _size = 0;
+        }
+    }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -68,8 +76,6 @@ public:
         lock(),
         notifying(false)
     {}
-
-    ~BSTEventSource();
 
     BSTArray<Sink*> sinks;               // 00
     BSTArray<Sink*> pendingRegisters;    // 18
