@@ -104,7 +104,7 @@ import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
-import source_digest  # noqa: E402
+import check_source_digest  # noqa: E402
 import static_helper_task  # noqa: E402
 import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
@@ -150,10 +150,21 @@ AGY_SETTINGS = json.dumps({
 REVIEW_CHUNK_FUNCTIONS = 40
 REVIEW_CHUNK_WORKERS = 6
 CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure or timeout
+CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your limit', re.I)
+# The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
+SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
+
+
+def claude_failure(result, failure):
+    """Why a Claude call failed, in the CLI's own words: its reported error, else its last output line."""
+    if failure:
+        return failure
+    tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
+    return tail[-1][:200] if tail else result.returncode
 
 
 def codex_diagnostic(stderr, prompt):
@@ -2532,7 +2543,9 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
-              'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result'}
+              'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result',
+              'record-confirm': 'writing the result: re-checking functions',
+              'record-build': 'writing the result: building records'}
 WORK = bot_status.WorkMeter(STEP_NAMES)
 
 
@@ -2543,12 +2556,15 @@ def work_summary(bot):
 
 
 def step_text(entry, now):
-    """The sticky's line for a Progress entry. One line, as `pr_claims.STEP` expects."""
+    """The sticky's line for a Progress entry. One line, as `pr_claims.STEP` expects.
+
+    GitHub takes a line that starts with a comment as raw HTML, so the line is HTML: Markdown would show its asterisks.
+    """
     count = f' ({entry["done"]} of {entry["total"]} done)' if entry['total'] > 1 else ''
     minutes = max(0, int((now - entry['started_at']) / 60))
-    return (f'\n\n<!-- pr-step -->**Working on it:** {STEP_NAMES.get(entry["stage"], entry["stage"])}{count}, for '
+    return (f'\n\n<!-- pr-step --><p><strong>Working on it:</strong> {STEP_NAMES.get(entry["stage"], entry["stage"])}{count}, for '
             f'{minutes} min so far. Updated {bot_status.utc(now)}; the next update comes in about '
-            f'{STEP_POST_EVERY // 60} minutes.')
+            f'{STEP_POST_EVERY // 60} minutes.</p>')
 
 
 def write_json_atomic(path, data):
@@ -2940,7 +2956,7 @@ class Bot:
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
-                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=COMPARE_WORKERS, compare_timeout=5400, hash_wait=1800, max_functions=MAX_FUNCTIONS),
+                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400, hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
         self.main_watch = MainWatch(self.fetch_main_red)
@@ -3255,12 +3271,39 @@ class Bot:
                 retry = None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
+    def claude_call(self, model, prompt, out, argv):
+        """One Claude call, made once more after a short wait when the server was only busy.
+
+        A failed call stops this PR's review, and most such failures pause the reviewer for every slot too, so one
+        that passes within seconds is worth a second try.
+        The log line carries Claude's own words, which the pause message does not.
+        """
+        for last in (False, True):
+            result = self.model_call('claude', model, None, prompt, out, argv)
+            reply, failure = pr_bot_usage.claude_reply(result.stdout)
+            if result.returncode == 0 and not failure:
+                return result
+            said = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
+            why = str(claude_failure(result, failure))
+            busy = SERVER_BUSY.search(why)
+            if not busy and not ACCOUNT_FAILURE.search(said):
+                return result
+            retry = busy and not last
+            print(f'{stamp()} claude account or capacity error: {why}'
+                  + (f'; one retry in {CLAUDE_RETRY_WAIT} s' if retry else ''), file=sys.stderr, flush=True)
+            if not retry:
+                return result
+            time.sleep(CLAUDE_RETRY_WAIT)
+            if self.clock() < self.claude_paused_until[0]:
+                return result  # another call paused the reviewer meanwhile
+        return result
+
     def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
         if self.clock() < self.claude_paused_until[0]:
             raise Waiting('claude reviewer paused after a provider failure')
         text = None
         try:
-            result = self.model_call('claude', model, None, prompt, out, [
+            result = self.claude_call(model, prompt, out, [
                 CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
                 '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
         except FileNotFoundError:
@@ -3279,10 +3322,7 @@ class Bot:
                 if ACCOUNT_FAILURE.search(combined):
                     why = 'account or capacity error'
                 else:
-                    if not failure:
-                        tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                        failure = tail[-1][:200] if tail else result.returncode
-                    raise Stop(f'claude failed ({failure})')
+                    raise Stop(f'claude failed ({claude_failure(result, failure)})')
         if text is None:
             self.claude_paused_until[0] = self.clock() + CODEX_PAUSE
             print(f'{stamp()} claude unavailable ({why}); claude skipped for {CODEX_PAUSE // 60} min',
@@ -4608,7 +4648,7 @@ class Bot:
         Both hosts' results are in before the review starts, because checklist item 3 asks whether
         the report binds this source and whether the second-host reproduction is present.
         """
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         from digest_v2 import tu_digest
         tree, evidence = self.tree, evidence or {}
         changed = set(changed) if changed is not None else None
@@ -4817,7 +4857,7 @@ class Bot:
         that closure leaves the record stale, whether or not the PR lists the function. The unit is
         known from the record, which also covers a changed header shared by several units.
         """
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         from digest_v2 import tu_digest
         tree = self.tree
         changed = {f['filename'] for f in files}
@@ -4892,7 +4932,7 @@ class Bot:
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
         """
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
@@ -4960,7 +5000,7 @@ class Bot:
         passes on the new text. A function with no accepted record has nothing to carry and never qualifies.
         The reason names which of the two held, so the summary and state show it.
         """
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         from digest_v2 import same_code
         ci = state.get('ci') or {}
         if not ci or (ci.get('report') or {}).get('error'):
@@ -5014,7 +5054,7 @@ class Bot:
     def digest_equals_record(self, rva, unit, inventory, row=None):
         """True when the unit's current digest (v2) and translation unit equal those of the function's accepted record."""
         from digest_v2 import tu_digest
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         if row is None:
             row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
         try:
@@ -5136,7 +5176,7 @@ class Bot:
             if found is None:
                 return None
             compiled = info['compiled']
-            revision = digest_v2.tu_digest(self.tree, source_digest.include_closure(self.tree, compiled))
+            revision = digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, compiled))
             retry = task.with_name(f'{task.name}-static-{rva:x}')
             shutil.rmtree(retry, ignore_errors=True)
             static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
@@ -5232,7 +5272,7 @@ class Bot:
                 progress.advance(ran.returncode == 0)
             return ran
         self.prefetch_compare(tasks, progress)
-        workers = max(1, min(self.config.get('compare_workers', COMPARE_WORKERS), len(tasks)))
+        workers = self.record_workers(tasks)
         if progress:
             progress.begin('compare', len(tasks))
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -5711,12 +5751,36 @@ class Bot:
         return again
 
     def record_workers(self, jobs):
-        return max(1, min(self.config.get('compare_workers', COMPARE_WORKERS), len(jobs)))
+        workers = self.config.get('compare_workers') or max(COMPARE_WORKERS, attempt_host_jobs())
+        return max(1, min(workers, len(jobs)))
 
-    def confirm_all(self, dests):
+    @contextlib.contextmanager
+    def counting(self, tag, stage, items, finished):
+        """Show how many of `items` are `finished(item)` while the block runs.
+
+        No heartbeat without a newly finished item, so that a watcher can tell a stuck step from a slow one.
+        """
+        progress = self.progress_of(tag.split('/')[0])
+        if progress is None or not items:
+            yield
+            return
+        progress.begin(stage, len(items))
+        pending = set(items)
+
+        def update():
+            done = {item for item in pending if finished(item)}
+            pending.difference_update(done)
+            if done:
+                progress.advance(count=len(done))
+        with progress.heartbeat(tick=update):
+            yield
+        update()
+
+    def confirm_all(self, dests, checked=None):
         """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
         by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
-        restarted record build carries on where it stopped. A run that never completes stops the build."""
+        restarted record build carries on where it stopped. A run that never completes stops the build.
+        Each directory is added to the set `checked` once the ordinary host is through with it."""
         if not dests:
             return
         if self.config.get('compare_prefetch', True):
@@ -5732,6 +5796,8 @@ class Bot:
             for attempt in range(2):
                 if self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
                             check=False, timeout=self.config['compare_timeout']).returncode in (0, 1):
+                    if checked is not None:
+                        checked.add(dest)
                     return
             raise Stop('record build did not complete')
         with ThreadPoolExecutor(max_workers=self.record_workers(dests)) as pool:
@@ -5828,7 +5894,18 @@ class Bot:
                 write_json_atomic(dest / 'task.json', dict(
                     info, task_id=info['task_id'] + f'-{rva:x}', functions=[fn]))
                 jobs.append((rva, dest, info))
-        self.confirm_all([dest for _, dest, _ in jobs])
+        dests, checked = [dest for _, dest, _ in jobs], set()
+
+        def marked(dest):
+            try:
+                return (dest / '.confirm-done.json').stat().st_mtime_ns
+            except OSError:
+                return None
+        # A batch leaves only a new mark; a result kept from before a restart counts when its own run returns.
+        before = {dest: marked(dest) for dest in dests}
+        with self.counting(tag, 'record-confirm', dests,
+                           lambda dest: dest in checked or marked(dest) not in (None, before[dest])):
+            self.confirm_all(dests, checked)
 
         def made_at(job):
             return out / job[2]['build_id'] / f'0x{job[0]:x}.json'
@@ -5873,10 +5950,14 @@ class Bot:
         for job in jobs:
             made_at(job).unlink(missing_ok=True)
         workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+        paths = {job[0]: made_at(job) for job in jobs}
+        with self.counting(tag, 'record-build', paths, lambda rva: rva in built or rva in failed or paths[rva].is_file()), \
+                ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
             for rva, ok in pool.map(make, jobs):
                 (built if ok else failed).add(rva)
+        if (progress := self.progress_of(tag.split('/')[0])) is not None:
+            progress.begin('finish', 1)
         # A function with no task directory in the tree was never confirmed at all; leaving it out of `failed`
         # let a merge go ahead with nothing to record, and the record step then stopped after the PR had landed.
         if carried:
@@ -6359,7 +6440,7 @@ class Bot:
         """
         import check
         import prereview
-        from source_digest import include_closure
+        from check_source_digest import fresh_closure as include_closure
         from digest_v2 import tu_digest
         tree = self.tree
         passed = {r for r in functions if host1.get(r) == 'pass' and host2.get(r) == 'pass'}
@@ -8872,7 +8953,8 @@ RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
 NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
-# Parallel verifier attempts inside one PR's compare; the pool already runs PRs side by side, so this stays small.
+# Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
+# own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
 # A third compile starts only while the machine is not already overloaded by the first two; the 1-minute load
 # is compared with this many times the core count.
@@ -8902,6 +8984,24 @@ def mark_owner_reconstruction(bot, prs, known):
             known[key] = owner_pr_in_scope(bot.changed_files(pr['number']))
         if known[key]:
             pr['reconstruction_head'] = pr['headRefOid']
+
+
+def attempt_host_jobs(cores=None):
+    """The most compiles a host that may run the attempts takes at once, or 0 when the runners config says nothing.
+
+    Which preferred host answers is known only to each attempt (`runners.choose_attempt`), so the largest counts:
+    an attempt too many waits for a slot of the host. Each attempt is a process here even when the host is another
+    machine, so half the logical cores of this one is the most.
+    """
+    from verifier import runners
+    try:
+        config = json.loads(runners.config_path().read_text())
+        forced = os.environ.get('SR_ATTEMPT_HOST')
+        names = [forced] if forced else [*config.get('attempt_prefer', []), config['attempt']]
+        jobs = [config['hosts'][name].get('max_parallel') for name in names]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0
+    return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
 
 
 def slot_free(running, workers, load=None, cores=None):

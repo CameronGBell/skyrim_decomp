@@ -521,6 +521,9 @@ class OperatorTests(unittest.TestCase):
                 bot.note_claim_activity(1)
                 self.assertEqual(body().count('<!-- pr-step -->'), 1)
                 self.assertIn('comparing functions (3 of 9 done), for 22 min so far', body())
+                # The line starts with a comment, which GitHub shows as raw HTML: no Markdown in it.
+                self.assertNotIn('**', pr_claims.STEP.search(body())[0])
+                self.assertIn('<strong>Working on it:</strong>', body())
                 self.assertEqual(len(bot.bot_comments(1)), 1)
                 if before:
                     self.assertEqual(pr_bot.visible_sticky(body()), pr_bot.visible_sticky(before))
