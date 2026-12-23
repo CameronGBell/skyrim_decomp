@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, x, y, z, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Function1534220, a_direction, a_value, FloorToFloat, whole, kPackedAxisScale, kPackedAxisBits, kUnitizeEpsilon, length, inverse: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:16789 resembles NiPoint3::Unitize (named by the origin check; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cmath>
