@@ -12,7 +12,7 @@
         "erase takes a count and destroys that run in a loop before moving the tail down",
         "search moved into an array lookup method"
       ],
-      "still_differs": "the body agrees; the draft is ten bytes longer because of what the function saves at its start",
+      "still_differs": "the draft is ten bytes longer; it does not reproduce the frame of the original",
       "suspected_cause": "a local object the draft lacks",
       "best_similarity": 76.5,
       "similarity_basis": "best aligned matching bytes over the task compares",

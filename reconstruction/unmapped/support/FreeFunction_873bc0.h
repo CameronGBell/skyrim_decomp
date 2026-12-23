@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function873bc0, a_array, a_object, a_value, index, item: GUESS(low)
 // BSTSmallArrayHeapAllocator: EXE_RTTI; the growth functor's type information spells it with 256 inline bytes
-// Function873bc0, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Allocate, Reallocate, Deallocate, unk04, kLocalFlag: GUESS(low)
 // capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

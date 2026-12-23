@@ -16,7 +16,7 @@
         "layer test, collidable lookup and child access as small inline helpers",
         "collidable part as a second base of the body, reached by conversion"
       ],
-      "still_differs": "the draft lacks a second null test on the collidable part of the body and joins two of the exits",
+      "still_differs": "the draft does not reproduce how the original looks up the collidable part of the body and leaves early",
       "suspected_cause": "the inline lookup of the collidable part",
       "best_similarity": 54.9,
       "similarity_basis": "best aligned matching bytes over the task compares",

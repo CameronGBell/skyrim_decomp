@@ -7,15 +7,20 @@
 // Adapted bodies: none.
 #include "bhkBoxShape_2f7b70.h"
 
+// Writes the four lanes of a vector to four floats, one at a time.
+inline void StoreLanes(float* a_out, __m128 a_vector)
+{
+    _mm_store_ss(&a_out[0], a_vector);  // SSE lane store, first float
+    _mm_store_ss(&a_out[1], _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(1, 1, 1, 1)));  // SSE lane store, second float
+    _mm_store_ss(&a_out[2], _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(2, 2, 2, 2)));  // SSE lane store, third float
+    _mm_store_ss(&a_out[3], _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(3, 3, 3, 3)));  // SSE lane store, fourth float
+}
+
 // Builds a box with the four given half extents.
 bhkBoxShape::bhkBoxShape(const float (&a_halfExtents)[4])
 {
     ++objectCount;
     bhkBoxShapeCinfo cinfo;
-    const __m128 extents = _mm_loadu_ps(a_halfExtents);  // loads all four extents
-    _mm_store_ss(&cinfo.halfExtents.quad[0], extents);  // stores the first extent
-    _mm_store_ss(&cinfo.halfExtents.quad[1], _mm_shuffle_ps(extents, extents, 0x55));  // stores the second extent
-    _mm_store_ss(&cinfo.halfExtents.quad[2], _mm_shuffle_ps(extents, extents, 0xAA));  // stores the third extent
-    _mm_store_ss(&cinfo.halfExtents.quad[3], _mm_shuffle_ps(extents, extents, 0xFF));  // stores the fourth extent
+    StoreLanes(cinfo.halfExtents.quad, _mm_loadu_ps(a_halfExtents));  // loads all four extents
     BuildShapeWrapper(this, cinfo);
 }

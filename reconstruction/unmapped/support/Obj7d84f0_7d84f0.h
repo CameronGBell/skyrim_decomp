@@ -14,7 +14,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
-// The format of one line of the dump: the editor name of an animated object.
+// The format of one line of the dump.
 extern const char gObj7d84f0Format[];
 
 // A spin lock made of one word that is zero while free.

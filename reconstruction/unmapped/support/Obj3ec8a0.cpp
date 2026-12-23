@@ -8,7 +8,7 @@
 
 constexpr std::uint32_t kCount3ec8a0 = 50;
 
-// Clears the members and copies the class type name.
+// Copies the class type name, sets the count at +0x04 and the flag at +0x20, and clears the rest.
 Obj3ec8a0::Obj3ec8a0() :
     unk00(0),
     unk04(kCount3ec8a0),

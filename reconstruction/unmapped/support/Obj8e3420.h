@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj8e3420, Obj8e3420::~Obj8e3420, Obj8e3420::unk00, Obj8e3420::unk08, Obj8e3420::unk10, Obj8e3420::unk40, Obj8e3420::unk70: GUESS(low) STANDIN
-// Member8e3420, Member8e3420::~Member8e3420, Member8e3420::unk00: GUESS(low) STANDIN; a member whose destructor releases a counted pointer
+// Member8e3420, Member8e3420::~Member8e3420, Member8e3420::unk00: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

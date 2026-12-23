@@ -20,7 +20,7 @@ struct Pair8eeff0
     std::uint32_t unk04;  // 04
 };
 
-// The request data at 0x48 of the two multi-goal combat path objects.
+// An object with a point, some words and an array; its owner is not known.
 class Obj8eeff0
 {
 public:

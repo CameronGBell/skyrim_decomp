@@ -1,10 +1,10 @@
-// Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (image RTTI; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the member names follow the accepted ActorKnowledge units of this repository (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorKnowledge, NiRefObject, DetectionState, DetectionListener: EXE_RTTI
 // owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, listeners, flags, detectionQueuedTimeStamp, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorKnowledge::ActorKnowledge, references, pointee, g_refObjectCount331c620, kDefaultFightReaction: GUESS(low)
-// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data, capacity, size, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cfloat>
@@ -22,6 +22,7 @@ constexpr std::uint32_t kDefaultFightReaction = 4;
 class NiRefObject
 {
 public:
+    // Counts the new object.
     NiRefObject() : references(0)
     {
         _InterlockedIncrement(&g_refObjectCount331c620);  // counts live objects across threads
@@ -44,6 +45,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // Starts empty.
     NiPointer() : pointee(nullptr) {}
 
     ~NiPointer();

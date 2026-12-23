@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj522810, Obj522810::Function522810: GUESS(low) STANDIN; the owner is not identified, only the ring it takes from
 // Obj522810::unk0000, Obj522810::ring1810: GUESS(low)
+// LockFreeRing, Push, Pop: CRASHLOGGER_PDB(59818@2026.10.24); through reconstruction/bscore/LockFreeRing_78bc10.h
 #pragma once
 
 #include <cstdint>

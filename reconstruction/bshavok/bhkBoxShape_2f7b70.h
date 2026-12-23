@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkShape, bhkSphereRepShape, bhkConvexShape, bhkBoxShape: EXE_RTTI STANDIN; partial views
-// bhkBoxShapeCinfo, objectCount, unk20, BuildShapeWrapper, a_wrapper, a_cinfo, unk00, radius, unk08, halfExtents, a_halfExtents, gDefaultConvexRadius: GUESS(low)
-// bhkBoxShape::bhkBoxShape: EXE_RTTI; the constructor of the class the table store names
+// bhkBoxShapeCinfo, objectCount, unk20, BuildShapeWrapper, a_wrapper, a_cinfo, unk00, radius, unk08, halfExtents, a_halfExtents, gDefaultConvexRadius, StoreLanes, a_out, a_vector: GUESS(low)
+// bhkBoxShape::bhkBoxShape: EXE_RTTI; the run-time type information names the class
 #pragma once
 
 #include <cstdint>

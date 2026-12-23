@@ -16,5 +16,5 @@
 #include "../../gamebryo/nimain/NiPointer.h"
 #include "../../skyrim/ai/AIProcess.h"
 
-// Stores the character controller on the process's middle-high data.
+// Stores a counted pointer in the middle-high data. CrashLogger's layout calls this member charController; that a_controller is one is a guess from it.
 void Function722130(AIProcess* a_process, NiPointer<NiRefObject> a_controller);  // compared: 0x722130
