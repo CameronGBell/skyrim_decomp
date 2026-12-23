@@ -5,7 +5,8 @@
 // NiSkinInstance, NiAlphaProperty, BSShaderProperty, BSLightingShaderProperty, BSGrassShaderProperty, BSGeometry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVisitControl, kContinue, kStop, SetFlags, EShaderPropertyFlag8, kProjectedUV, alphaFlags, alphaThreshold, flags, rootParent, skinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // alphaProperty, shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// SetAlphaThresholdMatching, AlphaThresholdRequest, matches, threshold, rtti, unk00, unk10, unk110: GUESS(low)
+// TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Visitor, a_visitor, a_geometry, AlphaThresholdRequest, matches, threshold, rtti, unk00, unk10, unk110: GUESS(low)
 #pragma once
 
 #include "FreeFunction_1515780.h"
@@ -73,10 +74,46 @@ static_assert(offsetof(BSGeometry, skinInstance) == 0x130, "BSGeometry::skinInst
 static_assert(offsetof(BSGeometry, alphaProperty) == 0x120, "BSGeometry::alphaProperty offset");
 static_assert(offsetof(BSShaderProperty, flags) == 0x38, "BSShaderProperty::flags offset");
 
+// The walk's visitor: sets a threshold on every shape that a predicate accepts, and never ends the walk.
 struct AlphaThresholdRequest
 {
+    // Sets the threshold on one shape if it has an alpha property and the predicate accepts it.
+    BSVisitControl operator()(BSGeometry* a_geometry) const
+    {
+        NiAlphaProperty* alpha = a_geometry->alphaProperty;
+        if (alpha && matches(a_geometry)) {
+            alpha->alphaThreshold = threshold;
+        }
+        return BSVisitControl::kContinue;
+    }
+
     bool (*matches)(BSGeometry* a_geometry);  // 00
     std::uint8_t threshold;                   // 08
 };
 
-BSVisitControl SetAlphaThresholdMatching(NiAVObject* a_object, AlphaThresholdRequest& a_request);  // compared: 0x1517920
+// Visits every shape at or below an object until a visit asks to stop.
+template <class Visitor>
+BSVisitControl TraverseScenegraphGeometries(NiAVObject* a_object, Visitor& a_visitor);
+
+template <class Visitor>
+BSVisitControl TraverseScenegraphGeometries(NiAVObject* a_object, Visitor& a_visitor)
+{
+    BSVisitControl result = BSVisitControl::kContinue;
+    if (a_object) {
+        BSGeometry* geometry = a_object->AsGeometry();
+        if (geometry && a_visitor(geometry) == BSVisitControl::kStop) {
+            return BSVisitControl::kStop;
+        }
+
+        NiNode* node = a_object->AsNode();
+        if (node) {
+            std::uint16_t count = node->childrenSize;
+            for (std::uint32_t i = 0; i < count && result != BSVisitControl::kStop; ++i) {
+                result = TraverseScenegraphGeometries(GetChildAt(node, i), a_visitor);
+            }
+        }
+    }
+    return result;
+}
+
+extern template BSVisitControl TraverseScenegraphGeometries<AlphaThresholdRequest>(NiAVObject* a_object, AlphaThresholdRequest& a_visitor);  // compared: 0x1517920
