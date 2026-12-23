@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj671ed0, Obj671ed0::SetMaterialAlphaRecursive, object, alpha: GUESS(low)
+// geometry, property, node, child: GUESS(low)
 #pragma once
 
 #include "FreeFunction_4b48f0.h"

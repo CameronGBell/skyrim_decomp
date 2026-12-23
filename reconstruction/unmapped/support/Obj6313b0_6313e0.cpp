@@ -6,7 +6,7 @@
 // Adapted bodies: none in this unit; the included array header names its own.
 #include "Obj6313b0_6313e0.h"
 
-// Deletes the array of every used slot and marks all slots free.
+// Deletes the array of every used slot and marks all slots free; with no slots, sets the capacity and both free fields to zero.
 void Obj6313b0::Clear()
 {
     Entry* entry = entries;

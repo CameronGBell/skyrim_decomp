@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it)
 #include "Obj2757e0_2757e0.h"
 
-// Returns the first light among the leaf children; each child node searched afterwards replaces the result.
+// Returns the first leaf child that is a light at once; otherwise the result of searching the last child node.
 // BUG: original goes on after a child node has returned a light, so a later child node without one discards it.
 NiAVObject* Obj2757e0::FindLight(NiNode* node)
 {

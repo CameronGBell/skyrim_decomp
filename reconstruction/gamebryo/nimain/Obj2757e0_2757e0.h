@@ -4,7 +4,7 @@
 // NiRTTI_NiLight, NiRTTI::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the included node header only declares it
 // NiRTTI::parent: GUESS(low)
-// Obj2757e0, Obj2757e0::FindLight, IsKindOf: GUESS(low)
+// Obj2757e0, Obj2757e0::FindLight, IsKindOf, node, type, object, rtti, light, child, childReference: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it)
 #pragma once
 

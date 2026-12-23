@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Mem_860a70, Mem_860a70::unk00, Mem_860a70::unk08, Mem_860a70::unk38, Mem_860a70::unk68, Mem_860a70::unk70, Obj11b6ab0, Obj11b6ab0::unk00, Obj860a70Array, Obj860a70Array::~Obj860a70Array, Obj860a70Array::Clear: GUESS(low) STANDIN
+// element, count: GUESS(low)
 #pragma once
 
 #include <cstddef>

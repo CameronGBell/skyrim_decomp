@@ -6,6 +6,7 @@
 // BSDismemberSkinInstanceData, editorVisible, startNetBoneSet, slot: GUESS(low)
 // Function38a660, IsKindOf, ShowAllPartitions, unk10, unk8C, a_arg, object, type: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it)
+// rtti, node, geometry, skin: GUESS(low)
 #pragma once
 
 #include "BSGeometry.h"

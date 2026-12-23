@@ -13,7 +13,7 @@
 
 extern const NiPoint3 g_zeroPoint331c458;
 
-// An object with a few cleared fields, two points that start at the shared origin and one array.
+// An object with a few cleared fields, one field that starts at 1, two points that start at the shared origin and one array.
 class Obj8137c0
 {
 public:

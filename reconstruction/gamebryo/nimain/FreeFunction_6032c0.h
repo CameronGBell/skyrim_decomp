@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing; sibling game-code names and body through the included array header).
-// Code origin: the append is adapted from a sibling through reconstruction/bscore/BSTArray_4e9760.h; the rest is an original reconstruction from the pinned image listing; the walk is the geometry traversal of reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h
+// Code origin: the append is adapted from a sibling through reconstruction/bscore/BSTArray_4e9760.h; the walk is adapted: TraverseScenegraphGeometries of reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h, which adapts TraverseScenegraphObjects of reconstruction/gamebryo/nimain/BSFadeNode_fdf350.h; the rest is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSScrapArrayAllocator: EXE_RTTI; declared in the included headers
 // CollectGeometriesVisitor, CollectGeometriesVisitor::geometries, object, visitor, geometry: GUESS(low)

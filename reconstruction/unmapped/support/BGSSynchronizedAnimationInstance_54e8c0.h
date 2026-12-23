@@ -4,6 +4,7 @@
 // BGSSynchronizedAnimationInstance: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // BSTArrayConstIterator, BSTArrayConstIterator::operator!=, BSTArrayIterator, BSTArrayIterator::operator*, BSTArrayIterator::operator++, SyncedRecordList::Begin, SyncedRecordList::End, SyncedRecordList::QBuffer: SYMBOLS(tesv-2013-map)
 // BSTArrayConstIterator::ptr, BGSSynchronizedAnimationInstance::Unk00, ::Unk01, ::Unk02, ::Unk03, ::Function54e8c0, ::unk08, ::lock, ::unk18, ::records, SyncedObject, SyncedObject::unk000, SyncedObject::unk12A, SyncedRecord, SyncedRecord::unk00, SyncedRecord::object, SyncedRecord::unk10, SyncedRecordList, SyncedRecordList::capacity, SyncedRecordList::unk04, SyncedRecordList::heap, SyncedRecordList::local, SyncedRecordList::size, kInlineRecords: GUESS(low) STANDIN
+// a_item, a_other, count, guard, allSet: GUESS(low)
 #pragma once
 
 #include <cstddef>

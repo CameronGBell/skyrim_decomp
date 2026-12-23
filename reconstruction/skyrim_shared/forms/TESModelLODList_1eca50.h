@@ -1,8 +1,9 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESModelLODList: EXE_RTTI
-// TESModelLODList::unk08, TESModelLODList::Function1eca50, Obj1eca50, kModelLODContext: GUESS(low)
+// TESModelLODList: EXE_RTTI
+// BaseFormComponent: STANDIN EXE_RTTI; only its virtual destructor is declared
+// TESModelLODList::unk08, TESModelLODList::Function1eca50, Obj1eca50, kModelLODContext, context, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +25,7 @@ public:
 class BaseFormComponent
 {
 public:
-    virtual ~BaseFormComponent() {}
+    virtual ~BaseFormComponent();
 };
 
 class TESModelLODList : public BaseFormComponent

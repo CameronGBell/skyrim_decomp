@@ -6,7 +6,7 @@
 // CI hash: 0x805ae0 ??0Obj805ae0@@QEAA@XZ
 #include "Obj805ae0.h"
 
-// Builds the singleton with an empty array and cleared members, then resets the global counter.
+// Records the new instance, gives the members their default values (unk00 is left unset), then resets the global counter.
 Obj805ae0::Obj805ae0()
 {
     g_counter3252a58 = 0;

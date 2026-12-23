@@ -10,7 +10,7 @@
 
 #include "../../gamebryo/nimain/NiPointer.h"
 
-// An owned object whose virtual destructor is slot 15; its type is not identified.
+// An owned object whose virtual destructor is slot 0x15; its type is not identified.
 class Obj4101d0
 {
 public:

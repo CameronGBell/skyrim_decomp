@@ -15,7 +15,7 @@ class Obj6496c0
 public:
     static constexpr std::int64_t kNoRequest = -1;
 
-    // Calls the completion callback once with a_result and the total count, then clears it.
+    // If a callback is set, clears it and then calls it once with a_result and the total count. Always resets unkC8.
     void Function6496c0(std::uint32_t a_result);  // compared: 0x6496c0
 
     std::uint64_t unk00;                                       // 00

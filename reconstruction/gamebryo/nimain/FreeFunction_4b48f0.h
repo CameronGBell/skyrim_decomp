@@ -6,6 +6,7 @@
 // ShaderPropertyAlphaView::SetMaterialAlpha, ShaderPropertyAlphaView::QMaterialAlpha: GUESS(low); the names are those of reconstruction/bsshader/BSShaderProperty.h
 // Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, a_alpha: GUESS(low)
 // SetMaterialAlphaVisitor, SetMaterialAlphaVisitor::alpha, object, visitor, geometry: GUESS(low)
+// result, node, count, child, property, newAlpha: GUESS(low)
 #pragma once
 
 #include "FreeFunction_6b8be0.h"

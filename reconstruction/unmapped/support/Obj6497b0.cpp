@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Obj6497b0.h"
 
-// Calls the completion callback once with a_result and a_flag, then clears it.
+// If a callback is set, clears it and then calls it once with a_result and a_flag. Always resets unkC8.
 void Obj6497b0::Function6497b0(std::uint32_t a_result, bool a_flag)
 {
     if (callback) {

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing; the walk is the geometry traversal of reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h
+// Code origin: the walk is adapted: TraverseScenegraphGeometries of reconstruction/gamebryo/nimain/FreeFunction_4b48f0.h, which adapts TraverseScenegraphObjects of reconstruction/gamebryo/nimain/BSFadeNode_fdf350.h; the rest is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRTTI_BSWaterShaderProperty: GUESS(low); the type the initialiser of the record in the image gives it
 // object, visitor, geometry: GUESS(low)
@@ -7,6 +7,7 @@
 // Obj2d04f0Held::unk00, Obj2d04f0Held::unk28, Obj2d04f0Owner::unk00, Obj2d04f0Owner::unk130: GUESS(low)
 // SetRootOnWaterVisitor, SetRootOnWaterVisitor::owner, SetRootOnWaterVisitor::root: GUESS(low)
 // TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// property: GUESS(low)
 #pragma once
 
 #include "FreeFunction_4b48f0.h"

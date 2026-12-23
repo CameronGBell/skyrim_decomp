@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function733e40, Obj733e40, Node733e40, unk000, head, next, unk00, unk08, unk10, unk20: GUESS(low)
+// owner, node, current: GUESS(low)
 #pragma once
 
 #include <cstddef>

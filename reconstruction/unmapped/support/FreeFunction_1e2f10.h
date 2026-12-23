@@ -4,6 +4,7 @@
 // ObjectFactoryVisitor: EXE_RTTI
 // Function1e2f10, a_context, context, ForEachFactory, a_visitor, kVisitContinue: GUESS(low)
 // ObjectFactoryVisitor::ObjectFactoryVisitor, ObjectFactoryVisitor::Visit, a_factory, FactoryVisitor1e2ea0::~FactoryVisitor1e2ea0: GUESS(low)
+// FactoryWalk, visitor, status: GUESS(low)
 #pragma once
 
 #include <cstddef>

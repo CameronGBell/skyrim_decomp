@@ -4,6 +4,7 @@
 // TESDataHandler, TESDataHandler::formArrays: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFormList::Begin, TESFormList::End, TESFormList::QBuffer: SYMBOLS(tesv-2013-map)
 // TESFormList, TESFormList::data, TESFormList::capacity, TESFormList::unk0C, TESFormList::size, TESFormList::unk14, TESDataHandler::unk000, Function321950, g_dataHandler219ded8, kMaterialObjectFormType, kMaterialObjectContext, kFormTypeCount: GUESS(low)
+// context, forms, form, count: GUESS(low)
 #pragma once
 
 #include <cstddef>

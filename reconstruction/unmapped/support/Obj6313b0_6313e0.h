@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the scatter table chain link
 // Obj6313b0, Obj6313b0::Clear, Obj6313b0::Entry, Entry::key, Entry::array, Obj6313b0::unk00, Obj6313b0::capacity, Obj6313b0::freeCount, Obj6313b0::freeIndex, Obj6313b0::unk18, Obj6313b0::entries: GUESS(low) STANDIN
+// entry, remaining: GUESS(low)
 #pragma once
 
 #include <cstddef>

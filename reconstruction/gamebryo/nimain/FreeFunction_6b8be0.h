@@ -5,6 +5,7 @@
 // bhkNiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkNiCollisionObject::Unk_2A, bhkNiCollisionObject::Unk_2B, bhkNiCollisionObject::Unk_2C, bhkNiCollisionObject::Unk_2D, bhkNiCollisionObject::Unk_2E, bhkNiCollisionObject::Unk_2F, bhkNiCollisionObject::Unk_30, bhkNiCollisionObject::flags, kAnimTargeted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearCollisionFlagVisitor, object, visitor: GUESS(low)
+// result, node, count, child, collision, havok: GUESS(low)
 #pragma once
 
 #include "NiNode.h"
