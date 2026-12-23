@@ -236,7 +236,9 @@ The teardown of a static inside a function is admitted too. Write the static in 
 one made up to produce the helper. Its decorated name holds the function's name and ends in one `@` before `YAXXZ`, so for
 `static Registry registry;` in `Registry* GetRegistry()` the line is
 `// CI hash: 0x<rva> ??__Fregistry@?1??GetRegistry@@YAPEAURegistry@@XZ@YAXXZ`. Only these spellings are admitted; any other
-static function stays refused.
+static function stays refused. A unit with several teardowns of one size needs the line for each of them. If the function is
+inline (a member body in the class, a lambda), the compiler makes the teardown external, and it is compared like any
+other function.
 
 ## If you can't match it
 
