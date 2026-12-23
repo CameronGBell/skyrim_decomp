@@ -23,5 +23,5 @@ static_assert(sizeof(Element1452340) == 0x70, "the distance between two elements
 using Elements1452340 = std::vector<Element1452340, bnet::impl::StdAllocator<Element1452340>>;
 
 // Not reconstructed here: the library's step that adds an element when the block is full. callee: 0x1450700
-// The game defines this instance in another file, so it is only declared here.
+// The function calls the instance at 0x1450700 and does not contain it, so it is only declared here.
 extern template Element1452340* Elements1452340::_Emplace_reallocate<>(Element1452340* const);

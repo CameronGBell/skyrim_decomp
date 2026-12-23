@@ -31,7 +31,7 @@ struct TextView1420330
     std::size_t    length;      // 08
 };
 
-// A header of a web request: a view of its name and the value itself.
+// guess: a header of a web request, that is a view of its name and the value itself.
 struct Header1420330
 {
     TextView1420330   name;   // 00
