@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSSpinLockGuard.h"
+#include "bscore/BSSpinLockGuard_199fa0.h"
 #include "declarations/NiNode.h"
 
 // The 3D menu scene: the lock that guards the menu roots, and the roots the menus attach their objects to.

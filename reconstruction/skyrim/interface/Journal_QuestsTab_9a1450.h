@@ -16,8 +16,6 @@
 class JournalTab : public FxDelegateHandler
 {
 public:
-    // Starts without a movie view.
-    JournalTab() {}
     ~JournalTab() override;
 
     GPtr<GFxMovieView> view;  // 10

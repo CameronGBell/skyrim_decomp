@@ -23,6 +23,7 @@ public:
     static constexpr std::uint32_t kManagedBit = 6;
     static constexpr std::uint32_t kNumber = 3;  // the type of a number
 
+    // Starts as the undefined value.
     GFxValue() :
         objectInterface(nullptr),
         type(0)

@@ -70,6 +70,7 @@ namespace SkyrimScript
 
         void Clear(void (*a_destroy)(void*), bool a_freeEntries);  // callee at 0x9c2720, declared only
 
+        // Empties the table and frees its entries.
         ~CallbackTable() { Clear(&DestroyNothing, true); }
 
         std::uint64_t unk00[5];  // 00
