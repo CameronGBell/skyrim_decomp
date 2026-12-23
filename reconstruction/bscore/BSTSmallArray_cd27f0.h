@@ -13,6 +13,7 @@
 // The element count of an engine array.
 struct BSTArrayBase
 {
+    BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
     std::uint32_t size;  // 00
@@ -22,6 +23,9 @@ struct BSTArrayBase
 template <std::size_t InlineBytes>
 struct BSTSmallArrayHeapAllocator
 {
+    // Starts with the inline storage in use.
+    BSTSmallArrayHeapAllocator() : capacity(INT32_MIN) {}
+
     void Free();  // callee at 0xce2900
 
     // The elements, wherever they are kept.
