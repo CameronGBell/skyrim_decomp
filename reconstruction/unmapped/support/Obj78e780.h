@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/SaveGame/Buffers/BGSLoadGameBuffer.cpp:200 (BGSLoadGameBuffer::LoadDataEndian, through the included header)
 // BGSLoadGameBuffer::LoadDataEndian: SIBLING(fo4-private@1b765c70, author-permission)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::GetVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Obj78e780, Obj78e780::Function78e780, Obj78e780::data, a_buffer: GUESS(low); the class is not identified
+// Obj78e780, Obj78e780::Function78e780, Obj78e780::data, a_buffer, table, count, index, entry: GUESS(low); the class is not identified
 #pragma once
 
 #include "Obj78f0d0.h"

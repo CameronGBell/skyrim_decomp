@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/Shared/Regions/TESRegionNoiseFunction.cpp:184
 // TESRegionNoiseFunction, TESRegionNoiseFunction::SmoothedNoise: STANDIN SIBLING(fo4-private@1b765c70, author-permission); as declared by the included header
-// kCornerWeight, kSideWeight, kCenterWeight, corners, sides, center: GUESS(low)
+// kCornerWeight, kSideWeight, kCenterWeight, corners, sides, center, x, y, noise: GUESS(low)
 #pragma once
 
 #include "TESRegionNoiseFunction_256160.h"

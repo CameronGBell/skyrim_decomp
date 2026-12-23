@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // BGSTerrainBlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_waterSystem21a05e8, g_terrainWaterRoot3203528, g_terrainLand3203538: GUESS(low)
+// g_waterSystem21a05e8, g_terrainWaterRoot3203528, g_terrainLand3203538, kMemoryContext, scope, land, i, child, geometry: GUESS(low)
 #pragma once
 
 #include "../../skyrim_shared/world/TESWaterSystem.h"

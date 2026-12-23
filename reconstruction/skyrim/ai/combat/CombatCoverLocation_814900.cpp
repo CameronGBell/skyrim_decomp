@@ -16,7 +16,8 @@ inline NiPoint3 MakeZeroPoint814900()
     return point;
 }
 
-// Takes a copy of the cover and the values from the source, and sets the two flags from the cover's bytes.
+// Copies the cover, takes one number and one point from the source and keeps a_value; two points start at the shared origin.
+// kCoverFlag2 is set when the cover's fourth byte is not zero. kCoverFlag1 is set then too, and also when the cover's first byte is below the source's byte at 10.
 CombatCoverLocation::CombatCoverLocation(const CombatCover_814900& a_cover, const CombatCoverSource814900& a_source, float a_value) :
     cover(a_cover),
     unk68(0),

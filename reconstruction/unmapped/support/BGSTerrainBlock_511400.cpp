@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "BGSTerrainBlock_511400.h"
 
-// Takes the block's land node off its level and removes the water added for the detail nodes.
+// Takes the block's root off the land node of its level, removes registered water and marks the block as not attached.
+// NOTE: original clears the registered flag inside the loop, so only the first detail node's water is removed.
 void BGSTerrainBlock::Detach()
 {
     constexpr unsigned kMemoryContext = 86;

@@ -5,7 +5,7 @@
 // BGSLoadGameBuffer::LoadDataEndian: SIBLING(fo4-private@1b765c70, author-permission)
 // BGSLoadGameBuffer, BGSLoadGameBuffer::GetVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Obj78f0d0, Entry78f0d0, Obj78f0d0::Function78f0d0, kEntryCount78f0d0, kEntryValueVersion78f0d0: GUESS(low)
-// Obj78f0d0::unk00, Obj78f0d0::unk04, Obj78f0d0::entries, Obj78f0d0::values, Entry78f0d0::unk00, Entry78f0d0::unk04, Entry78f0d0::unk08, a_buffer, count, index: GUESS(low)
+// Obj78f0d0::unk00, Obj78f0d0::unk04, Obj78f0d0::entries, Obj78f0d0::values, Entry78f0d0::unk00, Entry78f0d0::unk04, Entry78f0d0::unk08, a_buffer, count, index, entry: GUESS(low)
 #pragma once
 
 #include <cstdint>
