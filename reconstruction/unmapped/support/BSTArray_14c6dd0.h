@@ -2,6 +2,7 @@
 // Code origin: adapted from the merged unit unmapped/support/BSTArray_49fd40 (0x49fd40): same body for another element type, over the shared array bases of bscore/BSTArray.h; the elements are script variables, by the callee at 0x1491a00.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray_14c6dd0: GUESS(low) STANDIN; an array of the shared BSTArray family whose elements need a destructor, which the shared BSTArray does not run
+// BSTArray_14c6dd0::Function14c2f00, a_out: GUESS(low)
 // BSTArrayHeapAllocator, BSTArrayBase, BSScript::Variable: as labelled in the included headers
 #pragma once
 
