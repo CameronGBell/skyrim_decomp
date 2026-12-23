@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AudioLoadToCacheTask, BSXAudio2GameSound: EXE_RTTI
-// AudioLoadToCacheTask::Functioncd0fc0, BSXAudio2GameSound::Functioncd53d0, sound, a_enabled: GUESS(low); the PDB calls 0xcd0fc0 sub_140BF4B10
+// AudioLoadToCacheTask::Functioncd0fc0, BSXAudio2GameSound::Functioncd53d0, sound, a_enabled: GUESS(low); the PDB has no real name for either function
 // BSAudioManager and BSGameSound: from bsaudio/BSAudioManager_ccb540.h, labelled there
 #pragma once
 

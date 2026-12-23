@@ -12,7 +12,7 @@
 // ResourceID, ResourceID::file, ResourceID::ext, ResourceID::dir, BSGameSound::soundID, GameSoundFactory, GameSoundFactory::Create, GameSoundFactory::Unk_00, GameSoundFactory::Unk_01, GameSoundFactory::Unk_02, RegisterSoundStatecd4400, kAudioMemoryContext, g_soundCounter3273924, g_soundFactory3273938, g_soundStateLock3273950, g_audioManager3273930: GUESS(low)
 // worldTranslate: GUESS(low); the translation of the community member world
 // curveValue: CRASHLOGGER_PDB(59818@2026.10.24); the PDB gives twelve raw bytes, the three floats are from the listing
-// ActiveSoundTable, capacity, freeCount, CountUsed: GUESS(low) STANDIN; the table's PDB type is a BSTScatterTable, of which only the two counters are declared
+// ActiveSoundTable, capacity, freeCount, CountUsed: GUESS(low) STANDIN; a partial view of the table of active sounds, with only its two counters declared
 // NewMessage, kFlagRunning, kMaxDelay, kMaxAttenuation, kThousandths, g_audioLock3273958: GUESS(low)
 // a_block, a_position, a_front, a_top, a_timeout, a_type, a_target, a_number, a_payload, a_object, a_vector, a_source, a_soundID, a_delay, a_fadeTimeMS, a_mode, a_fadeFlags, a_outputModel, a_volume, a_frequency, a_attenuation, a_value, a_first, a_second, a_callback, a_node, a_extra: GUESS(low)
 #pragma once
@@ -88,8 +88,10 @@ public:
     void AddTail(BSSoundMessage* a_message);  // callee at 0xcd4e30
 };
 
+// The table of active sounds.
 struct ActiveSoundTable
 {
+    // Tells how many entries of the table are taken.
     std::uint32_t CountUsed() const { return capacity - freeCount; }
 
     std::uint8_t unk00[0xC];  // 00
