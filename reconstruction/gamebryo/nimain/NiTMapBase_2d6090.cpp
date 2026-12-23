@@ -26,5 +26,6 @@ void Map2d6090::SetAt(BSPointerHandle<TESObjectREFR> a_key, std::uint8_t a_val)
     ++_size;
 }
 
-// Requests the code of the specialisation, which nothing in this file calls.
+// SetAt is defined inside its class, so the pinned compiler treats this specialisation as inline and emits no code for it without
+// this line.
 template void Map2d6090::SetAt(BSPointerHandle<TESObjectREFR> a_key, std::uint8_t a_val);

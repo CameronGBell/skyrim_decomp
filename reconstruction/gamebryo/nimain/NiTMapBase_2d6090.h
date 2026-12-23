@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; FNV and Fallout 3 siblings through the included headers; the pinned image listing).
 // Code origin: SetAt follows NiTMapBase::SetAt of reconstruction/bssystem/NiStream_ee3980.h; the found branch, which clears and reassigns the entry, is from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiTMapBase, NiTPointerAllocator, BSPointerHandle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiTMapBase: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTMapBase: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiTPointerAllocator, BSPointerHandle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiTMapBase::SetAt, a_key, a_val: GUESS(low); names as in reconstruction/bssystem/NiStream_ee3980.h
 // Map2d6090, hash, item: GUESS(low)
 #pragma once

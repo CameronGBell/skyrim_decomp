@@ -66,7 +66,7 @@ struct EntryData4350b0
 // A shared resource entry with its load state in the flags.
 struct Entry4350b0
 {
-    // True in the two load states in which the data may be read.
+    // True in the two states in which the callers read the data.
     bool IsReady() const
     {
         constexpr std::uint32_t kStateMask = 0x70000000;
@@ -77,7 +77,7 @@ struct Entry4350b0
     }
 
     std::uint8_t unk00[0x0C];  // 00
-    // Atomic because loading threads change the state.
+    // Atomic because loading threads probably change the state.
     std::atomic<std::uint32_t> flags;  // 0C
     std::uint8_t unk10[0x18];  // 10
     EntryData4350b0* data;     // 28

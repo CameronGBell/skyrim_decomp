@@ -11,7 +11,7 @@
 // The generation the calling thread's remembered entries belong to.
 extern __declspec(thread) std::int32_t ExtraLookupCacheGeneration_tls_0x10;
 
-// The process-wide generation; a thread with another one discards what it remembers.
+// The process-wide generation that the thread one is compared with.
 extern std::int32_t gExtraLookupGeneration;
 
 BSExtraData* Function1566b0(const ExtraDataList* owner, std::int32_t type);  // compared: 0x1566b0

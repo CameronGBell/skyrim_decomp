@@ -32,6 +32,7 @@ public:
     void DecRefCount()
     {
         // The count is updated atomically and shares its word with handle state.
+        // volatile: the parameter type of the interlocked intrinsic
         if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount)) & kRefCountMask) == 0) {
             DeleteThis();
         }
