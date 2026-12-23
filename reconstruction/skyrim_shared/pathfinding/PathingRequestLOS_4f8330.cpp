@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4f8330 PathingRequestLOS::Write
-// CI hash: 0x4f8330 ?Write@PathingRequestLOS@@QEAAXAEAVBSPathingStreamWrite@@@Z
+// CI hash: 0x4f8330 ?Write@PathingRequestLOS@@UEAAXAEAVBSPathingStreamWrite@@@Z
 // Adapted bodies: none
 #include "PathingRequestLOS_4f8330.h"
 

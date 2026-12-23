@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Obj3adb30, Obj3adb30::first, Obj3adb30::second, Obj3adb30::unk10, Obj3adb30::unk11, Obj3adb30::unk12, Slot4a67f0, Slot4a67f0::pointer: GUESS(low) STANDIN
+// Obj3adb30, Obj3adb30::first, Obj3adb30::second, Obj3adb30::unk10, Obj3adb30::unk11, Obj3adb30::unk12, Slot4a67f0, Slot4a67f0::pointer, context: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

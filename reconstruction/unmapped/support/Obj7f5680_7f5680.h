@@ -30,7 +30,7 @@ struct Handle7f5680
     std::uint32_t value;
 };
 
-// The pointee of the third held pointer; its release code is a separate copy from the other two.
+// The pointee of the third held pointer, taken to be another class than the other two: the image has a separate release function for it.
 class Held7f5680 : public NiRefObject
 {
 };

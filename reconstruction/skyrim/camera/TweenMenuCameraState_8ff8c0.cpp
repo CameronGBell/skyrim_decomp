@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the float equality tests branch without a parity test
+// Recipe reason: the default recipe gives 304 bytes for this float code where the target has 287.
 // 0x8ff8c0 TweenMenuCameraState::Function8ff8c0
 // CI hash: 0x8ff8c0 ?Function8ff8c0@TweenMenuCameraState@@QEAAXXZ
 // Adapted bodies: NiPoint2::NiPoint2, operator==, operator!=, operator-, operator*, operator*=, operator+= and SqrLength, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp and include/RE/N/NiPoint2.h (MIT); the camera method adapts none.

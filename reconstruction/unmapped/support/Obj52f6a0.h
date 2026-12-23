@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Obj52f6a0, Obj52f6a0::Function52f6a0, unk00, unk90: GUESS(low)
-// BoolArray52f6a0, SetAt, data, capacity, freeIdx, count, growSize, a_index, a_element: GUESS(low) STANDIN; the layout and update rules are those of an engine array of bool
+// BoolArray52f6a0, SetAt, data, capacity, freeIdx, count, growSize, a_index, a_element: GUESS(low) STANDIN; layout and update rules read from the listing
 #pragma once
 
 #include <cstddef>

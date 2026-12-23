@@ -14,7 +14,8 @@ namespace
     constexpr std::int32_t kContinue = 1;
 }
 
-// Stores the type of the first variable whose name matches, ignoring case, unless a type is already stored.
+// Goes through the variables while no type other than kNotFound is stored, and stores the type of each one whose name matches,
+// ignoring case.
 // BUG: original reads through a null pointer when the graph or its data is missing.
 std::int32_t GraphVarTypeQuery::Function36dd80(hkbBehaviorGraph* a_graph)
 {

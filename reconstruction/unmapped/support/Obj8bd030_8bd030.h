@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj8bd030, Triangle8bd030, Triangle8bd030::mesh, Triangle8bd030::index, Triangle8bd030::operator==: GUESS(low)
 // Location8bd030, Location8bd030::triangle, Location8bd030::position, Checker8bd030, Checker8bd030::Check: GUESS(low)
-// Obj8bd030::Function8bd030, goal, checker, chosen, a_candidate, a_position, a_radius, a_rhs: GUESS(low)
+// Obj8bd030::Function8bd030, goal, checker, chosen, accepted, a_candidate, a_position, a_radius, a_rhs: GUESS(low)
 // Checker8bd030::Unk00, Unk01, Unk02, Unk03, Unk04, Unk05: GUESS(low)
 // Adapted bodies: NiPoint3::operator=, instantiated from reconstruction/gamebryo/nimain/NiAVObject.h (credited below); no other body.
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)

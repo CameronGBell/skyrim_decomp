@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint2, NiPoint2::NiPoint2, NiPoint2::x, NiPoint2::y, NiPoint2::operator==, NiPoint2::operator!=, NiPoint2::operator-, NiPoint2::operator*, NiPoint2::operator*=, NiPoint2::operator+=, NiPoint2::SqrLength, a_x, a_y, a_rhs, a_scalar: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TweenMenuCameraState, currentAddedRot, targetAddedRot, currentAddedFOV, targetAddedFOV, endingState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// TweenMenuCameraState::Function8ff8c0, unknown00, g_frameSeconds327560c, g_tweenSpeed20ba738, g_tweenEndingSpeed20ba750, g_tweenFOVSpeed20ba780: GUESS(low)
+// TweenMenuCameraState::Function8ff8c0, unknown00, delta, step, g_frameSeconds327560c, g_tweenSpeed20ba738, g_tweenEndingSpeed20ba750, g_tweenFOVSpeed20ba780: GUESS(low)
 // Adapted bodies: NiPoint2::NiPoint2, operator==, operator!=, operator-, operator*, operator*=, operator+= and SqrLength, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp and include/RE/N/NiPoint2.h (MIT); the camera method adapts none.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14298 resembles NiPoint2::operator*= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297 resembles NiPoint2::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -18,8 +18,10 @@
 // A pair of floats; here the pitch and yaw added by the camera.
 struct NiPoint2
 {
+    // Leaves both parts unset.
     NiPoint2() = default;
 
+    // Sets both parts.
     NiPoint2(float a_x, float a_y) : x(a_x), y(a_y) {}
 
     // Both parts equal.

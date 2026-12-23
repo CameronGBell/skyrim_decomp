@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
 // Code origin: the method is written from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GraphVarTypeQuery: EXE_RTTI; an unnamed namespace class in the image, declared here at global scope because it has a virtual table
+// GraphVarTypeQuery: EXE_RTTI; an unnamed namespace class in the image, declared here at global scope, because symbols of an unnamed namespace contain a value made from the source path
 // GraphVarTypeQuery::Function36dd80, GraphVarTypeQuery::unk08, GraphVarTypeQuery::variableType, GraphVarTypeQuery::variableName, kNotFound, kContinue, a_graph, stringData, i: GUESS(low)
 #pragma once
 
