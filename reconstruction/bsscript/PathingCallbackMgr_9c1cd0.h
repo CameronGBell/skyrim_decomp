@@ -34,6 +34,7 @@ struct BSTSingletonSDMBase : Traits, Traits::Allocator
 template <class T, template <class> class Alloc>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Alloc<T>>>
 {
+    // Forgets the one instance.
     ~BSTSingletonSDM() { liveInstance = nullptr; }
 
     static T* liveInstance;

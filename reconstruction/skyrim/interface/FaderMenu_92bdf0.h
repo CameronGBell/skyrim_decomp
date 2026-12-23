@@ -12,7 +12,7 @@
 // The Scaleform movie the fade menu shows.
 extern const char g_faderMovieName[];
 
-// Scale mode the loader receives: the movie is stretched to the whole screen.
+// Scale mode the loader receives. The name is a guess: the mode that fills the whole screen.
 constexpr std::uint32_t kExactFit = 2;
 
 // Flags every fade menu starts with; the single bits are not identified.

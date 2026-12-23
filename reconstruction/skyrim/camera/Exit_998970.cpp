@@ -11,10 +11,10 @@ void MapCameraStates::Exit::GetRotation(NiQuaternion& a_rotation)
 {
     TESWorldSpace* world = camera->worldSpace;
     if (world) {
-        const __m128 halfAngle = _mm_set_ss(world->GetWorldMapData()->initialPitch * kDegreesToHalfAngle);  // the angle as a vector
-        const __m128 sineCosine = Function15a8050(_mm_cvtss_f32(halfAngle));  // both results in one register
+        const __m128 halfAngle = _mm_set_ss(world->GetWorldMapData()->initialPitch * kDegreesToHalfAngle);  // half the pitch, in radians
+        const __m128 sineCosine = Function15a8050(_mm_cvtss_f32(halfAngle));  // its sine and its cosine
         a_rotation.x = sineCosine.m128_f32[0];
-        a_rotation.w = _mm_shuffle_ps(sineCosine, sineCosine, 1).m128_f32[0];  // takes the cosine lane
+        a_rotation.w = _mm_shuffle_ps(sineCosine, sineCosine, 1).m128_f32[0];  // the cosine of the half angle
         a_rotation.y = 0.0f;
         a_rotation.z = 0.0f;
     }

@@ -16,6 +16,7 @@
 class JournalTab : public FxDelegateHandler
 {
 public:
+    // Starts without a movie view.
     JournalTab() {}
     ~JournalTab() override;
 

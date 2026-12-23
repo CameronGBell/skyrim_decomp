@@ -12,7 +12,7 @@
 class BSSpinLockGuard
 {
 public:
-    // noexcept: taking a spin lock only spins and yields, so it cannot throw.
+    // noexcept: agrees with the accepted definition in bscore/BSSpinLockGuard_199fa0.cpp, which declares it so.
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;  // defined in bscore/BSSpinLockGuard_199fa0.cpp
 
     // Releases the lock.

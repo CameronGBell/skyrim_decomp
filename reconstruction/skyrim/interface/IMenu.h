@@ -49,6 +49,7 @@ public:
     GPtr() :
         _ptr(nullptr)
     {}
+    // The held object.
     T* operator->() const { return _ptr; }
 
     ~GPtr()
