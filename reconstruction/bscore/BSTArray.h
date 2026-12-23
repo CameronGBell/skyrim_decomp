@@ -79,7 +79,8 @@ public:
 };
 static_assert(sizeof(BSScrapArray<void*>) == 0x20, "BSScrapArray size");
 
-// The storage of a small array: inline elements, or a heap block once they no longer fit.
+// The storage of a small array: SIZE bytes of inline elements, or a heap block once they no longer fit.
+template <std::uint32_t SIZE = 0x10>
 class BSTSmallArrayHeapAllocator
 {
 public:
@@ -91,20 +92,20 @@ public:
     union
     {
         void* heap;
-        std::uint8_t local[0x10];
+        std::uint8_t local[SIZE];
     };  // 08
 };
-static_assert(sizeof(BSTSmallArrayHeapAllocator) == 0x18, "BSTSmallArrayHeapAllocator size");
+static_assert(sizeof(BSTSmallArrayHeapAllocator<>) == 0x18, "BSTSmallArrayHeapAllocator size");
 
 // A small array whose elements need no destructor of their own.
-template <class T>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator, public BSTArrayBase
+template <class T, std::uint32_t SIZE = 0x10>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<SIZE>, public BSTArrayBase
 {
 public:
     ~BSTSmallArray()
     {
-        if (GetData()) {
-            Free();
+        if (this->GetData()) {
+            this->Free();
             size = 0;
         }
     }
