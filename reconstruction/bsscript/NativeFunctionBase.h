@@ -2,9 +2,9 @@
 // Code origin: reconstruction written from the pinned image listing; declarations and the TypeInfo array and object tests from CommonLibSSE-NG (adapted bodies below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript: EXE_RTTI
-// Variable, Variable::Cleanup, Variable::SetObject, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, StackFrame, parent, size, GetPageForFrame, GetStackFrameVariable, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Variable, Variable::Cleanup, Variable::SetObject, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, Stack::~Stack, Stack::DecRef, StackFrame, parent, size, GetPageForFrame, GetStackFrameVariable, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNoneArray, kObjectArray, kStringArray, kIntArray, kFloatArray, kBoolArray, kArraysEnd, IsArray, IsObjectArray, IsObject, GetUnmangledRawType, GetTypeInfo, GetObject, Object, ObjectTypeInfo, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NoneVariable, UnpackObject, UnpackArgument, PackObject, IsBuiltinArray, HasObjectClass, raw, unk08: GUESS(low) STANDIN
+// NoneVariable, UnpackObject, UnpackArgument, PackObject, IsBuiltinArray, HasObjectClass, raw, unk04, unk08, Stack::refCount: GUESS(low) STANDIN
 // type: GUESS(low); the community declarations name this member varType in Variable and _rawType in TypeInfo
 // Stack, StackFrame, NativeFunctionBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declarations with only the members and slots these functions use
 // GetName, GetObjectTypeName, GetStateName, GetReturnType, GetParamCount, GetParam, GetStackFrameSize, GetIsNative, GetIsStatic, GetIsEmpty, GetFunctionType, GetUserFlags, GetDocString, InsertLocals, Call, GetSourceFilename, TranslateIPToLineNumber, GetVarNameForStackIndex, CanBeCalledFromTasklets, SetCallableFromTasklets, HasStub: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
 class BSFixedString;
 
@@ -153,7 +154,16 @@ namespace BSScript
     public:
         std::uint32_t GetPageForFrame(const StackFrame* a_frame) const;
         Variable&     GetStackFrameVariable(const StackFrame* a_frame, std::uint32_t a_index, std::uint32_t a_pageHint);
+
+        ~Stack();  // external: 0x149e350
+
+        std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }  // interlocked: other threads share the stack
+
+        // volatile: changed by other threads with the interlocked decrement above
+        volatile long refCount;     // 00
+        std::uint8_t  unk04[0x9C];  // 04
     };
+    static_assert(sizeof(Stack) == 0xA0, "Stack size");
 
     class StackFrame
     {

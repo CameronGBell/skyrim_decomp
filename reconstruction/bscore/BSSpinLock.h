@@ -19,7 +19,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 // GetCurrentThreadId must use the same unsigned long return type.
 class BSSpinLock {
 public:
-    void Lock(std::uint32_t a_pauses = 0);
+    // noexcept: taking the lock only spins and yields (its matched body is in BSSpinLockGuard_199fa0.cpp), so it cannot throw.
+    void Lock(std::uint32_t a_pauses = 0) noexcept;
 
     // Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted body, same branches as the community Unlock
     void Unlock()

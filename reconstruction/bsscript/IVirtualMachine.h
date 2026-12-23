@@ -4,14 +4,14 @@
 // UnpackArgument is not adapted: its own steps (the index test and the frame read) are written from the pinned image listing; the UnpackObject body it calls is the adapted one above.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, BSScript::ObjectBindPolicy: EXE_RTTI
-// IVirtualMachine, GetScriptObjectType2, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IVirtualMachine, GetScriptObjectType1, GetScriptObjectType2, IsWaitingOnLatent, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, ObjectBindPolicy, BindObject, BindID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectTypeInfo, Object, IncRef, DecRef, name, type, get, _data, VMHandle, VMTypeID, FORMTYPE, VMTYPEID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); these are the community names of the uncalled slots 01 to 2F
+// ObjectTypeInfo, Object, IncRef, DecRef, name, type, get, _data, VMHandle, VMTypeID, VMStackID, FORMTYPE, VMTYPEID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); these are the community names of the uncalled slots 01 to 2F
 // IVirtualMachine, Object, ObjectTypeInfo, IObjectHandlePolicy, ObjectBindPolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declarations with only the members and slots these functions use (uncalled slots without parameters)
 // Object::DecRef, Object::~Object, Object::GetHandle, ObjectBindPolicy::BindObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial declarations with only the members these functions use
-// refCount, ptr, unk00, unk04, unk10, PackObject, GetObjectTypeInfo, VMTypeIDOf, g_objectHandlePolicy: GUESS(low)
+// refCount, ptr, unk00, unk04, unk0C, unk10, PackObject, GetObjectTypeInfo, VMTypeIDOf, g_objectHandlePolicy: GUESS(low)
 // The script machine interfaces that move a native object into a script value: the machine, its handle and bind
 // policies, the reference-counted script class and object, and the per-type packer.
 #pragma once
@@ -26,10 +26,14 @@
 
 using VMHandle = std::uint64_t;
 using VMTypeID = std::uint32_t;
+using VMStackID = std::uint32_t;
 
 class BSFixedString
 {
 public:
+    ~BSFixedString();                                      // external: 0xeb1100
+    BSFixedString& operator=(const BSFixedString& a_rhs);  // external: 0xeb11e0
+
     const char* _data;  // 00
 };
 
@@ -154,7 +158,7 @@ namespace BSScript
         virtual void SetOverstressed() = 0;                                                              // 06
         virtual void IsCompletelyFrozen() = 0;                                                           // 07
         virtual void RegisterObjectType() = 0;                                                           // 08
-        virtual void GetScriptObjectType1() = 0;                                                         // 09
+        virtual bool GetScriptObjectType1(const BSFixedString& a_className, BSTSmartPointer<ObjectTypeInfo>& a_out) = 0;  // 09
         virtual bool GetScriptObjectType2(VMTypeID a_typeID, BSTSmartPointer<ObjectTypeInfo>& a_out) = 0;  // 0A
         virtual void GetScriptObjectTypeNoLoad1() = 0;                                                   // 0B
         virtual void GetScriptObjectTypeNoLoad2() = 0;                                                   // 0C
@@ -187,13 +191,18 @@ namespace BSScript
         virtual void DispatchMethodCall1() = 0;                                                          // 27
         virtual void DispatchMethodCall2() = 0;                                                          // 28
         virtual void DispatchUnboundMethodCall() = 0;                                                    // 29
-        virtual void IsWaitingOnLatent() = 0;                                                            // 2A
+        virtual bool IsWaitingOnLatent(VMStackID a_stackID) const = 0;                                   // 2A
         virtual void ReturnFromLatent() = 0;                                                             // 2B
         virtual void GetErrorLogger() = 0;                                                               // 2C
         virtual IObjectHandlePolicy* GetObjectHandlePolicy1() = 0;                                       // 2D
         virtual void                 GetObjectHandlePolicy2() = 0;                                       // 2E
         virtual ObjectBindPolicy*    GetObjectBindPolicy1() = 0;                                         // 2F
+
+        // The engine's BSIntrusiveRefCounted base, spelled out as members.
+        std::uint32_t refCount;  // 08
+        std::uint32_t unk0C;     // 0C
     };
+    static_assert(sizeof(IVirtualMachine) == 0x10, "IVirtualMachine size");
 
 }
 

@@ -15,5 +15,8 @@ class BSTArray_14c6dd0 : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     ~BSTArray_14c6dd0();  // compared: 0x14c6dd0
+
+    // Copies the elements to a scratch array.
+    void Function14c2f00(BSScrapArray<BSScript::Variable>& a_out) const;  // external: 0x14c2f00
 };
 static_assert(sizeof(BSTArray_14c6dd0) == 0x18, "BSTArray_14c6dd0 size");
