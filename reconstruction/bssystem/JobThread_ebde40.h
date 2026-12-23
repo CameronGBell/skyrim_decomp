@@ -38,7 +38,7 @@ namespace BSJobs
     class JobThread
     {
     public:
-        // Returns the slot at an index.
+        // Returns the slot at an index. The scan ends on a null result, which only a missing slot table gives.
         JobSlot* GetSlot(std::uint8_t a_index) { return &slots[a_index]; }
 
         JobSlot* FindStealableJob(const JobRecord* a_record);  // compared: 0xebde40

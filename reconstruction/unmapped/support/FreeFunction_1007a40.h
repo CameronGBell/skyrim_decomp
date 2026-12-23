@@ -6,6 +6,7 @@
 // NiGeometry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_spSkinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08: GUESS(low)
+// Adapted bodies: TraverseScenegraphObjects follows the walk of FreeFunction_1517920.h, which follows BSVisit::TraverseScenegraphGeometries (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSVisit.cpp, MIT)
 #pragma once
 
 #include <cstddef>

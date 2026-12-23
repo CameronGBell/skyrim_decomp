@@ -7,6 +7,7 @@
 // alphaProperty, shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Visitor, a_visitor, a_geometry, AlphaThresholdRequest, matches, threshold, rtti, unk00, unk10, unk110: GUESS(low)
+// Adapted bodies: TraverseScenegraphGeometries follows BSVisit::TraverseScenegraphGeometries (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSVisit.cpp, MIT)
 #pragma once
 
 #include "FreeFunction_1515780.h"
