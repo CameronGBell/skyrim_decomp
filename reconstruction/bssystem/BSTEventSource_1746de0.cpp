@@ -39,7 +39,8 @@
 #include "BSTEventSource_1746de0.h"
 
 // Each getter holds one event source as a static, and the compiler makes the function that destroys it at exit.
-// The getters themselves are compared in FreeFunction_285e20.cpp.
+// The number in each event name is the address of its getter. FreeFunction_285e20.cpp has the getters of this unit
+// and of BSTEventSource_179b4e0.cpp.
 template BSTEventSource<UnnamedEvent<0x285e20>>* GetEventSource<UnnamedEvent<0x285e20>>();
 template BSTEventSource<UnnamedEvent<0x2fb8f0>>* GetEventSource<UnnamedEvent<0x2fb8f0>>();
 template BSTEventSource<UnnamedEvent<0x31c080>>* GetEventSource<UnnamedEvent<0x31c080>>();

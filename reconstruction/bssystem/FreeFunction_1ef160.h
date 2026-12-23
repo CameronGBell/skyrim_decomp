@@ -41,7 +41,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     BSTArray() {}
 
-    // Frees the storage. The exit functions of the event sources, in the BSTEventSource_* units, run it three times.
+    // Frees the storage. The exit functions in the BSTEventSource_* units run it for each array of an event source.
     ~BSTArray()
     {
         if (_data) {
