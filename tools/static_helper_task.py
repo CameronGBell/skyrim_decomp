@@ -47,7 +47,7 @@ def find(repo, task_dir, task, fn, obj_blob):
     the object's single helper of the function's size stands in, so an unambiguous unit needs no line;
     two helpers of one size (an atexit registration and a teardown are both twelve bytes) are never guessed.
     """
-    from ci_target_hash_check import STATIC_HELPER
+    from static_helper_name import STATIC_HELPER
     obj = CoffObject(obj_blob)
     rva = bind.parse_rva(fn['rva'])
     hints = {**bind.unit_hints(repo, dict(task, functions=[fn])), **bind.load_hints(task_dir)}

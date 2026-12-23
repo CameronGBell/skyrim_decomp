@@ -34,6 +34,7 @@ import target_hash_store
 import symbol_map as symbol_maps
 import sparse_checkouts as sparse
 import compare_internal
+from static_helper_name import STATIC_HELPER
 import compare_runtime
 import compare_signed
 import check_include_resolve
@@ -493,7 +494,6 @@ def check_internal_admission(record):
     """Only compiler-generated initializer/teardown helpers are admitted internal functions."""
     if record.get('match_record_schema') != 3:
         return
-    from ci_target_hash_check import STATIC_HELPER  # here, not at the top: few records need its imports
     for run in record['runs']:
         symbol = run['report']['function']['symbol']
         # The bots' own pattern: a narrower one here would refuse the record of a function already merged.
