@@ -6,6 +6,3 @@
 #pragma once
 
 #include "ActorMover_791b50.h"
-
-// Declared with its members in the included header.
-class ActorMover;
