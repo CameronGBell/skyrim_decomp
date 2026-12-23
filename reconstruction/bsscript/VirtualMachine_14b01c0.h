@@ -19,7 +19,7 @@
 #include "IVirtualMachine.h"
 
 // Takes a lock for a scope.
-// RULE-EXCEPTION: R1, bscore/BSSpinLockGuard_199fa0.h declares the guard with an out-of-line constructor; here the constructor is inline.
+// RULE-EXCEPTION: R1, bscore/BSSpinLockGuard_199fa0.h declares the guard with an out-of-line constructor; the compared functions have it inline, with the lock held as a pointer that is tested on release.
 class SpinLockGuard
 {
 public:
@@ -40,8 +40,7 @@ private:
 };
 static_assert(sizeof(SpinLockGuard) == 0x8, "SpinLockGuard size");
 
-// Releases a script stack. The listing reads the held pointer again before each step, unlike the other
-// smart pointers of these headers, which keep it in a register.
+// Releases a script stack. The last holder destroys it and gives its memory back.
 template <>
 inline BSTSmartPointer<BSScript::Stack>::~BSTSmartPointer()
 {
