@@ -66,7 +66,7 @@ reconstruction/<area>/<Class>.cpp` runs the lint on your files; do not run `tool
 also lints other Drafters' unfinished files; a Reviewer rejects the rest):
 - Plausible C++ for what the function does. Not allowed anywhere in a file, comments included:
   inline asm (`asm`, `__asm`, `__asm__`), `__emit`, `__pragma`/`_Pragma`, `##`, digit separators
-  (`1'000`), byte arrays or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
+  (`1'000`), byte arrays (except a recorded library table: `PROVENANCE.md`) or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
   `once`/`pack`/`warning`, `__declspec(naked|code_seg|allocate|safebuffers)` or a `#define`
   naming any of these. The word `allocate` is accepted only as an allocator's member
   (`T* allocate(std::size_t a_count)`) and in whole-line `//` comments such as labels; no `#define`

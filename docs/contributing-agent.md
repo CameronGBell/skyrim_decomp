@@ -203,7 +203,7 @@ terms; the project grants no rights in the game. Continue only if they agree.
 Packs, listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics and paths never go
 into a commit, PR, issue or comment. A PR containing disassembly or decompiler names (`FUN_`,
 `param_1`, `local_28`), inline assembly, byte arrays or host paths is blocked by an automatic scan
-that reports only rule codes and line numbers. Squash merging replaces your commit messages with the
+that reports only rule codes and line numbers (one exception for byte arrays: `PROVENANCE.md`, "Library lookup tables"). Squash merging replaces your commit messages with the
 bot's, so your history is not published.
 
 ## If you can't match it
