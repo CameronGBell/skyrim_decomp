@@ -56,6 +56,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     A file the change does not touch (`changed=False`) has no size or line-style finding.
     """
     from decompiler_privacy import private_decompiler_path, private_decompiler_text
+    from lint_reconstruction import STRAY_CONTROL, mask_allocator_members, reserved_define
     problems = set()
     if private_decompiler_path(name):
         problems.add('private-decompiler-output')
@@ -65,7 +66,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
         return ['non-utf8']
-    if any(unicodedata.category(c).startswith('C') and c not in '\t\r\n' for c in text):
+    if STRAY_CONTROL.search(text) or any(unicodedata.category(c).startswith('C') and c not in '\t\r\n' for c in text):
         problems.add('control-character')
     if private_decompiler_text(text):
         problems.add('private-decompiler-output')
@@ -86,7 +87,8 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     for text_variant in (text, spliced, normalized):
         if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma)\b', text_variant):
             problems.add('assembly-or-pragma-operator')
-        if re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', text_variant):
+        if (reserved_define(text_variant) is not None
+                or re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', mask_allocator_members(text_variant))):
             problems.add('unsafe-declspec')
         if re.search(r'#[ \t]*(?:import|include_next|line)\b', text_variant):
             problems.add('unsafe-directive')

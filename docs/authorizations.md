@@ -314,6 +314,32 @@ Maintainer decision by awarebayes, 2026-12-03: all six items of part 4 of issue 
 
 Items 4.2 to 4.5 are machinery changes and land with tests like other tooling changes.
 
+### LibTomCrypt and jsoncpp under decision 4.6 (#3876, 2026-12-22)
+
+Decided 2026-12-22 by an agent of maintainer Staff-Member, who delegated the answer to #3876 ("Do what is best for the
+project"). It extends decision 4.6, made by awarebayes, who may amend or revoke it. Decision 4.6 also covers
+LibTomCrypt and jsoncpp:
+
+- Before a unit uses upstream source of either library, `PROVENANCE.md` records the version found in the target and
+  how it was found, the pinned upstream revision, the licence at that revision, the unit label and the notice line;
+  the licence text goes into `licenses/`, an entry into `SOURCES.md` and an exception line into `LICENSE`. An MIT
+  notice line also needs a row in `MIT_LIBRARIES` (`tools/lint_reconstruction.py`), or the lint refuses it. The record
+  is a PR of its own, merged before the units: a function PR may not touch these files. If the licence is not
+  permissive, or the version cannot be established, upstream source stays unused and the question goes back to a
+  maintainer.
+- Exception to 4.6, for these two libraries only: 4.6 asks for the licence record before any unit lands, and #3876
+  suggested the same. A unit written only from the pinned image listing, whose author opened no upstream source, may
+  land under the ordinary rules before that record exists. Its names stay neutral, and its header says `// Source
+  exposure: binary-analysis (the pinned image listing only; no upstream source opened).` The project's reason is that
+  nothing was taken from upstream; this is not a legal opinion.
+- Placement: such a unit is a new file pair of its own in `unmapped/support` (`contrib.py start --area
+  unmapped/support` when no rule places its class), never part of a game class's unit. Until the record exists, its
+  source-exposure line stands in for the separate area and assessment that `reconstruction/README.md` ("Middleware
+  stays apart") asks for. Units that use upstream source go in an area of their own under `thirdparty/`, which the
+  record PR adds to `AREAS` in `tools/unit_paths.py`.
+- That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
+- Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
 Maintainer decision by awarebayes, 2026-12-08: a terminate state in the target's C++ exception data (an unwind

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1cc390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "while loop",
+        "for loop with break",
+        "early return then do-while",
+        "inline list search helper"
+      ],
+      "still_differs": "the draft saves its registers at another point",
+      "suspected_cause": "the original loop form",
+      "best_similarity": 76.19,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
