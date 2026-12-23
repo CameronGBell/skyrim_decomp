@@ -141,6 +141,111 @@ class LintTests(unittest.TestCase):
             with self.subTest(needle):
                 self.assert_problem(needle.strip(), source=body.replace('{}', snippet))
 
+    def refusals(self, text):
+        """What the lint and the contributor screen say about the word `allocate` in `text`."""
+        from contrib_screen import screen
+        found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+        return (any('__declspec' in p for p in found), 'unsafe-declspec' in screen(text.encode(), 'reconstruction/misc/A.h'))
+
+    def test_an_allocators_member_is_accepted_by_both_tools(self):
+        for text in (
+            'template <class T> struct A {\n    T* allocate(std::size_t a_count);\n};\n',
+            'template <class T> struct A {\n    [[nodiscard]] T* allocate(const size_type a_count) { return Get(a_count); }\n};\n',
+            'T *allocate(size_t);\n',
+            'T* allocate(std::size_t a_count, const void* a_hint);\n',
+            'template <class T>\nT* A<T>::allocate(std::size_t a_count)\n{\n    return nullptr;\n}\n',
+            'template Item* std::allocator<Item>::allocate(const std::size_t);\n',
+            '// A, allocate, deallocate: GUESS(low)\n',
+            '// CI hash: 0x1000 ?allocate@?$A@H@@QEAAPEAH_K@Z\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
+    def test_every_other_use_of_the_word_stays_refused_by_both_tools(self):
+        for text in (
+            '__declspec(allocate("seg")) int a;\n',
+            '__declspec(align(16) allocate("seg")) int a;\n',
+            '__declspec(allo\\\ncate("seg")) int a;\n',
+            '__declspec/**/(allocate("seg")) int a;\n',
+            '__declspec(\n// x */ "\nallocate("seg")) int a;\n',
+            '#define ID(x) x\nID(__declspec)(allocate("seg")) int a;\n',
+            '#define ID(x) x\nID(__declspec)(allocate(SEGMENT)) int a;\n',
+            'ID(__declspec)(\nallocate(size_t)) int a;\n',
+            '#define WORD allocate\n',
+            '#define MEMBER T* allocate(std::size_t n)\n',
+            '#define MEMBER \\\n T* allocate(std::size_t n)\n',
+            '/* x\n// */ __declspec(allocate("seg")) int a;\n',
+            '// )"; ID(DECL)(allocate(SEGMENT)) int a;\n',  # would end a raw string; those are refused outright too
+            # MSVC skips the `*` in the list, so each of these compiles as allocate("seg") once the type is a macro.
+            '#define ID(x) x\n#define size_t "seg"\nID(__declspec)( // ; *\nallocate(size_t)) int a;\n',
+            '#define size_t "seg"\n__declspec(* allocate(size_t)) int a;\n',
+            '#define size_type "seg"\n__declspec(::allocate(size_type)) int a;\n',
+            '#define std "seg"\n_declspec(* allocate(std::size_t)) int a;\n',
+            '#define const "seg"\n__declspec(* allocate(const size_t)) int a;\n',
+            '#define size_t "seg"\n#define ID(y) y\n#define noalias ID(selectany\n__declspec(noalias)\n*allocate(size_t)) int a;\n',
+            '// /*\n#define thread /*\n*/ *allocate(size_t)\n#define size_t "seg"\n__declspec(thread) int a;\n',
+            # The macro alone, as a header another file includes would hold it, in every spelling of the directive.
+            '#define size_t "seg"\n',
+            '#define /*\n*/ size_t "seg"\n',
+            '#define /* a */ /*\n\n*/ size_type "seg"\n',
+            '/**/ # /**/ define std "seg"\n',
+            '// /*\n#define size_t "seg"\n',
+            '#def\\\nine size_t "seg"\n',
+            '#define F(size_t) /*\n*/ G(size_t)\n',
+            '#define W /*\n*/ *allocate(size_t)\n',
+            # Text that leads a scan with comment state astray.
+            '// # /*\n#define /*/\n*/ size_t "seg"\n_declspec(* allocate(size_t)) int a;\n',
+            '/* # /*/ #define /*/\n*/ size_t "seg"\n',
+            'const char* s = "#/*";\n#define /*/\n*/ size_t "seg"\n',
+            '/**/#/*\n*/ define size_t "seg"\n',
+            '/*\n// */ #define size_t "seg"\n',
+            'int allocate(std::size_t n);\n',
+            'T* allocate(SEGMENT);\n',
+            'T* allocate("seg");\n',
+            'int a; // allocate\n',
+            '// T* allocate __declspec\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (True, True))
+
+    def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
+        from contrib_screen import screen
+        name = 'reconstruction/misc/Widget.h'
+        path = self.root / name
+        for tail in (b'#define\r\\\nsize_t "seg"\n', b'#define\\\0\nsize_t "seg"\n', b'int a;\rint b;\n',
+                     b'// x\r\r\n', b'int a;\f\n'):
+            with self.subTest(tail):
+                path.write_bytes(HEADER.encode() + tail)
+                self.assertTrue(any('control character' in p for p in self.problems()))
+                self.assertIn('control-character', screen(path.read_bytes(), name))
+        # Also in a header the change only includes.
+        self.assertIn('control-character', screen(b'int a;\r', name, changed=False))
+        path.write_bytes((HEADER + '\tint a;\n').replace('\n', '\r\n').encode())
+        self.assertFalse(any('control character' in p for p in self.problems()))
+        self.assertNotIn('control-character', screen(path.read_bytes(), name))
+
+    def test_a_type_macro_in_the_units_header_is_refused(self):
+        self.assert_problem('the word define followed by', header=HEADER + '#define size_t "seg"\n',
+                            source=SOURCE + '_declspec(* allocate(size_t)) int a;\n')
+
+    def test_ordinary_defines_and_declspecs_stay_accepted(self):
+        for text in ('#define WIDGET_COUNT 4\n', '#define MY_size_t 4\n', '#pragma once\nstd::size_t n;\n',
+                     '// item #3 holds a const std::size_t\n#include <map>\n', '#define WIDGET_COUNT 4  // four\n',
+                     '// the headers define std::size_t\n', '#if defined(WIDGET)  // const\n#endif\n',
+                     '__declspec(dllimport) const int a;\nT* allocate(std::size_t n);\n'):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
+    def test_the_other_codegen_words_have_no_exception(self):
+        for word in ('naked', 'code_seg', 'safebuffers'):
+            for text in (f'T* {word}(std::size_t n);\n', f'// {word}: GUESS(low)\n'):
+                with self.subTest(text):
+                    self.assertEqual(self.refusals(text), (True, True))
+
+    def test_masking_keeps_every_position(self):
+        text = '// allocate\nT* allocate(std::size_t n);\n'
+        self.assertEqual([len(x) for x in lint.mask_allocator_members(text).split('\n')], [len(x) for x in text.split('\n')])
+
     def test_digit_separator_free_literals_pass(self):
         self.write(source=SOURCE.replace('return value;', "return value + 1000 + u8'a' + L'b' + '1';"))
         self.assertEqual(self.problems(), [])
@@ -589,6 +694,29 @@ class CompactHeaderTests(LintTests):
             self.copy_licence(path)
             problems = self.compact(self.library_header(repo, names=self.NG))
             self.assertTrue(any('NG declarations need the line' in p for p in problems), repo)
+
+    def test_libpng_code_needs_its_own_line_and_never_cc0(self):
+        line, path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
+        label = 'COMMUNITY(pnggroup/libpng@413ed282, Libpng)'
+
+        def header(notice, label=label):
+            return HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {notice}\n// Widget, Get, value: {label}')
+
+        self.assertTrue(any(f'{path} is missing' in p for p in self.compact(header(line))))
+        self.copy_licence(path)
+        self.assertEqual(self.compact(header(line)), [])
+        for notice in (lint.SPDX_CC0, 'Libpng licence', lint.SPDX_MIT):
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header(notice))), notice)
+        self.assertTrue(any('keeps that licence' in p for p in self.compact(header(f'{line}\n// {lint.SPDX_CC0}'))))
+        self.assertTrue(any(f'write the library notice as "// {line}"' in p
+                            for p in self.compact(header(line.replace('1996, 1997 ', '')))))
+        self.assertTrue(any('is licensed "Libpng"' in p for p in self.compact(header(line, label.replace('Libpng)', 'MIT)')))))
+        (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
+        self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
+
+    def test_the_libpng_line_is_the_one_provenance_gives(self):
+        line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
+        self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'))
 
     def test_long_header_is_refused_but_labels_and_functions_do_not_count(self):
         padding = ''.join(f'// prose line {i}\n' for i in range(lint.HEADER_LIMIT + 1))

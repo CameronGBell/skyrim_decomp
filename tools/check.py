@@ -34,6 +34,7 @@ import target_hash_store
 import symbol_map as symbol_maps
 import sparse_checkouts as sparse
 import compare_internal
+from static_helper_name import STATIC_HELPER
 import compare_runtime
 import compare_signed
 import check_include_resolve
@@ -495,7 +496,8 @@ def check_internal_admission(record):
         return
     for run in record['runs']:
         symbol = run['report']['function']['symbol']
-        require(re.fullmatch(r'\?\?__([EF]).+@@YAXXZ', symbol) is not None,
+        # The bots' own pattern: a narrower one here would refuse the record of a function already merged.
+        require(STATIC_HELPER.fullmatch(symbol) is not None,
                 'Internal acceptance requires a compiler-generated static initializer or teardown')
 
 def validate_review(fn, record, root=None):

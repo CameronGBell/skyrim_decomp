@@ -1874,6 +1874,7 @@ def wants_batching(functions, sizes):
 
 
 BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+STICKY_HEAD_RE = re.compile(r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\nBot status for head ([0-9a-f]{7,40}) ')
 STICKY_HEADER_RE = re.compile(
     r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'
     r'Bot status for head [0-9a-f]{7,40} \(this comment is updated in place on each push\)\.\s*\n\n'
@@ -3908,10 +3909,25 @@ class Bot:
                 body += activity[0]
         self.write_sticky(number, comments, body, create)
 
+    def pushed_since(self, number, head):
+        """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
+        try:
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid')
+        except (GhFailure, OSError, ValueError):
+            return False
+        return bool(live) and not live.startswith(head)
+
     def note_claim_activity(self, number, *, lapsed=False):
+        """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
+        in a new comment, or with a new edit time, it reads like a verdict on the current one."""
         comments = self.bot_comments(number)
         body = (pr_claims.ACTIVITY.sub('', comments[-1]['body']) if comments else
                 STICKY + '\n\nPR claim active. Bot results pending.')
+        old = STICKY_HEAD_RE.match(body)
+        if old and self.pushed_since(number, old[1]):
+            # Without the "Bot status for head" line, which contrib_feedback.py reads as a result for that head.
+            body = (f'{STICKY}\n\nPR claim active. Bot results for the latest version of this PR are pending. The last '
+                    f'status was about an earlier version ({old[1][:8]}).')
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
@@ -9324,10 +9340,13 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
             skipped.append(number)
             continue
-        selected.append({**pr, **live})
+        selected.append({**pr, **live, 'saved_error': blocked})
         seen.add(number)
         recent += eligible
     return selected
+
+
+REPLAY_MIN_PRS = 3  # a sampled replay that stops early must have tested the candidate on at least this many PRs
 
 
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
@@ -9339,7 +9358,15 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
+
+    A sampled replay runs the heads with a saved bot error first. Once half of the deploy's time limit is gone it
+    starts no further PR if the candidate did real work on REPLAY_MIN_PRS, or if one already failed; saved-error heads
+    still run until three quarters.
+    The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open could never
+    take an update.
     """
+    began = time.monotonic()
+    budget = pr_bot_deploy.dry_run_timeout_from_env() / 2 if sample_limit is not None else None
     bot.replay_ran_nothing = False
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
@@ -9359,13 +9386,26 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
-    for pr in outside_first(prs, bot.maintainers):
+    tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
+    for done, pr in enumerate(ordered):
+        spent = time.monotonic() - began
+        if budget is not None and spent >= budget and (failures or tested >= REPLAY_MIN_PRS and (
+                not pr.get('saved_error') or spent >= 1.5 * budget)):
+            left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
+            print(f'{stamp()} dry run: {spent / 60:.0f} min gone; stopping after {done} of {len(prs)} PR(s), '
+                  f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
+            break
         try:
             result = bot.process(pr)
+            # A settled head returns its saved state, and a conflicting one stops before the first real step.
+            tested += not (isinstance(result, dict) and (result.get('done') or result.get('blocked') == 'conflict'))
             verdict = 'ok' if not isinstance(result, dict) or not result.get('blocked') else f'ok, blocked {result["blocked"]}'
         except WouldSpend as exc:
+            tested += 1
             verdict = f'ok, stopped before spending on: {exc}'
         except Rejected as exc:
+            tested += 1
             verdict = f'ok, rejected: {exc}'
         except (HeadMoved, Waiting) as exc:
             skipped += 1

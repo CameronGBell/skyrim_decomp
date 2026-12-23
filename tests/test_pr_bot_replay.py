@@ -2220,6 +2220,66 @@ class DryRunTests(Replay):
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
 
+    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=()):
+        """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""
+        bot, clock, ran = self.w.bot(dry_run=True), [0.0], []
+        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors)
+               for n in outcomes]
+
+        def sample(_bot, _directory, _limit, skipped):
+            skipped.extend(unsampled)
+            return prs
+
+        def process(pr):
+            clock[0] += minutes * 60
+            ran.append(pr['number'])
+            outcome = outcomes[pr['number']]
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        bot.process = process
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(pr_bot, 'dry_run_sample', sample), \
+                mock.patch.object(pr_bot, 'mark_owner_reconstruction', lambda *_a: None), \
+                mock.patch.object(pr_bot, 'pollable', lambda rows, *_a: rows), \
+                mock.patch.object(bot, 'gh_json', lambda *_a: prs), \
+                mock.patch.object(pr_bot.time, 'monotonic', lambda: clock[0]), \
+                mock.patch.dict('os.environ', {'SR_BOT_DRY_RUN_TIMEOUT': '3600'}), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            failures = pr_bot.dry_run_open_prs(bot, sample_limit=sample_limit)
+        return failures, ran, out.getvalue()
+
+    def test_a_slow_replay_stops_at_half_its_time_and_passes(self):
+        spend, moved = pr_bot.WouldSpend('review'), pr_bot.HeadMoved('head changed')
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 8)
+        self.assertEqual((failures, ran), (0, [1, 2, 3, 4]))
+        self.assertIn('stopping after 4 of 10 PR(s), 4 tested, 0 failed, 0 with a saved bot error left out', out)
+        # Fast enough: every PR is run.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 11)}, 2)[1], list(range(1, 11)))
+        # Three PRs must have run; a skipped one says nothing.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2, 3])
+        failures, ran, _ = self.timed_replay({1: moved, 2: spend, 3: moved, 4: spend, 5: spend, 6: spend}, 20)
+        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5]))
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, unsampled=(8, 9))[1], [1, 2, 3])
+        # A settled or conflicting PR runs next to nothing of the candidate; a rejected or blocked one does.
+        outcomes = {1: dict(done=True, blocked='stale'), 2: dict(blocked='conflict'), 3: dict(blocked='stale'),
+                    4: pr_bot.Rejected('rule'), 5: None, 6: spend}
+        self.assertEqual(self.timed_replay(outcomes, 20)[1], [1, 2, 3, 4, 5])
+        # A failure is never cut short into a pass, and is reported before the deploy's limit drops it.
+        failures, ran, _ = self.timed_replay({1: spend, 2: AttributeError('broken'), 3: spend, 4: spend, 5: spend}, 20)
+        self.assertEqual((failures, ran), (1, [1, 2]))
+        # Heads on which a bot failed before come first, and run past the half.
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 20, errors=(4, 6))
+        self.assertEqual((failures, ran), (0, [4, 6, 1]))
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 11, errors=(4, 6, 8, 9))
+        self.assertEqual((failures, ran), (0, [4, 6, 8, 9]))
+        # Many of them must not bring the timeout back.
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 13)}, 7, errors=range(1, 13))
+        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5, 6, 7]))
+        self.assertIn('5 with a saved bot error left out', out)
+        # A full dry run by hand has no limit.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
+
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
         real = self.w.bot(dry_run=True)
 
@@ -2244,6 +2304,11 @@ class DryRunTests(Replay):
             prs = pr_bot.dry_run_sample(Bot(gh_error(real, TRANSIENT_GH_STDERR['server'])), Path(tmp), 5, skipped)
         self.assertEqual([pr['number'] for pr in prs], [11])
         self.assertEqual(skipped, [10])
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual([pr['saved_error'] for pr in prs], [False])
+            (Path(tmp) / f'pr11-{"b" * 12}.json').write_text(json.dumps(dict(blocked='bot-error')))
+            prs = pr_bot.dry_run_sample(Bot(gh_error(real, TRANSIENT_GH_STDERR['server'])), Path(tmp), 5, [])
+        self.assertEqual([pr['saved_error'] for pr in prs], [True])
         self.assertIn('dry run sample pr 10: skipped (transient GhFailure', out.getvalue())
         for name, (_, stderr) in PERMANENT_GH_STDERR.items():
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:

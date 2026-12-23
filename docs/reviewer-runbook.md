@@ -114,8 +114,9 @@ blocks; list what you find as `naming_findings` and still approve.
      signals a wrong binding or a wrong class.
    - exception: a compiler-generated static initialiser or teardown (`??__E`/`??__F...@@YAXXZ`, static in the object) is an
      admitted unit and has no body to read (`docs/verification.md`, tier 1). Check that its `// CI hash:` line names the helper of
-     the row's kind (the hash cannot tell an initialiser from a teardown of equal size) and that the namespace-scope global is a
-     real one: a type, constructor and destructor the code uses, not a stand-in made only to produce the helper.
+     the row's kind (the hash cannot tell an initialiser from a teardown of equal size) and that the static is a
+     real one: a type, constructor and destructor the code uses, not a stand-in made only to produce the helper. A static
+     inside a function (`??__F<static>@?...@YAXXZ`, teardown only) must sit in its real function, not in one made up for it.
 2. **Provenance.** No code from unlicensed projects other than the FNV decompilation
    `momusdigital/fnv_decomp@2b07cb3e` or `momusdigital/f3_decomp@f5bac1b5` (allowed by maintainer decision), no leaked or proprietary
    material. The source header states provenance and source exposure, and what it says about

@@ -32,6 +32,7 @@ from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
 import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -465,10 +466,6 @@ def requests(tree, changed, known, work=None):
         else:
             result += [dict(unit=unit, **r) for r in entries.values()]
     return result
-
-
-# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
 
 
 def static_helper(obj, symbol):

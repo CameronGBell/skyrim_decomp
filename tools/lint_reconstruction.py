@@ -19,7 +19,11 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere;
+  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
+  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
+  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
+  control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
   intrinsics (`INTRINSICS`) only with a `//` comment of three or more words on the same or
   previous line;
@@ -105,6 +109,21 @@ FREE_FUNCTION_TOKENS = re.compile(
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
+# The member every standard allocator must have, `T* allocate(std::size_t a_count)`, declared, defined or
+# explicitly instantiated. In a `__declspec` list MSVC skips tokens it does not know, so a `*` before the word
+# proves nothing there; what does is that only the segment name may follow `allocate(`. A type is a syntax
+# error (C2059, checked with 19.00, 19.16 and 19.29), whatever comes after it, as long as the type is no macro:
+# RESERVED_IN_DEFINE sees to that in every file.
+ALLOCATOR_MEMBER = re.compile(r'(?:\*[ \t]*|::)(?P<word>allocate)[ \t]*\([ \t]*(?:const[ \t]+)?'
+                              r'(?:(?:std::)?size_t|size_type)(?![A-Za-z0-9_])')
+RESERVED_IN_DEFINE = re.compile(r'(?<![A-Za-z0-9_])(?:size_t|size_type|std|const|allocate)(?![A-Za-z0-9_])')
+# Characters on which the compiler and `logical_lines` disagree about lines: MSVC reads a CR without a LF as a
+# blank and splices after a backslash and a NUL, so either could hide a directive from a line-based rule.
+STRAY_CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]|\r(?!\n)')
+DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
+# A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
+# comment or a string around it: nothing on such a line is code.
+COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
 ASM = r'__asm__|__asm|_asm|asm'
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
@@ -235,13 +254,42 @@ def literal_value(item):
     return None
 
 
+def mask_allocator_members(text):
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
+    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    also refuse what `reserved_define` finds, which is what makes this safe."""
+    masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
+    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+
+
+def reserved_define(text):
+    """Position of the first line where `define` is followed by a RESERVED_IN_DEFINE word or a `/*`, or None.
+    The keyword of a real `#define` stands on one logical line, and without a `/*` after it so does the whole
+    directive. No comment or string state is kept, since any such state can be led astray; only whole-line
+    `//` comments (COMMENT_LINE) are passed over, so other prose with these words is refused as well."""
+    start = 0
+    for line in text.split('\n'):
+        word = DEFINE_WORD.search(line)
+        if word and not COMMENT_LINE.fullmatch(line):
+            rest = line[word.end():]
+            if '/*' in rest or RESERVED_IN_DEFINE.search(rest):
+                return start + word.start()
+        start += len(line) + 1
+    return None
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
+    masked = mask_allocator_members(text)  # same length, so positions hold; every rule below reads `text`
     for pattern, what in BANNED:
-        hit = pattern.search(text)
+        hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = reserved_define(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
+                        'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
     for pos, args in declspec_arguments(text):
         if re.search(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])', args):
             problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
@@ -450,6 +498,7 @@ COMMUNITY_LICENCES = {
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
     'nothings/stb': 'MIT',
+    'pnggroup/libpng': 'Libpng',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -537,6 +586,17 @@ MIT_LIBRARIES = {
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
     )
 }
+# The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
+LIBPNG_TEXT = 'licenses/libpng-1.2.18.txt'
+LIBPNG_COPYRIGHT = ('Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, '
+                    '(c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.')
+OTHER_LIBRARIES = {
+    'pnggroup/libpng': (f'SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; {LIBPNG_COPYRIGHT}; '
+                        f'full text: {LIBPNG_TEXT})', LIBPNG_TEXT, LIBPNG_COPYRIGHT),
+}
+# SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
+OTHER_TEXT_SHA256 = {LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6'}
+LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
 # Header lines that carry per-unit information and do not count against the header budget.
@@ -547,8 +607,8 @@ FULL_LICENCE = re.compile(r'Permission is hereby granted|THE SOFTWARE IS PROVIDE
 
 
 def cited_licence_texts(header):
-    """{(licence text, copyright line)} that the exact one-line MIT notices in `header` point at."""
-    known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *MIT_LIBRARIES.values()]
+    """{(licence text, copyright line)} that the exact one-line notices in `header` point at."""
+    known = [(SPDX_MIT, LICENCE_TEXT, NG_COPYRIGHT), *LIBRARY_NOTICES.values()]
     return {(path, copyright_line) for line, path, copyright_line in known if line in header}
 
 
@@ -563,35 +623,39 @@ def lacks_ng_notice(header):
 
 
 def expected_mit_line(line):
-    """The exact MIT line a misspelt `line` most likely means: the library it names, else NG."""
-    for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items():
+    """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
+    for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
         if repo.split('/')[1].casefold() in line.casefold():
             return exact
     return SPDX_MIT
 
 
-def mit_library_problems(name, text, header):
-    """A file that cites a library in MIT_LIBRARIES needs that library's line: a `COMMUNITY(<repo>@<rev>, MIT)`
+def library_notice_problems(name, text, header):
+    """A file that cites a library in LIBRARY_NOTICES needs that library's line: a `COMMUNITY(<repo>@<rev>, ...)`
     label anywhere, or `<repo>@<rev>` in the header, such as an `Adapted bodies:` line."""
     cited = {m.group(1).casefold() for m in COMMUNITY_LABEL.finditer(text)}
     lines = {line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)}
     return [f'{name}: code adapted from {repo} needs the line "// {exact}"'
-            for repo, (exact, _path, _copyright) in MIT_LIBRARIES.items()
+            for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items()
             if (repo.casefold() in cited or f'{repo}@'.casefold() in header.casefold()) and exact not in lines]
 
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
-    MIT_LIBRARIES; a CC0 line is exact and does not share a unit with an MIT or GPL line (those units
-    keep their own licence)."""
+    MIT_LIBRARIES, and a `Libpng` line is the exact libpng notice; a CC0 line is exact and does not
+    share a unit with another licence's line (those units keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
+    for exact, _path, _copyright in OTHER_LIBRARIES.values():
+        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
+        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
+                     if line.casefold().startswith(word.casefold()) and line != exact]
     if any('CC0' in line and line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
-        problems.append(f'{name}: a unit with an MIT or GPL notice keeps that licence; drop "// {SPDX_CC0}"')
+        problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')
     elif SPDX_CC0 in lines and GPL_LICENCE_LINE.search(header):
         # A GPL unit may state its licence in a prose line instead of an SPDX line; the dedication
         # would contradict it and the Reviewer rejects every function of the unit for it.
@@ -600,11 +664,15 @@ def spdx_problems(name, header):
 
 
 def licence_text_problems(root, licence_text=LICENCE_TEXT, copyright_line=NG_COPYRIGHT):
-    """The one full copy of the MIT licence that a one-line notice points at is present and complete."""
+    """The one full copy of the licence that a one-line notice points at is present and complete."""
     path = Path(root) / licence_text
     if not path.is_file():
         return [f'{licence_text} is missing; the one-line notice in unit headers points at it']
     joined = normalised(path.read_text(encoding='utf-8'))
+    if licence_text in OTHER_TEXT_SHA256:
+        if hashlib.sha256(joined.encode()).hexdigest() != OTHER_TEXT_SHA256[licence_text]:
+            return [f'{licence_text} is not the complete upstream licence text']
+        return []
     if joined.endswith(MIT_BODY_END.rstrip('.')):
         joined += '.'  # Microsoft's LICENSE files leave out the final full stop; the copies stay verbatim.
     start, end = joined.find(MIT_BODY_START), joined.find(MIT_BODY_END)
@@ -822,6 +890,10 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
         return [f'{name}: not UTF-8']
+    stray = STRAY_CONTROL.search(text)
+    if stray:
+        problems.append(f'{name}:{line_of(text, stray.start())}: control character U+{ord(stray.group()):04X} is not '
+                        'allowed (a carriage return only right before a line feed)')
     try:
         targets = quoted_includes(blob, name)
     except ValueError as exc:
@@ -855,7 +927,7 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     problems += licence_problems(name, spliced, header)
     problems += notice_problems(name, text)
     problems += spdx_problems(name, header)
-    problems += mit_library_problems(name, spliced, header)
+    problems += library_notice_problems(name, spliced, header)
     if spdx_files is not None:
         spdx_files.update(cited_licence_texts(header))
     if compact:

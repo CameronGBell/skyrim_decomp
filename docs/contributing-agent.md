@@ -100,6 +100,7 @@ Static initialisers and teardowns (`./sr sheet <rva>` shows a `static-initialize
 source, a namespace-scope static global of its real type, and name the compiler-made helper in a
 `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line (`??__E` for an initialiser). `compare`, the bot and the CI hash job compare
 the helper on its own through the internal comparator; do not hand-write the helper or add a global only to produce it.
+The teardown of a static inside a function is named differently: see [the contributor card](contributor-card.md).
 An initialiser and a teardown of equal size can hash alike, so the line must name the one of the row's kind.
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections. Optional

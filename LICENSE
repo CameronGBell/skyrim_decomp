@@ -12,6 +12,8 @@ Exceptions, because they are third-party:
   GPL notice) stay GPL-3.0; units with a CommonLibSSE-NG SPDX line keep its MIT notice.
 - Units labelled SIBLING(fo4-private@1b765c70, author-permission) are used with the author's
   permission and are not dedicated under CC0.
+- Units with a libpng SPDX line hold code altered from libpng and stay under the libpng licence
+  (licenses/libpng-1.2.18.txt).
 
 Not covered: game assets, executables, trademarks and other third-party material. Nothing here
 grants rights in Skyrim or Bethesda's IP.

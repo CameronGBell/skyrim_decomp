@@ -34,6 +34,7 @@ Use the first source that passes its check (section 2). Labels are the `Labels: 
 | Havok game-side code built into the executable | our own names, `SIBLING(...)` from the siblings' own Havok-folder reconstructions | our own source; never Havok SDK source | in scope (`docs/authorizations.md`: "havok is fine"); built with the `msvc-19.00.23918-*` recipes | n/a |
 | Scaleform, Bethesda.net client, plain C runtime functions (`memcpy`, CRT startup and so on), import thunks | n/a | n/a | out of scope: do not draft, do not count | n/a |
 | zlib 1.2.7, libpng 1.2.18 | upstream names | upstream source | in scope since decision 4.6 (`docs/authorizations.md`); licence recorded in `PROVENANCE.md` before a unit lands | upstream licence notice |
+| LibTomCrypt, jsoncpp | upstream names once the version is recorded, else neutral names | the pinned image listing; upstream source only once version and licence are recorded | in scope since the #3876 decision (`docs/authorizations.md`), which lets listing-only units land before the licence record | neutral names: `GUESS`; upstream names or source: the `COMMUNITY(...)` label and notice line from the record |
 
 **Standard-library instances.** A unit for a `std::` instance includes the compiler's own standard header and instantiates the template explicitly (`template class std::vector<T>;` or a function that forces the member). It copies no library text. Its leading comment says "Template from the compiler's standard headers; the source is our own instantiation." and labels the instantiation names `OBSERVED` (the existing `Labels: v2` form; no new label word, so `lint_reconstruction`, `check.py`, `mapping_check` and the progress derivation need no change). The counted function is one of the game's functions with a verified byte match, like any other; progress totals stay derived from `data/progress.json`, and the `std` estimate in `data/scope.json` is not edited to follow matches.
 
@@ -159,7 +160,8 @@ no model effort; none of them shortens the large functions, where only technique
   together, under 0.5% of bytes (estimated from functions that reference their message strings).
   The Rich header has only 6 C objects from the pinned compiler build and 41 from other builds
   (`findings/compiler-candidates.md`), so they were very probably not built by the pinned recipe.
-  Matching them needs another toolset and recipe for half a percent of the bytes. Park it.
+  Matching them needs another toolset and recipe for half a percent of the bytes. This survey said to park it; decision 4.6
+  (`docs/authorizations.md`) has since brought both into scope.
 - **Comparator as an oracle for signature or layout variants.** C1 to C5 answer the same questions
   without a compile; a variant sweep costs Boat time and invites byte-forcing.
 - **Mining inlined bodies to recover helpers.** No cheap detector; technique 4 finds the same
@@ -234,4 +236,5 @@ no model effort; none of them shortens the large functions, where only technique
 4. **alandtse/CommonLibSSE-NG and the VR address library names.** They add 205 id names and 2,104
    names of unrecorded origin (survey). Recommendation: decline both for now; the checks in
    section 2 make po3 sufficient.
-5. **A second toolset for library code** (zlib, libpng): recommendation is to leave it out of scope.
+5. **A second toolset for library code** (zlib, libpng): the recommendation was to leave it out of scope.
+   Answered: in scope since decision 4.6 (`docs/authorizations.md`).

@@ -1,0 +1,46 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
+// Ownera16c30, Ownera16c30::ClearAlias, Ownera16c30::ClearAliasAction, Ownera16c30::WriteLog, Hosta16c30, Aliasa16c30, Targeta16c30, kText199a868, kSeverity, Ownera16c30::IsOptional, Ownera16c30::kOptionalBit, unk00, owner, unk18, flags: GUESS(low) STANDIN; partial views, only what the code uses is declared
+// a_alias, a_flags, a_host, a_owner, a_severity, a_stackId, a_text: GUESS(low) STANDIN; placeholder names
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+struct Hosta16c30;
+struct Targeta16c30;
+
+// The script alias; only its owner pointer and flag word are read.
+struct Aliasa16c30
+{
+    std::uint64_t unk00[2];  // 00
+    Targeta16c30* owner;     // 10
+    std::uint32_t unk18;     // 18
+    std::uint32_t flags;     // 1C
+};
+static_assert(offsetof(Aliasa16c30, owner) == 0x10, "owner offset");
+static_assert(offsetof(Aliasa16c30, flags) == 0x1C, "flags offset");
+
+extern const char kText199a868[];  // not yet defined in this repository
+
+// guess: placeholder for the script native that clears an alias.
+class Ownera16c30
+{
+public:
+    // Clears the alias through its owner when it has one and the alias is optional; otherwise writes an error
+    // text to the script log (an alias without an owner is left alone).
+    static void ClearAlias(Hosta16c30* a_host, std::uint32_t a_stackId, Aliasa16c30* a_alias);
+
+    // Tells whether the alias flags mark the alias as optional (bit 1).
+    static bool IsOptional(std::uint32_t a_flags) { return (a_flags >> kOptionalBit) & 1; }
+
+    static constexpr std::uint32_t kOptionalBit = 1;
+
+    // Not reconstructed here (0x3d5280): clears the alias on its owner.
+    static void ClearAliasAction(Targeta16c30* a_owner, Aliasa16c30* a_alias);
+
+    // Not reconstructed here (0x9cf840): writes a script log line for the alias.
+    static void WriteLog(Aliasa16c30* a_alias, const char* a_text, Hosta16c30* a_host, std::uint32_t a_stackId,
+                         std::uint32_t a_severity);
+};

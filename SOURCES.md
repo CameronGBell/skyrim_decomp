@@ -77,6 +77,10 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   (labels `COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)`). No licence file; used
   with the author's permission as reported by the maintainer (`docs/authorizations.md`). Nothing
   is vendored; only names are used.
+- [pnggroup/libpng](https://github.com/pnggroup/libpng), pinned at
+  `413ed2824658e4ee850fb2543973b3c221f7f006` (tag `v1.2.18`): upstream source of the libpng code in the
+  target. libpng licence, verified from `LICENSE` and `png.h` at that revision
+  (`licenses/libpng-1.2.18.txt`); details in `PROVENANCE.md`. Nothing is imported yet.
 - [Mudcrab](https://github.com/Mudcrab-Team/mudcrab): independent Rust engine implementation;
   contextual link only. No source or research material has been transferred between repos.
 
