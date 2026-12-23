@@ -112,7 +112,10 @@ approved revision.
 
 One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
-and to the replays the running bot makes.
+and to the replays the running bot makes. The heads with a saved bot error run first.
+Once half of the limit is gone, the replay starts no further PR if none failed and the new version did real work on at
+least three PRs; it then passes. Heads with a saved bot error still run until three quarters of the limit. Skipped, conflicting and already settled PRs do not count. If a PR
+failed, it stops then and reports the failure. A replay that reaches the limit is stopped and counts as failed.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
