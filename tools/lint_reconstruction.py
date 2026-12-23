@@ -655,7 +655,7 @@ def lacks_ng_notice(header):
 def expected_mit_line(line):
     """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
     for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
-        if repo.split('/')[1].casefold() in line.casefold():
+        if re.search(rf"(?<![a-z0-9]){re.escape(repo.split('/')[1])}", line, re.IGNORECASE):
             return exact
     return SPDX_MIT
 
