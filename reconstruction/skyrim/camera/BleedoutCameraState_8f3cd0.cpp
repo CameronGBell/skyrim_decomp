@@ -3,6 +3,7 @@
 // Code origin: original; the listing and community declarations only
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8f3cd0 BleedoutCameraState::End
+// CI hash: 0x8f3cd0 ?End@BleedoutCameraState@@UEAAXXZ
 // Adapted bodies: none
 #include "BleedoutCameraState_8f3cd0.h"
 
