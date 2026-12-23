@@ -14,7 +14,7 @@
         "bit helper takes the flag byte by value; bit test variant a; bit test variant b",
         "bit test variant c; bit test variant d; bit test variant e"
       ],
-      "still_differs": "the draft is nine bytes shorter; it tests the flag bit in memory where the original loads, shifts and tests the byte",
+      "still_differs": "the draft is nine bytes shorter; the test of the flag bit is formed in another way",
       "suspected_cause": "the accessor of the flag byte",
       "best_similarity": 42.6,
       "similarity_basis": "best aligned matching bytes over the task compares",

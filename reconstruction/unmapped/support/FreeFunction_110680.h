@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function110680, TreeNode_110680, Tree_110680, NodeAllocator_110a30, their members and g_tree_369ad10: GUESS(low)
+// TreeNode_110680::color, TreeNode_110680::isNil, TreeNode_110680::value: GUESS(low); as in the node of the standard library's ordered map
 #pragma once
 
 #include <cstddef>

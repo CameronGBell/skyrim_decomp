@@ -6,13 +6,13 @@
     {
       "category": "control-flow",
       "tried": [
-        "two-axis dead zone loop with clamps; default recipe with an unsigned axis counter; single precision absolute value and a signed axis counter; fast float reci...",
-        "unsigned limit True; other axis by ref; fast float recipe; division; unsigned limit True; other axis by ref; fast float recipe; reciprocal",
-        "unsigned limit True; other axis by idx; fast float recipe; division; unsigned limit True; other axis by idx; fast float recipe; reciprocal",
-        "unsigned limit True; other axis by ref; default recipe; division; unsigned limit True; other axis by ref; default recipe; reciprocal",
-        "unsigned limit True; other axis by idx; default recipe; division; unsigned limit True; other axis by idx; default recipe; reciprocal",
-        "helper tests below; helper tests the second; helper tests second below; zero first; library maximum",
-        "library maximum, zero first; C library maximum; intrinsic maximum; intrinsic maximum, default recipe; intrinsic maximum, default recipe, reciprocal"
+        "loop over two axes with a dead zone and clamps",
+        "signed and unsigned axis counter, default recipe",
+        "single precision absolute value",
+        "fast float recipe with a one-step larger-of-zero helper",
+        "unsigned loop limit, other axis by reference or by index, dividing or multiplying by the reciprocal, both recipes",
+        "helper tests its first or its second argument first",
+        "library maximum, C library maximum and intrinsic maximum"
       ],
       "still_differs": "the step that takes the larger of two values and the use of the other axis differ",
       "suspected_cause": "the helper that limits the value on each axis",

@@ -6,13 +6,15 @@
     {
       "category": "control-flow",
       "tried": [
-        "held smart pointer, distance fade and clamps with ternaries; larger-of radius and clamp held in a local; default recipe, square root intrinsic, larger-of hel...",
-        "first child lookup testing for an empty array first, radius updated in place; empty-first child lookup with the larger-of value held once; null test on the h...",
-        "plain pointer before the holder; point difference fwd; minimum first; falloff + radius; plain pointer before the holder; point difference fwd; minimum first;...",
-        "plain pointer before the holder; point difference rev; minimum first; falloff + radius; plain pointer before the holder; point difference rev; minimum first;...",
-        "radius raised to the minimum in place; falloff + radius; radius raised to the minimum in place; radius + falloff; radius raised in place, at or below; fallof...",
-        "conditional on scaled below the minimum; falloff + radius; conditional on scaled below the minimum; radius + falloff; conditional on scaled above the minimum...",
-        "library maximum; falloff + radius; library maximum; radius + falloff; intrinsic maximum; falloff + radius; intrinsic maximum; radius + falloff"
+        "held smart pointer, distance fade and clamps written with ternaries",
+        "larger of radius and minimum by a clamp held in a local",
+        "default recipe with a square root intrinsic",
+        "first child lookup that tests for an empty array first, radius updated in place",
+        "null test on the held object instead of the plain pointer",
+        "plain pointer read before the holder; point difference in both orders, minimum or scale first, both orders of the sum",
+        "radius raised to the minimum in place, with a strict and a non-strict test",
+        "conditional on the scaled radius below or above the minimum, both orders of the sum",
+        "library maximum and intrinsic maximum, both orders of the sum"
       ],
       "still_differs": "the draft is 18 bytes longer; the step that takes the larger of two radii differs",
       "suspected_cause": "how the larger of the scaled radius and the minimum is chosen",

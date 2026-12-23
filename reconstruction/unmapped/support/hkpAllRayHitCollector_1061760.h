@@ -96,7 +96,7 @@ public:
     hkpAllRayHitCollector();                                                                       // compared: 0x6b9ee0
     ~hkpAllRayHitCollector() override;                                                             // 01, compared: 0x1061760
 
-    // Forgets every hit.
+    // Forgets every hit and sets the early-out fraction back to one.
     void reset()
     {
         hits._size = 0;
