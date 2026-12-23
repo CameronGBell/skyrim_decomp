@@ -7,7 +7,7 @@
 // Adapted bodies: AutoMemContext::AutoMemContext, from reconstruction/bscore/AutoMemContext.h (momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 #include "CharacterCollisionMessagePlayerAdapter_650c70.h"
 
-// Clears or sets the shared flag according to the message code, and always returns zero.
+// Clears the shared flag for message code 0, sets it for code 3 and leaves it alone for any other. Always returns zero.
 std::uint32_t CharacterCollisionMessagePlayerAdapter_650c70::Function650c70(const Message650c70* message)
 {
     const AutoMemContext context(kCollisionMessageContext);

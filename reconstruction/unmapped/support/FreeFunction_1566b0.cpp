@@ -9,7 +9,8 @@
 #include <cstring>
 
 // Returns the remembered entry of a type for this list, or null when another list is remembered or the type has no slot.
-// A cache of an older generation is emptied first, and its list forgotten.
+// If this list is the remembered one but the thread's generation differs from the process-wide one, the entries are
+// cleared, the list is forgotten and the generation is updated before the entry is read, so the result is then null.
 BSExtraData* Function1566b0(const ExtraDataList* owner, std::int32_t type)
 {
     BSExtraData* entry = nullptr;

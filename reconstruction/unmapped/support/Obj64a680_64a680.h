@@ -19,7 +19,8 @@ public:
     static constexpr std::int64_t  kNoRequest = -1;
     static constexpr std::uint32_t kCancelledResult = 0x33;
 
-    // If a request is outstanding, passes its number to the singleton, then calls a set callback with the cancel result and clears it.
+    // If a request is outstanding, passes its number to the singleton, resets requestID
+    // and, if callback is not empty, calls it with the cancel result and clears it.
     // Always clears the other two callbacks and resets requestID.
     void Function64a680();  // compared: 0x64a680
 

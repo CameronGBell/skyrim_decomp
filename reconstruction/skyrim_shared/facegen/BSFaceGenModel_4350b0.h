@@ -7,6 +7,7 @@
 // BSFaceGenModel::Function4350b0, BSFaceGenModel::Function4351a0, BSFaceGenModel::useLock, BSFaceGenModelMeshData::model, BSFaceGenModelMeshData::entry, BSFaceGenModelMeshData::GetEntryObject, Model4350b0, Model4350b0::unk00, Model4350b0::object130, Entry4350b0, Entry4350b0::unk00, Entry4350b0::flags, Entry4350b0::unk10, Entry4350b0::data, Entry4350b0::IsReady, EntryData4350b0, EntryData4350b0::unk00, EntryData4350b0::object58, TryLockGuard4350b0, TryLock4350b0, taken, lock, locked, a_lock, a_object, kStateMask, kStateThree, kStateFour, state, guard: GUESS(low)
 #pragma once
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -71,13 +72,13 @@ struct Entry4350b0
         constexpr std::uint32_t kStateMask = 0x70000000;
         constexpr std::uint32_t kStateThree = 0x30000000;
         constexpr std::uint32_t kStateFour = 0x40000000;
-        const std::uint32_t state = flags & kStateMask;
+        const std::uint32_t state = flags.load(std::memory_order_relaxed) & kStateMask;
         return state == kStateThree || state == kStateFour;
     }
 
     std::uint8_t unk00[0x0C];  // 00
-    // volatile: the state is changed by loading threads; the compared code reads the entry pointer again after it
-    volatile std::uint32_t flags;  // 0C
+    // Atomic because loading threads change the state.
+    std::atomic<std::uint32_t> flags;  // 0C
     std::uint8_t unk10[0x18];  // 10
     EntryData4350b0* data;     // 28
 };

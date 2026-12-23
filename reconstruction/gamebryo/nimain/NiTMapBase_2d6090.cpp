@@ -26,5 +26,5 @@ void Map2d6090::SetAt(BSPointerHandle<TESObjectREFR> a_key, std::uint8_t a_val)
     ++_size;
 }
 
-// The in-class SetAt is inline, so MSVC drops an unreferenced specialization without this request to emit it.
+// Requests the code of the specialisation, which nothing in this file calls.
 template void Map2d6090::SetAt(BSPointerHandle<TESObjectREFR> a_key, std::uint8_t a_val);

@@ -7,6 +7,6 @@
 // Adapted bodies: NiTMapBase::GetAt, from reconstruction/bssystem/NiStream_ee3980.h
 #include "NiTMapBase_52f7b0.h"
 
-// Copies the wading data stored for an actor handle and reports whether there was an entry.
+// Copies the pointer to the wading data stored for an actor handle and reports whether there was an entry.
 template bool NiTMapBase<NiTPointerAllocator<std::uintptr_t>, BSPointerHandle<Actor>, WadingWaterData*>::GetAt(
     BSPointerHandle<Actor> a_key, WadingWaterData*& a_out) const;

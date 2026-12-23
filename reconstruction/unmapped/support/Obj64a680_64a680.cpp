@@ -6,12 +6,13 @@
 // Adapted bodies: none
 #include "Obj64a680_64a680.h"
 
-// If a request is outstanding, passes its number to the singleton, then calls a set callback with the cancel result and clears it.
+// If a request is outstanding, passes its number to the singleton, resets requestID
+// and, if callback is not empty, calls it with the cancel result and clears it.
 // Always clears the other two callbacks and resets requestID.
 void Obj64a680::Function64a680()
 {
     if (requestID != kNoRequest) {
-        // The matched declaration of 0x1257f70 takes a pointer, hence both casts.
+        // ForwardLeaf1257f70.h declares Forward on its own class and with a pointer argument, hence both casts.
         reinterpret_cast<ForwardLeaf1257f70*>(gDestroyableSingleton)->Forward(reinterpret_cast<void*>(requestID));
         requestID = kNoRequest;
         if (callback) {

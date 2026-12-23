@@ -23,7 +23,8 @@ namespace bgs
     }
 }
 
-// Makes a_holder refer to a_value, taking a reference to it and giving up the one held before.
+// Makes a_holder refer to a_value, taking a reference to it and giving up the one held before; the old object is
+// deleted if that was its last reference. Does nothing when both are the same object.
 template <class T>
 inline void AssignReference62e850(BSTSmartPointer<T>& a_holder, T* a_value)
 {

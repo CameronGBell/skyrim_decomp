@@ -4,6 +4,8 @@
 // BSEffectShaderData, BSEffectShaderData::baseTexture, BSEffectShaderData::paletteTexture, BSEffectShaderData::blockOutTexture: CRASHLOGGER_PDB(59818@2026.10.24); identified by size 0x88, count at 0 and the three owned pointers at 0x10
 // Function26d4e0, BSEffectShaderData::refCount, BSEffectShaderData::unk04, BSEffectShaderData::unk28, a_property, a_data, held: GUESS(low)
 // BSEffectShaderData::IncRef, BSEffectShaderData::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
+// NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -14,6 +14,6 @@ class NiTMapBase;
 
 using Map2d6090 = NiTMapBase<NiTPointerAllocator<std::uintptr_t>, BSPointerHandle<TESObjectREFR>, std::uint8_t>;
 
-// Declared here so that the definition in the .cpp is an ordinary out-of-line member.
+// Declares the specialisation of SetAt for this map; it is defined in the .cpp.
 template <>
 void Map2d6090::SetAt(BSPointerHandle<TESObjectREFR> a_key, std::uint8_t a_val);

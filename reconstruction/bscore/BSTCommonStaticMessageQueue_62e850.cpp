@@ -11,7 +11,7 @@ template <class T, std::uint32_t N>
 bool BSTCommonStaticMessageQueue<T, N>::Function62e850(T& a_value)
 {
     const bool hasValue = size != 0;
-    if (size != 0) {
+    if (hasValue) {
         T& held = queue[head];
         AssignReference62e850(a_value, held.ptr);
         held.~T();

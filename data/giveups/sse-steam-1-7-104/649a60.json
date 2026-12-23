@@ -6,7 +6,7 @@
     {
       "category": "register-schedule",
       "tried": [
-        "copy, clear, then call the stored callback; singleton wrapper calls the method; cancel then clear three callba",
+        "copy, clear, then call the stored callback; singleton wrapper calls the method; cancel then clear three callbacks",
         "completion step moved into an inline helper taking the result and the count",
         "clear and call moved into an inline helper taking the callback",
         "early return when no callback is set; named zero count; singleton function writes the steps itself",
