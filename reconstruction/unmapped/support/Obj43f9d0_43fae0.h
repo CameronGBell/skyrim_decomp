@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Obj43f9d0, Obj43f9d0::Function43fae0: GUESS(low) STANDIN; the class of the tree object, named as in reconstruction/unmapped/support/Obj43f9d0.h
-// Obj43f9d0::unk00, Obj43f9d0::windStrength, ShadowSceneNode::unk000, a_magnitude: GUESS(low); the wind meaning follows the console command that calls this
+// Obj43f9d0::unk00, Obj43f9d0::windStrength, ShadowSceneNode::unk000, a_magnitude: GUESS(low); the wind meaning follows ShadowSceneNode::windMagnitude, which receives the same value
 // ShadowSceneNode::windMagnitude: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ShadowSceneNode, g_shadowSceneNode20d68b0: GUESS(low) STANDIN; named as in reconstruction/bsscript/TESObjectREFR_2e7970.h
 // g_float1b5bde4: GUESS(low); the upper limit, a constant the game keeps in its read-only data

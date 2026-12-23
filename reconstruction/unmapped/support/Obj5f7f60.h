@@ -1,4 +1,4 @@
-// Source exposure: mixed (names through a shared header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names through BSSmallBlockAllocator_cea540.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Obj5f7f60, Entry5f7f60, Node5f7f60, Obj5f7f60::Contains, id, item, unk08, next, head, lock, a_id: GUESS(low)
 #pragma once

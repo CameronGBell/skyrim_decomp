@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CombatPathRequestWeightedMultiGoal, CombatPathingRequestMultiGoal, CombatPath: EXE_RTTI STANDIN; reduced to what the path set-up function uses
 // CombatPathingLocationWeightedGoal: GUESS(low) STANDIN; the name the shared array units give the 0x40-byte goal
-// CombatPathRequestWeightedMultiGoal::Slot08, pathingRequest, weights, goals, fWeight, unk00, unk3C: GUESS(low)
+// CombatPathRequestWeightedMultiGoal::Slot08, pathingRequest, weights, goals, fWeight, unk00, unk3C, a_path: GUESS(low)
 #pragma once
 
 #include <cstddef>

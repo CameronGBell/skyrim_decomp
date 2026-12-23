@@ -4,7 +4,7 @@
 // Setting, data, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared as in reconstruction/bsmain/Setting_fd1250.h, with the value typed
 // SettingT, GameSettingCollection: EXE_RTTI STANDIN
 // Obj7f7530, Obj7f7530::GetWobbleOffset, unk00, unk28, a_strength, a_offset: GUESS(low)
-// g_wobbleDuration207a8e8, g_wobbleCurve207a8d0, g_wobbleAmplitude207a900, g_wobblePeriod207a918, kTwoPi: GUESS(low)
+// g_wobbleDuration207a8e8, g_wobbleCurve207a8d0, g_wobbleAmplitude207a900, g_wobblePeriod207a918, kTwoPi: GUESS(low); the arrow and wobble meaning follows the names of the four settings in the image
 #pragma once
 
 #include <cstddef>

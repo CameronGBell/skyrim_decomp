@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CombatPathRequestFlight, CombatPath, PathingRequestFly: EXE_RTTI STANDIN; reduced to what the path set-up functions use
 // CombatPath::actorHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// HoldRequest, CombatPathRequestFlight::Slot08, CombatPathRequestFlight::pathingRequest, unk14, unk10, hActor: GUESS(low)
+// HoldRequest, CombatPathRequestFlight::Slot08, CombatPathRequestFlight::pathingRequest, unk14, unk10, hActor, a_path, a_holder, a_request: GUESS(low)
 #pragma once
 
 #include <cstddef>

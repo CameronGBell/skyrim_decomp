@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "Obj5841b0.h"
 
-// Tells whether one of the names equals the given text, ignoring case.
+// Tells whether one of the names equals the given text, ignoring case. Without a text it looks for a name that
+// has no buffer.
 bool Obj5841b0::HasName(const char* a_name)
 {
     for (auto name = names.begin(); name != names.end(); ++name) {

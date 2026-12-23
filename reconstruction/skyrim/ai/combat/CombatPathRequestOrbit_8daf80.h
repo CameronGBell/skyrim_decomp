@@ -1,10 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; Fallout 4 symbol file names; CrashLogger PDB names and community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; class names after the image's type descriptors
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CombatPathRequestOrbit, PathingRequestFlyOrbit: EXE_RTTI STANDIN; reduced to what the path set-up function uses
 // fOrbitRadius: SYMBOLS(fo4-pdb); shared with reconstruction/skyrim/ai/combat/CombatPathRequestOrbit_8daf60.h
-// CombatPathRequestOrbit::Slot08, pathingRequest, fRadius, unk108: GUESS(low)
+// CombatPathRequestOrbit::Slot08, pathingRequest, fRadius, unk108, a_path: GUESS(low)
 #pragma once
 
 #include "CombatPathRequestFlight_8daef0.h"

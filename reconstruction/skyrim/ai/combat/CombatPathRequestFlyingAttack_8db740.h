@@ -1,10 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; Fallout 4 symbol file names; CrashLogger PDB names and community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; class names after the image's type descriptors
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CombatPathRequestFlyingAttack, PathingRequestFlyAction: EXE_RTTI STANDIN; reduced to what the path set-up function uses
 // hTarget: SYMBOLS(fo4-pdb); shared with reconstruction/skyrim/ai/combat/CombatPathRequestFlyingAttack_8db7e0.h
-// CombatPathRequestFlyingAttack::Slot08, pathingRequest, hAttackTarget, unk108, unk128, kFlyingAttackAction: GUESS(low)
+// CombatPathRequestFlyingAttack::Slot08, pathingRequest, hAttackTarget, unk108, unk128, kFlyingAttackAction, a_path: GUESS(low)
 #pragma once
 
 #include "CombatPathRequestFlight_8daef0.h"

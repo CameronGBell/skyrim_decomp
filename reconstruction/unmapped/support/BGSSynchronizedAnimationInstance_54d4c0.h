@@ -22,7 +22,9 @@ struct SyncRecord54d4c0
 class SyncRecordIterator54d4c0
 {
 public:
+    // Stands on a record.
     SyncRecordIterator54d4c0(SyncRecord54d4c0* a_current) : current(a_current) {}
+    // Written out, as the array iterator of bsshader/ShadowSceneNode.h does.
     ~SyncRecordIterator54d4c0() {}
 
     // The record the iterator stands on.
