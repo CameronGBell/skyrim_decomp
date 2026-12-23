@@ -76,7 +76,8 @@ A function is accepted only when ALL of these hold:
      48 MiB (`LARGE_INVENTORY_MIB` in `tools/check.py`); past 40 MiB the check prints a warning
      but still passes. The same text, content and existing metadata validation checks still apply.
    - `tools/lint_reconstruction.py` reports nothing for any file under `reconstruction/` (run
-     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays, `\x` byte strings,
+     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays (except a recorded library table,
+     `PROVENANCE.md`, "Library lookup tables"), `\x` byte strings,
      codegen-only pragmas or `__declspec`; header fields present; include style. `__forceinline`,
      `noinline`, `[[msvc::...]]` attributes and codegen intrinsics (`INTRINSICS` there) each
      carry a justification comment on the same or the previous line. A file holding a
@@ -663,7 +664,7 @@ before the run may stay stale; the selected ones, and every other entry, must va
 
 Source lint: `tools/check.py` also runs `tools/lint_reconstruction.py` on every file under
 `reconstruction/` (tracked or new; the index tree with `--staged`). It checks the mechanical part
-of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays or `\x` byte strings,
+of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays (except a recorded library table) or `\x` byte strings,
 universal character names (`\u`, `\U`) anywhere, pragma operators, codegen-only `#pragma` or
 `__declspec`; a justification comment beside `__forceinline`, `noinline`, `[[msvc::...]]` and
 codegen intrinsics; GPL (any case) named in the leading comment of a file with a GPL-licensed

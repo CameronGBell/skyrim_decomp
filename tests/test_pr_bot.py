@@ -2015,6 +2015,71 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(sum(a.endswith('confirm-0x10') or a.endswith('confirm-0x20') for a in batch[0]), 2)
         self.assertLess(self.calls.index(batch[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
 
+    def counted_build(self, run=None):
+        """The build with a progress of its own: ((built, failed), [(stage, done, total) of every write])."""
+        shown = []
+        progress = pr_bot.Progress(self.work / 's', 7, HEAD, interval=0.01, every=1,
+                                   say=lambda _line: shown.append(tuple(progress.entry[k] for k in ('stage', 'done', 'total'))))
+        self.bot.progress_by_tag['7-aaaaaaaa'] = progress
+        if run:
+            self.bot.run = run
+        return self.build(), shown
+
+    def test_the_record_build_shows_how_many_functions_are_through(self):
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, set())
+        self.assertEqual([row for row in shown if row[1] in (0, row[2])],
+                         [('record-confirm', 0, 2), ('record-confirm', 2, 2), ('record-build', 0, 2),
+                          ('record-build', 2, 2), ('finish', 0, 1)])
+        entry = dict(pr=7, stage='record-confirm', done=1, total=2, started_at=0)
+        self.assertIn('writing the result: re-checking functions (1 of 2 done), for 1 min', pr_bot.step_text(entry, 60))
+
+    def test_a_refused_record_still_counts_as_through(self):
+        self.record_ok[0x20] = False
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, {0x20})
+        self.assertIn(('record-build', 2, 2), shown)
+
+    def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
+        plain, during = self.fake_run, []
+        old = self.task / 'confirm-0x20'
+        old.mkdir()
+        (old / '.confirm-done.json').write_text('{}')
+
+        def run(argv, **kw):
+            if str(argv[1]).endswith('compare_batch.py'):
+                (self.task / 'confirm-0x10/.confirm-done.json').write_text('{}')
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                time.sleep(0.05)
+                during.append(progress.entry['done'])
+            return plain(argv, **kw)
+        _, shown = self.counted_build(run)
+        self.assertEqual(during, [1])
+        self.assertIn(('record-confirm', 2, 2), shown)
+
+    def test_workers_follow_the_attempt_host_unless_configured(self):
+        path = self.work / 'runners.json'
+        hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
+                 'far': {'max_parallel': 64}}
+        four = pr_bot.COMPARE_WORKERS
+        for config, forced, cores, expected in (
+                ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
+                ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+            path.write_text(json.dumps({**config, 'hosts': hosts}))
+            with self.subTest(config=config, forced=forced, cores=cores), \
+                    mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \
+                    mock.patch.object(pr_bot.os, 'cpu_count', return_value=cores):
+                self.assertEqual(self.bot.record_workers(range(50)), expected)
+                self.assertEqual(self.bot.record_workers(range(3)), 3)
+        with mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path.with_name('none.json'))):
+            self.assertEqual(self.bot.record_workers(range(50)), four)
+            self.bot.config['compare_workers'] = 2
+            self.assertEqual(self.bot.record_workers(range(50)), 2)
+
     def test_records_are_built_in_batches_and_only_a_missing_one_again_by_itself(self):
         self.refusals = {0x10: 1}
         out, failed = self.build()

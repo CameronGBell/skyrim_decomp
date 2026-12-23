@@ -19,7 +19,7 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
                               'random', 'istream', 'ostream', 'sstream', 'fstream',
-                              'DirectXMath.h', 'corecrt_stdio_config.h'))
+                              'DirectXMath.h', 'DirectXPackedVector.h', 'corecrt_stdio_config.h'))
 MNEMONICS = ('mov movzx movsx movaps movups movss movsd lea push pop call jmp je jne jz jnz ja jae jb jbe jg jge '
              'jl jle cmp test xor and or add sub adc sbb imul mul idiv div inc dec shl shr sar sal rol ror neg not '
              'fld fstp fild fistp fadd fmul fsub fdiv fxch xchg cmov\\w+ set\\w+ rep\\s+movs\\w ret retn').split()

@@ -20,7 +20,7 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
                               'random', 'istream', 'ostream', 'sstream', 'fstream',
                               # Windows SDK, pinned with the compiler: inline vector maths a unit may instantiate.
-                              'DirectXMath.h',
+                              'DirectXMath.h', 'DirectXPackedVector.h',
                               # Its inline __local_stdio_printf_options, without the declarations of <cstdio>.
                               'corecrt_stdio_config.h'))
 # Line-style findings: a header the change only includes may carry older lines that are not the

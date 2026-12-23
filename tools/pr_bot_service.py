@@ -106,13 +106,18 @@ def load_config(path):
                   at_root('function_table'), auto_deploy, limit, hook, extra)
 
 
+def compile_jobs(cores=None):
+    """Compiles a new local host takes at once: half the logical cores, from 2 to 8, so the machine stays usable."""
+    return max(2, min(8, (cores or os.cpu_count() or 1) // 2))
+
+
 def runners_template(platform):
     windows = platform == 'win32'
     host = dict(backend='local', host_id='local-native' if windows else 'local-wine',
                 machine='operator-workstation', loader='native' if windows else 'wine',
                 msvc=('.local/toolchains/msvc-19.16.27054' if platform.startswith('linux') else '.local/contrib/msvc'),
                 work='.local/verifier/hosts/local/work',
-                max_parallel=2)
+                max_parallel=compile_jobs())
     if not windows:
         host['wineprefix'] = '.local/verifier/hosts/local/wineprefix'
     if platform == 'darwin':

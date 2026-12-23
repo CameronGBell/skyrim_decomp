@@ -75,6 +75,22 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 | `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
 | `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
 
+### Library lookup tables
+
+Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
+that such an MIT library defines in its published source, under four conditions.
+
+1. The library is in the table above, and the file carries its `COMMUNITY` label and exact notice.
+2. The values are copied from that source, never from the image, and the label names the file and revision.
+3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
+4. It is defined once, in the header of the class that uses it, and other units include that header. A header that
+   holds only tables does not pass the lint.
+
+The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
+in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,
+file and table; do not post the values. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
+no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
+
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.
 

@@ -91,7 +91,8 @@ Never post listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics 
 skeleton's short header (below) and fill the `Code origin:` placeholder truthfully in each file,
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
-`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
+`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
+byte arrays is a recorded lookup table of an MIT library (`PROVENANCE.md`, "Library lookup tables").
 
 FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
 

@@ -165,7 +165,7 @@ def build_carried_record(root, build_id, rva, out, note):
     """
     root = Path(root)
     from digest_v2 import tu_digest
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     fn = next((f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == build_id and f['rva'] == rva), None)
     if fn is None or fn.get('status') != 'matched' or not fn.get('report'):
         raise ValueError('only an accepted function has a record to carry')

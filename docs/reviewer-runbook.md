@@ -124,6 +124,7 @@ blocks; list what you find as `naming_findings` and still approve.
    `community/sibling body similarity` line: every `similar` body must be named in the unit
    header with its upstream file, revision and licence (NG: MIT, with NG's notice kept in the file as the one-line `SPDX-License-Identifier: MIT (... Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)`, which is the whole notice the header policy asks for; do not reject because the full licence text was removed;
    DirectXMath, DirectXTex and stb: MIT, with that library's own one-line notice from `MIT_LIBRARIES` in `tools/lint_reconstruction.py`;
+   a lookup table of such a library: the four conditions of `PROVENANCE.md`, "Library lookup tables";
    powerof3: GPL-3.0; FNV: a `Sibling source:` line), and a header claim about what is not copied
    must be true. `similar` is a token-similarity measure, not a finding of adaptation: a header that
    names the resemblance and says the upstream body was not opened (the tool prints `declares it

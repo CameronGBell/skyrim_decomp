@@ -6,7 +6,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -492,6 +494,66 @@ class ReviewerFollowUpTests(LintTests):
             self.assertEqual(self.problems(), [])
         finally:
             lint.FREEFORM_LABEL_FILES = original
+
+
+class LibraryTableTests(unittest.TestCase):
+    """A list of bytes is accepted only as a recorded table of a labelled library. The table here is made up."""
+    ROWS = '{ 1, 2, 3, 4, 5, 6, 7, 8 },\n    { 8, 7, 6, 5, 4, 3, 2, 1 },'
+    LABEL = '// g_toy: COMMUNITY(someone/toylib@0123abcd, MIT)\n'
+
+    def setUp(self):
+        known = {lint.table_digest('{ %s }' % self.ROWS): ('someone/toylib', 'toy.cpp at 0123abcd, g_toy')}
+        patch = mock.patch.object(lint, 'LIBRARY_TABLES', known)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def hits(self, rows, label=LABEL, tail=''):
+        text = f'{label}namespace toy {{\nstatic const unsigned char g_toy[2][8] = {{\n    {rows}\n}};\n{tail}}}\n'
+        return sum('raw bytes' in p for p in lint.construct_problems('reconstruction/a/Toy.h', text))
+
+    def test_the_recorded_table_is_accepted_in_any_layout(self):
+        self.assertEqual(self.hits(self.ROWS), 0)
+        self.assertEqual(self.hits(self.ROWS.replace(' ', '').rstrip(',') + ' // the last row'), 0)
+
+    def test_the_library_label_is_required(self):
+        for label in ('', '// g_toy: COMMUNITY(someone/other@0123abcd, MIT)\n'):
+            self.assertEqual(self.hits(self.ROWS, label), 2)
+
+    def test_other_values_are_refused(self):
+        self.assertEqual(self.hits(self.ROWS.replace('5, 6', '6, 5')), 2)
+        self.assertEqual(self.hits(self.ROWS + ' { 1, 2, 3, 4, 5, 6, 7, 8 },'), 3)
+        self.assertEqual(self.hits(self.ROWS.split('\n')[0]), 1)
+
+    def test_a_list_beside_or_in_a_comment_of_the_table_is_refused(self):
+        extra = '{ 9, 9, 9, 9, 9, 9, 9, 9 }'
+        self.assertEqual(self.hits(self.ROWS, tail=f'static const unsigned char g_other[8] = {extra};\n'), 1)
+        self.assertEqual(self.hits(f'{self.ROWS} /* {extra} */'), 1)
+
+    def test_the_digest_ignores_comments_and_layout_only(self):
+        self.assertEqual(lint.table_digest('{ 1, /* a */ 2, // b\n }'), lint.table_digest('{1,2}'))
+        self.assertNotEqual(lint.table_digest('{ 1, 2 }'), lint.table_digest('{ 2, 1 }'))
+
+    def test_a_recorded_table_inside_another_initializer_is_refused(self):
+        text = f'{self.LABEL}Outer g_outer = {{ .rows = {{\n    {self.ROWS}\n}} }};\n'
+        self.assertEqual(lint.library_table_braces(text), set())
+
+    def test_a_hostile_file_stays_fast(self):
+        started = time.monotonic()
+        copies = 10000  # of an accepted table, beside as many other braces, with the label at the end
+        text = f'a = {{ {self.ROWS} }};\n' * copies + '{}' * copies * 5 + '\n'
+        self.assertEqual(len(lint.library_table_braces(text + self.LABEL)), 3 * copies)
+        lint.library_table_braces(self.LABEL + '={' + '/* ' * 20000 + '}')
+        lint.library_table_braces(self.LABEL + '={' * 30000)
+        lint.library_table_braces(self.LABEL + '={' * 15000 + '}' * 15000)
+        self.assertLess(time.monotonic() - started, 5)
+
+
+class LibraryTableRecordTests(unittest.TestCase):
+    def test_every_recorded_table_names_a_known_library_and_its_revision(self):
+        for digest, (repository, place) in lint.LIBRARY_TABLES.items():
+            self.assertRegex(digest, r'\A[0-9a-f]{64}\Z')
+            self.assertIn(repository, lint.MIT_LIBRARIES)
+            self.assertRegex(place, r' at [0-9a-f]{8}, \S')
 
 
 class IncludeNameTests(LintTests):

@@ -43,6 +43,11 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual('wine_bin' in raw['hosts']['local'], platform == 'darwin')
                 self.assertEqual(raw['hosts']['ci']['backend'], 'ci-hash')
 
+    def test_a_new_host_takes_compiles_by_its_core_count(self):
+        self.assertEqual([service.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 8, 8])
+        with patch.object(service.os, 'cpu_count', return_value=12):
+            self.assertEqual(service.runners_template('linux')['hosts']['local']['max_parallel'], 6)
+
     def test_configuration_rejects_invalid_limits_and_shared_auto_deploy_checkout(self):
         self.config()
         text = self.path.read_text()
