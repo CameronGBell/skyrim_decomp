@@ -181,6 +181,7 @@ namespace papyrus
     class Keyword
     {
     public:
+        static void SendStoryEvent(VM* a_vm, std::uint32_t a_stackId, BGSKeyword* a_self, BGSLocation* a_location, TESObjectREFR* a_ref1, TESObjectREFR* a_ref2, std::int32_t a_value1, std::int32_t a_value2);
         static bool SendStoryEventAndWait(VM* a_vm, std::uint32_t a_stackId, BGSKeyword* a_self, BGSLocation* a_location, TESObjectREFR* a_ref1, TESObjectREFR* a_ref2, std::int32_t a_value1, std::int32_t a_value2);
     };
 }
