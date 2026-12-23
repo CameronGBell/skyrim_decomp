@@ -11,7 +11,7 @@
 // Adapted bodies: none.
 #include "Obj1790140.h"
 
-// Three records filled on first use by the same unknown owner.
+// Three records of the same shape. What fills them, and when, is unknown.
 static Obj1790140 g_unk3204648;
 static Obj1790140 g_unk3204628;
 static Obj1790140 g_unk3204608;

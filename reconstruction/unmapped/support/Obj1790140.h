@@ -9,7 +9,7 @@
 
 #include "../../bscore/BSFixedString.h"
 
-// A three-member record: a pooled string, one 8-byte value that starts as zero, then a second pooled
+// A three-member record: a pooled string, one 8-byte value, then a second pooled
 // string. The implicit destructor releases the second string and then the first.
 class Obj1790140
 {
