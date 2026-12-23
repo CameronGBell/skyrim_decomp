@@ -1297,7 +1297,9 @@ class StepPostingTests(unittest.TestCase):
             bot.active_claim = (5, None)
             bot.mac_compare = mock.Mock(side_effect=pr_bot.Waiting('later'))  # each attempt ends at once
             bot.comments = [dict(id=1, node_id='x', login=bot.login, body=pr_bot.STICKY + '\n\nPR claim active.')]
-            pr_bot.State(bot.work / 'state', 5, HEAD).set('step_shown', True)
+            marker = pr_bot.Progress(bot.work / 'state', 5, HEAD).marker
+            marker.parent.mkdir(parents=True)
+            marker.touch()
             bot.note_step(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
             with mock.patch.object(bot, 'write_sticky', side_effect=pr_bot.GhFailure('gh failed', 'network')):
                 with self.assertRaises(pr_bot.Waiting):
@@ -1306,7 +1308,35 @@ class StepPostingTests(unittest.TestCase):
             with self.assertRaises(pr_bot.Waiting):
                 bot.process(pr)
             self.assertNotIn('pr-step', bot.comments[0]['body'])
-            self.assertIsNone(pr_bot.State(bot.work / 'state', 5, HEAD).get('step_shown'))
+            self.assertFalse(marker.exists())
+
+    def test_a_lagging_comment_read_does_not_bring_the_old_text_back_after_the_result(self):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = FakeBot(Path(tmp))
+            bot.active_claim = (5, None)
+            marker = pr_bot.Progress(bot.work / 'state', 5, HEAD).marker
+
+            def compare(units, tag):
+                bot.progress_by_tag[tag].post(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
+                self.assertTrue(marker.exists())
+                return {0x10: 'pass', 0x20: 'pass'}
+            bot.mac_compare = compare
+            fresh, old = bot.bot_comments, []
+
+            def comments(number):
+                rows = fresh(number)
+                if rows and 'pr-step' in rows[-1]['body']:
+                    old[:] = [dict(row) for row in rows]
+                elif old and rows:
+                    return old
+                return rows
+            bot.bot_comments = comments
+            bot.process(pr)
+            self.assertTrue(old)
+            self.assertIn('Bot status for head', fresh(5)[-1]['body'])
+            self.assertNotIn('pr-step', fresh(5)[-1]['body'])
+            self.assertFalse(marker.exists())
 
 
 class RecordStaleTests(unittest.TestCase):

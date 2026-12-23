@@ -282,7 +282,8 @@ class World:
         self.recorded = []
         self.wipe_maps_on_merge = False
         self.bots = []
-        self.patches = [mock.patch.object(subprocess, 'run', self.route),
+        self.patches = [mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'}),  # one login owns the bot and some PRs here
+                        mock.patch.object(subprocess, 'run', self.route),
                         mock.patch.object(pr_bot, 'run_in_group', self.run_in_group),
                         mock.patch.object(pr_bot.time, 'sleep', lambda s: None)]
         for p in self.patches:

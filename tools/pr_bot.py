@@ -2580,6 +2580,8 @@ class Progress:
         self.posts = {} if posts is None else posts
         self.began = clock()
         self.stopped = threading.Event()
+        self.said = False  # a result has replaced the status comment, and the step line with it
+        self.marker = Path(directory) / f'pr{number}-{head[:12]}.step'  # there while the PR may show a step line
         self.post_lock = threading.RLock()  # held for a whole read and write of the PR's status comment
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
@@ -4019,7 +4021,9 @@ class Bot:
             activity = pr_claims.ACTIVITY.search(previous)
             if activity:
                 body += activity[0]
-        self.write_sticky(number, comments, body, create)
+        written = self.write_sticky(number, comments, body, create)
+        if live:
+            live.said = written
 
     def pushed_since(self, number, head):
         """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
@@ -4183,6 +4187,7 @@ class Bot:
         return False
 
     def write_sticky(self, number, comments, body, create, *, keep_peer=True):
+        """Make `body` the PR's one live status comment; True when it was written, not when it was there already."""
         current = comments[-1] if comments else None
         edited = False
         if current and (current.get('login') or '').casefold() == self.login:
@@ -4200,7 +4205,7 @@ class Bot:
             edited = True
             obsolete = comments
         else:
-            return
+            return False
         if edited and not self.dry_run and self.github_env is not None:
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
@@ -4216,6 +4221,7 @@ class Bot:
                            pr_number=number, check=False)
             if out.returncode:
                 print(f'{stamp()} pr {number}: could not hide or delete an older bot sticky', file=sys.stderr, flush=True)
+        return edited
 
     def header_sizes(self, units):
         """{rva: bytes} from the `// RVA 0x..., N bytes` unit headers in the prepared tree."""
@@ -5861,11 +5867,10 @@ class Bot:
                 if live:
                     live.stop_posting()
                     live.clear()
-                    # From the head's state, not from this attempt: the line may be from one that was killed, or
-                    # whose clearing failed.
-                    shown = State(live.path.parent, pr['number'], pr['headRefOid'])
-                    if self.active_claim and shown.get('step_shown') and self.clear_step(pr['number']):
-                        shown.drop('step_shown')
+                    # The marker may be from an attempt that was killed, or whose clearing failed. After a result
+                    # the line is gone, and a comment read that lags behind would put the old text back.
+                    if self.active_claim and live.marker.exists() and (live.said or self.clear_step(pr['number'])):
+                        live.marker.unlink(missing_ok=True)
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
@@ -6028,7 +6033,10 @@ class Bot:
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
         def post(entry):
-            state.set('step_shown', True)  # first: a bot killed during the post must still find the line later
+            # First: a bot killed during the post must still find the line later. Not in the state file, which
+            # `probe_hash_run` also writes from a copy of its own.
+            progress.marker.parent.mkdir(parents=True, exist_ok=True)
+            progress.marker.touch()
             self.note_step(entry)
         live = not self.dry_run and self.active_claim
         progress = self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(
@@ -8205,6 +8213,8 @@ class Bot:
                     path.unlink()
             except (OSError, ValueError):
                 pass
+        for path in (self.work / 'state').glob(f'pr{number}-*.step'):
+            path.unlink(missing_ok=True)
         print(f'{stamp()} pr {number}: no longer open; skipped and forgotten', file=sys.stderr, flush=True)
         return dict(pr=number, head=pr['headRefOid'], blocked='closed', merge=False)
 
@@ -8553,6 +8563,13 @@ def pollable(prs, maintainers, *, include_inactive=False):
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
 
     return [pr for pr in prs if eligible(pr)]
+
+
+def own_pr(bot, pr):
+    """True for a PR opened by the account the bot runs under. The poll ignores it, so that nobody's bot accepts its
+    operator's own work; SR_BOT_OWN_PRS=1 turns this off."""
+    return (bool(bot.login) and os.environ.get('SR_BOT_OWN_PRS', '').strip() != '1'
+            and pr_claims.login(pr.get('author')) == bot.login.casefold())
 
 
 def idle_on_failure(bot, pr, state, now):
@@ -9420,6 +9437,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
                 candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
+                candidates = [pr for pr in candidates if not own_pr(bot, pr)]
                 leak_policy = bot.leak_policy
             except GhFailure as exc:
                 delay = gh.failed(exc)
