@@ -468,7 +468,8 @@ def requests(tree, changed, known, work=None):
 
 
 # The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
+# The second form is the teardown of a static inside a function: `??__F<static>@?<scope>??<function>@YAXXZ`.
+STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ|\?\?__F\w+@\?.+@YAXXZ')
 
 
 def static_helper(obj, symbol):

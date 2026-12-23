@@ -13,6 +13,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/verifier'), str(ROOT / 'tests')]
+import bind  # noqa: E402
 import compare_internal as ci  # noqa: E402
 import contrib  # noqa: E402
 import drafter_sheet  # noqa: E402
@@ -23,6 +24,9 @@ from pecoff import CoffObject  # noqa: E402
 
 HELPER = '??__F?gSynthetic@@3HA@@YAXXZ'
 LOCAL = '?SyntheticLocal@@YAXXZ'
+# the teardown of a static inside a function, and names close to that form that are not one
+LOCAL_STATIC = '??__Fitem@?1??GetSynthetic@@YAPEAHXZ@YAXXZ'
+OTHER_FORMS = ('??__Fitem@Other@YAXXZ', '??__Eitem@?1??GetSynthetic@@YAPEAHXZ@YAXXZ', '??__Fitem@?1??GetSynthetic@@YAPEAHXZ@YAHXZ')
 RVA = fx.LAYOUT[fx.FUNCTION]
 REFERENCES = {fx.CALLEE: fx.LAYOUT[fx.CALLEE], fx.BASE: fx.LAYOUT[fx.BASE], fx.COUNTER: fx.LAYOUT[fx.COUNTER]}
 UNIT = 'tests/synthetic/synthetic_sum.cpp'
@@ -67,6 +71,27 @@ class FindTests(unittest.TestCase):
     def test_a_static_function_that_is_not_a_helper_stays_refused(self):
         self.assertIsNone(self.find(helper_object(LOCAL), **{LOCAL: hex(RVA)}))
         self.assertIsNone(self.find(helper_object(LOCAL)))
+
+    def test_the_teardown_of_a_static_inside_a_function_is_found(self):
+        blob = helper_object(LOCAL_STATIC)
+        self.assertEqual(self.find(blob)[0], LOCAL_STATIC)
+        symbol, selector = self.find(blob, **{LOCAL_STATIC: hex(RVA)})
+        self.assertEqual(symbol, LOCAL_STATIC)
+        ci.check_selector(selector)
+
+    def test_a_name_outside_the_two_forms_stays_refused(self):
+        for name in OTHER_FORMS:
+            with self.subTest(name=name):
+                self.assertIsNone(self.find(helper_object(name)))
+                self.assertIsNone(self.find(helper_object(name), **{name: hex(RVA)}))
+
+    def test_bind_admits_the_same_names(self):
+        for name in (HELPER, LOCAL_STATIC):
+            self.assertTrue(bind.admitted_static_helper(CoffObject(helper_object(name)), name), name)
+        for name in (LOCAL, *OTHER_FORMS):
+            self.assertFalse(bind.admitted_static_helper(CoffObject(helper_object(name)), name), name)
+        # the right name on an external function is not a helper either
+        self.assertFalse(bind.admitted_static_helper(CoffObject(fx.coff_object(function=LOCAL_STATIC)), LOCAL_STATIC))
 
     def test_an_external_function_is_not_a_helper(self):
         self.assertIsNone(self.find(fx.coff_object()))
@@ -116,6 +141,20 @@ class BuildTests(unittest.TestCase):
             obj, HELPER, report['selector'], self.revision, self.args['task']['source_path']))
         got = ci.compare(task, self.args['manifest'], self.args['recipe_bytes'], self.args['build_record'], obj,
                          self.args['image_bytes'], (dest / 'symbols.json').read_bytes())
+        self.assertEqual(got['result'], 'pass', got['detail'])
+
+    def test_the_teardown_of_a_static_inside_a_function_compares(self):
+        obj = helper_object(LOCAL_STATIC)
+        args = fx.inputs(obj=obj)
+        args['task']['source_revision'] = args['build_record']['source_revision'] = self.revision
+        task, fn = task_for()
+        write_hints(self.dir / 'orig', **{LOCAL_STATIC: hex(RVA)})
+        report = sht.build(ROOT, task, fn, LOCAL_STATIC, obj, self.dir / 'local', self.revision, {},
+                           hints_from=self.dir / 'orig')
+        args['task'].update(symbol=LOCAL_STATIC, task_schema=2, internal_identity=ci.make_identity(
+            obj, LOCAL_STATIC, report['selector'], self.revision, args['task']['source_path']))
+        got = ci.compare(args['task'], args['manifest'], args['recipe_bytes'], args['build_record'], obj,
+                         args['image_bytes'], (self.dir / 'local/symbols.json').read_bytes())
         self.assertEqual(got['result'], 'pass', got['detail'])
 
     def test_the_private_map_is_published_as_an_immutable_unit_map_for_the_record(self):
@@ -234,6 +273,11 @@ class ContribCompareTests(unittest.TestCase):
         self.assertEqual(written['task']['symbol'], HELPER)
         self.assertEqual(written['task']['internal_identity']['source_path'], UNIT)
         self.assertEqual(Path(written['symbols']), fdir / 'static-helper/symbols.json')
+
+    def test_the_teardown_of_a_static_inside_a_function_goes_to_the_internal_comparator(self):
+        written, _ = self.compare(helper_object(LOCAL_STATIC), LOCAL_STATIC, {LOCAL_STATIC: hex(RVA)})
+        self.assertEqual(written['verify_task_schema'], 2)
+        self.assertEqual(written['task']['symbol'], LOCAL_STATIC)
 
     def test_a_non_helper_static_keeps_the_external_path(self):
         written, _ = self.compare(helper_object(LOCAL), LOCAL, {LOCAL: hex(RVA)})
