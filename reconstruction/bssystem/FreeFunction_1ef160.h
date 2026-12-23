@@ -4,6 +4,7 @@
 // BSTEventSource, BSTEventSource::sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock, BSSpinLock::_owningThread, _lockCount, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24); the community declares one per event owner
 // TESHarvestedEvent, TESHarvestedEvent::ItemHarvested, ActorKill, ActorKill::Event, BooksRead, BooksRead::Event, ChestsLooted, ChestsLooted::Event, CriticalHit, CriticalHit::Event, DisarmedEvent, DisarmedEvent::Event, DragonSoulsGained, DragonSoulsGained::Event, Inventory, Inventory::Event, ItemCrafted, ItemCrafted::Event, ItemsPickpocketed, ItemsPickpocketed::Event, LevelIncrease, LevelIncrease::Event, LocationCleared, LocationCleared::Event, LocationDiscovery, LocationDiscovery::Event, ObjectiveState, ObjectiveState::Event, QuestStatus, QuestStatus::Event, ShoutAttack, ShoutAttack::Event, SkillIncrease, SkillIncrease::Event, SoulsTrapped, SoulsTrapped::Event, SpellsLearned, SpellsLearned::Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::~BSTArray: GUESS(low); the community array also releases its storage in its destructor, in other steps
 // UnnamedEvent: GUESS(low); a stand-in for the event type of a source the community names do not identify
 #pragma once
 
@@ -39,6 +40,8 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     BSTArray() {}
+
+    // Frees the storage. The exit functions of the event sources, in the BSTEventSource_* units, run it three times.
     ~BSTArray()
     {
         if (_data) {
