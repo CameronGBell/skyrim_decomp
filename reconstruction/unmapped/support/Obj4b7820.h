@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and Fallout sibling material in the included headers, only declarations used; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations and Fallout sibling material in the included headers, only declarations used; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obj4b7820, Obj4b7820::Function4b7820, g_unk4b7820_0, Member0_4b7820, Calleeeeb7a0, g_unk4b7820_1, Callee4b7c60, Callee4b7de0, local, a_arg1, Obj4b7820::unk00, Obj4b7820::unk08, Obj4b7820::unk10, Obj4b7820::unk18, Obj4b7820::unk20, Obj4b7820::unk24, Obj4b7820::unk25, Obj4b7820::unk26, Obj4b7820::unk28, Obj4b7820::unk30, Obj4b7820::unk38, Obj4b7820::unk40, Obj4b7820::unk48, Obj4b7820::unk50, Obj4b7820::unk58, Obj4b7820::unk70, Obj4b7820::unk88, PtrA4b7820, PtrA4b7820::unk00, PtrA4b7820::unk08, PtrA4b7820::unk10, PtrA4b7820::unk18, PtrA4b7820::unk20, PtrA4b7820::unk28, PtrA4b7820::unk30, PtrA4b7820::unk38, PtrA4b7820::unk40, PtrA4b7820::unk48, PtrA4b7820::unk50, PtrB4b7820, PtrB4b7820::Vfunc00, PtrB4b7820::Vfunc01, PtrB4b7820::Vfunc02, PtrB4b7820::Vfunc03, PtrB4b7820::Vfunc04, PtrB4b7820::Vfunc05, PtrB4b7820::Vfunc06, PtrB4b7820::Vfunc07, PtrB4b7820::Vfunc08, PtrB4b7820::Vfunc09, PtrB4b7820::Vfunc0A, PtrB4b7820::Vfunc0B, PtrB4b7820::Vfunc0C, PtrB4b7820::Vfunc0D, PtrB4b7820::Vfunc0E, PtrB4b7820::Vfunc0F, PtrB4b7820::Vfunc10, PtrB4b7820::Vfunc11, PtrB4b7820::Vfunc12, PtrB4b7820::Vfunc13, PtrB4b7820::Vfunc14, PtrB4b7820::Vfunc15, PtrB4b7820::Vfunc16, PtrB4b7820::Vfunc17, PtrB4b7820::Vfunc18, PtrB4b7820::Vfunc19, PtrB4b7820::Vfunc1A, PtrB4b7820::Vfunc1B, PtrB4b7820::Vfunc1C, PtrB4b7820::Vfunc1D, PtrB4b7820::Vfunc1E, PtrB4b7820::Vfunc1F, PtrB4b7820::Vfunc20, PtrB4b7820::Vfunc21, PtrB4b7820::Vfunc22, PtrB4b7820::Vfunc23, PtrB4b7820::Vfunc24, PtrB4b7820::Vfunc25, Local4b7820, Local4b7820::unk00, Local4b7820::unk04, PtrC4b7820, PtrC4b7820::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
@@ -105,7 +105,7 @@ extern float g_unk4b7820_1;
 
 PtrA4b7820* Calleeeeb7a0(PtrB4b7820*, Member0_4b7820*);  // callee at 0xeeb7a0, declared only
 void Callee4b7c60(Obj4b7820*, BSTArray<Entry4b7de0>*);  // callee at 0x4b7c60, declared only
-void Callee4b7de0(Obj4b7820*);  // callee at 0x4b7de0, declared only
+void Callee4b7de0(Obj4b7820*);  // callee at 0x4b7de0, defined in FreeFunction_4b7de0.cpp
 
 // A partial view of the class that owns the function.
 class Obj4b7820
