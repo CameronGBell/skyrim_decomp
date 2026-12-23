@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing; the type FillTexture is declared after CommonLibSSE-NG.
 // GMatrix2D, GMatrix2D::data: from thirdparty/scaleform/GMatrix2D.h, labelled there
 // RendererD3D11, RendererD3D11::unk200, TextureD3D11YUV, TextureD3D11YUV::Bind: from unmapped/support/TextureD3D11YUV_11892a0.h, labelled there
-// FillTexture, texture, textureMatrix, wrapMode, sampleMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; GRenderer::FillTexture there, whose texture is a GTexture. That the second argument is one is a guess: every offset the function reads fits
+// FillTexture, texture, textureMatrix, wrapMode, sampleMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the struct GRenderer::FillTexture there, whose member texture is a GTexture. That the second argument is one is a guess: every offset the function reads fits
 // StageTexture1188450: GUESS(low) STANDIN; the renderer's own texture class, only the slot the function calls has a meaning here
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F: GUESS(low)
 // StageTexture1188450::Bind: GUESS(low); TextureD3D11YUV::Bind stands in the same slot of its class and does not use the fourth argument

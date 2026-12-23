@@ -21,7 +21,8 @@ public:
     // Makes this object the instance.
     Singleton442ea0() { gActorValues = static_cast<T*>(this); }
 
-    // Leaves no instance behind. Its use here: the compared constructor destroys this base when a later step throws.
+    // Leaves no instance behind. The exception data of the compared constructor names the function at 0x446bb0 as the clean-up of
+    // this base; that function does the same.
     ~Singleton442ea0() { gActorValues = nullptr; }
 };
 

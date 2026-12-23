@@ -5,7 +5,7 @@
 // ObjectArrayee9c10, T, Allocator, i: GUESS(low)
 #pragma once
 
-#include "bssystem/NiStream_ee3980.h"
+#include "../../bssystem/NiStream_ee3980.h"
 
 // An array whose slots hold counted references to objects. The image's type information names this instance.
 using ObjectArrayee9c10 = NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>;

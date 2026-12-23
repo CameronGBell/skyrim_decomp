@@ -6,7 +6,7 @@
 // bnet::FreeLessHeap: from unmapped/support/FreeLessHeap_13e35f0.h, labelled there
 // ParsedText_14465e0, text, root, parsed: GUESS(low) STANDIN; the names follow what the function that parses the text does with the object
 // Value14465e0, type, contents, SetAllocator, Contents14465e0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, allocator: GUESS(low) STANDIN; how the members of a value belong together is a guess
-// BoundAllocator_14465e0, heap: GUESS(low) STANDIN; that it is an allocator is a guess
+// BoundAllocator_14465e0, heap: GUESS(low) STANDIN; that it is an allocator is a guess, and so are its copy constructor and its destructor (the evidence stands beside the class)
 // a_text, a_count, a_allocator, a_other: GUESS(low)
 // std::int32_t, std::size_t, std::uint64_t: the standard library's own names
 #pragma once
@@ -18,8 +18,9 @@
 #include "FreeLessHeap_13e35f0.h"
 #include "StdAllocator.h"
 
-// guess: an allocator in the classic form of the standard library's, with constructors and an empty destructor written out. It takes
-// memory from a heap that it does not own; the functions that hand out memory are not declared here.
+// guess: an allocator. It takes memory from a heap that it does not own; the functions that hand out memory are not declared here.
+// guess: it has a copy constructor and a destructor of its own. In the pinned image the compared constructor sets a place of its own
+// aside for a copy of the allocator, which it would not need for a class that is copied as plain data.
 class BoundAllocator_14465e0
 {
 public:
@@ -76,7 +77,7 @@ public:
     {
     }
 
-    // Sets where the further values get their memory. The allocator is passed by value, as is usual for one.
+    // Sets where the further values get their memory. guess: the allocator is passed by value; the copy named beside its class is this one.
     void SetAllocator(BoundAllocator_14465e0 a_allocator)
     {
         contents.allocator = a_allocator;

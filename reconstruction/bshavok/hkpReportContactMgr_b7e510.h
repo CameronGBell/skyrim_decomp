@@ -49,7 +49,7 @@ class hkpDynamicsContactMgr : public hkpContactMgr
 public:
     // A new manager of the given kind.
     explicit hkpDynamicsContactMgr(Kind a_kind) : hkpContactMgr(a_kind) {}
-    // Has nothing to give back; the world is not owned.
+    // Has nothing to give back.
     ~hkpDynamicsContactMgr() override {}
 
     hkpWorld* world;  // 18

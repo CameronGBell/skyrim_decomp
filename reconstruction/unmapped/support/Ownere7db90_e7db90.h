@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing, except the set's Clear, which thirdparty/scaleform/GHashSetBase_de8370.h adapts from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 (MIT).
 // GHashSetBase, GHashSetBase::Clear, Valuee7db30: from thirdparty/scaleform/GHashSetBase_de8370.h, labelled there
-// Ownere7db90, unk10, unk18, unk30, unk50, unk70, unkB8: GUESS(low) STANDIN; the owner is not known, only what the function touches and the offsets
+// Ownere7db90, unk00, unk10, unk18, unk30, unk50, unk70, unkB8: GUESS(low) STANDIN; the owner is not known, only what the function touches and the offsets
 // Parte7db90, unk00, unk20, unk28: GUESS(low) STANDIN; that these three members are an object of their own is a guess
 // Arraye7db90, size, unk08: GUESS(low) STANDIN; only the first member is used
 // Clear: GUESS(low); the method of all three classes
@@ -55,4 +55,5 @@ public:
 };
 static_assert(offsetof(Ownere7db90, unk70) == 0x70, "Ownere7db90::unk70 offset");
 static_assert(offsetof(Parte7db90, unk20) == 0x20, "Parte7db90::unk20 offset");
+static_assert(offsetof(Parte7db90, unk28) == 0x28, "Parte7db90::unk28 offset");
 static_assert(offsetof(Ownere7db90, unkB8) == 0xB8, "Ownere7db90::unkB8 offset");

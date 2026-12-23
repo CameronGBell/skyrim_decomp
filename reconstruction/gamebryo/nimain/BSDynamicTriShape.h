@@ -7,7 +7,7 @@
 // BSGeometry, BSGeometry::properties, ::skinInstance, ::rendererData, ::unk20, ::vertexDesc, ::modelBound, ::type, ::pad31, ::pad32, ::pad34 and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShape, BSTriShape::triangleCount, ::vertexCount, ::pad15C and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiProperty, NiSkinInstance, BSGraphics::TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
-// NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields
+// NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields, and NiBound besides to the one function labelled below
 // BSGeometry::Unk_37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low)
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // BSDynamicTriShape::Functionefd7c0, a_positions, a_updateBound: GUESS(low)
