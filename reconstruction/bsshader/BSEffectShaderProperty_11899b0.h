@@ -4,8 +4,8 @@
 // BSEffectShaderProperty_11899b0, BSEffectShaderProperty_11899b0::CreateEntry, BSEffectShaderProperty_11899b0::ReleaseObjects, BSEffectShaderProperty_11899b0::Function118eaf0: GUESS(low) STANDIN
 // RenderEntryBase, RenderEntry, EntryList, first, last, refCount, previous, next, ObjectPtr, object, a_object, ScopedLock, lock, a_lock, owner, entries, entriesLock, device, context, unk000, unk0E8, unk20, unk28, unk30, unk38, unk40, unk50, unk58, unk60, a_list, a_owner: GUESS(low)
 // ComObject, QueryInterface, AddRef, Release: STANDIN GUESS(low); the first three functions of every COM interface
-// Owner: unidentified, part of the Scaleform renderer, so the stand-in is named after its unit. CrashLogger calls these functions
-// BSEffectShaderProperty::LoadBinary and StreamCanSkip, but they use fields far past that class's 0xA0 bytes.
+// BSEffectShaderProperty::LoadBinary (0x11899b0), BSEffectShaderProperty::StreamCanSkip (0x118b9e0): CRASHLOGGER_PDB(59818@2026.10.24); not used as names here, because
+// the functions use fields far past that class's 0xA0 bytes. Owner: unidentified, so the stand-in is named after its unit.
 #pragma once
 
 #include <cstddef>
@@ -40,7 +40,7 @@ public:
 };
 static_assert(sizeof(RenderEntryBase) == 0x38, "RenderEntryBase size");
 
-// A Direct3D object, seen through its reference count.
+// A COM object, seen through its reference count.
 class ComObject
 {
 public:
@@ -54,13 +54,16 @@ template <class T>
 class ObjectPtr
 {
 public:
+    // Starts empty.
     ObjectPtr() : object(nullptr) {}
+    // Gives the reference back.
     ~ObjectPtr()
     {
         if (object) {
             object->Release();
         }
     }
+    // Takes a reference to the new object, then lets go of the old one.
     ObjectPtr& operator=(T* a_object)
     {
         if (a_object) {
@@ -80,6 +83,7 @@ public:
 class RenderEntry : public RenderEntryBase
 {
 public:
+    // Joins the list and remembers its maker.
     RenderEntry(BSEffectShaderProperty_11899b0* a_owner, EntryList* a_list) noexcept :
         RenderEntryBase(a_list), owner(a_owner), unk50(0), unk58(0)
     {}
@@ -105,10 +109,12 @@ static_assert(sizeof(RenderEntry) == 0x70, "RenderEntry size");
 class ScopedLock
 {
 public:
+    // Takes the lock.
     explicit ScopedLock(CriticalSection* a_lock) : lock(a_lock)
     {
         EnterCriticalSection(lock);
     }
+    // Gives the lock back.
     ~ScopedLock()
     {
         LeaveCriticalSection(lock);

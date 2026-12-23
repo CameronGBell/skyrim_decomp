@@ -1,11 +1,11 @@
-// Source exposure: mixed (FNV sibling names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; FNV sibling names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // FutBinaryFileC: EXE_RTTI
 // m_fname, fileId, fptr: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only
 // Slot01, Slot02, Slot03, Slot04, Slot07, Slot08, Write, Read, Seek, Close, a_buffer, a_size, a_count, kReadError, kWriteError: GUESS(low)
-// CrashLogger calls the two functions ArrowProjectile::DamageObject and GetFullLODRef, but they are in slots 05 and 06 of the
-// tables of FutBinaryFileC and BSResourceFaceGenBinaryFile.
+// ArrowProjectile::DamageObject, ArrowProjectile::GetFullLODRef: CRASHLOGGER_PDB(59818@2026.10.24); that source's names for the two compared functions, not used as names here,
+// because the functions are in slots 05 and 06 of the tables of FutBinaryFileC and BSResourceFaceGenBinaryFile.
 #pragma once
 
 #include <cstddef>
@@ -13,7 +13,7 @@
 #include <cstdio>
 #include <string>
 
-// A binary file of the face generation library.
+// A binary file that is read and written through the C library.
 class FutBinaryFileC
 {
 public:
@@ -35,6 +35,6 @@ public:
 };
 static_assert(offsetof(FutBinaryFileC, fptr) == 0x48, "FutBinaryFileC::fptr offset");
 
-// Codes the library keeps for the last error.
+// Codes the two functions record for a failure.
 constexpr std::int32_t kReadError = 1;
 constexpr std::int32_t kWriteError = 6;

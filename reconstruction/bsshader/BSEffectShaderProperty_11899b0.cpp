@@ -9,7 +9,7 @@
 // Adapted bodies: none.
 #include "BSEffectShaderProperty_11899b0.h"
 
-// Finishes the pending releases, then makes a new entry in the locked list. Null if there's no memory.
+// Finishes the pending releases, then makes a new entry in the locked list.
 RenderEntry* BSEffectShaderProperty_11899b0::CreateEntry()
 {
     Function118eaf0();
@@ -18,7 +18,7 @@ RenderEntry* BSEffectShaderProperty_11899b0::CreateEntry()
     return new RenderEntry(this, &entries);
 }
 
-// Lets go of the two Direct3D objects and finishes the pending releases.
+// Lets go of the two held objects and finishes the pending releases.
 void BSEffectShaderProperty_11899b0::ReleaseObjects()
 {
     device = nullptr;

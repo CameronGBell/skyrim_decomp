@@ -18,6 +18,7 @@ struct UIMenuEntry
 {
     using Create_t = IMenu*();
 
+    // An entry without an open menu.
     explicit UIMenuEntry(Create_t* a_create) :
         create(a_create)
     {}
@@ -46,6 +47,7 @@ class MenuMap
 public:
     bool GetAt(const BSFixedString& a_key, UIMenuEntry& a_value) const;  // external: 0x116cda0
 
+    // Adds the entry, or replaces the one with that name.
     bool SetAt(const BSFixedString& a_key, const UIMenuEntry& a_value)
     {
         return table.SetAt(a_key, a_value, MenuTable::SetFunctor());
