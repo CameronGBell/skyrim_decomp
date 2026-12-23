@@ -6,12 +6,12 @@
 // CI hash: 0x3ec8a0 ??0Obj3ec8a0@@QEAA@XZ
 #include "Obj3ec8a0.h"
 
-constexpr std::uint32_t kCount3ec8a0 = 50;
+constexpr std::uint32_t kUnk04Start3ec8a0 = 50;
 
-// Copies the class type name, sets the count at +0x04 and the flag at +0x20, and clears the rest.
+// Copies the class type name, sets the number at +0x04 and the flag at +0x20, and clears the rest.
 Obj3ec8a0::Obj3ec8a0() :
     unk00(0),
-    unk04(kCount3ec8a0),
+    unk04(kUnk04Start3ec8a0),
     unk08(nullptr),
     unk10(false),
     unk18(nullptr),

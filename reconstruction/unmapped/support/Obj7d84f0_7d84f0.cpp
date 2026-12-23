@@ -21,7 +21,7 @@ bool Obj7d84f0::Contains(const std::uint32_t& a_handle)
     return found;
 }
 
-// Writes the form name of each entry that has this handle.
+// Writes the editor ID of the form of each entry that has this handle.
 void Obj7d84f0::Dump(Obj7d84f0Output& a_output, const std::uint32_t& a_handle)
 {
     Obj7d84f0Guard guard(lock);

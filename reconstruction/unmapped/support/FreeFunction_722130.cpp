@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; through NiPointer.h, the Fallout 3 and FNV sibling bodies).
+// Code origin: original reconstruction from the pinned image listing; the counted pointer steps are those of the included header, adapted there from the siblings.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x722130 Function722130

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; sibling source through BSTArray_3aa130.h).
+// Source exposure: mixed (community headers; the pinned image listing and its run-time type information; sibling game-code names and body, through BSTArray_3aa130.h).
 // Code origin: the append steps follow BSTArray::Add, adapted from the sibling; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x873bc0 Function873bc0

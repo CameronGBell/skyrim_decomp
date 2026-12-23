@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community headers; the pinned image listing; through NiPointer.h, the Fallout 3 and FNV sibling bodies).
+// Code origin: original reconstruction from the pinned image listing; the element destructor is that of the included NiPointer, adapted there from the siblings.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x71bf50 Obj71bf50::~Obj71bf50
 // Adapted bodies: none

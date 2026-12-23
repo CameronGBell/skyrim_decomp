@@ -20,7 +20,7 @@ constexpr float kMinimumBlendTime = 0.01f;
 class MovementHandlerAgentDirectControl
 {
 public:
-    // Blends the value at 30 towards a_value over a_blendTime, or sets it at once when the time is too short.
+    // Stores a_value as the goal and a_blendTime as the time left, or sets the value at 30 at once when the time is too short.
     void Function7a3300(const NiPoint3& a_value, float a_blendTime);
 
     // Sets the value at 30 and its goal at once and clears the blend time, under the lock.

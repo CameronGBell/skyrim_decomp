@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj3ec8a0, Obj3ec8a0::Obj3ec8a0, Obj3ec8a0::unk00, Obj3ec8a0::unk04, Obj3ec8a0::unk08, Obj3ec8a0::unk10, Obj3ec8a0::unk18, Obj3ec8a0::unk20, Obj3ec8a0::unk28, Obj3ec8a0::unk30, Obj3ec8a0::unk38, Obj3ec8a0::unk40, TypeName3ec8a0, TypeName3ec8a0::TypeName3ec8a0, TypeName3ec8a0::unk00: GUESS(low) STANDIN
-// ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType, kCount3ec8a0: GUESS(low) STANDIN
+// ClassTypeLeaf17eed0, ClassTypeLeaf17eed0::QClassType, kUnk04Start3ec8a0: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

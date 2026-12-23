@@ -85,7 +85,7 @@ public:
     // Tells whether an entry has this handle.
     bool Contains(const std::uint32_t& a_handle);
 
-    // Writes the form name of each entry that has this handle.
+    // Writes the editor ID of the form of each entry that has this handle.
     void Dump(Obj7d84f0Output& a_output, const std::uint32_t& a_handle);
 
     std::uint8_t    unk00[0x8];       // 00

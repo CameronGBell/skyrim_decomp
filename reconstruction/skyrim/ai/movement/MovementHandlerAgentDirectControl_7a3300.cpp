@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "MovementHandlerAgentDirectControl_7a3300.h"
 
-// Blends the value at 30 towards a_value over a_blendTime, or sets it at once when the time is too short.
+// Stores a_value as the goal and a_blendTime as the time left, or sets the value at 30 at once when the time is too short.
 void MovementHandlerAgentDirectControl::Function7a3300(const NiPoint3& a_value, float a_blendTime)
 {
     BSWriteLockGuard guard(lock50);
