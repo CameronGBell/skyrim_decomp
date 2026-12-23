@@ -63,7 +63,7 @@ is not pasted into unit headers:
 
 `// SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)`
 
-Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
+Code adapted from these libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
 label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
 `tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
 
@@ -71,6 +71,7 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 |---|---|---|---|
 | `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
 | `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+| `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.

@@ -137,7 +137,8 @@ class DecompilerTests(unittest.TestCase):
         self.assertIn('Command Line Tools', raised.exception.next_action)
 
     def test_missing_executable_prevents_download(self):
-        with patch.object(d, 'install') as install:
+        # A developer's machine may hold a real copy that the search would find.
+        with patch.object(d, 'install') as install, patch.object(contrib, 'exe_candidates', return_value=[]):
             with self.assertRaises(contrib.Stop) as raised:
                 d.setup(self.ctx)
             self.assertEqual(raised.exception.code, contrib.MISSING)

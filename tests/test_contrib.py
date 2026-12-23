@@ -798,6 +798,47 @@ class CompareTests(Base):
             self.assertEqual(contrib.main(['bind'], ctx=self.ctx_), contrib.OK)
         self.assertEqual(json.loads(output.getvalue())['task'], data['task'])
 
+    def test_a_claimed_function_outside_the_task_is_named(self):
+        path = self.private / 'tasks/contrib-synthetic/task.json'
+        task = json.loads(path.read_text())
+        unit = self.repo / task['compiled']
+        contrib.run_compare(self.ctx_)
+        self.assertFalse(any('not compared' in line for line in self.ctx_.log))
+        unit.write_text('// 0x7f0010 Synthetic::Other\n' + unit.read_text())
+        self.assertEqual(contrib.uncompared_claims(self.repo, task), [])  # no inventory here
+        row = {'rva': 0x7f0010, 'status': 'mapped'}
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [row]}):
+            contrib.run_compare(self.ctx_)
+        self.assertTrue(any('not compared: 0x7f0010 ' in line for line in self.ctx_.log))
+        for status, want in (('matched', []), ('mapped', [0x7f0010])):
+            with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [dict(row, status=status)]}):
+                self.assertEqual(contrib.uncompared_claims(self.repo, task), want)
+
+    def test_exception_table_numbers_are_shown_on_the_screen_only(self):
+        real = contrib.compare_function
+
+        def differs(*args):
+            return dict(real(*args), result='fail', reason='eh-data-mismatch', eh_note='FuncInfo.n_ip_map is 6 here')
+        for as_json, redact, shown in ((False, False, True), (True, False, False), (False, True, False)):
+            self.ctx_.as_json, self.ctx_.redact = as_json, redact
+            output = io.StringIO()
+            with unittest.mock.patch.object(contrib, 'compare_function', differs), contextlib.redirect_stdout(output):
+                _code, data, _next = contrib.run_compare(self.ctx_, retry=False)
+            self.assertEqual('n_ip_map is 6' in output.getvalue(), shown)
+            self.assertNotIn('n_ip_map is 6', json.dumps(data) + ' '.join(self.ctx_.log))
+            for path in self.private.rglob('*summary.json'):
+                self.assertNotIn('n_ip_map is 6', path.read_text())
+
+    def test_eh_field_note_reads_two_numbers_or_nothing(self):
+        diag = self.tmp / 'diag.json'
+        for raw, want in (({'field': 'FuncInfo.n_ip_map', 'candidate': 6, 'target': 8},
+                           'FuncInfo.n_ip_map is 6 in the candidate and 8 in the target'),
+                          ({'field': 'x', 'candidate': 0xffffffff, 'target': 0}, 'x is -1 in the candidate and 0 in the target'),
+                          ({'field': 'x'}, None), ({'candidate': 'aa', 'target': 'bb'}, None), (None, None)):
+            diag.write_text(json.dumps({'raw': raw}))
+            self.assertEqual(contrib.eh_field_note(diag), want)
+        self.assertIsNone(contrib.eh_field_note(self.tmp / 'absent.json'))
+
     def test_recompiling_the_same_source_does_not_charge_an_attempt(self):
         for _ in range(2):
             code, data, _ = contrib.run_compare(self.ctx_)
@@ -805,6 +846,14 @@ class CompareTests(Base):
             self.assertEqual(data['functions'][0]['attempts'], 1)
         self.assertEqual(data['run'], 2)
 
+
+    def test_a_model_without_a_give_up_record_is_refused(self):
+        rva = hex(sp.LAYOUT[sp.FUNCTION])
+        for command, needle in ((['release', rva], '--category'), (['note', '--rva', rva], '--draft-from')):
+            args = contrib.parser().parse_args([*command, '--model', 'other-model-1'])
+            with self.assertRaises(contrib.Stop) as stop:
+                contrib.COMMANDS[command[0]](self.ctx_, args)
+            self.assertIn(needle, stop.exception.message)
 
     def test_note_bundles_declarations_and_compare_scores_the_public_draft(self):
         rva = hex(sp.LAYOUT[sp.FUNCTION])
@@ -824,8 +873,11 @@ class CompareTests(Base):
             self.assertEqual(contrib.main(['note', '--rva', rva, '--draft-from', str(source),
                                           '--category', 'other', '--tried', 'changed a return value',
                                           '--still-differs', 'return value differs',
-                                          '--suspected-cause', 'a constant differs',
+                                          '--suspected-cause', 'a constant differs', '--model', 'other-model-1',
                                           '--best-distance', '1'], ctx=self.ctx_), contrib.OK)
+        self.assertTrue(any('recorded model: other-model-1 (from --model)' in line for line in self.ctx_.log))
+        record = next((self.repo / 'data/giveups').glob(f'*/{rva[2:]}.json')).read_text()
+        self.assertIn('other-model-1', record)
         shutil.rmtree(snapshot)
         shutil.rmtree(self.repo / 'reconstruction/forms')
         shutil.rmtree(self.private / 'tasks')

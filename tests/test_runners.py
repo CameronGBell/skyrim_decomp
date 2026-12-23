@@ -1047,7 +1047,8 @@ class AgentEndToEnd(unittest.TestCase):
         self.assertIn('bad unit list', proc.stdout)
 
     def test_probe(self):
-        h = host(msvc=str(self.tmp / 'nomsvc'), work=str(self.tmp / 'work'), image=str(self.image))
+        # No prefix: where Wine is installed, preparing the host would create one at the fixture's /opt path.
+        h = host(msvc=str(self.tmp / 'nomsvc'), work=str(self.tmp / 'work'), image=str(self.image), wineprefix=None)
         with mock.patch.object(runners, 'REPO', self.tmp / 'src'):
             p = runners.probe(h, transport=StubSsh(dict(h, backend='ssh', python=[sys.executable])))
         self.assertEqual(p['toolchain'], 'missing')

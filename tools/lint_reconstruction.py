@@ -278,6 +278,20 @@ def reserved_define(text):
     return None
 
 
+def recipe_macro_problems(name, blob):
+    """A recipe may not define or undefine macros (`/D`, `/U`, `/u`): the source rules read only the files, so a
+    macro from the command line could give an accepted spelling another meaning."""
+    try:
+        recipe = json.loads(blob)
+    except ValueError:
+        return [f'{name}: recipe is not valid JSON']
+    flags = recipe.get('flags', []) if isinstance(recipe, dict) else None
+    if not isinstance(flags, list) or not all(isinstance(f, str) for f in flags):
+        return [f'{name}: recipe flags must be a list of strings']
+    return [f'{name}: recipe flags may not define or undefine macros (/D, /U, /u)'
+            for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
@@ -497,6 +511,7 @@ COMMUNITY_LICENCES = {
     'meh321/AddressLibraryDatabase': 'permission',
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
+    'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
@@ -582,6 +597,7 @@ MIT_LIBRARIES = {
     for repo, library, path, copyright_line in (
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
+        ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -876,7 +892,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     if len(path.parts) == 3 and path.parts[1] == 'recipes':
         if path.suffix != '.json':
             problems.append(f'{name}: recipes are reconstruction/recipes/<name>.json')
-        return problems
+            return problems
+        return problems + recipe_macro_problems(name, (root / name).read_bytes())
     m = SOURCE.fullmatch(name)
     if not m:
         return [f'{name}: sources are reconstruction/<area>/<Class>.h or .cpp (lowercase area, one class per pair)']

@@ -296,6 +296,25 @@ class PrereviewCliTests(unittest.TestCase):
             self.assertEqual(before, sorted(p.relative_to(repo).as_posix() for p in repo.rglob('*')
                                             if '.git' not in p.parts))
 
+    def test_prereview_refuses_macros_in_a_pr_that_changes_only_a_recipe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            recipe = repo / 'reconstruction/recipes/r.json'
+            recipe.parent.mkdir(parents=True)
+
+            def commit(flags):
+                recipe.write_text(json.dumps({'flags': flags}), newline='\n')
+                for args in (('add', '.'), ('commit', '-q', '-m', 'snapshot')):
+                    subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=repo, check=True,
+                                   capture_output=True)
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True, capture_output=True)
+            commit(['/c'])
+            commit(['/c', '/O2'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [])
+            commit(['/c', '/DW=allocate'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [
+                'reconstruction/recipes/r.json: recipe flags may not define or undefine macros (/D, /U, /u)'])
+
     def test_a_unit_header_may_name_its_class_through_a_header_only_the_base_holds(self):
         label = '// Source exposure: binary-analysis\n// Widget: GUESS(low)\n#pragma once\n'
         with tempfile.TemporaryDirectory() as tmp:

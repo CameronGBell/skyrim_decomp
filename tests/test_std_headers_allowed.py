@@ -23,7 +23,7 @@ class StdHeaderTests(unittest.TestCase):
             self.assertIn(name, contrib_screen.STANDARD_HEADERS)
 
     def test_screens_allow_variadic_crt_headers(self):
-        for name in ('cstdarg', 'cstdio'):
+        for name in ('cstdarg', 'cstdio', 'cstdlib'):
             line = f'#include <{name}>'
             self.assertFalse(leakgrep.include_problem(line), name)
             self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])

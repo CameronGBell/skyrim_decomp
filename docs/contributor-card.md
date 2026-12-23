@@ -247,11 +247,11 @@ A stuck function at a best score of 90% or higher goes to one [permuter run](per
 Verify any winner with `compare` and submit it through the usual flow. For a lower score or
 a run that does not recover a match, park it in the near-miss pool with a give-up record:
 `./sr release 0x<rva> --reason "<one line>" --category <control-flow|register-schedule|inline-set|layout-unknown|eh-frame|callee-missing|signature-wrong|other> --tried "<one short try>" --tried "..." --still-differs "<in words>" --suspected-cause "<one sentence>"`
-releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model and `./sr`. The file is committed by your next `submit`
+releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model (`--model <id>` if another one drafted it) and `./sr`. The file is committed by your next `submit`
 (a PR may carry it with units or notes, or alone); it is words and numbers only, and the leak scan and `tools/giveup.py check` refuse instructions, bytes and paths.
 To share your original best source, add `--draft-from <file.cpp> --best-similarity <percent> --similarity-basis "<metric>"`
 (or `--best-distance <distance>`) to `release`. Use the score measured for that exact source. You can also use
-`./sr note --rva 0x<rva>` with the same give-up and draft flags. The source lands under `drafts/<build>/<rva>.cpp`,
+`./sr note --rva 0x<rva>` with the same give-up and draft flags (`--model` too). The source lands under `drafts/<build>/<rva>.cpp`,
 with its original declaration headers in `drafts/<build>/include/<rva>/`. Keep the declarations beside the source
 or pass `--draft-declarations <dir>` for a separate snapshot directory. Each copied header needs the same
 exposure, provenance and licence labels as a unit header.
