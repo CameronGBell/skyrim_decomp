@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the class and its bases come from the run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Journal_QuestsTab, JournalTab: EXE_RTTI
-// JournalTab::view: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// JournalTab::view, Journal_QuestsTab::Accept, CallbackProcessor, a_cbReg: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Journal_QuestsTab::unk18, Journal_QuestsTab::unk30, Function99a1a0: GUESS(low)
 #pragma once
 

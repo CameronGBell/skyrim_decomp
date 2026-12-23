@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-in for IMenu (needs GFxMovieView slot 0x26).
 // JournalMenu, JournalMenu::PostDisplay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
+// UI3DSceneManager, UI3DSceneManager::Render: CRASHLOGGER_PDB(59818@2026.10.24)
 // MenuEventHandler, BSSystemEvent: EXE_RTTI
 // BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuEventHandler::unk0C, JournalMenu::unk48, JournalMenu::Function9ad230: GUESS(low)
-// GFxMovieView, IMenu, UI3DSceneManager, g_ui3DSceneManager: GUESS(low)
+// GFxMovieView, IMenu, g_ui3DSceneManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
