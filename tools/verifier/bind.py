@@ -55,7 +55,9 @@ the game encodes; in order:
 2. an entry already in `symbols.json`;
 3. by position: the target's own relocated field at the same offset, decoded from the local
    image, when that RVA is one of the pack's listed references of this function (so a
-   misaligned candidate cannot bind a wrong address: the decoded value must be a known target);
+   misaligned candidate cannot bind a wrong address: the decoded value must be a known target).
+   A table read through the image base (`[base + index + table]`) is not in the pack's list; there the
+   target's own code must have such an operand at that offset (`image_base_fields`);
 4. the one pack reference whose community name equals the symbol's qualified name, or failing
    that its member name.
 
@@ -596,6 +598,27 @@ def by_position(image, fn_rva, rel):
     if rel.kind == ADDR32NB:
         return struct.unpack('<I', field)[0]
     return None
+
+
+def image_base_fields(image, rva, size):
+    """{field offset: target RVA} of the function's image-base-relative operands (`[base + index + table]`).
+
+    The analysis lists no reference for such an operand, so a pack does not name a table read this way. The
+    image's own code does: the operand's base register holds the image base. Empty when it cannot be decoded.
+    """
+    if image is None or not size:
+        return {}
+    analysis = str(REPO / 'tools/analysis')
+    if analysis not in sys.path:
+        sys.path.append(analysis)
+    import imagemodel
+    import x64
+    try:
+        code = image.read(rva, size, 'bind')[1]
+        rows = imagemodel.field_records(code, rva, size, image.image_base, rva + size)[0]
+    except (Reject, x64.DecodeError):
+        return {}
+    return {offset: target for offset, _width, kind, _tail, target in rows if kind == 'ADDR32NB'}
 
 
 pool_constant_bytes = literal_content.pool_constant
@@ -1651,6 +1674,7 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         fn_rva = parse_rva(fn['rva'])
         refs = pack_references(repo, fn)
         known = {r for r, _ in refs}
+        table_fields = None  # read once, and only for an image-base-relative reference
         calls, places = lifetime_calls(repo, fn)
         life_known = {r for entries in calls.values() for r, _ in entries}
         life_refs = [(r, [n]) for entries in calls.values() for r, n in entries if n]
@@ -1744,6 +1768,12 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                 pos, addend = None, 0
                 if value is None and base is not None:
                     pos = by_position(image, base, rel)
+                    if rel.kind == ADDR32NB and pos is not None and not is_funclet:
+                        if table_fields is None:
+                            size = parse_rva(fn['size']) if fn.get('size') is not None else None
+                            table_fields = image_base_fields(image, fn_rva, size)
+                        if table_fields.get(rel.offset) == pos:
+                            accept = accept | {pos}
                     # The field encodes the symbol plus the member offset the candidate stores in it, and
                     # the comparator adds that offset back, so the symbol's own RVA is what is bound. The
                     # pack lists the address actually used, so either form is evidence.
