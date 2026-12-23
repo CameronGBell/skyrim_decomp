@@ -12,7 +12,8 @@
 class BSSpinLockGuard
 {
 public:
-    // noexcept: agrees with the accepted definition in bscore/BSSpinLockGuard_199fa0.cpp, which declares it so.
+    // noexcept: the target's exception data for 0x98aae0 opens no entry at this call; its only entry is the later child attach.
+    // The accepted definition declares it the same way.
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;  // defined in bscore/BSSpinLockGuard_199fa0.cpp
 
     // Releases the lock.

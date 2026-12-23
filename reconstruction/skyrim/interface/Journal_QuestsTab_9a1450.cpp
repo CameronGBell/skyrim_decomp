@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Journal_QuestsTab_9a1450.h"
 
-// Starts with no view and an empty value.
+// Sets the flag at 0x30 from the check at 0x99a1a0, whose meaning is a guess. The view and the value only get their own default constructors.
 Journal_QuestsTab::Journal_QuestsTab() :
     unk30(Function99a1a0())
 {}

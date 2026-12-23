@@ -4,6 +4,7 @@
 // MapCameraStates, MapCameraStates::Exit, TESCameraState, BSIntrusiveRefCounted: EXE_RTTI
 // MapCamera, MapCamera::worldSpace, NiQuaternion, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::camera, TESCameraState::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MapCameraStates::Exit::GetRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls it GetCurrentRotation, and the community name of the base method is kept
 // MapCamera::unk00, TESCameraState::unk1C, Function15a8050, kDegreesToHalfAngle, a_angle: GUESS(low)
 #pragma once
 
