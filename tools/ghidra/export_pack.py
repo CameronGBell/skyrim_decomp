@@ -1734,18 +1734,18 @@ def shared_unit_functions(root=None):
     root = Path(root or REPO)
     out = defaultdict(list)
     progress = progress_io.load(root / 'data/progress.json')
-    for fn in progress['functions']:
-        path = fn.get('report')
-        if not path:
-            continue
-        try:
-            record = json.loads(record_store.read_text(root / path))
-        except FileNotFoundError:
-            continue
+    found = {}
+    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+        record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
         if unit:
-            symbol = run.get('function', {}).get('symbol')
+            found[path] = unit, run.get('function', {}).get('symbol')
+    for fn in progress['functions']:
+        path = fn.get('report')
+        if path in found:
+            unit, symbol = found[path]
             out[unit].append({'function_id': fn['id'], 'status': fn['status'], 'record': path,
                               'rva': hex(fn['rva']), 'size': fn['size'], 'symbol': symbol, 'community_name': fn['name']})
     return out

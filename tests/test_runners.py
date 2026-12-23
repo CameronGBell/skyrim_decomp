@@ -748,7 +748,7 @@ class AgentEndToEnd(unittest.TestCase):
         (bindir / 'cl').write_text(FAKE_CL)
         (bindir / 'cl').chmod(0o755)
         files = {}
-        for name in ('tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
+        for name in ('tools/compare_lambda.py', 'tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
                      'tools/literal_content.py', 'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py'):
             files[name] = ROOT / name
         pins = src / 'tools/verifier/pinned.sha256'

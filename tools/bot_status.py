@@ -16,6 +16,7 @@ a bot host, and says on the same issue which bots are quiet or behind. It also d
 day old, so the board does not fill up with them.
 """
 import argparse
+import collections
 import datetime
 import json
 import os
@@ -24,6 +25,7 @@ import re
 import secrets
 import subprocess
 import sys
+import threading
 import time
 
 import repo_slug
@@ -36,6 +38,7 @@ HURRIED_DRAIN = 3600  # seconds a restart asked for with /update waits for runni
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported
+WORK_EVERY = 3600  # seconds between two summaries of what the bot spent its time on
 COMMAND_KEPT = 86400  # a /update comment is deleted after this long; a running bot reads it within minutes
 SHA = re.compile(r'[0-9a-f]{40}')
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,31}')
@@ -80,6 +83,62 @@ def link(sha):
     return f'[`{sha[:10]}`](https://github.com/{REPOSITORY}/commit/{sha})'
 
 
+def minutes(seconds):
+    return f'{seconds:.0f} s' if seconds < 120 else f'{seconds / 60:.0f} min'
+
+
+def machine():
+    """The host's load and free memory, as far as it tells."""
+    parts = []
+    try:
+        parts.append(f'load {os.getloadavg()[2]:.1f} (15 min average) on {os.cpu_count()} cores')
+    except (AttributeError, OSError):  # Windows has no load average
+        parts.append(f'{os.cpu_count()} cores')
+    try:
+        info = dict(re.findall(r'^(\w+):\s+(\d+) kB', Path('/proc/meminfo').read_text(encoding='utf-8'), re.M))
+        parts.append(f'{int(info["MemAvailable"]) / 2**20:.1f} of {int(info["MemTotal"]) / 2**20:.1f} GB memory free')
+        used = int(info['SwapTotal']) - int(info['SwapFree'])
+        parts.append(f'{used / 2**20:.1f} GB swapped out')
+    except (OSError, KeyError, ValueError):  # Linux only
+        pass
+    return ', '.join(parts)
+
+
+class WorkMeter:
+    """How long the steps of the bot's PRs took lately. Holds step names and seconds only, so it can be posted."""
+
+    def __init__(self, names, clock=time.time):
+        self.names, self.clock, self.lock = names, clock, threading.Lock()
+        self.steps = collections.deque(maxlen=5000)  # (time it ended, step, seconds)
+
+    def add(self, step, seconds):
+        with self.lock:
+            self.steps.append((self.clock(), step, seconds))
+
+    def lines(self, running=(), calls=(), period=WORK_EVERY):
+        """The summary. `running` are Progress entries, `calls` the review calls as (ended, seconds, ok, model)."""
+        now = self.clock()
+        with self.lock:
+            recent = [step for step in self.steps if step[0] >= now - period]
+        out, taken = [], {}
+        for _, step, seconds in recent:
+            taken.setdefault(self.names.get(step, step), []).append(seconds)
+        if taken:
+            out.append('Steps finished: ' + '; '.join(
+                f'{name} {len(times)}x, {minutes(sum(times))} in all, longest {minutes(max(times))}'
+                for name, times in sorted(taken.items(), key=lambda item: -sum(item[1]))))
+        for entry in sorted(running, key=lambda entry: entry['started_at']):
+            count = f' ({entry["done"]} of {entry["total"]} done)' if entry['total'] > 1 else ''
+            out.append(f'Running: #{entry["pr"]}, {self.names.get(entry["stage"], entry["stage"])}{count}, for '
+                       f'{minutes(now - entry["started_at"])}')
+        if calls:
+            times = sorted(call[1] for call in calls)
+            failed = sum(not call[2] for call in calls)
+            out.append(f'AI review calls ({", ".join(sorted({str(call[3]) for call in calls}))}): {len(calls)}, typically '
+                       f'{minutes(times[len(times) // 2])}, longest {minutes(times[-1])}, {failed} failed')
+        return [*(out or ['No PR work']), 'Machine: ' + machine()]
+
+
 def render(row, now):
     """The bot's comment. `row` is also embedded as JSON, which is what `check` reads."""
     lines = [f'**{row["name"]}** (`{row["login"]}`)', '', '| | |', '|---|---|',
@@ -91,7 +150,10 @@ def render(row, now):
         lines.append(f'| Last update error | `{row["error"]}` |')
     if row.get('answer'):
         lines.append(f'| Last `/update` | {row["answer"]} |')
-    lines += [f'| Checked in | {utc(now)} |', '', f'<!-- bot-status v1 {json.dumps(row, sort_keys=True)} -->']
+    lines += [f'| Checked in | {utc(now)} |', '']
+    if row.get('work'):
+        lines += [f'The hour before {row["work_at"]}:', '', *(f'- {line}' for line in row['work']), '']
+    lines += [f'<!-- bot-status v1 {json.dumps(row, sort_keys=True)} -->']
     return '\n'.join(lines)
 
 
@@ -124,11 +186,13 @@ class Board:
 
     `api(method, path, payload)` returns parsed JSON. `watcher` is the MainWatcher, or None when nothing updates this
     bot while it runs; `mode` then says why ('held', 'manual' or 'restart': a restart alone fetches new tools). Only
-    'restart' may exit to update, so it is for a bot whose supervisor starts it again.
+    'restart' may exit to update, so it is for a bot whose supervisor starts it again. `summary()` returns the lines
+    on what the bot spent the last hour on; it is asked every WORK_EVERY seconds.
     """
 
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
-                 log=print):
+                 log=print, summary=None):
+        self.summary, self.work, self.summed = summary, None, clock()
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
         self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
@@ -263,7 +327,8 @@ class Board:
         self.ticked = self.clock()
         trouble = None
         # Each step on its own: a bot that cannot read commands still says that it is alive.
-        for step in (self.read_commands, self.act, lambda: self.settle(draining), lambda: self.post(draining)):
+        for step in (self.read_commands, self.act, lambda: self.settle(draining), self.refresh_work,
+                     lambda: self.post(draining)):
             try:
                 step()
             except Exception as exc:  # the board is an extra; the poll must not die of it
@@ -272,6 +337,14 @@ class Board:
             self.log(f'board: {trouble}', file=sys.stderr, flush=True)
         self.trouble = trouble
 
+    def refresh_work(self):
+        """A new summary once an hour, so the comment's edit history shows where each hour went."""
+        now = self.clock()
+        if self.summary is None or now - self.summed < WORK_EVERY:
+            return
+        self.summed = now
+        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in self.summary()], work_at=utc(now))
+
     def row(self, draining):
         request = self.saved.get('request')
         answer = (f'by `{request["by"]}`, {request["at"]}: working on it' if isinstance(request, dict)
@@ -279,7 +352,8 @@ class Board:
         error = self.watcher.last_error if self.watcher is not None else None
         return dict(id=self.saved['id'], name=self.name, login=self.login, running=self.running,
                     started=int(self.started), pinned=self.watcher.pinned() if self.watcher is not None else None,
-                    state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer)
+                    state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer,
+                    **(self.work or {}))
 
     def post(self, draining):
         row = self.row(draining)

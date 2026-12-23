@@ -1913,7 +1913,7 @@ def visible_sticky(body):
     """The human-visible sticky body without trailing claim-activity or peer-sync HTML tags, and without the fix
     deadline line, which `sticky_body` derives from the status kind (so a peer's sticky from before the line
     existed still compares equal)."""
-    text = pr_claims.ACTIVITY.sub('', body or '')
+    text = pr_claims.STEP.sub('', pr_claims.ACTIVITY.sub('', body or ''))
     text = BOT_STATE_RE.sub('', text)
     text = text.replace('\n\n' + FIX_DEADLINE_NOTICE, '')
     return text.strip()
@@ -2516,6 +2516,34 @@ def merge_review_texts(texts):
 PROGRESS_INTERVAL = 60  # seconds between progress writes inside one stage
 PROGRESS_EVERY = 25  # ...or this many finished units, whichever comes first
 PROGRESS_STUCK_AFTER = 600  # a watcher treats an entry this old as stuck
+STEP_POST_EVERY = 600  # seconds between two posts of the current step on one PR, also across retries
+STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) posts no step
+STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
+STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
+# Steps with nothing to count: how old their entry is says nothing about a hang.
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish'})
+STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
+              'accepted': 'looking for accepted functions this PR affects',
+              'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
+              'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
+              'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
+              'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result'}
+WORK = bot_status.WorkMeter(STEP_NAMES)
+
+
+def work_summary(bot):
+    """The status board's lines on the last hour: steps, running PRs, review calls and the machine."""
+    running = [dict(entry) for progress in list(bot.progress_by_tag.values()) if (entry := progress.entry)]
+    return WORK.lines(running, TOKENS.calls_since(time.time() - bot_status.WORK_EVERY))
+
+
+def step_text(entry, now):
+    """The sticky's line for a Progress entry. One line, as `pr_claims.STEP` expects."""
+    count = f' ({entry["done"]} of {entry["total"]} done)' if entry['total'] > 1 else ''
+    minutes = max(0, int((now - entry['started_at']) / 60))
+    return (f'\n\n<!-- pr-step -->**Working on it:** {STEP_NAMES.get(entry["stage"], entry["stage"])}{count}, for '
+            f'{minutes} min so far. Updated {bot_status.utc(now)}; the next update comes in about '
+            f'{STEP_POST_EVERY // 60} minutes.')
 
 
 def write_json_atomic(path, data):
@@ -2539,10 +2567,20 @@ class Progress:
 
     The state file only changes when a stage completes, so a compare of hundreds of units looks the same
     slow or stuck. Counts here only grow within a stage; a new stage starts again from zero.
+
+    `post(entry)` tells the PR, from one thread of its own (`start_posting`), so that a slow GitHub holds up no
+    worker. `posts` is {PR: time of its last post}, shared by every attempt. Whoever writes a result calls
+    `stop_posting` first: a post that came later would put the old text back over it. The time each stage took
+    goes to `meter`.
     """
 
     def __init__(self, directory, number, head, clock=time.time, interval=PROGRESS_INTERVAL,
-                 every=PROGRESS_EVERY, say=None):
+                 every=PROGRESS_EVERY, say=None, post=None, meter=None, posts=None, until=float('inf')):
+        self.post, self.meter, self.until = post, meter, until  # no posts after `until`
+        self.posts = {} if posts is None else posts
+        self.began = clock()
+        self.stopped = threading.Event()
+        self.post_lock = threading.RLock()  # held for a whole read and write of the PR's status comment
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
         self.clock, self.interval, self.every = clock, interval, every
@@ -2555,9 +2593,46 @@ class Progress:
     def begin(self, stage, total):
         with self.lock:
             now = self.clock()
+            self._stage_over(now)
             self.entry = dict(pr=self.number, head=self.head[:12], stage=stage, done=0, total=total,
                               passed=0, failed=0, started_at=now, updated_at=now)
             self._write(now)
+
+    def _stage_over(self, now):
+        if self.meter is not None and self.entry is not None:
+            self.meter.add(self.entry['stage'], now - self.entry['started_at'])
+
+    def start_posting(self, tick=STEP_POST_TICK):
+        if self.post is None:
+            return
+
+        def beat():
+            while not self.stopped.wait(tick):
+                self.post_step()
+        threading.Thread(target=beat, daemon=True).start()
+
+    def post_step(self):
+        """Post the current step if one is due and no result has been written."""
+        with self.post_lock:
+            now = self.clock()
+            last = self.posts.get(self.number)
+            with self.lock:
+                entry = dict(self.entry) if self.entry is not None else None
+            if (self.stopped.is_set() or entry is None or now >= self.until or now - self.began < STEP_POST_AFTER
+                    or last is not None and now - last < STEP_POST_EVERY):
+                return
+            self.posts[self.number] = now
+            try:
+                self.post(entry)
+            except Exception as exc:  # noqa: BLE001 - advisory, like the file: it must never fail the stage
+                print(f'{stamp()} pr {self.number}: step not posted: {type(exc).__name__}: {exc}', file=sys.stderr,
+                      flush=True)
+
+    def stop_posting(self):
+        """No post after this returns; one that is under way is waited for (its GitHub calls have timeouts)."""
+        self.stopped.set()
+        with self.post_lock:
+            pass
 
     def advance(self, ok=None, count=1):
         """One more unit finished (`ok` None when it has no pass/fail meaning); writes when due."""
@@ -2613,6 +2688,7 @@ class Progress:
 
     def clear(self):
         with self.lock:
+            self._stage_over(self.clock())
             self.entry = None
         try:
             self.path.unlink()
@@ -2639,9 +2715,11 @@ def progress_lines(directory, now=None):
             continue
         age = max(0, int(now - entry.get('updated_at', now)))
         # A finished stage leaves its entry behind while the PR sits in a stage with no counts (the hash-run
-        # wait, the next review); that age says nothing about a hang, so it is not flagged.
+        # wait, the next review); that age says nothing about a hang, so it is not flagged. The same goes for a
+        # step that has no count of its own.
         finished = entry.get('total') is not None and entry.get('done', 0) >= entry['total']
-        flag = ' (stage complete, later stage untracked)' if finished else (
+        uncounted = entry.get('stage') in UNCOUNTED_STEPS or entry.get('stage') == 'review' and entry.get('total') == 1
+        flag = ' (stage complete, later stage untracked)' if finished else ' (stage without a count)' if uncounted else (
             ' STUCK' if age > PROGRESS_STUCK_AFTER else '')
         lines.append(f'pr{entry.get("pr")} {entry.get("head")} {entry.get("stage")} '
                      f'{entry.get("done")}/{entry.get("total")} pass={entry.get("passed", 0)} '
@@ -2861,6 +2939,7 @@ class Bot:
         self.main_watch = MainWatch(self.fetch_main_red)
         self.clock = time.time
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
+        self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
         self.claude_paused_until = [0.0]
@@ -3322,6 +3401,29 @@ class Bot:
     def gh_json(self, *args, **kwargs):
         return json.loads(self.run(['gh', *args], **kwargs).stdout)
 
+    def fetch_main_and_pr(self, number):
+        """Fetch main and the PR's head; a failure is not raised.
+
+        GitHub can lose the `pull/N/head` ref of an open PR (seen on two at once). Git then fetches nothing at all,
+        so main is fetched again without it.
+        """
+        if self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False).returncode:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], check=False)
+
+    def fetch_pr(self, number, head):
+        """Fetch main and make sure the commit `head` is here; raises Stop when it cannot be had."""
+        self.fetch_main_and_pr(number)
+        if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+            self.run(['git', 'fetch', '--quiet', 'origin', head])
+
+    def fetch_missing_head(self, number, head):
+        """Fetch the PR's head commit unless it is here already; by its id when the PR's ref is
+        gone or has moved on."""
+        if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+            self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'], check=False)
+            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+                self.run(['git', 'fetch', '--quiet', 'origin', head])
+
     def changed_unit_texts(self, pr):
         """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
@@ -3330,8 +3432,7 @@ class Bot:
             return {}
         texts = {}
         with self.root_lock:
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
+            self.fetch_missing_head(number, head)
             base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
             for unit in units:
                 texts[unit] = tuple([shown.stdout.decode('utf-8', 'replace') for suffix in self_review.UNIT_SUFFIXES
@@ -3436,8 +3537,7 @@ class Bot:
 
         def carries(older):
             with self.root_lock:
-                if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                    self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
+                self.fetch_missing_head(number, head)
                 if self.run(['git', 'merge-base', '--is-ancestor', older, head], check=False).returncode:
                     return False
                 # Inspect each commit on the PR's own line, so a reconstruction edit followed by a revert is still
@@ -3622,7 +3722,7 @@ class Bot:
                         or not name.endswith(self_review.UNIT_SUFFIXES)):
                     return False
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
+            self.fetch_main_and_pr(number)
             if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
                 if self.run(['git', 'fetch', '--quiet', 'origin', head], check=False).returncode:
                     return False
@@ -3832,7 +3932,7 @@ class Bot:
         try:
             if main is None:
                 with self.root_lock:
-                    self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
+                    self.fetch_main_and_pr(number)
                     main = self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
             clash = duplicate_rva.against_main(self.root, main, head)
         except (Stop, subprocess.SubprocessError, OSError, SystemExit):
@@ -3907,7 +4007,10 @@ class Bot:
                 and pr_claims.STICKY_MARKER.match(r.get('body') or '')]
 
     def say(self, number, body, create=True):
-        """Update the one live sticky, retaining any claim note."""
+        """Update the one live sticky, retaining any claim note. Ends the step posts of this attempt."""
+        live = self.live_progress(number)
+        if live:
+            live.stop_posting()
         comments = self.bot_comments(number)
         if comments:
             previous = comments[-1]['body']
@@ -3926,11 +4029,44 @@ class Bot:
             return False
         return bool(live) and not live.startswith(head)
 
-    def note_claim_activity(self, number, *, lapsed=False):
+    def live_progress(self, number):
+        """The Progress of the attempt that is working on this PR, or None."""
+        return next((p for p in list(getattr(self, 'progress_by_tag', {}).values()) if p.number == number), None)
+
+    def note_step(self, entry):
+        """Say on the PR what the bot is doing with it (a Progress entry)."""
+        self.note_claim_activity(entry['pr'], step=step_text(entry, self.clock()))
+
+    def clear_step(self, number):
+        """Take the step line off a sticky that no result replaced, for example when the PR is retried later. True when
+        no line of this bot is left."""
+        try:
+            comments = self.bot_comments(number)
+            if comments and (comments[-1].get('login') or '').casefold() == self.login:
+                body = comments[-1]['body']
+                if pr_claims.STEP.search(body):
+                    self.write_sticky(number, comments, pr_claims.STEP.sub('', body), create=False)
+        except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError, pr_claims.ClaimError) as exc:
+            print(f'{stamp()} pr {number}: step line not removed: {type(exc).__name__}: {exc}', file=sys.stderr,
+                  flush=True)
+            return False
+        return True
+
+    def note_claim_activity(self, number, *, lapsed=False, step=None):
         """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
-        in a new comment, or with a new edit time, it reads like a verdict on the current one."""
+        in a new comment, or with a new edit time, it reads like a verdict on the current one. `step` is the line
+        that says what the bot is doing; without one the line this bot put there stays."""
+        live = self.live_progress(number)
+        with live.post_lock if live else contextlib.nullcontext():
+            self._note_claim_activity(number, lapsed, step, live.stopped.is_set if live and step else lambda: False)
+
+    def _note_claim_activity(self, number, lapsed, step, over):
         comments = self.bot_comments(number)
-        body = (pr_claims.ACTIVITY.sub('', comments[-1]['body']) if comments else
+        previous = comments[-1]['body'] if comments else ''
+        if step is None and not lapsed and comments and (comments[-1].get('login') or '').casefold() == self.login:
+            shown = pr_claims.STEP.search(previous)
+            step = shown[0] if shown else ''
+        body = (pr_claims.STEP.sub('', pr_claims.ACTIVITY.sub('', previous)) if comments else
                 STICKY + '\n\nPR claim active. Bot results pending.')
         old = STICKY_HEAD_RE.match(body)
         if old and self.pushed_since(number, old[1]):
@@ -3939,7 +4075,9 @@ class Bot:
                     f'status was about an earlier version ({old[1][:8]}).')
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
-        body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
+        body += (step or '') + f'\n<!-- pr-claim activity={time.time_ns()} -->'
+        if over():  # a result is waiting to be written, so this step no longer matters
+            return
         self.write_sticky(number, comments, body, create=True, keep_peer=False)
 
     def peer_sticky_current(self, existing_body, new_body):
@@ -4640,6 +4778,27 @@ class Bot:
                 f'acceptance binds the old unit: {", ".join(f"0x{r:x}" for r in sorted(companions))}. Judge them '
                 'by the same checklist against the new unit text.\n')
 
+    @staticmethod
+    def accepted_sources(tree, inventory, build, skip, wanted):
+        """[(function, its record's `source`)] in inventory order for the matched functions of `build` whose RVA is
+        not in `skip` and whose source `wanted` accepts; a source without a unit never counts.
+
+        Reads the records in bulk: one at a time, in inventory order, this pass over every record took minutes, and
+        a PR needs it three times. A record that is not JSON is passed over; one that cannot be read at all stops the
+        scan, so that no function is silently left out.
+        """
+        rows = [fn for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'
+                and fn['rva'] not in skip and fn.get('report')]
+        found = {}
+        for path, text in record_store.read_many(tree, {fn['report'] for fn in rows}):
+            try:
+                source = json.loads(text).get('source') or {}
+            except ValueError:
+                continue
+            if source.get('compiled') and wanted(source):
+                found[path] = source
+        return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
+
     def companions(self, units, files, functions):
         """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
 
@@ -4654,16 +4813,10 @@ class Bot:
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
         inventory = self.progress_inventory(tree)
         named, current, out = set(functions), {}, {}
-        for fn in inventory['functions']:
-            if fn['build_id'] != target or fn['status'] != 'matched' or fn['rva'] in named or not fn.get('report'):
-                continue
-            try:
-                source = json.loads(record_store.read_text((tree / fn['report']))).get('source') or {}
-            except (OSError, ValueError):
-                continue
-            unit = source.get('compiled')
-            if not unit or not (unit in units or changed & set(source.get('translation_unit') or ())):
-                continue
+        for fn, source in self.accepted_sources(
+                tree, inventory, target, named,
+                lambda source: source['compiled'] in units or changed & set(source.get('translation_unit') or ())):
+            unit = source['compiled']
             key = (unit, source.get('digest_method'))
             if key not in current:
                 current[key] = tu_digest(tree, include_closure(tree, unit), key[1]) if (tree / unit).is_file() else None
@@ -4683,16 +4836,11 @@ class Bot:
         inventory = self.progress_inventory(tree)
         present = set(named) | {r for rs in units.values() for r in rs}
         out = []
-        for fn in inventory['functions']:
-            if fn['build_id'] != target or fn['status'] != 'matched' or fn['rva'] in present or not fn.get('report'):
-                continue
-            try:
-                source = json.loads(record_store.read_text((tree / fn['report']))).get('source') or {}
-            except (OSError, ValueError):
-                continue
-            unit = source.get('compiled')
-            if not unit or not (unit in changed or unit[:-4] + '.h' in changed or unit in units):
-                continue
+        for fn, source in self.accepted_sources(
+                tree, inventory, target, present,
+                lambda source: (source['compiled'] in changed or source['compiled'][:-4] + '.h' in changed
+                                or source['compiled'] in units)):
+            unit = source['compiled']
             # An untouched unit still names its function; only a unit the PR edits or deletes can drop it.
             texts = [(tree / (unit[:-4] + ext)).read_text() for ext in ('.h', '.cpp')
                      if (tree / (unit[:-4] + ext)).is_file()]
@@ -5711,7 +5859,13 @@ class Bot:
             finally:
                 live = self.progress_by_tag.pop(f"{pr['number']}-{pr['headRefOid'][:8]}", None)
                 if live:
+                    live.stop_posting()
                     live.clear()
+                    # From the head's state, not from this attempt: the line may be from one that was killed, or
+                    # whose clearing failed.
+                    shown = State(live.path.parent, pr['number'], pr['headRefOid'])
+                    if self.active_claim and shown.get('step_shown') and self.clear_step(pr['number']):
+                        shown.drop('step_shown')
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
@@ -5873,7 +6027,14 @@ class Bot:
         leak_policy = self.leak_policy
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
-        self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(directory, number, head)
+        def post(entry):
+            state.set('step_shown', True)  # first: a bot killed during the post must still find the line later
+            self.note_step(entry)
+        live = not self.dry_run and self.active_claim
+        progress = self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(
+            directory, number, head, meter=WORK, posts=self.step_posts, post=post if live else None,
+            until=state.once('first_tried', time.time) + STEP_POST_FOR if live else 0)
+        progress.start_posting()
         rejected = rejection_info(state)
         if rejected['reason'] and self.code_is_newer(rejected.get('code')):
             if stage := REJECTED_STAGE.get(rejected['reason']):
@@ -5916,10 +6077,9 @@ class Bot:
             decision = dict(blocked='scope', merge=False, verdicts={})
             state.set('decision', decision)
             return self.finish(pr, state, decision, started, comment=SCOPE_COMMENT)
+        progress.begin('prepare', 1)
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
         pinned = base  # an explicit base (a replay) is also the reference for what has already landed
         base = base or self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         state.once('base_sha', lambda: base)
@@ -5938,9 +6098,11 @@ class Bot:
         self.prepare_tree(tip or base)
         self.overlay(head, files)
         if deletion_lane(files):
+            progress.begin('lane', 1)
             return self.process_deletion(pr, state, files, base, started)
         lane = self.comment_lane(pr, base, files)
         if lane:
+            progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
         if state.once('autofix_tried', lambda: self.autofix(pr, state, files)):
             # The branch has a new head; this one is finished and the next tick starts the new one.
@@ -5980,6 +6142,7 @@ class Bot:
         grep = self.leak_scan(state, base, head)
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
+        progress.begin('accepted', 1)
         extra_units = state.once('companions', lambda: self.companions(units, files, functions))
         extra = sorted({r for rs in extra_units.values() for r in rs})
         # Named functions go stale too; the companion list leaves them out because they are reviewed as the PR's own.
@@ -5998,7 +6161,9 @@ class Bot:
 
         def mac():
             try:
-                return mac_stage()
+                got = mac_stage()
+                progress.begin('ci-wait', 1)
+                return got
             finally:
                 mac_done.set()
 
@@ -6025,6 +6190,7 @@ class Bot:
             f_mac, f_ci = pool.submit(mac), pool.submit(ci)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
+        progress.begin('checks', 1)
         host1 = self.settle_ci_debt(host1)
         carried = state.once('carried' + sfx, lambda: self.carry_host1(base, files, everything, check_units, host1,
                                                                         host2, state))
@@ -6054,6 +6220,7 @@ class Bot:
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
             evidence = self.review_evidence(tag, passed, host1, host2, state)
+            progress.begin('review', 1)  # `review` counts its parts when there are several
             text = self.reviewed(state, 'review_text' + sfx, lambda: self.review(
                 number, head, base, passed, grep, check_units, evidence, {f['filename'] for f in files}, extra,
                 state, sfx), pr=pr)
@@ -6062,6 +6229,7 @@ class Bot:
             grounds = review_grounds(text, passed)
             evidence_kinds = review_leak_evidence(text)
             places = review_leak_places(text, {f['filename'] for f in files})
+        progress.begin('finish', 1)
         origin_problems, origin_permitted = [], []
         claimed = set(evidence_kinds)
         if leak == 'yes' and 'origin-similarity' in claimed:
@@ -6347,9 +6515,7 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
         base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         decision = state.get('decision')
         if not decision:
@@ -6455,9 +6621,7 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
         base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         decision = state.get('decision')
         if not decision:
@@ -6794,9 +6958,7 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
         base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         decision = state.get('decision')
         if not decision:
@@ -6876,9 +7038,7 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
         base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
         decision = state.get('decision')
         if not decision:
@@ -7640,7 +7800,7 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         try:
             with self.root_lock:
-                self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
+                self.fetch_main_and_pr(number)
                 if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
                     return []
                 merged = self.run(['git', 'merge-tree', '--write-tree', '--name-only', '--no-messages',
@@ -7678,9 +7838,7 @@ class Bot:
         scratch = self.work / 'merge-scratch' / f'pr{number}'
         git = ['git', '-c', f'core.hooksPath={os.devnull}', '-c', 'merge.conflictStyle=diff3']
         with self.root_lock:
-            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
-            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-                self.run(['git', 'fetch', '--quiet', 'origin', head])
+            self.fetch_pr(number, head)
             main = self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
             self.run(['git', 'worktree', 'prune'], check=False)
             if scratch.exists():
@@ -9712,7 +9870,8 @@ def main(argv=None):
                 running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
                 board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher,
                                          board_mode(a.restart_on, a.restart_after, held, watcher),
-                                         name=os.environ.get('SR_BOT_NAME', '').strip() or None)
+                                         name=os.environ.get('SR_BOT_NAME', '').strip() or None,
+                                         summary=lambda: work_summary(bot))
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
         if not a.dry_run:

@@ -165,6 +165,12 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `[extra_env]` (letters, digits, `-` and `_`); without one it is `bot-` plus a random ID kept in
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
+Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
+and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
+history keeps the earlier hours, so a slow bot can be looked into without its log. On a PR, the bot's status comment
+says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
+goes away with the result.
+
 An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
 or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision

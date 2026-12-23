@@ -12,7 +12,7 @@ the game code down by area. Counts marked "est." are estimates.
 ## Class map
 
 Every cell is one function and every tile is one class, for the in-scope code whose class is known;
-green cells are accepted. Only the largest classes of each area are named, so most accepted
+blue cells are accepted. Only the largest classes of each area are named, so most accepted
 functions sit in classes the map does not draw.
 
 ![Class map for build sse-steam-1-7-104](progress-map.svg)

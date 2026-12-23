@@ -158,9 +158,10 @@ def source_state(task, closure):
     if internal:
         comparator = check.compare_internal.comparator_source_sha256()
     else:
-        # Chosen per function after the compile (tools/compare_signed.py select).
+        # Chosen per function after the compile (tools/compare_lambda.py select).
         comparator = (f'{check.compare_runtime.comparator_source_sha256()}, or for a function with a negative ADDR32NB '
-                      f'addend {check.compare_signed.comparator_source_sha256()}')
+                      f'addend {check.compare_signed.comparator_source_sha256()}, or with a compiler lambda name in a symbol '
+                      f'{check.compare_lambda.comparator_source_sha256()}')
     return (head.stdout.strip(), pipeline.git_dirty(closure + [task['recipe'], task['symbols_repo']] + RESULT_TOOLS),
             comparator)
 

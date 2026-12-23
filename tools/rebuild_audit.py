@@ -23,7 +23,7 @@ import time
 
 import progress_io
 
-TOOL_FILES = ('tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py',
+TOOL_FILES = ('tools/compare_lambda.py', 'tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py',
               'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py', 'tools/literal_content.py',
               'tools/verifier/verify_function.py',
               'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py', 'tools/verifier/pinned.sha256', 'builds/target.json')

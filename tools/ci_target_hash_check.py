@@ -62,6 +62,8 @@ CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/veri
 # Files an owner PR carries beside its units (match records, inventory, generated images and index). The hash job
 # reads none of them as source: it neither compiles nor trusts them, and the scope job judges their presence.
 CARRIED_RECORD = re.compile(r'reports/[^/]+/0x(?P<rva>[0-9a-f]+)\.json')
+# The unit a match record names, as text: enough to skip parsing a record of a unit nobody asked for.
+COMPILED = re.compile(r'"compiled":\s*"([^"\\]*)"')
 CARRIED = re.compile(r'reports/[^/]+/0x[0-9a-f]+(?:\.review)?\.json|data/progress\.json|docs/progress(?:-map)?\.svg'
                      r'|reconstruction/INDEX\.md')
 
@@ -331,15 +333,26 @@ def without_rebound(known, rebound):
     return {unit: [e for e in entries if rebound.get(e['rva'], unit) == unit] for unit, entries in known.items()}
 
 
-def bindings(root):
-    """Only public main records provide existing symbol/recipe bindings."""
-    inventory = progress_io.load(root / 'data/progress.json')
+def bindings(root, units=None):
+    """{unit: entries}: only public main records provide existing symbol/recipe bindings. `units` limits it to those.
+
+    A record names its unit only inside, so every record is still looked at. They are read in bulk: one at a time in
+    inventory order unpacked the same packs over and over, minutes per run.
+    """
+    functions = [fn for fn in progress_io.load(root / 'data/progress.json')['functions'] if fn.get('report')]
+    texts = {}
+    for path, text in record_store.read_many(root, {fn['report']: None for fn in functions}):
+        compiled = COMPILED.findall(text) if units is not None else ()
+        if not compiled or not units.isdisjoint(compiled):
+            texts[path] = text
     result = {}
-    for fn in inventory['functions']:
-        if not fn.get('report') or not record_store.is_file(root / fn['report']):
+    for fn in functions:
+        if fn['report'] not in texts:
             continue
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(texts[fn['report']])
         if not record.get('source', {}).get('compiled') or not record.get('runs'):
+            continue
+        if units is not None and record['source']['compiled'] not in units:
             continue
         report = record['runs'][0]['report']
         # Contract v3 internal selectors require more than a bare symbol; report no-target.
@@ -420,6 +433,7 @@ def include_candidates(tree, changed, graph=None):
 
 
 def requests(tree, changed, known, work=None):
+    """The functions to compile for the changed files. `known` is {unit: bindings}, or a function giving it for a set of units."""
     from check_source_digest import include_closure as cached_closure, source_digest_cache
     import revision_cache
     tree = Path(tree)
@@ -441,6 +455,8 @@ def requests(tree, changed, known, work=None):
             units = sorted(unit for unit in candidates if changed.intersection(cached_closure(tree, unit)))
         if key and revision_cache.snapshot(tree, roots=None) == snapshot:
             revision_cache.save(tree, 'affected-units', key, units)
+    if callable(known):
+        known = known(set(units))
     result = []
     for unit in sorted(units):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
@@ -776,8 +792,8 @@ def main(argv=None):
         trusted = base_view(ROOT, a.base, a.work)
         report.update(trusted_inputs(trusted))
         if a.command == 'prepare':
-            refs = requests(tree, changed, without_rebound(bindings(trusted), rebound_units(ROOT, a.base, a.head)),
-                            work=a.work)
+            refs = requests(tree, changed, lambda units: without_rebound(
+                bindings(trusted, units), rebound_units(ROOT, a.base, a.head)), work=a.work)
             request_file.write_text(json.dumps(dict(base=a.base, head=a.head, refs=refs)))
             report['intake'] = 'pass'
             report['requested_functions'] = len(refs)

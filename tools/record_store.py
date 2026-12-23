@@ -149,6 +149,33 @@ def is_file(path):
 exists = is_file
 
 
+def read_many(root, paths):
+    """Yield (path, text) for each of the root-relative record `paths` that exists, shard by shard, not in input order.
+
+    The same answers as `is_file` and `read_text` one at a time. For a large part of the store that way costs
+    several file-system calls per record, and unpacks a shard again whenever the order comes back to it.
+    """
+    root = Path(root)
+    packed, loose = {}, {}
+    for path in paths:
+        parts = path.split('/')
+        found = shard_of(parts[2]) if len(parts) == 3 and parts[0] == 'reports' else None
+        if found is not None:
+            folder = root / parts[0] / parts[1]
+            if parts[1] not in loose:
+                loose[parts[1]] = {e.name for e in os.scandir(folder)} if folder.is_dir() else set()
+            if parts[2] not in loose[parts[1]]:
+                packed.setdefault((folder, *found), []).append((path, parts[2]))
+                continue
+        if is_file(root / path):
+            yield path, read_text(root / path)
+    for (folder, *_shard), members in packed.items():
+        entries = load_shard(pack_path(folder, members[0][1]))
+        for path, name in members:
+            if name in entries:
+                yield path, entries[name]
+
+
 def names(build_dir, kind=None):
     """Sorted record names of a build, loose and packed, optionally one of match/review/history/sym."""
     build_dir = Path(build_dir)

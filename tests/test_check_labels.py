@@ -440,7 +440,8 @@ class ConfirmNoteTests(unittest.TestCase):
 
     def test_source_state_uses_the_tasks_comparator_engine(self):
         for functions, expected in (([{'rva': 16}], (self.confirm.check.compare_runtime,
-                                                     self.confirm.check.compare_signed)),
+                                                     self.confirm.check.compare_signed,
+                                                     self.confirm.check.compare_lambda)),
                                     ([{'rva': 16, 'internal_selector': {}}],
                                      (self.confirm.check.compare_internal,))):
             task = {'functions': functions, 'recipe': 'recipe.json', 'symbols_repo': 'map.json'}

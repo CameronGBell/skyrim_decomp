@@ -22,10 +22,11 @@ img{max-width:100%}
 
 /* Compass */
 .compass{position:fixed;z-index:20;top:10px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 16px))}
+/* Border pictures of the bars keep their proportions: image width = slice x height / picture height. */
 /* The plate's rails run 9px and 39px down: names sit centred between them, and the marker of the
    open page sits on the upper rail. */
 .compass>div{display:flex;align-items:stretch;justify-content:space-evenly;gap:6px;height:48px;padding:0 12px;
-border-style:solid;border-width:0 38px;border-image:url(ui/compass.svg) 0 59 fill / 0 54px stretch;text-transform:uppercase}
+border-style:solid;border-width:0 38px;border-image:url(ui/compass.svg) 0 59 fill / 0 59px stretch;text-transform:uppercase}
 .compass a{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;padding:0 4px;text-decoration:none;color:var(--text);font-size:17px;line-height:1;white-space:nowrap}
 .compass a::before{content:"";position:absolute;left:50%;top:5px;width:7px;height:7px;margin-left:-4.5px;border:1px solid var(--white);transform:rotate(45deg);opacity:0}
 .compass a:hover,.compass a[aria-current]{color:var(--white)}
@@ -101,7 +102,7 @@ html.js .back{position:fixed;z-index:21;left:18px;top:20px;text-decoration:none;
 /* Short desktop windows: tighten the skills furniture so the constellation keeps the room. */
 @media(max-height:720px) and (min-width:821px){
 html.js .home .skills{padding-top:58px}
-html.js .home .plate{min-height:40px}.js .home .plate b{font-size:20px}
+html.js .home .plate{min-height:42px;border-image-width:0 48px}.js .home .plate b{font-size:20px}
 html.js .home .tray{font-size:16px;padding-block:0 3px}
 html.js .home .about{max-width:none;font-size:15px;line-height:1.25;margin-top:0}
 html.js .home .skill-view details{font-size:13px;line-height:1.2}
@@ -116,8 +117,8 @@ html.js .home .denom{font-size:12px;padding-bottom:3px}
 .skills{display:flex;flex-direction:column;align-items:center;padding:76px 0 0;overflow:hidden;background:#07121f url(ui/nebula.svg) center/cover}
 .skills>*{flex-shrink:0}
 .topbar{width:min(900px,calc(100% - 12px));text-align:center}
-.plate{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:52px;padding:2px 14px;
-border-style:solid;border-width:0 40px;border-image:url(ui/tabbar.svg) 0 64 fill / 0 56px stretch}
+.plate{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px;padding:2px 14px;
+border-style:solid;border-width:0 40px;border-image:url(ui/tabbar.svg) 0 64 fill / 0 64px stretch}
 .plate b{font-weight:400;font-size:25px;color:var(--white);margin-left:4px}
 .plate .bar{margin-left:8px;width:150px}
 .tray{display:inline-block;margin:0;padding:3px 44px 7px;font-size:22px;color:var(--white);background:rgba(3,5,8,.72);border-bottom:1px solid var(--line);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,26px 100%)}
@@ -165,30 +166,31 @@ border-style:solid;border-width:0 40px;border-image:url(ui/tabbar.svg) 0 64 fill
 .journal{display:flex;flex-direction:column;align-items:center;padding:74px 10px 0}
 .world{position:absolute;z-index:-1;inset:0;background:#232a2e url(ui/world.svg) center bottom/cover;filter:brightness(.64) saturate(.8)}
 .tabbar{display:flex;align-items:center;justify-content:space-around;width:min(900px,100%);min-height:56px;text-transform:uppercase;font-size:26px;
-border-style:solid;border-width:0 40px;border-image:url(ui/tabbar.svg) 0 64 fill / 0 56px stretch}
+border-style:solid;border-width:0 40px;border-image:url(ui/tabbar.svg) 0 64 fill / 0 64px stretch}
 .tabbar a,.tabbar button{text-decoration:none;color:#c4c4be;padding:0 28px;position:relative;text-transform:uppercase;text-align:center;line-height:1.1}
 .tabbar [aria-pressed=true],.tabbar [aria-current]{color:var(--white)}
 .tabbar [aria-pressed=true]::before,.tabbar [aria-current]::before,.tabbar [aria-pressed=true]::after,.tabbar [aria-current]::after{content:"";position:absolute;top:50%;margin-top:-8px;border:8px solid transparent}
 .tabbar [aria-pressed=true]::before,.tabbar [aria-current]::before{left:2px;border-left-width:0;border-right:11px solid var(--white)}
 .tabbar [aria-pressed=true]::after,.tabbar [aria-current]::after{right:2px;border-right-width:0;border-left:11px solid var(--white)}
 .frame{display:grid;grid-template-columns:270px minmax(0,1fr);width:min(1120px,100%);height:max(600px,calc(100svh - 222px));margin:6px 0 10px;
-border-style:solid;border-width:18px;border-image:url(ui/frame.svg) 72 fill / 72px stretch}
+border-style:solid;border-width:18px;border-image:url(ui/frame.svg) 84 fill / 84px stretch}
 .cats{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;padding:20px 22px 20px 6px;border-right:1px solid var(--line);box-shadow:3px 0 0 -2px var(--faint);overflow:auto}
 .cats button{text-transform:uppercase;text-align:right;color:#c2c1ba;font-size:19px;line-height:1.2;position:relative;padding:1px 0}
 .cats button:hover{color:var(--white)}
 .cats button[aria-pressed=true]{color:var(--white);font-size:30px}
 .cats button[aria-pressed=true]::after{content:"";position:absolute;right:-22px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--line);border-left-width:0}
-.pane{overflow:auto;padding:12px 26px 20px 32px;scrollbar-width:thin;scrollbar-color:#d9d9d3 rgba(255,255,255,.1)}
+/* The margin keeps the scroll bar inside the frame's slanted corner. */
+.pane{overflow:auto;margin:48px 18px 10px 0;padding:0 26px 20px 32px;scrollbar-width:thin;scrollbar-color:#d9d9d3 rgba(255,255,255,.1)}
 .pane>div,.pane>article{max-width:760px;margin:0 auto}
 .pane>[data-view=map],.pane>[data-view=daily]{max-width:860px}
 .quest-title,.rule-title{display:flex;align-items:center;justify-content:center;gap:12px;text-transform:uppercase;text-align:center;color:var(--white);margin:2px 0 14px}
-.quest-title{font-size:31px}
-.quest-title::before,.quest-title::after{content:"";flex:1 1 0;max-width:168px;height:24px;background:url(ui/flourish.svg) right center/168px 24px no-repeat;min-width:34px}
+.quest-title{font-size:31px;padding:0 34px}
 .quest-title span{flex:0 1 auto}
-.quest-title::after{transform:scaleX(-1)}
 .rule-title{font-size:25px;margin-top:6px;margin-bottom:8px}
-.rule-title::before,.rule-title::after{content:"";flex:1;height:16px;min-width:40px;background:url(ui/knot-end.svg) right center/36px 16px no-repeat,linear-gradient(var(--line),var(--line)) left center/calc(100% - 32px) 1px no-repeat}
-.rule-title::after{transform:scaleX(-1)}
+/* A title's ornament: a ring knot and a line that fades out, stretched to fit. tools/frame_art.py draws site/ui/'s frames. */
+.quest-title::before,.quest-title::after,.rule-title::before,.rule-title::after{content:"";flex:1 1 0;height:24px;min-width:44px;background:url(ui/knot-end.svg) right center/33px 24px no-repeat,url(ui/rail.svg) left center/calc(100% - 32.5px) 24px no-repeat}
+.quest-title::before,.quest-title::after{max-width:190px}
+.quest-title::after,.rule-title::after{transform:scaleX(-1)}
 .objectives{list-style:none;margin:0 0 14px;padding:0;color:var(--white);font-size:19px;line-height:1.35}
 .objectives li{position:relative;padding:2px 0 2px 28px}
 .pane .say{margin-bottom:10px}.pane article>p{margin-bottom:.45em}
@@ -286,9 +288,11 @@ tbody tr:hover{background:rgba(255,255,255,.1);color:var(--white)}
 .bubble>span:first-child{display:block;text-transform:uppercase;color:var(--white)}
 
 /* Ledger */
-.ledger{display:block;grid-template-columns:none;overflow:auto;padding:4px 22px 20px;width:min(900px,100%)}
+.ledger{display:flex;flex-direction:column;padding:4px 14px 8px;width:min(900px,100%)}
+/* Only the list scrolls, below the title, so its scroll bar stays inside the frame's slanted corner. */
+.roll{flex:1;min-height:0;overflow:auto;padding:0 10px 12px;scrollbar-width:thin;scrollbar-color:#d9d9d3 rgba(255,255,255,.1)}
 .ranking .num{text-align:right}
-.ranking th{position:sticky;top:-4px;z-index:1;background:#0b0c0d}
+.ranking th{position:sticky;top:0;z-index:1;background:#0b0c0d}
 .ranking th button{display:inline-flex;align-items:center;min-height:36px;text-transform:uppercase}
 .ranking th button:hover,.ranking [aria-sort$=ending] button{color:var(--white)}
 .ranking th button::after{content:"";width:0;margin-left:7px;border:5px solid transparent;opacity:0}
@@ -333,17 +337,17 @@ body{font-size:18px}
 .mainmenu{display:flex;flex-direction:column;align-items:center;gap:22px;padding:26px 16px 58px}
 .mark img{height:230px}
 .menu{align-self:center;align-items:center;border:0;padding:0}.menu::after{display:none}
-.compass{top:6px}.compass>div{border-width:0 24px;border-image-width:0 34px;padding:0 10px}.compass a{font-size:13px}
+.compass{top:6px}
 .say{flex-direction:column}.say button{border-left:0;border-top:1px solid var(--line);padding:8px}.say code{font-size:18px;text-align:center}
 .skill-view svg{width:150%;margin-left:-25%;max-height:none}.star text{font-size:30px}
 .strip{justify-content:flex-start;align-self:stretch}
-.plate{border-width:0 26px;border-image-width:0 40px;justify-content:center}.plate .bar{width:110px}.plate>div:not(:nth-child(2)){display:none}
-.tabbar{font-size:17px;border-width:0 26px;border-image-width:0 38px}.tabbar a,.tabbar button{padding:0 15px}
+.plate{justify-content:center;white-space:nowrap}.plate .bar{width:96px}.plate>div:not(:nth-child(2)){display:none}
+.tabbar{font-size:18px}.tabbar a,.tabbar button{padding:0 20px}
 .frame{display:block;height:auto;border-width:12px;border-image-width:44px}
 .cats{flex-direction:row;flex-wrap:wrap;justify-content:center;border-right:0;border-bottom:1px solid var(--line);box-shadow:none;padding:6px 0 12px;gap:6px 16px}
 .cats button{font-size:17px}.cats button[aria-pressed=true]{font-size:21px;border-bottom:1px solid var(--white)}.cats button[aria-pressed=true]::after{display:none}
-.pane{padding:12px 4px}.quest-title{font-size:25px;gap:8px}.quest-title::before,.quest-title::after{background-size:90px 13px}
-.ledger{padding:4px}
+.pane{margin:0;padding:12px 4px}.quest-title{font-size:25px;gap:8px;padding:0}
+.ledger,.roll{padding:4px}.roll{overflow-y:hidden}
 .bottombar{justify-content:center;text-align:center}.version{position:static;order:6;text-align:center}
 .disclaimer{position:static;order:7;text-align:center}
 html.js .home .mainmenu{justify-content:safe center;gap:12px;padding:16px 14px}
@@ -389,7 +393,7 @@ html:not(.js) .motion{display:none}
 html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important}
 @media(min-width:1180px){html.js .back:not([hidden]){display:flex;align-items:center;min-height:44px;top:12px}}
 .screen{scroll-padding-top:72px}
-.pane:focus-visible,.ledger:focus-visible{outline-offset:-6px}
+.pane:focus-visible{outline-offset:-6px}.roll:focus-visible{outline-offset:1px}
 .strip{align-self:stretch;background:linear-gradient(rgba(3,5,8,0),rgba(3,5,8,.62) 30%)}
 .star:hover text,.star:focus text{pointer-events:auto}
 .skill-view table{width:min(560px,100%)}
@@ -404,17 +408,13 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .sizes .meters .bar{border-width:1px}.ranking th button::after,.more::before{forced-color-adjust:none}.more::before{border-left-color:currentColor}}
 
 @media(max-width:820px){
-.compass>div{padding:0 8px;gap:2px}
-.compass a{font-size:14px;min-width:40px;padding:0 2px}
-.tabbar{flex-wrap:wrap;gap:0 4px;padding:0 4px;border-style:solid;border-width:1px 0;border-color:var(--line);border-image:none;background:rgba(4,5,6,.85)}
-.tabbar a,.tabbar button{flex:1 1 42%}
+.compass a{font-size:15px;padding:0 2px}
 .kin li>a,.meters .what a,.facts a,.work h3 a{display:inline-flex;align-items:center;min-height:44px}
 .field,.xaxis{padding-left:56px}.field .ymax,.field .ymin{width:50px;font-size:13px}
 .bars .area{gap:1px}
 .section table{min-width:500px;font-size:14px}.section th,.section td{padding:5px 4px;letter-spacing:0}.section td:nth-child(4){overflow-wrap:anywhere}
 .bottombar .date small{white-space:nowrap}
 html.js .home .journal .bottombar .date{font-size:15px}
-.tabbar{border-width:1px 0}
 .cats{gap:2px 8px}
 .cats button{min-height:44px;padding:0 4px}
 .pick{min-height:44px}
@@ -430,8 +430,16 @@ html.js .home .mark img{height:13svh}
 html.js .home .motion{position:static;flex:none;order:5}
 }
 @media(max-width:820px) and (max-height:800px){html.js .home .prompt{display:none}}
-@media(min-width:360px) and (max-width:820px){.compass a{min-width:44px}}
-@media(max-width:359px){.compass>div{border-width:0 12px;border-image-width:0 14px;padding:0}.compass a{font-size:12.5px;min-width:32px}}
+/* Phones: the compass drops the first word of two names, and the tabs take two rows in a knotted box. */
+@media(max-width:600px){
+.compass>div{height:44px;gap:0;padding:0 2px;border-width:0 42px;border-image-width:0 54px}
+.compass .wide{display:none}.compass a{font-size:14px}
+.tabbar{flex-wrap:wrap;font-size:18px;border-width:16px;padding:0 10px;border-image:url(ui/box.svg) 40 fill / 40px stretch}
+.tabbar a,.tabbar button{flex:1 1 42%;padding:0 18px}
+}
+@media(max-width:359px){.compass>div{height:40px;border-width:0 38px;border-image-width:0 49px;padding:0}.compass a{font-size:13px;min-width:32px;padding:0}
+.tabbar{font-size:15px}.tabbar a,.tabbar button{padding:0 15px}
+.quest-title{font-size:22px;gap:4px}.quest-title::before,.quest-title::after{min-width:38px}.ledger .roll{padding:4px 0}.ledger table{font-size:13px}.ledger th,.ledger td{padding:5px 2px}}
 /* Very short or heavily zoomed windows: a screen scrolls as one column instead of squeezing a pane. */
 @media(max-height:520px){
 html.js .home .mainmenu{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
@@ -440,7 +448,7 @@ html.js .home .journal>*,html.js .home .skills>*{flex:none}
 html.js .home .journal .frame{display:block;height:auto}
 html.js .home .journal .pane,html.js .home .views{overflow:visible}
 html.js .home .skill-view svg{flex:none;height:auto;min-height:0}
-.journal-page .frame{display:block;height:auto}
+.journal-page .frame{display:block;height:auto}.journal-page .roll{overflow-y:hidden}
 html.js .home .motion,html.js .home .version,html.js .home .disclaimer{position:static}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.motion{display:none}}

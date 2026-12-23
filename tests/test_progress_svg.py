@@ -117,6 +117,32 @@ class ProgressSvgTests(unittest.TestCase):
         # High contrast: the level bar's own frame picture must go too, or the plain outline is not drawn.
         self.assertRegex(css, r'@media\(forced-colors:active\)\{[^@]*\.bar\{border:1px solid CanvasText\}\.bar\.level\{border-image:none\}')
 
+    def test_the_sites_frames_are_what_frame_art_draws(self):
+        import frame_art
+        from site_checkout import require_site
+        require_site(ROOT)
+        for name, text in frame_art.pictures().items():
+            self.assertEqual((ROOT / 'site/ui' / name).read_text(encoding='utf-8'), text,
+                             f'{name}: run python3 tools/frame_art.py')
+
+    def test_strands_pass_over_and_under_in_turn(self):
+        import frame_art
+        square = [(-5, -5), (5, -5), (5, 5), (-5, 5)]
+        # A line through a square goes under one side and over the other: one opening each.
+        self.assertEqual(frame_art.weave([([(-9, 0), (9, 0)], False), (square, True)], 1).count('M'), 3)
+        # Two circles side by side cross twice, once each way.
+        self.assertEqual(len(frame_art.crossings([(square, True), ([(x + 4, y + 4) for x, y in square], True)])), 2)
+
+    def test_the_compass_knots_keep_their_shape_at_every_width(self):
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        # compass.svg is 48 high and its ends are 59 wide: each height the bar takes needs the matching image width.
+        rules = re.findall(r'\.compass>div\{[^}]*?height:(\d+)px[^}]*?(?:fill / 0 |border-image-width:0 )(\d+)px', css)
+        self.assertEqual(len(rules), 3)
+        for height, width in rules:
+            self.assertAlmostEqual(int(width), 59 * int(height) / 48, delta=.6)
+
     def test_the_picture_letters_are_the_sites(self):
         from site_checkout import require_site
         import picture_style as look

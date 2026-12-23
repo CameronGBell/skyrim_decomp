@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -1219,6 +1220,93 @@ class CompanionDiscoveryTests(unittest.TestCase):
     def test_an_unrelated_unit_is_left_alone(self):
         self.accept(0x30, 'reconstruction/e/F.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}), {})
+
+    def test_packed_and_unreadable_records_and_the_inventory_order(self):
+        import record_store
+        for rva in (0x13, 0x11, 0x12):
+            self.accept(rva, 'reconstruction/a/B.cpp', digest='0' * 64)
+        record_store.pack_build(self.tree / 'reports/b')
+        self.assertFalse((self.tree / 'reports/b/0x11.json').exists())
+        self.write('reports/b/0x12.json', 'not json')  # a loose file wins over the packed copy
+        self.fns.append({'build_id': 'b', 'rva': 0x14, 'status': 'matched', 'report': 'reports/b/0x14.json'})
+        found = self.bot.accepted_sources(self.tree, {'functions': self.fns}, 'b', {0x10}, lambda source: True)
+        self.assertEqual([fn['rva'] for fn, _ in found], [0x13, 0x11])
+
+
+class LostPullRefTests(unittest.TestCase):
+    """GitHub lost the pull/N/head ref of an open PR; its commit can still be fetched by id."""
+
+    def test_main_and_the_head_are_fetched_without_the_ref(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp) / 'origin', Path(tmp) / 'clone'
+
+            def git(where, *args):
+                return subprocess.run(['git', '-C', str(where), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                                       *args], check=True, capture_output=True, text=True).stdout.strip()
+            origin.mkdir()
+            git(origin, 'init', '-q', '-b', 'main')
+            git(origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
+            git(origin, 'commit', '-qm', 'one', '--allow-empty')
+            subprocess.run(['git', 'clone', '-q', str(origin), str(clone)], check=True, capture_output=True)
+            heads = []
+            for name in ('a', 'b'):
+                git(origin, 'checkout', '-q', '--detach', 'main')
+                git(origin, 'commit', '-qm', name, '--allow-empty')
+                heads.append(git(origin, 'rev-parse', 'HEAD'))
+            git(origin, 'checkout', '-q', 'main')
+            git(origin, 'commit', '-qm', 'two', '--allow-empty')
+            bot = pr_bot.Bot(root=clone, work=Path(tmp) / 'w')
+            bot.fetch_pr(7, heads[0])
+            self.assertEqual(git(clone, 'rev-parse', 'origin/main'), git(origin, 'rev-parse', 'main'))
+            git(origin, 'update-ref', 'refs/pull/8/head', 'main')  # this one is there, but was pushed over
+            bot.fetch_missing_head(8, heads[1])
+            for head in heads:
+                self.assertEqual(git(clone, 'cat-file', '-t', head), 'commit')
+            with self.assertRaises(pr_bot.Stop):
+                bot.fetch_missing_head(9, 'e' * 40)
+
+
+class StepPostingTests(unittest.TestCase):
+    """Which attempts post their step on the PR."""
+
+    def posting(self, tried=None, claim=(5, None), **options):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(pr_bot.Progress, 'start_posting', autospec=True) as start:
+            bot = FakeBot(Path(tmp), **options)
+            bot.active_claim = claim
+            if tried is not None:
+                pr_bot.State(bot.work / 'state', 5, HEAD).set('first_tried', tried)
+            try:
+                bot.process(pr)
+            except pr_bot.WouldSpend:
+                pass
+            progress = start.call_args[0][0]
+            return progress.post is not None and progress.until > time.time()
+
+    def test_only_a_claimed_live_head_in_its_first_day_posts(self):
+        self.assertTrue(self.posting())
+        self.assertFalse(self.posting(claim=None))
+        self.assertFalse(self.posting(dry_run=True))
+        self.assertFalse(self.posting(tried=time.time() - pr_bot.STEP_POST_FOR - 1))
+
+    def test_a_line_left_by_a_killed_attempt_goes_even_when_the_first_clearing_fails(self):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = FakeBot(Path(tmp))
+            bot.active_claim = (5, None)
+            bot.mac_compare = mock.Mock(side_effect=pr_bot.Waiting('later'))  # each attempt ends at once
+            bot.comments = [dict(id=1, node_id='x', login=bot.login, body=pr_bot.STICKY + '\n\nPR claim active.')]
+            pr_bot.State(bot.work / 'state', 5, HEAD).set('step_shown', True)
+            bot.note_step(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
+            with mock.patch.object(bot, 'write_sticky', side_effect=pr_bot.GhFailure('gh failed', 'network')):
+                with self.assertRaises(pr_bot.Waiting):
+                    bot.process(pr)
+            self.assertIn('pr-step', bot.comments[0]['body'])
+            with self.assertRaises(pr_bot.Waiting):
+                bot.process(pr)
+            self.assertNotIn('pr-step', bot.comments[0]['body'])
+            self.assertIsNone(pr_bot.State(bot.work / 'state', 5, HEAD).get('step_shown'))
 
 
 class RecordStaleTests(unittest.TestCase):

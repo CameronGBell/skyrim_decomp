@@ -104,6 +104,44 @@ class BoardCase(unittest.TestCase):
         return found[0]['body']
 
 
+class WorkTests(BoardCase):
+    def test_the_last_hour_is_posted_once_an_hour_without_host_paths(self):
+        board, asked = self.board(watcher=Watcher()), []
+        board.summary = lambda: asked.append(1) or [f'Steps finished: {len(asked)}', f'at {self.work}/x -->']
+        board.tick()
+        self.assertNotIn('The hour before', self.status())
+        for _ in range(3):
+            self.hub.now += bot_status.WORK_EVERY / 2
+            board.tick()
+        body = self.status()
+        self.assertEqual(len(asked), 1)
+        self.assertIn('- Steps finished: 1', body)
+        self.assertNotIn(str(self.work), body)
+        self.assertEqual(bot_status.parse(body)['work'][0], 'Steps finished: 1')
+
+    def test_a_failing_summary_does_not_stop_the_check_in(self):
+        board = self.board(watcher=Watcher())
+        board.summary = lambda: 1 / 0
+        self.hub.now += bot_status.WORK_EVERY
+        board.tick()
+        self.assertIn('**alpha**', self.status())
+        self.assertTrue(any('ZeroDivisionError' in line for line in self.logged))
+
+    def test_the_summary_names_steps_running_prs_and_review_calls(self):
+        meter = bot_status.WorkMeter({'review': 'AI review'}, clock=lambda: self.hub.now)
+        meter.add('review', 9000)  # over an hour ago by the time it is asked
+        self.hub.now += 4000
+        meter.add('review', 60)
+        meter.add('review', 600)
+        lines = meter.lines([dict(pr=7, stage='review', done=2, total=5, started_at=self.hub.now - 1200)],
+                            [(0, 100, True, 'm'), (0, 3000, False, 'm')])
+        self.assertEqual(lines[0], 'Steps finished: AI review 2x, 11 min in all, longest 10 min')
+        self.assertEqual(lines[1], 'Running: #7, AI review (2 of 5 done), for 20 min')
+        self.assertEqual(lines[2], 'AI review calls (m): 2, typically 50 min, longest 50 min, 1 failed')
+        self.assertTrue(lines[3].startswith('Machine: '))
+        self.assertEqual(bot_status.WorkMeter({}).lines()[0], 'No PR work')
+
+
 class PostTests(BoardCase):
     def test_one_comment_is_edited_and_only_when_something_changed_or_it_is_old(self):
         watcher = Watcher()

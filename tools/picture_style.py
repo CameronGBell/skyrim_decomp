@@ -1,11 +1,13 @@
-"""The Skyrim look shared by the README and class overview pictures: frame, title scrolls, framed bars and letters.
+"""The Skyrim look shared by the README and class overview pictures: frame, title ornaments, framed bars and letters.
 
-It is the look of the report site (site/style.css, site/ui/), drawn as plain SVG. An image on GitHub loads nothing,
-so the letters travel inside each picture. They are the regular face of site/fonts.css (Hearth Condensed, derived
+It is the look of the report site (site/style.css, site/ui/), drawn as plain SVG; tools/frame_art.py draws the ornament.
+An image on GitHub loads nothing, so the letters travel inside each picture. They are the regular face of site/fonts.css (Hearth Condensed, derived
 from Jost, SIL OFL 1.1, licenses/OFL-1.1.txt), kept here because worker checkouts leave site/ out and every host must
 draw the same picture.
 """
 from html import escape
+
+import frame_art as art
 
 WIDTH = 840
 WHITE, TEXT, DIM, GOLD = '#f4f3ee', '#dddcd6', '#bcbbb3', '#ffe9b0'
@@ -16,9 +18,9 @@ LEVEL = ((0, '#91bdd3'), (.14, '#69b4cf'), (.28, '#6797bf'), (.46, '#667eb1'), (
 SHINE = ((0, .08), (.5, .42), (.5, 0))
 MIN_FILL = 2.0  # a nonzero share is never drawn thinner than this
 
-SCROLL = (f'<g fill="none" stroke="{WHITE}" stroke-width="1.4"><path d="M3 8H14V17H3V14H9M14 12H126"/>'
-          '<path d="M50 12L62 7C78 1 100 4 112 12C100 20 78 23 62 17Z"/>'
-          '<path d="M126 12L134 4L142 12L134 20ZM135 12L143 4L151 12L143 20ZM151 12L165 4V20Z"/></g>')
+# A title's ornament, TITLE_W wide after its fading line; the right one is the same turned round.
+TITLE_LINE = 119
+SCROLL = f'{art.title_line(TITLE_LINE)}<g transform="translate({TITLE_LINE})">{art.title_knot()}</g>'
 
 
 def style():
@@ -32,35 +34,34 @@ def style():
             '<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4fbff"/>'
             '<stop offset=".45" stop-color="#7fb6dc"/><stop offset="1" stop-color="#35508f"/></linearGradient>'
             f'<linearGradient id="level">{level}</linearGradient>'
-            f'<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">{shine}</linearGradient></defs>')
+            f'<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">{shine}</linearGradient>'
+            f'{art.gradient("steel", art.SILVER, 3, 21)}</defs>')
 
 
 def framed(height, name, title, body):
-    """A whole picture: `body` inside the double frame, under the title and its two scrolls."""
-    w, h = WIDTH, height
+    """A whole picture: `body` inside the site's frame, under the title and its two ornaments. The frame's knots take 8 below it."""
+    w, h = WIDTH, height + 8
     return '\n'.join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(name)}">',
         f'<title>{escape(name)}</title>', style(),
-        f'<path d="M58 4H{w - 58}L{w - 4} 58V{h - 4}H4V58Z" fill="#0b0c0d" stroke="{LINE}" stroke-width="1.4"/>',
-        f'<path d="M60 9H{w - 60}L{w - 9} 60V{h - 9}H9V60Z" fill="none" stroke="{FAINT}" stroke-width=".8"/>',
-        f'<g transform="translate(68 32)">{SCROLL}</g><g transform="translate({w - 68} 32) scale(-1 1)">{SCROLL}</g>',
+        art.frame(w, h, 58, 'fill="#0b0c0d"'),
+        f'<g transform="translate(84 32)">{SCROLL}</g><g transform="translate({w - 84} 32) scale(-1 1)">{SCROLL}</g>',
         f'<text class="t m" x="{w // 2}" y="55">{escape(title.upper())}</text>', *body, '</svg>']) + '\n'
 
 
 def bar(x, y, w, h, part, whole):
-    """The game's level bar (site/ui/level.svg), filled to part/whole and never past its track.
+    """The site's level bar (site/ui/level.svg), filled to part/whole and never past its track.
 
     The colours belong to the track, not to the fill: a longer fill uncovers more of the violet end.
     """
     s = h / 24
-    end = (f'<g fill="none" stroke="{LINE}" stroke-width="1.1"><path d="M16 5.2L13.4 3L1 12L13.4 21L16 18.8"/>'
-           '<path d="M19 3L6.9 12L19 21M17 6.5Q19.6 12 17 17.5"/></g>')
+    end = art.level_end('url(#steel)')
     start, top, room, tall = x + 20.5 * s, y + 5 * s, w - 41 * s, 14 * s
-    out = [f'<path d="M{x + 19 * s:g} {y + 3 * s:g}H{x + w - 19 * s:g}M{x + 19 * s:g} {y + 21 * s:g}H{x + w - 19 * s:g}" '
-           f'stroke="{LINE}" stroke-width="{1.4 * s:g}"/>',
-           f'<g transform="translate({x:g} {y:g}) scale({s:g})">{end}</g>',
-           f'<g transform="translate({x + w:g} {y:g}) scale({-s:g} {s:g})">{end}</g>',
-           f'<rect x="{start:.1f}" y="{top:.1f}" width="{room:.1f}" height="{tall:.1f}" fill="{TRACK}"/>']
+    out = [f'<path d="M{x + 19 * s:g} {y + line * s:g}H{x + w - 19 * s:g}" stroke="{colour}" stroke-width="{1.5 * s:g}"/>'
+           for line, colour in ((3, art.TOP), (21, art.LAST))]
+    out += [f'<g transform="translate({x:g} {y:g}) scale({s:g})">{end}</g>',
+            f'<g transform="translate({x + w:g} {y:g}) scale({-s:g} {s:g})">{end}</g>',
+            f'<rect x="{start:.1f}" y="{top:.1f}" width="{room:.1f}" height="{tall:.1f}" fill="{TRACK}"/>']
     if part and whole:
         length = min(max(MIN_FILL, room * part / whole), room)
         size = f'width="{room:.1f}" height="{tall:.1f}"'

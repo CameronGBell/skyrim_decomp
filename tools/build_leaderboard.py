@@ -169,11 +169,12 @@ def html(rows, window=None):
             '<main><section class="screen journal"><div class="world" aria-hidden="true"></div>'
             '<div class="tabbar"><a href="join.html">Join</a><a href="index.html#stats">General stats</a>'
             '<a href="index.html#system">Project</a><a href="leaderboard.html" aria-current="page">Leaderboard</a></div>'
-            '<div class="frame ledger" tabindex="0" role="region" aria-label="Contributor leaderboard">'
+            '<div class="frame ledger">'
             '<h1 class="quest-title"><span>Contributor leaderboard</span></h1>'
+            '<div class="roll" tabindex="0" role="region" aria-label="Contributor leaderboard">'
             + table(rows) +
             '<p class="note" data-tip="About these counts" data-at="h1">' + escape(NOTE) + '</p>' + window_note(window) +
-            '</div><div class="bottombar"><div class="level"><span class="k">Contributors listed</span> '
+            '</div></div><div class="bottombar"><div class="level"><span class="k">Contributors listed</span> '
             f'<b>{len(rows):,}</b></div><p class="date"><a href="join.html">Add yours</a></p></div>'
             '</section></main>' + chrome.back() + chrome.legal() +
             '<div class="notice" role="status" aria-live="polite"></div><script src="app.js" defer></script></body></html>')
