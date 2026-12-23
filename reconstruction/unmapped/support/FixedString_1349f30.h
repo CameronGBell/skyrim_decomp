@@ -24,6 +24,12 @@ class FixedString
 public:
     using Char = typename Allocator::value_type;
 
+    // Starts empty.
+    FixedString() { clear(); }
+
+    // Not reconstructed here; guess: starts with a copy of count characters of text.
+    FixedString(const Char* text, std::size_t count);  // callee: 0x1446420 (N 6000)
+
     // Takes the other string's text and leaves it empty.
     // noexcept: the function's exception data in the image carries the noexcept flag, and a terminate state covers its calls,
     // although append may ask for memory. The same holds for all four compared instances.
