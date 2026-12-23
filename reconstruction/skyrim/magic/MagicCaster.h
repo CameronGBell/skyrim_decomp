@@ -30,6 +30,7 @@
 // ENTRY_POINT::kModSpellCastingSoundEvent ENTRY_POINT::kModSpellRange_TargetLoc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values 55 and 88
 // AIFormulas AIFormulas::GetSoundLevelValue: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ApplySoundEvent: GUESS(low); callee at RVA 0x69fe50 has no community name; bound by hint.
+// MagicCaster::PostCreationCallback: EXE_RTTI
 #pragma once
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"
@@ -211,6 +212,8 @@ public:
     enum class State : std::uint32_t {
         kUnk09 = 9
     };
+
+    struct PostCreationCallback;
 
     virtual ~MagicCaster();
     virtual void   unk01();
