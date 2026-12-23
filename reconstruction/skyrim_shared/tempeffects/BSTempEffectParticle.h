@@ -9,7 +9,7 @@
 // BSTempEffectParticle, BSTempEffectParticle::~BSTempEffectParticle, BSTempEffectParticle::GetType, NiPoint3, BSSoundHandle, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _ptr, particleObject, cloneTask, modelName, dynamicCellNode, flags, spawnNode, spawnNodeTransform, impactData, sound1, sound2, unkE8, soundID, assumeSuccess, state, x, y, z, rotate, translate, scale, NiTransform::NiTransform, a_cell, a_lifetime, a_modelName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectParticle::BSTempEffectParticle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// kInvalidSound, NiTransform::MakeIdentity, g_originX331c458, g_originY331c45c, g_originZ331c460, a_spawnNode: GUESS(low)
+// kInvalidSound, NiTransform::MakeIdentity, g_pointOrigin331c458, a_spawnNode: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,11 +18,6 @@
 
 #include "BSTempEffect.h"
 #include "../../bscore/BSTSmartPointer.h"
-
-// The position a transform starts from.
-extern const float g_originX331c458;
-extern const float g_originY331c45c;
-extern const float g_originZ331c460;
 
 class NiAVObject : public NiObject
 {
@@ -44,16 +39,14 @@ public:
     NiPointer(T* a_ptr) : _ptr(a_ptr)
     {
         if (_ptr) {
-            // the count is shared between threads; the shared header types it as a plain integer
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&_ptr->_refCount));
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&_ptr->_refCount));  // volatile: the interlocked intrinsics take a volatile long pointer
         }
     }
 
     // Gives the reference back and deletes the object after the last one.
     ~NiPointer()
     {
-        // the count is shared between threads
-        if (_ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&_ptr->_refCount)) == 0) {
+        if (_ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&_ptr->_refCount)) == 0) {  // volatile: the interlocked intrinsics take a volatile long pointer
             _ptr->DeleteThis();
         }
     }
@@ -68,6 +61,9 @@ struct NiPoint3
     float y;  // 04
     float z;  // 08
 };
+
+// The position a transform starts from.
+extern const NiPoint3 g_pointOrigin331c458;
 
 // A handle to one playing sound.
 struct BSSoundHandle
