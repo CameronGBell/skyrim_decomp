@@ -6,7 +6,8 @@
 // BSPointerHandle, BSPointerHandle::_handle, BSPointerHandle::operator=, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hitPosition, hitDirection, aggressor, target, sourceRef, attackData, weapon, criticalEffect, attackDataSpell, VATSCommand, totalDamage, physicalDamage, targetedLimbDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // percentBlocked, resistedPhysicalDamage, resistedTypedDamage, stagger, sneakAttackBonus, bonusHealthDamageMult, pushBack, reflectedDamage, criticalDamageMult, flags, equipIndex, skill, damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSAttackData, MagicItem, SpellItem, TESObjectWEAP: EXE_RTTI
+// BGSAttackData: EXE_RTTI STANDIN
+// MagicItem, SpellItem, TESObjectWEAP: EXE_RTTI
 // VATSCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData::Function7f08a0, a_source, unk24: GUESS(low)
 // Adapted bodies: NiPointer::operator=, the instantiation of the body in reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, which adapts reconstruction/gamebryo/nianimation/NiTransformInterpolator_f63370.h (CC0-1.0).

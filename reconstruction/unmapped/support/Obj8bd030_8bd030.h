@@ -52,7 +52,8 @@ public:
 class Obj8bd030
 {
 public:
-    // Accepts the candidate's point if the checker does, or the goal point if the candidate is on the goal triangle; otherwise returns false.
+    // Stores the candidate's point and returns true if the checker accepts it; otherwise stores the goal point and returns true if
+    // the candidate is on the goal triangle; otherwise returns false.
     bool Function8bd030(const Location8bd030& a_candidate);  // compared: 0x8bd030
 
     Location8bd030 goal;     // 00

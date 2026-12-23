@@ -20,14 +20,14 @@ struct NiPlane
     float constant;   // 0C
 };
 
-// The water object's reflection data, as far as this unit needs it.
+// Reflection data, taken to be a water object's, as far as this unit needs it.
 struct WaterReflections527f10
 {
     std::uint8_t unk00[0x14];  // 00
     NiPlane reflectPlane;      // 14
 };
 
-// The water object's displacement data, as far as this unit needs it.
+// Displacement data, taken to be a water object's, as far as this unit needs it.
 struct WaterDisplacement527f10
 {
     std::uint8_t unk00[0x18];           // 00

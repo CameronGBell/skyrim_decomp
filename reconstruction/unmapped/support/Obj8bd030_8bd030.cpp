@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 #include "Obj8bd030_8bd030.h"
 
-// Accepts the candidate's point if the checker does, or the goal point if the candidate is on the goal triangle; otherwise returns false.
+// Stores the candidate's point and returns true if the checker accepts it; otherwise stores the goal point and returns true if the
+// candidate is on the goal triangle; otherwise returns false.
 bool Obj8bd030::Function8bd030(const Location8bd030& a_candidate)
 {
     bool accepted = true;

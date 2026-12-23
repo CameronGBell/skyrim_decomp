@@ -16,7 +16,7 @@ namespace
 
 // Goes through the variables while no type other than kNotFound is stored, and stores the type of each one whose name matches,
 // ignoring case.
-// BUG: original reads through a null pointer when the graph or its data is missing.
+// BUG: original reads through a null pointer when the graph, its data or its string data is missing.
 std::int32_t GraphVarTypeQuery::Function36dd80(hkbBehaviorGraph* a_graph)
 {
     const hkbBehaviorGraphStringData* const stringData = a_graph && a_graph->data._ptr ? a_graph->data._ptr->stringData._ptr : nullptr;

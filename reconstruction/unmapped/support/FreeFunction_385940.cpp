@@ -16,6 +16,7 @@ namespace
 }
 
 // Copies a non-empty text to the clipboard; returns false for an empty text or when the clipboard is not opened or refuses it.
+// BUG: original does not check the allocation, and does not free the memory when the clipboard refuses it.
 inline bool SetClipboardText385940(const char* a_text)
 {
     const std::size_t length = strlen(a_text);

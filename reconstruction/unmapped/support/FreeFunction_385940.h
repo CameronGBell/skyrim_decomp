@@ -1,7 +1,7 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Main, Main::GetSingleton, Main::wnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// Main, Main::GetSingleton, Main::wnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // OpenClipboard, EmptyClipboard, GlobalAlloc, GlobalLock, GlobalUnlock, SetClipboardData, CloseClipboard: STANDIN GUESS(low); public Win32 names declared locally
 // Function385940, SetClipboardText385940, Main::unk00, Main::singleton, Main::GetWindow, a_text, a_window, a_flags, a_size, a_memory, a_format, kShareableMemory, kTextFormat, length, size, memory, placed: GUESS(low)
 #pragma once

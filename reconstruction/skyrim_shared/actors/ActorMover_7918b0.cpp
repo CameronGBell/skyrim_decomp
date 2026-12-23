@@ -11,7 +11,8 @@ namespace
     constexpr std::int32_t kYes = 1;
 }
 
-// Returns the first answer and stores the second; both stay true when there is no controller or it has no such interface, and become false when the request is not the current one.
+// Returns the first answer, and stores the second if a_outFlag is given. Both are true when there is no controller or it has no
+// such interface, and false when there is no current request or a_request is another one.
 bool ActorMover::Function7918b0(const BSTSmartPointer<Request3350988>& a_request, bool* a_outFlag)
 {
     bool first = true;
