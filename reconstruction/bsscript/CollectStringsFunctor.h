@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, UnlinkedTypes, InstructionStream, InstructionFunctor, CollectStringsFunctor: EXE_RTTI

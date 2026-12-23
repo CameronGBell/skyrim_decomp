@@ -21,7 +21,7 @@
 class BSWin32SystemUtility
 {
 public:
-    // The process-wide utility, built on first use.
+    // Returns the utility.
     static BSWin32SystemUtility* Function1598ef0();  // external: 0x1598ef0
 
     bool Function15993d0();  // external: 0x15993d0

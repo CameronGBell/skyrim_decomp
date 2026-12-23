@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; the pinned image listing).
-// Code origin: adapted from the merged units BSScript__NF_util__NativeFunctionBase_14a9a10 (the body) and bsscript/ScriptFunction_14e5250 (the class), over the variable table of BSScript__NF_util__NativeFunctionBase_14a9b10.h and the interface of NativeFunctionStub_14acc90.h.
+// Code origin: the InsertLocals declaration is original, from the pinned image listing; the rest is adapted from the merged units BSScript__NF_util__NativeFunctionBase_14a9a10 (the body) and bsscript/ScriptFunction_14e5250 (the class), over the variable table of BSScript__NF_util__NativeFunctionBase_14a9b10.h and the interface of NativeFunctionStub_14acc90.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptFunction: EXE_RTTI STANDIN; declared here because the merged declarations of this class have no slot after the destructor and no variable table
 // GetParam, InsertLocals, GetVarNameForStackIndex, a_frame, name, objName, stateName, retType, descTable, userFlags, functionType, isStatic, docString, sourceFileName, lineNumberCount, lineNumbers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from ScriptFunction.h
