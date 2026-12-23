@@ -39,8 +39,6 @@
 // CI hash: 0x915710 ??$GetEventSource@UEvent@ItemsPickpocketed@@@@YAPEAV?$BSTEventSource@UEvent@ItemsPickpocketed@@@@XZ
 // 0x924920 GetEventSource<ItemCrafted::Event>
 // CI hash: 0x924920 ??$GetEventSource@UEvent@ItemCrafted@@@@YAPEAV?$BSTEventSource@UEvent@ItemCrafted@@@@XZ
-// 0x17412c0 GetEventSource<TESHarvestedEvent::ItemHarvested>::source (teardown)
-// CI hash: 0x17412c0 ??__Fsource@?1???$GetEventSource@UItemHarvested@TESHarvestedEvent@@@@YAPEAV?$BSTEventSource@UItemHarvested@TESHarvestedEvent@@@@XZ@YAXXZ
 // Adapted bodies: BSTEventSource::BSTEventSource from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTEvent.h (MIT), without its stores to the padding, which the image does not make
 // The sources whose event types the community names identify; FreeFunction_285e20.cpp holds the rest.
 #include "FreeFunction_1ef160.h"
