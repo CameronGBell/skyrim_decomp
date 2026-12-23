@@ -61,7 +61,8 @@ def resource_problem(ctx):
     if available is None:
         return 'available RAM could not be measured'
     if available < ANALYSIS_RAM:
-        return f'{available / 1024**3:.1f} GiB available RAM; need 18 GiB (16 GiB heap plus 2 GiB margin)'
+        return f'{available / 1024**3:.1f} GiB available RAM; need 18 GiB (16 GiB heap plus 2 GiB margin); ' \
+               'closing other programs helps only if more than that is installed'
     path = ctx.shared
     while not path.exists():
         path = path.parent

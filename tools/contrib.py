@@ -2307,7 +2307,9 @@ def cmd_setup(ctx, args):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
         detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
-                  + f'; run {ctx.cli} --yes setup later to retry'
+                  + '; you can match without it: `start` still gives the machine code ('
+                  + ('listing.txt' if find_objdump(ctx) else 'bytes.txt; install LLVM for the readable listing.txt')
+                  + f') and `compare` checks your draft; run {ctx.cli} --yes setup later to retry the decompiler'
                   if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
@@ -5591,6 +5593,8 @@ def parser():
     s.add_argument('--model', metavar='ID', help='exact model ID to verify against the subagent’s report')
     s.add_argument('--json', action='store_true', default=argparse.SUPPRESS, help='one JSON object on stdout')
     s = sub.add_parser('setup')
+    # The hints of doctor and setup say `setup --yes`; without a default here, a --yes before setup stays set.
+    s.add_argument('--yes', action='store_true', default=argparse.SUPPRESS, help='agree to package installs (never to a licence)')
     s.add_argument('--decompiler', action=argparse.BooleanOptionalAction, default=True,
                    help='recommended private Ghidra view (default on; --no-decompiler skips it)')
     s.add_argument('--exe')
