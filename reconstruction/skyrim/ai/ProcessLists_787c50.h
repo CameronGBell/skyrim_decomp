@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // ProcessLists_787c50: GUESS(low) EXE_RTTI STANDIN; partial view of ProcessLists (skyrim/ai/ProcessLists.h), which declares neither this function nor its callee; that both belong to it is a guess
-// GetActorsFilter: EXE_RTTI STANDIN; only declared here; the type information has it inside ProcessLists; that the argument is such a filter is a guess
+// GetActorsFilter: EXE_RTTI STANDIN; only declared here, nested in ProcessLists_787c50, the partial view; the type information has it inside ProcessLists; that the argument is such a filter is a guess
 // ReferenceArray787c50, Position787c50, ActorRequest787c50, actors, filter, ClearItems787c50, T, GetActors787c50, VisitActors78ad20, a_array, a_center, a_radius, a_actors, a_filter, a_request, a_flag, items, count, i, request: GUESS(low)
 // ProcessLists: from skyrim/ai/ProcessLists.h, labelled there
 // BSScrapArray, data, size: from bscore/BSScrapArray_9c5200.h, labelled there
-// NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESObjectREFR: from skyrim_shared/extradata/ExtraDataList_162e90.h, labelled there
+// NiPointer, TESObjectREFR: from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/extradata/ExtraDataList_162e90.h, labelled there
+// std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

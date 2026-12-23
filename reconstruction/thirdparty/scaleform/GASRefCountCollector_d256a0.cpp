@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the header thirdparty/scaleform/GASRefCountCollector.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xd256a0 GASRefCountCollector_d256a0::ForceCollect
 // CI hash: 0xd256a0 ?ForceCollect@GASRefCountCollector_d256a0@@QEAAXXZ
 // Adapted bodies: none.
+// std::uint32_t: the standard library's own names
 #include "GASRefCountCollector_d256a0.h"
 
 // guess: collects right away. Calls Collectcf3f60, then raises peakRootCount to what rootCount was before the call if

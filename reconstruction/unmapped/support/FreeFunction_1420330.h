@@ -7,6 +7,7 @@
 // Header1420330, Headers1420330, TextView1420330, HeaderView1420330, HeaderViews1420330: GUESS(low) STANDIN; that they are the headers of a web request is a guess from the names that the function which fills Headers1420330 gives them
 // Headers1420330::size, ::begin, ::end, count, headers, characters, length, name, nameLength, value, valueLength: GUESS(low)
 // Function1420330, a_text, a_name, a_value, a_header, a_headers, result: GUESS(low)
+// std::size_t: the standard library's own names
 #pragma once
 
 #include <cstddef>
@@ -19,7 +20,8 @@
 // Where a text is and how long it is; the text is not copied.
 struct TextView1420330
 {
-    // Views a_text, which has to live as long as the view is used.
+    // Views a_text, which has to live as long as the view is used. The compared function uses it, inlined: the view of a header
+    // makes its value view through it.
     TextView1420330(const WideString141d140& a_text) :
         characters(a_text.data()),
         length(a_text.size())

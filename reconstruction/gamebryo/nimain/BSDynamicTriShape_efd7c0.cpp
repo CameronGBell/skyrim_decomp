@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its type information; community declarations and symbol-file names through gamebryo/nimain/BSDynamicTriShape.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its type information; community declarations and symbol-file names through gamebryo/nimain/BSDynamicTriShape.h, labelled there; the header gamebryo/nimain/NiSkinPartition_f06bd0.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the shape is that of gamebryo/nimain/BSDynamicTriShape.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xefd7c0 BSDynamicTriShape::Functionefd7c0
 // CI hash: 0xefd7c0 ?Functionefd7c0@BSDynamicTriShape@@QEAAXPEBUNiPoint3@@_N@Z
 // Adapted bodies: none.
+// std::uint32_t: the standard library's own names
 #include "BSDynamicTriShape_efd7c0.h"
 
 // guess: gives the vertices new positions. The x, the y and the z of all vertices are copied by one call each, from the points in

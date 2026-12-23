@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // CountSetBitsbec900, CountBitsOfWordbec900, LowBitsbec900, kWordBitsbec900, kWordShiftbec900, kAllBitsbec900, a_words, a_bitCount, a_word, a_count, sum, wordCount, total, word, i: GUESS(low)
+// std::int32_t, std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

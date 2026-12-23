@@ -5,6 +5,7 @@
 // 0xee9c10 NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::RemoveAll
 // CI hash: 0xee9c10 ?RemoveAll@?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@QEAAXXZ
 // Adapted bodies: NiPointer::~NiPointer and NiRefObject::IncRefCount, inlined here, from repository unit 0xee3980 (bssystem/NiStream_ee3980.h), which names their sources.
+// std::uint32_t: the standard library's own names
 #include "NiTLargeArray_ee9c10.h"
 
 // Sets every used slot to an empty element, which gives up the reference it held, and leaves the array without used slots. Its memory stays.

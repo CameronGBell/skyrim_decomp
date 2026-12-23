@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the repository unit bscore/BSPointerHandleManagerInterface and the constants of skyrim_shared/refs/BSPointerHandleLookup.h, which draw on CommonLibSSE-NG declarations, labelled there).
+// Source exposure: mixed (the pinned image listing; the repository unit bscore/BSPointerHandleManagerInterface and the constants of skyrim_shared/refs/BSPointerHandleLookup.h, which draw on CommonLibSSE-NG declarations, labelled there; the header bscore/BSPointerHandleManagerInterface.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: GetSmartPointer adapted from repository unit 0x18ff80 (bscore/BSPointerHandleManagerInterface); IsCurrent original, from the pinned image listing.
 // BSPointerHandleManagerInterface_17ed00: GUESS(low) STANDIN; partial view of BSPointerHandleManagerInterface (bscore/BSPointerHandleManagerInterface.h), which declares GetSmartPointer only for a handle that it may change; skyrim_shared/refs/BSPointerHandleLookup.h has this lookup too, with a body that it calls not compared
@@ -6,6 +6,7 @@
 // kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); as skyrim_shared/refs/BSPointerHandleLookup.h names them
 // IsCurrent, T, Manager, a_handle, a_out, a_entry, a_object, a_index, a_age, handle, index, age, entry: GUESS(low)
 // BSPointerHandleManagerInterface, BSPointerHandleManager, BSPointerHandle, native_handle, NiPointer, HandleEntry, flags, ptr, g_handleTable, TESObjectREFR, GetRefCount: from bscore/BSPointerHandleManagerInterface.h, labelled there
+// std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

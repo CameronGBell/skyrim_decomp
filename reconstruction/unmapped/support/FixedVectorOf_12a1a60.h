@@ -5,6 +5,7 @@
 // HeapElements, HeapElements::first, HeapElements::last, HeapElements::limit, HeapElements::clear, DestroyElement, DestroyElements, FixedVectorOf::heap, FixedVectorOf::count, FixedVectorOf::local, FixedVectorOf::clear: GUESS(low)
 // FixedVectorOf::push_back, FixedVectorOf::Append, Iterator, a_element, a_first, a_last: GUESS(low)
 // Element126ef60, HeapBlock126ef60, MaybeValue: GUESS(low) STANDIN; so are their members. The element type is unknown, its fields are those its destructor at 0x126ef60 uses
+// std::size_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

@@ -10,7 +10,9 @@
 // NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields
 // BSGeometry::Unk_37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low)
 // NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
-// BSDynamicTriShape::Functionefd7c0, a_positions, a_updateBound, a_count, a_points: GUESS(low)
+// BSDynamicTriShape::Functionefd7c0, a_positions, a_updateBound: GUESS(low)
+// NiBound::ComputeFromData::a_count, ::a_points: GUESS(low)
+// std::int32_t, std::uint16_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

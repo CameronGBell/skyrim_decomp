@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // ReadPackedPointsc4e150, AlignUpc4e150, Unpackerc4e150, g_alignments1a15d80, g_sizes1a15d98, g_unpackers20c8560, a_data, a_alignment, a_packed, a_point, a_format, a_lastPoint, a_degree, a_span, a_points, mask, address, size, i: GUESS(low); the three tables are not yet defined in this repository
 // hkVector4: from bshavok/hkVector4.h, labelled there
+// std::int32_t, std::uint8_t, std::uintptr_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the included headers bshavok/hkBool.h and bshavok/hkbNode.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the included headers bshavok/hkBool.h and bshavok/hkbNode.h, labelled there; the headers bshavok/hkbBehaviorGraph.h, gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h and unmapped/support/hkbCharacter_ad7c90.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // hkbContext_aef3c0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of hkbContext (gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h), whose behaviour graph lacks the flag that is set here
@@ -10,6 +10,7 @@
 // ActivateNodeaef3c0, NodeRecordaef3c0, activated, unk000, unk128, unk12C, unk00, unk70, unk74, Unk_01, Unk_02, Unk_03, a_context, a_node, a_record, graph: GUESS(low)
 // hkBool: from bshavok/hkBool.h, labelled there
 // hkbNode: from bshavok/hkbNode.h, labelled there
+// std::int32_t, std::uint16_t, std::uint32_t, std::uint64_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

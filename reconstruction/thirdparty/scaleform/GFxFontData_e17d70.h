@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header thirdparty/scaleform/GFxTextKeyMap_d8dd10.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header thirdparty/scaleform/GFxTextKeyMap_d8dd10.h, labelled there; the header thirdparty/scaleform/GFxFontData_e1aa40.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // GFxFontData_e17d70: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of GFxFontData (thirdparty/scaleform/GFxFontData_e1aa40.h), which lacks the bases and the constructor; the table that this constructor stores holds functions that CrashLogger gives to the class
 // glyphShapes, codeTable: GUESS(low); the names repository units 0xe1aa40 and 0xe1a190 give the members at these offsets
 // FontBasee17d70, unk10, unk18, unk20, unk28, unk50, unk58, unk60, unk68: GUESS(low)
 // GRefCountImplCore, GArrayHeader: from thirdparty/scaleform/GFxTextKeyMap_d8dd10.h, labelled there
+// std::uint64_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

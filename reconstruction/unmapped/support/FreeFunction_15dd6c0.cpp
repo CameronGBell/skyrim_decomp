@@ -4,6 +4,7 @@
 // 0x15dd6c0 Function15dd6c0
 // CI hash: 0x15dd6c0 ?Function15dd6c0@@YAIPEAUReader15dd670@@H@Z
 // Adapted bodies: none.
+// std::int32_t, std::uint32_t: the standard library's own names
 #include "FreeFunction_15dd6c0.h"
 
 #include <intrin.h>

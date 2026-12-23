@@ -4,6 +4,7 @@
 // PDB note: CrashLogger PDB labels 0x11892a0 as BSEffectShaderProperty::AsTriShape, which is shifted; the function binds D3D11 YUV/YUVA shader resource views and sampler states on slots 0..3.
 // TextureD3D11YUV, TextureD3D11YUV::Bind, RendererD3D11, DeviceContextD3D11, ShaderResourceView, SamplerState: GUESS(low)
 // RendererD3D11::unk200, RendererD3D11::unk240: GUESS(low)
+// std::int32_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

@@ -3,10 +3,11 @@
 // Code origin: original, from the pinned image listing, except the test of the hooks and the release of a block, which follow repository unit 0x1382db0 (unmapped/support/HookAllocator1382db0.h); the vector is the compiler's standard header template.
 // gGlobalAllocFn, gGlobalFreeFn: from unmapped/support/FreeFunction_14261c0.h, labelled there
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
-// StdAllocator_1342f80: GUESS(low) STANDIN; partial view of bnet::impl::StdAllocator (unmapped/support/StdAllocator.h), a class the image's type information names, which lacks allocate and writes the test of the two hooks out in deallocate
+// StdAllocator_1342f80: GUESS(low) EXE_RTTI STANDIN; partial view of bnet::impl::StdAllocator (unmapped/support/StdAllocator.h), a class the image's type information names, which lacks allocate and writes the test of the two hooks out in deallocate
 // HooksAreSet1342f80, StdAllocator_1342f80::rebind, ::other, ::allocate, ::deallocate, a_count, a_block, T, U: GUESS(low)
 // WideBlock1342f80: GUESS(low); a short name for the instance
 // std::vector, std::vector::_Reallocate_exactly: OBSERVED; from the standard header <vector>
+// std::size_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

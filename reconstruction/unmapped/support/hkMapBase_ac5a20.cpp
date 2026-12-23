@@ -5,6 +5,7 @@
 // 0xac5a20 hkMapBase_ac5a20::RemoveAll
 // CI hash: 0xac5a20 ?RemoveAll@hkMapBase_ac5a20@@QEAAH_K@Z
 // Adapted bodies: none.
+// std::int32_t, std::uint32_t, std::uint64_t: the standard library's own names
 #include "hkMapBase_ac5a20.h"
 
 // guess: removes every pair with the given key and returns how many it removed. It walks from the slot the key hashes

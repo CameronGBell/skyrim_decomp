@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header unmapped/support/Highlighter_e77b80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header unmapped/support/Highlighter_e77b80.h, labelled there; the header bsscaleform/HighlighterPosIterator_e77690.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Highlighter_e75ee0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of Highlighter (unmapped/support/Highlighter_e77b80.h), which declares neither of the two functions; that they belong to it is a guess
@@ -8,6 +8,7 @@
 // color, style, flags, enabled: GUESS(low); the names the same header gives them
 // MakePosIterator, MakeRangeIterator, LoadRangee770e0, LoadRangee77200, kNoPosition, startPos, length, unk10, unk18, unk20, unk28, info, highlighter, position, end, range, index, mask, a_highlighter, a_position, a_end, a_mask: GUESS(low)
 // Highlighter: from unmapped/support/Highlighter_e77b80.h, labelled there
+// std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

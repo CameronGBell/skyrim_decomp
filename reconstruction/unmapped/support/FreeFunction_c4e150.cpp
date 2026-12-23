@@ -5,6 +5,7 @@
 // 0xc4e150 ReadPackedPointsc4e150
 // CI hash: 0xc4e150 ?ReadPackedPointsc4e150@@YAXAEAPEBEHHHHPEAUhkVector4@@@Z
 // Adapted bodies: none.
+// std::int32_t, std::uint8_t: the standard library's own names
 #include "FreeFunction_c4e150.h"
 
 // guess: reads the control points that one span of a spline needs. a_data is first aligned for the format and at the end

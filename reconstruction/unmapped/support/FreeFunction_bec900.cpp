@@ -5,6 +5,7 @@
 // 0xbec900 CountSetBitsbec900
 // CI hash: 0xbec900 ?CountSetBitsbec900@@YAHPEBIH@Z
 // Adapted bodies: none.
+// std::int32_t, std::uint32_t: the standard library's own names
 #include "FreeFunction_bec900.h"
 
 // Counts the set bits among the first a_bitCount bits of an array of words; 0 when a_bitCount is zero or less.

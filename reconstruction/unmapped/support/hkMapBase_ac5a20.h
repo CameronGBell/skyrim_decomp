@@ -4,6 +4,7 @@
 // hkMapBase_ac5a20: GUESS(low) STANDIN; named like repository unit 0xac5550 (unmapped/support/hkMapBase_ac5550), a map with the same three members; that this function belongs to such a map is a guess
 // m_elem, m_numElems, m_hashMod: CRASHLOGGER_PDB(59818@2026.10.24); the members of its hkMap type
 // Pair, key, unk08, RemoveAll, RemoveAtac58a0, Hash, kEmptyKey, kHashMultiplier, a_key, a_mod, a_slot, removed, first, slot: GUESS(low)
+// std::int32_t, std::intptr_t, std::uint32_t, std::uint64_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

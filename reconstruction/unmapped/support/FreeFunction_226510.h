@@ -6,6 +6,7 @@
 // SetMarkersHidden226510, IsMarkerName226510, FindText226a70, g_markerText1803838, g_markerText1803860, g_markerText1802330, g_markerText1802320, a_object, a_hide, a_name, a_text, a_part, result, node, count, i, child: GUESS(low); the texts are not yet defined in this repository
 // NiAVObject, NiNode, name, _data, flags, children, childrenSize: from gamebryo/nimain/NiAVObject.h, labelled there
 // AsNode: from gamebryo/nimain/NiObject.h, labelled there
+// std::uint32_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

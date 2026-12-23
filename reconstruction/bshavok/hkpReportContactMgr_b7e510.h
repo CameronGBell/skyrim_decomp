@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the included header bshavok/hkReferencedObjectInlineView.h, which draws on CommonLibSSE-NG declarations, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; the included header bshavok/hkReferencedObjectInlineView.h, which draws on CommonLibSSE-NG declarations, labelled there; the header bshavok/bhkRigidBody.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkpReportContactMgr, hkpDynamicsContactMgr, hkpContactMgr, hkpWorld: EXE_RTTI; the class whose table the constructor stores, its bases, and the world, which is only declared here
@@ -6,6 +6,7 @@
 // hkpEntity_b7e510: GUESS(low) EXE_RTTI STANDIN; partial view of hkpEntity (bshavok/bhkRigidBody.h), which does not name the callback delay
 // Kind, kReport, bodyA, bodyB, callbackDelay, SmallerOfb7e510, unk00, a_kind, a_world, a_bodyA, a_bodyB, a_left, a_right: GUESS(low)
 // hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
+// std::int32_t, std::uint16_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

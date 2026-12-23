@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing; the reader is that of unmapped/support/FreeFunction_15dd670.h.
 // Reader15dd670, bits4720, count4724, Function15dd8e0: from unmapped/support/FreeFunction_15dd670.h, labelled there
 // Function15dd6c0, a_reader, a_count, rotated, mask, kBitMasks15dd6c0: GUESS(low)
+// std::int32_t, std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

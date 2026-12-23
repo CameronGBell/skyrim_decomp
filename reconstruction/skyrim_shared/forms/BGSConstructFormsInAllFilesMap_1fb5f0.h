@@ -1,11 +1,12 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; member names of repository unit 0x9bb380 (bsscript/BSTScatterTableBase_9bb380); the included header bscore/IOManager.h, which draws on CommonLibSSE-NG declarations, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; symbol-file names (the 2013 linker map); member names of repository unit 0x9bb380 (bsscript/BSTScatterTableBase_9bb380); the included header bscore/IOManager.h, which draws on CommonLibSSE-NG declarations, labelled there; the header bsscript/BSTHashMap.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // BGSConstructFormsInAllFilesMap, files, constructedForms, count, BGSConstructedForms: CRASHLOGGER_PDB(59818@2026.10.24); the class with these members at these offsets; that the constructor is this class's is a guess
-// BSTHashMap_1fb5f0: GUESS(low) STANDIN; partial view of BSTHashMap (bsscript/BSTHashMap.h), which declares no constructor
+// BSTHashMap_1fb5f0: GUESS(low) SYMBOLS(tesv-2013-map) STANDIN; partial view of BSTHashMap (bsscript/BSTHashMap.h), which declares no constructor
 // capacity, freeCount, lastFree, sentinel, entries: GUESS(low); as repository unit 0x9bb380 names the members of the table in such a map
 // Entry, unk00, unk08, unk20, arrays, g_chainEnd20791ec: GUESS(low); the global is not yet defined in this repository
 // BSTArray: from bscore/IOManager.h, labelled there
+// std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its type information; community declarations and symbol-file names through gamebryo/nimain/BSDynamicTriShape.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its type information; community declarations and symbol-file names through gamebryo/nimain/BSDynamicTriShape.h, labelled there; the header gamebryo/nimain/NiSkinPartition_f06bd0.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing; the shape is that of gamebryo/nimain/BSDynamicTriShape.h.
 // BSDynamicTriShape, BSDynamicTriShape::Functionefd7c0, ::dynamicData, ::vertexDesc, ::vertexCount, ::modelBound, NiBound::ComputeFromData, NiPoint3, x, y, z, desc, a_positions, a_updateBound: from gamebryo/nimain/BSDynamicTriShape.h, labelled there
-// IRendererResourceManager_efd7c0: GUESS(low) STANDIN; partial view of IRendererResourceManager (gamebryo/nimain/NiSkinPartition_f06bd0.h), a class the image's type information names, whose slot 0F has no parameters there
+// IRendererResourceManager_efd7c0: GUESS(low) EXE_RTTI STANDIN; partial view of IRendererResourceManager (gamebryo/nimain/NiSkinPartition_f06bd0.h), a class the image's type information names, whose slot 0F has no parameters there
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F: GUESS(low)
 // a_destination, a_destinationStride, a_source, a_sourceStride, a_count, a_indices: GUESS(low); the parameters that repository unit 0x1582470, which implements slot 0F, hands on
 // vertex, stride: GUESS(low)
 // g_rendererResourceManager331d7c0: GUESS(low); the global that repository unit 0xf06bd0 names g_rendererResourceManager; that unit's header cannot stand beside BSDynamicTriShape.h, as both define NiObject. Not yet defined in this repository
+// std::uint16_t, std::uint32_t, std::uintptr_t: the standard library's own names
 #pragma once
 
 #include <cstdint>

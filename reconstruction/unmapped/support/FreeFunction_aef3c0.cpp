@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the included headers bshavok/hkBool.h and bshavok/hkbNode.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; the included headers bshavok/hkBool.h and bshavok/hkbNode.h, labelled there; the headers bshavok/hkbBehaviorGraph.h, gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h and unmapped/support/hkbCharacter_ad7c90.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // 0xaef3c0 ActivateNodeaef3c0

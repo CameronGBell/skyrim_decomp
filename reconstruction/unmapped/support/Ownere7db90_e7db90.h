@@ -6,6 +6,7 @@
 // Parte7db90, unk00, unk20, unk28: GUESS(low) STANDIN; that these three members are an object of their own is a guess
 // Arraye7db90, size, unk08: GUESS(low) STANDIN; only the first member is used
 // Clear: GUESS(low); the method of all three classes
+// std::uint64_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

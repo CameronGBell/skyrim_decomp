@@ -4,6 +4,7 @@
 // 0x1342f80 std::vector<wchar_t, StdAllocator_1342f80<wchar_t>>::_Reallocate_exactly
 // CI hash: 0x1342f80 ?_Reallocate_exactly@?$vector@_WV?$StdAllocator_1342f80@_W@@@std@@AEAAX_K@Z
 // Adapted bodies: HooksAreSet1342f80 and StdAllocator_1342f80::deallocate, inlined here, from repository unit 0x1382db0.
+// std::size_t: the standard library's own names
 #include "StdAllocator_1342f80.h"
 
 // Copies the characters to a new block with room for exactly the given number of them, gives the old block back, if there is one, and

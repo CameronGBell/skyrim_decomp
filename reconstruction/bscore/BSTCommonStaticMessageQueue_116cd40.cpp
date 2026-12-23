@@ -1,11 +1,12 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations; the sibling decompilation file cited below).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted (PushInternal, whose result variable and else branch follow the same method in the sibling decompilation), checked against the pinned image listing.
+// Code origin: adapted (PushInternal, whose result variable and else branch follow the same method in the sibling decompilation, which is CC0-1.0), checked against the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006e0000_od.cpp:5098
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006e0000_od.cpp:3699
 // 0x116cd40 BSTCommonStaticMessageQueue<UIMessage*, 100>::PushInternal
 // CI hash: 0x116cd40 ?PushInternal@?$BSTCommonStaticMessageQueue@PEAVUIMessage@@$0GE@@@UEAA_NPEAPEAVUIMessage@@@Z
-// Adapted bodies: BSTCommonStaticMessageQueue::PushInternal from FUN_006ec4b0_cls::PushItem, momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006e0000_od.cpp:5098 (CC0-1.0)
+// Adapted bodies: BSTCommonStaticMessageQueue::PushInternal from the method PushItem of the class at 0x006ec4b0 there, momusdigital/fnv_decomp@2b07cb3e src/staging/blk_006e0000_od.cpp:5098 (CC0-1.0)
+// std::uint32_t: the standard library's own names
 #include "BSTCommonStaticMessageQueue_116cd40.h"
 
 // Puts the message that a_obj points to behind the last one and returns true; returns false when the queue is full.

@@ -4,6 +4,7 @@
 // 0x13d05d0 std::vector<Item760, StdAllocator_1342f80<Item760>>::_Reallocate_exactly
 // CI hash: 0x13d05d0 ?_Reallocate_exactly@?$vector@UItem760@@V?$StdAllocator_1342f80@UItem760@@@@@std@@AEAAX_K@Z
 // Adapted bodies: HooksAreSet1342f80 and StdAllocator_1342f80::deallocate, inlined here, from repository unit 0x1342f80 (unmapped/support/StdAllocator_1342f80.h).
+// std::size_t: the standard library's own names
 #include "Item760_13d05d0.h"
 
 // Moves the elements to a new block with room for exactly the given number of them, destroys the old ones and gives their block back, if

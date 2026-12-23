@@ -4,6 +4,7 @@
 // 0x226510 SetMarkersHidden226510
 // CI hash: 0x226510 ?SetMarkersHidden226510@@YA?AW4VisitResult226510@@PEAVNiAVObject@@PEBE@Z
 // Adapted bodies: none.
+// std::uint32_t, std::uint8_t: the standard library's own names
 #include "FreeFunction_226510.h"
 
 // Visits a_object, then each of its children in the same way until one answers kHalt. An object whose name contains one

@@ -8,6 +8,7 @@
 // Value14465e0, type, contents, SetAllocator, Contents14465e0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, allocator: GUESS(low) STANDIN; how the members of a value belong together is a guess
 // BoundAllocator_14465e0, heap: GUESS(low) STANDIN; that it is an allocator is a guess
 // a_text, a_count, a_allocator, a_other: GUESS(low)
+// std::int32_t, std::size_t, std::uint64_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

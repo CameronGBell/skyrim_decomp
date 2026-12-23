@@ -8,6 +8,7 @@
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F: GUESS(low)
 // StageTexture1188450::Bind: GUESS(low); TextureD3D11YUV::Bind stands in the same slot of its class and does not use the fourth argument
 // Function1188450, a_renderer, a_fill, a_stage, a_wrapMode, a_sampleMode, a_arg4, kValuesPerStage, matrix, first: GUESS(low)
+// std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstddef>

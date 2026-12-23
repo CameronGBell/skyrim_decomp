@@ -4,6 +4,7 @@
 // 0x14465e0 ParsedText_14465e0::ParsedText_14465e0
 // CI hash: 0x14465e0 ??0ParsedText_14465e0@@QEAA@PEBD_KAEBVBoundAllocator_14465e0@@@Z
 // Adapted bodies: none.
+// std::size_t: the standard library's own names
 #include "ParsedText_14465e0.h"
 
 // Copies a_count characters of a_text and does not parse them yet. The values will get their memory from a_allocator.

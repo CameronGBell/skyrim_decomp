@@ -4,6 +4,7 @@
 // 0x1188450 Function1188450
 // CI hash: 0x1188450 ?Function1188450@@YAXPEAURendererD3D11@@PEBUFillTexture@@I@Z
 // Adapted bodies: none.
+// std::uint32_t: the standard library's own names
 #include "FreeFunction_1188450.h"
 
 // How many values RendererD3D11::unk200 has for one stage.

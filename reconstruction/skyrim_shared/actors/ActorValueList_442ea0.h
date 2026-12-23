@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the included headers skyrim_shared/actors/ActorValueList.h and bscore/AutoMemContext.h, which draw on CommonLibSSE-NG declarations, CrashLogger PDB names, FO4 PDB symbol names and sibling source, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// ActorValueList_442ea0: GUESS(low) STANDIN; partial view of ActorValueList (skyrim_shared/actors/ActorValueList.h), which lacks the constructor and the base that keeps the instance pointer
+// ActorValueList_442ea0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of ActorValueList (skyrim_shared/actors/ActorValueList.h), which lacks the constructor and the base that keeps the instance pointer
 // Singleton442ea0, T, CreateValues443660, kValueCount, kMemoryContext, context, i: GUESS(low)
 // ActorValueList, actorValues, gActorValues: from skyrim_shared/actors/ActorValueList.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there (included by the .cpp)
+// std::uint32_t: the standard library's own names
 #pragma once
 
 #include <cstddef>
@@ -20,7 +21,7 @@ public:
     // Makes this object the instance.
     Singleton442ea0() { gActorValues = static_cast<T*>(this); }
 
-    // Leaves no instance behind.
+    // Leaves no instance behind. Its use here: the compared constructor destroys this base when a later step throws.
     ~Singleton442ea0() { gActorValues = nullptr; }
 };
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header unmapped/support/Highlighter_e77b80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the included header unmapped/support/Highlighter_e77b80.h, labelled there; the header bsscaleform/HighlighterPosIterator_e77690.h, cited in the labels, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xe75ee0 HighlighterPosIterator_e75ee0::HighlighterPosIterator_e75ee0
@@ -8,6 +8,7 @@
 // CI hash: 0xe76fe0 ?MakePosIterator@Highlighter_e75ee0@@QEBA?AVHighlighterPosIterator_e75ee0@@_K0@Z
 // CI hash: 0xe77030 ?MakeRangeIterator@Highlighter_e75ee0@@QEBA?AVHighlighterRangeIterator_e75ee0@@_KI@Z
 // Adapted bodies: none.
+// std::uint32_t, std::uint64_t: the standard library's own names
 #include "Highlighter_e75ee0.h"
 
 // Starts at a_position with an empty range and calls LoadRangee770e0. The iteration ends at a_end.

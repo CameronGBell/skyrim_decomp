@@ -4,6 +4,7 @@
 // bnet::impl::FixedString: EXE_RTTI; the type information names the narrow string
 // WideString1349f30: GUESS(low)
 // Char, Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
+// std::move, std::size_t, std::vector: the standard library's own names
 #pragma once
 
 #include <cstddef>
