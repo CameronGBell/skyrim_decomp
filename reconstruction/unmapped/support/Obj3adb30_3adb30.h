@@ -12,7 +12,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 
-// A pointer-sized member; its constructor is the out-of-line function that stores null.
+// A pointer-sized member. Its constructor is the function at 0x4a67f0, matched in reconstruction/skyrim/ai/Unlock4a67f0.cpp.
 struct Slot4a67f0
 {
     Slot4a67f0();

@@ -4,7 +4,7 @@
 // 0x7f08a0 HitData::Function7f08a0
 // CI hash: 0x7f08a0 ?Function7f08a0@HitData@@QEAAXAEBV1@@Z
 // Adapted bodies: NiPointer::operator=, the instantiation of the body in reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, which adapts reconstruction/gamebryo/nianimation/NiTransformInterpolator_f63370.h (CC0-1.0).
-// The origin check reports BSPointerHandle::operator= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT) and NiPoint3::operator= to the Fallout 3 body below; both were written from the pinned image listing before those files, and nothing was adapted from them.
+// The origin check reports BSPointerHandle::operator= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT) and NiPoint3::operator= to the Fallout 3 body below; both were written from the pinned image listing, and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "HitData_7f08a0.h"
 

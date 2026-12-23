@@ -15,7 +15,7 @@ namespace
 }
 
 // Goes through the variables while no type other than kNotFound is stored, and stores the type of each one whose name matches,
-// ignoring case.
+// ignoring case. Always returns kContinue.
 // BUG: original reads through a null pointer when the graph, its data or its string data is missing.
 std::int32_t GraphVarTypeQuery::Function36dd80(hkbBehaviorGraph* a_graph)
 {

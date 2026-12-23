@@ -1,10 +1,12 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the Fallout 3 sibling through the shared NiAVObject.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; NiPoint3::operator= is the body in reconstruction/gamebryo/nimain/NiAVObject.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x527f10 Obj527f10::Function527f10
 // CI hash: 0x527f10 ?Function527f10@Obj527f10@@QEAAXAEBVNiPoint3@@@Z
-// Adapted bodies: none
+// Adapted bodies: NiPoint3::operator=, instantiated from reconstruction/gamebryo/nimain/NiAVObject.h (credited below); the method adapts none.
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 #include "Obj527f10.h"
 
 // Takes the height of a_position as the water height: it goes into this object's plane, into the

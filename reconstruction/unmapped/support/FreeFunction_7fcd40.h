@@ -12,5 +12,7 @@
 // The run-time type record that marks the object whose position is wanted.
 extern const NiRTTILink g_rtti332e180;
 
-// Looks for marked objects at and below the object, stopping at the first branch that reports one, and writes the world position of a marked object.
+// Finds the first object, from a_object downwards, whose run-time type is or derives from g_rtti332e180, and copies its world
+// position to a_translation. The children of such an object are not searched. Returns whether one was found; a_context is only
+// passed down.
 bool Function7fcd40(void* a_context, NiAVObject* a_object, NiPoint3& a_translation);  // compared: 0x7fcd40

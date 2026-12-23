@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function3cc8f0, WeightEntry3cc8f0, actorValue, weight, prev, next, a_head, a_entry, a_actorValue, a_class, GetWeight3cc8f0, pending, last, cur, following: GUESS(low)
-// kFirstSkill, kLastSkill, kHealth, kMagicka, kStamina: GUESS(low); actor value numbers
+// kHealth, kMagicka, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enumerators of ActorValue
+// kFirstSkill, kLastSkill: GUESS(low); the first and last skill among the ActorValue numbers
 // TESClass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through reconstruction/skyrim_shared/actors/TESClass.h
 #pragma once
 

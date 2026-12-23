@@ -8,7 +8,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 #include "FreeFunction_7fcd40.h"
 
-// Looks for marked objects at and below the object, stopping at the first branch that reports one, and writes the world position of a marked object.
+// Finds the first object, from a_object downwards, whose run-time type is or derives from g_rtti332e180, and copies its world
+// position to a_translation. The children of such an object are not searched. Returns whether one was found; a_context is only
+// passed down.
 bool Function7fcd40(void* a_context, NiAVObject* a_object, NiPoint3& a_translation)
 {
     if (!a_object) {

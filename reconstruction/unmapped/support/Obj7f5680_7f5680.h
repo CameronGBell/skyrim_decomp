@@ -22,7 +22,7 @@
 // The handle value that names no reference.
 extern std::uint32_t g_invalidRefHandle219e55c;
 
-// A reference handle that starts empty.
+// A reference handle; its constructor stores zero.
 struct Handle7f5680
 {
     Handle7f5680() : value(0) {}
@@ -41,7 +41,7 @@ class Obj7f5680
 public:
     Obj7f5680();  // compared: 0x7f5680
 
-    // Drops the held objects and puts every field back to its starting value.
+    // Drops the held objects, sets the other fields to false or zero, and stores g_invalidRefHandle219e55c in the handle.
     void Clear()
     {
         unk10 = nullptr;
