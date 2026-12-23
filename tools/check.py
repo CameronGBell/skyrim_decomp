@@ -493,9 +493,11 @@ def check_internal_admission(record):
     """Only compiler-generated initializer/teardown helpers are admitted internal functions."""
     if record.get('match_record_schema') != 3:
         return
+    from ci_target_hash_check import STATIC_HELPER  # here, not at the top: few records need its imports
     for run in record['runs']:
         symbol = run['report']['function']['symbol']
-        require(re.fullmatch(r'\?\?__([EF]).+@@YAXXZ', symbol) is not None,
+        # The bots' own pattern: a narrower one here would refuse the record of a function already merged.
+        require(STATIC_HELPER.fullmatch(symbol) is not None,
                 'Internal acceptance requires a compiler-generated static initializer or teardown')
 
 def validate_review(fn, record, root=None):

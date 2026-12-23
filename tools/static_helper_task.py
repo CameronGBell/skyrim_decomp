@@ -1,7 +1,7 @@
 """One-function internal tasks for the compiler-generated static initialisers and teardowns.
 
 The ordinary task and the legacy comparator know external symbols only, and the helpers
-(`??__E...@@YAXXZ`, `??__F...@@YAXXZ`) are COFF static. verification.md (tier 1, item 1) admits them
+(`??__E...@@YAXXZ`, `??__F...@@YAXXZ`, `??__F...@?...@YAXXZ`) are COFF static. verification.md (tier 1, item 1) admits them
 through compare_internal, which pins the symbol by a selector and names every local symbol by a
 scoped key. The PR bot and `contrib.py compare` share this module so that a helper is found, bound and
 keyed the same way on every path.
