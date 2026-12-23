@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing, except NiPointer's destructor and NiRefObject's IncRefCount, which bssystem/NiStream_ee3980.h adapts from the sibling decompilations it cites (CC0-1.0).
 // NiTLargeArray, NiTLargeArray::RemoveAll, NiTLargeArray::_data, ::_freeIdx, ::_size, NiTNewInterface, NiPointer, NiRefObject, NiObject: from bssystem/NiStream_ee3980.h, labelled there
-// ObjectArrayee9c10, T, Allocator, i: GUESS(low)
+// NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>, the instance: EXE_RTTI
+// ObjectArrayee9c10 (our short name for that instance), T, Allocator, i: GUESS(low)
 #pragma once
 
 #include "../../bssystem/NiStream_ee3980.h"

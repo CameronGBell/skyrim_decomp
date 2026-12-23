@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // ProcessLists_787c50: GUESS(low) EXE_RTTI STANDIN; partial view of ProcessLists (skyrim/ai/ProcessLists.h), which declares neither this function nor its callee; that both belong to it is a guess
-// GetActorsFilter: EXE_RTTI STANDIN; only declared here, nested in ProcessLists_787c50, the partial view; the type information has it inside ProcessLists; that the argument is such a filter is a guess
+// GetActorsFilter: GUESS(low) STANDIN; only declared here, in the partial view ProcessLists_787c50; that the argument is such a filter, and that the filter belongs into the view, are guesses
+// the name GetActorsFilter: EXE_RTTI; the type information has a class of that name inside ProcessLists
 // ReferenceArray787c50, Position787c50, ActorRequest787c50, actors, filter, ClearItems787c50, T, GetActors787c50, VisitActors78ad20, a_array, a_center, a_radius, a_actors, a_filter, a_request, a_flag, items, count, i, request: GUESS(low)
 // ProcessLists: from skyrim/ai/ProcessLists.h, labelled there
 // BSScrapArray, data, size: from bscore/BSScrapArray_9c5200.h, labelled there

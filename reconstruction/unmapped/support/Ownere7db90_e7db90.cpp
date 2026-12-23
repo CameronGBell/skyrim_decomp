@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing, except the set's Clear, which thirdparty/scaleform/GHashSetBase_de8370.h adapts from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 (MIT).
 // 0xe7db90 Ownere7db90::Clear
 // CI hash: 0xe7db90 ?Clear@Ownere7db90@@QEAAXXZ
-// Adapted bodies: GHashSetBase::Clear, inlined here, from repository unit 0xe7db30 (thirdparty/scaleform/GHashSetBase_de8370.h), which names its source.
+// Adapted bodies: GHashSetBase::Clear, from repository unit 0xe7db30 (thirdparty/scaleform/GHashSetBase_de8370.h), which names its source.
 #include "Ownere7db90_e7db90.h"
 
 // Empties the array that unk10 points to, the arrays unk30 and unk50, the part unk70 and the array unkB8.
