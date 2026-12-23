@@ -48,7 +48,7 @@ public:
 };
 static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
 
-// The sine of an angle in the first lane and its cosine in the second.
+// guess: the sine of an angle in the first lane and its cosine in the second. The function is not reconstructed.
 __m128 Function15a8050(float a_angle);  // callee at 0x15a8050, declared only
 
 // Turns a pitch in degrees into the half angle, in radians, that a quaternion holds. Its sign is reversed.

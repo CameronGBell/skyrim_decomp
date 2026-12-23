@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x98aae0 UI3DSceneManager::AttachChild
 // CI hash: 0x98aae0 ?AttachChild@UI3DSceneManager@@QEAAXPEAVNiAVObject@@H@Z
+// kFirstMenuIndex, kLastMenuIndex, guard: GUESS(low)
 // Adapted bodies: none.
 #include "UI3DSceneManager_98aae0.h"
 
