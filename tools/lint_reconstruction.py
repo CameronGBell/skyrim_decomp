@@ -449,6 +449,7 @@ COMMUNITY_LICENCES = {
     'meh321/AddressLibraryDatabase': 'permission',
     'microsoft/DirectXMath': 'MIT',
     'microsoft/DirectXTex': 'MIT',
+    'nothings/stb': 'MIT',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -533,6 +534,7 @@ MIT_LIBRARIES = {
     for repo, library, path, copyright_line in (
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
+        ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
     )
 }
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)

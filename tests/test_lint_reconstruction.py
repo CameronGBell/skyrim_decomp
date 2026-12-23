@@ -553,12 +553,12 @@ class CompactHeaderTests(LintTests):
             self.assertTrue(any(f'write the MIT notice as "// {line}"' in p for p in problems), repo)
 
     def test_missing_or_incomplete_mit_library_text_is_reported(self):
-        for repo, (_line, path, _copyright) in lint.MIT_LIBRARIES.items():
+        for repo, (_line, path, copyright_line) in lint.MIT_LIBRARIES.items():
             header = self.library_header(repo)
             self.assertTrue(any(f'{path} is missing' in p for p in self.compact(header)), repo)
             self.copy_licence(path)
             text = (self.root / path).read_text()
-            (self.root / path).write_text(text.replace('Microsoft Corporation', 'Somebody Else'))
+            (self.root / path).write_text(text.replace(copyright_line, 'Copyright (c) Somebody Else'))
             self.assertTrue(any(f'{path} is not the complete MIT licence' in p for p in self.compact(header)), repo)
             (self.root / path).write_text(text[:len(text) // 2])
             self.assertTrue(any(f'{path} is not the complete MIT licence' in p for p in self.compact(header)), repo)
