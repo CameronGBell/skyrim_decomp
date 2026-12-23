@@ -5,12 +5,17 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
+#include <utility>
 
 struct TreeNode_110680
 {
     TreeNode_110680* left;    // 00
     TreeNode_110680* parent;  // 08
     TreeNode_110680* right;   // 10
+    char color;               // 18
+    char isNil;               // 19
+    std::pair<const std::string, void*> value;  // 20
 };
 static_assert(offsetof(TreeNode_110680, parent) == 0x08, "parent offset");
 static_assert(offsetof(TreeNode_110680, right) == 0x10, "right offset");

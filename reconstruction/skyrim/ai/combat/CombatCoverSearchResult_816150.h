@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the contributor-owned pack).
+// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the FNV and Fallout 3 siblings, named by the origin check only; the contributor-owned pack).
 // Code origin: original; the listing, the executable's RTTI and community declarations only (BSSpinLock comes from the shared bscore/BSSpinLock.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatCoverSearchResult, CombatObject, NiRefObject: EXE_RTTI
@@ -11,6 +11,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiRefObject::NiRefObject, NiRefObject::ms_objectCount: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -21,6 +22,11 @@
 class NiRefObject
 {
 public:
+    // Starts with no references and counts the new object.
+    NiRefObject() : m_uiRefCount(0)
+    {
+        _InterlockedIncrement(&ms_objectCount);  // the engine counts live objects atomically
+    }
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
@@ -37,6 +43,8 @@ public:
             DeleteThis();
         }
     }
+
+    static long ms_objectCount;  // 0x331c620
 
     // volatile: the count is changed atomically with interlocked operations
     volatile long m_uiRefCount;  // 08

@@ -6,6 +6,8 @@
 // AddRayHit, hkpCdBody, hkpShapeRayCastCollectorOutput: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim_shared/inventory/SpecificItemCollector_4042f0.h, which leaves the destructor out
 // hkpAllRayHitCollector::~hkpAllRayHitCollector, hkpRayHitCollector::~hkpRayHitCollector, HitArray1061760, storage: GUESS(low)
 // kDontDeallocate: GUESS(low); the name it has in the merged header bshavok/hkpWorld_b5a190.h
+// hkpShapeRayCastCollectorOutput, normal, hitFraction, extraInfo, shapeKey, shapeKeys, shapeKeyIndex, rootCollidable: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk1C, unk44, unk58, kInvalidKey, kNoInfo, kHitCapacity, reset: GUESS(low)
 // The merged Obj1061bd0.h has 0x1061760 as Base1061bd0::~Base1061bd0, a placeholder for this class
 #pragma once
 
@@ -15,9 +17,38 @@
 #include "../../bshavok/hkArray.h"
 #include "../../bshavok/hkArrayUtil.h"
 #include "../../bshavok/hkContainerHeapAllocator.h"
-#include "../../generated/crashlogger_pdb/types/hkpWorldRayCastOutput.h"
 
 struct hkpCdBody;
+struct hkpShapeRayCastCollectorOutput;
+
+// One hit of a ray cast; a fresh one holds the farthest fraction and no keys.
+struct hkpWorldRayCastOutput
+{
+    static constexpr std::uint32_t kInvalidKey = 0xFFFFFFFF;
+    static constexpr int kNoInfo = -1;
+
+    hkpWorldRayCastOutput() :
+        hitFraction(1.0f),
+        extraInfo(kNoInfo),
+        shapeKey(kInvalidKey),
+        shapeKeyIndex(0)
+    {
+        shapeKeys[0] = kInvalidKey;
+        rootCollidable = nullptr;
+    }
+
+    float normal[4];              // 00
+    float hitFraction;            // 10
+    int extraInfo;                // 14
+    std::uint32_t shapeKey;       // 18
+    std::uint32_t unk1C;          // 1C
+    std::uint32_t shapeKeys[8];   // 20
+    int shapeKeyIndex;            // 40
+    std::uint32_t unk44[3];       // 44
+    const void* rootCollidable;   // 50
+    std::uint64_t unk58;          // 58
+};
+static_assert(sizeof(hkpWorldRayCastOutput) == 0x60, "hkpWorldRayCastOutput size");
 
 // An array with room for eight hits in place; it gives its storage back when it owns it. The CrashLogger layout of the collector
 // names it hkInplaceArray. The merged hkInplaceArray in bshavok/hkpWorld_b5a190.h frees its storage the same way, but its
@@ -25,6 +56,12 @@ struct hkpCdBody;
 struct HitArray1061760 : hkArray<hkpWorldRayCastOutput>
 {
     static constexpr std::int32_t kDontDeallocate = static_cast<std::int32_t>(0x80000000);
+    static constexpr int kHitCapacity = 8;
+
+    HitArray1061760() :
+        hkArray<hkpWorldRayCastOutput>{storage, 0, kDontDeallocate | kHitCapacity}
+    {
+    }
 
     ~HitArray1061760()
     {
@@ -36,7 +73,7 @@ struct HitArray1061760 : hkArray<hkpWorldRayCastOutput>
         _capacityAndFlags = kDontDeallocate;
     }
 
-    hkpWorldRayCastOutput storage[8];  // 10
+    hkpWorldRayCastOutput storage[kHitCapacity];  // 10
 };
 static_assert(sizeof(HitArray1061760) == 0x310, "HitArray1061760 size");
 
@@ -56,7 +93,15 @@ class hkpAllRayHitCollector : public hkpRayHitCollector
 {
 public:
     void AddRayHit(const hkpCdBody& a_body, const hkpShapeRayCastCollectorOutput& a_hit) override;  // 00
+    hkpAllRayHitCollector();                                                                       // compared: 0x6b9ee0
     ~hkpAllRayHitCollector() override;                                                             // 01, compared: 0x1061760
+
+    // Forgets every hit.
+    void reset()
+    {
+        hits._size = 0;
+        earlyOutHitFraction = 1.0f;
+    }
 
     HitArray1061760 hits;  // 10
 };

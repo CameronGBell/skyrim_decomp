@@ -6,6 +6,8 @@
 // CombatCoverReservation, CombatCoverReservation::UnreserveCover: SYMBOLS(tesv-2013-map) GUESS(medium); the map has the name and signature, the match to this callee is inferred
 // CombatManager, CombatManager::unk30: declared and labelled in the included merged CombatManager_852b90.h
 // CombatPlace_814900, CombatSpot_814900, CombatCover_814900, place, spot, cover, g_combatManager3254a78, flags, unk*: GUESS(low) STANDIN; the global is named as in the merged unit CalmEffect_5e57c0; the merged CombatTargetLocation_85d260 calls it g_combatWorld3254a78
+// CombatCoverSource814900, CombatCoverSource814900::unk00, CombatCoverSource814900::unk04, CombatCoverSource814900::unk10, CombatCoverSource814900::unk11, CombatCoverSource814900::unk28, CombatCoverLocation::CombatCoverLocation, CombatCoverLocation::SetFlag: GUESS(low)
+// kCoverFlag1, kCoverFlag2, g_pointOrigin331c458, CombatPlace_814900::CombatPlace_814900, a_cover, a_source, a_value, a_mask, a_set, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,6 +18,10 @@
 #include "CombatManager_852b90.h"
 
 class CombatCoverLocation;
+
+// The flag bits of a cover location.
+constexpr std::uint32_t kCoverFlag1 = 0x1;
+constexpr std::uint32_t kCoverFlag2 = 0x2;
 
 // Keeps track of which covers are taken.
 class CombatCoverReservation
@@ -31,6 +37,10 @@ static_assert(offsetof(CombatManager, unk30) == 0x30, "CombatManager::unk30 offs
 // guess: a spot in the navigation data, by the object that holds it and an index into that.
 struct CombatPlace_814900
 {
+    CombatPlace_814900() = default;
+    // Copies the two members one by one.
+    CombatPlace_814900(const CombatPlace_814900& a_other) : unk00(a_other.unk00), unk08(a_other.unk08) {}
+
     void*         unk00;  // 00, saved as a reference
     std::uint16_t unk08;  // 08
 };
@@ -59,11 +69,35 @@ static_assert(offsetof(CombatCover_814900, unk20) == 0x20, "CombatCover_814900::
 static_assert(offsetof(CombatCover_814900, unk54) == 0x54, "CombatCover_814900::unk54 offset");
 static_assert(sizeof(CombatCover_814900) == 0x58, "CombatCover_814900 size");
 
+// The values the constructor takes beside the cover.
+struct CombatCoverSource814900
+{
+    std::uint32_t unk00;          // 00
+    std::uint8_t  unk04[0x0C];    // 04
+    std::uint8_t  unk10;          // 10
+    std::uint8_t  unk11[0x17];    // 11
+    NiPoint3      unk28;          // 28
+};
+static_assert(offsetof(CombatCoverSource814900, unk28) == 0x28, "CombatCoverSource814900::unk28 offset");
+
+extern const NiPoint3 g_pointOrigin331c458;
+
 // A place to take cover. The member types follow the constructor at 0x814900 and the functions that save and load the object.
 class CombatCoverLocation : public CombatObject
 {
 public:
+    CombatCoverLocation(const CombatCover_814900& a_cover, const CombatCoverSource814900& a_source, float a_value);  // compared: 0x814900
     ~CombatCoverLocation() override;  // compared: 0x816230, its deleting destructor
+
+    // Sets or clears the given flag bits.
+    void SetFlag(std::uint32_t a_mask, bool a_set)
+    {
+        if (a_set) {
+            flags |= a_mask;
+        } else {
+            flags &= ~a_mask;
+        }
+    }
 
     CombatCover_814900 cover;  // 10
     std::uint32_t      unk68;  // 68
