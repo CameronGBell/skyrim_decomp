@@ -1,11 +1,11 @@
 // Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information).
-// Code origin: the growth step and storage accessors are reused from reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling); the rest is written from the pinned image listing.
+// Code origin: the growth step and storage accessors are reused from reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling); the append adapts BSTArray::Add of the same header without its room test; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x55a7d0 Function55a7d0
 // CI hash: 0x55a7d0 ?Function55a7d0@@YAXAEAV?$BSTArray@URecord55a7d0@@VBSTArrayHeapAllocator@@@@IAEBUPoint55a7d0@@MAEBURotation55a7d0@@@Z
 // AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// Adapted bodies: BSTArrayHeapAllocator::QBuffer and QAllocSize from reconstruction/bscore/BSTArray_3aa130.h, whose names the header credits to fo4-private@1b765c70 src/BSCore/BSTArray.h (author-permission).
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through reconstruction/bscore/BSTArray_3aa130.h, written out without its room test.
 #include "FreeFunction_55a7d0.h"
 
 // Appends a record built from the arguments. It does not test whether the list had room.

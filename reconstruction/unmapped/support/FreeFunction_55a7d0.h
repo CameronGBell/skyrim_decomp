@@ -1,5 +1,5 @@
 // Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information).
-// Code origin: the growth step and storage accessors are reused from reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling); the rest is written from the pinned image listing.
+// Code origin: the growth step and storage accessors are reused from reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling); the append adapts BSTArray::Add of the same header without its room test; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function55a7d0, Record55a7d0, Records55a7d0, Point55a7d0, Rotation55a7d0, x, y, z, entry, position, type, value, rotation, a_list, a_type, a_position, a_value, a_rotation, record, index: GUESS(low) STANDIN
 // AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)

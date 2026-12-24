@@ -7,7 +7,7 @@
 // BSPointerHandleSmartPointer: STANDIN GUESS(low); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // CombatGroup, CombatGroup::searchDoors, CombatSearchDoor: CRASHLOGGER_PDB(59818@2026.10.24); the offset follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives the callee at RVA 0x301090
-// TESForm, TESObjectREFR, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// TESForm, TESObjectREFR, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here and by the units that include this header are declared
 // CombatGroup::Function81f390, CombatGroup::Function81f240, CombatGroup::unk000, SearchDoorArray, SearchDoorArray::Function822070, SearchDoorArray::unk00, TESForm::unk08, a_door, a_linkedDoor: GUESS(low)
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the smart pointer over the lookup at 0x17ed00
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
