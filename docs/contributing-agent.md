@@ -162,8 +162,16 @@ keeps the default 19.16 compiler.
 The recipes are `msvc-19.00.23918-o2` (no include root), `-o2-reconstruction` and `-o2-root-includes` (cross-area
 headers by reconstruction path, like their 19.16 twins), plus the same shapes as the existing variants: `-o2-noeh*`
 (no `/EHsc`, tried automatically after a failed compare when the target has no exception frame), `-o2-fpfast*`
-(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. A different flag set
-needs its own recipe file and manifest entry.
+(`/fp:fast`) and `-o2-fpfast-noeh*`. Each is its 19.16 twin with only the compiler changed. `-o2-gs-c*` compiles a
+unit as C, for library code only (`docs/code-rules.md`, "Compiler and dialect"). A different flag set needs its own
+recipe file and manifest entry.
+
+Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
+for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
+Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothing tries them automatically. The steps
+below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file, except that the
+PR check and the CI confirm workflow do not install this compiler yet: until they do, a PR holding such a unit fails its
+hash job and cannot merge, so draft it and keep it out of your PRs.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
@@ -174,7 +182,9 @@ needs its own recipe file and manifest entry.
 2. Start the function with the recipe written for you: `./sr --json start 0x<rva> --toolchain havok` (or
    `./sr go --toolchain havok ...`) puts the `Recipe:` line in the new unit.
 3. `./sr compare` builds with the unit's recipe, so it uses the 19.00.23918 compiler automatically. If the unit
-   names that recipe and the compiler is missing, `compare` stops with the exact `setup` command above.
+   names that recipe and the compiler is missing, `compare` stops with `toolset 19.00.23918 not installed` and the exact
+   `setup` command above. The CI hash job and the bot say the same on a machine without a unit's compiler: that is
+   about the machine, never a mismatch.
 4. Submit as usual. The PR check installs the same compiler on the GitHub runner, from the same pinned
    packages, only for a PR whose units name a 19.00.23918 recipe, and the bot's second host and the Reviewer
    see the unit's compiler in the evidence. A match record binds the unit's pin file
@@ -188,8 +198,8 @@ Ask when the helper reports these decisions; account, fork and sign-in steps als
 
 1. The path to their `SkyrimSE.exe`, if `setup` cannot find it (exit 5).
 2. Microsoft's licence for the Visual Studio 2017 Build Tools (exit 7, `licence` field). Show
-   the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The
-   Havok compiler has its own licence (Visual Studio Community 2015, `--accept-vs2015-license`), asked the same way.
+   the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The two
+   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`), asked the same way.
 3. System prompts such as Rosetta 2, a `sudo` password or winget source terms. Package installs
    themselves need no decision: pass `--yes`.
 

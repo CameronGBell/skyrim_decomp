@@ -127,8 +127,9 @@ MODEL_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')
 TOOLCHAIN_PIN = 'tools/verifier/pinned.sha256'
 # Pin files of the compilers a match record may name besides the default one: the compiler is the
 # one the unit's recipe pins by cl.exe hash (tools/verifier/toolsets.py), and these are the only
-# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects.
-SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256',)
+# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects; Update 1 is
+# admitted for units of recorded libraries (docs/authorizations.md).
+SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256')
 MIN_HOSTS = 2
 
 

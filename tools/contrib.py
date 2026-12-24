@@ -834,6 +834,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
+    from object_shape import object_problem
     from source_digest import include_closure, recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
@@ -860,7 +861,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     if status == 'override':
         cmd, roots, flavour = list(tool['command']), [], 'override'
     elif status != 'ok':
-        raise Stop(MISSING, f'compiler toolchain is {status}', f'{ctx.cli} setup')
+        lacking = status in ('missing', 'mismatch') and second_toolchain_missing(ctx, root, recipe_rel)
+        raise lacking or Stop(MISSING, f'compiler toolchain is {status}', f'{ctx.cli} setup')
     elif tool['flavour'] == 'wine':
         msvc = Path(tool['root'])
         wine_env.harden_wrapper(msvc)
@@ -898,6 +900,13 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
+    problem = object_problem(obj.read_bytes())
+    if problem:
+        obj.unlink()
+        raise Stop(COMPILE, f'the compiled object has {problem}',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
+                   object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)
     else:
@@ -1674,7 +1683,7 @@ def cmd_doctor(ctx, args):
         f'{ctx.cli} setup --accept-microsoft-license   (a person must accept Microsoft\'s licence first; '
         'or set SR_MSVC to an unpacked toolchain)')
     for tid, info in SECOND_TOOLCHAINS.items():
-        second = check_toolchain(ctx, ctx.repo, f'reconstruction/recipes/msvc-{tid}-o2.json')
+        second = check_toolchain(ctx, ctx.repo, info['recipe'])
         add(f'compiler {tid} ({info["alias"]})', second['status'] == 'ok',
             f'cl {tid} at {second.get("bin")} matches its pin file' if second['status'] == 'ok'
             else f'not installed; only units whose Recipe: line names msvc-{tid}-* need it',
@@ -2130,16 +2139,21 @@ def install_toolchain(ctx, accept):
     return check_toolchain(ctx)
 
 
-# Compilers other than the default one that a recipe may name: toolset id -> alias, what it builds,
-# and the licence of the packages (tools/verifier/vs2015_u2.py installs it from Microsoft's own image).
+# Compilers other than the default one that a recipe may name: toolset id -> alias, the recipe a new unit gets,
+# what it builds, and the licence of the packages (tools/verifier/vs2015_u2.py installs both from Microsoft's
+# own images).
 SECOND_TOOLCHAINS = {
-    '19.00.23918': dict(alias='havok', what='the Visual Studio 2015 Update 2 compiler (Havok code)',
+    '19.00.23918': dict(alias='havok', recipe='reconstruction/recipes/msvc-19.00.23918-o2.json',
+                        what='the Visual Studio 2015 Update 2 compiler (Havok code)',
+                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+    '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
+                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
                         licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
 }
 
 
 def second_toolchain_id(name):
-    """The toolset id for `havok` or an id such as 19.00.23918, else None."""
+    """The toolset id for an alias (`havok`, `vs2015u1`) or an id such as 19.00.23918, else None."""
     for tid, info in SECOND_TOOLCHAINS.items():
         if name in (tid, info['alias']):
             return tid
@@ -2153,6 +2167,16 @@ def recipe_toolset(repo, recipe):
     return toolsets.toolset_of_recipe(repo, recipe)
 
 
+def second_toolchain_missing(ctx, repo, recipe):
+    """The Stop for a unit whose recipe names a second compiler that is not installed here, else None."""
+    toolset = recipe_toolset(repo, recipe)
+    if toolset not in SECOND_TOOLCHAINS:
+        return None
+    return Stop(MISSING, f'toolset {toolset} not installed: the unit\'s recipe {recipe} names a compiler that is not '
+                'installed here', f'{ctx.cli} setup --toolchain {SECOND_TOOLCHAINS[toolset]["alias"]} '
+                '--accept-vs2015-license   (a person accepts the licence first)', toolset=toolset)
+
+
 def install_second_toolchain(ctx, toolset, accept):
     """Install the second compiler `toolset` next to the default one and return its check_toolchain state.
 
@@ -2160,7 +2184,6 @@ def install_second_toolchain(ctx, toolset, accept):
     by SHA-256, then the compiler binaries against their pin file. Needs the default toolchain first: its
     Windows SDK and wrapper scripts are reused."""
     info = SECOND_TOOLCHAINS[toolset]
-    recipe = f'reconstruction/recipes/msvc-{toolset}-o2.json'
     pinned = check_toolchain(ctx)
     if pinned['status'] != 'ok':
         raise Stop(MISSING, 'the default compiler must be installed first', f'{ctx.cli} setup')
@@ -2180,7 +2203,7 @@ def install_second_toolchain(ctx, toolset, accept):
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier/vs2015_u2.py'), 'install', '--accept-license',
-           '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
+           '--toolset', toolset, '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
     ctx.say(f'reading the compiler packages from Microsoft into {dest} (about 16 MB read, about 1.5 GB on disk)')
@@ -2189,7 +2212,7 @@ def install_second_toolchain(ctx, toolset, accept):
     if proc.returncode != 0:
         raise Stop(FAILED, 'the compiler install failed: ' + (proc.stderr or proc.stdout).strip()[-200:],
                    f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (resumes)')
-    return check_toolchain(ctx, ctx.repo, recipe)
+    return check_toolchain(ctx, ctx.repo, info['recipe'])
 
 
 def cmd_setup(ctx, args):
@@ -2327,10 +2350,10 @@ def cmd_setup(ctx, args):
         step('compiler', 'installed', tool['bin'])
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
-        raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compiler is `havok` '
-                   '(VS2015 Update 2)')
+        raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
+                   '(VS2015 Update 2) and `vs2015u1` (Update 1)')
     if wanted_second:
-        second = check_toolchain(ctx, ctx.repo, f'reconstruction/recipes/msvc-{wanted_second}-o2.json')
+        second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
             second = install_second_toolchain(ctx, wanted_second, getattr(args, 'accept_vs2015_license', False))
         if second['status'] != 'ok':
@@ -3464,8 +3487,9 @@ def start(ctx, args, quiet=False):
     if getattr(args, 'toolchain', None):
         second = second_toolchain_id(args.toolchain)
         if second is None:
-            raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compiler is `havok` (VS2015 Update 2)')
-    recipe = args.recipe or (f'reconstruction/recipes/msvc-{second}-o2.json' if second else None) \
+            raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
+                       '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+    recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
     sibling = sibling_section(ctx, cls, sorted(functions)) if cls else []
     if sibling:
@@ -3612,6 +3636,33 @@ def cmd_facts(ctx, args):
     return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'giveups': earlier}, f'{ctx.cli} start 0x{rva:x}'
 
 
+def cmd_callers(ctx, args):
+    import callers
+    import claimable
+    from pecoff import PeImage
+    rva = parse_rva(args.rva)
+    data = inventory(ctx.repo)
+    exe = require_exe(ctx, target_manifest(ctx.repo))
+    sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
+    image = PeImage(Path(exe['path']).read_bytes())
+    rows, unconfirmed = callers.find(image, rva, sizes)
+    is_start = rva in sizes or any(begin == rva and callers.chain_start(image, begin, info) == rva
+                                   for begin, _end, info in image.runtime_functions())
+    names = public_names(ctx.repo, data)
+    for row in rows:
+        row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
+        counts = [f'{row[kind]} {kind[:-1] if row[kind] == 1 else kind}' for kind in ('calls', 'jumps') if row[kind]]
+        ctx.say(f'{row["rva"]} {row["name"] or "(no public name)"}: {", ".join(counts)}')
+    ctx.say(f'{len(rows)} direct callers of 0x{rva:x}. Calls through a pointer, such as a vtable, are not found.')
+    if not is_start:
+        ctx.say(f'0x{rva:x} is not the start of a known function; check the address.')
+    if unconfirmed:
+        ctx.say(f'{len(unconfirmed)} more places have the bytes of such a branch but were not reached as code: '
+                + ', '.join(f'0x{site:x}' for site in unconfirmed))
+    return OK, {'rva': f'0x{rva:x}', 'known_start': is_start, 'callers': rows,
+                'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
+
+
 def cmd_start(ctx, args):
     return start(ctx, args)
 
@@ -3724,7 +3775,7 @@ def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
         if found is None:
             return None
         work = fdir / 'static-helper'
-        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        config = static_helper_task.binding_config(root, tdir, image=str(exe))
         objdump = find_objdump(ctx)
         if objdump:
             config['objdump'] = objdump
@@ -3933,6 +3984,40 @@ def bind_attempt(root, tdir, out, exe, objdump):
     return report, lines + bind.describe(report, tdir)
 
 
+def helper_name_advisories(ctx, root, tdir, task, candidate):
+    """A line for each name the candidate object uses that ends in `_<rva>` of another known function.
+
+    `bind` binds a stand-in name by position and never reads it, so a helper named for the wrong function
+    passes. The ending often means something else (the caller, another build's address), so this is only
+    advice: endings that are no known function, or are a function of this task, say nothing.
+    """
+    try:
+        import bind
+        import claimable
+
+        map_name = task.get('symbols', 'symbols.json')
+        bound = json.loads(((Path(root) if map_name.startswith('reports/') else tdir) / map_name).read_text())['symbols']
+        used = sorted(s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values()
+                      if not s.name.startswith(('??', '__imp_')) and isinstance((bound.get(s.name) or {}).get('rva'), int))
+        demangled = bind.Names(bind.find_undname())
+        demangled.load(used)
+        own = {parse_rva(fn['rva']) for fn in task['functions']}
+        odd = []
+        for name in used:
+            m = re.search(r'_(?:0x)?([0-9a-fA-F]+)\Z', bind.member(demangled(name)) or '')
+            if m and (named := int(m.group(1), 16)) != bound[name]['rva'] and named not in own:
+                odd.append((name, named, bound[name]['rva']))
+        if not odd:
+            return []
+        known = {fn['rva'] for fn in inventory(root)['functions']}
+        if any(named not in known for _name, named, _at in odd):
+            known |= set(claimable.published_sizes(root))  # published functions the inventory does not hold
+        return [f'name advisory (no verdict change): {name} ends in {named:#x}, another function, '
+                f'but is bound to {at:#x}' for name, named, at in odd if named in known]
+    except Exception:  # an advisory check must never stop `compare` or `preflight`
+        return []
+
+
 def count_attempts(root, task, results, history, digest):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
@@ -4047,10 +4132,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     tool = check_toolchain(ctx, root, recipe)
     if tool['status'] == 'ok':
         say(f'compiler: toolset {Path(tool["bin"]).parents[2].name} at {tool["root"]} (recipe pin)')
-    elif tool['status'] in ('missing', 'mismatch') and second_toolchain_id(recipe_toolset(root, recipe)):
-        alias = SECOND_TOOLCHAINS[recipe_toolset(root, recipe)]['alias']
-        raise Stop(MISSING, f'the unit\'s recipe {recipe} names a compiler that is not installed here',
-                   f'{ctx.cli} setup --toolchain {alias} --accept-vs2015-license   (a person accepts the licence first)')
+    elif tool['status'] in ('missing', 'mismatch') and (stop := second_toolchain_missing(ctx, root, recipe)):
+        raise stop
     timer.lap('setup')
     built = compile_unit(ctx, root, task['compiled'], recipe, out, tool)
     timer.lap('compile')
@@ -4058,6 +4141,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
+    name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
@@ -4108,7 +4192,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused,
+               'refused_headers': refused, 'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4133,6 +4217,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     for line in retry_notes:
         say('  ' + line)
     for line in bind_lines:
+        say(line)
+    for line in name_advisories:
         say(line)
     if objdump:
         for r in results:
@@ -4468,7 +4554,7 @@ def check_dependents(ctx, changes, head, problems, warnings):
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
-        (problems if row['result'] == 'mismatch' else warnings).append(line)
+        (problems if row['result'] in ('mismatch', 'not-checked') else warnings).append(line)
     return result
 
 
@@ -4516,7 +4602,15 @@ def cmd_preflight(ctx, args):
                 f'{len(warnings)} warning(s)')
         if details_lines:
             ctx.say(details_lines[0] + (' (use --verbose for all findings)' if len(details_lines) > 1 else ''))
+    # From each task's last compiled candidate and its symbol map; no game image is needed.
+    name_advisories = list(dict.fromkeys(
+        line for tdir, task in picked
+        for candidate in sorted((tdir / 'runs').glob('[0-9][0-9][0-9]/candidate.obj'))[-1:]
+        for line in helper_name_advisories(ctx, ctx.repo, tdir, task, candidate)))
+    for line in name_advisories:
+        ctx.say(line)
     return (FAILED if problems else OK), dict(problems=problems, blockers=problems, label_findings=labels,
+                                            name_advisories=name_advisories,
                                             project_reconfirmation=reconfirmation, origin_findings=origin,
                                             warnings=warnings, dependent_recheck=dependents), \
         'fix the listed findings' if problems else f'{ctx.cli} compare'
@@ -4773,6 +4867,40 @@ def submit_task_blockers(ctx, tdir, task):
     return blockers, summary
 
 
+def hand_vtable_blockers(ctx, picked, base, files):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is.
+
+    `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
+    blocks nothing: the bot runs it again."""
+    import vtable_check
+    from source_digest import include_closure
+    names, closures = {}, {}
+    try:
+        info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
+        if info is None or info['status'] != 'ok':
+            return []
+        image = vtable_check.Image(Path(info['path']).read_bytes())
+    except (OSError, ValueError, KeyError, struct.error):
+        return []
+    for tdir, task in picked:
+        try:
+            symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+            closures[tdir] = include_closure(ctx.repo, task['compiled'])
+            names[tdir] = vtable_check.hand_written(image, symbols)
+        except (OSError, ValueError, KeyError, struct.error):
+            continue  # the compare and digest blockers already say what is missing
+    if not any(names.values()):
+        return []
+    fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+    files = [(status, name) for status, name in files if name.startswith('reconstruction/')]
+    texts = {name: (ctx.repo / name).read_text(errors='replace') for status, name in files
+             if status != 'D' and (ctx.repo / name).is_file()}
+    old = {name: git_blob(ctx, fork, name) for _status, name in files}
+    old = {name: blob.decode('utf-8', 'replace') for name, blob in old.items() if blob is not None}
+    return list(dict.fromkeys(line for tdir, found in names.items()
+                              for line in vtable_check.findings(found, closures[tdir], texts, old)))
+
+
 def submit_branch(ctx, allow_default=False):
     ref = git(ctx, 'symbolic-ref', '--quiet', 'HEAD', check=False)
     default = ref.casefold() in ('refs/heads/main', 'refs/heads/master')
@@ -4842,6 +4970,7 @@ def cmd_submit(ctx, args):
     details = {}
     problems = intake_problems(ctx, base, head=None, files=files, details=details)
     blockers += problems
+    blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation
@@ -5587,6 +5716,8 @@ def parser():
     s.add_argument('--exe')
     s = sub.add_parser('facts')
     s.add_argument('rva')
+    s = sub.add_parser('callers', help='list the functions that call or jump to this one, from your own local image')
+    s.add_argument('rva')
     s = sub.add_parser('decomp')
     s.add_argument('rva')
     s = sub.add_parser('feedback')
@@ -5607,9 +5738,9 @@ def parser():
     s.add_argument('--accept-microsoft-license', action='store_true',
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
-                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*)')
+                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*) or `vs2015u1` (Update 1, msvc-19.00.23506-*)')
     s.add_argument('--accept-vs2015-license', action='store_true',
-                   help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain havok)')
+                   help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
     s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
@@ -5653,8 +5784,8 @@ def parser():
     s.add_argument('--class', dest='class_name', metavar='CLASS',
                    help='use this owner for members or Function<rva> placeholders (label inferred names GUESS)')
     s.add_argument('--recipe')
-    s.add_argument('--toolchain', help='build the unit with the second compiler: `havok` (VS 2015 Update 2); '
-                   'writes the msvc-19.00.23918 recipe on the unit\'s Recipe: line')
+    s.add_argument('--toolchain', help='build the unit with a second compiler: `havok` (VS 2015 Update 2) or '
+                   '`vs2015u1` (Update 1); writes its recipe on the unit\'s Recipe: line')
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
@@ -5717,7 +5848,7 @@ def parser():
     s.add_argument('--exe')
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
-    s.add_argument('--toolchain', help='also install the second compiler: `havok` (VS 2015 Update 2)')
+    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2) or `vs2015u1` (Update 1)')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
@@ -5731,7 +5862,7 @@ def parser():
 
 
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
-            'start': cmd_start, 'facts': cmd_facts, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
+            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
             'self-review': cmd_self_review}

@@ -98,6 +98,11 @@ class PrecheckTests(WorkDir):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.h', 'reconstruction/a/B.h: missing origin statement')])
         self.assertEqual(found, {0x10: ['reconstruction/a/B.h: missing origin statement']})
 
+    def test_a_hand_written_virtual_table_refuses_its_functions(self):
+        self.bot.vtable_image = lambda: 'image'
+        self.bot.hand_vtables = lambda image, closure, reports, sides: [f'B.cpp: {image} {len(reports)} {sorted(sides()[0])}']
+        self.assertEqual(self.run_precheck(self.evidence()), {0x10: ["B.cpp: image 1 ['reconstruction/a/B.cpp']"]})
+
     def test_an_undeclared_adapted_body_refuses_its_functions(self):
         hit = {'function': 'B::f', 'file': 'reconstruction/a/B.cpp', 'repo': 'x/ng', 'path': 'src/B.cpp',
                'trivial': False, 'declared': False, 'fork_of': None}
@@ -647,6 +652,21 @@ class AttemptTests(WorkDir):
                 bot.attempt(PR, now=5.0)
         self.assertIsNone(bot.attempt(PR, now=5.0))
         self.assertEqual((bot.runs, bot.comments), (3, []))
+
+    def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        for now in (5.0, 4001.0, 4002.0, 4003.0):  # no doubling delay however often it repeats
+            with self.assertRaises(pr_bot.ReviewerPaused):
+                bot.attempt(PR, now=now)
+            self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 4000.0)
+        self.assertIsNone(bot.attempt(PR, now=3999.0))
+        self.assertEqual((bot.runs, bot.comments), (4, []))
+
+    def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 5.0 + pr_bot.FAILURE_BACKOFF_CAP)
 
     def test_a_new_head_has_its_own_ledger_and_success_clears_it(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('x'))
@@ -1520,6 +1540,35 @@ class PoolTests(WorkDir):
         self.assertEqual(held, [True])
         self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_the_wait_for_a_turn_at_main_and_what_held_it_are_timed_apart(self):
+        bot, head = FakeBot(self.work), 'a' * 40
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
+        bot.progress_by_tag = {f'7-{head[:8]}': progress}
+        bot.step(7, head, 'land-wait')
+        self.assertIsNone(progress.entry)  # a PR that showed no step so far gets none
+        progress.begin('finish', 1)
+        stages = []
+
+        def land():
+            with bot.landing(7, head):
+                stages.append(progress.entry['stage'])
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            with bot.holding('hold-rows'):
+                thread = threading.Thread(target=land)
+                thread.start()
+                deadline = time.monotonic() + 10
+                while progress.entry['stage'] != 'land-wait' and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual((progress.entry['stage'], stages), ('land-wait', []))
+            thread.join(timeout=5)
+        self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
+        self.assertEqual({step for _, step, _ in meter.steps}, {'finish', 'hold-rows', 'land-wait', 'land-merge'})
+        with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
+            raise ValueError
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual(meter.steps[-1][1], 'hold-retry')
 
     def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
         bot = FakeBot(self.work)

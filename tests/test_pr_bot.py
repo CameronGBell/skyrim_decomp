@@ -748,9 +748,14 @@ class ProcessTests(unittest.TestCase):
         bot = pr_bot.Bot(self.work, work=self.work / 'w')
         report = bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
         self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        for text in ('{"result": "fail"}', '{}', '[]', '{cut'):
+            with self.subTest(text=text):
+                report.write_text(text)
+                self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
+                self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)
@@ -1900,6 +1905,32 @@ class Host1Tests(unittest.TestCase):
             self.host1()
         self.assertEqual(probed, [])
 
+    def test_a_hash_job_without_the_units_compiler_is_a_host_failure_that_names_it_not_a_failed_unit(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job['conclusion'] = 'failure'
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        self.bot.probe_hash_run = lambda *a, **k: False  # no fresh run to be had
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.host1()
+        self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')
+
+    def test_a_hash_job_without_the_compiler_is_run_again_once_per_bot_revision(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job.update(conclusion='failure', started_at='2000-01-01T00:00:00Z')
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        probed = []
+        self.bot.probe_hash_run = lambda number, head, force=False: probed.append(number) or True
+        kept = {}
+        state = mock.Mock(get=kept.get, set=kept.__setitem__)
+        with self.assertRaises(pr_bot.Waiting):
+            self.bot.host1(7, HEAD, [0x10], state)
+        kept.pop('rows_at')  # as if the fresh run had started and lacked the compiler too
+        with self.assertRaises(pr_bot.HostFailure):
+            self.bot.host1(7, HEAD, [0x10], state)
+        self.assertEqual(probed, [7])
+
     def test_check_runs_are_read_from_every_page(self):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
         self.bot.gh_json = lambda *a: pages
@@ -2458,10 +2489,32 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('a' * 64 + ' cl.exe', prompt)
         self.assertIn('0x10: inventory size 8, status mapped', prompt)
         self.assertIn('.local/packs/b/0x10/', prompt)
-        self.assertIn('.local/analysis/fnv_index.jsonl', prompt)
         self.assertIn('check provenance: missing origin', prompt)
         self.assertIn('reconstruction/a/B.cpp, reconstruction/a/B.h', prompt)
         self.assertLess(prompt.index('Binding sheet'), prompt.index('UNTRUSTED DIFF DATA'))
+
+    READ_INDEX = 'For the provenance comparison read .local/analysis/fnv_index.jsonl'
+    NO_INDEX = 'the note "FNV index not available on this host" on the first function only'
+
+    def context(self):
+        return self.bot.review_context({'reconstruction/a/B.cpp': [0x10]}, {0x10}, self.evidence())
+
+    def test_the_reviewer_is_sent_to_the_fnv_index_only_where_it_exists(self):
+        text = self.context()
+        self.assertNotIn(self.READ_INDEX, text)
+        self.assertIn(self.NO_INDEX, text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
+        index = self.tree / pr_bot.FNV_INDEX
+        index.parent.mkdir(parents=True)
+        index.write_text('{}\n')
+        for backend in ('codex', 'session'):
+            self.bot.config['review_backend'] = backend
+            text = self.context()
+            self.assertIn(self.READ_INDEX, text)
+            self.assertNotIn(self.NO_INDEX, text)
+            self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)

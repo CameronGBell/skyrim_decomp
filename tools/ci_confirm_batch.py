@@ -99,7 +99,8 @@ def compile_batch(request, tree, bindirs, work):
         objects = []
         # The unit's recipe names its compiler by cl.exe hash; a host without it refuses the unit.
         toolset = toolsets.toolset_of_recipe(ROOT, unit['recipe'])
-        evidence.require(toolset in bindirs, 'no toolchain for the recipe compiler')
+        if toolset not in bindirs:
+            raise toolsets.ToolsetMissing(toolset)
         bindir = bindirs[toolset]
         tool = dict(status='ok', flavour='native', bin=str(bindir), root=str(bindir.parents[6]))
         for attempt in range(2):
@@ -119,11 +120,12 @@ def compile_batch(request, tree, bindirs, work):
                 if fn.get('internal_selector'):
                     ident = compare_internal.make_identity(blob, fn['symbol'], fn['internal_selector'],
                                                           unit['source_sha256'], unit['unit'])
-                    _, section = compare_internal.find_internal_function(obj, dict(symbol=fn['symbol'], internal_identity=ident))
+                    sym, section = compare_internal.find_internal_function(obj, dict(symbol=fn['symbol'], internal_identity=ident))
                 else:
-                    _, section = compare.find_function(obj, fn['symbol'])
+                    sym, section = compare.find_function(obj, fn['symbol'])
                 evidence.require(len(section.data) == fn['size'], 'candidate size differs')
-                measurements.append(target_hashes.section_hash(section))
+                measurements.append(target_hashes.section_hash(
+                    target_hashes.resolve_self_references(obj, sym, section, fn['rva'])))
             evidence.require(measurements[0] == measurements[1] ==
                              {k: target[k] for k in ('normalized_sha256', 'layout_sha256')},
                              'target hash/layout mismatch or nondeterminism')
@@ -196,7 +198,8 @@ def main():
         report['conclusion'] = 'success'
     except Exception as exc:
         # Never publish compiler diagnostics, candidate bytes or runner paths.
-        report.update(conclusion='failure', error=type(exc).__name__)
+        report.update(conclusion='failure',
+                      error=str(exc) if isinstance(exc, toolsets.ToolsetMissing) else type(exc).__name__)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(dict(conclusion=report['conclusion'], functions=len(report.get('functions', [])))))

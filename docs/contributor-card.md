@@ -56,7 +56,8 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity; an open PR holds its functions until it is merged or closed. When
+Claims lapse 24 hours after your last activity, but not while an open PR of yours links them; an open PR holds its
+functions until it is merged or closed. When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".
@@ -177,7 +178,7 @@ Source rules:
   path in the `.cpp`), and with the task's recipe when the unit names none. CI uses that same declared recipe
   for `// CI hash:` requests and falls back to the default v141 recipe for a unit that names none. A recipe
   also names the compiler (by the `cl.exe` hash it records): Havok code uses the `msvc-19.00.23918-*` recipes
-  (VS 2015 Update 2); see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
+  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries only and cannot merge until CI installs it; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
 - PDB layouts: when `start` prints `PDB layout`, read that class header for field names, offsets and bases. A unit that
   already declares the class takes just the members it needs into its own header (a second definition of the class
   in one include closure fails); a unit that does not may include it as `"generated/crashlogger_pdb/types/X.h"` with
@@ -229,6 +230,11 @@ destructors and their adjustor thunks, and overrides named for their base class.
   `// 0x1900a0 NiAVObject::GetCollisionObject() const`, or paste the `// CI hash: 0x<rva> <symbol>`
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
+
+A stand-in name that ends in `_<rva>` (`Helper_1a2b30`) should give the RVA of the helper itself in the
+pinned build, not of its caller and not an address from another build. `bind` does not read the name, so
+`compare` and `preflight` print a `name advisory` line when the ending is another known function than the
+bound one. It changes no verdict; check which function the source means.
 
 ## Static initialisers and teardowns
 
