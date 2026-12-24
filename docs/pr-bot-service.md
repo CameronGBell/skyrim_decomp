@@ -160,6 +160,10 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
+
 If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
 no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
 longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`

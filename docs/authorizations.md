@@ -438,7 +438,7 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - Compiling it locally with the project's compiler to find leads is allowed; objects, indexes and lead lists stay under `.local/`.
 
 **Lookup tables of recorded libraries (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4224).**
-- The decision was given for MIT libraries. Since the later decision of the same day that permissive libraries need no decision of their own (#4243), it is read as covering every library recorded in `PROVENANCE.md`; a maintainer may change that.
+- The decision was given for MIT libraries. Since the later decision of the same day that permissive libraries need no decision of their own (#4243), the agent that recorded it reads it as covering every library recorded in `PROVENANCE.md`; Staff-Member has not decided that separately, and a maintainer may change it.
 - A unit may define a constant lookup table that an accepted library has in its published source, under the four conditions in `PROVENANCE.md`, "Library lookup tables": accepted library with label and notice; values from the published source, never from the image; the library's form and name, used by compared code; defined once and shared.
 - The lint accepts such a list of bytes only when the whole table matches a recorded digest. Extracted game data stays forbidden (`LEGAL.md`). The comparison and acceptance rules are otherwise unchanged.
 

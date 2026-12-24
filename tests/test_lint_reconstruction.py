@@ -561,6 +561,12 @@ class LibraryTableRecordTests(unittest.TestCase):
                 self.assertIn(repository, lint.LIBRARY_NOTICES)
                 self.assertRegex(place, r' at [0-9a-f]{8}, \S')
 
+    def test_every_listed_table_can_be_looked_up_by_its_digest(self):
+        for (repository, revision), files in lint.LIBRARY_TABLE_SOURCES.items():
+            for file, tables in files.items():
+                for name, digest in tables.items():
+                    self.assertIn(f'{file} at {revision}, {name}', lint.LIBRARY_TABLES[digest][repository].split('; '))
+
 
 class LineNumberTests(unittest.TestCase):
     def test_line_of_counts_the_line_feeds_before_a_position(self):
