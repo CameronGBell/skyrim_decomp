@@ -26,7 +26,7 @@ extern float         gValue3245514;
 extern bool          gFlag3245518;
 extern bool          gFlag3245519;
 
-// STANDIN: the value the function returns; only its destructor is declared.
+// A stand-in for the value the function returns; only its destructor is declared.
 struct LowActorUpdate78b450
 {
     ~LowActorUpdate78b450();
