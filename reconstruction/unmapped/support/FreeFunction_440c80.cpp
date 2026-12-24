@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the steps come from reconstruction/unmapped/support/ArraySort_1c5400.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the key difference is compared against zero in the order only the fast float model emits.
+// Recipe reason: matches only under the fast float model; the default model orders the operands of the key comparison the other way.
 // 0x440c80 Function440c80
 // CI hash: 0x440c80 ?Function440c80@@YAXAEAV?$BSTArray@PEAUItem440c80@@VBSTArrayHeapAllocator@@@@AEBUOrder440c80@@II@Z
 // Adapted bodies: none

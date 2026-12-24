@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the steps come from reconstruction/unmapped/support/ArraySort_1c5400.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Recipe reason: the key comparisons take the pivot as their first operand only under the fast float model.
+// Recipe reason: matches only under the fast float model; the default model orders the operands of the key comparison the other way.
 // 0x8222a0 Function8222a0
 // CI hash: 0x8222a0 ?Function8222a0@@YAXAEAV?$BSTArray@UItem8222a0@@VBSScrapArrayAllocator@@@@AEBUOrder8222a0@@II@Z
 // Adapted bodies: none

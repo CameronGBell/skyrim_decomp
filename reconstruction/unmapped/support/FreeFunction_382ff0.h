@@ -7,7 +7,7 @@
 #include "ArraySort_1c5400.h"
 #include "FreeFunction_15e4c20.h"
 
-// Orders two strings with the string comparison the sort calls through its import pointer.
+// Orders two strings with the imported string comparison Function1417c91e8.
 struct Order382ff0
 {
     int operator()(const char* a_left, const char* a_right) const { return Function1417c91e8(a_left, a_right); }

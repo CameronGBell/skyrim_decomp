@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x86ecf0 Function86ecf0
 // CI hash: 0x86ecf0 ?Function86ecf0@@YAXAEAV?$NiTPointerMap@IPEAUObj86ecf0@@@@PEAUObj86ecf0@@@Z
-// Adapted bodies: SetAt86ecf0 follows NiTMapBase::SetAt of the included reconstruction/bssystem/NiStream_ee3980.h (community form), with the replacement step read from the pinned image listing.
+// Adapted bodies: none from outside this repository; SetAt86ecf0 follows NiTMapBase::SetAt of the included reconstruction/bssystem/NiStream_ee3980.h, a body that header credits to no sibling, with the replacement step read from the pinned image listing.
 #include "FreeFunction_86ecf0.h"
 
 // Records an object and every object below it in the map, by key.
