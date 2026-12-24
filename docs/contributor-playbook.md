@@ -328,4 +328,4 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 | `git rm --cached <dir>` then deleting "untracked" files | 925 source files deleted from disk | delete by an explicit file list |
 | Hours of hand-tuning one near-miss | a whole session for a handful of functions | stop rule, then the next family |
 | Editing shared headers without measuring | a recheck that hung for 30 minutes | estimate the dependents first, or leave them out |
-| Inventing PR size caps | needless extra PR cycles | only the 2000 limit |
+| Inventing PR size caps | needless extra PR cycles | only the 256 limit |

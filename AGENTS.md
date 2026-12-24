@@ -132,7 +132,7 @@ project tool, check or doc and you can fix it, send a separate tooling PR: these
 
 Bulk work ships as one commit and one PR: hash or data publishes, inventory refreshes, mechanical
 rewrites, folder moves. Split it only for a named hard limit, such as the 1 MiB per-file cap (split
-files, not PRs), the 2000-function cap per reconstruction PR, or a GitHub size limit. Name that
+files, not PRs), the 256-function cap per reconstruction PR, or a GitHub size limit. Name that
 limit in the PR. "Test the first chunk", "safer in pieces" and staged rollouts are not reasons:
 measure on the single PR instead.
 

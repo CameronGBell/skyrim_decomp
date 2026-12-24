@@ -92,6 +92,13 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   `95231b6eec2af31d74ef71454059efcac9402849`, and [nothings/stb](https://github.com/nothings/stb), pinned at
   `21866938dc8288aec83f31bb02e655a0d3847cd7`: a unit may adapt their code under MIT with the library's one-line
   notice (`PROVENANCE.md`; texts in `licenses/`). stb is also offered as public domain; this project uses the MIT option.
+- [madler/zlib](https://github.com/madler/zlib) at `30a1c7065dc1dc2c2ed68ed403792b660bfdd805` (`v1.2.7`, zlib licence),
+  [lz4/lz4](https://github.com/lz4/lz4), folder `lib/` with xxHash, at `d86dc916771c126afb797637dda9f6421c0cb998` (`r131`,
+  BSD 2-Clause), [libtom/libtomcrypt](https://github.com/libtom/libtomcrypt) at
+  `bbc52b9e1bf4b22ac4616e667b06d217c6ab004e` (`1.17`, public domain) and
+  [open-source-parsers/jsoncpp](https://github.com/open-source-parsers/jsoncpp) at
+  `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`, public domain or MIT; MIT is used): a unit may adapt their code with the
+  library's label and one-line notice (`PROVENANCE.md`; texts in `licenses/`).
 - [Mudcrab](https://github.com/Mudcrab-Team/mudcrab): independent Rust engine implementation;
   contextual link only. No source or research material has been transferred between repos.
 

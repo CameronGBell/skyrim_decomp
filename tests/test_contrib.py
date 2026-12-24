@@ -1410,6 +1410,17 @@ class SubmitTests(Base):
         self.assertEqual(code, contrib.FAILED)
         return '\n'.join(out['blockers'])
 
+    def test_more_functions_than_the_pr_cap_block_unless_one_unit_already_has_them(self):
+        with unittest.mock.patch('contrib_publication.PR_FUNCTIONS', 0):
+            self.assertIn('1 functions, over the limit of 0 per PR', self.blockers())
+            self.git('add', *self.unit)
+            self.git('commit', '-q', '-m', 'the unit is on the base')
+            (self.repo / self.unit[1]).write_text((self.repo / self.unit[1]).read_text() + '// again\n')
+            self.assertNotIn('over the limit', '\n'.join(self.submit()[1]['blockers']))
+            self.task['functions'].append(dict(self.task['functions'][0], rva='0x1de700'))  # new to the unit
+            self.write()
+            self.assertIn('1 functions, over the limit of 0 per PR', '\n'.join(self.submit()[1]['blockers']))
+
     def test_a_recipe_that_changed_since_the_compare_blocks(self):
         self.summary['recipe_sha256'] = 'ab' * 32
         self.write()

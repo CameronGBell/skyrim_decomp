@@ -92,6 +92,8 @@ Sol strong Reviewer decision (maintainer decision by awarebayes, 2026-11-13, rec
 
 Sonnet Reviewer decision (maintainer decision by awarebayes, 2026-11-22, recorded by an Engineer; verbatim): "get sonnet admitted now, no eu council decision just edit md". Scope: exactly `claude-sonnet-5-5` under every profile, including `cheap` and `claude-low`, for any review (ordinary, delta and full) and for the strong duties (confirmation of a non-Opus `escalate`, reviews of comparator, validator, verifier and acceptance-rule changes). Sonnet is admitted by maintainer decision WITHOUT a calibration, as Sol was; no calibration pass or parity claim is made. It is also the pr-bot's fallback reviewer when Codex is unavailable and the default Reviewer in the profiles, so Opus is no longer chosen automatically. Limits: Reviewer independence is per run, and a second pass uses a different model from the first review. The deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.
 
+Claude 5.6 Reviewer decision (maintainer decision by Staff-Member, 2026-12-23, recorded by an Engineer; verbatim): "add the 5.6 family" and "5.5 should not be default. 5.6 is cheaper and better in every metric...". Scope: exactly `claude-sonnet-5-6`, with the scope `claude-sonnet-5-5` has above, and exactly `claude-opus-5-6`, with the scope of the Opus class. The 5.6 models are the defaults from now on, including `claude-sonnet-5-6` as the pr-bot's default and fallback Claude reviewer in place of `claude-sonnet-5-5`. The 5.5 models stay admitted; an operator chooses another model with `SR_REVIEW_MODEL`. Admitted WITHOUT a calibration, as Sonnet 5.5 was; no calibration pass or parity claim is made. The limits of the Sonnet decision above apply unchanged.
+
 Terra and Sol Engineer work on local analysis output (maintainer authorization by awarebayes, 2026-11-13, recorded by an Engineer). Verbatim: "ok lets build the generator i think its easy to do? Lets do it with gpt terra subagent? I am running out of my claude sub so lets use gpt terra instead of opus here more?" and "in this session"; the Sol substitution was also authorized by "you can use sol instead of opus fyi". Scope: Terra and Sol, through the maintainer's Codex subscription, may perform Engineer work in this session, including reading local analysis output and reconstructed source for tooling, generator work and integration. This is an exposure and Engineer-role authorization, not a Reviewer calibration or evidence of a match. Limits: nothing game-derived goes into tracked files under this authorization; private analysis stays under `.local/`, no game bytes or raw listings are published, and there is no change to what counts as a match. No Reviewer may review work it drafted, engineered or triaged. This does not grant paid compute or cloud game-data placement.
 
 Engineer role allocation (maintainer statements by awarebayes, 2026-11-13, supplied to the planning orchestrator and recorded by an Engineer): "you can use sol instead of opus fyi" and "lets also use sonnet 5 more for example for merging etc does not need opus". Scope: Opus remains the default Engineer, Sol is the Engineer under `claude-low`, and Sonnet may perform routine merging and integration. This records role allocation only; it grants no additional data exposure, compute or match acceptance.
@@ -316,6 +318,9 @@ Items 4.2 to 4.5 are machinery changes and land with tests like other tooling ch
 
 ### LibTomCrypt and jsoncpp under decision 4.6 (#3876, 2026-12-22)
 
+**Superseded on 2026-12-23 by the next section**, except that a unit written only from the image listing may still land
+with neutral names, the source-exposure line below and no library label. The rest is kept as the record of that day.
+
 Decided 2026-12-22 by an agent of maintainer Staff-Member, who delegated the answer to #3876 ("Do what is best for the
 project"). It extends decision 4.6, made by awarebayes, who may amend or revoke it. Decision 4.6 also covers
 LibTomCrypt and jsoncpp:
@@ -339,6 +344,21 @@ LibTomCrypt and jsoncpp:
   record PR adds to `AREAS` in `tools/unit_paths.py`.
 - That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
 - Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+
+### Permissive open-source libraries need no decision of their own (#4243, 2026-12-23)
+
+Decided by maintainer Staff-Member on 2026-12-23, given in chat and recorded here by an agent. It extends decision 4.6, so
+that contributors no longer have to ask about each library.
+
+- The source of any open-source library in the target may be used when its licence is permissive. `PROVENANCE.md`, "Any
+  other open-source library", lists the licences and says what a new record holds.
+- zlib, libpng, LZ4 with xxHash, LibTomCrypt, jsoncpp, stb, DirectXMath and DirectXTex are recorded; units may use them now.
+- The release in the target need not be established first, and no area under `thirdparty/` is needed: a unit is a new
+  file pair where `contrib.py start` places it, never part of a game class's unit.
+- The decision was to settle all libraries at once. The list of licences, what a record holds and dropping the version
+  and area conditions are the agent's way of writing it down; a maintainer may change them.
+- Proprietary, leaked and unclearly licensed code stays forbidden. The match floor, review, labels and exposure rules
+  are unchanged.
 
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
