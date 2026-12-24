@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations and the fo4-private sibling, through a shared header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array type comes from reconstruction/bscore/BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ArraySort_1c5400, ArraySort_1c5400::Item, ArraySort_1c5400::Partition, ArraySort_1c5400::PartitionBytes, ArraySort_1c5400::Exchange, ArraySort_1c5400::PartitionBytesAfter, a_after, ArraySort_1c5400::Buffer, a_allocator, ArraySort_1c5400::PartitionBefore: GUESS(low)
-// T, A, C, a_array, a_index, a_compare, a_before, a_low, a_high, low, high, pivot, first, second, value: GUESS(low)
+// ArraySort_1c5400, ArraySort_1c5400::Item, ArraySort_1c5400::Partition, ArraySort_1c5400::PartitionBytes, ArraySort_1c5400::Exchange, ArraySort_1c5400::PartitionBytesAfter, a_after, ArraySort_1c5400::Buffer, a_allocator: GUESS(low)
+// T, A, C, a_array, a_index, a_compare, a_low, a_high, low, high, pivot, first, second, value: GUESS(low)
 // BSTArrayHeapAllocator::QBuffer: SIBLING(fo4-private@1b765c70, author-permission); declared in the included reconstruction/bscore/BSTArray_3aa130.h
 #pragma once
 
@@ -48,32 +48,6 @@ struct ArraySort_1c5400
                 --high;
             }
             while (low < high && a_compare(Item(a_array, low), pivot) <= 0) {
-                ++low;
-            }
-            if (low < high) {
-                T& first = Item(a_array, low);
-                T& second = Item(a_array, high);
-                const T value = first;
-                first = second;
-                second = value;
-            }
-        }
-        std::swap(Item(a_array, a_low), Item(a_array, high));
-        return high;
-    }
-
-    // The same split for a test that answers whether the first element sorts before the second.
-    template <class T, class A, class C>
-    static std::uint32_t PartitionBefore(BSTArray<T, A>& a_array, C a_before, std::uint32_t a_low, std::uint32_t a_high)
-    {
-        std::uint32_t low = a_low;
-        std::uint32_t high = a_high;
-        T& pivot = Item(a_array, a_low);
-        while (low < high) {
-            while (low < high && !a_before(Item(a_array, high), pivot)) {
-                --high;
-            }
-            while (low < high && a_before(Item(a_array, low), pivot)) {
                 ++low;
             }
             if (low < high) {
