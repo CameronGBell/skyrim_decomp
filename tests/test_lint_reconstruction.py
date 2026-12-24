@@ -182,6 +182,16 @@ class LintTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (False, False))
 
+    def test_the_word_in_a_string_is_accepted_by_both_tools(self):
+        for text in (
+            'void F() { Report(state, "No room to allocate it."); }\n',
+            'Report(state,\n       "Can\'t allocate it");\n',
+            'Report("a", "nothing to allocate");\n',
+            '/* a note\nReport("nothing to allocate");\n*/\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
     def test_every_other_use_of_the_word_stays_refused_by_both_tools(self):
         for text in (
             '__declspec(allocate("seg")) int a;\n',
@@ -220,6 +230,18 @@ class LintTests(unittest.TestCase):
             'const char* s = "#/*";\n#define /*/\n*/ size_t "seg"\n',
             '/**/#/*\n*/ define size_t "seg"\n',
             '/*\n// */ #define size_t "seg"\n',
+            # Quotes that do not pair up as they stand, or that a comment before the line turns around.
+            '/*\n" */ ID(DECL)(allocate(SEGMENT)) int a; /* "\n*/\n',
+            '/*\n*/ "" ID(DECL)(allocate SEGMENT) int a; ""\n',
+            'char q = \'"\'; ID(DECL)(allocate SEGMENT) int a; char r = \'"\';\n',
+            'F("a\\" , "); ID(DECL)(allocate SEGMENT) int a; G("");\n',
+            'F("a\\\n"); ID(DECL)(allocate SEGMENT) int a; G("\\\nb");\n',
+            'F("a"); ID(DECL)(allocate SEGMENT) int a; G("b");\n',
+            'F("no room to allocate");  // allocate\n',
+            # Nothing but the word, which a compiler extension could take for a name.
+            'F("allocate");\n', 'F(u8"allocate");\n', 'F(" allocate ");\n', 'F("no room", "allocate");\n', 'F("no room to " "allocate");\n',
+            'F("allocate allocate");\n', 'F("room:allocate");\n',
+            '#define TEXT "allocate"\n',
             'int allocate(std::size_t n);\n',
             'T* allocate(SEGMENT);\n',
             'T* allocate("seg");\n',
@@ -228,6 +250,34 @@ class LintTests(unittest.TestCase):
         ):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (True, True))
+
+    def test_a_name_made_from_a_string_is_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for text in ('int __identifier(value);\n', '_declspec(__identifier("allocate")("seg")) int a;\n',
+                     '_declspec(__identifier("allo" "cate")("seg")) int a;\n',
+                     '#define ID(x) x\nID(__declspec)(__identi\\\nfier("allocate")("seg")) int a;\n'):
+            with self.subTest(text):
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('__identifier' in p for p in found))
+                self.assertIn('assembly-or-pragma-operator', screen(text.encode(), 'reconstruction/misc/A.h'))
+        self.assertEqual(self.refusals('int my__identifier;\n'), (False, False))
+
+    def test_the_pasting_macros_of_the_standard_headers_are_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for word in ('CSALCAT1 CSALCAT2 _ATOMIC_COMPARE_EXCHANGE_STRONG _ATOMIC_COMPARE_EXCHANGE_WEAK '
+                    '_ATOMIC_EXCHANGE _ATOMIC_FETCH_ADD _ATOMIC_FETCH_AND _ATOMIC_FETCH_OR _ATOMIC_FETCH_SUB '
+                    '_ATOMIC_FETCH_XOR _ATOMIC_LOAD _ATOMIC_LOCKING_PRIMITIVE_NAME '
+                    '_ATOMIC_LOCK_FREE_PRIMITIVE_NAME _ATOMIC_STORE _CONCAT _CONCATX _CRT_CONCATENATE '
+                    '_CRT_CONCATENATE_ _Create_lock_level_ _Csalcat1_ _Csalcat2_ _IMPLEMENT_INVOKE '
+                    '_INTRIN_ACQUIRE _INTRIN_RELAXED _INTRIN_RELEASE _Internal_create_CSAL_identifier_ '
+                    '_Lock_level_order_ __GENSYM __MKID ___MKID __declare_lock_level __lock_level_order ').split():
+            with self.subTest(word):
+                text = f'int {word}(a, b);\n'
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('token pasting' in p for p in found))
+                self.assertIn('token-pasting', screen(text.encode(), 'reconstruction/misc/A.h'))
+        for text in ('int _ATOMIC_COUNT;\n', 'int MY_CONCAT;\n', 'std::atomic<int> a;\n'):
+            self.assertFalse(any('token pasting' in p for p in lint.construct_problems('a.h', text)), text)
 
     def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
         from contrib_screen import screen

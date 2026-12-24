@@ -89,7 +89,8 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
 - [microsoft/DirectXMath](https://github.com/microsoft/DirectXMath), pinned at
   `d9639569f69b0c3557ccfeeccca0c84f251555ab`,
   [microsoft/DirectXTex](https://github.com/microsoft/DirectXTex), pinned at
-  `95231b6eec2af31d74ef71454059efcac9402849`, and [nothings/stb](https://github.com/nothings/stb), pinned at
+  `95231b6eec2af31d74ef71454059efcac9402849` (also read at `8fe9c87dece69b844819e336ee1cb3c7e929fc48`, whose 2015 notice
+  is in `licenses/DirectXTex-8fe9c87d.txt`), and [nothings/stb](https://github.com/nothings/stb), pinned at
   `21866938dc8288aec83f31bb02e655a0d3847cd7`: a unit may adapt their code under MIT with the library's one-line
   notice (`PROVENANCE.md`; texts in `licenses/`). stb is also offered as public domain; this project uses the MIT option.
 - [madler/zlib](https://github.com/madler/zlib) at `30a1c7065dc1dc2c2ed68ed403792b660bfdd805` (`v1.2.7`, zlib licence),
