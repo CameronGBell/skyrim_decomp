@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; reconstruction/unmapped/support/NiPathController_f82380.h; reconstruction/bscore/BSTArray.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the image's run-time type information; reconstruction/unmapped/support/NiPathController_f82380.h; reconstruction/bscore/BSTArray.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xee50f0 NiStream::LoadLinkID

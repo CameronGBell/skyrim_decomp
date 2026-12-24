@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE names; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Character: EXE_RTTI
+// Character: EXE_RTTI STANDIN; only the slots and the members the method needs
 // Character::GetArmorBaseFactorSum, Character::OnArmorActorValueChanged, Character::CalcArmorRating: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // cachedValue274, unk08: GUESS(low)
 // Slot00 to SlotC9, SlotCB to SlotE5: GUESS(low)

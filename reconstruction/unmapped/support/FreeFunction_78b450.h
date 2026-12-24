@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // BeginLowActorUpdate: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetEvent: OBSERVED; the kernel32 import
-// LowActorUpdate78b450, a_seconds, a_value, a_flag, a_value2, a_batchSize, a_event: GUESS(low)
+// LowActorUpdate78b450: GUESS(low) STANDIN
+// a_seconds, a_value, a_flag, a_value2, a_batchSize, a_event: GUESS(low)
 // gStartTicks, gBudgetTicks, gTicksPerSecond, gProcessed, gNextIndex, gBatchSize, gActiveCount, gDoneEvent, gValue3245510, gValue3245514, gFlag3245518, gFlag3245519: GUESS(low); the uses of the globals outside this function were not checked
 #pragma once
 

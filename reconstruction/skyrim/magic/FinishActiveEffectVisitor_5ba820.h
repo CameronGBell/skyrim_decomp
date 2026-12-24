@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FinishActiveEffectVisitor: EXE_RTTI
 // MagicTarget::ForEachActiveEffectVisitor::Accept: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// effect, found: GUESS(low)
+// effect, found, a_effect: GUESS(low)
 #pragma once
 
 #include <cstddef>
