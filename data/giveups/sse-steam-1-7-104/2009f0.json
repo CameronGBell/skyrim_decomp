@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2009f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Walk up to sixteen decal nodes from the saved position and erase those without a parent",
+        "Keep a local node count, use std::min and a do-while loop",
+        "Take the two minimums with conditional expressions",
+        "Turn both minimum tests round",
+        "Name the last position and the node in locals",
+        "Reset the position with a plain test and read the node straight from the element pointer"
+      ],
+      "still_differs": "the node count and the second minimum use other registers, and the node pointer is read once more",
+      "suspected_cause": "how the element of the array is read",
+      "best_similarity": 72.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2009f0/1"
+      }
+    }
+  ]
+}

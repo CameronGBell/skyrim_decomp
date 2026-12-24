@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5276f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "walk the entries and append each object to the scratch array, with or without the layer test",
+        "first matching object ends the walk when the flag is set",
+        "append helper that looks the new item up and builds it only when the address is not null",
+        "append helper that fills the new slot with one copy through the standard library",
+        "both appends written out in place, each filling the new slot through the standard library",
+        "end of the list asked from the storage again; layer read through a byte-sized accessor; layer returned as a scoped enumeration",
+        "object taken as a reference for the test and the append"
+      ],
+      "still_differs": "the draft is one byte longer; the result of the layer test is held in another register",
+      "suspected_cause": "the type that the layer test returns",
+      "best_similarity": 88.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5276f0/1"
+      }
+    }
+  ]
+}

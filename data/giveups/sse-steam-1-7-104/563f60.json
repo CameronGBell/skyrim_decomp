@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x563f60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Copy the twin's best shape: find by key, forget the remembered entry, release and close the gap"
+      ],
+      "still_differs": "the draft computes the address of the element count early and keeps it",
+      "suspected_cause": "the layers of the removal helper",
+      "best_similarity": 54.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/563f60/1"
+      }
+    }
+  ]
+}

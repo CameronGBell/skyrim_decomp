@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a6420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Find the actor in the actor array and remove the same position from all three parallel arrays",
+        "Return early when the actor is not found instead of wrapping the removals",
+        "Move the three removals into one inline helper",
+        "Remove through a helper that takes a run length of one"
+      ],
+      "still_differs": "same size; one saved register is restored earlier",
+      "suspected_cause": "the form of the third removal",
+      "best_similarity": 98.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3a6420/1"
+      }
+    }
+  ]
+}

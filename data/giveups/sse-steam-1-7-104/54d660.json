@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x54d660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read lock, walk the entries, linear search of the output before each append",
+        "mismatch result written first in the search",
+        "search moved into an inline helper that takes the value by reference",
+        "search and append together in one inline helper that takes the value",
+        "first and end of the entries taken through inline helpers"
+      ],
+      "still_differs": "the draft is two bytes longer; most registers have other roles",
+      "suspected_cause": "the search helper and its arguments",
+      "best_similarity": 51.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/54d660/1"
+      }
+    }
+  ]
+}

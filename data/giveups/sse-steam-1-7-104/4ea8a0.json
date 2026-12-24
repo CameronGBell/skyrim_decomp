@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ea8a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "constructor with a written-out search base and fit-sphere members",
+        "padding added so the block and flag sit at their offsets",
+        "small array count has a constructor and no destructor",
+        "small array storage and its count are separate members of the search base",
+        "flag belongs to the small array member so it is set before that member is complete",
+        "small array derives from its storage and its count"
+      ],
+      "still_differs": "the draft is one byte longer",
+      "suspected_cause": "the constructor of the small array member",
+      "best_similarity": 88.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4ea8a0/1"
+      }
+    }
+  ]
+}

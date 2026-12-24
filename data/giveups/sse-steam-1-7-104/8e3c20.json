@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e3c20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Erase at a position: release all when it is the only entry, else release one and move the tail, then return the new position",
+        "Release the only entry through a run-release helper with a countdown loop",
+        "Release the run with the standard for-each algorithm",
+        "Release the run with a do-while loop on the remaining count",
+        "Release the run with a counting template helper"
+      ],
+      "still_differs": "the draft compares pointers in the loop that releases the elements",
+      "suspected_cause": "the loop form of the release helper",
+      "best_similarity": 28.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8e3c20/1"
+      }
+    }
+  ]
+}

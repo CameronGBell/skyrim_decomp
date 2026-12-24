@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3ea640",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Delete every pointed-to entry with its three arrays and name member, then clear the array and free its storage on request",
+        "Keep the array start and end as constants and read each entry into a local before deleting it",
+        "Delete the entries through a helper that takes the start and end of the run",
+        "Walk the entries with a range-based loop over the array",
+        "Delete the entries with the standard for-each algorithm"
+      ],
+      "still_differs": "same size; the registers of the loop pointer and the entry pointer are swapped",
+      "suspected_cause": "the declarations of the loop that deletes the entries",
+      "best_similarity": 63.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3ea640/1"
+      }
+    }
+  ]
+}

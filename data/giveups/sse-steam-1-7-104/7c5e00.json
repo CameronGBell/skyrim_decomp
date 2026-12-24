@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c5e00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "constructor with three engine arrays, two of which reserve room",
+        "sized array constructor also appends that many default elements",
+        "first array and the pointer behind it form one member with its own constructor",
+        "pointer at offset eighteen is an owning standard pointer"
+      ],
+      "still_differs": "the draft is eight bytes longer; it stores a constant where a register would do",
+      "suspected_cause": "the type of the member behind the first array",
+      "best_similarity": 39.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7c5e00/1"
+      }
+    }
+  ]
+}

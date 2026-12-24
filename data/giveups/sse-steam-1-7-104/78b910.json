@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x78b910",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local smart pointer copied, then appended by value",
+        "second copy of the reference made after the growth step",
+        "append through the array method with the reference passed by reference",
+        "append in an inline helper taking a reference, local pointer stored twice"
+      ],
+      "still_differs": "same size in the best form; the saved registers differ",
+      "suspected_cause": "how the smart pointer is copied before the append",
+      "best_similarity": 52.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/78b910/1"
+      }
+    }
+  ]
+}

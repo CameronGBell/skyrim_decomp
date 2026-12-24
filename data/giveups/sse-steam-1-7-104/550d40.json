@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x550d40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "growth step on a three-entry small array, then the entry built in place",
+        "first value read into a local before the buffer pointer is chosen",
+        "constructor takes the first value by value",
+        "plain aggregate element built locally and copied into the array",
+        "element built by its constructor in a local, then copied into the array",
+        "members assigned one by one through the buffer pointer"
+      ],
+      "still_differs": "same size; the index and the value use other registers",
+      "suspected_cause": "the constructor of the element",
+      "best_similarity": 74.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/550d40/1"
+      }
+    }
+  ]
+}

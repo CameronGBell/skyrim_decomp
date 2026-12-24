@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8db320",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "copy constructor with eighty-byte elements holding a pathing location",
+        "element with a written-out copy constructor; append written out inside the array copy",
+        "element as a four-word head, a pathing location and a point; loop with the end pointer taken before the start pointer",
+        "element starts with a point and a float and ends with a point; element points copied float by float through a written-out constructor",
+        "element derives from a four-word head with a written-out copy",
+        "element values as floats with a written-out copy; counted pointer declared as the engine smart pointer",
+        "restored best shape with written-out element copy"
+      ],
+      "still_differs": "same size; the source pointer and the pointer to the new element use swapped registers",
+      "suspected_cause": "the copy constructor of the element",
+      "best_similarity": 67.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8db320/1"
+      }
+    }
+  ]
+}

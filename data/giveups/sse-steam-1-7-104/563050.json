@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x563050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Find the entry by key, clear the remembered pointer if it is that entry, then release it and close the gap",
+        "Write the removal out inside the method instead of a helper that takes the array",
+        "Hold a reference to the slot being examined",
+        "Move the tail through the shared static move helper",
+        "Search with an inline helper that returns early, then remove at that position",
+        "Read the element pointer from the array again for the tail move",
+        "Reload the element pointer and move the tail through the static move helper"
+      ],
+      "still_differs": "the draft computes the address of the element count early and keeps it",
+      "suspected_cause": "the layers of the removal helper",
+      "best_similarity": 54.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/563050/1"
+      }
+    }
+  ]
+}

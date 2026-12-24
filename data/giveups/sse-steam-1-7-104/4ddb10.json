@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ddb10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "range loop over the cell's meshes, a smart pointer held over the accessor call, scratch array append",
+        "deleted flag read with a by-value bit helper, count raised through the mesh pointer",
+        "smart pointer with a constructor that takes the reference; element read in place for the flag test and again for the smart pointer",
+        "meshes held by smart pointers, converted to a base-class smart pointer for the call",
+        "accessor result passed straight to the append; per-mesh append moved into an inline helper",
+        "range-for over the list with null results for an empty list",
+        "list reference taken before the lock guard; lock guard holding a reference, without a null test"
+      ],
+      "still_differs": "same size; two stack places are swapped",
+      "suspected_cause": "the lock guard",
+      "best_similarity": 94.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4ddb10/1"
+      }
+    }
+  ]
+}

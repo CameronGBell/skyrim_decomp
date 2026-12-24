@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6623e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "entry built in place from the number and a temporary smart pointer",
+        "constructor takes the smart pointer by value",
+        "constructor takes the raw pointer and builds the reference directly"
+      ],
+      "still_differs": "the draft is 12 bytes shorter; it forms the address of the reference count after the null test",
+      "suspected_cause": "which class raises the reference count",
+      "best_similarity": 81.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6623e0/1"
+      }
+    }
+  ]
+}

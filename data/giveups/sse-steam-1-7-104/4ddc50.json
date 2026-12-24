@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ddc50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shape of the 4ddb10 draft with a heap array append",
+        "temporary base-class smart pointer inside the append call",
+        "smart pointer passed by value to an inline append helper"
+      ],
+      "still_differs": "same size; two stack places are swapped",
+      "suspected_cause": "the lock guard",
+      "best_similarity": 94.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4ddc50/1"
+      }
+    }
+  ]
+}

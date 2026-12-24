@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x26ee20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Search the entry point records with a found flag, update or remove the record, else append one with the array Add",
+        "Index the record array at each access instead of holding a record pointer",
+        "Append by asking the array for a slot and assigning the record to it",
+        "Pass the appended record to Add by value",
+        "Append through a small helper that reserves a slot and copies the record with memcpy",
+        "Compute the new slot as a byte offset before copying the record into it"
+      ],
+      "still_differs": "same size; the address of the new record is formed in another way before the copy",
+      "suspected_cause": "the append step for records of 16 bytes",
+      "best_similarity": 96.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/26ee20/1"
+      }
+    }
+  ]
+}
