@@ -220,6 +220,17 @@ class PrecheckTests(WorkDir):
         self.assertNotIn('fo4-private', published)
         self.assertNotIn('src/Secret', published)
 
+    def test_a_long_origin_finding_is_shown_in_full(self):
+        name = 'BGSGamebryoSequenceGenerator'
+        hit = {'function': f'{name}::{name}', 'file': f'reconstruction/gamebryo/nianimation/{name}_baf300.cpp',
+               'repo': 'momusdigital/f4_decomp', 'path': 'src/f4staging/f4blk_141710000_8_o2.cpp', 'trivial': False,
+               'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{hit["file"]}: {text}'
+        self.assertGreater(len(line), 300)
+        self.assertEqual(pr_bot.publishable_finding(line), line)
+        self.assertNotIn('0x90', pr_bot.publishable_finding(line + ' ' + ' '.join(['0x90'] * 8)))
+
     def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
         hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
                'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
@@ -1358,6 +1369,26 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(2, 3, load=16.5, cores=8))
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
+
+    def test_without_a_load_average_the_third_slot_goes_by_the_cores_in_use(self):
+        with mock.patch.object(os, 'getloadavg', side_effect=OSError, create=True):
+            for share, free in ((0.0, True), (0.9, True), (0.95, False), (None, False)):
+                with self.subTest(share=share):
+                    self.assertEqual(pr_bot.slot_free(2, 3, cpu_share=lambda: share), free)
+            self.assertFalse(pr_bot.slot_free(2, 3, cpu_share=mock.Mock(side_effect=OSError)))
+
+    def test_the_cpu_share_covers_the_time_between_two_looks(self):
+        looks = iter([(100, 1000), (140, 1100), (141, 1200), (900, 9000), (950, 9100)])  # idle, total
+        now = iter([0, 2, 60, 62, 120, 1000, 1060])
+        share = pr_bot.CpuShare(read=lambda: next(looks), clock=lambda: next(now))
+        seen = [share() for _ in range(7)]
+        self.assertEqual([None if value is None else round(value, 2) for value in seen],
+                         [None, None, 0.6, 0.6, 0.99, None, 0.5])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows only')
+    def test_windows_reports_its_processor_times(self):
+        idle, total = pr_bot.windows_cpu_times()
+        self.assertTrue(0 < idle < total)
 
     @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):

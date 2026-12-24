@@ -32,6 +32,14 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
+A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.

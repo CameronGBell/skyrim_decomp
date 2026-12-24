@@ -76,6 +76,7 @@ import time
 import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import claims as batch_claims  # noqa: E402
@@ -664,22 +665,27 @@ def add_image_references(tree, task_json, rvas, image_bytes):
     return written
 
 
+MAX_FINDING_LINE = 600
+
+
 def publishable_finding(line):
     """The finding as a public comment may carry it, or None when nothing publishable is left.
 
     A lint or origin line quotes code now and then (a brace, a hex run, a path). Dropping the whole line left
     the contributor with "N more finding(s) not shown" and no way to tell what to fix, so the offending
-    fragments are cut out and the rest of the sentence, with its "fix:" half, stays.
+    fragments are cut out and the rest of the sentence, with its "fix:" half, stays. The length limit of a Reviewer
+    record does not apply: an origin finding names two files and is often longer, with nothing in it to hide.
     """
     import check
-    text = line[:600]
-    if check.naming_finding_problem(text) is None:
+    text = line[:MAX_FINDING_LINE]
+    if check.naming_finding_problem(text, MAX_FINDING_LINE) is None:
         return text
     for pattern, _what in check.NAMING_FINDING_BANNED:
         text = pattern.sub('...', text)
     text = check.BYTE_RUN.sub('...', text)
     text = re.sub(r'(?:\.\.\.[ ,;:-]*){2,}', '... ', text).strip()
-    return text if check.naming_finding_problem(text) is None and text.replace('.', '').strip() else None
+    fine = check.naming_finding_problem(text, MAX_FINDING_LINE) is None and text.replace('.', '').strip()
+    return text if fine else None
 
 
 def scope_problem(files):
@@ -3220,6 +3226,8 @@ class Bot:
         env = None
         if name == 'gh':
             METER.call(argv)
+            if input is None:
+                argv, input = bounded_run.body_on_stdin(argv)
         if timeout is None:
             if name == 'gh':
                 timeout = gh_timeout(argv)
@@ -3230,8 +3238,8 @@ class Bot:
                 result = run_in_group([str(a) for a in argv], cwd or self.root, input, timeout)
             else:
                 env = getattr(self, 'github_env', None) if name in ('gh', 'git') or writes else None
-                result = subprocess.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
-                                        capture_output=True, timeout=timeout, env=env)
+                result = bounded_run.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
+                                         capture_output=True, timeout=timeout, env=env)
         except subprocess.TimeoutExpired as exc:
             if name == 'gh':
                 raise GhFailure('gh timed out', 'timeout') from exc
@@ -4749,10 +4757,11 @@ class Bot:
                     out += pdb_facts.render(pdb_facts.collect(tree, rva)).split('\n')
                 except Exception as exc:  # optional facts must never stop a review
                     out.append(f'PDB facts for 0x{rva:x} unavailable: {exc}')
-        lint = self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *sorted(files)],
-                        cwd=tree, check=False, timeout=300)
+        lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
+                         cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
+                for batch in bounded_run.batches(files)]
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
-                lint.stdout.decode(errors='replace').strip() or 'clean',
+                '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
@@ -4777,13 +4786,13 @@ class Bot:
         files = [f for f in files if f.startswith(SCOPE_PREFIX) and f.endswith(('.h', '.cpp'))]
         if not files:
             return ['no changed unit files to compare']
-        result = self.run([sys.executable, 'tools/check_origin.py', '--json', *files], cwd=self.tree,
-                          check=False, timeout=600)
-        if result.returncode:
+        results = [self.run([sys.executable, 'tools/check_origin.py', '--json', *batch], cwd=self.tree,
+                            check=False, timeout=600) for batch in bounded_run.batches(files)]
+        if any(result.returncode for result in results):
             return ['check_origin did not complete; the list is unavailable (not a finding)']
         import check_origin
         hits, pins = [], 'unknown'
-        for line in result.stdout.decode(errors='replace').splitlines():
+        for line in b'\n'.join(result.stdout for result in results).decode(errors='replace').splitlines():
             if line.startswith('{'):
                 hits.append(json.loads(line))
             elif line.startswith('check_origin: threshold') and ' compared with ' in line:
@@ -5405,7 +5414,7 @@ class Bot:
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
-                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    report_path.replace(report_path.with_name('grouped-report.json'))
                     out[rva] = 'pass'
                     del why[rva]
         if helpers:
@@ -5432,7 +5441,7 @@ class Bot:
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
-                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    report_path.replace(report_path.with_name('grouped-report.json'))
                     out[rva] = 'pass'
                     del why[rva]
         self.host2_why[tag] = why
@@ -7400,7 +7409,8 @@ class Bot:
                 raise Stop('regenerate changed files other than the generated ones')
             if not changed:
                 return
-            self.run(['git', 'add', '--', *sorted(changed)], cwd=self.tree)
+            for batch in bounded_run.batches(changed):
+                self.run(['git', 'add', '--', *batch], cwd=self.tree)
             why = (f'Regenerate the index and pictures after mapping PR #{number}' if number else
                    'Publish target rows for the claims of open PRs' if extra else 'Refill the offered target window')
             self.run(['git', 'commit', '--quiet', '-m', why], cwd=self.tree)
@@ -7599,7 +7609,7 @@ class Bot:
 
         def run(argv, **kwargs):
             try:
-                return subprocess.run(argv, env=self.github_env, **kwargs)
+                return bounded_run.run(argv, env=self.github_env, **kwargs)
             except subprocess.TimeoutExpired as exc:
                 raise GhFailure('gh timed out', 'timeout') from exc
 
@@ -8265,11 +8275,11 @@ class Bot:
                 continue
 
             def findings(source):
-                path.write_text(source, encoding='utf-8')
+                path.write_text(source, encoding='utf-8', newline='')
                 return {re.sub(r':\d+', '', line) for line in lint_reconstruction.lint_file(self.tree, name, build)}
             # A repair must not add a lint finding the file did not already have; line numbers move, so compare text.
             before, after = findings(text), findings(new)
-            path.write_text(text, encoding='utf-8')
+            path.write_text(text, encoding='utf-8', newline='')  # as it was: digests are over the bytes on disk
             if after <= before:
                 edits[name] = (new, kinds)
         return edits
@@ -8577,8 +8587,8 @@ class Bot:
                     files = json.loads((done.stdout or b'').decode(errors='replace').strip().splitlines()[-1])['files']
                 except (ValueError, KeyError, IndexError):
                     return abandon()
-            if files:
-                git('add', '--', *files)
+            for batch in bounded_run.batches(files):
+                git('add', '--', *batch)
             if squash_only:
                 # Discard the rehearsal. Never push the contributor's history on this path.
                 return abandon(prepared=True)
@@ -9056,6 +9066,8 @@ COMPARE_WORKERS = 4
 # A third compile starts only while the machine is not already overloaded by the first two; the 1-minute load
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
+EXTRA_SLOT_CPU_SHARE = 0.9  # on Windows, which has no load average: the most of all cores that may have been in use
+CPU_SPAN = (5, 180)  # seconds a CPU measurement covers: a shorter one is noise, a longer one says little about now
 BASE_SLOTS = 2
 # A machine with few cores leaves a large PR to the other bots first: there it would hold a slot for hours or days.
 LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any size at once
@@ -9105,11 +9117,42 @@ def attempt_host_jobs(cores=None):
     return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
 
 
-def slot_free(running, workers, load=None, cores=None):
+def windows_cpu_times():
+    """(idle, total) processor time since the start of Windows, summed over all cores, in 100 ns units."""
+    import ctypes
+    idle, kernel, user = (ctypes.c_uint64() for _ in range(3))
+    if not ctypes.windll.kernel32.GetSystemTimes(*(ctypes.byref(n) for n in (idle, kernel, user))):
+        raise ctypes.WinError()
+    return idle.value, kernel.value + user.value  # the kernel's time includes the idle time
+
+
+class CpuShare:
+    """The share of all cores in use since an earlier look, or None while there is no look to compare with."""
+
+    def __init__(self, read=windows_cpu_times, clock=time.monotonic):
+        self.read, self.clock, self.last, self.share = read, clock, None, None
+
+    def __call__(self):
+        shortest, longest = CPU_SPAN
+        now = self.clock()
+        if self.last and now - self.last[0] < shortest:
+            return self.share
+        idle, total = self.read()
+        before, self.last, self.share = self.last, (now, idle, total), None
+        if before and now - before[0] <= longest and total > before[2]:
+            self.share = 1 - (idle - before[1]) / (total - before[2])
+        return self.share
+
+
+CPU_SHARE = CpuShare()
+
+
+def slot_free(running, workers, load=None, cores=None, cpu_share=None):
     """True when another PR may take a pool slot.
 
     The first BASE_SLOTS are always open; each further one only while the 1-minute load average is at most
     EXTRA_SLOT_LOAD_FACTOR times the core count, so a busy machine keeps running two compiles, not three.
+    Windows has no load average: there it is open while the cores are not all in use.
     """
     if running >= workers:
         return False
@@ -9119,7 +9162,11 @@ def slot_free(running, workers, load=None, cores=None):
         try:
             load = os.getloadavg()[0]
         except (AttributeError, OSError):
-            return False
+            try:
+                share = (cpu_share or CPU_SHARE)()
+            except (AttributeError, OSError):
+                return False
+            return share is not None and share <= EXTRA_SLOT_CPU_SHARE
     return load <= EXTRA_SLOT_LOAD_FACTOR * (cores or os.cpu_count() or 1)
 
 
@@ -9512,7 +9559,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
 
 def clear_git_locks(work):
     """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
-    Only for the holder of poll.lock: the trees are its own, and none of its git commands runs yet."""
+    Only for the holder of poll.lock, before its first git command. A manual `pr_bot.py pr NUMBER` shares the first tree
+    without that lock; Windows refuses to remove a lock that git still has open, other systems do not."""
     for lock in sorted(work.glob('tree*/.git/index.lock')):
         try:
             lock.unlink()

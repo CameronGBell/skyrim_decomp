@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import xml.etree.ElementTree as ET
@@ -66,6 +67,7 @@ class Config:
                    SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable, SR_BOT_DRY_RUN_LIMIT=str(self.sample_limit),
                    SR_RUNNERS_CONFIG=str(self.runners), SR_TARGET_IMAGE=str(self.image),
                    SR_FUNCTION_TABLE=str(self.table), PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8',
+                   PYTHONUTF8='1',  # Windows' default would write a tracked file as cp1252 when a tool names no encoding
                    GH_HOST='github.com')
         env.setdefault('SR_VERIFIER_STATE', str(self.root / '.local/verifier'))
         return env
@@ -178,6 +180,15 @@ def pin_identity(login, env, run=subprocess.run):
     return pinned
 
 
+def has_git_identity(git, env, run=subprocess.run):
+    """True when git can commit in any repository. Asked outside one: the bot commits in clones of the checkout, which do
+    not get a name and email that are set only in the checkout."""
+    with tempfile.TemporaryDirectory() as outside:
+        env = {**env, 'GIT_CEILING_DIRECTORIES': str(Path(outside).parent)}
+        return not any(run([git, 'var', name], cwd=outside, env=env, capture_output=True, timeout=30).returncode
+                       for name in ('GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT'))
+
+
 def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which):
     problems, env = [], config.env()
     if not (config.root / '.git').exists():
@@ -192,6 +203,10 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
         problems.append('the local Ghidra export configuration is missing')
     if not which('git', path=env.get('PATH')):
         problems.append('Git is missing from the service PATH')
+    elif not has_git_identity(which('git', path=env.get('PATH')), env, run):
+        problems.append('Git has no name and email to commit with: set user.name and user.email with git config '
+                        '--global, or GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL '
+                        'under [extra_env]')
     backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
     if backend not in ('codex', 'claude', 'agy'):
         problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
