@@ -1820,14 +1820,17 @@ def removed_lines(decision):
 def other_failure_lines(decision, shown):
     """Every failed function the blocking list did not already name, with the host that failed and why."""
     why = decision.get('host_why') or {}
-    lines = []
+    rows = []
     for r, v in sorted(decision['verdicts'].items()):
         if r in shown or not v.startswith('fail:'):
             continue
         row = why.get(r) or why.get(str(r)) or {}
         hosts = [f'{HOST_NAMES[h]}: ' + CATEGORY_FIX.get(row[h], row[h]) for h in ('host1', 'host2') if h in row]
-        lines.append(f'- 0x{r:x}: ' + ('; '.join(hosts) if hosts else reason_text(decision, r, v.split(':', 1)[1])))
-    return lines
+        rows.append((r, '; '.join(hosts) if hosts else reason_text(decision, r, v.split(':', 1)[1]), ()))
+    return grouped_lines(rows)
+
+
+FINDING_ROW = re.compile(r'(0x[0-9a-f]+): (.+)', re.S)
 
 
 def precheck_finding_lines(decision):
@@ -1837,6 +1840,12 @@ def precheck_finding_lines(decision):
                                for l in (decision.get('pre') or {}).get(r, [])))
     if not found:
         return []
+    # `0x10: finding` names its function; the same finding on several functions is said once.
+    rows, groups = [FINDING_ROW.fullmatch(line) for line in found], {}
+    for line, row in zip(found, rows):
+        groups.setdefault((row is None, row[2] if row else line), []).append(row[1] if row else None)
+    found = [text if bare else f'{rvas[0]}: {text}' if len(rvas) == 1 else
+             f'{text} ({len(rvas)} functions): ' + ', '.join(rvas) for (bare, text), rvas in groups.items()]
     lines = ['Findings from the mechanical checks (no review was spent on these):']
     used = sum(len(l) for l in lines)
     for i, finding in enumerate(found):
@@ -1847,6 +1856,22 @@ def precheck_finding_lines(decision):
             break
         lines.append(line)
         used += len(line) + 1
+    return lines
+
+
+def grouped_lines(rows):
+    """Comment lines for `(rva, reason, notes)` rows: functions with the same reason and notes share one line.
+
+    One function reads `- 0x10: reason`, several `- reason (3 functions): 0x10, 0x20, 0x30`. tools/unrecorded_merges.py
+    reads both forms."""
+    groups = {}
+    for rva, reason, notes in rows:
+        groups.setdefault((reason, tuple(notes)), []).append(rva)
+    lines = []
+    for (reason, notes), rvas in groups.items():
+        lines.append(f'- 0x{rvas[0]:x}: {reason}' if len(rvas) == 1 else
+                     f'- {reason} ({len(rvas)} functions): ' + ', '.join(f'0x{r:x}' for r in rvas))
+        lines += [f'  - {note}' for note in notes]
     return lines
 
 
@@ -2205,10 +2230,8 @@ def outcome_body(sha, decision, leak_codes=()):
         lines = ['This PR changes a unit whose already accepted functions would go stale: their recorded '
                  'acceptance binds the old text of the unit. Each has to byte-match on both hosts and pass review '
                  'against your version before the merge, and these did not, so nothing was merged:']
-        for r in decision.get('stale', []):
-            if verdicts.get(r) != 'matched':
-                code = verdicts.get(r, 'fail:missing').split(':', 1)[-1]
-                lines.append(f'- 0x{r:x}: {reason_text(decision, r, code)}')
+        lines += grouped_lines((r, reason_text(decision, r, verdicts.get(r, 'fail:missing').split(':', 1)[-1]), ())
+                               for r in decision.get('stale', []) if verdicts.get(r) != 'matched')
         listed = {r for r in decision.get('stale', []) if verdicts.get(r) != 'matched'}
         more = other_failure_lines(decision, listed)
         if more:
@@ -2222,11 +2245,9 @@ def outcome_body(sha, decision, leak_codes=()):
         lines = ['This PR changes a unit that already holds accepted functions this PR does '
                  'not name. Each of them has to byte-match on both hosts and pass review against your version of '
                  'the unit before the merge, and these did not, so nothing was merged:']
-        for r in decision.get('companions', []):
-            if verdicts.get(r) != 'matched':
-                code = verdicts.get(r, 'fail:missing').split(':', 1)[-1]
-                lines.append(f'- 0x{r:x}: {reason_text(decision, r, code)}')
-                lines += [f'  - {n}' for n in decision.get('notes', {}).get(r, [])]
+        lines += grouped_lines((r, reason_text(decision, r, verdicts.get(r, 'fail:missing').split(':', 1)[-1]),
+                                decision.get('notes', {}).get(r, []))
+                               for r in decision.get('companions', []) if verdicts.get(r) != 'matched')
         listed = {r for r in decision.get('companions', []) if verdicts.get(r) != 'matched'}
         more = other_failure_lines(decision, listed)
         if more:
@@ -2264,10 +2285,8 @@ def outcome_body(sha, decision, leak_codes=()):
     if failed:
         lines.append('Not accepted yet (they stay drafted; push a fix and the bot re-checks the new head):')
         notes = decision.get('notes', {})
-        for r, c in sorted(failed.items()):
-            lines.append(f'- 0x{r:x}: {reason_text(decision, r, c)}')
-            if c == 'review':
-                lines += [f'  - {n}' for n in notes.get(r, [])]
+        lines += grouped_lines((r, reason_text(decision, r, c), notes.get(r, []) if c == 'review' else ())
+                               for r, c in sorted(failed.items()))
         lines += precheck_finding_lines(decision)
     return '\n'.join(lines) or 'Nothing to report.'
 
