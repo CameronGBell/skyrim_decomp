@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers, through TESDataHandler_1c3680.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the world space comes from TESWorldSpace_30e1b0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESWorldSpace, TESRegion, TESRegion::worldSpace, TESRegionList: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESWorldSpace, TESRegion::worldSpace, TESRegionList: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::Function311c40, TESRegion::Function24f920, TESRegion::Function24f980, TESRegion::Function24f9e0, TESRegion::Function24fa40: GUESS(low)
+// TESRegion: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // TESRegion::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown00, unknown14, unk00, whole, TESRegionListHeader311c40, CellOf311c40, TestBit311c40: GUESS(low)
+// unknown00, unknown14, whole, TESRegionList::GetNext, CellOf311c40, TestBit311c40: GUESS(low)
 // a_value, a_flags, a_bit, g_dataHandler219ded8: GUESS(low)
 #pragma once
 
@@ -31,14 +32,14 @@ public:
 };
 static_assert(offsetof(TESRegion, worldSpace) == 0x30, "worldSpace offset");
 
-// The data handler's list of regions: an object header, then the first list node.
-struct TESRegionListHeader311c40
+// The data handler's list of regions. The CrashLogger layout gives it a function table and the simple list as its base.
+struct TESRegionList : BSSimpleList<TESRegion*>
 {
-    void* unk00;  // 00
-};
+    virtual ~TESRegionList();
 
-struct TESRegionList : TESRegionListHeader311c40, BSSimpleList<TESRegion*>
-{
+    // The rest of the list, seen as a region list again. Only its list part is ever read.
+    // NOTE: the original makes this conversion for each node; a walk over plain list nodes does not match.
+    TESRegionList* GetNext() const { return static_cast<TESRegionList*>(m_pkNext); }
 };
 
 extern TESDataHandler* g_dataHandler219ded8;  // 0x219ded8

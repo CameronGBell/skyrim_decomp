@@ -41,10 +41,10 @@ void TESWorldSpace::Function311c40(std::int16_t& a_minX, std::int16_t& a_minY, s
     }
     bool first = true;
     const std::int32_t margin = a_margin != kNoMargin ? a_margin : kDefaultMargin;
-    TESRegionList* node = g_dataHandler219ded8->regionList;
+    const TESRegionList* node = g_dataHandler219ded8->regionList;
     while (node && node->m_item) {
         TESRegion* region = node->m_item;
-        node = static_cast<TESRegionList*>(node->m_pkNext);
+        node = node->GetNext();
         if (TestBit311c40(region->formFlags, kBoundedBit) && !TestBit311c40(region->formFlags, kSkippedBit) &&
             region->worldSpace == this) {
             if (first) {
