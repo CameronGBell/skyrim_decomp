@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTEventSink.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTEventSink.h; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the class and its bases come from the run-time type information
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimScript, PathingCallbackMgr, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, BSPathEvent: EXE_RTTI
 // BSTEventSink::ProcessEvent, BSTSDMTraits::Allocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PathEventManager, PathEventManager::SinkList, PathEventManager::SinkList::Remove, sinks, g_pathEventManager, liveInstance: GUESS(low)
 // CallbackTable, CallbackTable::Clear, DestroyNothing, callbacks, unk00, unk08, unk10, unk18, a_destroy, a_entry, a_freeEntries, a_sink: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

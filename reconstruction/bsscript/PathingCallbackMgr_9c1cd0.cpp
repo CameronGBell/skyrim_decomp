@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTEventSink.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTEventSink.h; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9c1cd0 SkyrimScript::PathingCallbackMgr::~PathingCallbackMgr
