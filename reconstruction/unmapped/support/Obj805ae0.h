@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the array type is included from reconstruction/bscore/IOManager.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSingletonSDM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,8 @@
 // BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM: GUESS(low)
 // unk00, unk08, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk79, unk7C, unk80, unk84, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8: GUESS(low)
 // kNoValue: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

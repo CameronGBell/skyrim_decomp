@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the walk adapts TraverseScenegraphObjects of reconstruction/gamebryo/nimain/BSFadeNode_fdf350.h; the rest is written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,6 +7,7 @@
 // Unk_25, Unk_26, Unk_27, Unk_28, Unk_29, Unk_2A, Unk_2B, Unk_2C, Unk_2D, Unk_2E, Unk_2F, Unk_30, a_alpha: GUESS(low)
 // SetMaterialAlphaVisitor, SetMaterialAlphaVisitor::alpha, object, visitor, geometry: GUESS(low)
 // result, node, count, child, property, newAlpha: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_e_o2.cpp:1073 resembles TraverseScenegraphGeometries (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "FreeFunction_6b8be0.h"

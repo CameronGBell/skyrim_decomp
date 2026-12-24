@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers through the included shared header; the pinned image listing and its run-time type information; the Fallout 3 sibling, named by the origin check only).
+// Source exposure: mixed (community headers through the included shared header; the pinned image listing and its run-time type information; the Fallout 3 sibling, named by the origin check only; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
