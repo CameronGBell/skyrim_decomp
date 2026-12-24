@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the listing of the pinned image; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the listing of the pinned image; CrashLogger PDB names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original; CommonLibSSE-NG declarations and constructors, the body read from the listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, BSTEventSource::sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock, BSSpinLock::_owningThread, _lockCount, BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,7 @@
 // TESHarvestedEvent, TESHarvestedEvent::ItemHarvested, ActorKill, ActorKill::Event, BooksRead, BooksRead::Event, ChestsLooted, ChestsLooted::Event, CriticalHit, CriticalHit::Event, DisarmedEvent, DisarmedEvent::Event, DragonSoulsGained, DragonSoulsGained::Event, Inventory, Inventory::Event, ItemCrafted, ItemCrafted::Event, ItemsPickpocketed, ItemsPickpocketed::Event, LevelIncrease, LevelIncrease::Event, LocationCleared, LocationCleared::Event, LocationDiscovery, LocationDiscovery::Event, ObjectiveState, ObjectiveState::Event, QuestStatus, QuestStatus::Event, ShoutAttack, ShoutAttack::Event, SkillIncrease, SkillIncrease::Event, SoulsTrapped, SoulsTrapped::Event, SpellsLearned, SpellsLearned::Event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free, BSTArray::~BSTArray: GUESS(low); the community array also releases its storage in its destructor, in other steps
 // UnnamedEvent: GUESS(low); a stand-in for the event type of a source the community names do not identify
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
