@@ -6,13 +6,13 @@
 // Adapted bodies: none
 #include "Obj7af9b0.h"
 
-// Returns the first element, or null for an empty array.
+// Returns a pointer to the first slot, or null for an empty array.
 inline Entry7af9b0** EntriesBegin7af9b0(const BSTArray<Entry7af9b0*>& a_entries)
 {
     return a_entries.size == 0 ? nullptr : static_cast<Entry7af9b0**>(a_entries.data);
 }
 
-// Returns the place after the last element, or null for an empty array.
+// Returns a pointer past the last slot, or null for an empty array.
 inline Entry7af9b0** EntriesEnd7af9b0(const BSTArray<Entry7af9b0*>& a_entries)
 {
     return a_entries.size == 0 ? nullptr : static_cast<Entry7af9b0**>(a_entries.data) + a_entries.size;

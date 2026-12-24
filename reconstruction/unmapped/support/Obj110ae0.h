@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj110ae0, Position110ae0, node, LowerBound110ae0, wanted, result, key, wantedData, keyData: GUESS(low)
+// Obj110ae0, Position110ae0, node, LowerBound110ae0, wanted, result: GUESS(low)
 #pragma once
 
 #include <string>

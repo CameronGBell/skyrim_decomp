@@ -12,11 +12,7 @@ Position110ae0 Obj110ae0::LowerBound110ae0(const std::string& wanted)
     TreeNode_110680* result = g_tree_369ad10.head;
     TreeNode_110680* node = result->parent;
     while (!node->isNil) {
-        // The comparison is the one std::string::compare makes, through the standard header's own helper.
-        const std::string& key = node->value.first;
-        const char* const wantedData = wanted.c_str();
-        const char* const keyData = key.c_str();
-        if (std::_Traits_compare<std::char_traits<char>>(keyData, key.size(), wantedData, wanted.size()) < 0) {
+        if (node->value.first.compare(wanted) < 0) {
             node = node->right;
         } else {
             result = node;
