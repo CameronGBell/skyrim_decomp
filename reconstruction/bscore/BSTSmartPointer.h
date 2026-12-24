@@ -5,8 +5,10 @@
 // BSTSmartPointer::ptr, BSTSmartPointer::Reset, BSTSmartPointer::~BSTSmartPointer, BSIntrusiveRefCounted::unk04: GUESS(low)
 // CountedObject: GUESS(low) STANDIN; an object whose own type the released pointer does not show
 // BSIntrusiveRefCounted::refCount: GUESS(low)
+// BSIntrusiveRefCounted::IncRef, BSTSmartPointer::BSTSmartPointer, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
@@ -14,6 +16,12 @@
 class BSIntrusiveRefCounted
 {
 public:
+    std::uint32_t IncRef()
+    {
+        // Counts are updated atomically across engine threads.
+        return static_cast<std::uint32_t>(_InterlockedIncrement(&refCount));
+    }
+
     std::uint32_t DecRef()
     {
         // Counts are updated atomically across engine threads.
@@ -39,6 +47,22 @@ template <class T>
 class BSTSmartPointer
 {
 public:
+    BSTSmartPointer() = default;
+
+    // Holds nothing.
+    BSTSmartPointer(std::nullptr_t) :
+        ptr(nullptr)
+    {}
+
+    // Shares the object of a_rhs.
+    BSTSmartPointer(const BSTSmartPointer& a_rhs) :
+        ptr(a_rhs.ptr)
+    {
+        if (a_rhs.ptr) {
+            a_rhs.ptr->IncRef();
+        }
+    }
+
     ~BSTSmartPointer()
     {
         // The last holder deletes the object.
