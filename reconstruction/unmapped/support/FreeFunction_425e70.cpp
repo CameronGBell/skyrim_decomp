@@ -36,7 +36,7 @@ inline void Limit(float& angle, float low, float high)
 }
 }
 
-// When enabled, moves each angle at most one step toward its target, limits both and writes them out;
+// When active, enabled and not blocked, moves each angle at most one step toward its target, limits both and writes them out;
 // otherwise writes two zeros. Always returns true.
 bool Function_425e70(State425e70* state, float delta, void*, float* outX, float* outY)
 {

@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function226250, a_object, a_property, a_index, a_skipDecals, a_blocksOnly, ShaderPropertyOf, a_shape, shape, node, child, i, found, kDecalPrefixLength, kBlockPrefixLength: GUESS(low)
-// NiRTTI, NiObject226250, Property226250, TriShape226250, Node226250, Slot00, Slot01, GetRTTI, AsNode, Slot04, Slot05, Slot06, Slot07, Slot08, AsTriShape, unk08, name, unk18, shaderProperty, unk00, children, childCount, unk120, g_rtti33d49d8, g_rtti33d4a10, gDecalPrefix226250, gBlockPrefix226250: GUESS(low) STANDIN; a partial view of the scene objects the walk reads
+// Function226250, a_object, a_property, a_index, a_skipFirstPrefix, a_onlySecondPrefix, ShaderPropertyOf, a_shape, shape, node, child, i, found, kFirstPrefixLength, kSecondPrefixLength: GUESS(low)
+// NiRTTI, NiObject226250, Property226250, TriShape226250, Node226250, Slot00, Slot01, GetRTTI, AsNode, Slot04, Slot05, Slot06, Slot07, Slot08, AsTriShape, unk08, name, unk18, shaderProperty, unk00, children, childCount, unk120, g_rtti33d49d8, g_rtti33d4a10, gFirstPrefix226250, gSecondPrefix226250: GUESS(low) STANDIN; a partial view of the scene objects the walk reads
 #pragma once
 
 #include <cstddef>
@@ -18,13 +18,13 @@ class TriShape226250;
 extern const NiRTTI g_rtti33d49d8;
 extern const NiRTTI g_rtti33d4a10;
 
-extern const char gDecalPrefix226250[];  // name prefix of the objects left out on request
-extern const char gBlockPrefix226250[];  // name prefix of the objects counted on request
+extern const char gFirstPrefix226250[];  // name prefix of the objects left out on request
+extern const char gSecondPrefix226250[];  // name prefix of the objects counted on request
 
-constexpr std::size_t kDecalPrefixLength = 5;
-constexpr std::size_t kBlockPrefixLength = 7;
+constexpr std::size_t kFirstPrefixLength = 5;
+constexpr std::size_t kSecondPrefixLength = 7;
 
-// The property a geometry object carries in its second property slot.
+// The property a geometry object holds at 128.
 class Property226250
 {
 public:
@@ -70,4 +70,4 @@ public:
 };
 static_assert(offsetof(Node226250, childCount) == 0x122, "child count offset");
 
-bool Function226250(NiObject226250* a_object, const Property226250* a_property, std::int32_t& a_index, bool a_skipDecals, bool a_blocksOnly);  // compared: 0x226250
+bool Function226250(NiObject226250* a_object, const Property226250* a_property, std::int32_t& a_index, bool a_skipFirstPrefix, bool a_onlySecondPrefix);  // compared: 0x226250

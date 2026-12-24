@@ -18,8 +18,8 @@ inline const Property226250* ShaderPropertyOf(const TriShape226250* a_shape)
 
 // Walks the tree in pre-order until it meets the geometry carrying a_property, counting in
 // a_index the earlier geometry objects whose names pass the two requested filters.
-// BUG: original passes a null name to strncmp when only a_blocksOnly is set and the object has none.
-bool Function226250(NiObject226250* a_object, const Property226250* a_property, std::int32_t& a_index, bool a_skipDecals, bool a_blocksOnly)
+// BUG: original passes a null name to strncmp when only a_onlySecondPrefix is set and the object has none.
+bool Function226250(NiObject226250* a_object, const Property226250* a_property, std::int32_t& a_index, bool a_skipFirstPrefix, bool a_onlySecondPrefix)
 {
     if (!a_object) {
         return false;
@@ -30,8 +30,8 @@ bool Function226250(NiObject226250* a_object, const Property226250* a_property, 
         if (ShaderPropertyOf(shape) == a_property) {
             return true;
         }
-        if ((!a_skipDecals || (a_object->name && strncmp(a_object->name, gDecalPrefix226250, kDecalPrefixLength) != 0)) &&
-            (!a_blocksOnly || strncmp(a_object->name, gBlockPrefix226250, kBlockPrefixLength) == 0)) {
+        if ((!a_skipFirstPrefix || (a_object->name && strncmp(a_object->name, gFirstPrefix226250, kFirstPrefixLength) != 0)) &&
+            (!a_onlySecondPrefix || strncmp(a_object->name, gSecondPrefix226250, kSecondPrefixLength) == 0)) {
             ++a_index;
         }
     }
@@ -40,7 +40,7 @@ bool Function226250(NiObject226250* a_object, const Property226250* a_property, 
     if (node) {
         for (std::uint32_t i = 0; i < node->childCount; ++i) {
             NiObject226250* const child = node->children[i];
-            const bool found = Function226250(child, a_property, a_index, a_skipDecals, a_blocksOnly);
+            const bool found = Function226250(child, a_property, a_index, a_skipFirstPrefix, a_onlySecondPrefix);
             if (found) {
                 return found;
             }

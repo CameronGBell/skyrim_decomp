@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Map5f7950_5f7370_5f74e0.h"
 
-// Under the list's lock, stores a_value in the entry with the handle; does nothing when there is no such entry.
+// Under the map's lock, stores a_value in the entry with the handle; does nothing when there is no such entry.
 void Map5f7950_5f7370::Function5f74e0(std::uint64_t a_handle, std::shared_ptr<void> a_value)
 {
     CriticalSectionLocker locker(&lock);

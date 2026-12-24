@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function217020, Owner217020, Map217020, Item217020, Value217020, a_owner, unk00, map, unk08, total: GUESS(low) STANDIN; the owner class and the value type are unknown
-// Map217020, KeyToHashIndex, GetFirstPos, GetNext, a_pos, a_key, a_value, hashSize, hashTable, next, key, value, pos, item, i: GUESS(low) STANDIN; the layout and walk follow the engine's NiTMap, as far as this function uses it
+// Map217020, KeyToHashIndex, GetFirstPos, GetNext, a_pos, a_key, a_value, hashSize, hashTable, next, key, value, pos, item, i: GUESS(low) STANDIN; read from this function alone
 #pragma once
 
 #include <cstddef>

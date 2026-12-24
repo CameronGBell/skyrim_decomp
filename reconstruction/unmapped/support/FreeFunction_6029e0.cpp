@@ -11,6 +11,12 @@
 
 namespace {
 constexpr float kHalf = 0.5f;
+
+// The link at a position of the array.
+inline const Link6029e0& LinkAt(const BSTArray<Link6029e0>& links, std::uint32_t index)
+{
+    return static_cast<const Link6029e0*>(links.data)[index];
+}
 }
 
 // For each link, shifts its two points by half the length error, along the line between them.
@@ -18,12 +24,10 @@ void Function_6029e0(const BSTArray<Link6029e0>& links, BSTArray<Point6029e0>& p
 {
     for (std::uint32_t i = 0; i < links.size; ++i) {
         Point6029e0* data = static_cast<Point6029e0*>(points.data);
-        const Link6029e0* link = static_cast<const Link6029e0*>(links.data);
-        NiPoint3 delta = data[link[i].first].position - data[link[i].second].position;
+        NiPoint3 delta = data[LinkAt(links, i).first].position - data[LinkAt(links, i).second].position;
         const float length = delta.Length();
-        const NiPoint3 correction = delta * kHalf * ((length - link[i].restLength) / length);
-        data[link[i].first].position -= correction;
-        link = static_cast<const Link6029e0*>(links.data);
-        data[link[i].second].position += correction;
+        const NiPoint3 correction = delta * kHalf * ((length - LinkAt(links, i).restLength) / length);
+        data[LinkAt(links, i).first].position -= correction;
+        data[LinkAt(links, i).second].position += correction;
     }
 }

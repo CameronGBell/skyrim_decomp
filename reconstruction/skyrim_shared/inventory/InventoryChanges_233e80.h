@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, object, extraLists, TESObjectREFR, TESObjectREFR::GetContainer, TESContainer, containerObjects, numContainerObjects, ContainerObject, obj, count: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject, TESLevItem: EXE_RTTI STANDIN
-// BSSimpleList233e80, item, next, Empty, InventoryChanges::Function233e80, InventoryChanges::GetContainer, a_levItem, unk00, result, container, index, total, objects, levItem, node, entry, extra, BSSimpleList233e80: GUESS(low)
+// BSSimpleList233e80, item, next, Empty, InventoryChanges::Function233e80, InventoryChanges::GetContainer, a_levItem, unk00, result, container, index, total, objects, levItem, node, entry, extra, i: GUESS(low)
 #pragma once
 
 #include <cstdint>

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function78f360, a_table, kEntryCount, kNoEntry: GUESS(low)
+// Function78f360, a_table, kEntryCount, kNoEntry, best, smallest, i: GUESS(low)
 // Table78f360, Entry78f360, unk00, entries, value, unk04, unk08: GUESS(low) STANDIN; a block of eighteen records whose first number is compared; the class is unknown
 #pragma once
 

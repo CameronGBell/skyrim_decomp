@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "FreeFunction_20c650.h"
 
-// Drops one reference; the last one queues the entry on the queue after the current one.
+// Drops one reference; the last one marks the entry as queued and appends it to the manager's list after the current one.
+// Does nothing for a null pointer.
 void Callee20c650(void* a_ptr)
 {
     Entry20c650* const entry = static_cast<Entry20c650*>(a_ptr);

@@ -24,13 +24,13 @@ struct Entry20c650
     // swaps the state for a_desired if it still equals a_expected; returns the value found
     long CompareExchangeState(long a_desired, long a_expected)
     {
-        // the target swaps the state with a locked compare-exchange
+        // atomic, because holders on several threads release the entry
         return _InterlockedCompareExchange(&state, a_desired, a_expected);
     }
 
     void* unk00;          // 00
     std::uint32_t unk08;  // 08
-    // volatile: the interlocked intrinsics the target uses take a volatile long
+    // volatile: the interlocked intrinsic takes a volatile long
     volatile long state;  // 0C
     void* unk10;          // 10
     Entry20c650* next;    // 18
