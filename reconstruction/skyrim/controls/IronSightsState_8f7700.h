@@ -4,11 +4,11 @@
 // IronSightsState: EXE_RTTI STANDIN; a second partial view, because the minimal types of reconstruction/skyrim/controls/IronSightsState.h clash with the shared camera types included here
 // Update: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_nextState: GUESS(low)
-// ToRotation8f7700: GUESS(low); the conversion follows the sibling body named below
+// ToRotation8f7700: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the body is adapted, the name is ours
 // gTwo8f7700, gOne8f7700, a_rotation, a_matrix: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:173 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// tx, ty, tz, twx, twy, twz, txx, txy, txz, tyy, tyz, tzz: GUESS(low); local products of the quaternion conversion
+// x, y, z, tx, ty, tz, twx, twy, twz, txx, txy, txz, tyy, tyz, tzz: GUESS(low); locals of the quaternion conversion
 #pragma once
 
 #include "../camera/FurnitureCameraState_8f66f0.h"

@@ -17,7 +17,7 @@ namespace
     constexpr std::int8_t kFactionRemoved = -1;
 }
 
-// Does nothing for no faction. Otherwise gives the first matching entry the rank (a rank of -1 removes that
+// Enters the memory context scope, and with no faction does nothing more. Otherwise gives the first matching entry the rank (a rank of -1 removes that
 // entry instead), appends an entry when none matched, even for a rank of -1, and flags the owning actor base.
 void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
 {
@@ -32,6 +32,7 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
                     it = factions.RemoveAt(it);
                 } else {
                     it.pointer->rank = a_rank;
+                    // NOTE: the loop ends here, so nothing reads the advanced position.
                     ++it.pointer;
                 }
             } else {
@@ -41,6 +42,7 @@ void TESActorBaseData::AddFaction(TESFaction* a_faction, std::int8_t a_rank)
         if (!found) {
             AppendFaction(factions, FACTION_RANK(a_faction, a_rank));
         }
+        // NOTE: the owner is tested although it cannot be null here; the match needs the test.
         TESActorBase* base = static_cast<TESActorBase*>(this);
         if (base) {
             base->AddChange(kChangeFactions);

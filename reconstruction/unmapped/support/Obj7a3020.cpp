@@ -9,6 +9,7 @@
 #include "Obj7a3020.h"
 
 // Brings an angle difference back to at most half a turn either way.
+// NOTE: subtracting the negated constant adds half a turn; the match needs this spelling and both forms of pi.
 inline void WrapAngle(float& difference)
 {
     if (difference > gPi7a3020) {
