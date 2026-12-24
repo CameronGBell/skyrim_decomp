@@ -70,8 +70,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 559,
-      "matched_bytes": 62306
+      "verified_matches": 572,
+      "matched_bytes": 63644
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 182,
-      "matched_bytes": 15655
+      "verified_matches": 181,
+      "matched_bytes": 15493
     },
     "staff-member": {
       "handle": "staff-member",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2108,
-      "matched_bytes": 229442
+      "verified_matches": 2103,
+      "matched_bytes": 229114
     },
     "v-macrev": {
       "handle": "v-macrev",

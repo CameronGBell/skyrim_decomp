@@ -3759,7 +3759,7 @@ def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
         if found is None:
             return None
         work = fdir / 'static-helper'
-        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        config = static_helper_task.binding_config(root, tdir, image=str(exe))
         objdump = find_objdump(ctx)
         if objdump:
             config['objdump'] = objdump

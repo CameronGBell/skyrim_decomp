@@ -676,10 +676,9 @@ def fill_missing_sizes(task_json, sizes):
 
 
 def binding_image_bytes(tree):
-    """The target image the attempt binds against (`.local/verifier/config.json` "image"), or None."""
-    path = Path(tree) / '.local/verifier/config.json'
+    """The target image the attempt binds against (static_helper_task.binding_config), or None."""
     try:
-        image = json.loads(path.read_text()).get('image') if path.is_file() else None
+        image = static_helper_task.binding_config(tree, Path(tree) / '.local/tasks/any').get('image')
         return Path(image).read_bytes() if image and Path(image).is_file() else None
     except (OSError, ValueError):
         return None
@@ -5429,7 +5428,7 @@ class Bot:
                         image.append(binding_image_bytes(self.tree))
                     try:
                         listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
-                        why_not = None if image[0] else 'no binding image in .local/verifier/config.json'
+                        why_not = None if image[0] else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
                     except Exception as exc:  # the attempt still runs; bind then names what it left unbound
                         listed, why_not = [], f'{type(exc).__name__}: {exc}'
                     if why_not:
