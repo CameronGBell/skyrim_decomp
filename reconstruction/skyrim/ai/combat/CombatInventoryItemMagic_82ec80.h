@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventoryItemMagic, CombatInventoryItemMagic::CheckBusy: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on CombatInventoryItemMagic because the shared header CombatInventoryItem.h stops at slot 0B and declares no members, as in the merged CombatInventoryItemShield_82df60.h; slot 0E checked against the CombatInventoryItemMagic vftable
+// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on CombatInventoryItemMagic because the shared header CombatInventoryItem.h stops at slot 0B, as in the merged CombatInventoryItemShield_82df60.h; slot 0E checked against the CombatInventoryItemMagic vftable
 // TESForm, TESObjectREFR, Actor, ActorHandle, MagicItem, MagicCaster, MagicCaster::currentSpell, MagicCaster::GetCastingSource, MagicSystem::CastingSource, MagicSystem::CastingSource::kRightHand, TESObjectREFR::GetMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetMagicCaster is slot 5C and GetCastingSource slot 15 there; only the members the compared code uses are declared
 // Actor::GetIsDualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot, BGSEquipSlot::Function1536e0: GUESS(low); the merged unit skyrim_shared/forms/BGSEquipSlot_1536e0.h uses the same names
