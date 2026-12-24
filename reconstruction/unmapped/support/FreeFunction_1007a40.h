@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community declarations through NiAVObject.h).
-// Code origin: original reconstruction from the pinned image listing; scene classes from the shared NiAVObject.h and FreeFunction_1517920.h.
+// Source exposure: mixed (the pinned image listing; community declarations and the community traversal body; another repository unit).
+// Code origin: original reconstruction from the pinned image listing; scene classes from the shared NiAVObject.h and FreeFunction_1517920.h; the traversal is adapted from FreeFunction_1517920.h and BSVisit::TraverseScenegraphGeometries of CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkeletonRootVisitor, useBsGeometry, Visitor, a_visitor, a_object: GUESS(low)

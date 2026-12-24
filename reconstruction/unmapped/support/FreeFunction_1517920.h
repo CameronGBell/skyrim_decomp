@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; another repository unit; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Code origin: original reconstruction from pinned-image observations; types and the traversal shape follow community headers.
+// Code origin: original reconstruction from pinned-image observations; types follow community headers; the traversal is adapted from BSVisit::TraverseScenegraphGeometries of CommonLibSSE-NG.
 // NiSkinInstance, NiAlphaProperty, BSShaderProperty, BSLightingShaderProperty, BSGrassShaderProperty, BSGeometry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVisitControl, kContinue, kStop, SetFlags, EShaderPropertyFlag8, kProjectedUV, alphaFlags, alphaThreshold, flags, rootParent, skinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // alphaProperty, shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -76,7 +76,8 @@ static_assert(offsetof(BSGeometry, skinInstance) == 0x130, "BSGeometry::skinInst
 static_assert(offsetof(BSGeometry, alphaProperty) == 0x120, "BSGeometry::alphaProperty offset");
 static_assert(offsetof(BSShaderProperty, flags) == 0x38, "BSShaderProperty::flags offset");
 
-// The walk's visitor: sets a threshold on every shape that a predicate accepts, and never ends the walk.
+// The walk's visitor: sets a threshold on every shape that has an alpha property and that a predicate accepts, and never ends
+// the walk.
 struct AlphaThresholdRequest
 {
     // Sets the threshold on one shape if it has an alpha property and the predicate accepts it.

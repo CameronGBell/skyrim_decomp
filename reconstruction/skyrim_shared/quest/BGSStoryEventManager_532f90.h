@@ -55,7 +55,7 @@ class BGSStoryEventManager
 public:
     BGSStoryEventManager();  // compared: 0x532f90
 
-    // Makes this object the one the engine reaches through the global.
+    // Stores this object in the global of the story event manager.
     void RegisterAsCurrent() { g_storyEventManager = this; }
 
     BSTArray                unk00;               // 00
