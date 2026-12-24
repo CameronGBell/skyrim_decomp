@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendQuaternionInterpolator: EXE_RTTI
 // NiBlendQuaternionInterpolator::Update4: CRASHLOGGER_PDB(59818@2026.10.24)
-// value, gDefaultValue, gInvalidTime, UpdateRotation, ComputeNormalizedWeights, BlendValues, other, pose, invalid, updated, count, updateTime: GUESS(low)
+// value, gDefaultValue, gInvalidTime, UpdateRotation, ComputeNormalizedWeights, BlendValues, other, pose, invalid: GUESS(low)
 #pragma once
 
 #include "NiBlendInterpolator_f72bc0.h"

@@ -1,10 +1,14 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI; the public Fallout: New Vegas, Fallout 3 and Fallout 4 siblings, named by the origin check only).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiBoolInterpolator, NiBoolInterpolator::Collapse, NiBoolData, NiKeyBasedInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBoolKey, NiPointer, NiBoolData::numKeys, keys, type, keySize, NiBoolInterpolator::boolValue, boolData, g_invalidBool, DeleteThis, refCount, fields: GUESS(low)
 // NiBoolInterpolator::Update6: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_time, a_interpTarget, a_value: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:120 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
