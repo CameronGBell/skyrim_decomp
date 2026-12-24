@@ -82,6 +82,15 @@
       "verified_matches": 74,
       "matched_bytes": 10340
     },
+    "df4l": {
+      "handle": "df4l",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 85
+    },
     "dovasins": {
       "handle": "dovasins",
       "false_claims": 0,

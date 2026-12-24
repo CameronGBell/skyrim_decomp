@@ -834,6 +834,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
+    from object_shape import object_problem
     from source_digest import include_closure, recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
@@ -898,6 +899,13 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
+    problem = object_problem(obj.read_bytes())
+    if problem:
+        obj.unlink()
+        raise Stop(COMPILE, f'the compiled object has {problem}',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
+                   object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)
     else:
