@@ -1,10 +1,11 @@
-// Source exposure: mixed (image RTTI; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (image RTTI; community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the member names follow the accepted ActorKnowledge units of this repository (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorKnowledge, NiRefObject, DetectionState, DetectionListener: EXE_RTTI
 // owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, listeners, flags, detectionQueuedTimeStamp, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorKnowledge::ActorKnowledge, references, pointee, g_refObjectCount331c620, kDefaultFightReaction: GUESS(low)
 // data, capacity, size, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>
