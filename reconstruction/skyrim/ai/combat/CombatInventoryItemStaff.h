@@ -23,5 +23,5 @@ public:
     std::uint32_t GetType() const override;
     std::uint64_t Function82f150();  // compared: 0x82f150
 
-    // The object at 0x10 is the inherited member10, read here as an OwnerView.
+    // The object at 0x10 is the inherited item, read here as an OwnerView.
 };

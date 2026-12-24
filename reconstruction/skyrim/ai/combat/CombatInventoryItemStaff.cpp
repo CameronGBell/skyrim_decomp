@@ -14,7 +14,7 @@
 // Adapted bodies: none
 std::uint64_t CombatInventoryItemStaff::Function82f150()
 {
-    OwnerView* owner = static_cast<OwnerView*>(member10);
+    OwnerView* owner = reinterpret_cast<OwnerView*>(item);
     if (owner) {
         return owner->value;
     }
