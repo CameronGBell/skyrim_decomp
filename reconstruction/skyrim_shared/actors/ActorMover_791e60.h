@@ -1,10 +1,12 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; other repository units; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CommonLibSSE-NG declarations; other repository units; the executable's RTTI; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; controller access written as in reconstruction/skyrim_shared/actors/ActorMover_791c00.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorMover, Actor, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover::Function791e60, ActorMover::Function791f50, MovementControllerNPC::Unk01, MovementControllerNPC::Unk02, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references: GUESS(low)
 // Obj791e60, Obj791e60::AddReference, Obj791e60::Release, Obj791e60::references, Obj791e60::unk0C, Obj791e60::target, MovementPathQuery3350988, MovementPathQuery3350988::Query01, MovementInterfaceKey, g_movementInterfaceKey3350988, kTargetUnusable, a_out: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

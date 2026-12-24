@@ -1,10 +1,11 @@
-// Source exposure: mixed (pinned image listing; community headers; the Fallout 3 sibling, named by the origin check only).
+// Source exposure: mixed (pinned image listing; community headers; the Fallout 3 sibling, named by the origin check only; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, middleHigh, high, HighProcessData, MiddleHighProcessData, Data208, unk208, unk28, next, headTracked, headTrackTargetTimer, leftWeaponLastPos, rightWeaponLastPos, lightingProperty, HEAD_TRACK_TYPE, kDefault, kScript, kProcedure, NiPoint3, BSLightingShaderProperty, TESForm, a_rhs, unk15E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::Function6f44c0, AIProcess::Function6f6690, AIProcess::Function6fefa0, AIProcess::Function726200, a_form, a_left, a_point, a_property, unk00: GUESS(low) STANDIN; partial views with only the members these functions use
 // Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to the sibling line below; no sibling file was opened while drafting.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
