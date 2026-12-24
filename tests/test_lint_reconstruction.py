@@ -556,6 +556,28 @@ class LibraryTableRecordTests(unittest.TestCase):
             self.assertRegex(place, r' at [0-9a-f]{8}, \S')
 
 
+class LineNumberTests(unittest.TestCase):
+    def test_line_of_counts_the_line_feeds_before_a_position(self):
+        for text in ('', '\n', 'a\n\nb\r\nc', 'abc'):
+            for pos in range(len(text) + 1):
+                self.assertEqual(lint.line_of(text, pos), text.count('\n', 0, pos) + 1, (text, pos))
+
+    def test_a_file_full_of_findings_stays_fast(self):
+        started = time.monotonic()
+        for line, count in (('{1,2,3,4,5,6,7,8}\n', 100000), ('__declspec( naked\n', 50000)):
+            problems = lint.construct_problems('reconstruction/a/B.h', line * count)
+            self.assertGreaterEqual(len(problems), count)
+            self.assertIn(f':{count}: ', problems[-1])
+        self.assertIsNone(lint.GPL_LABEL.search('// COMMUNITY(\n' * 100000))
+        self.assertLess(time.monotonic() - started, 20)
+
+    def test_codegen_word_is_found_up_to_the_closing_parenthesis(self):
+        for text, count in (('__declspec(noinline, naked) x', 1), ('__declspec(a(b) naked) x', 1), ('__declspec(a) naked', 0),
+                            ('__declspec(a __declspec(naked)) x', 2), ('__declspec(a naked', 1), ('__declspec(nakedx)', 0),
+                            ('naked __declspec(a)', 0), (') __declspec (safebuffers)', 1)):
+            self.assertEqual(len(lint.codegen_declspecs(text)), count, text)
+
+
 class IncludeNameTests(LintTests):
     """Include names that could reach a host file are refused before any compile; the one parent
     step allowed is another area's header, `"../<area>/<Class>.h"`."""
