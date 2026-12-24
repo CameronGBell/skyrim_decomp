@@ -14,7 +14,7 @@
 #include "bhkSphereShape_17a0930.h"
 
 // Shared objects released when the process ends. The type follows from what is stored in each pointer,
-// an object of 0x28 bytes, built by 0x804730, which stores the function table of this class.
+// an object of 0x28 bytes, built by the constructor 0x804730, with the function table of bhkSphereShape.
 static NiPointer<bhkSphereShape> g_projectileSphereShapeOther;  // 0x32529a0; built by 0x7ff6a0 when none of the three common radii fits
 static NiPointer<bhkSphereShape> g_projectileSphereShape1;  // 0x3252988; built by 0x7ff230 with the radius of the setting at 0x20b9490, common radius 1 for projectiles
 static NiPointer<bhkSphereShape> g_projectileSphereShape2;  // 0x3252990; built by 0x7ff230 with the radius of the setting at 0x20b94a8, common radius 2 for projectiles

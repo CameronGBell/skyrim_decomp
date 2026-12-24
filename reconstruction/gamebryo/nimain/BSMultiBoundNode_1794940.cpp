@@ -8,5 +8,5 @@
 #include "BSMultiBoundNode_1794940.h"
 
 // Shared objects released when the process ends. The type follows from what is stored in the pointer,
-// an object of 0x138 bytes, built by 0xff2c90, which stores the function table of this class.
+// an object of 0x138 bytes, built by the constructor 0xff2c90, with the function table of BSMultiBoundNode.
 static NiPointer<BSMultiBoundNode> g_skyNode;  // 0x3230758; the parent of the sky objects; 0x655a10 names it

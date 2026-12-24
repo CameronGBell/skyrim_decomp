@@ -12,7 +12,7 @@
 #include "NiAlphaProperty_178e210.h"
 
 // Shared objects released when the process ends. The type follows from what is stored in each pointer,
-// an object of 0x38 bytes; each function stores the function table of this class in it.
+// an object of 0x38 bytes with the function table of NiAlphaProperty.
 static NiPointer<NiAlphaProperty> g_treeLODAlphaProperty;  // 0x31f4e08; built by 0x50c100, which loads the distant trees
 static NiPointer<NiAlphaProperty> g_defaultAlphaProperty;  // 0x331c6e0; built by 0xef2ae0, which does nothing else
 static NiPointer<NiAlphaProperty> g_alphaProperty33d3c98;  // 0x33d3c98; built by 0x14e6c10

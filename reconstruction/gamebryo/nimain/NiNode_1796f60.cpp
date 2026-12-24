@@ -9,5 +9,5 @@
 #include "NiNode_1796f60.h"
 
 // Shared objects released when the process ends. The type follows from what is stored in the pointer,
-// the model that BSModelDB::Demand (0xfc92c0) loads into it.
+// the NiNode at the root of the model that BSModelDB::Demand (0xfc92c0) loads.
 static NiPointer<NiNode> g_cameraPathModel;  // 0x3230780; 0x65a750 loads it for the camera path test

@@ -8,5 +8,5 @@
 #include "NiShadeProperty_17b1f40.h"
 
 // Shared objects released when the process ends. The type follows from what is stored in the pointer,
-// an object of 0x30 bytes; the function stores the function table of this class in it.
+// an object of 0x30 bytes with the function table of NiShadeProperty.
 static NiPointer<NiShadeProperty> g_defaultShadeProperty;  // 0x331da40; built by 0xf0ef10, which does nothing else
