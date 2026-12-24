@@ -34,6 +34,8 @@ struct PositionPlayerEvent
 };
 
 // The path manager adapter: one sink for each event it listens to.
+// RULE-EXCEPTION: R1, unmapped/support/PathManagerPositionPlayerAdapter_650a10.h declares this class without its bases. The
+// accepted symbol of 0x650a10 depends on that declaration, so it stays; the exit function here needs the sinks.
 // Overrides without an address are declared for the function table only; they are not compared here.
 class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent>,
                                         public BSTEventSink<TESSleepStartEvent>,
@@ -42,7 +44,7 @@ class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent
                                         public BSTEventSink<TESWaitStopEvent>
 {
 public:
-    BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>* sender) override;  // compared: 0x650a10
+    BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>* sender) override;  // at 0x650a10, compared under the other declaration
     BSEventNotifyControl ProcessEvent(const TESSleepStartEvent* incoming, BSTEventSource<TESSleepStartEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESSleepStopEvent* incoming, BSTEventSource<TESSleepStopEvent>* sender) override;
     BSEventNotifyControl ProcessEvent(const TESWaitStartEvent* incoming, BSTEventSource<TESWaitStartEvent>* sender) override;

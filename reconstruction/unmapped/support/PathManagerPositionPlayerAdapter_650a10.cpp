@@ -1,26 +1,24 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations through PathManagerPositionPlayerAdapter_1796310.h).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// scope (local name): GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x650a10 PathManagerPositionPlayerAdapter::ProcessEvent
+// 0x650a10 PathManagerPositionPlayerAdapter::Func2
 // Adapted bodies: none
 #include "PathManagerPositionPlayerAdapter_650a10.h"
 
-// Sets the active flag of the player state before the packages update. After they have, passes the state to a callee
-// whose purpose is unknown and clears the flag. Runs under its own memory context and always lets the event go on.
-BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>*)
+// Updates the player state activeFlag (and invokes Function11f3cc0 for code 2) under memory context tag 0x4B.
+std::uint32_t PathManagerPositionPlayerAdapter::Func2(const std::uint32_t* a_code)
 {
     ScopedCtx_147420 scope(0x4BU);
-    const PositionPlayerEvent::EVENT_TYPE type = incoming->type;
-    if (type == PositionPlayerEvent::EVENT_TYPE::kPreUpdatePackages)
+    const std::uint32_t code = *a_code;
+    if (code == 1U)
     {
         Function4d45c0()->activeFlag = true;
     }
-    else if (type == PositionPlayerEvent::EVENT_TYPE::kPostUpdatePackages)
+    else if (code == 2U)
     {
         Function11f3cc0(Function4d45c0());
         Function4d45c0()->activeFlag = false;
     }
-    return BSEventNotifyControl::kContinue;
+    return 0;
 }
