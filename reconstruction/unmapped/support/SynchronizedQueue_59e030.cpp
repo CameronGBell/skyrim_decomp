@@ -7,5 +7,5 @@
 #include "SynchronizedQueue_59e030.h"
 
 // 0x59e030
-// Makes a thread's interface to the queue of texture creation tasks.
+// Allocates the interface of the given index to the queue of texture creation tasks.
 template void* SynchronizedQueue<TextureCreator::createTask*>::AllocateInterface(std::uint32_t a_index);
