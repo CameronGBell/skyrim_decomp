@@ -1411,6 +1411,13 @@ class SubmitTests(Base):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
 
+    def test_a_hand_written_virtual_table_blocks(self):
+        with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:
+            code, out = self.submit()
+        self.assertNotEqual(code, 0)
+        self.assertIn('x.cpp: a table', out['blockers'])
+        self.assertEqual([task['compiled'] for _tdir, task in check.call_args.args[1]], [self.unit[1]])
+
     def test_dry_run_is_clean_and_writes_no_git_state(self):
         before = self.state()
         code, out = self.submit()

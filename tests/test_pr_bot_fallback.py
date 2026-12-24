@@ -99,6 +99,27 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(pr_bot.REVIEW_CHUNK_WORKERS, 6)
         self.assertEqual(self.bot.config['review_workers'], 6)
 
+    def test_the_operator_can_choose_the_functions_per_review(self):
+        for value, size in (('40', 40), (' 1 ', 1), ('0', None), ('-5', None), ('many', None), ('', None), (None, None)):
+            with self.subTest(value=value):
+                self.assertEqual(pr_bot.review_chunk_size(value), size)
+        with mock.patch.dict('os.environ', SR_REVIEW_CHUNK='40'):
+            self.assertEqual(pr_bot.Bot(root=ROOT, work=self.dir / 'w2').config['review_chunk'], 40)
+
+    def test_only_claude_reviews_120_functions_per_call_unless_configured(self):
+        rvas = list(range(1, 121))
+        units = {f'reconstruction/a/U{r}.cpp': [r] for r in rvas}
+        self.bot.check_head = lambda *args: None
+        self.bot.base_origin_flags = lambda *args: set()
+        for backend, chosen, sizes in (('codex', None, [40] * 3), ('agy', None, [40] * 3), ('claude', None, [120]),
+                                       ('codex', 60, [60] * 2), ('claude', 60, [60] * 2)):
+            seen = []
+            self.bot.review_chunk = lambda n, h, b, functions, *rest: seen.append(len(functions)) or VERDICT
+            self.bot.config.update(review_backend=backend, review_chunk=chosen)
+            with self.subTest(backend=backend, chosen=chosen):
+                self.bot.review(1, 'h' * 40, 'b', rvas, (False, []), units)
+                self.assertEqual(seen, sizes)
+
     def test_a_missing_codex_binary_falls_back(self):
         self.codex = (FileNotFoundError('codex'), b'', b'')
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
@@ -305,6 +326,26 @@ class FallbackTests(unittest.TestCase):
             with self.subTest(said=said):
                 self.assertEqual(pr_bot.claude_pause(f"You've hit your weekly limit \u00b7 {said}", now), wait)
         self.assertEqual(pr_bot.claude_pause('Overloaded; resets 11pm', now), default)
+
+    def test_a_reset_passed_seconds_ago_is_asked_again_within_the_minute(self):
+        for seconds, wait in ((0, 60), (20, 40), (59, 1), (60, pr_bot.CODEX_PAUSE)):
+            with self.subTest(seconds=seconds):
+                self.assertEqual(pr_bot.claude_pause("You've hit your limit \u00b7 resets 3:40am",
+                                                     self.local(2026, 12, 24, 3, 40) + seconds), wait)
+
+    def test_a_limit_named_with_several_words_pauses_the_reviewer(self):
+        for name in ('', '5-hour ', 'weekly ', 'Opus weekly ', 'Claude Opus 5.6 weekly '):
+            with self.subTest(name=name):
+                self.bot.claude_paused_until[0] = 0
+                self.claude = (1, b'', f"You've hit your {name}limit".encode())
+                with self.assertRaises(pr_bot.ReviewerPaused):
+                    self.bot.run_claude('p', self.out)
+
+    def test_a_token_limit_of_one_call_is_not_a_used_up_account(self):
+        self.claude = (1, b'', b"You've hit your output token limit")
+        with self.assertRaisesRegex(pr_bot.Stop, 'claude failed'):
+            self.bot.run_claude('p', self.out)
+        self.assertEqual(self.bot.claude_paused_until[0], 0)
 
     def test_a_reset_just_before_midnight_is_still_just_passed_after_it(self):
         for said in ('resets 11:59pm', 'resets Dec 31, 11:59pm'):
