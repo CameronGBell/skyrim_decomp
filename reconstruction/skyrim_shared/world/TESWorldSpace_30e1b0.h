@@ -45,7 +45,7 @@ public:
     void ApplyWorldMapOffset(NiPoint3& position, bool reverse) const;
 
     // Writes the lowest and highest cell coordinates: those of the corners, or with a_includeRegions the bounds of the
-    // regions of this world space that qualify, widened by a_margin. Without such a region the corners stay.
+    // regions of this world space that qualify, widened by a_margin cells (10 cells when a_margin is 0x7FFFFFFF). Without such a region the corners stay.
     void Function311c40(std::int16_t& a_minX, std::int16_t& a_minY, std::int16_t& a_maxX, std::int16_t& a_maxY,
                         bool a_includeRegions, std::int32_t a_margin);  // compared: 0x311c40
 

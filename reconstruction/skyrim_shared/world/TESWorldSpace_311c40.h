@@ -37,8 +37,8 @@ struct TESRegionList : BSSimpleList<TESRegion*>
 {
     virtual ~TESRegionList();
 
-    // The rest of the list, seen as a region list again. Only its list part is ever read.
-    // NOTE: the original makes this conversion for each node; a walk over plain list nodes does not match.
+    // The rest of the list. The later nodes may be plain list nodes, so use only the list part of the result.
+    // NOTE: 0x311c40 matches with this conversion and did not match with a walk over plain list nodes.
     TESRegionList* GetNext() const { return static_cast<TESRegionList*>(m_pkNext); }
 };
 
