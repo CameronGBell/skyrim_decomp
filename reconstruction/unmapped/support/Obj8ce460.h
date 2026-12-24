@@ -36,6 +36,7 @@ struct Owner8ce460 : Body70_8ce460, BSIntrusiveRefCounted
 // Three floats copied one by one.
 struct Item8ce460
 {
+    // Copies the members one by one.
     Item8ce460(const Item8ce460& a_rhs) :
         x(a_rhs.x), y(a_rhs.y), z(a_rhs.z)
     {}

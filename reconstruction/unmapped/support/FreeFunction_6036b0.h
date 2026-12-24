@@ -26,6 +26,7 @@ struct Triple6036b0
 // An element: seven words and an array of words.
 struct Item6036b0
 {
+    // Copies the members one by one.
     Item6036b0(const Item6036b0& a_rhs) :
         unk00(a_rhs.unk00), unk0C(a_rhs.unk0C),
         unk10(a_rhs.unk10), unk14(a_rhs.unk14), unk18(a_rhs.unk18), unk20(a_rhs.unk20)

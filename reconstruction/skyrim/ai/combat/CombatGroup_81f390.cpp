@@ -4,6 +4,7 @@
 // 0x81f390 CombatGroup::Function81f390
 // CI hash: 0x81f390 ?Function81f390@CombatGroup@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: none
+// linkedHandle: GUESS(low); local name
 #include "CombatGroup_81f390.h"
 
 // Adds the door to the search doors, with the door its teleport data links to, unless

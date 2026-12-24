@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (sibling game-code names and body, community headers and the public Fallout 4 sibling, all through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj43f9d0, Obj43f9d0::Function43f9d0, a_arg1, Obj43f9d0::unk00, Obj43f9d0::unk01: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obj43f9d0, Obj43f9d0::Function43f9d0, a_arg1, Obj43f9d0::unk00, Obj43f9d0::unk01: GUESS(low) STANDIN; the owner class and the fields are not identified, only what the functions do with them
 // Obj43f9d0::Obj43f9d0, Obj43f9d0::unk02, unk03, unk08, unk10, unk18, unk20, unk38, unk50, unk68, unk70, unk74, unk78, unk7C, unk80, SceneNode43e330, unk304, Item43e330_38, Item43e330_50, Singleton43e330, g_sceneNode20d68b0, g_obj219e5d8, g_setting20b09d8, g_setting20b09f0, g_setting20b0a08, g_setting20d6798: GUESS(low)
 #pragma once
 
@@ -37,7 +37,7 @@ public:
     ~Singleton43e330() { g_obj219e5d8 = nullptr; }
 };
 
-// A partial view of the class that owns the function.
+// A partial view of the class that owns both functions.
 class Obj43f9d0 : public Singleton43e330
 {
 public:

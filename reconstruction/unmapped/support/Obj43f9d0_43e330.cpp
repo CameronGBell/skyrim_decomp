@@ -4,6 +4,7 @@
 // 0x43e330 Obj43f9d0::Obj43f9d0
 // CI hash: 0x43e330 ??0Obj43f9d0@@QEAA@XZ
 // Adapted bodies: AutoMemContext::AutoMemContext from momusdigital/f3_decomp@f5bac1b5 (CC0-1.0), through reconstruction/bscore/AutoMemContext.h
+// context: GUESS(low); local name
 #include "Obj43f9d0_43e330.h"
 
 #include "../../bscore/AutoMemContext.h"

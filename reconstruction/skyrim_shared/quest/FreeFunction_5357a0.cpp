@@ -39,7 +39,8 @@ inline void RemoveChildAt(BSTArray<BGSStoryManagerNodeBase*>& a_children, std::u
 }
 
 // Does nothing and returns false when a_child is not a child. With a_relink set, the following sibling
-// is pointed at the preceding one first, unless a_child is the last child.
+// is pointed at the preceding one first (at none when a_child is the first), unless a_child is the last child.
+// Then takes a_child out of the list, clears its parent and returns true.
 bool BranchRemoveChild(BGSStoryManagerBranchNode* a_parent, BGSStoryManagerNodeBase* a_child, bool a_relink)
 {
     const std::uint32_t index = FindChild(a_parent->children, a_child);

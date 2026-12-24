@@ -97,6 +97,7 @@ template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
+    // Starts empty.
     BSTArray() {}
 
     // Asks for room for every element of a_rhs, then appends a copy of each.
