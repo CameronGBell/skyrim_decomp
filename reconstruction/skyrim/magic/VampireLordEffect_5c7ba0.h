@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::caster, VampireLordEffect, Actor::PreloadRaceModels: CRASHLOGGER_PDB(59818@2026.10.24); Start and Finish are slots 0x14 and 0x15 of reconstruction/generated/crashlogger_pdb/types/ActiveEffect_vtbl.h, the caster offset follows types/ActiveEffect.h
-// ActiveEffect::Slot00..Slot13, ActiveEffect::unk08, ActorRefPtr, Actor::Slot01..SlotA2, Actor::Function66fca0, EffectSetting::unk00, FormCast, T, a_form, result: STANDIN GUESS(low)
+// ActiveEffect::Slot00..Slot13, ActiveEffect::unk08, ActorRefPtr, Actor::Slot01..SlotA2, Actor::Function66fca0, EffectSetting::unk00, FormCast, T, a_form, result, a_value: STANDIN GUESS(low)
 // Actor, ActorHandle, PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // TESForm, TESForm::formType, TESObjectREFR, TESRace, EffectSetting, EffectSetting::associatedForm, ActiveEffect::GetBaseObject, a_race: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the units need
 // TESForm::unk08, TESForm::unk1B: GUESS(low)
