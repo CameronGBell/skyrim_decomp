@@ -2,7 +2,7 @@
 // Code origin: original; one static object for each function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
-// g_object31e0b18, g_object31e7950, g_object31f4e00, g_object3203530, g_object3211b58, g_object3230758, g_object3230780, g_object3244ca0, g_object32529a0, g_object3252988, g_object3252990, g_object3252998, g_object3258d40, g_object331c4d8, g_object331c648, g_object331db28, g_object331dd68, g_object331ef60, g_object331f408, g_object331f418, g_object332e1d8, g_object33376f0, g_object33379c0, g_object33d3ca0, g_object33d3e60, g_object33d3e68, g_object3435c68, g_object3436008, g_object3436240, g_object3436220, g_object3436248, g_object3436238, g_object3436228, g_object3436260, g_object3436258, g_object3436250, g_object3436230: GUESS(low); named after the address; the owner and the exact object type are unknown
+// g_object31e0b18, g_object31e7950, g_object31f4e00, g_object3203530, g_object3211b58, g_object3258d40, g_object331c4d8, g_object331c648, g_object331db28, g_object331dd68, g_object331ef60, g_object331f408, g_object331f418, g_object332e1d8, g_object33376f0, g_object33379c0, g_object33d3ca0, g_object33d3e60, g_object33d3e68, g_object3435c68, g_object3436008, g_object3436240, g_object3436220, g_object3436248, g_object3436238, g_object3436228, g_object3436260, g_object3436258, g_object3436250, g_object3436230: GUESS(low); named after the address; the owner and the exact object type are unknown
 // 0x174dab0 g_object31e0b18 (teardown)
 // CI hash: 0x174dab0 ??__Fg_object31e0b18@@YAXXZ
 // 0x178af80 g_object31e7950 (teardown)
@@ -13,20 +13,6 @@
 // CI hash: 0x178e3a0 ??__Fg_object3203530@@YAXXZ
 // 0x1792a10 g_object3211b58 (teardown)
 // CI hash: 0x1792a10 ??__Fg_object3211b58@@YAXXZ
-// 0x1794940 g_object3230758 (teardown)
-// CI hash: 0x1794940 ??__Fg_object3230758@@YAXXZ
-// 0x1796f60 g_object3230780 (teardown)
-// CI hash: 0x1796f60 ??__Fg_object3230780@@YAXXZ
-// 0x179c9e0 g_object3244ca0 (teardown)
-// CI hash: 0x179c9e0 ??__Fg_object3244ca0@@YAXXZ
-// 0x17a0930 g_object32529a0 (teardown)
-// CI hash: 0x17a0930 ??__Fg_object32529a0@@YAXXZ
-// 0x17a0970 g_object3252988 (teardown)
-// CI hash: 0x17a0970 ??__Fg_object3252988@@YAXXZ
-// 0x17a09b0 g_object3252990 (teardown)
-// CI hash: 0x17a09b0 ??__Fg_object3252990@@YAXXZ
-// 0x17a09f0 g_object3252998 (teardown)
-// CI hash: 0x17a09f0 ??__Fg_object3252998@@YAXXZ
 // 0x17ac790 g_object3258d40 (teardown)
 // CI hash: 0x17ac790 ??__Fg_object3258d40@@YAXXZ
 // 0x17b1d80 g_object331c4d8 (teardown)
@@ -85,13 +71,6 @@ static ObjectPointer g_object31e7950;
 static ObjectPointer g_object31f4e00;
 static ObjectPointer g_object3203530;
 static ObjectPointer g_object3211b58;
-static ObjectPointer g_object3230758;
-static ObjectPointer g_object3230780;
-static ObjectPointer g_object3244ca0;
-static ObjectPointer g_object32529a0;
-static ObjectPointer g_object3252988;
-static ObjectPointer g_object3252990;
-static ObjectPointer g_object3252998;
 static ObjectPointer g_object3258d40;
 static ObjectPointer g_object331c4d8;
 static ObjectPointer g_object331c648;
