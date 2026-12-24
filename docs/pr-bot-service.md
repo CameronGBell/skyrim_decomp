@@ -23,8 +23,9 @@ root of the unpacked pinned toolchain and SDK if you installed them elsewhere. T
 runner's image defaults to the configured target image. Both files stay private.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
-`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2: on a
-machine with more cores, raise it by hand and restart the bot.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
+`"max_parallel_fixed": true` beside it.
 
 ## Windows
 

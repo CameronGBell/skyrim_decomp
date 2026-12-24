@@ -9048,7 +9048,7 @@ def attempt_host_jobs(cores=None):
         config = json.loads(runners.config_path().read_text())
         forced = os.environ.get('SR_ATTEMPT_HOST')
         names = [forced] if forced else [*config.get('attempt_prefer', []), config['attempt']]
-        jobs = [config['hosts'][name].get('max_parallel') for name in names]
+        jobs = [runners.job_limit(config['hosts'][name]) for name in names]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return 0
     return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)

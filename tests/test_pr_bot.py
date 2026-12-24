@@ -2078,12 +2078,13 @@ class NewFunctionRecordTests(unittest.TestCase):
     def test_workers_follow_the_attempt_host_unless_configured(self):
         path = self.work / 'runners.json'
         hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
-                 'far': {'max_parallel': 64}}
+                 'far': {'max_parallel': 64},
+                 'setup': dict(backend='local', host_id='local-wine', machine='operator-workstation', max_parallel=2)}
         four = pr_bot.COMPARE_WORKERS
         for config, forced, cores, expected in (
                 ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
                 ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
-                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'setup'}, '', 12, 6), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
             path.write_text(json.dumps({**config, 'hosts': hosts}))
             with self.subTest(config=config, forced=forced, cores=cores), \
                     mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \
