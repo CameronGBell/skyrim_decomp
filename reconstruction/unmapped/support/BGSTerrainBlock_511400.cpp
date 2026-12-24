@@ -8,7 +8,7 @@
 
 // Takes the block's root off the land node of its level when the parts needed for that exist, removes registered water
 // and marks the block as not attached.
-// NOTE: original clears the registered flag inside the loop, so only the first detail node's water is removed.
+// NOTE: original clears the registered flag inside the loop, so water is removed for the first child of the detail node only.
 void BGSTerrainBlock::Detach()
 {
     constexpr unsigned kMemoryContext = 86;

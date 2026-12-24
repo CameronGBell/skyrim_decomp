@@ -9,7 +9,7 @@
 
 #include "Obj78f0d0.h"
 
-// An object that owns a table of the same layout as Obj78f0d0 through its first member.
+// An object whose first member points to a table of the same layout as Obj78f0d0.
 class Obj78e780
 {
 public:

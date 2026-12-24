@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Obj78e780.h"
 
-// Loads the owned table from the save: the two values, the entry count, that many entries, then the rest of the table.
+// Loads the table it points to from the save: the two values, the entry count, that many entries, then the rest of the table.
 // BUG: original does not limit the saved count to the size of the table.
 void Obj78e780::Function78e780(BGSLoadGameBuffer* a_buffer)
 {

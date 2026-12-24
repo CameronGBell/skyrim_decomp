@@ -7,8 +7,8 @@
 #include "FreeFunction_1d5ec0.h"
 
 // Gives the time self damage takes from the current health percentage down to the first lower stage whose explosion
-// reaches both limits, and stores that explosion if asked. Gives -1 when no stage qualifies, or when a lower stage is
-// the first in the list or follows one without self damage.
+// reaches both limits, and stores that explosion if asked. Gives -1 when no stage qualifies, or when a lower stage
+// reached before that is the first in the list or follows one without self damage.
 float Function1d5ec0(const BGSDestructibleObjectForm* a_form, std::uint8_t a_currentPercent, float a_minRadius,
     float a_minDamage, BGSExplosion** a_explosion)
 {

@@ -14,6 +14,7 @@ struct Position110ae0
     TreeNode_110680* node;  // 00
 };
 
+// The class of the method is unknown; the method does not use the object, only the global tree.
 class Obj110ae0
 {
 public:
