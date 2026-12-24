@@ -1,7 +1,6 @@
 // Source exposure: mixed (community declarations through the included headers and powerof3/CommonLibSSE; CrashLogger PDB names; the executable's run-time type information; the public Fallout 3 and Fallout 4 siblings, named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the voice callback interface follows the community declaration; names as labelled in the header
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcdb170 BSXAudio2GameSound::OnBufferEnd
 // CI hash: 0xcdb170 ?OnBufferEnd@BSXAudio2GameSound@@UEAAXPEAX@Z
 // Adapted bodies: none
@@ -12,7 +11,7 @@
 // Otherwise, when the data source has its fade bit: sets the fade-out flag, so that a later buffer end starts the fade.
 void BSXAudio2GameSound::OnBufferEnd(void* a_bufferContext)
 {
-    // Cast: XAudio2 passes the context through as a pointer; this class packs flags into it.
+    // Cast: XAudio2 passes the context through as a pointer; this method tests one bit of it.
     const std::uint64_t context = reinterpret_cast<std::uint64_t>(a_bufferContext);
     const std::uint32_t flags = flags5C;
     if ((context & kStopContextBit) == 0) {

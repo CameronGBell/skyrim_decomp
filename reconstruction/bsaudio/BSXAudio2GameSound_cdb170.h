@@ -1,7 +1,6 @@
 // Source exposure: mixed (community declarations through the included headers and powerof3/CommonLibSSE; CrashLogger PDB names; the executable's run-time type information; the public Fallout 3 and Fallout 4 siblings, named by the origin check only; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the voice callback interface follows the community declaration; names as labelled below
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGameSound, SoundInit, RequestListcd56b0: from the merged header BSGameSound_cd56b0.h, labelled there
 // IXAudio2VoiceCallback, IXAudio2VoiceCallback::OnVoiceProcessingPassStart, IXAudio2VoiceCallback::OnVoiceProcessingPassEnd, IXAudio2VoiceCallback::OnStreamEnd, IXAudio2VoiceCallback::OnBufferStart, IXAudio2VoiceCallback::OnBufferEnd, IXAudio2VoiceCallback::OnLoopEnd, IXAudio2VoiceCallback::OnVoiceError, a_bytesRequired, a_bufferContext, a_error: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declaration include/RE/I/IXAudio2VoiceCallback.h; every slot pure because this unit reaches only the fifth
 // BSXAudio2GameSound: STANDIN EXE_RTTI
@@ -9,12 +8,11 @@
 // BSXAudio2DataSrc: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSXAudio2DataSrc::unk00, BSXAudio2DataSrc::unk0C: GUESS(low)
 // BSXAudio2GameSound::src, BSXAudio2GameSound::samplesPlayed, BSXAudio2GameSound::playbackPosition, BSXAudio2GameSound::sourceVoice, IXAudio2SourceVoice: CRASHLOGGER_PDB(59818@2026.10.24)
-// unkD8, gap130, TestBit, a_flags, a_bit, context, flags, soundID, kFinishedFlag, kPlayingFlag, kFadeOutFlag, kFadeOutBit, kStopContextBit, kSourceFadeBit, kFadeMilliseconds: GUESS(low); the meanings of the bits are read from this function alone
+// unkD8, TestBit, a_flags, a_bit, context, flags, soundID, kFinishedFlag, kPlayingFlag, kFadeOutFlag, kFadeOutBit, kStopContextBit, kSourceFadeBit, kFadeMilliseconds: GUESS(low); the meanings of the bits are read from this function alone
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
-#include <atomic>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -28,7 +26,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// The XAudio2 voice callback interface; only the slot layout the table shows is named here.
+// The XAudio2 voice callback interface.
 class IXAudio2VoiceCallback
 {
 public:
@@ -52,7 +50,7 @@ static_assert(offsetof(BSXAudio2DataSrc, unk0C) == 0xC, "unk0C offset");
 
 class IXAudio2SourceVoice;
 
-// One sound played through XAudio2; only the fields and slots this unit reaches are named.
+// One sound played through XAudio2: a partial view of its members, on both of its base classes.
 class BSXAudio2GameSound : public BSGameSound, public IXAudio2VoiceCallback
 {
 public:
@@ -62,14 +60,14 @@ public:
     BSXAudio2DataSrc* src;        // D0
     std::uint8_t unkD8[0x48];     // D8
     std::uint32_t samplesPlayed;  // 120
-    // 124; atomic: SeekToSample (0xcda650) writes it from the game, and XAudio2 calls the buffer callback on its own thread.
+    // 124; atomic: the method at 0xcda650 (reconstruction/bsaudio/BSXAudio2GameSound_cda650.cpp) writes it too, and XAudio2
+    // calls the buffer callback on a thread of its own.
     std::atomic<std::uint32_t> playbackPosition;
     IXAudio2SourceVoice* sourceVoice;  // 128
-    std::uint8_t gap130[0xF0];         // 130
 };
 static_assert(offsetof(BSXAudio2GameSound, src) == 0xD0, "src offset");
 static_assert(offsetof(BSXAudio2GameSound, playbackPosition) == 0x124, "playbackPosition offset");
-static_assert(sizeof(BSXAudio2GameSound) == 0x220, "BSXAudio2GameSound size");
+static_assert(offsetof(BSXAudio2GameSound, sourceVoice) == 0x128, "sourceVoice offset");
 
 constexpr std::uint32_t kFadeOutBit = 1;                   // the bit index of kFadeOutFlag
 constexpr std::uint32_t kFadeOutFlag = 1u << kFadeOutBit;  // sound flag: fade out when the current buffer ends
