@@ -128,17 +128,25 @@ section offset in an access to a thread's TLS block, which is whatever is read b
 at `gs:[58h]`. A block access may encode the offset as a memory displacement, add it to the block
 pointer (either operand order) or use it as the index of a `[block + offset]` operand. The block and
 offset registers are followed along the control flow, through conditional and unconditional jumps to
-their targets and, for non-volatile registers, through calls (`secrel_offsets`). MSVC reads a global table through a register
+their targets and, for non-volatile registers, through calls (`followed_fields`). MSVC reads a global table through a register
 loaded by a RIP-relative `lea` of the image base (address 0). While a register holds the image base,
 the positive four-byte displacement of a memory operand that uses it as base or index is inferred as
-an image-relative (`ADDR32NB`) field. That register is followed down the listing only: through
-conditional branches and, when non-volatile, calls; an unconditional jump, a return or a write to it
-ends the run. Like every inferred field, an `ADDR32NB` field is masked, so host 1 does not see which table
-the function reads. Other internal branches and unrelated immediates stay unmasked.
+an image-relative (`ADDR32NB`) field. That register is followed the same way, and from the jump of a
+switch to its cases, and has to hold the image base on every path. An address that is loaded as a plain
+number, with the image base added to it afterwards, is not inferred. Like every inferred field, an
+`ADDR32NB` field is masked, so host 1 does not see which table the function reads. Other internal
+branches and unrelated immediates stay unmasked.
 
-On the candidate side a `jmp`/`jcc rel32` whose relocation names the function's own symbol and lands
-inside it (a self-recursive tail call) is resolved as the linker resolves it, so it compares with the
-target's in-range branch; a self call stays a REL32 field on both sides.
+The tables of a switch are read through the image base too, but they stand behind the code, inside the
+function's recorded range (#3514). Only the code in front of the first one is decoded. The tables and the
+displacements that read them are no fields: they hold addresses inside the function and stay exact bytes.
+
+The candidate's references to itself are resolved as the linker resolves them (`resolve_self_references`).
+A `jmp`/`jcc rel32` whose relocation names the function's own symbol and lands inside it (a self-recursive
+tail call) compares with the target's in-range branch; a self call stays a REL32 field on both sides. An
+`ADDR32NB` relocation to the function's own section (a case in a switch table, or the table an instruction
+reads) becomes the RVA that it has in the target, so a case that goes elsewhere is a `mismatch`. It is
+resolved wherever it leads, so it cannot pass for a field that refers to another section.
 
 A function that passes the local comparator but reports `no-target` or `mismatch` only because a
 field was not inferred is a normaliser defect: fix the normaliser and regenerate the rows. Such a

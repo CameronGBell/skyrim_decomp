@@ -1,4 +1,5 @@
 """The reviewer falls back from codex to the Claude CLI only for account or capacity failures."""
+import datetime
 import io
 import subprocess
 import sys
@@ -260,6 +261,75 @@ class FallbackTests(unittest.TestCase):
                 self.assertEqual(other.run_model('p', self.out), VERDICT)
                 self.assertEqual(self.names(), ['codex', 'claude', 'codex', 'claude'])
                 self.assertEqual(self.slept, [])  # a used-up limit is not asked again
+
+    # A zone that no system knows, so the times are read as this machine's local time everywhere.
+    ZONE = '(Nowhere/Local)'
+
+    @staticmethod
+    def local(*when):
+        return datetime.datetime(*when).timestamp()
+
+    def test_a_used_up_claude_limit_pauses_until_the_reset_it_names(self):
+        self.now[0] = self.local(2026, 12, 24, 1, 19)
+        self.claude = (1, b'', f"You've hit your 5-hour limit \u00b7 resets 3:40am {self.ZONE}".encode())
+        with self.assertRaises(pr_bot.ReviewerPaused) as caught:
+            self.bot.run_claude('p', self.out)
+        until = self.local(2026, 12, 24, 3, 41)
+        self.assertEqual((caught.exception.until, self.bot.claude_paused_until[0]), (until, until))
+        with self.assertRaises(pr_bot.ReviewerPaused) as caught:
+            self.bot.run_claude('p', self.out)
+        self.assertEqual(caught.exception.until, until)
+        self.assertEqual(self.names(), ['claude'])
+
+    def test_a_short_pause_does_not_cut_a_known_reset_short(self):
+        def paused_meanwhile(argv, **kw):
+            self.bot.claude_paused_until[0] = self.now[0] + 9000
+            return subprocess.CompletedProcess(argv, 1, b'', b'not logged in')
+        self.bot.run = paused_meanwhile
+        with self.assertRaises(pr_bot.ReviewerPaused) as caught:
+            self.bot.run_claude('p', self.out)
+        self.assertEqual(caught.exception.until, self.now[0] + 9000)
+
+    def test_the_reset_time_is_read_in_every_form_and_never_guessed(self):
+        now = self.local(2026, 12, 24, 22, 0)
+        slack, cap, default = pr_bot.LIMIT_SLACK, pr_bot.LIMIT_PAUSE_CAP, pr_bot.CODEX_PAUSE
+        for said, wait in ((f'resets 11pm {self.ZONE}', 3600 + slack),
+                           ('resets 11:30pm', 5400 + slack),
+                           (f'resets 12:15am {self.ZONE}', 8100 + slack),     # tomorrow
+                           (f'resets Dec 24, 11pm {self.ZONE}', 3600 + slack),
+                           (f'resets Dec 28, 3pm {self.ZONE}', cap),
+                           (f'resets Jan 2, 3pm {self.ZONE}', cap),           # next year
+                           (f'resets 9:55pm {self.ZONE}', default),           # just passed
+                           ('resets 13pm', default), ('resets 0am', default), ('resets 9:75pm', default),
+                           ('resets Feb 30, 3pm', default), ('resets Foo 3, 3pm', default), ('resets soon', default)):
+            with self.subTest(said=said):
+                self.assertEqual(pr_bot.claude_pause(f"You've hit your weekly limit \u00b7 {said}", now), wait)
+        self.assertEqual(pr_bot.claude_pause('Overloaded; resets 11pm', now), default)
+
+    def test_a_reset_just_before_midnight_is_still_just_passed_after_it(self):
+        for said in ('resets 11:59pm', 'resets Dec 31, 11:59pm'):
+            with self.subTest(said=said):
+                self.assertEqual(pr_bot.claude_pause(f"You've hit your limit \u00b7 {said}", self.local(2027, 1, 1, 0, 3)),
+                                 pr_bot.CODEX_PAUSE)
+
+    def test_with_codex_first_a_pr_waits_only_for_the_reviewer_that_is_back_first(self):
+        self.bot.claude_paused_until[0] = self.now[0] + 20_000
+        with self.assertRaises(pr_bot.ReviewerPaused) as caught:  # codex is out of credits
+            self.bot.run_model('p', self.out)
+        self.assertEqual(caught.exception.until, self.now[0] + pr_bot.CODEX_PAUSE)
+        self.bot.codex_paused_until[0] = 0
+        self.codex = (subprocess.TimeoutExpired('codex', 1), b'', b'')
+        with self.assertRaises(pr_bot.Waiting) as caught:  # timed out for this call only, so not paused
+            self.bot.run_model('p', self.out)
+        self.assertNotIsInstance(caught.exception, pr_bot.ReviewerPaused)
+
+    def test_a_named_zone_is_used_when_the_system_knows_it(self):
+        zone = datetime.timezone(datetime.timedelta(hours=9))
+        now = datetime.datetime(2026, 12, 24, 22, 0, tzinfo=zone).timestamp()
+        with mock.patch.object(pr_bot.zoneinfo, 'ZoneInfo', return_value=zone) as known:
+            self.assertEqual(pr_bot.claude_pause("You've hit your limit \u00b7 resets 11pm (Asia/Tokyo)", now),
+                             3600 + pr_bot.LIMIT_SLACK)
+        known.assert_called_once_with('Asia/Tokyo')
 
 
 if __name__ == '__main__':

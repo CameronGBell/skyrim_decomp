@@ -33,6 +33,9 @@ class ObjectShapeTests(unittest.TestCase):
         self.assertIsNone(object_problem(obj(*sorted(SECTIONS - {'.drectve'}))))
         self.assertIsNone(object_problem(obj(settings='')))
 
+    def test_the_setting_of_a_vectorized_loop_is_accepted(self):
+        self.assertIsNone(object_problem(obj(settings=SETTINGS + '/alternatename:__isa_available=__isa_available_default ')))
+
     def test_any_other_section_is_refused(self):
         for name in ('.zz', '.mydata', '.text', '.text$zz', '.data$a', '.rdata$z', '.CRT$XCA', '.CRT$XIU', '.Data', 'text'):
             with self.subTest(name):
@@ -40,7 +43,10 @@ class ObjectShapeTests(unittest.TestCase):
 
     def test_any_other_linker_setting_is_refused(self):
         for text in ('/export:F', '/DEFAULTLIB:"other"', '/ENTRY:F', '/SECTION:.text,RWE', '/alternatename:a=b', '/merge:.a=.b',
-                     '/DEFAULTLIB:"MSVCRT"/export:F', 'F', '-export:F'):
+                     '/DEFAULTLIB:"MSVCRT"/export:F', 'F', '-export:F', '/alternatename:__isa_available=other',
+                     '/alternatename:other=__isa_available_default', '/alternatename:__isa_available=__isa_available_default2',
+                     '/alternatename:__isa_available=__ISA_AVAILABLE_DEFAULT',
+                     '/alternatename:__isa_available=__isa_available_default/export:F'):
             with self.subTest(text):
                 self.assertEqual(object_problem(obj(settings=SETTINGS + text)), SETTING)
 
