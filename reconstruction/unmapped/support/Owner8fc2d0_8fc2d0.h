@@ -38,7 +38,7 @@ struct Ref8fc2d0
 };
 
 // A small array of counted references: the allocator base holds the inline storage, which continues in inlineRefs up to the element count.
-class Owner8fc2d0 : public BSTSmallArrayHeapAllocator<>
+class Owner8fc2d0 : public BSTSmallArrayHeapAllocator
 {
 public:
     // Releases every reference, frees the heap block when there is one and clears the count.
