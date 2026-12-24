@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8f3cd0 BleedoutCameraState::End
 // CI hash: 0x8f3cd0 ?End@BleedoutCameraState@@UEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: none known; resemblances are listed in the header.
 #include "BleedoutCameraState_8f3cd0.h"
 
 // Releases the animated bone, resets the shared camera motion, stops the

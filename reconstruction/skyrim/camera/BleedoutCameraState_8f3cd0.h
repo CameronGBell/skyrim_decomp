@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; CommonLibSSE-NG smart-pointer and reference-release bodies).
+// Source exposure: mixed (community headers; the pinned image listing; CommonLibSSE-NG smart-pointer and reference-release bodies; sibling decompilations, resemblance lines only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: layout reconstructed from the pinned image and community declarations; the smart-pointer destructor follows the licensed implementation below.
 // Adapted bodies: NiPointer::~NiPointer follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h and src/RE/N/NiRefObject.cpp (MIT).
@@ -7,6 +7,9 @@
 // NiPointer::~NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); follows the reference-release flow.
 // kVatsPlaybackName: GUESS(low) STANDIN
 // unknown05, unknown06, unknown09, unknown0A, unknown0C, unknown11C, unknown135, unknown136, unknown8C, unknownDE, unknownE2, unknownE4: GUESS(low); typed fields at their observed offsets whose meaning the pinned community headers do not name
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bstreadtransfinterpolator.cpp:375 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:24410 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_8_f4.cpp:181 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -17,11 +20,11 @@ extern const char kVatsPlaybackName[];
 
 class InputEvent;
 class ButtonEvent;
-class PlayerControlsData;
+struct PlayerControlsData;
 class ThumbstickEvent;
 class MouseMoveEvent;
 class RefHandle;
-class NiPoint2;
+struct NiPoint2;
 class NiNode;
 class BGSSaveFormBuffer;
 

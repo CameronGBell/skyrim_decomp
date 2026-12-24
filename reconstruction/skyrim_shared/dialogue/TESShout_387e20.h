@@ -12,6 +12,7 @@
 
 class TESWordOfPower;
 class SpellItem;
+// Partial view of TESShout: only the variations member is modelled; the bases before it are not read here.
 class TESShout
 {
 public:
