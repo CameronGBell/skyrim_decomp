@@ -873,6 +873,7 @@ class ChunkedReviewTests(Replay):
     RVAS = list(range(0x1000, 0x1000 + 0x10 * 150, 0x10))
 
     def big_pr(self):
+        self.bot.config['review_chunk'] = 40
         self.w.make_pr(7, {unit_path(r): unit(r) for r in self.RVAS})
 
     def listed(self, prompt):

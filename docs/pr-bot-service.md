@@ -32,6 +32,11 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
+A large PR is reviewed in batches, one model call each: up to 120 functions with Claude, and 40 with `codex` or `agy`,
+where larger batches have not been measured. A Claude review that stands in for `codex` keeps the batches of 40.
+Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
+judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+
 A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
@@ -185,10 +190,10 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
-When Claude reports a used-up usage limit with a reset time, reviews stop until a minute after that time (at most 6
-hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
-sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses reviews
-for 30 minutes.
+When Claude reports a used-up usage limit with a reset time, Claude reviews stop until a minute after that time (at most
+6 hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
+sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
+reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
 
 ### Your own PRs
 
