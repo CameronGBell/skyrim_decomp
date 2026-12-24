@@ -9,6 +9,7 @@ import sys
 import record_store
 import ci_hash_check as public
 import compare
+import compare_lambda
 import compare_runtime
 import compare_signed
 import contrib
@@ -41,7 +42,8 @@ def audit(root, image_path, msvc, work):
         version = record['runs'][0]['report']['comparator']['version']
         engine = {compare.COMPARATOR_VERSION: compare,
                   compare_runtime.COMPARATOR_VERSION: compare_runtime,
-                  compare_signed.COMPARATOR_VERSION: compare_signed}[version]
+                  compare_signed.COMPARATOR_VERSION: compare_signed,
+                  compare_lambda.COMPARATOR_VERSION: compare_lambda}[version]
         target_data = image.read(rva, ref['size'], 'target sample')[1]
         inferred = hashes.layout(hashes.target_section(target_data, rva))
         values, passes, layout_equal = [], [], []

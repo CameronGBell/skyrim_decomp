@@ -167,7 +167,18 @@ class SelfReviewGateTests(unittest.TestCase):
         self.assertTrue(bot.attempt(PR)['merge'])
         self.assertTrue(bot.seen('review'))
         self.assertEqual(len(bot.comments), 1)
-        self.assertIn(f'Author self-review model: `{MODEL}`.', bot.comments[0]['body'])
+        self.assertIn(f"The author's self-review used `{MODEL}`.", bot.comments[0]['body'])
+
+    def test_the_status_says_whose_review_used_which_model(self):
+        decision = dict(blocked=None, merge=True, verdicts={0x10: 'matched'})
+        authors = "The author's self-review used `claude-haiku-5-5`."
+        body, create = pr_bot.finish_sticky(HEAD, dict(reviewer='claude-sonnet-5-6', self_review_notice=authors), decision)
+        self.assertIn(f'This bot reviewed the PR with `claude-sonnet-5-6`. {authors}', body)
+        self.assertTrue(create)
+        # Nothing was reviewed here, so no model is named for the bot.
+        self.assertNotIn('This bot reviewed', pr_bot.finish_sticky(HEAD, dict(self_review_notice=authors), decision)[0])
+        # Its own model alone is no reason for a comment on a clean merge.
+        self.assertFalse(pr_bot.finish_sticky(HEAD, dict(reviewer='claude-sonnet-5-6'), decision)[1])
 
     def test_a_hold_gives_the_pr_claim_back(self):
         bot = ReviewBot(self.work, [])
@@ -187,7 +198,7 @@ class SelfReviewGateTests(unittest.TestCase):
         bot = ReviewBot(self.work, [review()])
         self.assertTrue(bot.process(PR)['merge'])
         body = bot.comments[0]['body']
-        self.assertIn(f'Author self-review model: `{MODEL}`.', body)
+        self.assertIn(f"The author's self-review used `{MODEL}`.", body)
         self.assertEqual(contrib_feedback.parse_sticky(body)['what_needs_changing'], [])
 
     def test_v1_counts_by_default_and_only_when_the_switch_is_on(self):
@@ -255,12 +266,14 @@ class SelfReviewGateTests(unittest.TestCase):
         bot.changed_files = lambda number: [dict(filename=UNIT, status='modified')]
         shown = {f'{HEAD}:{UNIT}': b'// 0x10 B::A\n// 0x20 B::C\n', f'{BASE}:{UNIT}': b'// 0x10 B::A\n'}
 
-        def run(argv, check=True, **kwargs):
+        def run(argv, check=True, input=None, **kwargs):
             argv = [str(a) for a in argv]
             if argv[:2] == ['git', 'merge-base']:
                 return subprocess.CompletedProcess(argv, 0, BASE.encode() + b'\n', b'')
-            if argv[:2] == ['git', 'show']:
-                return subprocess.CompletedProcess(argv, 0 if argv[2] in shown else 128, shown.get(argv[2], b''), b'')
+            if argv == ['git', 'cat-file', '--batch']:
+                out = b''.join(b'%s blob %d\n%s\n' % (b'0' * 40, len(shown[spec]), shown[spec]) if spec in shown
+                               else spec.encode() + b' missing\n' for spec in input.decode().splitlines())
+                return subprocess.CompletedProcess(argv, 0, out, b'')
             return subprocess.CompletedProcess(argv, 0, b'', b'')
 
         bot.run = run

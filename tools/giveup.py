@@ -647,6 +647,7 @@ def command_check(a):
 def add_draft_arguments(parser):
     parser.set_defaults(note=None)
     parser.add_argument('--category', choices=CATEGORIES, help='wall class for a give-up')
+    parser.add_argument('--model', help='model id that drafted the attempt (default: the last compare, then your setting)')
     parser.add_argument('--tried', action='append', help='one short try; repeat for each')
     parser.add_argument('--still-differs', help='in words, no instructions')
     parser.add_argument('--suspected-cause')

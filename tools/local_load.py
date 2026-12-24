@@ -43,6 +43,11 @@ class LoadGuardError(Exception):
     pass
 
 
+def compile_jobs(cores=None):
+    """Compiles a local host takes at once: half the logical cores, from 2 to 8, so the machine stays usable."""
+    return max(2, min(8, (cores or os.cpu_count() or 1) // 2))
+
+
 def parse(value, where=KEY):
     """The cap as an int from 1 to MAX_SLOTS, or None for no cap; ValueError for anything else."""
     if value is None:

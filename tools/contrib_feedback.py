@@ -250,7 +250,7 @@ def parse_sticky(body):
     if status:
         rest = rest[:status.start()] + rest[status.end():]
     batch = bool(BATCH_REQUEST.search(rest))
-    text = pr_claims.ACTIVITY.sub('', BATCH_REQUEST.sub('', rest))
+    text = pr_claims.STEP.sub('', pr_claims.ACTIVITY.sub('', BATCH_REQUEST.sub('', rest)))
     text = text.removesuffix(pr_claims.LAPSED_COMMENT).strip()
     needs = []
     for line in text.splitlines():

@@ -1,0 +1,76 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template
+// SPDX-License-Identifier: CC0-1.0
+// OwningPointer1382db0, ptr, release, HooksAreSet1382db0, HookAllocator1382db0, destroy, deallocate, rebind, Object1382db0: GUESS(low) STANDIN; what the elements point to is unknown
+#pragma once
+
+#include <cstddef>
+#include <memory>
+#include <vector>
+
+#include "Allocator3356368.h"
+
+struct Object1382db0;
+
+// A pointer and the function that frees what it points to.
+class OwningPointer1382db0
+{
+public:
+    OwningPointer1382db0(OwningPointer1382db0&& a_other) :
+        ptr(a_other.ptr),
+        release(a_other.release)
+    {
+        a_other.ptr = nullptr;
+        a_other.release = nullptr;
+    }
+
+    ~OwningPointer1382db0()
+    {
+        if (release) {
+            release(ptr);
+        }
+        ptr = nullptr;
+    }
+
+    Object1382db0* ptr;        // 00
+    void (*release)(void*);  // 08
+};
+static_assert(sizeof(OwningPointer1382db0) == 0x10, "OwningPointer1382db0 size");
+
+// Tells whether the program has set both global hooks.
+inline bool HooksAreSet1382db0()
+{
+    return g_allocator3356368.acquire && g_allocator3356368.release;
+}
+
+// A standard allocator that gives memory back through the global hooks.
+template <class T>
+class HookAllocator1382db0 : public std::allocator<T>
+{
+public:
+    template <class U>
+    struct rebind
+    {
+        using other = HookAllocator1382db0<U>;
+    };
+
+    // Destroys an element in place unless the pointer is null.
+    template <class U>
+    void destroy(U* a_object)
+    {
+        if (a_object) {
+            a_object->~U();
+        }
+    }
+
+    // Gives a block back when both hooks are set.
+    void deallocate(T* a_block, std::size_t)
+    {
+        if (HooksAreSet1382db0()) {
+            g_allocator3356368.release(a_block);
+        }
+    }
+};
+
+using OwningPointers1382db0 = std::vector<OwningPointer1382db0, HookAllocator1382db0<OwningPointer1382db0>>;
+static_assert(sizeof(OwningPointers1382db0) == 0x18, "OwningPointers1382db0 size");

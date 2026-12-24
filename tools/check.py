@@ -35,6 +35,7 @@ import symbol_map as symbol_maps
 import sparse_checkouts as sparse
 import compare_internal
 from static_helper_name import STATIC_HELPER
+import compare_lambda
 import compare_runtime
 import compare_signed
 import check_include_resolve
@@ -317,9 +318,10 @@ def check_match(fn, target, root=None):
     identity = first.get('comparator') if isinstance(first, dict) else None
     version = identity.get('version') if isinstance(identity, dict) else None
     signed = not internal and version == compare_signed.COMPARATOR_VERSION
-    runtime = signed or (not internal and version == compare_runtime.COMPARATOR_VERSION)
-    engine = (compare_internal if internal else compare_signed if signed else compare_runtime if runtime
-              else legacy_comparator)
+    lambdas = not internal and version == compare_lambda.COMPARATOR_VERSION
+    runtime = signed or lambdas or (not internal and version == compare_runtime.COMPARATOR_VERSION)
+    engine = (compare_internal if internal else compare_signed if signed else compare_lambda if lambdas
+              else compare_runtime if runtime else legacy_comparator)
     require(not internal or map_ref.get('sha256') == map_state.current_sha,
             'Match record: internal prototype requires the exact current symbol map')
     identities, runtime_actions = set(), set()
@@ -334,7 +336,8 @@ def check_match(fn, target, root=None):
         compared_on.add(run['compared_on'])
         report = run.get('report')
         require(isinstance(report, dict), 'Match record: run without a comparator report')
-        sanitized(without_code_section(report))
+        checked = without_code_section(report)
+        sanitized(compare_lambda.without_names(checked, compare_lambda.report_names(checked)) if lambdas else checked)
         require(report.get('report_schema') == engine.REPORT_SCHEMA and report.get('contract_version') == engine.CONTRACT_VERSION,
                 'Match record: report schema or contract version differs from this comparator')
         comparator = report.get('comparator') or {}
@@ -384,6 +387,9 @@ def check_match(fn, target, root=None):
             fields = cov.get(compare_signed.COVERAGE_KEY)
             require(integer(fields) and fields > 0,
                     'Match record: signed-addend report names no negative ADDR32NB addend')
+        if lambdas:
+            names = cov.get(compare_lambda.COVERAGE_KEY)
+            require(integer(names) and names > 0, 'Match record: lambda-names report counts no lambda name')
         if internal or runtime:
             runtime_actions.add(check_runtime_actions(report, symbol_map))
         require(cov.get('code_bytes_total') == fn['size']
@@ -572,12 +578,12 @@ def legacy_review_allowed(name, review):
     return (name, legacy_review_digest(review)) in _legacy_review_records()
 
 
-def naming_finding_problem(item):
+def naming_finding_problem(item, longest=MAX_NAMING_FINDING_LEN):
     """Why one naming finding may not be published, or None (docs/verification.md, Reviewer record)."""
     if not isinstance(item, str) or not item.strip():
         return 'a naming finding must be a non-empty string'
-    if len(item) > MAX_NAMING_FINDING_LEN:
-        return f'a naming finding is longer than {MAX_NAMING_FINDING_LEN} characters'
+    if len(item) > longest:
+        return f'a naming finding is longer than {longest} characters'
     if not all(' ' <= c <= '~' for c in item):
         return 'a naming finding must be one line of printable ASCII'
     for pattern, what in NAMING_FINDING_BANNED:
@@ -1036,7 +1042,7 @@ def check_index(root, data):
 
 
 def check_progress_svg(root):
-    """The README pictures must be what tools/build_progress_svg.py (its --check) renders from this tree."""
+    """The class overview's pictures (docs/class-overview.md) must be what tools/build_progress_svg.py (its --check) renders from this tree."""
     import build_progress_svg  # here, not at the top: it reads the same data files and is optional to load
     for name, render in (('docs/progress.svg', build_progress_svg.render),
                          ('docs/progress-map.svg', build_progress_svg.render_map)):

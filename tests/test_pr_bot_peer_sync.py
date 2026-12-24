@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -227,6 +228,19 @@ class PeerAdoptionAndPollTests(unittest.TestCase):
         newer.login = OUR_LOGIN
         self.assertEqual(self.poll_once(newer, self.pr_row(1)), [('warm', 1), ('attempt', 1)])
 
+    def test_a_newer_bot_leaves_a_fresh_answer_of_a_peer_alone(self):
+        for kind in ({'kind': 'settled', 'retry': '1'}, {'kind': 'rejected', 'reason': 'header'}):
+            for age, runs in ((60, []), (pr_bot.RECHECK_ANSWERED + 60, [('warm', 1), ('attempt', 1)])):
+                with self.subTest(kind=kind, age=age):
+                    at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - age))
+                    body = pr_bot.sticky_body(HEAD, 'merge main', meta=dict(head=HEAD, code=self.old, **kind))
+                    bot = self.make_bot(f"{kind['kind']}{age}", self.new,
+                                        [dict(id=1, node_id='n1', login=PEER_LOGIN, body=body, updated_at=at)])
+                    bot.login = OUR_LOGIN
+                    self.assertEqual(self.poll_once(bot, self.pr_row(1)), runs)
+                    if not runs:
+                        self.assertEqual(self.poll_once(bot, self.pr_row(1)), [])  # nor on the next look
+
     def test_non_retryable_tooling_and_conflict_stickies_skip_even_newer_bot_until_cleared(self):
         tooling = pr_bot.sticky_body(HEAD, pr_bot.TOOLING_COMMENT,
                                      meta=dict(head=HEAD, kind='tooling', retry='0', blocked='tooling', code=self.old))
@@ -244,6 +258,17 @@ class PeerAdoptionAndPollTests(unittest.TestCase):
         cbot2 = self.make_bot('c2', self.new, [dict(id=2, node_id='n2', login=PEER_LOGIN, body=conflict)])
         cbot2.login = OUR_LOGIN
         self.assertEqual(self.poll_once(cbot2, self.pr_row(1, mergeable='MERGEABLE')), [('warm', 1), ('attempt', 1)])
+
+    def test_an_adopted_status_replaces_the_text_this_bot_had_saved(self):
+        body = pr_bot.sticky_body(HEAD, 'review finding', meta=dict(head=HEAD, kind='settled', retry='0', code=self.new))
+        bot = self.make_bot(OUR_LOGIN, self.new, [dict(id=1, node_id='n', login=PEER_LOGIN, body=body)])
+        state = pr_bot.State(bot.work / 'state', 1, HEAD)
+        state.set('told', 'an old bot-side failure')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(bot.adopt_peer_sticky(self.pr_row(), state))
+        self.assertTrue(state.get('done'))
+        self.assertIsNone(state.get('told'))
+        self.assertIsNone(bot.saved_status(self.pr_row(), state))
 
     def test_host_failure_sticky_is_not_adopted_so_healthy_peer_host_can_verify(self):
         host_fail = pr_bot.sticky_body(HEAD, pr_bot.HOST_FAILURE_COMMENT,

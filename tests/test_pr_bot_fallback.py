@@ -1,4 +1,5 @@
 """The reviewer falls back from codex to the Claude CLI only for account or capacity failures."""
+import io
 import subprocess
 import sys
 import tempfile
@@ -36,9 +37,13 @@ class FallbackTests(unittest.TestCase):
         self.codex = (1, b'ERROR: out of credits\n', b'')
         self.claude = (0, b'', VERDICT.encode())
         self.bot.run = self.fake_run
+        self.slept = []
+        patcher = mock.patch.object(pr_bot.time, 'sleep', self.slept.append)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def fake_run(self, argv, **kw):
-        name = Path(str(argv[0])).name
+        name = Path(str(argv[0])).stem  # claude.EXE where the CLI is installed on Windows
         self.calls.append((name, [str(a) for a in argv], kw))
         if name == 'codex':
             code, err, text = self.codex
@@ -60,12 +65,14 @@ class FallbackTests(unittest.TestCase):
         state.once = lambda key, fn: state.data.setdefault(key, fn())
         text = self.bot.reviewed(state, 'review_text', lambda: self.bot.run_model('prompt', self.out))
         self.assertEqual(self.names(), ['codex', 'claude'])
-        self.assertEqual(state.data['reviewer'], 'claude-sonnet-5-5')
+        self.assertEqual(state.data['reviewer'], 'claude-sonnet-5-6')
         claude = self.calls[1]
         self.assertEqual(claude[2]['input'], b'prompt')
         self.assertEqual(claude[2]['cwd'], self.dir)
         self.assertEqual(claude[1][claude[1].index('--tools') + 1], 'Read,Grep,Glob')
-        self.assertIn('claude-sonnet-5-5', claude[1])
+        self.assertLessEqual({'--strict-mcp-config', '--disable-slash-commands'}, set(claude[1]))  # no operator extras
+        self.assertNotIn('--mcp-config', claude[1])
+        self.assertIn('claude-sonnet-5-6', claude[1])
 
     def test_a_review_cached_by_an_earlier_process_is_reused_on_a_fresh_thread(self):
         state = FakeState()
@@ -194,6 +201,44 @@ class FallbackTests(unittest.TestCase):
             self.bot.run_model('p', self.out)
         self.assertEqual(self.bot.claude_paused_until[0], 0)
 
+    def claude_answers(self, *answers):
+        """Give the Claude calls these results in turn."""
+        left, plain = list(answers), self.fake_run
+
+        def run(argv, **kw):
+            if Path(str(argv[0])).stem != 'codex':
+                self.claude = left.pop(0)
+            return plain(argv, **kw)
+        self.bot.run = run
+
+    def test_a_busy_claude_server_is_asked_once_more_and_logged_in_its_own_words(self):
+        self.claude_answers((1, b'API Error: 529 Overloaded', b''), (0, b'', VERDICT.encode()))
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+        self.assertEqual(self.names(), ['codex', 'claude', 'claude'])
+        self.assertEqual(self.slept, [pr_bot.CLAUDE_RETRY_WAIT])
+        self.assertEqual(self.bot.claude_paused_until[0], 0)
+        self.assertIn('API Error: 529 Overloaded; one retry in', log.getvalue())
+
+    def test_a_server_error_without_the_word_overloaded_is_asked_once_more_and_then_stops(self):
+        for said in (b'API Error: 503 Service Unavailable', b'API Error: 529 Site is busy'):
+            with self.subTest(said=said):
+                self.calls.clear()
+                self.claude_answers((1, said, b''), (0, b'', VERDICT.encode()))
+                self.assertEqual(self.bot.run_claude('p', self.out)[0], VERDICT)
+                self.claude_answers((1, said, b''), (1, said, b''))
+                with self.assertRaisesRegex(pr_bot.Stop, 'claude failed'):
+                    self.bot.run_claude('p', self.out)
+                self.assertEqual(self.names(), ['claude'] * 4)
+                self.assertEqual(self.bot.claude_paused_until[0], 0)
+
+    def test_a_claude_retry_is_skipped_when_another_slot_paused_the_reviewer(self):
+        self.claude_answers((1, b'429 Too Many Requests', b''))
+        with mock.patch.object(pr_bot.time, 'sleep', lambda _s: self.bot.claude_paused_until.__setitem__(0, 9e9)):
+            with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer paused'):
+                self.bot.run_model('p', self.out)
+        self.assertEqual(self.names(), ['codex', 'claude'])
+
     def test_claude_provider_failures_pause_every_slot_until_expiry(self):
         for failure in ((1, b'', b"You've hit your limit"),
                         (1, b'not logged in', b''),
@@ -214,6 +259,7 @@ class FallbackTests(unittest.TestCase):
                 self.claude = (0, b'', VERDICT.encode())
                 self.assertEqual(other.run_model('p', self.out), VERDICT)
                 self.assertEqual(self.names(), ['codex', 'claude', 'codex', 'claude'])
+                self.assertEqual(self.slept, [])  # a used-up limit is not asked again
 
 
 if __name__ == '__main__':
