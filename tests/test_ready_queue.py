@@ -52,17 +52,18 @@ class Ranking(unittest.TestCase):
         entries, _, _ = ready_queue.rank(rows, matched=set())
         self.assertEqual([e['rva'] for e in entries], [1])
 
-    def test_runtime_callees_are_bound_and_never_queued(self):
+    def test_runtime_callees_are_bound_and_still_queued_themselves(self):
         rows = [row(1, 8, callees=[60]), row(2, 8, tail=[60, 61]), row(60, 8), row(61, 8)]
         entries, _, counts = ready_queue.rank(rows, matched=set(), runtime=frozenset({60}))
-        self.assertEqual({e['rva'] for e in entries}, {1, 61})
-        self.assertEqual(counts['unmatched_ordinary'], 3)
+        self.assertEqual({e['rva'] for e in entries}, {1, 60, 61})
+        self.assertEqual(counts['unmatched_ordinary'], 4)
         by = {e['rva']: e for e in entries}
+        self.assertEqual((by[60]['blocks'], by[60]['unlocks']), (0, 0))
         self.assertEqual((by[61]['blocks'], by[61]['unlocks']), (1, 1))
 
     def test_build_uses_the_runtime_list_of_its_own_build_only(self):
         rows = [row(1, 8, callees=[0x15a7930]), row(0x15a7930, 23)]
-        for build, ready in (('sse-steam-1-7-104', ['0x1']), ('other', ['0x15a7930'])):
+        for build, ready in (('sse-steam-1-7-104', ['0x1', '0x15a7930']), ('other', ['0x15a7930'])):
             doc = ready_queue.build(rows, {'target_build_id': build, 'functions': []})
             self.assertEqual([e['rva'] for e in doc['entries']], ready)
 

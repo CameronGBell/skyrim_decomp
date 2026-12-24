@@ -13,6 +13,7 @@ STICKY = '<!-- pr-bot -->'
 STICKY_MARKER = re.compile(r'\A\s*<!-- pr-bot(?: sha=([0-9a-f]{7,40}))? -->')
 LAPSED_COMMENT = 'Claim lapsed after 24 hours without activity, per the PR claims policy.'
 ACTIVITY = re.compile(r'\n<!-- pr-claim activity=[0-9]+ -->')
+STEP = re.compile(r'\n\n<!-- pr-step -->[^\n]*')  # what the bot is doing right now; gone once it has a result
 
 
 def login(user):

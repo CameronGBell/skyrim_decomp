@@ -1,4 +1,6 @@
 """A held head's author is told once per head, and the bot notices when that comment is missing or out of date."""
+import contextlib
+import io
 from pathlib import Path
 import subprocess
 import tempfile
@@ -210,6 +212,193 @@ class NoticeRepairTests(unittest.TestCase):
             self.bot.notice_repair(PR, self.state)
         self.assertEqual(self.bot.notice_audited, set())
         self.assertEqual(self.state.get('self_review_said'), 'x')
+
+
+class ReturnedHeadTests(unittest.TestCase):
+    """The author pushes another head, the bot writes about that one, and the author goes back to the earlier head."""
+    OTHER = 'd' * 40
+    LISTED = dict(PR, isDraft=False, baseRefName='main', mergeable='MERGEABLE', updatedAt='2026-12-20T00:00:00Z')
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.bot = ReviewBot(Path(tmp.name), [])
+        self.state = pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)
+        self.live_head = HEAD
+        real = self.bot.gh_json
+        self.bot.gh_json = lambda *a, **kw: ({'headRefOid': self.live_head, 'state': 'OPEN'}
+                                             if a[:2] == ('pr', 'view') else real(*a, **kw))
+
+    def finish(self, text='review finding: rename Foo'):
+        decision = dict(blocked=None, merge=False, verdicts={'16': 'fail:review'})
+        self.state.set('summary', dict(pr=7, head=HEAD, blocked=None, merge=False, verdicts={'0x10': 'fail:review'}))
+        meta = pr_bot.decision_meta(HEAD, decision, self.bot.code_sha)
+        self.bot.post_final_comment(self.state, 7, pr_bot.sticky_body(HEAD, text, meta=meta), True)
+        self.state.set('done', True)
+        self.state.set('done_code', self.bot.code_sha)
+
+    def reject(self, text='wrong header'):
+        self.bot.tell_rejection(PR, text, reason='header')
+        self.state = pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)  # it saved through its own
+        self.state.set('rejected', dict(reason='header', code=self.bot.code_sha))
+
+    def push_other(self):
+        """The bot takes the other head: its claim note replaces the status of this one."""
+        self.live_head = self.OTHER
+        self.bot.forget_other_heads([dict(PR, headRefOid=self.OTHER)])
+        self.bot.note_claim_activity(7)
+        self.assertNotIn(SHORT, self.live().split('earlier version')[0])
+
+    def go_back(self):
+        self.live_head = HEAD
+        self.bot.forget_other_heads([PR])
+
+    def live(self):
+        return self.bot.bot_comments(7)[-1]['body']
+
+    def returned(self, text):
+        self.assertFalse(self.bot.notice_repair(PR, self.state))
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))  # read once
+        before = self.live()
+        self.push_other()
+        self.go_back()
+        saved = dict(self.state.data)
+        self.assertTrue(self.bot.notice_repair(PR, self.state))
+        self.assertEqual(pr_bot.visible_sticky(self.live()), pr_bot.visible_sticky(before))
+        self.assertIn(text, before)
+        self.assertEqual(pr_bot.parse_bot_state(self.live()), pr_bot.parse_bot_state(before))
+        self.assertEqual(self.state.data, saved)  # still settled: no second review or compare
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))
+
+    def test_a_rejected_head_gets_its_status_back_and_runs_nothing(self):
+        self.reject()
+        self.returned('wrong header')
+
+    def test_a_finished_head_gets_its_status_back_and_runs_nothing(self):
+        self.finish()
+        self.returned('review finding: rename Foo')
+
+    def test_the_author_gets_a_new_24_hours(self):
+        self.reject()
+        # The clock that ran before the other push is long over.
+        self.state.set('waiting', dict(since=0.0, text='wrong header', meta={}, seen=0.0, notice_clock=True))
+        self.push_other()
+        self.go_back()
+        self.bot.notice_repair(PR, self.state)
+        self.assertIsNone(self.state.get('waiting'))
+        now = 10 * pr_bot.FIX_DEADLINE
+
+        def sweep(at):
+            return pr_bot.close_overdue_prs(self.bot, [self.LISTED], self.bot.work / 'state', set(), None, None, now=at)
+        self.assertEqual(sweep(now), [])
+        state = pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)
+        self.assertEqual(state.get('waiting')['since'], now)
+        self.assertEqual(sweep(now + 60), [])
+
+    def test_a_bot_error_is_said_again(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            for _ in range(pr_bot.BREAKER_THRESHOLD):
+                self.bot.count_error(PR, self.state, RuntimeError('x'))
+        self.returned(pr_bot.BOT_ERROR_COMMENT)
+
+    def test_a_head_blocked_before_its_text_was_saved_is_left_alone(self):
+        self.state.set('blocked', 'bot-error')
+        self.state.set('bot_error', dict(signature='x', count=3, code=self.bot.code_sha))
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))
+
+    def test_another_bots_comment_about_the_other_head_counts_too(self):
+        self.finish()
+        self.assertFalse(self.bot.notice_repair(PR, self.state))
+        self.bot.maintainers = MAINTAINERS
+        self.bot.forget_other_heads([dict(PR, headRefOid=self.OTHER)])
+        peer = next(m for m in MAINTAINERS if m != self.bot.login)
+        self.bot.comments[:] = [dict(id=9, login=peer, body=pr_bot.sticky_body(self.OTHER, 'its status'))]
+        self.go_back()
+        self.assertTrue(self.bot.notice_repair(PR, self.state))
+        self.assertIn('review finding: rename Foo', self.live())
+
+    def test_nothing_is_written_when_the_listing_was_old(self):
+        self.reject()
+        self.push_other()
+        note = self.live()
+        self.state.set('waiting', dict(since=1.0))
+        self.bot.forget_other_heads([PR])  # the listing still names this head; GitHub has the other one
+        self.assertFalse(self.bot.notice_repair(PR, self.state))
+        self.assertEqual(self.live(), note)
+        self.assertEqual(self.state.get('waiting'), dict(since=1.0))
+
+    def test_nothing_is_written_when_github_does_not_say_which_head_is_live(self):
+        self.reject()
+        self.push_other()
+        note = self.live()
+        self.bot.forget_other_heads([PR])
+        self.bot.gh_json = mock.Mock(side_effect=pr_bot.GhFailure('HTTP 502', 'server'))
+        with self.assertRaises(pr_bot.GhFailure):
+            self.bot.notice_repair(PR, self.state)
+        self.assertEqual(self.live(), note)
+
+    def test_a_bot_side_failure_that_a_deploy_will_run_again_is_not_said_again(self):
+        self.finish('a host failed')
+        self.state.set('summary', dict(pr=7, head=HEAD, blocked=None, merge=False, verdicts={'0x10': 'fail:host2'}))
+        self.push_other()
+        self.go_back()
+        note = self.live()
+        with mock.patch.object(self.bot, 'code_is_newer', return_value=True):
+            self.assertIsNone(self.bot.notice_repair(PR, self.state))
+        self.assertEqual(self.live(), note)
+        self.assertTrue(self.bot.notice_repair(PR, self.state))  # the same revision will not run it again
+
+    def test_a_returned_conflict_gets_a_new_24_hours_too(self):
+        for key, value in dict(summary=dict(pr=7, head=HEAD, blocked='conflict', merge=False, verdicts={}), done=True,
+                               commented=True, conflict_logic=pr_bot.CONFLICT_LOGIC,
+                               waiting=dict(since=0.0)).items():
+            self.state.set(key, value)
+        self.bot.say(7, pr_bot.sticky_body(self.OTHER, 'text'))
+        self.assertTrue(self.bot.notice_repair(PR, self.state))
+        self.assertIsNone(self.state.get('waiting'))
+
+    def test_a_retry_forgets_the_saved_text(self):
+        self.assertLessEqual({'told', 'blocked_told'}, set(pr_bot.RETRY_DROPS))
+
+    def test_a_hold_already_read_this_run_is_read_again_after_another_head(self):
+        self.bot.process(PR)
+        state = pr_bot.State(self.bot.work / 'state', PR['number'], HEAD)
+        self.assertFalse(self.bot.notice_repair(PR, state))
+        self.push_other()
+        self.go_back()
+        self.assertTrue(self.bot.notice_repair(PR, state))
+        self.assertIsNone(state.get('self_review_said'))
+
+    def test_a_merged_head_and_one_still_in_work_are_not_read(self):
+        self.bot.bot_comments = mock.Mock(side_effect=AssertionError('read'))
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))
+        self.state.set('told', 'x')
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))
+        for key in ('done', 'commented', 'merged'):
+            self.state.set(key, True)
+        self.assertIsNone(self.bot.notice_repair(PR, self.state))
+
+    def test_a_restore_that_fails_waits_and_is_tried_again(self):
+        self.reject()
+        self.push_other()
+        self.go_back()
+        note = self.live()
+        for exc in (pr_bot.pr_claims.ClaimError('taken'), pr_bot.GhFailure('HTTP 422', 'client'), pr_bot.Stop('x'),
+                    pr_bot.GhFailure('HTTP 502', 'server')):
+            transient = pr_bot.is_transient_gh_failure(exc)
+            with self.subTest(exc=exc), mock.patch.object(self.bot, 'claim_pr', side_effect=exc) as claim, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.bot.notice_retry.clear()
+                with self.assertRaises(pr_bot.GhFailure) if transient else contextlib.nullcontext():
+                    self.assertFalse(self.bot.notice_repair(PR, self.state))
+                self.assertIsNone(self.bot.notice_repair(PR, self.state))  # not on the next tick, and no read
+                self.assertEqual(claim.call_count, 1)
+        self.assertEqual(self.live(), note)
+        later = pr_bot.time.time() + pr_bot.NOTICE_RETRY + 1
+        with mock.patch.object(pr_bot.time, 'time', return_value=later):
+            self.assertTrue(self.bot.notice_repair(PR, self.state))
+        self.assertIn('wrong header', self.live())
+        self.assertEqual(self.bot.notice_retry, {})
 
 
 class ConflictTextTests(unittest.TestCase):

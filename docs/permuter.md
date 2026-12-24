@@ -28,6 +28,20 @@ exactly one definition there. `--source-root DIR` reads `reconstruction/` from a
 instead of the checkout, so a near-miss draft never has to be in the working tree. The run uses
 the runner host that `attempt` uses (`attempt` in `.local/verifier/runners.json`, or
 `SR_RUNNERS_CONFIG`; there is no other backend, and the run stops if none is configured).
+On a contributor's own machine one local host is enough. Save this as `.local/verifier/runners.json`
+(Windows with the compiler from `./sr setup`; on macOS or Linux see the `mac` host in
+`tools/verifier/runners.example.json`) and check it with `python3 tools/verifier/runners.py check-config`:
+
+```json
+{"runners_schema": 1, "attempt": "here", "hosts": {"here": {
+  "backend": "local", "host_id": "local-native", "machine": "my-windows", "loader": "native",
+  "msvc": ".local/contrib/msvc", "work": ".local/verifier/hosts/here/work", "max_parallel": 4}}}
+```
+
+It also needs `.local/verifier/config.json` with `{"image": "<your SkyrimSE.exe>", "objdump": "<llvm-objdump>"}`.
+Write Windows paths in both files with forward slashes. Tasks made by `./sr start` are in
+`.local/contrib/tasks/<task-id>`, and on Windows the command starts with `py -3`.
+
 **Scoring** runs on the host when its runners entry has `"objdump": "<path to llvm-objdump>"` (a path
 without spaces; the host's own image is used): the host compiles and scores in `--jobs` processes and
 returns rows only, so the calling machine only mutates, lints and orchestrates. Without that key the

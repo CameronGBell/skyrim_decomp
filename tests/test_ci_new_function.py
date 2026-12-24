@@ -122,6 +122,34 @@ class HeaderClaims(Fixture):
         self.assertEqual(head_call.args[2], refs)
         self.assertEqual(base_call.args[2], [dict(refs[0], recipe=ci.DEFAULT_RECIPE)])
 
+    def test_only_the_bindings_of_the_requested_units_are_kept(self):
+        other = UNIT.replace('Fixture', 'Other')
+
+        def add(rva, unit, **report):
+            self.write(f'reports/b/0x{rva:x}.json', json.dumps(dict(
+                source=dict(compiled=unit), recipe=dict(path=RECIPE),
+                runs=[dict(report=dict(dict(contract_version=2, function=dict(symbol=f's{rva:x}')), **report))]), indent=2))
+            return dict(rva=rva, report=f'reports/b/0x{rva:x}.json')
+        rows = [add(0x30000, UNIT), add(0x1010, other), add(0x1020, UNIT), add(0x1030, UNIT, contract_version=3),
+                dict(rva=0x1040), dict(rva=0x1050, report='reports/b/0x1050.json')]
+        self.write('data/progress.json', json.dumps(dict(functions=rows)))
+        entry = lambda rva: dict(rva=rva, symbol=f's{rva:x}', recipe=RECIPE)
+        mine = {UNIT: [entry(0x30000), entry(0x1020)]}  # inventory order, whatever order the records are read in
+        self.assertEqual(ci.bindings(self.root), {**mine, other: [entry(0x1010)]})
+        self.assertEqual(ci.bindings(self.root, {UNIT}), mine)
+        self.assertEqual(ci.bindings(self.root, set()), {})
+
+    def test_bindings_are_asked_for_only_the_affected_units_and_not_at_all_without_changes(self):
+        asked = []
+
+        def known(units):
+            asked.append(units)
+            return {UNIT: [dict(rva=0x1010, symbol='Known', recipe=RECIPE)]}
+        self.assertEqual(ci.requests(self.root, [HEADER], known)[0]['symbol'], 'Known')
+        self.assertEqual(asked, [{UNIT}])
+        self.assertEqual(ci.requests(self.root, [], known), [])
+        self.assertEqual(len(asked), 1)
+
     def test_an_accepted_binding_wins_over_a_claim_and_other_claims_are_added(self):
         self.write(HEADER, '// 0x1010 f\n// 0x1020 g\nint f();\n')
         known = {UNIT: [dict(rva=0x1010, symbol='Known', recipe=RECIPE)]}

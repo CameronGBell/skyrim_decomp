@@ -94,7 +94,7 @@ RULES = (
     (r'(?:Script|SkyrimVMInterface|BSVMLoadTask)', 'bsscript'),
     (r'(?:BSScaleformTranslator|BSUIScaleformData|IUIMessageData)', 'bsscaleform'),
     # Havok
-    (r'(?:Bhk|bhk|Hkp|hk[A-Z]|CollisionFilter|ConstraintCollisionFilterListener|PhantomOverlapListener|BSIRagdollDriver)', 'bshavok'),
+    (r'(?:Bhk|bhk|Hkp|hk[a-z]{0,2}[A-Z]|CollisionFilter|ConstraintCollisionFilterListener|PhantomOverlapListener|BSIRagdollDriver)', 'bshavok'),
     # audio
     (r'(?:BSAudio|BSXAudio2|BSSoundHandle|BSNullImplGameSound|BSISound|BSIISound|BSIMusic|BSSound)', 'bsaudio'),
     (r'(?:BGSSound|BGSStandardSoundDef|BGSMusic|BGSReverb|BGSAcousticSpace|TESSound|DynamicAttenuation|BGSFootstep|'

@@ -197,8 +197,9 @@ class RunnerConfig(unittest.TestCase):
 
     def test_toolchains_are_validated_and_resolved_like_the_other_paths(self):
         host = runners.validate(self.config(toolchains={'19.00.23918': '/m/second'}), root='/m')['hosts']['mac']
-        self.assertEqual(host['toolchains'], {'19.00.23918': '/m/second'})
-        self.assertEqual(runners.toolchain_args(host), ['--toolchain', '19.00.23918=/m/second'])
+        second = str(Path('/m/second'))  # a local host's paths are native: backslashes on Windows
+        self.assertEqual(host['toolchains'], {'19.00.23918': second})
+        self.assertEqual(runners.toolchain_args(host), ['--toolchain', f'19.00.23918={second}'])
         self.assertTrue(runners.supports(host, '19.00.23918'))
         self.assertTrue(runners.supports(host, toolsets.DEFAULT))
         self.assertFalse(runners.supports(host, '19.00.24247'))

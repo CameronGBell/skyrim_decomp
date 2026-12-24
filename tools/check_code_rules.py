@@ -866,7 +866,7 @@ def locate(arg, root, cwd=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('files', nargs='*', help='repository-relative files to report on (default: totals only)')
-    parser.add_argument('--verbose', action='store_true', help='show every finding')
+    parser.add_argument('--verbose', action='store_true', help='show every finding, not only the first')
     parser.add_argument('--list', action='store_true', help='print one line per finding in the named files')
     parser.add_argument('--level', choices=('all', 'match'), default='all',
                         help='which finding tiers to print for named files (default: all)')
@@ -927,7 +927,7 @@ def main(argv=None):
                 where = f' in {function.name}' if function is not None else ''
                 finding_lines.append(f"{name}:{line}: {rule} {code} [{'match' if matching else 'advisory'}]{where}: {message}")
     if named and (args.list or args.strict or (not args.json_path and not os.environ.get('CI'))):
-        if args.verbose or os.environ.get('CI'):
+        if args.verbose or args.list or os.environ.get('CI'):
             for finding in finding_lines:
                 print(finding)
         else:

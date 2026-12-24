@@ -187,7 +187,7 @@ functions; `unreferenced` rows remain claimable on demand.
 `plan` reads the latest `survey --named` output (no Ghidra run) and keeps a function when its v1
 verdict is `supported` (or `caution` only for a padded leaf without `.pdata`), CommonLibSSE-NG names
 it, its owning class's NG body declares the method (a check on the enclosing-name heuristic), it is
-not middleware (`GFx*`, `hk*`, Scaleform, SKSE) or a free function, it is at most
+not a free function or in a namespace the executable does not hold (SKSE, REL, Bink), it is at most
 `--max-function-bytes` and not yet in the inventory. Classes with at least `--min-functions` such
 functions and an area (prefix rule, an existing unit, or `--area` for rule 1) are candidates; a class
 with an existing unit only when it is the `--extend` class, whose accepted functions become

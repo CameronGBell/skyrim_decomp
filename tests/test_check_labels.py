@@ -320,6 +320,37 @@ public:
         findings = self.run_sibling(header.replace('91e1b6e8', 'abcdef12'), cite.replace('91e1b6e8', 'abcdef12'))
         self.assertTrue(any('moved.cpp' in f or 'checkout of' in f for f in findings), findings)
 
+    def test_a_guess_label_does_not_skip_the_evidence_check(self):
+        c = self.root / 'reconstruction/area/Gadget.cpp'
+        c.write_text('// Labels: v2\n// RVA 0x5000, 12 bytes (Run).\n// Evidence: findings/gone.md.\n'
+                     '// Zork::blah: GUESS\nint Run() { return 1; }\n')
+        findings = check_labels.check([c], self.checkouts, root=self.root, siblings={})
+        self.assertTrue(any('findings/gone.md' in f for f in findings), findings)
+
+    def test_build_list_split_over_a_folder_is_read(self):
+        siblings, _rev = self.sibling()
+        fnv = Path(siblings['momusdigital/fnv_decomp'])
+        (fnv / 'build/units').mkdir()
+        (fnv / 'build/units/000.json').write_text(json.dumps({'units': [{'source': 'src/core/widget.cpp',
+            'functions': [{'symbol': '?Polish@Widget@f4m_140001000@@QEAAXXZ', 'address': '0x140001000', 'size': 9}]}]}))
+        label = 'SIBLING(momusdigital/fnv_decomp@REV, no-licence)'
+        self.assertEqual(self.run_sibling(f'// Widget::Polish Widget::Rebuild: {label}\n'), [])
+
+    def test_a_name_declared_only_in_a_cited_source_file_is_accepted(self):
+        siblings, _rev = self.sibling()
+        fnv = Path(siblings['momusdigital/fnv_decomp'])
+        (fnv / 'src/core/local.cpp').write_text('namespace f4m_140001000 {\nstruct Gauge { int level; };\n}\n')
+        header = '// Gauge::level: SIBLING(momusdigital/fnv_decomp@REV, no-licence)\n'
+        cite = '// Sibling source: momusdigital/fnv_decomp@REV src/core/{}:1\nint x;\n'
+        self.assertEqual(self.run_sibling(header, cite.format('local.cpp')), [])
+        # A GUESS label earlier in the file must not lose track of which unit is being checked.
+        self.assertEqual(self.run_sibling('// Zork::blah: GUESS\n' + header, cite.format('local.cpp')), [])
+        # Citing another file, or giving a name the cited file lacks, is still reported.
+        findings = self.run_sibling(header, cite.format('widget.cpp'))
+        self.assertTrue(any('Gauge::level is labelled SIBLING' in f for f in findings), findings)
+        findings = self.run_sibling(header.replace('level', 'depth'), cite.format('local.cpp'))
+        self.assertTrue(any('Gauge::depth is labelled SIBLING' in f for f in findings), findings)
+
     def test_missing_sibling_clone_is_reported(self):
         h = self.root / 'reconstruction/area/Widget.h'
         h.write_text('// Labels: v2\n// Widget::Tick: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)\n')
@@ -409,7 +440,8 @@ class ConfirmNoteTests(unittest.TestCase):
 
     def test_source_state_uses_the_tasks_comparator_engine(self):
         for functions, expected in (([{'rva': 16}], (self.confirm.check.compare_runtime,
-                                                     self.confirm.check.compare_signed)),
+                                                     self.confirm.check.compare_signed,
+                                                     self.confirm.check.compare_lambda)),
                                     ([{'rva': 16, 'internal_selector': {}}],
                                      (self.confirm.check.compare_internal,))):
             task = {'functions': functions, 'recipe': 'recipe.json', 'symbols_repo': 'map.json'}

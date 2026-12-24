@@ -137,7 +137,8 @@ class DecompilerTests(unittest.TestCase):
         self.assertIn('Command Line Tools', raised.exception.next_action)
 
     def test_missing_executable_prevents_download(self):
-        with patch.object(d, 'install') as install:
+        # A developer's machine may hold a real copy that the search would find.
+        with patch.object(d, 'install') as install, patch.object(contrib, 'exe_candidates', return_value=[]):
             with self.assertRaises(contrib.Stop) as raised:
                 d.setup(self.ctx)
             self.assertEqual(raised.exception.code, contrib.MISSING)
@@ -214,6 +215,22 @@ class DecompilerTests(unittest.TestCase):
         lines = [line for line in self.ctx.log if 'decompiler:' in line]
         self.assertEqual(len(lines), 1)
         self.assertIn('setup later', lines[0])
+        self.assertIn('closing other programs', lines[0])
+
+    def test_setup_accepts_yes_on_either_side(self):
+        for argv, expected in ((['setup', '--yes'], True), (['--yes', 'setup'], True), (['setup'], False)):
+            with self.subTest(argv=argv):
+                self.assertIs(contrib.parser().parse_args(argv).yes, expected)
+
+    def test_skipped_decompiler_says_matching_works_without_it(self):
+        for objdump, expected in (('/synthetic/llvm-objdump', '(listing.txt)'), (None, 'install LLVM')):
+            with self.subTest(objdump=objdump), patch.object(contrib, 'find_objdump', return_value=objdump), \
+                    patch.object(d, 'recommended_setup', return_value={'state': 'skipped', 'reason': 'synthetic'}):
+                _, data, _ = self.ordinary_setup()
+            detail = next(s['detail'] for s in data['steps'] if s['step'] == 'decompiler')
+            self.assertIn('you can match without it', detail)
+            self.assertIn(expected, detail)
+            self.assertIn('compare', detail)
 
     def test_low_disk_unknown_ram_and_launch_failure_are_nonblocking(self):
         with patch.object(d, 'identity', return_value=('synthetic.exe', self.project)), \

@@ -36,6 +36,8 @@ PRIVATE_ROOT = REPO / '.local'
 DEFAULT_DIAGNOSTICS = PRIVATE_ROOT / 'verifier' / 'diagnostics'
 TASK_SCHEMA = 1
 HEX_RUN = re.compile(r'[0-9a-fA-F]{16,}')
+LAMBDA_ENGINE = '0.6.3-lambda-names'
+LAMBDA_NAME = re.compile(r'<lambda_[0-9a-f]{32}>')
 HASH_KEYS = {'image_sha256', 'expected_image_sha256', 'object_sha256', 'code_section_sha256', 'recipe_sha256',
              'compiler_binary_sha256', 'source_sha256', 'source_revision',
              'symbol_map_sha256'}
@@ -130,6 +132,15 @@ def mask(text):
     return HEX_RUN.sub('<hex>', text)
 
 
+def shown_detail(report):
+    """The detail of a checked report for display, masked; a lambda name stays readable where the engine allowed it."""
+    text = str(report.get('detail'))
+    if (report.get('comparator') or {}).get('version') != LAMBDA_ENGINE:
+        return mask(text)
+    names = LAMBDA_NAME.findall(text) + ['']
+    return ''.join(mask(part) + name for part, name in zip(LAMBDA_NAME.split(text), names))
+
+
 def check_report(report):
     """Refuse to summarize anything that is not a well-formed, sanitized, non-accepting report."""
     if not isinstance(report, dict) or report.get('acceptance') != 'not-evaluated':
@@ -138,6 +149,12 @@ def check_report(report):
         raise ValueError('report result is neither pass nor fail')
     if (report['result'] == 'pass') != (report.get('reason') == 'all-checks-passed'):
         raise ValueError('report result and reason disagree')
+    scanned = report
+    if (report.get('comparator') or {}).get('version') == LAMBDA_ENGINE:
+        if str(COMPARE.parent) not in sys.path:
+            sys.path.insert(0, str(COMPARE.parent))
+        import compare_lambda
+        scanned = compare_lambda.without_names(report, compare_lambda.report_names(report))
 
     def walk(value, key=''):
         if isinstance(value, dict):
@@ -148,7 +165,7 @@ def check_report(report):
                 walk(v, key)
         elif isinstance(value, str) and key not in HASH_KEYS and HEX_RUN.search(value):
             raise ValueError(f'report field {key!r} holds a long hex run')
-    walk(report)
+    walk(scanned)
     return report
 
 
@@ -164,7 +181,7 @@ def summarize(report, report_path, diagnostics_path):
         f"verify_function: {report['result'].upper()}  reason={report['reason']}",
         f"  task        {report.get('task_id')}",
         f"  function    build={fn.get('build_id')} rva=0x{fn.get('rva', 0):x} size={fn.get('size')} symbol={fn.get('symbol')}",
-        f"  detail      {mask(str(report.get('detail')))}",
+        f"  detail      {shown_detail(report)}",
         f"  hint        {HINTS.get(report['reason'], 'see the comparator contract for this reason code')}",
         f"  coverage    total={cov.get('code_bytes_total')} exact={cov.get('code_bytes_exact')} "
         f"by_reference={cov.get('code_bytes_by_reference')} relocations={cov.get('relocations_by_type')}",
@@ -197,12 +214,12 @@ def content_gate(report, task, obj, image, symbols_blob):
 
 
 def ordinary_engine(task, obj):
-    """The script that compares an ordinary function (tools/compare_signed.py select)."""
+    """The script that compares an ordinary function (tools/compare_lambda.py select)."""
     if str(COMPARE.parent) not in sys.path:
         sys.path.insert(0, str(COMPARE.parent))
-    import compare_signed
+    import compare_lambda
     try:
-        engine = compare_signed.select(task, Path(obj).read_bytes())
+        engine = compare_lambda.select(task, Path(obj).read_bytes())
     except OSError:
         return COMPARE.with_name('compare_runtime.py')  # It reports the unreadable input.
     return COMPARE.with_name(Path(engine.__file__).name)
