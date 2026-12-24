@@ -77,10 +77,14 @@ void DeleteExample(Example* a_object)  // emission helper, not compared
 }
 ```
 
+For the vector deleting destructor (`??_E`), which the compiler emits where an array of the class is deleted, the
+statement is `delete[] a_objects;`.
+
 The self-review brief accepts it only when all four conditions hold; a missing one is a blocking finding:
 
-1. Its only statement is `delete` of its one parameter, a pointer to the class.
-2. The same unit compares the scalar deleting destructor of that same class.
+1. Its only statement is `delete` or `delete[]` of its one parameter, a pointer to the class.
+2. The same unit compares the deleting destructor of that same class that the statement emits: the scalar one (`??_G`)
+   for `delete`, the vector one (`??_E`) for `delete[]`.
 3. The class has no virtual destructor. With one, use the empty constructor shown first.
 4. It carries a comment that says it is an emission helper or is not compared, and it has no `// 0x` line.
 

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -548,6 +549,15 @@ class OriginFindingTests(unittest.TestCase):
                        '// Sibling source: momusdigital/fnv_decomp@deadbeef src/Game/Thing.cpp'):
             self.assertEqual(pr_bot.origin_findings([origin_hit()], {UNIT: header})[0], [(UNIT, 'invalid-label')])
 
+    def test_a_library_copy_outside_cc0_is_a_note_without_the_line_the_lint_refuses(self):
+        named, line = '// Resemblance: as check_origin accepts it', '// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3'
+        hit = origin_hit('momusdigital/f4_decomp', 'src/vs2010/a.c')
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: named}), ([], [UNIT]))
+        self.assertEqual(pr_bot.origin_findings([dict(hit, declared=False)], {UNIT: named})[0], [(UNIT, 'unlabelled')])
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: line})[0], [(UNIT, 'invalid-label')])
+        other = origin_hit('momusdigital/f4_decomp', 'src/f4global/a.cpp')  # any other folder still needs its line
+        self.assertEqual(pr_bot.origin_findings([other], {UNIT: named})[0], [(UNIT, 'invalid-label')])
+
     def test_a_declared_mit_community_body_is_a_note(self):
         hit = dict(origin_hit('CharmedBaryon/CommonLibSSE-NG', 'src/Thing.cpp'), licence='MIT')
         self.assertEqual(pr_bot.origin_findings([hit], {UNIT: '// Adapted bodies: Thing::Run'}), ([], [UNIT]))
@@ -738,9 +748,14 @@ class ProcessTests(unittest.TestCase):
         bot = pr_bot.Bot(self.work, work=self.work / 'w')
         report = bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
         self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        for text in ('{"result": "fail"}', '{}', '[]', '{cut'):
+            with self.subTest(text=text):
+                report.write_text(text)
+                self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
+                self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)
@@ -1219,6 +1234,123 @@ class CompanionDiscoveryTests(unittest.TestCase):
     def test_an_unrelated_unit_is_left_alone(self):
         self.accept(0x30, 'reconstruction/e/F.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}), {})
+
+    def test_packed_and_unreadable_records_and_the_inventory_order(self):
+        import record_store
+        for rva in (0x13, 0x11, 0x12):
+            self.accept(rva, 'reconstruction/a/B.cpp', digest='0' * 64)
+        record_store.pack_build(self.tree / 'reports/b')
+        self.assertFalse((self.tree / 'reports/b/0x11.json').exists())
+        self.write('reports/b/0x12.json', 'not json')  # a loose file wins over the packed copy
+        self.fns.append({'build_id': 'b', 'rva': 0x14, 'status': 'matched', 'report': 'reports/b/0x14.json'})
+        found = self.bot.accepted_sources(self.tree, {'functions': self.fns}, 'b', {0x10}, lambda source: True)
+        self.assertEqual([fn['rva'] for fn, _ in found], [0x13, 0x11])
+
+
+class LostPullRefTests(unittest.TestCase):
+    """GitHub lost the pull/N/head ref of an open PR; its commit can still be fetched by id."""
+
+    def test_main_and_the_head_are_fetched_without_the_ref(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp) / 'origin', Path(tmp) / 'clone'
+
+            def git(where, *args):
+                return subprocess.run(['git', '-C', str(where), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                                       *args], check=True, capture_output=True, text=True).stdout.strip()
+            origin.mkdir()
+            git(origin, 'init', '-q', '-b', 'main')
+            git(origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
+            git(origin, 'commit', '-qm', 'one', '--allow-empty')
+            subprocess.run(['git', 'clone', '-q', str(origin), str(clone)], check=True, capture_output=True)
+            heads = []
+            for name in ('a', 'b'):
+                git(origin, 'checkout', '-q', '--detach', 'main')
+                git(origin, 'commit', '-qm', name, '--allow-empty')
+                heads.append(git(origin, 'rev-parse', 'HEAD'))
+            git(origin, 'checkout', '-q', 'main')
+            git(origin, 'commit', '-qm', 'two', '--allow-empty')
+            bot = pr_bot.Bot(root=clone, work=Path(tmp) / 'w')
+            bot.fetch_pr(7, heads[0])
+            self.assertEqual(git(clone, 'rev-parse', 'origin/main'), git(origin, 'rev-parse', 'main'))
+            git(origin, 'update-ref', 'refs/pull/8/head', 'main')  # this one is there, but was pushed over
+            bot.fetch_missing_head(8, heads[1])
+            for head in heads:
+                self.assertEqual(git(clone, 'cat-file', '-t', head), 'commit')
+            with self.assertRaises(pr_bot.Stop):
+                bot.fetch_missing_head(9, 'e' * 40)
+
+
+class StepPostingTests(unittest.TestCase):
+    """Which attempts post their step on the PR."""
+
+    def posting(self, tried=None, claim=(5, None), **options):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(pr_bot.Progress, 'start_posting', autospec=True) as start:
+            bot = FakeBot(Path(tmp), **options)
+            bot.active_claim = claim
+            if tried is not None:
+                pr_bot.State(bot.work / 'state', 5, HEAD).set('first_tried', tried)
+            try:
+                bot.process(pr)
+            except pr_bot.WouldSpend:
+                pass
+            progress = start.call_args[0][0]
+            return progress.post is not None and progress.until > time.time()
+
+    def test_only_a_claimed_live_head_in_its_first_day_posts(self):
+        self.assertTrue(self.posting())
+        self.assertFalse(self.posting(claim=None))
+        self.assertFalse(self.posting(dry_run=True))
+        self.assertFalse(self.posting(tried=time.time() - pr_bot.STEP_POST_FOR - 1))
+
+    def test_a_line_left_by_a_killed_attempt_goes_even_when_the_first_clearing_fails(self):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = FakeBot(Path(tmp))
+            bot.active_claim = (5, None)
+            bot.mac_compare = mock.Mock(side_effect=pr_bot.Waiting('later'))  # each attempt ends at once
+            bot.comments = [dict(id=1, node_id='x', login=bot.login, body=pr_bot.STICKY + '\n\nPR claim active.')]
+            marker = pr_bot.Progress(bot.work / 'state', 5, HEAD).marker
+            marker.parent.mkdir(parents=True)
+            marker.touch()
+            bot.note_step(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
+            with mock.patch.object(bot, 'write_sticky', side_effect=pr_bot.GhFailure('gh failed', 'network')):
+                with self.assertRaises(pr_bot.Waiting):
+                    bot.process(pr)
+            self.assertIn('pr-step', bot.comments[0]['body'])
+            with self.assertRaises(pr_bot.Waiting):
+                bot.process(pr)
+            self.assertNotIn('pr-step', bot.comments[0]['body'])
+            self.assertFalse(marker.exists())
+
+    def test_a_lagging_comment_read_does_not_bring_the_old_text_back_after_the_result(self):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = FakeBot(Path(tmp))
+            bot.active_claim = (5, None)
+            marker = pr_bot.Progress(bot.work / 'state', 5, HEAD).marker
+
+            def compare(units, tag):
+                bot.progress_by_tag[tag].post(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
+                self.assertTrue(marker.exists())
+                return {0x10: 'pass', 0x20: 'pass'}
+            bot.mac_compare = compare
+            fresh, old = bot.bot_comments, []
+
+            def comments(number):
+                rows = fresh(number)
+                if rows and 'pr-step' in rows[-1]['body']:
+                    old[:] = [dict(row) for row in rows]
+                elif old and rows:
+                    return old
+                return rows
+            bot.bot_comments = comments
+            bot.process(pr)
+            self.assertTrue(old)
+            self.assertIn('Bot status for head', fresh(5)[-1]['body'])
+            self.assertNotIn('pr-step', fresh(5)[-1]['body'])
+            self.assertFalse(marker.exists())
 
 
 class RecordStaleTests(unittest.TestCase):
@@ -1773,6 +1905,32 @@ class Host1Tests(unittest.TestCase):
             self.host1()
         self.assertEqual(probed, [])
 
+    def test_a_hash_job_without_the_units_compiler_is_a_host_failure_that_names_it_not_a_failed_unit(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job['conclusion'] = 'failure'
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        self.bot.probe_hash_run = lambda *a, **k: False  # no fresh run to be had
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.host1()
+        self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')
+
+    def test_a_hash_job_without_the_compiler_is_run_again_once_per_bot_revision(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job.update(conclusion='failure', started_at='2000-01-01T00:00:00Z')
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        probed = []
+        self.bot.probe_hash_run = lambda number, head, force=False: probed.append(number) or True
+        kept = {}
+        state = mock.Mock(get=kept.get, set=kept.__setitem__)
+        with self.assertRaises(pr_bot.Waiting):
+            self.bot.host1(7, HEAD, [0x10], state)
+        kept.pop('rows_at')  # as if the fresh run had started and lacked the compiler too
+        with self.assertRaises(pr_bot.HostFailure):
+            self.bot.host1(7, HEAD, [0x10], state)
+        self.assertEqual(probed, [7])
+
     def test_check_runs_are_read_from_every_page(self):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
         self.bot.gh_json = lambda *a: pages
@@ -1813,6 +1971,7 @@ class NewFunctionRecordTests(unittest.TestCase):
             {'rva': 0x10, 'status': 'mapped'}, {'rva': 0x20, 'status': 'matched'}]}))
         self.calls, self.bind_code, self.record_ok = [], 0, {0x10: True, 0x20: True}
         self.confirm_codes, self.refusals = [], {}
+        self.batched, self.single = [], []  # functions in batch calls; task directories of single record calls
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         bot.tree, bot.run = self.tree, self.fake_run
         self.bot = bot
@@ -1838,18 +1997,29 @@ class NewFunctionRecordTests(unittest.TestCase):
                 self.set_task(public)
         if argv[1].endswith('wine_confirm.py') and self.confirm_codes:
             code = self.confirm_codes.pop(0)
-        if argv[1] == '-c':
+        if argv[1:3] == ['-c', pr_bot.RECORDS_CALL]:
+            for task, ci_run in json.loads(kw['input']):
+                rva = json.loads((Path(task) / 'task.json').read_text())['functions'][0]['rva']
+                self.batched.append(int(rva, 0))
+                self.assertEqual(ci_run['row']['status'], 'pass')
+                if self.record_ok[int(rva, 0)] and not self.refusals.get(int(rva, 0)):
+                    self.write_record(argv[4], rva)
+        elif argv[1] == '-c':
+            self.single.append(argv[4])
             rva = json.loads((Path(argv[4]) / 'task.json').read_text())['functions'][0]['rva']
             if self.refusals.get(int(rva, 0)):
                 self.refusals[int(rva, 0)] -= 1
                 code = 1
             elif self.record_ok[int(rva, 0)]:
-                dest = Path(argv[5]) / 'b' / f'{rva}.json'
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text('{}')
+                self.write_record(argv[5], rva)
             else:
                 code = 1
         return subprocess.CompletedProcess(argv, code, b'', b'')
+
+    def write_record(self, out, rva):
+        dest = Path(out) / 'b' / f'{rva}.json'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text('{}')
 
     def build(self, rvas=(0x10, 0x20)):
         return self.bot.build_records('7-aaaaaaaa/records', {}, set(rvas), self.state)
@@ -1884,6 +2054,104 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertIn('--confirm', batch[0])
         self.assertEqual(sum(a.endswith('confirm-0x10') or a.endswith('confirm-0x20') for a in batch[0]), 2)
         self.assertLess(self.calls.index(batch[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
+
+    def counted_build(self, run=None):
+        """The build with a progress of its own: ((built, failed), [(stage, done, total) of every write])."""
+        shown = []
+        progress = pr_bot.Progress(self.work / 's', 7, HEAD, interval=0.01, every=1,
+                                   say=lambda _line: shown.append(tuple(progress.entry[k] for k in ('stage', 'done', 'total'))))
+        self.bot.progress_by_tag['7-aaaaaaaa'] = progress
+        if run:
+            self.bot.run = run
+        return self.build(), shown
+
+    def test_the_record_build_shows_how_many_functions_are_through(self):
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, set())
+        self.assertEqual([row for row in shown if row[1] in (0, row[2])],
+                         [('record-confirm', 0, 2), ('record-confirm', 2, 2), ('record-build', 0, 2),
+                          ('record-build', 2, 2), ('finish', 0, 1)])
+        entry = dict(pr=7, stage='record-confirm', done=1, total=2, started_at=0)
+        self.assertIn('writing the result: re-checking functions (1 of 2 done), for 1 min', pr_bot.step_text(entry, 60))
+
+    def test_a_refused_record_still_counts_as_through(self):
+        self.record_ok[0x20] = False
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, {0x20})
+        self.assertIn(('record-build', 2, 2), shown)
+
+    def test_a_refused_record_counts_before_a_slower_one_ahead_of_it(self):
+        plain, seen = self.fake_run, []
+        self.record_ok[0x20], self.refusals = False, {0x10: 1}
+
+        def run(argv, **kw):
+            if argv[1] == '-c' and str(argv[4]).endswith('confirm-0x10') and not seen:
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                seen.append(progress.entry['done'])
+            return plain(argv, **kw)
+        (_, failed), _ = self.counted_build(run)
+        self.assertEqual((failed, seen), ({0x20}, [1]))
+
+    def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
+        plain, during = self.fake_run, []
+        old = self.task / 'confirm-0x20'
+        old.mkdir()
+        (old / '.confirm-done.json').write_text('{}')
+
+        def run(argv, **kw):
+            if str(argv[1]).endswith('compare_batch.py'):
+                (self.task / 'confirm-0x10/.confirm-done.json').write_text('{}')
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                time.sleep(0.05)
+                during.append(progress.entry['done'])
+            return plain(argv, **kw)
+        _, shown = self.counted_build(run)
+        self.assertEqual(during, [1])
+        self.assertIn(('record-confirm', 2, 2), shown)
+
+    def test_workers_follow_the_attempt_host_unless_configured(self):
+        path = self.work / 'runners.json'
+        hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
+                 'far': {'max_parallel': 64},
+                 'setup': dict(backend='local', host_id='local-wine', machine='operator-workstation', max_parallel=2)}
+        four = pr_bot.COMPARE_WORKERS
+        for config, forced, cores, expected in (
+                ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
+                ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'setup'}, '', 12, 6), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+            path.write_text(json.dumps({**config, 'hosts': hosts}))
+            with self.subTest(config=config, forced=forced, cores=cores), \
+                    mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \
+                    mock.patch.object(pr_bot.os, 'cpu_count', return_value=cores):
+                self.assertEqual(self.bot.record_workers(range(50)), expected)
+                self.assertEqual(self.bot.record_workers(range(3)), 3)
+        with mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path.with_name('none.json'))):
+            self.assertEqual(self.bot.record_workers(range(50)), four)
+            self.bot.config['compare_workers'] = 2
+            self.assertEqual(self.bot.record_workers(range(50)), 2)
+
+    def test_records_are_built_in_batches_and_only_a_missing_one_again_by_itself(self):
+        self.refusals = {0x10: 1}
+        out, failed = self.build()
+        self.assertEqual((failed, sorted(self.batched)), (set(), [0x10, 0x20]))
+        self.assertEqual({Path(task).name for task in self.single}, {'confirm-0x10'})
+
+    def test_a_batch_that_times_out_leaves_every_record_to_its_own_call(self):
+        plain = self.fake_run
+
+        def run(argv, **kw):
+            if pr_bot.RECORDS_CALL in argv:
+                raise subprocess.TimeoutExpired('python', 1)
+            return plain(argv, **kw)
+        self.bot.run = run
+        out, failed = self.build()
+        self.assertEqual((failed, len(self.single)), (set(), 2))
 
     def test_a_record_refused_for_its_kept_confirmation_is_confirmed_again_before_it_counts(self):
         self.refusals = {0x10: 1}
@@ -2113,7 +2381,7 @@ class ReviewContextTests(unittest.TestCase):
         prompt = self.prompts[0]
         self.assertIn('.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json: result pass: agree', prompt)
         self.assertNotIn('DIFFER', prompt)
-        self.assertIn('second-host run 555 (CI hash job, which compares the published target hashes) on head ' + HEAD[:12] + ': pass; its source digest agrees, its recipe hash agrees', prompt)
+        self.assertIn('second-host run 555 on head ' + HEAD[:12] + ': pass; its source digest agrees, its recipe hash agrees', prompt)
 
     def test_the_sheet_names_the_digest_method_so_the_reviewer_does_not_hash_with_v1(self):
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), {'reconstruction/a/B.cpp': [0x10]}, self.evidence())
@@ -2221,10 +2489,32 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('a' * 64 + ' cl.exe', prompt)
         self.assertIn('0x10: inventory size 8, status mapped', prompt)
         self.assertIn('.local/packs/b/0x10/', prompt)
-        self.assertIn('.local/analysis/fnv_index.jsonl', prompt)
         self.assertIn('check provenance: missing origin', prompt)
         self.assertIn('reconstruction/a/B.cpp, reconstruction/a/B.h', prompt)
         self.assertLess(prompt.index('Binding sheet'), prompt.index('UNTRUSTED DIFF DATA'))
+
+    READ_INDEX = 'For the provenance comparison read .local/analysis/fnv_index.jsonl'
+    NO_INDEX = 'the note "FNV index not available on this host" on the first function only'
+
+    def context(self):
+        return self.bot.review_context({'reconstruction/a/B.cpp': [0x10]}, {0x10}, self.evidence())
+
+    def test_the_reviewer_is_sent_to_the_fnv_index_only_where_it_exists(self):
+        text = self.context()
+        self.assertNotIn(self.READ_INDEX, text)
+        self.assertIn(self.NO_INDEX, text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
+        index = self.tree / pr_bot.FNV_INDEX
+        index.parent.mkdir(parents=True)
+        index.write_text('{}\n')
+        for backend in ('codex', 'session'):
+            self.bot.config['review_backend'] = backend
+            text = self.context()
+            self.assertIn(self.READ_INDEX, text)
+            self.assertNotIn(self.NO_INDEX, text)
+            self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)
@@ -2472,6 +2762,7 @@ class MappingLaneTests(unittest.TestCase):
         self.assertEqual(offers[offers.index('--slice') + 1], str(pr_bot.WINDOW_SLICE))
         self.assertEqual([offers[i + 1] for i, a in enumerate(offers) if a == '--reserved-dir'],
                          [str(ROOT / d) for d in pr_bot.RESERVED_DIRS])
+        self.assertNotIn('--extra-rva', offers)
         self.assertLess(calls.index([c for c in calls if c[1:2] == ['tools/target_hashes.py']][0]),
                         calls.index(add))
         calls.clear()
@@ -2481,6 +2772,12 @@ class MappingLaneTests(unittest.TestCase):
         # A shard the manifest newly names is untracked; the status must report it or main loses the file.
         self.assertIn('--untracked-files=all', [c for c in calls if c[:2] == ['git', 'status']][0])
         self.assertTrue(any(c[:2] == ['git', 'push'] for c in calls))
+        calls.clear()
+        rvas = [0x1000000 + 0x10 * i for i in range(pr_bot.MAX_FUNCTIONS)]
+        bot.regenerate(None, extra=rvas)
+        offers = [c for c in calls if c[1:2] == ['tools/target_hash_offers.py']][0]
+        self.assertEqual(offers[offers.index('--extra-rva') + 1], ','.join(map(hex, rvas)))
+        self.assertLess(len(subprocess.list2cmdline(offers)), 32000)  # Windows refuses a longer command line
         calls.clear()
         status[:] = ['data/target-hashes/sub/x.json']
         with self.assertRaises(pr_bot.Stop):
@@ -2578,6 +2875,38 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
                          (3000, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
+
+    def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
+        def text(rvas, value=1, note=''):
+            claims = ''.join(f'// {r:#x} Func{r:x}\n' for r in rvas)  # only the leading header's claims count
+            return claims + note + ''.join(f'int Func{r:x}()\n{{\n    return {value};\n}}\n' for r in rvas)
+
+        def size(units, number=pr_bot.PR_FUNCTIONS_FROM_PR):
+            """The rejection for [(head text, merge-base text or None)], or None."""
+            bot = FakeBot(self.work)
+            texts = {f'reconstruction/u{i}.cpp': ([head], [] if base is None else [base])
+                     for i, (head, base) in enumerate(units)}
+            bot.changed_unit_texts = lambda pr: texts
+            try:
+                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in texts])
+            except pr_bot.Rejected as exc:
+                return exc.text
+        cap = pr_bot.PR_FUNCTIONS
+        new = [(text([0x1000 + i]), None) for i in range(cap)]
+        self.assertIsNone(size(new))
+        self.assertIn('257 functions to verify, over the limit of 256', size([*new, (text([0x9000]), None)]))
+        self.assertIsNone(size([*new, (text([0x9000]), None)], number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+        # Functions offered again, with only a comment changed, are work all the same (#3702).
+        again = [(text([0x1000 + i], note='// again\n'), text([0x1000 + i])) for i in range(cap + 1)]
+        self.assertIn('257 functions', size(again))
+        # Functions a big file already had are not charged to a PR that adds one to it.
+        old = range(0x1000, 0x1000 + cap + 44)
+        self.assertIsNone(size([(text([*old, 0x9000]), text(old)), (text([0x9001]), None)]))
+        # The functions of one existing unit cannot be split; a new unit, or new functions in an old one, can.
+        self.assertIsNone(size([(text(old, 2), text(old))]))
+        self.assertIn('300 functions', size([(text(old), None)]))
+        self.assertIsNone(size([(text([*old, *range(0x8000, 0x8000 + cap)], 2), text(old))]))
+        self.assertIn('257 functions', size([(text([*old, *range(0x8000, 0x8001 + cap)], 2), text(old))]))
 
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)

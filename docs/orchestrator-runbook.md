@@ -76,7 +76,7 @@ your harness does:
 | any other (two terminals) | open a second terminal in this repository, start the named model's CLI there (Claude Code, Codex) with the model and effort given, and paste the prompt line. Wait for its return table. |
 
 **Reviewer model.** The acceptance rule (`docs/verification.md`, "Admitted Reviewer classes")
-admits Opus by default and `gpt-6.1-terra` under `claude-low`; `claude-sonnet-5-5` is admitted for any review
+admits Opus by default and `gpt-6.1-terra` under `claude-low`; `claude-sonnet-5-5` and `claude-sonnet-5-6` are admitted for any review
 and the strong duties under every profile, without calibration. Under `claude-low`, Sol is admitted for any review and Terra
 is the default first Reviewer; exactly `gpt-6.1-sol` is the strong Reviewer
 for sampling second passes, confirmation of non-Opus escalations and reviews of comparator,
@@ -100,7 +100,8 @@ Contributor claims are closed separately: the PR bot runs `claims.sweep` at most
 `python3 tools/claims.py sweep [--dry-run]` does the same by hand. Any open `claim:` issue whose
 functions are all `matched` on `origin/main` gets one closing comment; so does any claim with unmatched
 functions that has seen no activity (its own update, comments, linked pull requests) for 24 hours,
-the claims policy's lapse window. Claims with recent activity stay open. `close-done` closes only the
+the claims policy's lapse window. Claims with recent activity stay open, and so does a claim that an open
+pull request of its owner links. `close-done` closes only the
 fully matched ones.
 
 ## The loop
@@ -163,13 +164,14 @@ Resume a failed check or pending CI with `lane-run`; it retains the candidate an
 A red CI stops the lane before any later push.
 
 The lane regenerates these fully derived tracked files on the merged tree instead of textually
-merging them: `reconstruction/INDEX.md`, `docs/progress.svg`, `docs/progress-map.svg`,
-`docs/model-trend.svg`, and `docs/progress-trend.svg`. It uses that tree's `build_index.py`,
-`build_progress_svg.py` and `build_model_trend.py`; `build_site.py` rebuilds the ignored `dist/`
-site. Only the totals between README's `model-trend-totals` markers are derived; prose still
-merges normally. `data/progress.json` is source data: function rows merge atomically by ID,
+merging them: `reconstruction/INDEX.md`, `docs/progress.svg` and
+`docs/progress-map.svg`. It uses that tree's `build_index.py` and `build_progress_svg.py`; `build_site.py` rebuilds the ignored `dist/`
+site. README prose merges normally. `data/progress.json` is source data: function rows merge atomically by ID,
 disjoint additions/edits survive, competing edits to one row or other source data refuse, and
 `updated_at` takes the latest input timestamp. No match record or symbol map is derived away.
+The README's own pictures, `docs/summary.svg`, `docs/progress-trend.svg` and `docs/leaderboard.svg`, are not the lane's: with
+`LEADERBOARD.md` and `data/contributors.json` they are redrawn on main by
+`.github/workflows/refresh-trend.yml`.
 
 A lane selection may carry its own new inventory rows, so mapped enrollment and acceptance
 need no separate pushes. The lane carries only selected new rows, initially `mapped` with no

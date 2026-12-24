@@ -422,18 +422,43 @@ class OperatorTests(unittest.TestCase):
                 self.assertIs(bot.for_slot(1).pr_claims, bot.pr_claims)
                 api.assert_called_once()
 
-    def test_maintainer_override_and_api_failure_fallback(self):
-        with patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}, clear=True):
-            bot = pr_bot.Bot()
-            with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json') as api:
-                bot.authenticate()
-                self.assertEqual(bot.maintainers, {'second-maintainer', 'admin'})
-                api.assert_not_called()
+    def test_configured_maintainers_add_to_the_github_list_and_replace_only_a_failed_lookup(self):
+        rows = [[dict(login='New-Maintainer', permissions={'maintain': True})]]
+        setting = {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}
+        for lookup, expected, said in (
+                ({'return_value': rows}, {'second-maintainer', 'admin', 'new-maintainer'}, 'lacks new-maintainer'),
+                ({'side_effect': pr_bot.GhFailure}, {'second-maintainer', 'admin'}, 'only SR_MAINTAINERS')):
+            with self.subTest(said=said), patch.dict(os.environ, setting, clear=True):
+                bot = pr_bot.Bot()
+                with (patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', **lookup),
+                      contextlib.redirect_stderr(io.StringIO()) as err):
+                    bot.authenticate()
+                self.assertEqual(bot.maintainers, expected)
+                self.assertEqual(bot.pr_claims.maintainers, expected)
+                self.assertIn(said, err.getvalue())
         with patch.dict(os.environ, {'GH_TOKEN': 'fake'}, clear=True):
             bot = pr_bot.Bot(dry_run=True)
             with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', side_effect=pr_bot.GhFailure):
                 bot.authenticate()
                 self.assertEqual(bot.maintainers, pr_bot.repo_slug.LEGACY_MAINTAINERS)
+
+    def test_poll_clears_git_locks_only_in_its_own_trees_and_only_when_it_holds_the_poll_lock(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = Mock(work=Path(path))
+            stale = [bot.work / name / '.git/index.lock' for name in ('tree', 'tree-1')]
+            other = bot.work / 'source/.git/index.lock'
+            for lock in (*stale, other):
+                lock.parent.mkdir(parents=True)
+                lock.touch()
+            with (patch.object(pr_bot, '_poll', return_value=0) as poll, contextlib.redirect_stdout(io.StringIO()),
+                  contextlib.redirect_stderr(io.StringIO())):
+                with patch.object(pr_bot.fcntl, 'flock', side_effect=OSError):
+                    self.assertEqual(pr_bot.poll(bot, 0), 1)
+                self.assertTrue(all(lock.exists() for lock in stale))
+                poll.side_effect = lambda *args: self.assertFalse(any(lock.exists() for lock in stale)) or 0
+                self.assertEqual(pr_bot.poll(bot, 0), 0)
+            poll.assert_called_once()
+            self.assertTrue(other.exists())
 
     def whoami(self, access, *, token=True, maintainers='second-maintainer', accounts=1):
         calls = []
@@ -447,6 +472,8 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
+            if argv[-1] == f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100':
+                return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
             self.assertEqual(argv, ['gh', 'api', endpoint])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
@@ -467,7 +494,7 @@ class OperatorTests(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn(f'Login second-maintainer | permission {permission} | maintainer yes', out)
                 self.assertIn('SR_BOT_LOGIN and GH_TOKEN', err)
-                self.assertEqual([call[1] for call in calls], ['api', 'api', 'auth'])
+                self.assertEqual([call[1] for call in calls], ['api', 'api', 'api', 'auth'])
 
     def test_whoami_requires_rights_and_bot_membership(self):
         code, out, err, calls = self.whoami({'permission': 'write', 'role_name': 'write'})
@@ -479,7 +506,7 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('permission admin | maintainer no', out)
         self.assertIn('outside the bot maintainer set', err)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
 
     def test_whoami_does_not_query_permission_for_an_unauthenticated_user(self):
         code, out, err, calls = self.whoami({}, token=False)
@@ -502,6 +529,96 @@ class OperatorTests(unittest.TestCase):
             self.assertEqual(live['body'].count(pr_claims.LAPSED_COMMENT), 1)
             self.assertTrue(bot.comments[0]['minimized'])
             self.assertNotIn('minimized', bot.comments[1])
+
+    def test_the_step_line_is_replaced_kept_by_a_claim_note_and_gone_with_the_result(self):
+        import contrib_feedback
+        head = 'a' * 40
+        entry = dict(pr=1, stage='compare', done=3, total=9, started_at=0)
+        for before in (None, pr_bot.sticky_body(head, 'Nothing was merged.', meta=dict(head=head, kind='settled'))):
+            with self.subTest(before=before), tempfile.TemporaryDirectory() as path:
+                bot = FakeBot(Path(path))
+                bot.maintainers = MAINTAINERS
+                bot.clock = lambda: 1320
+                bot.gh_json = Mock(return_value=dict(headRefOid=head))
+                if before:
+                    bot.comments = [dict(id=1, node_id='x', login=bot.login, body=before)]
+                body = lambda: bot.bot_comments(1)[-1]['body']
+                bot.note_step(dict(entry, stage='prepare', total=1))
+                bot.note_step(entry)
+                bot.note_claim_activity(1)
+                self.assertEqual(body().count('<!-- pr-step -->'), 1)
+                self.assertIn('comparing functions (3 of 9 done), for 22 min so far', body())
+                # The line starts with a comment, which GitHub shows as raw HTML: no Markdown in it.
+                self.assertNotIn('**', pr_claims.STEP.search(body())[0])
+                self.assertIn('<strong>Working on it:</strong>', body())
+                self.assertEqual(len(bot.bot_comments(1)), 1)
+                if before:
+                    self.assertEqual(pr_bot.visible_sticky(body()), pr_bot.visible_sticky(before))
+                    self.assertEqual(contrib_feedback.parse_sticky(body())['text'],
+                                     contrib_feedback.parse_sticky(before)['text'])
+                bot.clear_step(1)
+                self.assertNotIn('pr-step', body())
+                bot.note_step(entry)
+                bot.say(1, pr_bot.sticky_body(head, 'Merged and recorded.'))
+                self.assertNotIn('pr-step', body())
+                self.assertIn('Merged and recorded.', body())
+
+    def test_a_slow_step_post_never_replaces_the_result(self):
+        for write in ('say', 'tell_rejection'):
+            with self.subTest(write=write), tempfile.TemporaryDirectory() as path:
+                bot, head = FakeBot(Path(path)), 'a' * 40
+                bot.maintainers = MAINTAINERS
+                progress = pr_bot.Progress(Path(path), 1, head, post=bot.note_step, clock=lambda: 0)
+                progress.began = -1000
+                bot.progress_by_tag = {'1-aaaaaaaa': progress}
+                progress.begin('compare', 4)
+                writing, go, plain = threading.Event(), threading.Event(), bot.write_sticky
+
+                def slow(number, comments, body, *args, **options):
+                    if 'pr-step' in body:
+                        writing.set()
+                        go.wait(20)
+                    return plain(number, comments, body, *args, **options)
+                bot.write_sticky = slow
+                progress.start_posting(tick=0.01)
+                self.assertTrue(writing.wait(20))
+                result = (lambda: bot.say(1, pr_bot.sticky_body(head, 'The verdict.')) if write == 'say' else
+                          bot.tell_rejection(dict(number=1, headRefOid=head), 'The verdict.', reason='scope'))
+                teller = threading.Thread(target=result)
+                teller.start()
+                teller.join(0.2)
+                self.assertTrue(teller.is_alive(), 'the result waits for the post that is under way')
+                go.set()
+                teller.join(20)
+                progress.posts.clear()
+                progress.post_step()
+                live, = bot.bot_comments(1)
+                self.assertIn('The verdict.', live['body'])
+                self.assertNotIn('pr-step', live['body'])
+
+    def test_a_result_that_was_there_already_does_not_count_as_written(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = FakeBot(Path(path))
+            bot.maintainers = MAINTAINERS
+            progress = pr_bot.Progress(Path(path), 1, 'a' * 40)
+            bot.progress_by_tag = {'1-aaaaaaaa': progress}
+            body = pr_bot.sticky_body('a' * 40, 'The verdict.')
+            bot.say(1, body, create=False)
+            self.assertFalse(progress.said)
+            bot.say(1, body)
+            self.assertTrue(progress.said)
+            bot.say(1, body)
+            self.assertFalse(progress.said)
+
+    def test_another_bots_step_line_is_not_kept(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = FakeBot(Path(path))
+            bot.maintainers = MAINTAINERS
+            other = next(who for who in sorted(MAINTAINERS) if who.casefold() != bot.login.casefold())
+            bot.comments = [dict(id=1, node_id='x', login=other, body=pr_bot.STICKY + '\n\nPR claim active.'
+                                 '\n\n<!-- pr-step -->**Working on it:** AI review')]
+            bot.note_claim_activity(1)
+            self.assertNotIn('pr-step', bot.bot_comments(1)[-1]['body'])
 
     def test_a_claim_note_does_not_repeat_the_status_of_an_earlier_head(self):
         import contrib_feedback

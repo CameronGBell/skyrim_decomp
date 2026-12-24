@@ -28,6 +28,11 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   maintainer decision (`docs/authorizations.md`, Notes) used like the FNV one, labelled
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`, a reused body cited by a `Sibling source:`
   line; not vendored.
+- [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), at
+  `ac7151ed0bb37ac342190af869627c2e9fe00e5a`: Fallout 4 (1.10.163) reconstruction. LICENSE is CC0 1.0 for the
+  contributors' own work; bundled libraries keep their own licences. By maintainer decision
+  (`docs/authorizations.md`, Notes) used like the Fallout 3 one, labelled
+  `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; not vendored.
 - [momusdigital/fnv_decomp_exe](https://github.com/momusdigital/fnv_decomp_exe), reviewed at
   `d11951cb936c38252cefbc99eb69d777bf5decd2`: separate local executable-building project.
   Its LICENSE grants no license. Linked as a reference only; Skyrim building is not implemented.
@@ -81,6 +86,25 @@ reconstruction body close to a same-named body in the pinned community or FNV ch
   `413ed2824658e4ee850fb2543973b3c221f7f006` (tag `v1.2.18`): upstream source of the libpng code in the
   target. libpng licence, verified from `LICENSE` and `png.h` at that revision
   (`licenses/libpng-1.2.18.txt`); details in `PROVENANCE.md`. Nothing is imported yet.
+- [microsoft/DirectXMath](https://github.com/microsoft/DirectXMath), pinned at
+  `d9639569f69b0c3557ccfeeccca0c84f251555ab`,
+  [microsoft/DirectXTex](https://github.com/microsoft/DirectXTex), pinned at
+  `95231b6eec2af31d74ef71454059efcac9402849` (also read at `8fe9c87dece69b844819e336ee1cb3c7e929fc48`, whose 2015 notice
+  is in `licenses/DirectXTex-8fe9c87d.txt`), and [nothings/stb](https://github.com/nothings/stb), pinned at
+  `21866938dc8288aec83f31bb02e655a0d3847cd7`: a unit may adapt their code under MIT with the library's one-line
+  notice (`PROVENANCE.md`; texts in `licenses/`). stb is also offered as public domain; this project uses the MIT option.
+- [gameswf](https://sourceforge.net/p/tu-testbed/code/), Subversion r1714, folder `trunk/tu-testbed/gameswf` (public
+  domain, only the files listed in `licenses/gameswf-r1714.txt`), and
+  [FaceGenBaseLibrary](https://github.com/SingularInversions/FaceGenBaseLibrary) at
+  `b114073e8d7b90a49198f27049035f966625fea6`, `source/LibFgBase` only (MIT). Neither is shown to be in the target
+  (`docs/authorizations.md`, #4386; `PROVENANCE.md`). Nothing is imported yet.
+- [madler/zlib](https://github.com/madler/zlib) at `30a1c7065dc1dc2c2ed68ed403792b660bfdd805` (`v1.2.7`, zlib licence),
+  [lz4/lz4](https://github.com/lz4/lz4), folder `lib/` with xxHash, at `d86dc916771c126afb797637dda9f6421c0cb998` (`r131`,
+  BSD 2-Clause), [libtom/libtomcrypt](https://github.com/libtom/libtomcrypt) at
+  `bbc52b9e1bf4b22ac4616e667b06d217c6ab004e` (`1.17`, public domain) and
+  [open-source-parsers/jsoncpp](https://github.com/open-source-parsers/jsoncpp) at
+  `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`, public domain or MIT; MIT is used): a unit may adapt their code with the
+  library's label and one-line notice (`PROVENANCE.md`; texts in `licenses/`).
 - [Mudcrab](https://github.com/Mudcrab-Team/mudcrab): independent Rust engine implementation;
   contextual link only. No source or research material has been transferred between repos.
 

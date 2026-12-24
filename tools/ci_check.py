@@ -21,6 +21,9 @@ import giveup
 import tool_closure
 from check import ROOT
 
+# Kept between CI runs by check.yml, which only main writes.
+TREND_CHECKPOINT = '.local/revision-cache/trend-history.json'
+
 
 def git_out(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT).decode().strip()
@@ -158,7 +161,7 @@ def full_check():
     with tempfile.TemporaryDirectory() as tmp:
         rows = os.path.join(tmp, 'trend-rows.json')
         trend = subprocess.Popen([sys.executable, str(Path(__file__).with_name('build_model_trend.py')),
-                                  '--rows-out', rows], cwd=ROOT)
+                                  '--rows-out', rows, '--checkpoint', str(ROOT / TREND_CHECKPOINT)], cwd=ROOT)
         try:
             names = subprocess.check_output(['git', 'ls-files', '-z', '--', giveup.DRAFT_DIR, giveup.DIR],
                                             cwd=ROOT).decode().split('\0')

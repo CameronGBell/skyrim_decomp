@@ -105,7 +105,7 @@ def standing(data, scope, root):
     """Where the work stands: the code by scope, by status and by area; '' without a class map."""
     if not scope or scope.get('build_id') != data.get('target_build_id'):
         return ''
-    # The same counts and partitions as the README pictures (tools/build_progress_svg.py), so the two agree.
+    # The same counts and partitions as the class overview's pictures (tools/build_progress_svg.py), so the two agree.
     st = progress_svg.stats(data, root)
     den = scope['denominators']['functions_excluding_funclets_and_thunks']
     code = [(g['title'], None, g['accepted_bytes'], g['bytes'] or 1,

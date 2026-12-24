@@ -13,8 +13,8 @@ Use `/pr-watch` to check access and triage the queue, or `/pr-stop-watch` to sto
 Give the bot a fixed GitHub token in `GH_TOKEN`. Both `gh` and its HTTPS Git credential helper
 honour it. Set `SR_BOT_LOGIN` to your GitHub login so startup refuses a token for a different
 account. The bot loads the repository's maintain and admin collaborators at startup. Set
-`SR_MAINTAINERS` to the comma-separated maintainer logins to override that list, including when
-the token cannot list collaborators and discovery falls back to the legacy maintainer.
+`SR_MAINTAINERS` to the comma-separated maintainer logins only when the token cannot list
+collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
 For manual work, self-assign in GitHub before writing to the PR.
@@ -26,6 +26,8 @@ evidence of something to fix:
 - a rejected check (a header, lint, notes, duplicate-RVA, RVA-header or function-count rejection);
 - a self-review or claim-link hold the author was told about, unless it names a claim issue the bot could not read;
 - a conflict the bot recorded (`CONFLICT_LOGIC` 3) as not being its own failure to merge main or push the merge;
+- a refusal only because the CI run compiled an older main, when the bot could not merge main into the branch itself (no
+  maintainer edits, or a conflict). Where it can, it merges main and checks the new head, up to 3 times in 12 hours;
 - a finished decision with no bot-side verdict at all and with a review finding (`fail:review`), a review-found leak,
   or a `scope`, `review`, `regression` or `rerecord` block.
 
@@ -71,7 +73,7 @@ the unassignment on each PR timeline.
 
 The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
 checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
-reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+reviewer (`codex` or `agy`; `claude` in lines from before 2026-12-24), model, effort, PR, head, chunk, wall seconds, `ok`, the token
 counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
 `input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
 of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.
@@ -231,6 +233,7 @@ Full terms and limits are in [authorizations.md](authorizations.md); this is onl
 | Sibling-build symbol files (name evidence only) | `SYMBOLS(<source>)` | names and object-file facts in units; the files are never committed |
 | FNV decompilation (pinned revision) | `SIBLING(...)` | reconstructions, with `Sibling source:` line |
 | F3 decompilation (CC0) | `SIBLING(...)` | same rules as FNV |
+| Fallout 4 public decompilation (CC0) | `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` | same rules as FNV; not its bundled libraries or parts it attributes to an SDK |
 | Fallout 4 private sibling, anonymous | `SIBLING(fo4-private@1b765c70, author-permission)` | game-code folders only; never name the upstream |
 
 No sibling is evidence about the Skyrim binary. Leaked or Bethesda debug symbols beyond the listed

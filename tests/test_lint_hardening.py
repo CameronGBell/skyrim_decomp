@@ -134,6 +134,39 @@ class LintSiblingTests(unittest.TestCase):
         header = '// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/core/a.cpp:3\n'
         self.assertEqual([p for p in self.lint(header + HEAD + 'struct Thing {};\n') if 'sibling' in p.lower()], [])
 
+    def test_f4_sibling_label_needs_its_pin_and_cc0_word(self):
+        for label, want in (('SIBLING(momusdigital/f4_decomp@abcdef12, CC0-1.0)', 'pinned at ac7151ed'),
+                            ('SIBLING(momusdigital/f4_decomp@ac7151ed, no-licence)', 'licence word "CC0-1.0"')):
+            with self.subTest(label=label):
+                problems = self.lint(HEAD + f'struct Thing {{\n    // Get: {label}\n    int Get();\n}};\n')
+                self.assertTrue(any(want in p for p in problems), problems)
+        ok = 'struct Thing {\n    // Get: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)\n    int Get();\n};\n'
+        self.assertEqual(self.lint(HEAD + ok), [])
+        header = '// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140001000.cpp:3\n'
+        self.assertEqual([p for p in self.lint(header + HEAD + 'struct Thing {};\n') if 'sibling' in p.lower()], [])
+
+    def test_f4_library_folders_cannot_be_cited_as_cc0(self):
+        for path, refused in (('src/vs2010/a.cpp', True), ('src/vs2008/a.cpp', True),
+                              ('src/third_party/zlib-1.2.7/zlib.h', True), ('src//vs2010/a.c', True),
+                              ('src/./vs2010/a.c', True), ('src/VS2010/a.c', True), ('src/vs2010./a.c', True),
+                              ('src/f4staging/a.cpp', False), ('src/f4global/vs2010/a.cpp', False)):
+            with self.subTest(path=path):
+                header = f'// Sibling source: momusdigital/f4_decomp@ac7151ed {path}:3\n'
+                problems = self.lint(header + HEAD + 'struct Thing {};\n')
+                self.assertEqual(any('does not license as CC0' in p for p in problems), refused, problems)
+        # Only f4_decomp has such folders; the same path in another sibling is not affected.
+        header = '// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/vs2010/a.cpp:3\n'
+        self.assertFalse(any('does not license' in p for p in self.lint(header + HEAD + 'struct Thing {};\n')))
+
+    def test_f4_library_copy_is_named_as_a_resemblance(self):
+        # The header check_origin accepts for such a copy (tests/test_check_origin.py) passes here too.
+        header = ('// Resemblance: the origin check reports Get (src/vs2010/a.c:3) as similar to momusdigital/f4_decomp@ac7151ed, '
+                  'which holds the same library under its own licence; that file was not opened while drafting and nothing was '
+                  'adapted from it.\n')
+        self.assertEqual(self.lint(header + HEAD + 'struct Thing {};\n'), [])
+        refused = self.lint('// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3\n' + HEAD + 'struct Thing {};\n')
+        self.assertTrue(any('"Declare adapted bodies"' in p for p in refused), refused)
+
     def test_sibling_label_reported_once_in_a_v2_file(self):
         head = HEAD + '// Labels: v2\n// Thing: GUESS\n'
         problems = self.lint(head + 'struct Thing {\n    // Get: SIBLING(momusdigital/fnv_decomp@abcdef12, no-licence)\n'

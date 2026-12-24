@@ -55,6 +55,8 @@ BINDING_ADVICE = {
         'the CI hash run used a different recipe than the unit names: check the `Recipe:` line and '
         'push again so the run compiles with the recipe you compared locally',
 }
+# Findings that say only that the CI run compiled an older main: a newer head cures them, and nothing else does.
+OLD_BASE_ADVICE = (BINDING_ADVICE['second-host source digest equals the tu digest'], BINDING_ADVICE[HOSTS_AGREE])
 BOT_SIDE_FACTS = ('result pass', 'compiler hash equals the pinned cl.exe', 'target image equals builds/target.json')
 
 
@@ -186,6 +188,10 @@ def recipe_problem(root, cpp_text, summary):
     if not path.is_file():
         return f'the unit names recipe {recipe}, which does not exist; fix: name a recipe under reconstruction/recipes/'
     if summary.get('recipe_sha256') != hashlib.sha256(path.read_bytes()).hexdigest():
+        used = summary.get('recipe')
+        if not found and used and used != DEFAULT_RECIPE:
+            return (f'the unit has no "// Recipe:" line, so {DEFAULT_RECIPE} is assumed, but the last compare used {used}; '
+                    f'fix: add "// Recipe: {used}" to the unit header, then run compare again')
         return (f'the recipe file {recipe} changed since the last compare; '
                 'fix: run compare again so the report binds the current recipe')
     return None
