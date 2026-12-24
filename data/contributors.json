@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7003,
-      "matched_bytes": 397427
+      "verified_matches": 7002,
+      "matched_bytes": 397312
     },
     "brekembe": {
       "handle": "brekembe",
@@ -61,8 +61,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 262,
-      "matched_bytes": 36303
+      "verified_matches": 430,
+      "matched_bytes": 47958
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -70,8 +70,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 632,
-      "matched_bytes": 113267
+      "verified_matches": 648,
+      "matched_bytes": 117797
     },
     "david581": {
       "handle": "david581",
@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1036,
-      "matched_bytes": 129799
+      "verified_matches": 1034,
+      "matched_bytes": 129593
     },
     "paultony7": {
       "handle": "paultony7",
@@ -232,8 +232,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2128,
-      "matched_bytes": 101635
+      "verified_matches": 2194,
+      "matched_bytes": 110637
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1037,
-      "matched_bytes": 173696
+      "verified_matches": 1720,
+      "matched_bytes": 208613
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -367,8 +367,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 22,
-      "matched_bytes": 3608
+      "verified_matches": 26,
+      "matched_bytes": 3639
     },
     "whocares66-dev": {
       "handle": "whocares66-dev",
@@ -376,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4421,
-      "matched_bytes": 615431
+      "verified_matches": 4629,
+      "matched_bytes": 637490
     }
   }
 }
