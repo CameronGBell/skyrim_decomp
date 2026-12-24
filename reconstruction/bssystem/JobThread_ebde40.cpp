@@ -13,7 +13,7 @@ BSJobs::JobSlot* BSJobs::JobThread::FindStealableJob(const JobRecord* a_record)
     JobSlot* best = nullptr;
     std::size_t i = 0;
     do {
-        JobSlot* slot = GetSlot(static_cast<std::uint8_t>(i++));
+        JobSlot* slot = &slots[static_cast<std::uint8_t>(i++)];
         if (!slot) {
             break;
         }
