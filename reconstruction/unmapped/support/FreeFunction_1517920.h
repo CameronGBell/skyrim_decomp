@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; another repository unit; the pinned image listing).
+// Source exposure: mixed (community declarations; another repository unit; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction from pinned-image observations; types and the traversal shape follow community headers.
@@ -8,6 +8,7 @@
 // TraverseScenegraphGeometries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Visitor, a_visitor, a_geometry, AlphaThresholdRequest, matches, threshold, rtti, unk00, unk10, unk110: GUESS(low)
 // Adapted bodies: TraverseScenegraphGeometries follows BSVisit::TraverseScenegraphGeometries (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSVisit.cpp, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_6_o2.cpp:723 resembles TraverseScenegraphGeometries (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "FreeFunction_1515780.h"
