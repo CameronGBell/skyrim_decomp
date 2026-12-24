@@ -4,6 +4,7 @@
 // 0x6f6690 AIProcess::Function6f6690
 // CI hash: 0x6f6690 ?Function6f6690@AIProcess@@QEAAX_NAEBUNiPoint3@@@Z
 // Adapted bodies: none.
+// a_left, a_point: GUESS(low); parameter names
 #include "AIProcess_6f6690.h"
 
 // Stores the last position of the left or the right weapon.

@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "ActorMover_791e60.h"
 
-// Copies the position of the current movement target; false when there is none.
+// Copies the position of the current movement target; false when there is none or it is flagged as unusable.
 bool ActorMover::Function791e60(NiPoint3& a_out)
 {
     bool result = false;
@@ -28,7 +28,7 @@ bool ActorMover::Function791e60(NiPoint3& a_out)
     return result;
 }
 
-// Copies the whole current movement target; false when there is none.
+// Copies the whole current movement target; false when there is none or it is flagged as unusable.
 bool ActorMover::Function791f50(Path11b6ae0& a_out)
 {
     bool result = false;

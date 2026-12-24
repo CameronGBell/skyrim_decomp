@@ -1,5 +1,5 @@
-// Source exposure: mixed (pinned image listing; executable RTTI; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (pinned image listing; executable RTTI; community headers; the public Fallout 4 sibling, named by the origin check only).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below; the item class comes from CombatMagicCaster_833410.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMagicCasterTargetEffect: EXE_RTTI
 // CombatMagicCaster, inventoryItem, CombatInventoryItemMagic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,14 +8,10 @@
 
 #include <cstdint>
 
+#include "CombatMagicCaster_833410.h"
+
 // A tuning value held in the image's data.
 extern float gFloat20a2a88;
-
-struct CombatInventoryItemMagic
-{
-    std::uint8_t unk00[0x38];  // 00
-    float unk38;               // 38
-};
 
 // The compared function is slot 5 of the class's virtual table; this partial view declares it as a plain method.
 class CombatMagicCasterTargetEffect

@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "Obj6bbc70.h"
 
-// Records the source while collecting; otherwise calls the caster of a recorded source.
+// While collecting, records the source when the actor has a caster for it; otherwise calls the caster of a recorded source.
+// Always returns true.
 bool Obj6bbc70::Visit(std::int32_t a_castingSource)
 {
     if (collect) {

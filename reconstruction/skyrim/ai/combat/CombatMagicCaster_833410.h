@@ -4,7 +4,7 @@
 // CombatMagicCaster, CombatObject, CombatInventoryItemMagic, CombatInventoryItemMagic::GetMagic, CombatMagicCaster::inventoryItem, CombatMagicCaster::magicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatMagicCaster::CombatMagicCaster, CombatMagicCaster::~CombatMagicCaster, CombatObject::~CombatObject, a_item: GUESS(low)
-// CombatInventoryItemMagic::Slot02 to Slot15: GUESS(low)
+// CombatInventoryItemMagic::Slot02 to Slot15, CombatInventoryItemMagic::unk10, CombatInventoryItemMagic::unk38: GUESS(low)
 // NiRefObject, NiRefObject::NiRefObject, NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator->: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared NiPointer.h has a constructor that does not count live objects
 // NiRefObject::refCount, NiPointer::ptr, g_refObjectCount331c620, a_object: GUESS(low)
 // Adapted bodies: none known. The origin check reports NiRefObject::IncRefCount and NiPointer::~NiPointer as similar to the sibling lines below; those files were not opened while drafting and nothing was adapted from them.
@@ -95,7 +95,7 @@ public:
     virtual ~CombatObject();
 };
 
-// The inventory entry a magic caster works from, down to the slot read here.
+// The inventory entry a magic caster works from, down to the slot and the member read here.
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
@@ -120,7 +120,11 @@ public:
     virtual void Slot14();
     virtual void Slot15();
     virtual MagicItem* GetMagic();  // 16
+
+    std::uint8_t unk10[0x28];  // 10
+    float        unk38;        // 38, read by 0x837410
 };
+static_assert(offsetof(CombatInventoryItemMagic, unk38) == 0x38, "CombatInventoryItemMagic::unk38 offset");
 
 // Casts one magic item in combat.
 class CombatMagicCaster : public CombatObject

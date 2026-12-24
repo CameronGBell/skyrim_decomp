@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_array, a_count, a_elementSize, a_minimum, a_frontCount, a_shiftCount, a_backCount, a_x, a_y, a_z, a_space, a_time, a_index: GUESS(low); parameter names
 // Obj8567a0, Obj8567a0::Function8567a0, Obj8567a0::Function8568a0, Obj8567a0::unk00, Obj8567a0::entries, Entry8567a0, Entry8567a0::location, Entry8567a0::time, EntryArray8567a0, EntryArray8567a0::data, EntryArray8567a0::capacity, EntryArray8567a0::unk0C, EntryArray8567a0::size, EntryArray8567a0::Append, EntryArray8567a0::RemoveFast, EntryAllocator8567a0, EntryAllocator8567a0::array, EntryAllocator8567a0::Allocate, EntryAllocator8567a0::Reallocate, EntryAllocator8567a0::Deallocate, g_unk324430c, a_location, kEntryLifetime, kNearDistanceSquared: GUESS(low)
 // IAllocatorFunctor, BSTArrayAppendBase: from reconstruction/bscore/BSTArrayAppendBase.h, labelled there
 // BGSWorldLocation, GetDistanceSquared: from reconstruction/skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there

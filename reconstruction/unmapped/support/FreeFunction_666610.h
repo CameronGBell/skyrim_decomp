@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// a_value: GUESS(low); parameter names
 // Function666610, a_position, FloorToFloat, kSectionMask: GUESS(low)
 // NiPoint3: from reconstruction/skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there
 // g_unk3242648: from reconstruction/unmapped/support/Obj666710.h, labelled there

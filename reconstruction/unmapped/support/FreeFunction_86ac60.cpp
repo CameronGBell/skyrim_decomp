@@ -16,6 +16,7 @@ inline bool HasZoneFlag(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Whether two zones count as one for combat; a missing zone stands for the default one.
+// They do when they are the same zone or when the first one has the flag; the flag of the second is not tested.
 bool Function_86ac60(const BGSEncounterZone* a_zone, const BGSEncounterZone* a_other)
 {
     if (!a_zone) {

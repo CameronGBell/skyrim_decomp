@@ -4,6 +4,7 @@
 // 0x726200 AIProcess::Function726200
 // CI hash: 0x726200 ?Function726200@AIProcess@@QEAAXPEAVBSLightingShaderProperty@@@Z
 // Adapted bodies: none.
+// a_property: GUESS(low); parameter names
 #include "AIProcess_726200.h"
 
 // Replaces the lighting property the middle-high process holds.

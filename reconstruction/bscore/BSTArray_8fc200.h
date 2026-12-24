@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; executable RTTI; community headers; the Fallout 4 sibling, through reconstruction/bscore/BSTArray_3aa130.h).
 // Code origin: the append is the sibling BSTArray::Add body as reconstruction/bscore/BSTArray_3aa130.h holds it; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low); parameter names
 // BSTArray::Add, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, BSTSmallArrayHeapAllocator: EXE_RTTI; the template is the one reconstruction/bscore/BSTArray_3aa130.h declares
 // TESCameraState, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
