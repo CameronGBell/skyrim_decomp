@@ -836,6 +836,33 @@ class CompactHeaderTests(LintTests):
         (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
         self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
 
+    def test_libraries_may_share_a_licence_word_and_have_cc0(self):
+        def row(library, licence):
+            return f'SPDX-License-Identifier: {licence} ({library}, Someone; full text: licenses/{library}.txt)', f'licenses/{library}.txt', 'Someone'
+
+        added = {'a/firstlib': row('firstlib', 'BSD-2-Clause'), 'b/dedicated': row('dedicated', 'CC0-1.0')}
+        with mock.patch.dict(lint.OTHER_LIBRARIES, added), mock.patch.dict(lint.LIBRARY_NOTICES, added):
+            for line, _path, _copyright in lint.OTHER_LIBRARIES.values():
+                self.assertEqual(lint.spdx_problems('a.h', f'// {line}\n'), [], line)
+            self.assertEqual(lint.spdx_problems('a.h', f'// {lint.SPDX_CC0}\n'), [])
+            first = added['a/firstlib'][0]
+            self.assertEqual(lint.spdx_problems('a.h', '// ' + first.replace('Someone', 'X') + '\n'),
+                             [f'a.h: write the library notice as "// {first}"'])
+            self.assertEqual(lint.spdx_problems('a.h', '// SPDX-License-Identifier: CC0-1.0 (ours)\n'),
+                             [f'a.h: write the dedication as "// {lint.SPDX_CC0}"'])
+
+    def test_every_other_library_has_its_text_line_and_label(self):
+        self.assertLessEqual({'pnggroup/libpng', 'madler/zlib', 'lz4/lz4', 'libtom/libtomcrypt'}, set(lint.OTHER_LIBRARIES))
+        self.assertIn('open-source-parsers/jsoncpp', lint.MIT_LIBRARIES)
+        for repo, (line, path, _copyright) in lint.OTHER_LIBRARIES.items():
+            self.assertEqual(lint.licence_text_problems(ROOT, path), [], repo)
+            self.copy_licence(path)
+            label = f'COMMUNITY({repo}@0123abcd, {lint.COMMUNITY_LICENCES[repo]})'
+            header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+            self.assertEqual(self.compact(header), [], repo)
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
+            self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
+
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
         self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'))

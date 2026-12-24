@@ -606,6 +606,10 @@ COMMUNITY_LICENCES = {
     'microsoft/DirectXTex': 'MIT',
     'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
+    'madler/zlib': 'Zlib',
+    'lz4/lz4': 'BSD-2-Clause',
+    'libtom/libtomcrypt': 'public-domain',
+    'open-source-parsers/jsoncpp': 'MIT',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -691,6 +695,7 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
+        ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -700,9 +705,21 @@ LIBPNG_COPYRIGHT = ('Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 19
 OTHER_LIBRARIES = {
     'pnggroup/libpng': (f'SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; {LIBPNG_COPYRIGHT}; '
                         f'full text: {LIBPNG_TEXT})', LIBPNG_TEXT, LIBPNG_COPYRIGHT),
+    **{repo: (f'SPDX-License-Identifier: {licence} ({library}, {copyright_line}; full text: {path})', path, copyright_line)
+       for repo, licence, library, path, copyright_line in (
+           ('madler/zlib', 'Zlib', 'altered from zlib 1.2.7', 'licenses/zlib-1.2.7.txt',
+            'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
+           ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
+           ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+       )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
-OTHER_TEXT_SHA256 = {LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6'}
+OTHER_TEXT_SHA256 = {
+    LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6',
+    'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
+    'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
+    'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+}
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
@@ -749,17 +766,22 @@ def library_notice_problems(name, text, header):
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
-    MIT_LIBRARIES, and a `Libpng` line is the exact libpng notice; a CC0 line is exact and does not
+    MIT_LIBRARIES, and a line with the licence of one in OTHER_LIBRARIES is that library's exact notice; a CC0 line is exact and does not
     share a unit with another licence's line (those units keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
-    for exact, _path, _copyright in OTHER_LIBRARIES.values():
-        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
-        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
-                     if line.casefold().startswith(word.casefold()) and line != exact]
-    if any('CC0' in line and line != SPDX_CC0 for line in lines):
+    library_lines = [exact for exact, _path, _copyright in OTHER_LIBRARIES.values()]
+    for line in lines:
+        if line in library_lines or line == SPDX_CC0:
+            continue
+        # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
+        same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
+        named = expected_mit_line(line)
+        if same and (named in same or 'CC0' not in line):  # a CC0 line that names no library is ours, see below
+            problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
+    if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')
