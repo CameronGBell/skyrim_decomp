@@ -118,7 +118,7 @@ extern NiRTTI NiRTTI_NiInterpolator;
 // ResolveDependencies, GetActiveTimeRange, GetSequenceInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GuaranteeTimeRange, SetUpDependencies, AlwaysUpdate, AsNiBoolInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot names and order from the skeleton
 // lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk14: GUESS(low); sized so the static_assert holds
+// unk14: GUESS(low); the unread bytes up to the class size
 // Clone: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) OBSERVED; po3 declares NiObject::Clone, here a non-virtual member returning NiInterpolator* for the image function GetSequenceInterpolator calls. This file therefore states GPL-3.0 for that name
 class NiInterpolator : public NiObject
 {

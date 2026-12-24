@@ -4,7 +4,8 @@
 // NiBoolInterpolator, NiBoolInterpolator::Collapse, NiBoolData, NiKeyBasedInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBoolKey, NiPointer, NiBoolData::numKeys, keys, type, keySize, NiBoolInterpolator::boolValue, boolData, g_invalidBool, DeleteThis, refCount, fields: GUESS(low)
 // NiBoolInterpolator::Update6: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_time, a_interpTarget, a_value: GUESS(low)
+// NiObjectNET: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only named, never defined here
+// a_time, a_interpTarget, a_value, lastTime, lastIdx: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
