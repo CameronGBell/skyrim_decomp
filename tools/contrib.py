@@ -1008,31 +1008,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def switch_table_offset(image_bytes, code, rva, stopped):
-    """Offset of the first switch table in the function's own range, or None.
-
-    MSVC puts the tables after the code, and the recorded range can hold them. `stopped` is where decoding
-    failed. A table is what an image-base-relative operand of an instruction before it names, inside the
-    range, when it starts with a run of addresses in the range (`export_pack.tables_in_range`).
-    """
-    import export_pack
-    import imagemodel
-    img = export_pack.ImageFacts(blob=image_bytes)
-    end = rva + len(code)
-    fields = imagemodel.field_records(code, rva, len(code), img.pe.image_base, end, table_start=stopped)[0]
-    first = None
-    for offset, _width, kind, _tail, target in fields:
-        if first is not None and offset >= first:
-            break  # table data that happened to decode
-        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
-                and export_pack.tables_in_range(img, rva, end, {target})):
-            first = min(target - rva, first if first is not None else target - rva)
-    return first
-
-
 def build_pack(image_bytes, rva, size, identity, names):
     """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
     calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from bind import switch_table_offset
     from pecoff import PeImage
     import x64
     image = PeImage(image_bytes)
@@ -1049,7 +1028,7 @@ def build_pack(image_bytes, rva, size, identity, names):
                 stopped += decoded[stopped].length
         except x64.DecodeError:
             pass
-        table = switch_table_offset(image_bytes, code, rva, stopped)
+        table = switch_table_offset(code, rva, image.image_base)
         if table == stopped or table in decoded:  # never inside an instruction
             insns = [(off, ins) for off, ins in decoded.items() if off < table]
             note = f'instructions end at the switch table at +0x{table:x}'
@@ -4629,6 +4608,21 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
+def compact_origin(origin):
+    """The origin findings with repeats (one helper in several units) once and the trivial ones (one-statement
+    accessors) as one line of counts per source."""
+    trivial = [x for x in origin if '(trivial, same as community' in x]
+    listed = set(trivial)
+    kept = [x for x in dict.fromkeys(origin) if x not in listed]
+    if not trivial:
+        return kept
+    sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
+    return kept + [
+        f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
+        f'(`python tools/check_origin.py <unit files>` lists them): '
+        + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
+
+
 def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
@@ -4686,6 +4680,9 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
         # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
         return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
                        claim_numbers)
+    if len(template) >= batch_claims.BODY_LIMIT and compact_origin(origin) != origin:
+        # The bot runs the origin check itself; a trivial body needs no declaration, so its line is the first to go.
+        return pr_body(ctx, task, summary, args, labels, compact_origin(origin), claim_numbers)
     return template
 
 

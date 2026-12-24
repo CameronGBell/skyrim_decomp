@@ -983,6 +983,11 @@ def conflict_cleared(state, pr):
 # Verdicts that come from the bot's own checks and hosts rather than from a judgement of the PR's content, so a
 # fix to the bot can change them. A review rejection is a paid judgement and is never in this set.
 BOT_SIDE_VERDICTS = frozenset({'fail:record', 'fail:missing', 'fail:host1', 'fail:host2', 'fail:precheck'})
+# Of these, the ones that are no answer to the author but a fault of the bot: run again as soon as the bot changes.
+BOT_FAULTS = frozenset({'fail:record', 'fail:missing'})
+# Seconds an answered head is left alone before a newer revision of the bot may check it again. A fix to the bot can
+# free a PR it refused wrongly; without the wait, every update claimed and answered every unchanged PR once more.
+RECHECK_ANSWERED = 12 * 3600
 # Fix deadline (claims policy): a PR whose current head has waited on its author for this long is closed by the
 # bot, and its functions are free to claim again. The clock starts only once the author has been told: the bot's
 # status for that head carries FIX_DEADLINE_NOTICE. A push is a new head, so it starts again. Only a hold with
@@ -1038,12 +1043,18 @@ def rejection_info(state):
     return cached if isinstance(cached, dict) else dict(reason=cached)
 
 
+def answer_is_old(at, now=None):
+    """True when an answer given at `at` (None: not known) may be checked again by a newer revision of the bot."""
+    return at is None or (time.time() if now is None else now) - at >= RECHECK_ANSWERED
+
+
 def stale_bot_failure(state, code, leak_policy=None, *, is_newer=None):
     """True when a finished head was blocked by an older revision or scan policy.
 
     Such a head waited for a push forever, though the fix that made the failure wrong may have been deployed
     since. A head finished before the revision was stamped counts as another revision. A merged head and a
-    head blocked on the contributor never qualify.
+    head blocked on the contributor never qualify. A head that got an answer (a mismatch, a refused check, a scan
+    hit) qualifies only once that answer is RECHECK_ANSWERED old.
     """
     if not code or not state.get('done') or state.get('merged'):
         return False
@@ -1051,13 +1062,17 @@ def stale_bot_failure(state, code, leak_policy=None, *, is_newer=None):
     summary = state.get('summary') or {}
     decision = state.get('decision') or {}
     blocked = summary.get('blocked')
+    old = answer_is_old(state.get('answered_at'))
     if blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep'):
         scan = state.get('leakgrep')
-        return newer(state.get('done_code')) or (
-            leak_policy is not None and (not isinstance(scan, dict) or scan.get('policy') != leak_policy))
+        # The policy is [the bot's revision, the hash of the private word list]; a changed list counts at once.
+        seen = scan.get('policy') if isinstance(scan, dict) else None
+        changed = (scan is None or seen is None or seen[1:] != leak_policy[1:]) if leak_policy is not None else False
+        return changed or (newer(state.get('done_code')) and (old or blocked == 'scan'))
     if blocked == 'leak' or not newer(state.get('done_code')):
         return False
-    return summary.get('blocked') == 'record' or bool(BOT_SIDE_VERDICTS & set((summary.get('verdicts') or {}).values()))
+    verdicts = set((summary.get('verdicts') or {}).values())
+    return blocked == 'record' or bool(BOT_FAULTS & verdicts) or (old and bool(BOT_SIDE_VERDICTS & verdicts))
 
 
 def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
@@ -1943,6 +1958,14 @@ def format_bot_state(meta):
     return f'<!-- pr-state {" ".join(parts)} -->' if parts else ''
 
 
+def comment_time(row):
+    """When a status comment was last written, in seconds, or None."""
+    try:
+        return datetime.datetime.fromisoformat(row['updated_at'].replace('Z', '+00:00')).timestamp()
+    except (KeyError, AttributeError, ValueError):
+        return None
+
+
 def parse_bot_state(body):
     """Parse the last `<!-- pr-state ... -->` tag from a sticky body, or {} when absent."""
     matches = BOT_STATE_RE.findall(body or '')
@@ -2369,7 +2392,8 @@ def leak_place_lines(decision):
 
 ORIGIN_CATEGORIES = {
     'unpermitted-source': 'the body resembles a source that is not an admitted sibling',
-    'unlabelled': 'the body resembles an admitted sibling but the unit header has no `Sibling source:` line for that file',
+    'unlabelled': 'the body resembles an admitted sibling but the unit header does not declare that file '
+                  '(docs/drafter-card.md, "Declare adapted bodies")',
     'invalid-label': 'the unit header cites the sibling with a malformed, unpinned or wrong-permission label',
     'excluded-source': 'the cited fo4-private path is outside the admitted game-code folders',
     'unconfirmed': 'the review reported origin similarity that the origin check could not confirm',
@@ -2381,12 +2405,14 @@ def origin_findings(hits, headers, unverified=False):
 
     A hit is informational only when its source is an admitted sibling, the unit header names that
     sibling path in a valid `Sibling source:` line, and (for fo4-private) the path is a game-code folder.
+    For library code outside a sibling's CC0 licence the lint refuses that line, so what counts there is the
+    declaration that check_origin accepted (`library_copy_declared`).
     Trivial bodies and fork duplicates carry no provenance claim, so a reviewer claim that rests only on
     them is explained, not unconfirmed. Anything else, or a check that could not run, stays blocking so a reviewer's origin claim is never waved through unverified.
     """
     import check_origin
     from fo4_private import allowed_path
-    from lint_reconstruction import SIBLING_HEADER, sibling_header_problems
+    from lint_reconstruction import SIBLING_HEADER, outside_cc0, sibling_header_problems
     problems, permitted, ignored = [], [], 0
     for hit in hits:
         if hit['trivial'] or hit.get('fork_of'):
@@ -2405,8 +2431,8 @@ def origin_findings(hits, headers, unverified=False):
             problems.append((file, 'excluded-source'))
         elif not hit.get('declared'):
             problems.append((file, 'unlabelled'))
-        elif sibling_header_problems(file, header) or not any(
-                m.group(1) == repo and m.group(3) == hit['path'] for m in SIBLING_HEADER.finditer(header)):
+        elif sibling_header_problems(file, header) or not (outside_cc0(repo, hit['path']) or any(
+                m.group(1) == repo and m.group(3) == hit['path'] for m in SIBLING_HEADER.finditer(header))):
             problems.append((file, 'invalid-label'))
         else:
             permitted.append(file)
@@ -3142,6 +3168,7 @@ class Bot:
     def mark_done(self, state):
         """Finish a head, stamped with the code revision that did, so a later deploy can tell a stale failure."""
         state.set('done_code', self.code_sha)
+        state.set('answered_at', time.time())
         state.set('done', True)
 
     def for_slot(self, slot):
@@ -4236,6 +4263,8 @@ class Bot:
             return False
         kind = meta.get('kind')
         peer_code = meta.get('code') or ''
+        answered = comment_time(last)
+        state.set('answered_at', answered)
         for key in ('told', 'blocked_told'):  # the peer's status is the newer one
             state.drop(key)
         if kind == 'self-review':
@@ -4266,7 +4295,7 @@ class Bot:
             print(f'{stamp()} pr {number}: adopting conflict hold from {who} for head {head[:8]}', flush=True)
             return True
         if kind == 'rejected':
-            if self.code_is_newer(peer_code):
+            if self.code_is_newer(peer_code) and answer_is_old(answered):
                 return False
             reason = meta.get('reason') or 'rejected'
             state.set('rejected', dict(reason=reason, code=peer_code or self.code_sha))
@@ -4289,7 +4318,7 @@ class Bot:
             if retry:
                 if peer_policy and self.leak_policy and peer_policy != self.leak_policy:
                     return False
-                if self.code_is_newer(peer_code):
+                if self.code_is_newer(peer_code) and (blocked == 'scan' or answer_is_old(answered)):
                     return False
             verdicts = {'0x0': 'fail:host2'} if (retry and blocked not in ('scan', 'leak')) else {}
             if kind == 'merged':
@@ -6116,6 +6145,7 @@ class Bot:
                     self.tell_rejection(pr, exc.text, reason=str(exc))
                 state = State(self.work / 'state', pr['number'], pr['headRefOid'])
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
+                state.set('answered_at', time.time())
             raise
         except SelfReviewHold as exc:
             return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
@@ -6156,11 +6186,14 @@ class Bot:
         return True
 
     def already_rejected(self, pr):
-        """True when this revision (or a newer peer revision) already rejected this head."""
+        """True when this revision (or a newer peer revision) already rejected this head, or an older one did so less
+        than RECHECK_ANSWERED ago."""
         if self.dry_run:
             return False
-        cached = rejection_info(State(self.work / 'state', pr['number'], pr['headRefOid']))
-        return bool(cached['reason']) and not self.code_is_newer(cached.get('code'))
+        state = State(self.work / 'state', pr['number'], pr['headRefOid'])
+        cached = rejection_info(state)
+        return bool(cached['reason']) and not (answer_is_old(state.get('answered_at'))
+                                               and self.code_is_newer(cached.get('code')))
 
     def attempt(self, pr, now=None):
         """`process` under the per-PR lock and the head's failure ledger; None when the PR is not due.
