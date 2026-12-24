@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xf75d10 NiBoolInterpolator::Collapse

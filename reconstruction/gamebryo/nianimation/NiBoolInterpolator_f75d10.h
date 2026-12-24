@@ -1,13 +1,21 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiBoolInterpolator, NiBoolInterpolator::Collapse, NiBoolData, NiKeyBasedInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBoolKey, NiPointer, NiBoolData::numKeys, keys, type, keySize, NiBoolInterpolator::boolValue, boolData, g_invalidBool, DeleteThis, refCount, fields: GUESS(low)
+// NiBoolInterpolator::Update6: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_time, a_interpTarget, a_value: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:120 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_1_f4.cpp:83 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+class NiObjectNET;
 
 extern const std::uint8_t g_invalidBool;
 
@@ -132,6 +140,9 @@ class NiBoolInterpolator : public NiKeyBasedInterpolator
 {
 public:
     void Collapse();  // compared: 0xf75d10
+
+    // Writes the value at a time. Returns false when there is none.
+    bool Update6(float a_time, NiObjectNET* a_interpTarget, bool& a_value);  // compared: 0xf75b20
 
     std::uint8_t          boolValue;  // 18
     NiPointer<NiBoolData> boolData;   // 20

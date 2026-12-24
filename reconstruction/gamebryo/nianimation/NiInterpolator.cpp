@@ -1,4 +1,4 @@
-// Source exposure: mixed
+// Source exposure: mixed; also the public Fallout 4 sibling, named by the origin check only.
 // Bodies adapted from community sources: none; tools/check_origin.py is run by attempt.
 // 0xf6cda0 NiInterpolator::~NiInterpolator
 // 0xf6cd40 NiInterpolator::ResolveDependencies
