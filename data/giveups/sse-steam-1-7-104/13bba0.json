@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13bba0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "element as two tag-and-point pairs; pair assignment holds the tag, copies the point through a delegating const",
+        "pair assignment builds a whole copy through delegating constructors, then writes the point before the tag",
+        "pair assignment builds the copy by passing the tag and three floats to the constructor",
+        "point assignment takes its source by value; pair assignment copies point then tag",
+        "pair assignment passes three floats then the tag by value to a setter",
+        "pair assignment hands its source by value to a setter"
+      ],
+      "still_differs": "same size; each pair of a tag and a point is read in another order",
+      "suspected_cause": "the assignment operator of the element",
+      "best_similarity": 70.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/13bba0/1"
+      }
+    }
+  ]
+}
