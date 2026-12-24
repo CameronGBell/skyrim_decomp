@@ -20,7 +20,7 @@ struct TextSetting646170
 
 extern const char gDateTimeFormat[];  // layout of weekday, time, day and month
 extern const char gYearFormat[];      // layout of the appended year
-extern const char gUnknownDayName[];  // for a weekday outside 0 to 6, which the caller never produces
+extern const char gUnknownDayName[];  // the fallback for a weekday number that has no name
 
 extern const char* gAmText;        // shown before noon
 extern const char* gPmText;        // shown from noon on

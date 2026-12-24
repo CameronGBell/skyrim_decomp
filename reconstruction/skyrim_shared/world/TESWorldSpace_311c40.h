@@ -37,8 +37,8 @@ struct TESRegionList : BSSimpleList<TESRegion*>
 {
     virtual ~TESRegionList();
 
-    // The rest of the list. The later nodes may be plain list nodes, so use only the list part of the result.
-    // NOTE: 0x311c40 matches with this conversion and did not match with a walk over plain list nodes.
+    // Returns the next entry as a region list, or null at the end. The pinned listing converts every next pointer back to
+    // the region list that has the entry as its base, and keeps null as null.
     TESRegionList* GetNext() const { return static_cast<TESRegionList*>(m_pkNext); }
 };
 
