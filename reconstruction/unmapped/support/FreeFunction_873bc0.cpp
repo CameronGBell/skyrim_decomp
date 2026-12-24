@@ -6,7 +6,7 @@
 // CI hash: 0x873bc0 ?Function873bc0@@YAIAEAV?$BSTArray@UElement873bc0@@V?$BSTSmallArrayHeapAllocator@$0BAA@@@@@PEAXI@Z
 #include "FreeFunction_873bc0.h"
 
-// Grows the array by one and, when there is room, fills the new element.
+// Asks the array for one more element and fills it when the array gave one; returns its index, or 0xFFFFFFFF.
 std::uint32_t Function873bc0(BSTArray<Element873bc0, BSTSmallArrayHeapAllocator<0x100>>& a_array, void* a_object, std::uint32_t a_value)
 {
     typedef BSTSmallArrayHeapAllocator<0x100> Allocator;

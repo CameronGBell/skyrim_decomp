@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers through reconstruction/skyrim_shared/forms/TESForm.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_milliseconds: GUESS(low); parameter names
 // Obj7d84f0, Obj7d84f0Entry, Obj7d84f0Lock, Obj7d84f0Guard, Obj7d84f0Output: GUESS(low) STANDIN; the classes are not identified
 // Obj7d84f0::Contains, Obj7d84f0::Dump, Print, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, word, lock, entries, count, handle, form, unk00, unk10, unk10Bytes, unk1C, a_lock, a_handle, a_output, a_type, a_flags, a_format, gObj7d84f0Format: GUESS(low)
 // Lock, Unlock: GUESS(low)

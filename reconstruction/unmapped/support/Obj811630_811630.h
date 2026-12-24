@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// a_other: GUESS(low); parameter names
 // Obj811630, Obj811630Settings, Obj811630SlotStorage, Obj811630SlotCount, Obj811630Slots, Obj811630Slot: GUESS(low) STANDIN; the classes are not identified
 // Obj811630::Obj811630, slots, data, capacity, size, a_settings: GUESS(low)
 // unk00, unk08, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54: GUESS(low)

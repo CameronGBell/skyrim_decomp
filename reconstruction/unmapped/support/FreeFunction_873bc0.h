@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing and its run-time type information; sibling game-code names and body, through BSTArray_3aa130.h).
 // Code origin: the append steps follow BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h, adapted there from the sibling; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low); parameter names
 // Function873bc0, a_array, a_object, a_value, index, item: GUESS(low)
 // BSTSmallArrayHeapAllocator: EXE_RTTI; the growth functor's type information spells it with 256 inline bytes
 // AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
