@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; names from the repo unit for 0x80ef80).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; names from the repo unit for 0x80ef80; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaHoldPosition, CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject, NiRefObject: EXE_RTTI STANDIN; only what the constructor needs
@@ -6,6 +6,7 @@
 // CombatAreaHoldPosition::CombatAreaHoldPosition: EXE_RTTI; CrashLogger names this address after the base CombatAreaReference, but the object ends up with the CombatAreaHoldPosition vtable
 // NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::refCount, NiRefObject::unk0C, gRefObjectCount, gAITimerClock, AITimer::Start, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::reference, CombatAreaReference::unk54, kRadiusAreaType, kHoldPositionAreaType, kTimerSeconds, a_owner, a_location, a_radius, a_duration: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

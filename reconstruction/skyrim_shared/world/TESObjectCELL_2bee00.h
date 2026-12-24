@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; binary-analysis of the pinned image; repo units).
+// Source exposure: mixed (community headers; CrashLogger PDB names; binary-analysis of the pinned image; repo units; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; declarations follow CommonLibSSE-NG and the repo's cell units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL::GetExteriorWaterHeight, cellFlags, waterHeight, worldSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace, TESWorldSpace::GetDefaultWaterHeight, TESObjectCELL, IsInteriorCell, Flag, kIsInteriorCell, kHasWater: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ContainsWater, kNoWaterHeight, kOwnWaterHeightLimit, unk00, unk42, unk7C: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>
