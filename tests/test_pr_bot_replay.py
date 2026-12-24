@@ -1174,6 +1174,27 @@ class MainMovesTests(Replay):
         names = self.w.main_files()
         self.assertTrue({'reconstruction/fx/other.txt', unit_path(0x1000)} <= names)
 
+    def test_a_landing_that_loses_the_race_for_main_shows_each_of_its_parts(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        run, lost = self.bot.run, []
+
+        def beaten_once(argv, *args, **kwargs):
+            if argv[:2] == ['git', 'push'] and argv[-1] == 'HEAD:main' and not lost:
+                lost.append(argv)
+                self.w.move_main({'reconstruction/fx/other.txt': 'moved\n'})
+            return run(argv, *args, **kwargs)
+        self.bot.run = beaten_once
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        steps = [step for _, step, _ in meter.steps]
+        self.assertEqual(steps[steps.index('land-wait'):],
+                         ['land-wait', 'land-merge', 'land-build', 'land-records', 'land-push',
+                          'land-again', 'land-records', 'land-push', 'finish', 'comment'])
+        self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
+        self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
+
     def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
         base_unit = unit(0x1000)
         self.w.move_main({unit_path(0x1000): base_unit})
