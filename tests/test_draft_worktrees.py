@@ -19,6 +19,14 @@ from digest_v2 import tu_digest
 from repo_fixture import Repo, BUILD, git, rmtree
 
 
+def is_attempt(command):
+    """Whether a patched subprocess.run call starts the verifier's attempt script.
+
+    The demangler is run without arguments, and only where llvm-undname is installed.
+    """
+    return len(command) > 1 and Path(command[1]).as_posix().endswith('/tools/verifier/attempt')
+
+
 class DraftWorktrees(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()).resolve()
@@ -57,7 +65,7 @@ class DraftWorktrees(unittest.TestCase):
         return wq.claim(self.q, 'worker-' + tier, profile='claude-low', tier=tier)
 
     def clean_attempt(self, command, cwd=None, **kwargs):
-        if Path(command[1]).as_posix().endswith('/tools/verifier/attempt'):
+        if is_attempt(command):
             directory = Path(command[2])
             task = drafts.read(directory / 'task.json')
             dest = directory / 'attempts/001'
@@ -504,7 +512,7 @@ class DraftWorktrees(unittest.TestCase):
         fake = self.clean_attempt
 
         def fail_dependency(command, cwd=None, **kwargs):
-            if Path(command[1]).as_posix().endswith('/tools/verifier/attempt'):
+            if is_attempt(command):
                 task = drafts.read(Path(command[2]) / 'task.json')
                 if any(f['symbol'] == 'AcceptedBase' for f in task['functions']):
                     return subprocess.CompletedProcess(command, 1, '', 'accepted base copy differs')

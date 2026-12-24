@@ -151,3 +151,13 @@ def include_closure(root, compiled, roots=None):
     if cache is not None:
         cache['closures'][closure_key] = tuple(result)
     return result
+
+
+def fresh_closure(root, compiled, roots=None):
+    """`include_closure` for a caller without a cache scope: every folder is read once for this call.
+
+    The reference lists a folder again for every path it tries, and one folder of the tree holds about 60,000
+    files. Nothing is kept after the call, so a tree that changes between two calls is read again.
+    """
+    with source_digest_cache():
+        return include_closure(root, compiled, roots)

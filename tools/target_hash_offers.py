@@ -14,6 +14,7 @@ import time
 
 import claimable
 import contrib
+from contrib_publication import MAX_FUNCTIONS
 from pecoff import PeImage
 import target_hashes as hashes
 
@@ -26,7 +27,7 @@ VERDICT_RANK = {'supported': 0, 'caution': 1}
 SIZE_TIERS = (64, 256, 1024)  # small, small-medium, medium; above is large
 UNNAMED_HOW = {'placeholder'}
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')  # private plans of internal workers, relative to the bot root
-ON_DEMAND_MAX = 256  # PR-claimed functions published per run; at least one PR's cap of new functions
+ON_DEMAND_MAX = MAX_FUNCTIONS  # PR-claimed functions published per run: all of the largest PR, since the bot asks once per head
 # Static initializers and teardowns can be claimed on demand outside the ordinary-only window.
 ON_DEMAND_KINDS = claimable.ON_DEMAND_KINDS
 PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as abandoned and stops reserving
@@ -375,8 +376,8 @@ def main(argv=None):
                    help='a --reserved-dir with no file written for this many hours stops reserving; 0 keeps every plan')
     p.add_argument('--range',dest='rva_range',type=lambda v:tuple(int(x,0) for x in v.split('-')),
                    help='LOW-HIGH: offer every qualifying function with LOW <= RVA < HIGH, ignoring the low-water mark')
-    p.add_argument('--extra-rva',action='append',default=[],type=lambda v:int(v,0),
-                   help='RVA an open PR claims that has no row yet; published when it is a real function start (repeatable)')
+    p.add_argument('--extra-rva',action='extend',default=[],type=lambda v:[int(x,0) for x in v.split(',')],
+                   help='RVA, or comma-separated RVAs, an open PR claims that have no row yet; published when they are real function starts (repeatable)')
     p.add_argument('--resize',action='append',default=[],type=lambda v:int(v,0),
                    help='published RVA whose size the function table replaces; otherwise a published size stays (repeatable)')
     a=p.parse_args(argv)

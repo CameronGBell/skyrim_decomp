@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations and names written for this unit
 // SPDX-License-Identifier: CC0-1.0
 // Objd6e480, Objd6e480::Functiond6e480: STANDIN GUESS(low)
-// Listenerd6e480, Listenerd6e480::Unk_00, Listenerd6e480::Unk_01, Linksd6e480, Noded6e480, Objd6e480::GetEndLinks, unk00, unk10, next: STANDIN GUESS(low)
+// Listenerd6e480, Listenerd6e480::Unk_00, Listenerd6e480::Unk_01, Linksd6e480, Noded6e480, Objd6e480::GetEnd, unk00, unk10, next: STANDIN GUESS(low)
 // BSEffectShaderProperty::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24); the recorded name, not used: the body clones nothing, it calls every node of a list
 // Owner: unidentified, so the stand-in is named after its address.
 #pragma once
@@ -43,10 +43,12 @@ public:
     // Calls every node in the list with this owner.
     void Functiond6e480();  // compared: 0xd6e480
 
-    // The link fields that close the list.
-    inline Linksd6e480* GetEndLinks()
+    // The end of the list as a node pointer, for comparison only. The owner holds just the link fields, so there is
+    // no node behind it and it is never read; the original makes the same conversion, with its null check, once.
+    inline Noded6e480* GetEnd()
     {
-        return &unk10;
+        Linksd6e480* const marker = &unk10;
+        return static_cast<Noded6e480*>(marker);
     }
 
     std::uint8_t unk00[0x10];  // 00

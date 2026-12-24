@@ -186,6 +186,10 @@ def recipe_problem(root, cpp_text, summary):
     if not path.is_file():
         return f'the unit names recipe {recipe}, which does not exist; fix: name a recipe under reconstruction/recipes/'
     if summary.get('recipe_sha256') != hashlib.sha256(path.read_bytes()).hexdigest():
+        used = summary.get('recipe')
+        if not found and used and used != DEFAULT_RECIPE:
+            return (f'the unit has no "// Recipe:" line, so {DEFAULT_RECIPE} is assumed, but the last compare used {used}; '
+                    f'fix: add "// Recipe: {used}" to the unit header, then run compare again')
         return (f'the recipe file {recipe} changed since the last compare; '
                 'fix: run compare again so the report binds the current recipe')
     return None

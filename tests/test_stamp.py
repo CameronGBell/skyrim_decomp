@@ -263,6 +263,7 @@ class GeneratorLayoutTests(unittest.TestCase):
         self.assertEqual(stamp.resolve_area('One', classes, {})[0], None)
         classes['Two']['parent'] = 'Actor'
         self.assertEqual(stamp.resolve_area('One', classes, {}), ('actors', 'base-prefix', 'Actor'))
+        self.assertEqual(stamp.resolve_area('GFxLoader', {}, {}), ('thirdparty/scaleform', 'prefix', 'GFxLoader'))
         self.assertEqual(stamp.resolve_area('One', classes, {'Two': 'inventory'}),
                          ('inventory', 'base-unit', 'Two'))
 
