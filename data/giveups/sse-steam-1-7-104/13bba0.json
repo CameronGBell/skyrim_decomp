@@ -6,12 +6,12 @@
     {
       "category": "register-schedule",
       "tried": [
-        "element as two tag-and-point pairs; pair assignment holds the tag, copies the point through a delegating const",
-        "pair assignment builds a whole copy through delegating constructors, then writes the point before the tag",
-        "pair assignment builds the copy by passing the tag and three floats to the constructor",
-        "point assignment takes its source by value; pair assignment copies point then tag",
-        "pair assignment passes three floats then the tag by value to a setter",
-        "pair assignment hands its source by value to a setter"
+        "each element as two pairs of a tag and a point, the pair assignment copying the point through a constructor",
+        "the pair assignment builds a whole copy, then writes the point before the tag",
+        "the pair assignment builds the copy from the tag and three floats",
+        "the point assignment takes its source by value",
+        "the pair assignment passes three floats and the tag by value to a setter",
+        "the pair assignment hands its source by value to a setter"
       ],
       "still_differs": "same size; each pair of a tag and a point is read in another order",
       "suspected_cause": "the assignment operator of the element",

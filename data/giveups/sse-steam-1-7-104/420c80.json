@@ -6,12 +6,12 @@
     {
       "category": "register-schedule",
       "tried": [
-        "first draft: named global floats, literal 0.01, 100 and 0.5, ternaries for larger and lesser, a rounding helpe",
-        "named the percent, level and result scales as globals, lerp added before base plus larger, rounding adds a com",
-        "scales written as literals: 0.1 for the two inputs, 10 for the result, 0.01 per level, 100 per percent",
-        "the uncapped sum and the capped total are separate locals; compare written with the larger percentage on the left",
-        "both rounded percentages kept in locals, total first; condition written as not greater than",
-        "rounded floats kept in locals and converted in the condition",
+        "first draft with named global floats and ternaries for the larger and lesser value",
+        "the percent, level and result scales as named globals, the interpolation added before the base",
+        "the scales written as literals",
+        "the uncapped sum and the capped total as separate locals",
+        "both rounded percentages kept in locals, the total first",
+        "the rounded floats kept in locals and converted in the condition",
         "a helper that returns the whole percentage, used on both sides"
       ],
       "still_differs": "same size; the two percentages are compared in the other order",

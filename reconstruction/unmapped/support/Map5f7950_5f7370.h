@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Entry5f7370, Map5f7950_5f7370: STANDIN GUESS(low); partial views, the regions named by offset are not identified
 // Entry5f7370::unk00, Entry5f7370::unk18, Entry5f7370::unk1C, Entry5f7370::unk20, Entry5f7370::handle, Entry5f7370::unk38, Entry5f7370::next, Entry5f7370::SetValue: GUESS(low)
-// Map5f7950_5f7370::entries, Map5f7950_5f7370::unk08, Map5f7950_5f7370::lock, Map5f7950_5f7370::entryCount, FindEntry, Function5f7370, Function5f73e0, Function5f74e0, a_handle, a_value: GUESS(low)
+// Map5f7950_5f7370::entries, Map5f7950_5f7370::unk08, Map5f7950_5f7370::lock, Map5f7950_5f7370::entryCount, FindEntry, Function5f7370, Function5f73e0, Function5f74e0, a_handle, a_value, locker, entry: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

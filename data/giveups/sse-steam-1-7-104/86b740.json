@@ -6,7 +6,7 @@
     {
       "category": "control-flow",
       "tried": [
-        "first draft: two normalized directions, arc cosine of their dot product, mirrored limit past a right angle; fa",
+        "first draft: two normalized directions, the arc cosine of their dot product, mirrored past a right angle",
         "the direction to the second point built first; two returns for the two sides of a right angle",
         "each direction built and normalized in turn; the unmirrored case returns first",
         "angle computed by a helper taking both directions by value",
