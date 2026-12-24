@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; the sibling part of reconstruction/bscore/BSTArray_3aa130.h is not used; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array base and functor come from reconstruction/bscore/BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SmallStorage7dbc80: EXE_RTTI STANDIN
+// SmallStorage7dbc80: GUESS(low) STANDIN; stands for BSTSmallArrayHeapAllocator, the name in the run-time type information
 // Obj7dbc80: GUESS(low); no owner evidence, named by address
 // Obj7dbc80::Obj7dbc80, Element7dbc80, Element7dbc80::Element7dbc80, Table7dbc80, Table7dbc80::Table7dbc80, Singleton7dbc80, Singleton7dbc80::Singleton7dbc80, Singleton7dbc80::~Singleton7dbc80, SmallStorage7dbc80::SmallStorage7dbc80, Allocate, Reallocate, Deallocate, QBuffer, g_obj7dbc80, g_invalid7dbc80, kCount, capacity, heap, local, items, i, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, N, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
 #pragma once

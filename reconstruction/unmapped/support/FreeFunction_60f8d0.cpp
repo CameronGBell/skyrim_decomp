@@ -22,7 +22,8 @@ inline void DestroyAll(BSTArray<PendingCallback60f8d0>& a_array)
     }
 }
 
-// Under the lock: forgets the registration handle, runs every waiting callback with a_reason, then drops them all.
+// Under the lock: forgets the registration handle, notes a reason of zero in gZeroReasonSeen60f8d0, runs every waiting
+// callback with a_reason, drops them all and clears gFlag60f8d0.
 void Schedule60fa00(unsigned a_reason)
 {
     BSAutoLock<BSCriticalSection> lock(gCallbackLock60f8d0);

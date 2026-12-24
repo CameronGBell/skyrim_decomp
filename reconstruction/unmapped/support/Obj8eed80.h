@@ -13,7 +13,9 @@
 // Three floats copied one by one.
 struct Point8eed80
 {
+    // Leaves the coordinates unset.
     Point8eed80() = default;
+    // Copies each coordinate.
     Point8eed80(const Point8eed80& a_rhs) :
         x(a_rhs.x), y(a_rhs.y), z(a_rhs.z)
     {}
@@ -33,6 +35,7 @@ struct Pair8eed80
 // An array element of two words.
 struct Item8eed80
 {
+    // Copies both words.
     Item8eed80(const Item8eed80& a_rhs) :
         unk00(a_rhs.unk00), unk04(a_rhs.unk04)
     {}
@@ -59,7 +62,8 @@ public:
     Obj8eed80(const Source8eeeb0& a_source);  // compared: 0x8eeeb0, in Obj8eed80_8eeeb0.cpp
 
     std::uint32_t unk00;                               // 00
-    Point8eed80 unk08 alignas(8);                      // 08
+    std::uint32_t unk04;                               // 04, set by neither constructor
+    Point8eed80 unk08;                                 // 08
     void* unk18;                                       // 18
     float unk20;                                       // 20
     Pair8eed80 unk24;                                  // 24

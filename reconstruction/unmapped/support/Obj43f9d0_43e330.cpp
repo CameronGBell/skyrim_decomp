@@ -13,7 +13,8 @@ namespace
     constexpr std::uint32_t kContext43e330 = 0x25;
 }
 
-// The base records the instance; builds three empty arrays, then under context kContext43e330 copies three setting
+// The base records the instance; clears unk08, unk10, unk18 and unk70, sets unk74 to 1 and builds three empty arrays. Then,
+// under context kContext43e330 copies three setting
 // bytes, sets unk78, writes 3.0 to the scene node and stores the square of a setting in unk80.
 Obj43f9d0::Obj43f9d0() :
     unk08(nullptr),

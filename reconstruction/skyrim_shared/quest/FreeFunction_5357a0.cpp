@@ -23,7 +23,8 @@ inline std::uint32_t FindChild(const BSTArray<BGSStoryManagerNodeBase*>& a_child
     return found;
 }
 
-// Removes one child slot and closes the gap; a last slot is only dropped when the array has storage.
+// Removes one child slot and closes the gap. The only child of an array is dropped without a move, and only when the
+// array has storage.
 inline void RemoveChildAt(BSTArray<BGSStoryManagerNodeBase*>& a_children, std::uint32_t a_index)
 {
     BGSStoryManagerNodeBase** const elements = a_children.data;

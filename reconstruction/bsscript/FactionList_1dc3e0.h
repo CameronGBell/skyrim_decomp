@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FactionList, Function1dc3e0, FactionRankArray, TESFaction, a_base: GUESS(low); declared by reconstruction/bsscript/GameFunctions_3659e0.h
 // FactionRank1dc3e0, FactionRanks1dc3e0, FactionEntries1dc3e0, faction, rank, FirstOf1dc3e0, a_array, T, kNoRank, ranks, list, entry: GUESS(low) STANDIN
-// AppendCopy1dc3e0: SIBLING(fo4-private@1b765c70, author-permission)
-// a_value, index, A: GUESS(low)
+// AppendCopy1dc3e0, a_value, index, A: GUESS(low); the body adapts BSTArray::Add as stated below
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through reconstruction/bscore/BSTArray_3aa130.h, with the new item filled by the standard library
 #pragma once

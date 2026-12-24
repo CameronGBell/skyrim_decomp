@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Obj7dbc80.h"
 
-// Records itself as the one instance and fills the table with kCount empty elements.
+// Records itself as the one instance and fills the table with kCount empty elements when the table gets room for them.
 Obj7dbc80::Obj7dbc80()
 {
 }
