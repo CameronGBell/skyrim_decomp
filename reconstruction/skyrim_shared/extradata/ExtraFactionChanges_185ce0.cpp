@@ -33,7 +33,7 @@ inline void ExtraFactionChanges::WriteRankEntry(TESFaction* a_faction, std::int8
 }
 
 // Gives each non-null faction of the actor base rank -1 in the change list, adding an entry when it has none, then sets
-// the rank of every change entry to -1.
+// the rank of every change entry to -1. Memory context scopes cover the call and each faction.
 void ExtraFactionChanges::Function185ce0(TESNPC* a_base)
 {
     MemoryContextScope scope(kFactionMemoryContext);
