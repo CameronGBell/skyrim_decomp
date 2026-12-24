@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -7,6 +7,8 @@
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover::Function7918b0, Request3350988, Request3350988::Release, Request3350988::references, MovementStateQuery3350988::Query01, MovementStateQuery3350988::Query03, MovementStateQuery3350988::Query04, a_request, a_outFlag, object: GUESS(low)
 // ActorMover::Function791b50, Actor::CurrentMovementController, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementStateQuery3350988, MovementStateQuery3350988::Query0D, MovementInterfaceKey, g_movementInterfaceKey3350988, controller, UnkNN, unk*: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

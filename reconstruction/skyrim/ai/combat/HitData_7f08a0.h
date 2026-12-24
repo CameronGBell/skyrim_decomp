@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; repo unit NiTransformData_f70c60; the FNV and Fallout 3 siblings, named by the origin check only; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; repo unit NiTransformData_f70c60; the FNV and Fallout 3 siblings, named by the origin check only; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; NiPointer::operator= adapted from reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HitData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -13,6 +13,8 @@
 // Adapted bodies: NiPointer::operator=, the instantiation of the body in reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, which adapts reconstruction/gamebryo/nianimation/NiTransformInterpolator_f63370.h (CC0-1.0).
 // The origin check reports BSPointerHandle::operator= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT) and NiPoint3::operator= to the Fallout 3 body below; both were written from the pinned image listing, and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_d_o2.cpp:473 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
