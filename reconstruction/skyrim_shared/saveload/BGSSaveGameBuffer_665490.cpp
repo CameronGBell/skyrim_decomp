@@ -12,11 +12,11 @@ struct StaticDataReaders
 	static std::uint32_t ReadStatic24a670();
 };
 
-// StaticDataVisitor, StaticDataSaver, Visit, VisitStaticData24a510: GUESS(low)
+// StaticDataReaders, ReadStatic24a670, StaticDataVisitor, StaticDataSaver, Visit, VisitStaticData24a510: GUESS(low)
 // Receives the entries of the static data one by one.
 struct StaticDataVisitor
 {
-	virtual std::uint32_t Visit(const std::uint64_t& a_key, const std::uint64_t& a_value, std::uint32_t a_unk10, std::uint32_t a_unk14, std::uint8_t a_unk18);  // 00
+	virtual std::uint32_t Visit(const std::uint64_t& a_key, const std::uint64_t& a_value, std::uint32_t a_unk10, std::uint32_t a_unk14, std::uint8_t a_unk18) = 0;  // 00
 };
 
 // Saves every entry to a buffer. Its table is at 0x1914aa8.

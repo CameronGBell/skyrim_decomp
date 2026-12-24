@@ -175,7 +175,8 @@ public:
         return index;
     }
 
-    // Appends a temporary item. Unlike the copying overload, it does not test the returned index.
+    // The rvalue overload, as std::vector has one; the temporary first point binds to it.
+    // Unlike the copying overload, it does not test the returned index.
     std::uint32_t Add(T&& a_item)
     {
         std::uint32_t index = AddUninitialized();

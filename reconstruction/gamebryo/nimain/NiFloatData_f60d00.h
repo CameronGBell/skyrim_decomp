@@ -16,7 +16,7 @@ struct NiFloatData
 {
     // Releases the old keys through the per-type routine, then stores the new keys, or clears all fields unless keys, count and type are all set.
     void Functionf60d00(FloatKeyLeaf* a_keys, std::uint32_t a_count, std::int32_t a_type);  // compared: 0xf60d00
-    std::uint8_t unknown00[0x10];
+    std::uint8_t unknown00[0x10];  // the reference-counted base; not accessed here
     std::uint32_t count;
     FloatKeyLeaf* keys;
     std::int32_t type;

@@ -31,8 +31,7 @@ class BGSSaveFormBuffer;
 template <class T>
 class BSTSmartPointer;
 
-// NiRefObject, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT);
-// the compared destructor reads the count at +0x8 through NiPointer's inline release.
+// NiRefObject, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the count is at +0x8.
 class NiRefObject
 {
 public:
@@ -47,8 +46,8 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject community size");
 
-// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the compared destructor
-// calls its virtual slot 1 through NiRefObject, so no field is represented in this unit.
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); no field of it is
+// represented in this unit.
 class NiAVObject : public NiRefObject
 {
 public:
@@ -94,8 +93,7 @@ public:
 };
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle community size");
 
-// PlayerInputHandler is the second polymorphic base of ThirdPersonState at +0x20; its vftable
-// pointer is the second store the compared destructor makes.
+// PlayerInputHandler is the second polymorphic base of ThirdPersonState at +0x20.
 class PlayerInputHandler
 {
 public:
