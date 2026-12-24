@@ -422,7 +422,7 @@ def compare_units(ctx, root, work, units, manifest):
 
     def check(job):
         index, (unit, refs, causes, _closure) = job
-        failure = failures.get(unit)
+        failure, lacking = failures.get(unit), None
         if failure is None:
             try:
                 if unit in prefetched:
@@ -431,12 +431,14 @@ def compare_units(ctx, root, work, units, manifest):
                     recipe = recipes[unit]
                     obj = compile_unit(ctx, root, unit, recipe, work / str(index), tools[recipe])['object']
                 blob = obj.read_bytes() if obj is not None else None
-            except (OSError, Stop, ValueError):
-                failure = 'compile or include check failed'
+            except (OSError, Stop, ValueError) as exc:
+                lacking = getattr(exc, 'data', {}).get('toolset')
+                failure = f'toolset {lacking} not installed' if lacking else 'compile or include check failed'
         rows = []
         for fn, record in refs:
             rva = fn['rva']
-            row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes, result='mismatch')
+            row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes,
+                       result='not-checked' if lacking else 'mismatch')
             if failure:
                 row['reason'] = failure
             else:

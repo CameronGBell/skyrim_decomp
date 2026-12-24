@@ -347,6 +347,14 @@ class LintTests(unittest.TestCase):
         self.assertEqual(self.problems(), [])
         self.assert_problem('evidence', source=SOURCE.replace('#include', '// Evidence: findings/none.md\n#include'))
         self.assert_problem('Recipe:', source=SOURCE.replace('#include', '// Recipe: reconstruction/recipes/none.json\n#include'))
+        # The Update 1 compiler is admitted for library code only.
+        (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
+        update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
+        self.assert_problem('recorded libraries only', source=update1)
+        self.assert_problem('recorded libraries only',
+                            source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
+        self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
+        self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.
@@ -966,6 +974,18 @@ class CompactHeaderTests(LintTests):
             self.assertEqual(self.compact(header), [], repo)
             self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
             self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
+
+    def test_a_subversion_revision_is_a_label_for_gameswf_only(self):
+        label = 'COMMUNITY(tu-testbed/gameswf@r1714, public-domain)'
+        self.assertEqual(lint.COMMUNITY_LABEL.match(label).group(2), 'r1714')
+        line = lint.OTHER_LIBRARIES['tu-testbed/gameswf'][0]
+        self.copy_licence('licenses/gameswf-r1714.txt')
+        header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+        self.assertEqual(self.compact(header), [])
+        for bad in (label.replace('tu-testbed/gameswf', 'madler/zlib'), label.replace('r1714', 'r'),
+                    label.replace('r1714', 'r17a')):
+            self.assertIsNone(lint.COMMUNITY_LABEL.match(bad), bad)
+            self.assertTrue(self.compact(header.replace(label, bad)), bad)
 
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']

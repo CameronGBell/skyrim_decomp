@@ -178,7 +178,7 @@ Source rules:
   path in the `.cpp`), and with the task's recipe when the unit names none. CI uses that same declared recipe
   for `// CI hash:` requests and falls back to the default v141 recipe for a unit that names none. A recipe
   also names the compiler (by the `cl.exe` hash it records): Havok code uses the `msvc-19.00.23918-*` recipes
-  (VS 2015 Update 2); see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
+  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries only and cannot merge until CI installs it; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
 - PDB layouts: when `start` prints `PDB layout`, read that class header for field names, offsets and bases. A unit that
   already declares the class takes just the members it needs into its own header (a second definition of the class
   in one include closure fails); a unit that does not may include it as `"generated/crashlogger_pdb/types/X.h"` with

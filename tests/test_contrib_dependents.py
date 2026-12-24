@@ -321,6 +321,18 @@ class DependentChecks(unittest.TestCase):
             rows_no_fb = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_not_called()
         self.assertEqual(rows_no_fb[0]['result'], 'mismatch')
+        # A compiler that is not installed here is named, still holds the edit back, and is no mismatch.
+        missing = contrib.Stop(contrib.MISSING, 'toolset 19.00.23506 not installed: ...', toolset='19.00.23506')
+        with patch('contrib.check_toolchain', return_value={}), \
+                patch('contrib_dependents.prefetch_objects', return_value={}), \
+                patch('contrib.compile_unit', side_effect=missing):
+            lacking = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
+        self.assertEqual((lacking[0]['result'], lacking[0]['reason']), ('not-checked', 'toolset 19.00.23506 not installed'))
+        problems, warnings = [], []
+        with patch.object(dependents, 'recheck', return_value=dict(units=1, seconds=0.0, functions=lacking)):
+            contrib.check_dependents(self.ctx, [('M', self.header)], 'HEAD', problems, warnings)
+        self.assertEqual((len(problems), warnings), (1, []))
+        self.assertIn('toolset 19.00.23506 not installed after editing', problems[0])
         # contrib.check_dependents surfaces re_recorded rows as warnings naming old -> new.
         problems, warnings = [], []
         with patch.object(dependents, 'recheck', return_value=dict(units=1, seconds=0.0, functions=rows)):

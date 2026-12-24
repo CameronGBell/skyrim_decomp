@@ -208,11 +208,11 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
                         '--global, or GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL '
                         'under [extra_env]')
     backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
-    if backend not in ('codex', 'claude', 'agy'):
-        problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
-    elif backend == 'codex':
-        if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
-            problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    if backend == 'claude':
+        from pr_bot import CLAUDE_CLI_REFUSED
+        problems.append(CLAUDE_CLI_REFUSED)
+    elif backend not in ('codex', 'agy'):
+        problems.append(f'SR_REVIEW_BACKEND must be one of codex, agy (got {backend!r})')
     elif not which(backend, path=env.get('PATH')):
         problems.append(f'reviewer CLI ({backend}) is missing from the service PATH')
     try:
@@ -516,13 +516,29 @@ def run_service(config, platform=sys.platform, sleep=time.sleep, run=subprocess.
         sleep(DELAY)
 
 
+def run_session(config, number, run=subprocess.run, extra=()):
+    """Take one PR from compare to merge with this checkout's own bot code; its review is answered in the session."""
+    env = {**pin_identity(config.login, config.env(), run), 'SR_REVIEW_BACKEND': 'session'}
+    if not env.get('SR_REVIEW_MODEL', '').strip().startswith('claude-'):
+        env.pop('SR_REVIEW_MODEL', None)  # another provider's model, which no subagent of the session can be
+    return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), 'pr', str(number), '--root', str(config.root), *extra],
+               cwd=config.root, env=env).returncode
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=Path(os.environ.get('SR_BOT_SERVICE_CONFIG')
                                                           or ROOT / '.local/pr-bot/service.toml'))
     parser.add_argument('--service-path', help=argparse.SUPPRESS)
-    parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run'])
+    parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run', 'session'])
+    parser.add_argument('number', type=int, nargs='?', help='session: the pull request to work on')
+    parser.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
+    parser.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
     args = parser.parse_intermixed_args(argv)
+    if (args.fix or args.land) and args.command != 'session' or args.fix and args.land:
+        parser.error('--fix and --land belong to `session`, one of them at a time')
+    if (args.command == 'session') != (args.number is not None):
+        parser.error('`session` needs a pull request number, and only it takes one')
     if args.command == 'run' and sys.platform == 'win32' and sys.stdout is None:  # started by pythonw.exe
         return run_hidden(sys.argv[1:] if argv is None else argv)
     try:
@@ -536,6 +552,8 @@ def main(argv=None):
         operator = os.environ.get('SR_BOT_LOGIN', '').strip()
         if args.command != 'run' and operator and operator.casefold() != config.login.casefold():
             raise ValueError(f'SR_BOT_LOGIN pins {operator}, but this service belongs to {config.login}')
+        if args.command == 'session':
+            return run_session(config, args.number, extra=[f'--{name}' for name in ('fix', 'land') if getattr(args, name)])
         if args.command == 'run':
             if args.service_path is not None:
                 config = replace(config, extra_env={'PATH': args.service_path, **config.extra_env})

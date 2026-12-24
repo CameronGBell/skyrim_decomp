@@ -650,7 +650,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
         toolset = toolsets.toolset_of_recipe(root, ref['recipe'])
         if toolset not in bindirs:
             # A missing compiler is an infrastructure fault, not a verdict on the source.
-            raise ValueError('compiler toolchain unavailable')
+            raise toolsets.ToolsetMissing(toolset)
         tool = dict(status='ok', flavour='native', bin=str(bindirs[toolset]), root=str(bindirs[toolset].parents[6]))
         if key not in built:
             out_dir = work / str(len(built))
@@ -836,7 +836,7 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         report['error'] = type(exc).__name__
-        if isinstance(exc, (PrepareRevisionError, DeletionRefused)):
+        if isinstance(exc, (PrepareRevisionError, DeletionRefused, toolsets.ToolsetMissing)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
             report['findings'] = exc.findings
