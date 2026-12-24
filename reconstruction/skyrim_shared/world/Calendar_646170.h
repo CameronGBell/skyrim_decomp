@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TextSetting646170, unk00, text: STANDIN GUESS(low)
 // gDateTimeFormat, gYearFormat, gUnknownDayName, gAmText, gPmText, gFirstSuffix, gSecondSuffix, gThirdSuffix, gOtherSuffix, gDateSeparator, gMonthNames, gDayNames: GUESS(low)
-// sprintf_s: GUESS(low); the call goes to the formatted print wrapper in the image
+// sprintf_s: GUESS(low); named after the standard function that takes the same arguments
 #pragma once
 
 #include <cstddef>
@@ -20,14 +20,14 @@ struct TextSetting646170
 
 extern const char gDateTimeFormat[];  // layout of weekday, time, day and month
 extern const char gYearFormat[];      // layout of the appended year
-extern const char gUnknownDayName[];  // used when the weekday is out of range
+extern const char gUnknownDayName[];  // for a weekday outside 0 to 6, which the caller never produces
 
 extern const char* gAmText;        // shown before noon
 extern const char* gPmText;        // shown from noon on
-extern const char* gFirstSuffix;   // day numbers ending in one
-extern const char* gSecondSuffix;  // day numbers ending in two
-extern const char* gThirdSuffix;   // day numbers ending in three
-extern const char* gOtherSuffix;   // every other day number
+extern const char* gFirstSuffix;   // day numbers ending in one, except 11
+extern const char* gSecondSuffix;  // day numbers ending in two, except 12
+extern const char* gThirdSuffix;   // day numbers ending in three, except 13
+extern const char* gOtherSuffix;   // every other day number, 11, 12 and 13 among them
 extern const char* gDateSeparator;  // printed between the day and the month
 
 extern TextSetting646170* gMonthNames[];

@@ -49,7 +49,7 @@ void Calendar::GetTimeDateString(char* a_dest, std::uint32_t a_max, bool a_showY
     sprintf_s(a_dest, a_max, gDateTimeFormat, dayName, clockHour, minute, halfOfDay, day, suffix, gDateSeparator, monthName);
 
     if (a_showYear) {
-        char yearText[0x104];
+        char yearText[260];
         const std::uint32_t year = gameYear ? static_cast<std::uint32_t>(gameYear->value) : 77;
         sprintf_s(yearText, sizeof(yearText), gYearFormat, year);
         strcat_s(a_dest, a_max, yearText);
