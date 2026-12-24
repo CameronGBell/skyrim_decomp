@@ -35,4 +35,4 @@ python3 tools/std_callable_generate.py --exe "$SKYRIM_EXE" --out .local/std-call
 - Related shapes not attempted: a copy/move whose callable is copied with two scalar moves (39 members; a plain state array of any size compiles to the vector form, so the stand-in needs a member-wise copy shape that is not yet known) and the call slot (about 40 members; the stored target differs per member).
 - These runs supply one-host evidence only; second-host comparison and admitted review are pending.
 
-Neighbouring cluster, not shipped: 185 slot-3 members of `CopyableCallable<...bnet_std::detail::FunctionImpl<...>>` (82 bytes, one exception state) are the Bethesda.net client's own runtime. `docs/resource-guidelines.md` lists that client as out of scope, so it was recorded and left alone.
+Neighbouring cluster, not shipped: 185 slot-3 members of `CopyableCallable<...bnet_std::detail::FunctionImpl<...>>` (82 bytes, one exception state) are the Bethesda.net client's own runtime. They were left alone when this was written because `docs/resource-guidelines.md` then listed that client as out of scope. It no longer does, so they are open to draft.

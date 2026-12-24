@@ -1,12 +1,13 @@
-"""Render the README progress pictures, docs/progress.svg and docs/progress-map.svg, from tracked data only.
+"""Render the class overview's pictures (docs/class-overview.md), docs/progress.svg and docs/progress-map.svg, from tracked data only.
 
 Inputs: data/progress.json, data/scope.json and the match records referenced by accepted
-functions. The output is deterministic and self-contained: no timestamps, fonts, scripts or images.
+functions. The output is deterministic and self-contained: no timestamps, scripts or images.
 
 The picture is drawn at the width GitHub shows a README image, so its text is never scaled down,
 and no text is clipped to a shape: anything that needs a label gets a row or a column of its own.
 
-progress.svg is the summary. progress-map.svg is the class map: one cell per function, grouped by
+progress.svg is the matched share of each kind of code (the totals are docs/summary.svg,
+tools/build_summary_svg.py). progress-map.svg is the class map: one cell per function, grouped by
 area and class, with every class name written out above its cells instead of fitted inside them.
 
     python3 tools/build_progress_svg.py            write both pictures
@@ -23,18 +24,17 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import picture_style as look  # noqa: E402
 import progress_io  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memoized  # noqa: E402
+from scoped_memo import memo_scope, memoized  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'docs/progress.svg'
 MAP_OUTPUT = ROOT / 'docs/progress-map.svg'
-W, PAD = 840, 20
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-BG, TEXT, MUTED, TRACK = '#0d1117', '#e6edf3', '#9ba3ad', '#21262d'
-GREEN, AMBER, GREY, DARK = '#3fb950', '#d29922', '#6e7681', '#30363d'
-MIN_MARK = 2.0  # a nonzero count is never drawn thinner than this
+W, PAD = 840, 36
+BG = '#0b0c0d'                       # the ground of the frame, seen between the class map's cells
+DONE, OPEN = '#5f94bd', '#45474a'    # an accepted cell, in the level bar's blue, and one still to do
 
 # The bar is one measured partition of the denominator (every function except EH funclets and thunks), so each
 # segment's accepted functions come from the same functions as its total (#1567 and its review): the areas of
@@ -49,7 +49,7 @@ SEGMENTS = (('game', 'Game code, class known'),
             ('rest', 'Import thunks'))
 
 # data/scope-map.json buckets: which segment an accepted function is drawn in, or none when it is outside the
-# denominator (named apart in the headline).
+# denominator (counted nowhere in the picture).
 SCOPE_MAP = 'data/scope-map.json'
 OUTSIDE_DENOMINATOR = {'thunk': ('thunk', 'thunks'), 'eh-funclet': ('EH funclet', 'EH funclets'),
                        'outside-text': ('function outside .text', 'functions outside .text')}
@@ -87,7 +87,7 @@ def megabytes(n):
 
 
 def pct(part, whole):
-    return f'{100 * part / whole:.3f}%' if part else '0%'
+    return f'{100 * part / whole:.1f}%' if part else '0%'
 
 
 def wrap(text, width):
@@ -110,34 +110,28 @@ def load(root):
     return progress, scope
 
 
-def unit_of(fn, root):
-    """(area, class) of an accepted function's unit, read from its match record."""
-    return memoized(('unit_of', str(root), fn.get('report')), lambda: _unit_of(fn, root))
-
-
-def _unit_of(fn, root):
+def unit_in(text):
+    """(area, class) of the unit a match record names."""
     try:
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(text)
         parts = record['source']['compiled'].split('/')
         if parts[0] == 'reconstruction' and len(parts) > 2:
             # A second unit of a split class is `<Class>_<lowest rva>`; it counts for the class.
             return parts[1], re.sub(r'_[0-9a-f]{3,8}$', '', parts[-1].rsplit('.', 1)[0])
-    except (KeyError, OSError, ValueError):
+    except (AttributeError, KeyError, TypeError, ValueError):
         pass
     return 'unknown', None
 
 
 def units_of(fns, root):
-    """`unit_of` for each function, in the order given.
+    """(area, class) of each accepted function's unit, in the order given, read from the match records in bulk.
 
-    The inventory is not in shard order and the shard cache holds a fraction of the shards, so
-    reading the records in inventory order decompresses most shards many times over. The result
-    does not depend on the order records are read in.
+    Inside a `memo_scope` a record is read once, however many pictures ask for it.
     """
-    found = {}
-    for fn in sorted(fns, key=lambda fn: record_store.shard_key(root / str(fn.get('report') or ''))):
-        found.setdefault(fn.get('report'), unit_of(fn, root))
-    return [found[fn.get('report')] for fn in fns]
+    found = memoized(('units_of', str(root)), dict)  # filled here only
+    missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
+    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 
 TRACKED_MAP = object()
@@ -201,7 +195,7 @@ def segment_of(bucket, scope):
     if area in KIND_SEGMENT:
         return KIND_SEGMENT[area]
     treatment = {b['id']: b['treatment'] for b in scope['areas']['blocks']}.get(area)
-    return {'in_scope': 'game', 'out_of_scope': 'middleware'}.get(treatment, 'rest')
+    return {'game': 'game', 'library': 'middleware'}.get(treatment, 'rest')
 
 
 def segments(scope, st=None):
@@ -214,9 +208,9 @@ def segments(scope, st=None):
 
     def total(items):
         return sum(i['functions'] for i in items), sum(i['bytes'] for i in items)
-    sizes = {'game': total([b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed']),
+    sizes = {'game': total([b for b in blocks if b['treatment'] == 'game' and b['id'] != 'unattributed']),
              'unknown': total([b for b in blocks if b['id'] == 'unattributed']),
-             'middleware': total([b for b in blocks if b['treatment'] == 'out_of_scope']),
+             'middleware': total([b for b in blocks if b['treatment'] == 'library']),
              'generated': total([cats[k] for k in ('init', 'teardown') if k in cats])}
     sizes['rest'] = (den['functions'] - sum(f for f, _ in sizes.values()), den['bytes'] - sum(b for _, b in sizes.values()))
     st = st or {}
@@ -261,22 +255,9 @@ def share(part, whole):
     return '<1%' if 0 < p < 1 else f'{p:.0f}%'
 
 
-def progress_bar(x, y, w, h, whole, parts):
-    """A track of width w with coloured fills laid end to end; parts: (count, colour). Never longer than the track."""
-    out = [f'<rect x="{fmt(x)}" y="{y}" width="{fmt(w)}" height="{h}" rx="{h / 4:g}" fill="{TRACK}"/>']
-    mx = x
-    for n, colour in parts:
-        if n and whole:
-            mw = min(max(MIN_MARK, w * n / whole), x + w - mx)
-            if mw > 0:
-                out.append(f'<rect x="{fmt(mx)}" y="{y}" width="{fmt(mw)}" height="{h}" rx="{h / 4:g}" fill="{colour}"/>')
-                mx += mw
-    return ''.join(out)
-
-
 # Columns of the per-row table: label, bar, percentage, counts.
-LABEL_X, BAR_X, BAR_W, PCT_X = 0, 290, 360, 700
-ROW_SHARE_NOTE = '% = accepted of that row’s measured functions'
+LABEL_X, BAR_X, BAR_W, PCT_X, COUNT_X = 48, 300, 310, 662, 792
+ROW_SHARE_NOTE = '% of that row’s functions matched'
 
 
 def work_rows(scope, st):
@@ -287,7 +268,7 @@ def work_rows(scope, st):
     for counter, out in ((st.get('by_bucket') or {}, by_area), (st.get('mapped_by_bucket') or {}, mapped_area)):
         for bucket, n in counter.items():
             out[area_of(bucket)] += n
-    named = sorted((b for b in scope['areas']['blocks'] if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+    named = sorted((b for b in scope['areas']['blocks'] if b['treatment'] == 'game' and b['id'] != 'unattributed'),
                    key=lambda b: (-b['functions'], b['id']))
     for g in segments(scope, st):
         if not g['functions']:
@@ -298,32 +279,28 @@ def work_rows(scope, st):
     return rows
 
 
-def where_table(rows, x, y, w):
-    # Each percentage is its own row's accepted share, so the heading says so: "of all measured" read as a share
-    # of the whole denominator.
-    out = [f'<text x="{x}" y="{y}" class="st">Accepted, by kind of code</text>',
-           f'<text x="{x + w}" y="{y}" class="fn" text-anchor="end">{ROW_SHARE_NOTE}</text>']
-    ry = y + 22
-    for label, accepted, mapped, functions, indented in rows:
-        h = 10 if indented else 16
-        cls = 'rl mu' if indented else 'lb'
-        out.append(f'<text x="{x + LABEL_X + (18 if indented else 0)}" y="{ry + h - 2}" class="{cls}">{escape(label)}</text>')
-        out.append(progress_bar(x + BAR_X, ry, BAR_W, h, functions, ((accepted, GREEN), (mapped, AMBER))))
-        out.append(f'<text x="{x + PCT_X}" y="{ry + h - 2}" class="{cls}" text-anchor="end">{share(accepted, functions)}</text>')
-        out.append(f'<text x="{x + w}" y="{ry + h - 2}" class="fn" text-anchor="end">'
-                   f'{thousands(accepted)} / {thousands(functions)}</text>')
-        ry += (h + 12) if indented else (h + 14)
-    return ''.join(out), ry - 12
+def where_table(rows, y):
+    """One framed bar per row; returns the drawing and the y below it."""
+    out = []
+    for label, accepted, _mapped, functions, indented in rows:
+        h, x, cls = (18, LABEL_X + 18, 'h') if indented else (22, LABEL_X, 'n')
+        base = y + h - 4
+        out.append(f'<text x="{x}" y="{base}" class="{cls}">{escape(label)}</text>'
+                   + look.bar(BAR_X, y, BAR_W, h, accepted, functions)
+                   + f'<text x="{PCT_X}" y="{base}" class="{cls} e">{share(accepted, functions)}</text>'
+                   f'<text x="{COUNT_X}" y="{base}" class="h e">{thousands(accepted)} / {thousands(functions)}</text>')
+        y += h + (8 if indented else 12)
+    return ''.join(out), y
 
 
 CELL = 4          # smallest cell pitch; a tile is never so small that its cells would be finer
 TILE_H = 24       # height of a class tile: room for one label line
 TILE_GAP = 2
-NAME_PX = 7.4     # generous per-character width of the 12 px label font; nothing is clipped to a tile
+NAME_PX = 7.4     # generous per-character width of the 15 px condensed label font; nothing is clipped to a tile
 
 
 def tile(key, x, y, w, h, n, done, label):
-    """One class: a w*h rectangle divided into n cells, the first `done` of them green, with the label
+    """One class: a w*h rectangle divided into n cells, the first `done` of them blue, with the label
     written over the cells. Cells are solid rectangles under a grid of background-coloured lines, so a
     tile costs a handful of elements whatever n is."""
     # Rows are chosen for near-square cells with few empty places in the last row.
@@ -347,7 +324,7 @@ def tile(key, x, y, w, h, n, done, label):
             f'<path d="M{cw - 0.5:.3f} 0V{ch:.3f}M0 {ch - 0.5:.3f}H{cw:.3f}" stroke="{BG}" stroke-width="1"/></pattern>'
             f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" fill="url(#g{key})"/>')
     text = f'<text x="{fmt(x + 5)}" y="{fmt(y + 16.5)}" class="bl">{escape(label)}</text>'
-    return fill(n, GREY) + fill(done, GREEN) + grid + text
+    return fill(n, OPEN) + fill(done, DONE) + grid + text
 
 
 def flow(items, width):
@@ -385,7 +362,7 @@ def map_areas(scope, st):
     by = st.get('by_bucket') or {}
     out = []
     for b in scope['areas']['blocks']:
-        if b['treatment'] != 'in_scope' or not b['classes']:
+        if b['treatment'] != 'game' or not b['classes']:
             continue
         def done(c):
             n = by.get(f'{b["id"]}/{c["name"]}', 0) if st.get('mapped_scope') else st['classes'].get(c['name'], 0)
@@ -408,18 +385,19 @@ def render_map(root=ROOT):
     drawn = sum(a['functions'] for a in areas)
     shown = sum(c['done'] for a in areas for c in a['classes']) + sum((a['other'] or {}).get('done', 0) for a in areas)
     inner = W - 2 * PAD
-    body = [f'<text x="{PAD}" y="42" class="h">Class map</text>',
-            f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>',
-            f'<text x="{PAD}" y="68" class="rl mu">One cell is one function, whatever its size. In-scope code with a known class: '
+    body = [f'<style>.bl{{font-size:15px;fill:{look.WHITE};stroke:{BG};stroke-width:3px;paint-order:stroke;stroke-linejoin:round;'
+            'white-space:pre}</style>',
+            f'<text x="{W // 2}" y="84" class="h m">Skyrim Special Edition · build {escape(build)}</text>',
+            f'<text x="{PAD}" y="114" class="h">One cell is one function, whatever its size. In-scope code with a known class: '
             f'{thousands(drawn)} of {thousands(pop["functions"])} functions (measured).</text>',
-            f'<rect x="{PAD}" y="79" width="11" height="11" fill="{GREEN}"/>'
-            f'<text x="{PAD + 18}" y="89" class="rl mu">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
+            f'<rect x="{PAD}" y="125" width="11" height="11" fill="{DONE}"/>'
+            f'<text x="{PAD + 18}" y="136" class="h">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
             f'class drawn here</text>']
-    y = 128
+    y = 176
     key = 0
     for a in areas:
-        body.append(f'<text x="{PAD}" y="{y}" class="st">{escape(a["label"])}</text>'
-                    f'<text x="{W - PAD}" y="{y}" class="rl mu" text-anchor="end">{thousands(a["functions"])} functions</text>')
+        body.append(f'<text x="{PAD}" y="{y}" class="n">{escape(a["label"])}</text>'
+                    f'<text x="{W - PAD}" y="{y}" class="h e">{thousands(a["functions"])} functions</text>')
         y += 10
         items = []
         for c in a['classes']:
@@ -443,25 +421,10 @@ def render_map(root=ROOT):
         y += 34
 
     not_classed = next((b['functions'] for b in scope['areas']['blocks'] if b['id'] == 'unattributed'), 0)
-    out_of_scope = sum(b['functions'] for b in scope['areas']['blocks'] if b['treatment'] == 'out_of_scope')
-    body.append(f'<text x="{PAD}" y="{y}" class="fn">Not drawn: {thousands(not_classed)} functions with no known class and '
-                f'{thousands(out_of_scope)} in out-of-scope middleware · generated from tracked data · no game data</text>')
-    H = y + PAD
-
-    head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Class map of the Skyrim Special Edition byte-matching reconstruction, build {escape(build)}">',
-            f'<title>Class map, build {escape(build)}</title>',
-            style(),
-            f'<rect width="{W}" height="{H}" rx="6" fill="{BG}"/>']
-    return '\n'.join(head + body + ['</svg>']) + '\n'
-
-
-def style():
-    return ('<style>'
-            f'text{{font-family:{FONT};fill:{TEXT};white-space:pre}}'
-            '.h{font-size:26px;font-weight:600}.st{font-size:15px;font-weight:600}.lb{font-size:13px;font-weight:600}'
-            f'.bl{{font-size:12px;font-weight:600;stroke:{BG};stroke-width:3px;paint-order:stroke;stroke-linejoin:round}}'
-            f'.rl{{font-size:13px}}.fn{{font-size:12px;fill:{MUTED}}}.mu{{fill:{MUTED}}}</style>')
+    library = sum(b['functions'] for b in scope['areas']['blocks'] if b['treatment'] == 'library')
+    body.append(f'<text x="{PAD}" y="{y}" class="h">Not drawn: {thousands(not_classed)} functions with no known class and '
+                f'{thousands(library)} in library code · generated from tracked data · no game data</text>')
+    return look.framed(y + 21, f'Class map of the Skyrim Special Edition byte-matching reconstruction, build {build}', 'Class map', body)
 
 
 def area_rows(scope, st):
@@ -474,91 +437,46 @@ def area_rows(scope, st):
     """
     by = st.get('by_area') or {}
     blocks = scope['areas']['blocks']
-    named = sorted((b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+    named = sorted((b for b in blocks if b['treatment'] == 'game' and b['id'] != 'unattributed'),
                    key=lambda b: (-b['functions'], b['id']))
     rows = [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions']) for b in named]
     rows += [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions'])
              for b in blocks if b['id'] == 'unattributed']
-    middleware = [b for b in blocks if b['treatment'] == 'out_of_scope']
+    middleware = [b for b in blocks if b['treatment'] == 'library']
     if middleware:
         rows.append((dict(SEGMENTS)['middleware'], sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
                      sum(b['functions'] for b in middleware)))
     return rows
 
 
-def outside_note(st):
-    """'; outside it: N accepted thunks', naming each kind of accepted function the denominator leaves out."""
-    parts = [f'{thousands(n)} accepted {OUTSIDE_DENOMINATOR[kind][n != 1]}'
-             for kind, n in sorted(st['outside'].items()) if n]
-    return '; outside it: ' + ', '.join(parts) if parts else ''
-
-
 def render(root=ROOT):
     progress, scope = load(root)
     st = stats(progress, root, scope['map'])
-    den = scope['denominators']['functions_excluding_funclets_and_thunks']
-    build = progress['target_build_id']
-    inner = W - 2 * PAD
-    body = []
-
-    body.append(f'<text x="{PAD}" y="42" class="h">{thousands(st["matched"])} accepted byte-matches</text>')
-    body.append(f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>')
-    # The denominator leaves thunks and funclets out, so the counts over it must too: accepted thunks were
-    # counted against a total that excludes them.
-    n_in, mb = st['matched_in'], st['matched_in_bytes']
-    body.append(f'<text x="{PAD}" y="68" class="rl mu">{thousands(n_in)} of {thousands(den["functions"])} functions = '
-                f'{pct(n_in, den["functions"])} (measured: every function in the image except EH funclets and thunks)</text>')
-    body.append(f'<text x="{PAD}" y="88" class="rl mu">{thousands(mb)} of {thousands(den["bytes"])} bytes = '
-                f'{pct(mb, den["bytes"])} (measured, same denominator){outside_note(st)}</text>')
-
-    # One thick bar for the whole, then one bar per kind of code with its own percentage: readable at a glance,
-    # where a stacked bar by size made every small segment unreadable.
-    body.append(progress_bar(PAD, 106, inner, 22, den['functions'], ((n_in, GREEN), (st['mapped_in'], AMBER))))
-    neither = max(0, den['functions'] - n_in - st['mapped_in'])
-    legend = [(GREEN, f'accepted {thousands(n_in)}'),
-              (AMBER, f'mapped, no match yet {thousands(st["mapped_in"])}'),
-              (TRACK, f'neither yet {thousands(neither)}')]
-    lx = PAD
-    for colour, text in legend:
-        body.append(f'<rect x="{lx}" y="142" width="12" height="12" rx="2" fill="{colour}"/>'
-                    f'<text x="{lx + 18}" y="153" class="rl">{escape(text)}</text>')
-        lx += 18 + len(text) * 7 + 24
-    body.append(f'<text x="{W - PAD}" y="153" class="rl mu" text-anchor="end">'
-                f'(of {thousands(den["functions"])} measured) · names checked {thousands(st["named_in"])}</text>')
-
-    svg, bottom = where_table(work_rows(scope, st), PAD, 196, inner)
-    body.append(svg)
-
-    fy = bottom + 36
-    notes = estimate_lines(scope, int(inner / 6.4)) + [
-        'est. = heuristic estimate · measured = counted on the pinned image · '
-        'from data/progress.json, scope.json, scope-map.json · no game data']
-    for j, line in enumerate(notes):
-        body.append(f'<text x="{PAD}" y="{fy + j * 17}" class="fn">{escape(line)}</text>')
-    H = fy + (len(notes) - 1) * 17 + PAD
-
-    head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Progress of the Skyrim Special Edition byte-matching reconstruction, build {escape(build)}">',
-            f'<title>Reconstruction progress, build {escape(build)}</title>',
-            style(),
-            f'<rect width="{W}" height="{H}" rx="6" fill="{BG}"/>']
-    return '\n'.join(head + body + ['</svg>']) + '\n'
+    # The totals are in docs/summary.svg only, so the two pictures can never disagree about them.
+    table, y = where_table(work_rows(scope, st), 104)
+    notes = estimate_lines(scope, 112) + ['est. = estimate; the other counts are measured on the pinned build']
+    body = [f'<text class="h m" x="{W // 2}" y="84">{ROW_SHARE_NOTE}</text>', table,
+            f'<path d="M36 {y + 4}H{W - 36}" stroke="{look.FAINT}"/>']
+    body += [f'<text class="h" x="{LABEL_X}" y="{y + 30 + 21 * i}">{escape(line)}</text>' for i, line in enumerate(notes)]
+    return look.framed(y + 30 + 21 * len(notes), f'Matched functions by kind of code, build {progress["target_build_id"]}',
+                       'Matched by kind of code', body)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--check', action='store_true', help='fail when a picture is out of date')
     args = ap.parse_args(argv)
-    pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
+    with memo_scope():
+        pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
     if args.check:
-        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text() != svg]
+        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text(encoding='utf-8') != svg]
         if stale:
             print(f'FAIL: {", ".join(map(str, stale))} out of date; run python3 tools/build_progress_svg.py', file=sys.stderr)
             return 1
         print('PASS: progress pictures are current')
         return 0
     for path, svg in pictures:
-        path.write_text(svg)
+        path.write_text(svg, encoding='utf-8', newline='\n')
         print(f'Wrote {path} ({len(svg.encode()):,} bytes)')
     return 0
 

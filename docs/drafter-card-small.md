@@ -60,7 +60,7 @@ Name your actual model when claiming (`next --worker <model-session> --model <mo
 11. **Tail jump** (the listing ends in `JMP <function>`, not `CALL` then `RET`): make that call the last
     statement, `return Callee(...);` when it returns a value; keep no local alive after it.
 
-Never write `asm`, `##`, `#pragma` (except `once`), byte arrays, `\x` strings. Never edit `task.json`,
+Never write `asm`, `##`, `#pragma` (except `once`), byte arrays (except a recorded library table: `PROVENANCE.md`), `\x` strings. Never edit `task.json`,
 `symbols.json`, tools/ or another unit.
 
 ## Result lines and what to do

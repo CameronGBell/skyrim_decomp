@@ -35,6 +35,7 @@ import giveup  # noqa: E402
 import progress_io  # noqa: E402
 from claims import ClaimIntervals  # noqa: E402
 import record_store  # noqa: E402
+from scoped_memo import memo_scope  # noqa: E402
 import symbol_map  # noqa: E402
 from check import _json_or_none  # noqa: E402
 from digest_v2 import review_binds  # noqa: E402
@@ -127,20 +128,33 @@ def build_match_record(root, task_dir, ci_run, out):
     inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
     if fn['rva'] not in inventory:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root))
+        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root, [fn['rva']]))
         ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
         inventory[fn['rva']] = fresh
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
     scratch = root / 'reports' / task['build_id'] / f'.pr-{fn["rva"]:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(inventory[fn['rva']], report=scratch.relative_to(root).as_posix()), target, root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
     finally:
         scratch.unlink(missing_ok=True)
     return dest
+
+
+def build_match_records(root, jobs, out):
+    """`build_match_record` for each [task directory, CI row] of `jobs` in one process, which loads the tools and the
+    target manifest and lists each source folder once. A refused one is reported and left without a record; the others
+    go on."""
+    from check_source_digest import source_digest_cache
+    with memo_scope(), source_digest_cache():
+        for task_dir, ci_run in jobs:
+            try:
+                build_match_record(root, task_dir, ci_run, out)
+            except Exception as exc:  # noqa: BLE001 - the caller builds this one again by itself and judges that
+                print(f'{Path(task_dir).name}: {type(exc).__name__}: {exc}', file=sys.stderr)
 
 
 def build_carried_record(root, build_id, rva, out, note):
@@ -153,7 +167,7 @@ def build_carried_record(root, build_id, rva, out, note):
     """
     root = Path(root)
     from digest_v2 import tu_digest
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     fn = next((f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == build_id and f['rva'] == rva), None)
     if fn is None or fn.get('status') != 'matched' or not fn.get('report'):
         raise ValueError('only an accepted function has a record to carry')
@@ -171,7 +185,7 @@ def build_carried_record(root, build_id, rva, out, note):
     scratch = root / 'reports' / build_id / f'.pr-{rva:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(fn, report=scratch.relative_to(root).as_posix()), _load(root, TARGET), root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
@@ -180,15 +194,15 @@ def build_carried_record(root, build_id, rva, out, note):
     return dest
 
 
-def private_table(root):
-    """The private function table by RVA when this host has one; None means the published bounds alone."""
+def private_table(root, rvas):
+    """The private function table's rows of `rvas` when this host has one; None means the published bounds alone."""
     import claimable
-    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl')
+    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl', rvas)
 
 
 def _write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
 
 
 def _patch_index(root, fns):
@@ -196,14 +210,14 @@ def _patch_index(root, fns):
     path = Path(root) / build_index.INDEX
     if not path.is_file():
         return False
-    lines = path.read_text().splitlines(keepends=True)
+    lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
     for fn in fns:
         key = f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |'
         hits = [i for i, line in enumerate(lines) if key in line]
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))
-    path.write_text(''.join(lines))
+    path.write_text(''.join(lines), encoding='utf-8', newline='\n')
     return True
 
 
@@ -232,7 +246,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
             if not table:
-                table.append(private_table(root))
+                table.append(private_table(root, rvas))
             fn = claimable.resolve(root, build_id, rva, set(by_rva), table[0])
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
@@ -311,18 +325,19 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
         data['updated_at'] = when.strftime('%Y-%m-%dT%H:%M:%SZ')
         progress_io.write(root / PROGRESS, data)
         if created:
-            build_index.write_index(data, root)
+            build_index.update_index(data, changed, root)
             out['files'].append(build_index.INDEX)
         elif _patch_index(root, changed):
             out['files'].append(build_index.INDEX)
         out['files'].append(PROGRESS)
-        # check.py renders the README pictures from the data; a record that moves the counts must move them.
+        # check.py renders the class overview's pictures from the data; a record that moves the counts must move them.
         import build_progress_svg
-        for name, render in (('docs/progress.svg', build_progress_svg.render),
-                             ('docs/progress-map.svg', build_progress_svg.render_map)):
-            if (root / 'data/scope.json').is_file():
-                (root / name).write_text(render(root))
-                out['files'].append(name)
+        with memo_scope():  # both pictures read the same records
+            for name, render in (('docs/progress.svg', build_progress_svg.render),
+                                 ('docs/progress-map.svg', build_progress_svg.render_map)):
+                if (root / 'data/scope.json').is_file():
+                    (root / name).write_text(render(root), encoding='utf-8', newline='\n')
+                    out['files'].append(name)
     # Records are committed as shards; the loose files written above were only the working copy.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing

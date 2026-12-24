@@ -35,6 +35,7 @@ import toolsets  # noqa: E402
 PREFETCH = 'prefetch.json'
 CONFIRM_MARK = '.confirm-done.json'
 UNIT_DIR = 'prefetch-unit'
+CONFIRM_MAX_AGE = 2 * 86400  # seconds after which a kept confirm run, and with it its toolchain check, no longer counts
 # Batches in flight on the host: one transfers while another compiles (BatchHost holds slots only then).
 IN_FLIGHT = 2
 
@@ -126,7 +127,8 @@ def confirm_done(task_dir, task, files, host_id=None):
     Lets a record build that restarted skip the functions it already confirmed; the run's own facts
     (fresh toolchain check included) are in the kept result, which is still there to be read.
     With `host_id` only a run on that host counts: the record's first host is the registered confirm
-    host, so a result another host kept is not a confirmation for it.
+    host, so a result another host kept is not a confirmation for it. The age is that of the run: a
+    copy keeps the file times.
     """
     try:
         mark = json.loads((Path(task_dir) / CONFIRM_MARK).read_text())
@@ -134,7 +136,7 @@ def confirm_done(task_dir, task, files, host_id=None):
             return None
         done = Path(task_dir) / 'confirm' / mark['host']
         if (mark['key'] == spec_key(task, files, mark['host']) and mark['exit'] in (0, 1)
-                and (done / 'result.json').is_file()):
+                and time.time() - (done / 'result.json').stat().st_mtime <= CONFIRM_MAX_AGE):
             return mark['exit']
     except (OSError, ValueError, KeyError, TypeError):
         pass

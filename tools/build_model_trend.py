@@ -1,9 +1,10 @@
-"""Generate attribution and cumulative trends from public first-parent history."""
+"""Daily attribution and running totals from public first-parent history, for the report site."""
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
-from html import escape
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -12,8 +13,6 @@ import progress_io
 
 ROOT =Path(__file__).resolve().parents[1]
 CONTRIBUTORS = 'Contributors (human / unstated)'
-COLORS = {'Claude': '#e5796b', 'GPT / Codex': '#58a6ff', 'Other models': '#a371f7',
-          CONTRIBUTORS: '#3fb950', 'Scripts and tools': '#d29922', 'Not reported': '#6e7681'}
 # Categories that are not a named model, left out of the per-day model count.
 NOT_A_MODEL = ('Not reported', 'Scripts and tools', CONTRIBUTORS)
 CLAIMS = 'data/drafter-claims.json'
@@ -156,8 +155,47 @@ def generated_members(revision, blobs):
     return members
 
 
-def history(revision, blobs, pending=None, on_gap=None):
-    """Daily rows and the current accepted set; `on_gap(fn, report, commit, when)` hears each first acceptance left unattributed."""
+def new_row():
+    return {'families': Counter(), 'models': Counter(), 'sources': Counter(),
+            'functions': 0, 'revoked_bytes': 0, 'correction_bytes': 0}
+
+
+def checkpoint_key(generated, raw_claims):
+    """Digest of everything but the history itself that decides a row: this code and the two attribution lists."""
+    parts = [hashlib.sha256((ROOT / 'tools' / name).read_bytes()).hexdigest() for name in ('build_model_trend.py', 'progress_io.py')]
+    return hashlib.sha256(json.dumps([parts, sorted(generated), hashlib.sha256(raw_claims or b'').hexdigest()]).encode()).hexdigest()
+
+
+def load_checkpoint(path, key, commits):
+    """(commits already counted, current, rows) of a saved walk that is a prefix of `commits`; (0, {}, {}) otherwise.
+
+    First-parent history below a commit never changes, so a walk saved at a commit in the list holds for it.
+    """
+    try:
+        saved = json.loads(Path(path).read_text(encoding='utf-8'))
+        if saved['key'] != key or saved['commit'] not in commits:
+            return 0, {}, {}
+        current = {(build, rva): tuple(rest) for build, rva, *rest in saved['current']}
+        rows = {day: {k: Counter(v) if isinstance(v, dict) else v for k, v in row.items()} for day, row in saved['rows'].items()}
+        return commits.index(saved['commit']) + 1, current, rows
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0, {}, {}
+
+
+def save_checkpoint(path, key, commit, current, rows):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(path.name + '.partial')
+    partial.write_text(json.dumps(dict(key=key, commit=commit, current=[[*k, *v] for k, v in current.items()], rows=rows)), encoding='utf-8')
+    os.replace(partial, path)
+
+
+def history(revision, blobs, pending=None, on_gap=None, checkpoint=None):
+    """Daily rows and the current accepted set; `on_gap(fn, report, commit, when)` hears each first acceptance left unattributed.
+
+    `checkpoint` names a file holding an earlier walk: only later commits are read, and the file is brought up to date.
+    Without it every version of the inventory is read, which takes minutes and grows with each record commit.
+    """
     shallow = subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT, text=True).strip()
     if shallow != 'false':
         raise ValueError('A full Git history is required; this checkout is shallow.')
@@ -165,12 +203,16 @@ def history(revision, blobs, pending=None, on_gap=None):
                                      revision, '--', 'data/progress.json'], cwd=ROOT, text=True).splitlines()
     if pending:
         lines.append(f': {pending}')
-    current, rows = {}, defaultdict(lambda: {'families': Counter(), 'models': Counter(), 'sources': Counter(),
-                                             'functions': 0, 'revoked_bytes': 0, 'correction_bytes': 0})
     generated = generated_members(':' if pending else revision, blobs)
     raw_claims = blobs.read(':' if pending else revision, CLAIMS)
     claims = json.loads(raw_claims)['claims'] if raw_claims else {}
-    for line in lines:
+    done, current, rows = 0, {}, {}
+    if checkpoint and not pending and not on_gap:
+        decided_by, commits = checkpoint_key(generated, raw_claims), [line.split()[0] for line in lines]
+        done, current, rows = load_checkpoint(checkpoint, decided_by, commits)
+        print(f'History: {done} of {len(commits)} inventory versions already counted.', flush=True)
+    rows = defaultdict(new_row, rows)
+    for line in lines[done:]:
         commit, timestamp = line.split()
         day = datetime.fromisoformat(timestamp).astimezone(timezone.utc).date().isoformat()
         data = progress_io.loads(blobs.read(commit, 'data/progress.json'))
@@ -198,6 +240,8 @@ def history(revision, blobs, pending=None, on_gap=None):
             row['functions'] += 1
         row['total_bytes'] = sum(item[0] for item in current.values())
         row['total_functions'] = len(current)
+    if checkpoint and not pending and not on_gap and done < len(lines):
+        save_checkpoint(checkpoint, decided_by, commits[-1], current, rows)
     return dict(sorted(rows.items())), current
 
 
@@ -221,73 +265,6 @@ def chart_limit(values):
     return max(ordered[-1], 1)
 
 
-def render(rows):
-    dates = list(rows)
-    if not dates:
-        return '<svg xmlns="http://www.w3.org/2000/svg"><text x="10" y="20">No accepted functions recorded.</text></svg>\n'
-    totals = [sum(rows[d]['families'].values()) for d in dates]
-    limit = chart_limit(totals)
-    width = max(840, 100 + len(dates) * 65)
-    step, bar = (width - 100) / len(dates), min(38, (width - 100) / len(dates) * .7)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 340" role="img" aria-label="Gross accepted bytes per UTC day by model family">',
-             f'<rect width="{width}" height="340" rx="12" fill="#0d1117"/>',
-             '<g font-family="sans-serif"><text x="24" y="32" fill="#e6edf3" font-size="18">New accepted bytes by model family</text>',
-             '<text x="24" y="52" fill="#9ba3ad" font-size="12">Gross acceptances · KiB · UTC</text>']
-    for i, (family, color) in enumerate(COLORS.items()):
-        # Three columns by two rows keep six labels inside the narrowest chart width.
-        x, y = 24 + i % 3 * 260, 60 + i // 3 * 14
-        parts += [f'<rect x="{x}" y="{y}" width="10" height="10" fill="{color}"/>',
-                  f'<text x="{x+15}" y="{y+10}" fill="#c9d1d9" font-size="11">{escape(family)}</text>']
-    for n in range(5):
-        y = 250 - n * 37
-        parts += [f'<path d="M65 {y}H{width-25}" stroke="#30363d"/>',
-                  f'<text x="57" y="{y+4}" fill="#9ba3ad" font-size="11" text-anchor="end">{limit*n/4/1024:.1f}</text>']
-    for i, date in enumerate(dates):
-        x = 65 + i * step + (step - bar) / 2
-        used = 0
-        for family, color in COLORS.items():
-            value = rows[date]['families'][family]
-            visible = max(0, min(value, limit - used))
-            if visible:
-                h = 148 * visible / limit
-                y = 250 - 148 * min(used + visible, limit) / limit
-                parts.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{bar:.2f}" height="{h:.2f}" fill="{color}"/>')
-            used += value
-        if totals[i] > limit:
-            parts += [f'<path d="M{x:.2f} 112 l{bar:.2f} -8 M{x:.2f} 118 l{bar:.2f} -8" stroke="#0d1117" stroke-width="3"/>',
-                      f'<text x="{x+bar/2:.2f}" y="96" fill="#e6edf3" font-size="11" text-anchor="middle">{totals[i]/1024:.1f} KiB</text>']
-        count = len([m for m in rows[date]['models'] if m not in NOT_A_MODEL])
-        parts += [f'<text x="{x+bar/2:.2f}" y="272" fill="#9ba3ad" font-size="11" text-anchor="middle">{date[5:]}</text>',
-                  f'<text x="{x+bar/2:.2f}" y="296" fill="#c9d1d9" font-size="11" text-anchor="middle">{count}</text>']
-    parts.append('<text x="24" y="296" fill="#9ba3ad" font-size="11">Models</text></g></svg>\n')
-    return '\n'.join(parts)
-
-
-def render_cumulative(rows):
-    dates = list(rows)
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" role="img" aria-label="Cumulative matched bytes and functions">',
-             '<rect width="840" height="320" rx="12" fill="#0d1117"/><g font-family="sans-serif">',
-             '<text x="24" y="32" fill="#e6edf3" font-size="18">Accepted progress · UTC</text>']
-    for idx, (key, title, color) in enumerate((('total_bytes', 'Bytes matched, cumulative', '#3fb950'), ('total_functions', 'Functions matched, cumulative', '#58a6ff'))):
-        left = 55 + idx * 410
-        values = [rows[d][key] for d in dates]
-        maximum = max(values, default=0) or 1
-        parts.append(f'<text x="{left}" y="65" fill="#e6edf3" font-size="14">{title}</text>')
-        for n in range(5):
-            y = 260 - n * 40
-            parts.append(f'<path d="M{left} {y}h330" stroke="#30363d"/>')
-        if dates:
-            coords = [(left + i * 330 / max(1, len(dates)-1), 260 - 150 * v / maximum) for i, v in enumerate(values)]
-            points = ' '.join(f'{x:.1f},{y:.1f}' for x, y in coords)
-            x, y = coords[-1]
-            parts += [f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="3"/>',
-                      f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}"/>',
-                      f'<text x="{x:.1f}" y="{y-10:.1f}" text-anchor="end" fill="{color}" font-size="13">{values[-1]:,}</text>']
-            for i in sorted({0, len(dates)-1}):
-                parts.append(f'<text x="{coords[i][0]:.1f}" y="284" fill="#9ba3ad" font-size="11" text-anchor="middle">{dates[i]}</text>')
-    return '\n'.join(parts + ['</g></svg>\n'])
-
-
 def summary(rows):
     result = Counter()
     for row in rows.values():
@@ -295,37 +272,21 @@ def summary(rows):
     return result
 
 
-def readme_table(rows):
-    totals = summary(rows)
-    lines = ['| Model family | Gross accepted bytes |', '| --- | ---: |']
-    lines += [f'| {family} | {totals[family]:,} |' for family in COLORS]
-    return '\n'.join(lines)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--revision', default='HEAD')
     parser.add_argument('--pending-date', help='UTC commit timestamp for staged integration data')
-    parser.add_argument('--rows-out', help='write only the history rows to this file, leaving docs and README alone')
+    parser.add_argument('--rows-out', required=True, help='write the history rows to this file')
+    parser.add_argument('--checkpoint', help='file that keeps the counted history between runs')
     args = parser.parse_args()
     revision = subprocess.check_output(['git', 'rev-parse', '--verify', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
     blobs = GitBlobs()
     try:
-        rows, current = history(revision, blobs, args.pending_date)
+        rows, current = history(revision, blobs, args.pending_date, checkpoint=args.checkpoint)
     finally:
         blobs.close()
-    if args.rows_out:
-        dump_rows(rows, args.rows_out)
-        print(f'Wrote {len(rows)} days of history rows.')
-        return
-    (ROOT / 'docs/model-trend.svg').write_text(render(rows))
-    (ROOT / 'docs/progress-trend.svg').write_text(render_cumulative(rows))
-    path = ROOT / 'README.md'
-    text = path.read_text()
-    start, end = '<!-- model-trend-totals -->', '<!-- /model-trend-totals -->'
-    text = text.split(start)[0] + start + '\n' + readme_table(rows) + '\n' + end + text.split(end, 1)[1]
-    path.write_text(text)
-    print(f'Generated trends; {len(current)} current accepted functions.')
+    dump_rows(rows, args.rows_out)
+    print(f'Wrote {len(rows)} days of history rows; {len(current)} current accepted functions.')
 
 
 if __name__ == '__main__':

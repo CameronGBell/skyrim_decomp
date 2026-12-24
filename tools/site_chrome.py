@@ -35,7 +35,10 @@ def compass(current):
     out = []
     for key, href, label in marks:
         here = ' aria-current="page"' if key == current else ''
-        out.append(f'<a href="{href}"{here}>{label}</a>')
+        first, _, rest = label.partition(' ')
+        name = f'<span class="wide">{first}&nbsp;</span>{rest}' if rest else label  # phones show the last word only
+        spoken = f' aria-label="{label}"' if rest else ''
+        out.append(f'<a href="{href}"{here}{spoken}>{name}</a>')
     return f'<nav class="compass" aria-label="Pages"><div>{"".join(out)}</div></nav>'
 
 
