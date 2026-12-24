@@ -35,7 +35,8 @@ reason codes only; no bytes, listings or decompiler output.
   disassembly, decompiler output, dumps, proprietary symbols or secrets, here or in comments.
 - [ ] Every name carries its origin label (`docs/contributor-card.md`); a body adapted from a community
   source is declared in the unit header with its licence.
-- [ ] Anything taken from the FNV or Fallout 3 decompilation (`momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5`) is labelled
+- [ ] Anything taken from the FNV, Fallout 3 or Fallout 4 decompilation (`momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5`,
+  `momusdigital/f4_decomp@ac7151ed`) is labelled
   `SIBLING(...)`, and a reused body has a `Sibling source:` header line; it is never evidence about the
   Skyrim binary.
 - [ ] AI assistance and source exposure are stated above and in the unit header.

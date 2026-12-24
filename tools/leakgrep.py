@@ -15,11 +15,11 @@ PRIVATE_LIST = ROOT / '.local/leakgrep-private.txt'
 # Pinned compiler headers (the standard containers are here for units that instantiate std:: templates); anything else quoted must be a repo-relative reconstruction header.
 STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloat', 'cmath', 'type_traits',
                               'utility', 'new', 'limits', 'memory', 'typeinfo', 'atomic', 'algorithm', 'stddef.h', 'stdint.h',
-                              'intrin.h', 'math.h', 'cstdarg', 'cstdio',
+                              'intrin.h', 'math.h', 'cstdarg', 'cstdio', 'cstdlib',
                               'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
                               'random', 'istream', 'ostream', 'sstream', 'fstream',
-                              'DirectXMath.h', 'corecrt_stdio_config.h'))
+                              'DirectXMath.h', 'DirectXPackedVector.h', 'corecrt_stdio_config.h'))
 MNEMONICS = ('mov movzx movsx movaps movups movss movsd lea push pop call jmp je jne jz jnz ja jae jb jbe jg jge '
              'jl jle cmp test xor and or add sub adc sbb imul mul idiv div inc dec shl shr sar sal rol ror neg not '
              'fld fstp fild fistp fadd fmul fsub fdiv fxch xchg cmov\\w+ set\\w+ rep\\s+movs\\w ret retn').split()
@@ -56,6 +56,13 @@ MAX_FINDING_DIGESTS = 16
 RECIPE_FILE = re.compile(r'reconstruction/recipes/[A-Za-z0-9._-]+\.json\Z')
 RECIPE_DIGEST_LINE = re.compile(r'\s*"[A-Za-z0-9_]*(?:sha256|digest|hash)[A-Za-z0-9_]*"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*\Z', re.I)
 MAX_RECIPE_DIGESTS = 4
+# MSVC names a lambda by 32 hex digits, and a template instantiated over one has that name in its symbol. It is
+# allowed on the `// CI hash:` line of a unit's .cpp only, the line that has to hold the symbol, and like the
+# digests above only up to a budget per file: `lambda_line` counts, and a line scanned alone gets no exemption.
+UNIT_FILE = re.compile(r'reconstruction/[A-Za-z0-9_./-]+\.cpp\Z')
+CI_HASH_LINE = re.compile(r'//[ \t]*CI hash:[ \t]*0x[0-9a-fA-F]+[ \t]+\S+\s*\Z')
+LAMBDA_NAME = re.compile(r'(?<=<lambda_)[0-9a-f]{32}(?=>)')
+MAX_FILE_LAMBDAS = 16
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"]*)[>"]')
 
 
@@ -78,10 +85,23 @@ def include_problem(line, path=None, headers=STANDARD_HEADERS):
     return not target.endswith('.h')
 
 
-def scan_line(line, private=(), path=None, digests_ok=False):
+def lambda_line(path, line, seen):
+    """Whether `line` of `path` may hold its lambda names; `seen` collects the file's names between calls."""
+    if not (path and UNIT_FILE.fullmatch(path) and CI_HASH_LINE.fullmatch(line)):
+        return False
+    names = seen | set(LAMBDA_NAME.findall(line))
+    if len(names) > MAX_FILE_LAMBDAS:
+        return False
+    seen |= names
+    return True
+
+
+def scan_line(line, private=(), path=None, digests_ok=False, lambdas_ok=False):
     scanned = PINNED_REVISION.sub('', line) if COMMENT.match(line) else line
     if digests_ok:
         scanned = DIGEST.sub('', scanned)
+    if lambdas_ok:
+        scanned = LAMBDA_NAME.sub('', scanned)
     hits = [code for code, rx in RULES if rx.search(scanned)]
     if include_problem(line, path):
         hits.append('include-outside-roots')
@@ -115,25 +135,41 @@ def censor_line(line, private=(), passes=8):
     return line if not hits else '<withheld: %s>' % ', '.join(sorted(set(hits)))
 
 
+HUNK = re.compile(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@')
+
+
 def added_lines(diff):
-    """Yield (file, new line number, text) for each added line of a zero-context unified diff."""
-    name, number = None, 0
-    for raw in diff.splitlines():
-        if raw.startswith('+++ '):
-            name = raw[4:].removeprefix('b/')
-        elif raw.startswith('@@'):
-            m = re.search(r'\+(\d+)', raw)
-            number = int(m.group(1)) if m else 0
+    """Yield (file, new line number, text) for each added line of a unified diff.
+
+    An added line `++ x` reads `+++ x` in the diff. It must not pass for a file header, which would rename or hide
+    the rest of the file. A header stands outside a hunk, by the counts of its `@@` line, and right after a `--- `
+    line; only the first one may stand alone. Callers that give one file's lines under a smaller count stay correct,
+    since they hold no `--- ` line. A form feed or another odd line break does not end a diff line: a line that
+    holds one is given in its parts and whole, since a rule may be met by either.
+    """
+    name, number, old, new, previous = None, 0, 0, 0, ''
+    for raw in diff.split('\n'):
+        outside = old <= 0 and new <= 0
+        if raw.startswith('+++ ') and outside and (name is None or previous.startswith('--- ')):
+            name = raw[4:].rstrip('\r').removeprefix('b/')
+        elif m := HUNK.match(raw):
+            old, new = (int(m[i]) if m[i] else 1 for i in (1, 3))
+            number = int(m[2])
         elif raw.startswith('+') and name and name != '/dev/null':
-            yield name, number, raw[1:]
-            number += 1
-        elif raw.startswith(' '):
-            number += 1
+            parts = raw[1:].splitlines() or ['']
+            for text in parts if len(parts) == 1 else [*parts, raw[1:]]:
+                yield name, number, text
+            number, new = number + 1, new - 1
+        elif raw.startswith('-'):
+            old -= 1
+        elif raw.startswith(' ') or raw in ('', '\r'):  # git can write an empty context line without its space
+            number, old, new = number + 1, old - 1, new - 1
+        previous = raw if outside else ''
 
 
 def scan_diff(diff, private=()):
     """Return sorted (file, line, code); file names that are not plain paths are replaced by an index."""
-    found, aliases, used = [], {}, {}
+    found, aliases, used, lambdas = [], {}, {}, {}
     for name, number, text in added_lines(diff):
         digests_ok = False
         if RECIPE_FILE.fullmatch(name) and RECIPE_DIGEST_LINE.fullmatch(text):
@@ -145,7 +181,8 @@ def scan_diff(diff, private=()):
             if count and used.get(name, 0) + count <= MAX_FINDING_DIGESTS:
                 used[name] = used.get(name, 0) + count
                 digests_ok = True
-        for code in scan_line(text, private, name, digests_ok):
+        lambdas_ok = lambda_line(name, text, lambdas.setdefault(name, set()))
+        for code in scan_line(text, private, name, digests_ok, lambdas_ok):
             if not re.fullmatch(r'[A-Za-z0-9_./-]+', name):
                 name = '<file %d>' % aliases.setdefault(name, len(aliases) + 1)
             found.append((name, number, code))
@@ -168,7 +205,7 @@ def main(argv=None):
     p.add_argument('--private-list', type=Path, default=PRIVATE_LIST)
     a = p.parse_args(argv)
     if a.diff:
-        diff = sys.stdin.read() if str(a.diff) == '-' else a.diff.read_text(errors='replace')
+        diff = (sys.stdin.buffer.read() if str(a.diff) == '-' else a.diff.read_bytes()).decode('utf-8', 'replace')
     elif a.base and a.head:
         diff = subprocess.run(['git', 'diff', '--no-renames', '--no-color', '-U0', '--diff-algorithm=minimal',
                                a.base + '...' + a.head, '--'], cwd=a.repo, capture_output=True, check=True

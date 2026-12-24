@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x254c30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "ternary condition",
+        "two ifs",
+        "inline texture test helper",
+        "result local",
+        "item local with break"
+      ],
+      "still_differs": "the draft's two texture tests are laid out differently",
+      "suspected_cause": "the original inline test helper",
+      "best_similarity": 73.29,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

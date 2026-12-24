@@ -46,6 +46,9 @@ def function_spec(rec):
     elif run['comparator']['version'].endswith('-signed-addr32nb'):
         # A negative ADDR32NB addend is read as signed (tools/compare_signed.py).
         spec['engine'] = 'signed'
+    elif run['comparator']['version'].endswith('-lambda-names'):
+        # That engine compares as one of the two above; the signed one leaves its count in the report.
+        spec['engine'] = 'signed' if run['coverage'].get('signed_addr32nb_fields') else 'runtime'
     hashes = {r['report'].get('candidate', {}).get('code_section_sha256') for r in rec['runs']}
     hashes.discard(None)
     if len(hashes) == 1:

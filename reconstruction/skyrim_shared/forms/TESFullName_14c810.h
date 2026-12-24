@@ -1,31 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// BaseFormComponent, TESFullName, BSFixedString, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSFixedString::value: GUESS(low)
+// Source exposure: mixed (community headers; the pinned image listing and its RTTI).
+// Code origin: no declaration of its own; the class comes from the merged header TESFullName_1908c0.h (0x1908c0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESFullName: EXE_RTTI
+// BaseFormComponent, BSFixedString, fullName: as labelled in TESFullName_1908c0.h
 #pragma once
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* a_rhs);
-};
+#include "TESFullName_1908c0.h"
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* value;  // 00
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    ~TESFullName() override;
-
-    BSFixedString fullName;  // 08
-};
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");

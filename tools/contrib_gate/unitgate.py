@@ -3,7 +3,8 @@
 usage: python tools/contrib_gate/unitgate.py [--draft] <unit.cpp or .h> ...
 Checks, in order:
   LINT, SCREEN    tools/lint_reconstruction.py (compact header rule) and the submit screen
-  LABEL           tools/check_labels.py
+  LABEL           tools/check_labels.py; a GUESS name a sibling also declares is a note: label it SIBLING only if
+                  you took it from there, and never rename it to avoid the note
   ORIGIN          tools/check_origin.py: an undeclared resemblance fails, a declared one is a note
   LITERAL         string literals outside comments, #include, static_assert and extern "C" (game text is never allowed)
   CRLF            Windows line endings
@@ -86,7 +87,10 @@ if not draft:
     lab = subprocess.run([sys.executable, 'tools/check_labels.py', '--verbose', *files], capture_output=True, text=True)
     for line in (lab.stdout + lab.stderr).splitlines():
         if any(n in line for n in files):
-            report('LABEL', '', line)
+            if 'if you took it from there' in line:  # a GUESS that a sibling happens to share is a valid label
+                notes.append('NOTE LABEL ' + line)
+            else:
+                report('LABEL', '', line)
     org = subprocess.run([sys.executable, 'tools/check_origin.py', '--json', *files], capture_output=True, text=True)
     for line in org.stdout.splitlines():
         if not line.startswith('{'):

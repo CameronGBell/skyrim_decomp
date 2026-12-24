@@ -152,19 +152,18 @@ class TargetHashTest(unittest.TestCase):
         # Load the index and the TLS array, then load the indexed block into rax.
         prefix = bytes.fromhex('8b0dfa0f0000' '65488b042558000000' '488b04c8')
         disp = bytes.fromhex('8b9054020000c3')
-        direct = h.target_section(prefix + disp, 0x1000, tls_index=0x2000, tls_size=0x300)
+        direct = h.target_section(prefix + disp, 0x1000, tls_size=0x300)
         self.assertEqual(h.layout(direct), [(2, 6, fx.REL32), (21, 25, compare.SECREL)])
         add = bytes.fromhex('ba54020000' '4801d0' '8b10c3')
-        added = h.target_section(prefix + add, 0x1000, tls_index=0x2000, tls_size=0x300)
+        added = h.target_section(prefix + add, 0x1000, tls_size=0x300)
         self.assertEqual(h.layout(added), [(2, 6, fx.REL32), (20, 24, compare.SECREL)])
-        for code, index, size in (
-                (prefix + disp, 0x2004, 0x300),
-                (prefix + disp, 0x2000, 0x200),
-                (prefix + bytes.fromhex('31c0') + disp, 0x2000, 0x300),
-                (prefix[:-4] + disp, 0x2000, 0x300),
-                (prefix + bytes.fromhex('4883c001') + disp, 0x2000, 0x300)):
-            with self.subTest(index=index, size=size, length=len(code)):
-                self.assertEqual(h.layout(h.target_section(code, 0x1000, index, size)), [(2, 6, fx.REL32)])
+        for code, size in (
+                (prefix + disp, 0x200),
+                (prefix + bytes.fromhex('31c0') + disp, 0x300),
+                (prefix[:-4] + disp, 0x300),
+                (prefix + bytes.fromhex('4883c001') + disp, 0x300)):
+            with self.subTest(size=size, length=len(code)):
+                self.assertEqual(h.layout(h.target_section(code, 0x1000, size)), [(2, 6, fx.REL32)])
 
     def test_thread_local_offsets_survive_branches_and_calls_and_reach_every_addressing_form(self):
         try:
@@ -173,11 +172,11 @@ class TargetHashTest(unittest.TestCase):
             self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
         # rcx = index; rax = gs:[58h]; rax = block; rbx = block (a non-volatile copy).
         prefix = bytes.fromhex('8b0dfa0f0000' '65488b042558000000' '488b04c8' '4889c3')
-        index, size = 0x2000, 0x300
+        size = 0x300
         rel = (2, 6, fx.REL32)
 
         def layout(code):
-            return h.layout(h.target_section(prefix + code, 0x1000, index, size))
+            return h.layout(h.target_section(prefix + code, 0x1000, size))
         # The offset register is the destination of the add, and a conditional branch and a call come between
         # the load and the add; the call keeps rsi and rbx.
         kept = bytes.fromhex('be54020000' '4885ff' '7401' '90' 'ffd7' '4801de' 'c3')
@@ -185,15 +184,41 @@ class TargetHashTest(unittest.TestCase):
         # rcx is volatile: a callee may change it, so an offset loaded there before the call is not known after.
         lost = bytes.fromhex('b954020000' 'ffd7' '4801d9' 'c3')
         self.assertEqual(layout(lost), [rel])
-        # An unconditional jump ends the straight-line run.
+        # An unconditional jump carries the registers to its target (#3983), not to the code after it.
         jumped = bytes.fromhex('be54020000' 'eb00' '4801de' 'c3')
-        self.assertEqual(layout(jumped), [rel])
+        self.assertEqual(layout(jumped), [rel, (23, 27, compare.SECREL)])
+        skipped = bytes.fromhex('be54020000' 'eb04' '4801de' 'c3' 'c3')
+        self.assertEqual(layout(skipped), [rel])
         # [block + offset register] with scale 1 and no displacement, here as a lea.
         lea = bytes.fromhex('bd54020000' '488d142b' 'c3')
         self.assertEqual(layout(lea), [rel, (23, 27, compare.SECREL)])
         # The same immediate beyond the template is an ordinary constant.
         outside = bytes.fromhex('be00040000' '4801de' 'c3')
         self.assertEqual(layout(outside), [rel])
+
+    def test_thread_local_offsets_are_followed_along_the_control_flow(self):
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+
+        def fields(*code):
+            return [a for a, _, kind in h.layout(h.target_section(bytes.fromhex(''.join(code)), 0x1000, 0x300))
+                    if kind == compare.SECREL]
+        load, block = 'b854020000', '488b04c8'  # mov eax, 254h; mov rax, [rax+rcx*8]
+        table = '65488b042558000000'  # mov rax, gs:[58h]
+        # Loaded on two paths before the block, then copied: both loads are offsets.
+        self.assertEqual(fields(load, '4885d2', '7405', load, '8bd0', table, block, '4801d0', 'c3'), [1, 11])
+        # The address of the table entry first (lea rdx), the block later: as an addend and through a register.
+        entry = table + '488d14c8' + load
+        self.assertEqual(fields(entry, '480302', 'c3'), [14])
+        self.assertEqual(fields(entry, '488b1a', '8b0403', 'c3'), [14])
+        # A loop: the offset is loaded behind the use and reaches it through the jump back.
+        self.assertEqual(fields(table, block, '4889c3', '8b0433', 'be54020000', 'ebf6', 'c3'), [20])
+        # Padding between blocks of code can name the block register; it accesses nothing.
+        self.assertEqual(fields(table, block, '0f1f8000000000', 'c3'), [])
+        # A constant next to the lookup that is never added to the block is not an offset.
+        self.assertEqual(fields('b803000000', 'be54020000', table, block, '8a0406', 'c3'), [6])
 
     def test_preparation_reads_blobs_never_executes_pr_and_rejects_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:

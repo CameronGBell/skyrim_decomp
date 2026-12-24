@@ -33,7 +33,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
-from source_digest import include_closure, recipe_flag_problem  # noqa: E402
+from check_source_digest import fresh_closure as include_closure  # noqa: E402
+from source_digest import recipe_flag_problem  # noqa: E402
 import boatctl  # noqa: E402
 import toolsets  # noqa: E402
 import disasm  # noqa: E402
@@ -45,7 +46,7 @@ try:
 except ImportError:
     cost_hooks = None
 
-TOOL_FILES = ('tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
+TOOL_FILES = ('tools/compare_lambda.py', 'tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
               'tools/literal_content.py', 'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py', 'tools/verifier/pinned.sha256', 'builds/target.json')
 TASK_ID = re.compile(r'[a-z0-9][a-z0-9.-]{0,55}')
 PRIVATE_SYMBOLS = 'task/symbols.json'

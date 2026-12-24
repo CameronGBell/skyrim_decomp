@@ -34,16 +34,38 @@ for reuse (names, declarations and code in reconstructions; `docs/authorizations
 project is now CC0 1.0 (labels carry `CC0-1.0`; the earlier pin's historic `no-licence` token stays valid) and its README tags some names as from an Xbox 360 development-build
 PDB and from Havok/Gamebryo source. Label what is taken `SIBLING(...)`, cite a reused body in the
 unit header, and do not vendor its tree or website assets wholesale. Apart from that decision, do
-not import leaked/proprietary symbols or middleware source, and never obtain them yourself. The
+not import leaked/proprietary symbols or proprietary middleware source, and never obtain them yourself. The
 presence of a type in an external archive is not proof of its provenance.
 `momusdigital/f3_decomp` at `f5bac1b5` (Fallout 3, CC0-1.0) is allowed the same way, labelled
 `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`; a reused body is declared as an adapted body
 with its upstream file, revision and licence (`docs/authorizations.md`, Notes).
+`momusdigital/f4_decomp` at `ac7151ed` (Fallout 4, CC0-1.0) is allowed the same way, labelled
+`SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; do not take a part its comments attribute to an SDK.
 The anonymous `fo4-private@1b765c70` game-code sibling is separately permitted with author
 permission conditional on anonymity (`docs/authorizations.md`, `LEGAL.md`); use its anonymous
 label and per-body citation only. Excluded folders and mixed generated aggregates stay excluded,
 and its private identity mapping must never enter tracked files, commit messages or CI.
-Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
+
+libpng 1.2.18 is allowed as upstream source for matching libpng functions (`docs/authorizations.md`,
+decision 4.6). Pin: [pnggroup/libpng](https://github.com/pnggroup/libpng/tree/v1.2.18) tag `v1.2.18`,
+commit `413ed2824658e4ee850fb2543973b3c221f7f006`. Its `LICENSE`, `png.h` and `png.c` are byte-identical to those in the
+[1.2.18 release archive](https://downloads.sourceforge.net/project/libpng/libpng12/older-releases/1.2.18/libpng-1.2.18.tar.gz)
+(SHA-256 `430971b2cc9d2d8365f15efb4c2e7c96b43ea85efb7136611e1579bb04b149c9`). The version string `1.2.18` is in the
+pinned image (`builds/target.json`). Licence: the libpng licence (SPDX `Libpng`); `licenses/libpng-1.2.18.txt` is the
+unmodified upstream `LICENSE`. That file says the notice in `png.h` prevails where the two differ; at this revision
+the notice differs in punctuation, line breaks, one copyright line (`png.h` has "1998, 1999, 2000" where `LICENSE`
+has "1998, 1999"), the wording of the OSI certification mark, and the author and date lines that close `LICENSE`
+and are absent from the notice in `png.h`. The licence requires that the origin is not
+misrepresented, that altered versions are plainly marked as such, and that the copyright notice is not
+removed or altered. This records the licence only: no libpng source is in the repository yet.
+
+Label what is taken from libpng `COMMUNITY(pnggroup/libpng@413ed282, Libpng)`. Each file that holds adapted libpng
+code carries this one line, with the copyright lines of upstream `png.c`, and no CC0 line; the full licence text
+is not pasted into unit headers:
+
+`// SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)`
+
+Code adapted from these libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
 label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
 `tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
 
@@ -51,6 +73,63 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 |---|---|---|---|
 | `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
 | `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+| `microsoft/DirectXTex` | `8fe9c87dece69b844819e336ee1cb3c7e929fc48` | MIT, Copyright (c) 2015 Microsoft Corp | `licenses/DirectXTex-8fe9c87d.txt` |
+| `open-source-parsers/jsoncpp` | `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`) | MIT, Copyright (c) 2007-2010 Baptiste Lepilleur. Upstream offers public domain or MIT; this project uses the MIT option. | `licenses/jsoncpp.txt` |
+| `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
+
+DirectXTex has two records because its licence text changed. `8fe9c87d` (March 2015) is the first revision under MIT;
+`licenses/DirectXTex-8fe9c87d.txt` is its unmodified `MIT.txt`. Compared word by word with `licenses/DirectXTex.txt`,
+the terms are the same; the title, the copyright line and the final full stop differ. Code from either revision carries
+the one DirectXTex line of `MIT_LIBRARIES`, whose copyright wording is also that of the source file headers at
+`8fe9c87d`.
+
+Three more libraries have a licence other than MIT. The same rules apply, each with its own line. What points to them,
+and to JsonCpp, in the image: zlib's version string; source paths of LibTomCrypt; class names with `LZ4Compression`, and
+the frame number and hash primes of LZ4 and xxHash (#4243); `Json::` texts and class names of JsonCpp (#3876).
+
+- zlib: label `COMMUNITY(madler/zlib@<rev>, Zlib)`, line
+  `// SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)`
+  Licence text from `zlib.h` at `30a1c7065dc1dc2c2ed68ed403792b660bfdd805` (`v1.2.7`, the version string in the image).
+- LZ4 with the xxHash in its `lib/` folder: label `COMMUNITY(lz4/lz4@<rev>, BSD-2-Clause)`, line
+  `// SPDX-License-Identifier: BSD-2-Clause (LZ4 and its xxHash, Copyright (c) 2011-2015, Yann Collet; full text: licenses/LZ4.txt)`
+  Licence text from `lib/LICENSE` at `d86dc916771c126afb797637dda9f6421c0cb998` (`r131`); only `lib/` is covered. The years in the line are those of `lib/lz4.c`.
+- LibTomCrypt: label `COMMUNITY(libtom/libtomcrypt@<rev>, public-domain)`, line
+  `// SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)`
+  Licence text from `LICENSE` at `bbc52b9e1bf4b22ac4616e667b06d217c6ab004e` (`1.17`), a public domain dedication.
+
+### Any other open-source library
+
+No decision is needed to use the source of an open-source library that is in the target, when its licence is
+permissive: MIT, BSD (2 or 3 clauses), ISC, zlib, libpng, Boost, WTFPL, or a public domain dedication (Unlicense, CC0).
+A library that is not recorded above needs its record first, in a PR of its own: the pinned revision, licence, label and exact notice line here,
+the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
+`tools/lint_reconstruction.py` its word in `COMMUNITY_LICENCES` and a row in `MIT_LIBRARIES`, or for another licence in
+`OTHER_LIBRARIES` and `OTHER_TEXT_SHA256`. Say there what points to the library in the image.
+
+- The label cites the revision that was read. If that revision has another licence text than the recorded one, the
+  library needs a new record.
+- The release in the target need not be known. Say what is known about it, and do not present a guess as a fact.
+- Ask a maintainer first for any other licence (GPL, LGPL, Apache, a custom one), an unclear one, and for anything
+  proprietary or leaked, which stays forbidden (`LEGAL.md`).
+
+### Library lookup tables
+
+Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
+that a library recorded here defines in its published source, whatever its permissive licence, under four conditions.
+
+1. The library is recorded above, and the file carries its `COMMUNITY` label and exact notice.
+2. The values are copied from that source, never from the image, and the label names the file and revision.
+3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
+4. It is defined once, in the header of the class that uses it, and other units include that header. A header that
+   holds only tables does not pass the lint.
+
+The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
+in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). At the revisions it names, it holds
+every such table of these parts: stb's `stb_image.h`, the main folders of zlib and libpng, `lib/` of LZ4, `src/` of
+LibTomCrypt without the self-test data, DirectXMath, and the C++ files in `DirectXTex/`. Other parts (the other stb
+headers, examples, `contrib/`, shaders) are not covered. For another table, open an issue that names the library,
+revision, file and table; do not post the values. The record of a new library brings its tables along. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
+no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.

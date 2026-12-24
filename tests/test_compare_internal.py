@@ -308,9 +308,18 @@ class InternalGateTests(GateFixture, unittest.TestCase):
     def test_ordinary_internal_functions_remain_outside_admission(self):
         from check import check_internal_admission
         record = copy.deepcopy(self.record)
-        record['runs'][0]['report']['function']['symbol'] = 'OrdinaryLocalFunction'
-        with self.assertRaisesRegex(ValueError, 'static initializer or teardown'):
-            check_internal_admission(record)
+        for symbol in ('OrdinaryLocalFunction', '??__Fitem@Other@YAXXZ', '??__Eitem@?1??GetSynthetic@@YAPEAHXZ@YAXXZ'):
+            record['runs'][0]['report']['function']['symbol'] = symbol
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, 'static initializer or teardown'):
+                check_internal_admission(record)
+
+    def test_the_teardown_of_a_static_inside_a_function_is_admitted(self):
+        from check import check_internal_admission
+        record = copy.deepcopy(self.record)
+        for run in record['runs']:
+            run['report']['function']['symbol'] = '??__Fitem@?1??GetSynthetic@@YAPEAHXZ@YAXXZ'
+        self.assertEqual(record['match_record_schema'], 3)
+        check_internal_admission(record)
 
     def test_changed_identity_on_second_host_rejected(self):
         self.record['runs'][1]['report']['function']['internal_identity']['section_number'] += 1
