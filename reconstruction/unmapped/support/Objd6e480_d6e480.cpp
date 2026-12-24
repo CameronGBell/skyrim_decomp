@@ -13,7 +13,7 @@ void Objd6e480::Functiond6e480()
 {
     Noded6e480* node = unk10.next;
     if (node != nullptr) {
-        while (node != static_cast<Noded6e480*>(GetEndLinks())) {
+        while (node != GetEnd()) {
             Noded6e480* current = node;
             node = node->next;
             current->Unk_01(this, 0);

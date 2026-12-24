@@ -1,0 +1,37 @@
+// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Code origin: original reconstruction from the pinned image listing and its run-time type information.
+// SPDX-License-Identifier: CC0-1.0
+// BGSProcedureAcquire, BGSProcedureActivate, BGSProcedureDialogue, BGSProcedureDialogueActivate, BGSProcedureEat, BGSProcedureEscort, BGSProcedureFind, BGSProcedureFlee, BGSProcedureFlightGrab, BGSProcedureFollow, BGSProcedureFollowTo, BGSProcedureForceGreet, BGSProcedureGuard, BGSProcedureHoldPosition, BGSProcedureHover, BGSProcedureKeepAnEyeOn, BGSProcedureLock, BGSProcedureOrbit, BGSProcedurePatrol, BGSProcedureSandbox, BGSProcedureSay, BGSProcedureShout, BGSProcedureSit, BGSProcedureSleep, BGSProcedureTravel, BGSProcedureUnlock, BGSProcedureUseIdleMarker, BGSProcedureUseMagic, BGSProcedureUseWeapon, BGSProcedureWait, BGSProcedureWander: EXE_RTTI; declared in the included headers
+#pragma once
+
+#include "BGSProcedureAcquire_45ec50.h"
+#include "BGSProcedureActivate_4618b0.h"
+#include "BGSProcedureDialogueActivate_4643d0.h"
+#include "BGSProcedureDialogue_4625b0.h"
+#include "BGSProcedureEat_465220.h"
+#include "BGSProcedureEscort_467d30.h"
+#include "BGSProcedureFind_469550.h"
+#include "BGSProcedureFlee_46d150.h"
+#include "BGSProcedureFlightGrab_46e740.h"
+#include "BGSProcedureFollowTo_472660.h"
+#include "BGSProcedureFollow_4724c0.h"
+#include "BGSProcedureForceGreet_473160.h"
+#include "BGSProcedureGuard_473f20.h"
+#include "BGSProcedureHoldPosition_474690.h"
+#include "BGSProcedureHover_475b20.h"
+#include "BGSProcedureKeepAnEyeOn_476870.h"
+#include "BGSProcedureLock_477900.h"
+#include "BGSProcedureOrbit_479060.h"
+#include "BGSProcedurePatrol_47c970.h"
+#include "BGSProcedureSandbox_482b80.h"
+#include "BGSProcedureSay_483670.h"
+#include "BGSProcedureShout_4852f0.h"
+#include "BGSProcedureSit_487bd0.h"
+#include "BGSProcedureSleep_487cf0.h"
+#include "BGSProcedureTravel_489fa0.h"
+#include "BGSProcedureUnlock_4779f0.h"
+#include "BGSProcedureUseIdleMarker_48ebf0.h"
+#include "BGSProcedureUseMagic_490fe0.h"
+#include "BGSProcedureUseWeapon_4941f0.h"
+#include "BGSProcedureWait_494910.h"
+#include "BGSProcedureWander_496170.h"
