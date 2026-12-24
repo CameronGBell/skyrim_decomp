@@ -64,7 +64,7 @@ at most. A function that is a compiler-generated static initialiser or teardown 
 body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
 global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper;
 a static inside a function must sit in its real function.
-A lookup table copied from an MIT library is accepted only under the four conditions of `PROVENANCE.md`, "Library lookup tables";
+A lookup table copied from a library recorded in `PROVENANCE.md` is accepted only under the four conditions of `PROVENANCE.md`, "Library lookup tables";
 the lint checks its values, you check the other conditions.
 Keep the
 unit and RVA lists as given and only replace the placeholders.

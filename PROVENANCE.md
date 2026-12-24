@@ -108,9 +108,9 @@ the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
 ### Library lookup tables
 
 Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
-that such an MIT library defines in its published source, under four conditions.
+that a library recorded here defines in its published source, whatever its permissive licence, under four conditions.
 
-1. The library is in the table above, and the file carries its `COMMUNITY` label and exact notice.
+1. The library is recorded above, and the file carries its `COMMUNITY` label and exact notice.
 2. The values are copied from that source, never from the image, and the label names the file and revision.
 3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
 4. It is defined once, in the header of the class that uses it, and other units include that header. A header that

@@ -68,7 +68,7 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 The byte-data rules (`\\x` strings, byte lists) are heuristics: they catch the obvious ways of
 smuggling code or data bytes into source, not every way. The Reviewer remains responsible for
 rejecting source whose content is raw bytes in any spelling (docs/verification.md). The one exception is a
-recorded lookup table of an MIT library (LIBRARY_TABLES).
+recorded lookup table of a recorded library (LIBRARY_TABLES).
 
     python3 tools/lint_reconstruction.py [files...]   # default: every file under reconstruction/
     python3 tools/lint_reconstruction.py --skeleton-ok [files...]   # a fresh skeleton: all else must pass
@@ -357,20 +357,73 @@ def recipe_macro_problems(name, blob):
             for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
 
 
-# Lookup tables of an MIT library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
-# lookup tables"): SHA-256 of the initializer (`table_digest`) -> (repository, where its published source has it).
-# Computed from that source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
+# Lookup tables of a recorded library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
+# lookup tables"): SHA-256 of the initializer (`table_digest`) -> {repository: where its published source has it}.
+# Two libraries can have the same values. Computed from that source, never from the image. Add one in a tooling PR
+# that a reviewer checks against the source.
 LIBRARY_TABLES = {
-    '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights3'),
-    'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights4'),
-    '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aPartitionTable'),
-    '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC6H::ms_aInfo'),
-    '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6':
-        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo'),
+    '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db': {
+        'microsoft/DirectXTex':
+            'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights3',
+    },
+    'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760': {
+        'microsoft/DirectXTex':
+            'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights4',
+    },
+    '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0': {
+        'microsoft/DirectXTex':
+            'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aPartitionTable',
+    },
+    '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281': {
+        'microsoft/DirectXTex':
+            'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC6H::ms_aInfo',
+    },
+    '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6': {
+        'microsoft/DirectXTex':
+            'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo',
+    },
+    'ad7cc9914ffd0c6d8ed300f4e44b5b14e17e5ad4c40e1200e7d2f1a748bebeb4': {
+        'nothings/stb':
+            'stb_image.h at 21866938, stbi__jpeg_dezigzag',
+    },
+    '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a': {
+        'nothings/stb':
+            'stb_image.h at 21866938, length_dezigzag',
+        'madler/zlib':
+            'inflate.c at 30a1c706, order; trees.c, bl_order',
+    },
+    '8a219a2f1ec3c18aa64ac919c58fe48062afe6c3ad685949309c3f42db0f60bb': {
+        'nothings/stb':
+            'stb_image.h at 21866938, stbi__depth_scale_table',
+    },
+    'aefd45862595185f1058dd6b69b2949320f9a68aebe34bf1822c23405ce9a255': {
+        'madler/zlib':
+            'trees.h at 30a1c706, _dist_code',
+    },
+    '9bd2136316c911be4e60a17529dc054498b7635c5910df9ae7c096c1caf80aea': {
+        'madler/zlib':
+            'trees.h at 30a1c706, _length_code',
+    },
+    '97e08b9e19097179507b4137cd4cf19105a4351c04242c224427108603112fe1': {
+        'lz4/lz4':
+            'lib/lz4.c at d86dc916, dec32table',
+    },
+    'c032e838a57d6c58235788a2359eee8a8208b4e529311cd9218c44ad7f411d2f': {
+        'pnggroup/libpng':
+            'pngtrans.c at 413ed282, onebppswaptable',
+    },
+    'a73e6592a718dc993ac36f8966dc01448c86c8878aa72be0aacc9185833560ef': {
+        'pnggroup/libpng':
+            'pngtrans.c at 413ed282, twobppswaptable',
+    },
+    '630f488e53b969aaf387485bff04500a8cb1fa656b5f78d863c2939809ffa8f1': {
+        'pnggroup/libpng':
+            'pngtrans.c at 413ed282, fourbppswaptable',
+    },
+    '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa': {
+        'pnggroup/libpng':
+            'png.c at 413ed282, png_sig',
+    },
 }
 C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
 TABLE_START = re.compile(r'=\s*\{')
@@ -387,7 +440,8 @@ def library_table_braces(text):
 
     Untrusted files of any size come here, so each part of the text is read a fixed number of times.
     """
-    tables = {digest for digest, (repository, _) in LIBRARY_TABLES.items() if f'COMMUNITY({repository}@' in text}
+    tables = {digest for digest, places in LIBRARY_TABLES.items()
+              if any(f'COMMUNITY({repository}@' in text for repository in places)}
     if not tables:
         return set()
     code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
