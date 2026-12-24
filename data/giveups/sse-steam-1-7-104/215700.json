@@ -11,7 +11,7 @@
         "the sixteen kinds taken two per pass",
         "divisor applied only when a unit cost exists, one plain loop"
       ],
-      "still_differs": "the draft is 321 bytes longer; its loop is unrolled four times instead of twice",
+      "still_differs": "the draft is 321 bytes longer; its loop is unrolled four times",
       "suspected_cause": "how one entry of the budget table is measured",
       "best_similarity": 21.0,
       "similarity_basis": "best aligned matching bytes over the task compares",
