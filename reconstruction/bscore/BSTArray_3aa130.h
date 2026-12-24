@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers).
+// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: adapted from the sibling BSTArray::Add body, through the matched 0x1512410 (reconstruction/bscore/BSTArray_RE__NiPointer_RE__BSLight.cpp); checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; the functor's type information spells all of them
@@ -8,12 +8,16 @@
 // Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
-// BSTArray::AddByAssignment: SIBLING(fo4-private@1b765c70, author-permission)
+// BSTArray::AddByAssignment: GUESS(low); our name for a variant of the sibling Add
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray::BSTArray, BSTArray::begin, BSTArray::end, BSTArrayBase::BSTArrayBase, BSTArrayHeapAllocator::BSTArrayHeapAllocator, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::~BSTArrayBase, BSTArrayHeapAllocator::~BSTArrayHeapAllocator: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: BSTArray::Add and BSTArray::AddByAssignment from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_0_o2.cpp:407 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142750570.cpp:56 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community headers through BSSpinLock.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers through BSSpinLock.h; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; BSSpinLock comes from the shared bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSCreatedObjectManager: EXE_RTTI
@@ -9,6 +9,8 @@
 // BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, CreatedItemTable::CreatedItemTable, BGSCreatedObjectManager::unk00, a_sentinel, g_createdObjectManager, g_potionSentinel, g_queuedSentinel: GUESS(low)
 // AlchemyItem: CRASHLOGGER_PDB(59818@2026.10.24); only forward-declared; the callee's result type as CrashLogger gives it
 // CreatedItemTable, Function6404d0, Function640180, ItemFactory, a_effects, a_count, a_table, a_factory, a_isPoison, effects, count, unk00, unk08, capacity, free, good, sentinel, unk20, entries, unk98: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 resembles BSTSingletonSDM::~BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
