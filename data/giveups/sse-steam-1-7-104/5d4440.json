@@ -10,7 +10,7 @@
         "register and loop layout variants, not logged one by one"
       ],
       "still_differs": "the draft saves one register fewer",
-      "suspected_cause": "the visitor base in the shared header lacks one slot, and the original body holds one more value",
+      "suspected_cause": "the visitor base in the shared header lacks one slot, and the draft holds one value too few",
       "best_similarity": 55.1,
       "similarity_basis": "best aligned matching bytes over the task compares",
       "model": "claude-sonnet-5-6",

@@ -12,7 +12,7 @@
         "chained zero assignment",
         "memset of counts"
       ],
-      "still_differs": "the draft clears one member from a shared zero, the original on its own",
+      "still_differs": "the draft clears one member from a shared zero",
       "suspected_cause": "four members at the end may have another type",
       "best_similarity": 82.2,
       "similarity_basis": "best aligned matching bytes over the task compares",

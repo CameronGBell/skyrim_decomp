@@ -14,7 +14,7 @@
         "two early returns with the source read twice",
         "a result value set in one branch"
       ],
-      "still_differs": "the draft reuses the source pointer, the original reads and tests it again",
+      "still_differs": "the draft reuses the source pointer instead of reading and testing it a second time",
       "suspected_cause": "two inline accessors that the compiler could not merge",
       "best_similarity": 40.4,
       "similarity_basis": "best aligned matching bytes over the task compares",

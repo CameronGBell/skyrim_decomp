@@ -13,8 +13,8 @@
         "time chosen by a conditional expression",
         "max through a helper taking references"
       ],
-      "still_differs": "the draft uses a maximum step where the original branches, and unrolls the loop another way",
-      "suspected_cause": "the original search loop and its comparison",
+      "still_differs": "the draft computes a maximum without a branch and unrolls its loop differently",
+      "suspected_cause": "the draft's search loop and its comparison",
       "best_similarity": 56.5,
       "similarity_basis": "best aligned matching bytes over the task compares",
       "model": "claude-sonnet-5-6",

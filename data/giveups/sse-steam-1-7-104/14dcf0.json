@@ -16,8 +16,8 @@
         "flag after cast, mixed returns",
         "armor first, fall through"
       ],
-      "still_differs": "the original sets a false result before the null test and keeps it",
-      "suspected_cause": "the original order of the form checks",
+      "still_differs": "the draft sets its false result too late and does not keep it",
+      "suspected_cause": "the order of the form checks in the draft",
       "best_similarity": 80.5,
       "similarity_basis": "best aligned matching bytes over the task compares",
       "model": "claude-sonnet-5-6",
