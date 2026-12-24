@@ -37,8 +37,7 @@ struct TESRegionList : BSSimpleList<TESRegion*>
 {
     virtual ~TESRegionList();
 
-    // Returns the next entry as a region list, or null at the end. The pinned listing converts every next pointer back to
-    // the region list that has the entry as its base, and keeps null as null.
+    // Returns the next entry as a region list, or null at the end.
     TESRegionList* GetNext() const { return static_cast<TESRegionList*>(m_pkNext); }
 };
 

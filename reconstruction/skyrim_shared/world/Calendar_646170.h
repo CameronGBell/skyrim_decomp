@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TextSetting646170, unk00, text: STANDIN GUESS(low)
 // gDateTimeFormat, gYearFormat, gUnknownDayName, gAmText, gPmText, gFirstSuffix, gSecondSuffix, gThirdSuffix, gOtherSuffix, gDateSeparator, gMonthNames, gDayNames: GUESS(low)
-// sprintf_s: GUESS(low); named after the standard function that takes the same arguments
+// sprintf_s: STANDIN GUESS(low); named after the standard function that takes the same arguments
 #pragma once
 
 #include <cstddef>
