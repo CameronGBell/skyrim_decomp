@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: constructor written from the pinned image listing; the event source comes from reconstruction/bssystem/FreeFunction_1ef160.h; the singleton store takes the form of reconstruction/bsscript/SkyrimVM_9d5760.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1211670 BSPathEventManager::BSPathEventManager

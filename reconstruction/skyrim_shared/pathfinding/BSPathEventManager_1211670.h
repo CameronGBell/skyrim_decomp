@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: constructor written from the pinned image listing; the event source comes from reconstruction/bssystem/FreeFunction_1ef160.h; the singleton store takes the form of reconstruction/bsscript/SkyrimVM_9d5760.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathEventManager: EXE_RTTI
@@ -8,6 +8,7 @@
 // BSPathEventManager::BSPathEventManager, BSPathEventManager::~BSPathEventManager, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, BSPathEvent: GUESS(low)
 // PathEventTable, PathEventTable::~PathEventTable, unk00, unk08, capacity, freeCount, freeIndex, sentinel, unk20, entries, table, unk98, gPathEventTableSentinel, gPathEventManager: GUESS(low) STANDIN
 // Adapted bodies: the event source, array and lock constructors are those of reconstruction/bssystem/FreeFunction_1ef160.h, included unchanged; BSTSingletonSDM::BSTSingletonSDM follows reconstruction/bsscript/SkyrimVM_9d5760.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

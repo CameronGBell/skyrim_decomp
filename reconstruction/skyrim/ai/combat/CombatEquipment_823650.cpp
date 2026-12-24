@@ -14,7 +14,7 @@ float CombatEquipment::GetScore(std::uint32_t a_slotMask, CombatInventoryItem::C
     bool otherCategory = false;
     float score = 0.0f;
     if (slot & a_slotMask) {
-        // The first item is taken once and the end is worked out again on every pass; an empty set gives nothing for both.
+        // The first item is taken once and the end is worked out again on every pass; an empty set gives a null pointer for both.
         NiPointer<CombatInventoryItem>* it = items.used == 0 ? nullptr : items.Items();
         for (; it != (items.used == 0 ? nullptr : items.Items() + items.used); ++it) {
             if (it->get()->itemSlot.slot & a_slotMask) {
