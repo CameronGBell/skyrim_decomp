@@ -70,11 +70,12 @@ public:
     class LockFreeQueueInterface
     {
     public:
+        // An interface to the given queue with its two hazard places and no deleted nodes yet.
         LockFreeQueueInterface(SynchronizedQueue* a_queue, LockFreeQueueNode** a_headHazard, LockFreeQueueNode** a_nextHazard) :
             queue(a_queue), headHazard(a_headHazard), nextHazard(a_nextHazard), deletedCount(0), deletedNodes(nullptr)
         {}
 
-        // The engine heap.
+        // Memory of the engine heap; the delete is the counterpart that a failed construction would use.
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
         static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
