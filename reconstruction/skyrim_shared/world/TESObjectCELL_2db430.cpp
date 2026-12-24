@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2db430 TESObjectCELL::FindReference2db430
 // CI hash: 0x2db430 ?FindReference2db430@TESObjectCELL@@QEAAPEAVTESObjectREFR@@E_N@Z
-// Adapted bodies: none. The header's BSHandleRefObject release and NiPointer constructor, destructor and get resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount), include/RE/N/NiSmartPointer.h:17 (NiPointer::NiPointer), include/RE/N/NiSmartPointer.h:75 (NiPointer::~NiPointer), include/RE/N/NiSmartPointer.h:149 (NiPointer::get) (MIT); found by the author's similarity scan after drafting; those bodies were not opened while drafting and nothing was adapted from them. The destructor also resembles the sibling bodies named in ReferenceEntries_2dba60.h (CC0-1.0), which were not opened either.
+// Adapted bodies: none. In ReferenceEntries_2dba60.h, the BSHandleRefObject release and NiPointer constructor, destructor and get resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (BSHandleRefObject::DecRefCount), include/RE/N/NiSmartPointer.h:17 (NiPointer::NiPointer), include/RE/N/NiSmartPointer.h:75 (NiPointer::~NiPointer), include/RE/N/NiSmartPointer.h:149 (NiPointer::get) (MIT); found by the author's similarity scan after drafting; those bodies were not opened while drafting and nothing was adapted from them. The destructor also resembles the sibling bodies named in ReferenceEntries_2dba60.h (CC0-1.0), which were not opened either.
 #include "TESObjectCELL_2db430.h"
 
 // Walks the cell's references under the reference list lock and returns the first one whose base form has the form type.
+// Skips deleted references when skipDeleted is set.
 TESObjectREFR* TESObjectCELL::FindReference2db430(std::uint8_t formType, bool skipDeleted)
 {
     EnterReferenceListLock();

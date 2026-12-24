@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/world/TESRegionData.h for TESRegionData.
 // TESRegionDataSound, TESRegionDataSound::Sound, Sound::sound, Sound::flags, Sound::chance, music: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function253160, Function2531f0, a_index, a_sound: GUESS(low); the inventory rows are placeholders and the listing shows no names
+// Function253160, Function2531f0, a_index, a_sound, count, data: GUESS(low); the inventory rows are placeholders and the listing shows no names
 // BSTArray, BSTArrayHeapAllocator, TESRegionDataSound::sounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveElements_ce0980: CRASHLOGGER_PDB(59818@2026.10.24); the PDB files the shift helper reached at that address under BSTArray
 // DeallocatorTarget15a743c: CRASHLOGGER_PDB(59818@2026.10.24)
