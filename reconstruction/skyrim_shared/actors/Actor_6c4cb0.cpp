@@ -45,9 +45,7 @@ float Actor_6c4cb0::GetActorValue(std::int32_t a_av)
         result += baseVal;
         if (cacheable)
         {
-            // Returns the actor's current process pointer.
-            auto getProcess = [](Actor_6c4cb0* a_actor) { return a_actor->currentProcess; };
-            getProcess(this)->GetCachedValues()->SetCachedActorValue(a_av, result);
+            currentProcess->GetCachedValues()->SetCachedActorValue(a_av, result);
         }
     }
     return result;

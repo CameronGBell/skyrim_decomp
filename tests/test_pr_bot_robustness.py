@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -219,6 +220,17 @@ class PrecheckTests(WorkDir):
         self.assertNotIn('fo4-private', published)
         self.assertNotIn('src/Secret', published)
 
+    def test_a_long_origin_finding_is_shown_in_full(self):
+        name = 'BGSGamebryoSequenceGenerator'
+        hit = {'function': f'{name}::{name}', 'file': f'reconstruction/gamebryo/nianimation/{name}_baf300.cpp',
+               'repo': 'momusdigital/f4_decomp', 'path': 'src/f4staging/f4blk_141710000_8_o2.cpp', 'trivial': False,
+               'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{hit["file"]}: {text}'
+        self.assertGreater(len(line), 300)
+        self.assertEqual(pr_bot.publishable_finding(line), line)
+        self.assertNotIn('0x90', pr_bot.publishable_finding(line + ' ' + ' '.join(['0x90'] * 8)))
+
     def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
         hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
                'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
@@ -260,6 +272,11 @@ class PrereviewUnitTests(unittest.TestCase):
             good = {'recipe_sha256': prereview.hashlib.sha256(b'{}').hexdigest()}
             self.assertIsNone(prereview.recipe_problem(root, '// none\n', good))
             self.assertIn('changed since the last compare', prereview.recipe_problem(root, '// none\n', {'recipe_sha256': 'x'}))
+            missing = prereview.recipe_problem(root, '// none\n', {
+                'recipe_sha256': 'x', 'recipe': 'reconstruction/recipes/other.json'})
+            self.assertIn('has no "// Recipe:" line', missing)
+            self.assertIn('add "// Recipe: reconstruction/recipes/other.json"', missing)
+            self.assertNotIn('changed since', missing)
             self.assertIn('does not exist', prereview.recipe_problem(
                 root, '// Recipe: reconstruction/recipes/nope.json\n', good))
 
@@ -294,6 +311,25 @@ class PrereviewCliTests(unittest.TestCase):
             self.assertIn('prereview: FAIL', out.stdout)
             self.assertEqual(before, sorted(p.relative_to(repo).as_posix() for p in repo.rglob('*')
                                             if '.git' not in p.parts))
+
+    def test_prereview_refuses_macros_in_a_pr_that_changes_only_a_recipe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            recipe = repo / 'reconstruction/recipes/r.json'
+            recipe.parent.mkdir(parents=True)
+
+            def commit(flags):
+                recipe.write_text(json.dumps({'flags': flags}), newline='\n')
+                for args in (('add', '.'), ('commit', '-q', '-m', 'snapshot')):
+                    subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=repo, check=True,
+                                   capture_output=True)
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True, capture_output=True)
+            commit(['/c'])
+            commit(['/c', '/O2'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [])
+            commit(['/c', '/DW=allocate'])
+            self.assertEqual(prereview.check(repo, 'HEAD~1', 'HEAD'), [
+                'reconstruction/recipes/r.json: recipe flags may not define or undefine macros (/D, /U, /u)'])
 
     def test_a_unit_header_may_name_its_class_through_a_header_only_the_base_holds(self):
         label = '// Source exposure: binary-analysis\n// Widget: GUESS(low)\n#pragma once\n'
@@ -501,6 +537,8 @@ class AttemptTests(WorkDir):
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
         self.assertNotIn('Next try', body)
         self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        # The same text, with its kind, is what the author gets back after a push and a return to this head.
+        self.assertEqual(bot.saved_status(PR, pr_bot.State(self.work / 'state', 7, HEAD)), body)
         self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
         self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
@@ -914,6 +952,19 @@ class PoolTests(WorkDir):
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
 
+    def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
+        prs = self.prs(1, 2)
+        prs[0]['author'] = {'login': FakeBot(self.work).login}
+        prs[0]['labels'] = [{'name': pr_bot.OPT_IN_LABEL}]
+        for setting, expected in (('', [2]), ('1', [1, 2])):
+            with self.subTest(setting=setting), mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': setting}):
+                taken = []
+                bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
+                view = bot.gh_json
+                bot.gh_json = lambda *a: dict(view(*a), labels=prs[0]['labels']) if a[:2] == ('pr', 'view') else view(*a)
+                self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=lambda s: None, rounds=1), 0)
+                self.assertEqual(sorted(taken), expected)
+
     def test_a_new_pin_stops_new_work_and_the_bot_exits_once_the_running_prs_finish(self):
         marker = Path(tempfile.mkdtemp()) / 'pin'
         marker.write_text('old')
@@ -1150,7 +1201,7 @@ class PoolTests(WorkDir):
         # A longer configured stage lengthens the cap with it.
         self.assertGreater(pr_bot.drain_cap(dict(config, compare_timeout=100000)), 100000 + config['model_timeout'])
 
-    def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
+    def test_a_drain_without_a_timeout_argument_waits_out_a_stage_of_less_than_an_hour(self):
         release, started = threading.Event(), threading.Event()
         self.addCleanup(release.set)
         marker = Path(tempfile.mkdtemp()) / 'pin'
@@ -1162,7 +1213,6 @@ class PoolTests(WorkDir):
             release.wait(10)
         bot = self.pool_bot(lambda *a: self.prs(1), long_stage)
         bot.work.mkdir(parents=True, exist_ok=True)
-        config = bot.config
 
         def sleep(seconds):
             ticks.append(1)
@@ -1171,7 +1221,7 @@ class PoolTests(WorkDir):
                 marker.write_text('new')
                 now[0] = 100.0
             elif len(ticks) == 2:
-                now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
+                now[0] = 100.0 + pr_bot.bot_status.HURRIED_DRAIN - 1
             else:
                 release.set()
         self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, workers=1, sleep=sleep, clock=lambda: now[0],
@@ -1257,6 +1307,7 @@ class PoolTests(WorkDir):
         self.assertEqual(calls.count(1), 1)
         self.assertEqual(calls.count(2), 1)
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_oldest_prs_fill_all_slots_without_reserving_for_later_outside_pr(self):
         release, calls, listing = threading.Event(), [], []
 
@@ -1284,6 +1335,7 @@ class PoolTests(WorkDir):
         self.assertEqual(sorted(calls[:2]), [1, 2])
         self.assertNotIn(3, calls[:2])
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_free_slots_go_to_oldest_prs_regardless_of_author(self):
         release, calls = threading.Event(), []
 
@@ -1318,6 +1370,27 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
 
+    def test_without_a_load_average_the_third_slot_goes_by_the_cores_in_use(self):
+        with mock.patch.object(os, 'getloadavg', side_effect=OSError, create=True):
+            for share, free in ((0.0, True), (0.9, True), (0.95, False), (None, False)):
+                with self.subTest(share=share):
+                    self.assertEqual(pr_bot.slot_free(2, 3, cpu_share=lambda: share), free)
+            self.assertFalse(pr_bot.slot_free(2, 3, cpu_share=mock.Mock(side_effect=OSError)))
+
+    def test_the_cpu_share_covers_the_time_between_two_looks(self):
+        looks = iter([(100, 1000), (140, 1100), (141, 1200), (900, 9000), (950, 9100)])  # idle, total
+        now = iter([0, 2, 60, 62, 120, 1000, 1060])
+        share = pr_bot.CpuShare(read=lambda: next(looks), clock=lambda: next(now))
+        seen = [share() for _ in range(7)]
+        self.assertEqual([None if value is None else round(value, 2) for value in seen],
+                         [None, None, 0.6, 0.6, 0.99, None, 0.5])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows only')
+    def test_windows_reports_its_processor_times(self):
+        idle, total = pr_bot.windows_cpu_times()
+        self.assertTrue(0 < idle < total)
+
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):
         release, calls = threading.Event(), []
 
@@ -1583,6 +1656,9 @@ class PoolTests(WorkDir):
         self.assertEqual(bot.retry_records(state), [7])
         self.assertEqual(seen, [(head, [0x10], True)])
         self.assertEqual(bot.retry_records(state), [])
+        pauses = mock.patch.object(pr_bot, 'RECORD_RETRY_EVERY', 0)  # no pause between the retries below
+        pauses.start()
+        self.addCleanup(pauses.stop)
         failing = pr_bot.State(state, 11, 'f' * 40)
         failing.set('merged', True)
         failing.set('records', '/r')
@@ -1841,13 +1917,116 @@ class PoolTests(WorkDir):
         thread = threading.Thread(target=worker)
         thread.start()
         done.wait(5)
-        self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
+        with mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0.05):
+            self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
         self.assertEqual(seen, [])
-        release.set()
+        # A PR whose tree is free goes first, then the retry takes the busy tree as soon as the worker is done.
+        other = 'd' * 40
+        second = pr_bot.State(state, 8, other)
+        for key, value in dict(merged=True, records='/r', summary=dict(pr=8, head=other, merge=True,
+                                                                       verdicts={'0x20': 'matched'})).items():
+            second.set(key, value)
+        (self.work / 'tree-2/.local/tasks/prbot-8-dddddddd-0').mkdir(parents=True)
+        os.utime(second.path, (time.time() - 60,) * 2)  # the newest is looked at first, and that is the busy one
+        record = bot.record
+
+        def frees(pr, st, rvas):
+            record(pr, st, rvas)
+            threading.Timer(0.3, release.set).start()  # the retry is waiting for the tree by then
+        bot.record = frees
+        self.assertEqual(bot.retry_records(state), [8, 7])
         thread.join()
-        self.assertEqual(bot.retry_records(state), [7])
-        self.assertEqual(seen, [True])
+        self.assertEqual(len(seen), 2)
         self.assertFalse(bot.for_slot(1).tree_lock()._is_owned())
+
+    def test_a_retry_leaves_a_pr_to_the_worker_that_still_finishes_it(self):
+        state, head = self.approved(21, 'a', merged=True)
+        _, final = self.approved(22, 'b', merged=True, recorded=True, final_comment=dict(body='final', create=True))
+        bot = FakeBot(self.work)
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        beside = []  # a raised failure would be swallowed: one PR must not stop the others
+        bot.record = lambda *a: beside.append('record')
+        bot.say = lambda *a, **k: beside.append('comment')
+        with bot.pr_lock(21), bot.pr_lock(22):
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+            self.assertEqual(bot.retry_comments(self.work / 'state'), [])
+        # The worker recorded it after the list was read.
+        with mock.patch.object(pr_bot, 'merged_unrecorded', return_value=[(21, head, [0x10])]):
+            state.set('recorded', True)
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        with mock.patch.object(pr_bot, 'merged_uncommented', return_value=[(22, 'b' * 40, 'final', True)]):
+            pr_bot.State(self.work / 'state', 22, 'b' * 40).set('commented', True)
+            self.assertEqual(bot.retry_comments(self.work / 'state'), [])
+        self.assertEqual(beside, [])
+
+    def test_a_retry_that_keeps_failing_pauses_longer_each_time(self):
+        self.approved(21, 'a', merged=True)
+        bot, clock, tried = FakeBot(self.work), [time.time()], []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.say = lambda *a, **k: None
+
+        def record(*_):
+            tried.append(clock[0])
+            clock[0] += 90  # the step takes a while before it fails
+            raise error
+        bot.record, start, error = record, clock[0], pr_bot.GhFailure('gh failed', 'timeout')
+        with mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
+            bot.retry_records(self.work / 'state')
+            self.assertEqual(bot.record_waits, {}, 'GitHub being down is no reason to pause')
+            tried.clear()
+            error = pr_bot.Stop('no')
+            for turn in range(12 * 6):  # twelve hours of passes, one every ten minutes
+                clock[0] = start + turn * pr_bot.RECORD_RETRY_EVERY
+                bot.for_slot(1).retry_records(self.work / 'state')
+            pauses = [round((b - a) / 60) for a, b in zip(tried, tried[1:])]
+            self.assertEqual(pauses, [10, 20, 40, 80, 160, 240])
+            clock[0] += pr_bot.RECORD_RETRY_MAX
+            bot.record = lambda pr, st, rvas: st.set('recorded', True)
+            self.assertEqual(bot.for_slot(2).retry_records(self.work / 'state'), [21])
+        self.assertEqual(bot.record_waits, {})
+
+    def test_a_pass_of_retries_waits_for_busy_trees_only_so_long_in_all(self):
+        self.approved(21, 'a', merged=True)
+        self.approved(22, 'b', merged=True)
+        bot, clock, waits = FakeBot(self.work), [0.0], []
+
+        def busy(_directory, _number, _head, _rvas, wait):
+            waits.append(wait)
+            clock[0] += 1000
+        bot.retry_record = busy
+        with mock.patch.object(pr_bot.time, 'monotonic', lambda: clock[0]):
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(waits, [0, 0, pr_bot.RECORD_TREE_WAIT, pr_bot.RECORD_TREE_WAIT - 1000])
+
+    def test_a_retry_uses_a_free_tree_that_has_the_tasks_too(self):
+        _, head = self.approved(21, 'a', merged=True)
+        for tree in ('tree-1', 'tree-merge'):
+            for part in (0, 1):
+                (self.work / tree / f'.local/tasks/prbot-21-aaaaaaaa-{part}').mkdir(parents=True)
+        (self.work / 'tree/.local/tasks/prbot-21-aaaaaaaa-0').mkdir(parents=True)  # a copy that broke off
+        bot, used = FakeBot(self.work), []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.rebind_unit_maps = lambda *a: None
+        bot.record = lambda pr, st, rvas: (used.append(bot.for_slot('merge').tree_lock()._is_owned()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            self.assertEqual(bot.retry_records(self.work / 'state'), [21])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(used, [True])
 
     def test_a_retry_binds_a_dropped_unit_map_again_in_the_tree_that_holds_the_tasks(self):
         bot = FakeBot(self.work)
@@ -1984,6 +2163,29 @@ class PoolTests(WorkDir):
         pr_bot.poll(bot, 0, sleep=lambda s: None, rounds=2, refill_every=3600, await_housekeeping=False)
         self.assertIn(('pr', 3), seen)
         self.assertIn(True, seen)
+
+    def test_records_are_retried_while_a_pr_runs_and_the_rest_waits_for_a_quiet_moment(self):
+        started, retried, due = threading.Event(), threading.Event(), []
+
+        def arrived(pr, tree):
+            started.set()
+            self.assertTrue(retried.wait(10), 'no record retry while a PR was running')
+        bot = self.pool_bot(lambda *a: self.prs(1), arrived)
+        clock = [1000.0]
+
+        def housekeeping(_bot, _directory, jobs):
+            due.append((started.is_set(), list(jobs)))
+            if started.is_set():
+                retried.set()
+
+        def sleep(_seconds):
+            started.wait(10)
+            clock[0] += pr_bot.RECORD_RETRY_EVERY + pr_bot.CLAIM_SWEEP_EVERY + pr_bot.PROBE_SWEEP_EVERY
+        with mock.patch.object(pr_bot, 'housekeeping', housekeeping), \
+                mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
+            pr_bot.poll(bot, 0, sleep=sleep, rounds=3, refill_every=60)
+        self.assertEqual(due[0], (False, ['refill', 'records', 'claims', 'probes']))
+        self.assertEqual(due[1], (True, ['records']))
 
     def test_housekeeping_has_its_own_tree_and_a_dry_run_keeps_slot_zero(self):
         bot = FakeBot(self.work)

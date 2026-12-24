@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x44c260",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "find and swap helpers",
+        "the items swapped through a local",
+        "the flags with two locals",
+        "the flags through references"
+      ],
+      "still_differs": "only the swap of the flag bytes",
+      "suspected_cause": "unknown",
+      "best_similarity": 80.42,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

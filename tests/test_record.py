@@ -134,6 +134,44 @@ class RecordTests(GateFixture, unittest.TestCase):
         validate(data, self.target, self.root)
         self.assertEqual((self.root / build_index.INDEX).read_text(), build_index.render_index(data, self.root))
 
+    def test_index_update_renders_only_the_changed_rows(self):
+        build_index.write_index(self.data, self.root)
+        full = (self.root / build_index.INDEX).read_text()
+        fn = self.data['functions'][0]
+        lines = full.splitlines(keepends=True)
+        kept = [line for line in lines if f'/ `0x{fn["rva"]:x}` /' not in line]
+        self.assertEqual(len(kept), len(lines) - 1)
+        (self.root / build_index.INDEX).write_text(''.join(kept))
+        with mock.patch.object(build_index, 'row', wraps=build_index.row) as row:
+            build_index.update_index(self.data, [fn], self.root)
+        self.assertEqual(row.call_count, 1)
+        self.assertEqual((self.root / build_index.INDEX).read_text(), full)
+
+    def test_index_update_renders_an_index_that_does_not_fit_in_full(self):
+        build_index.write_index(self.data, self.root)
+        full = (self.root / build_index.INDEX).read_text()
+        fn = self.data['functions'][0]
+        rows = full.removeprefix(build_index.HEADER)
+        for text in (None, '', full + 'not a row\n', full + rows, full.replace('| unit |', '| old |'),
+                     build_index.HEADER if len(self.data['functions']) > 1 else full + rows,
+                     full + rows.splitlines(keepends=True)[0].replace(f'`0x{fn["rva"]:x}`', '`0x99999`')):
+            with self.subTest(text=text and text[-60:]):
+                path = self.root / build_index.INDEX
+                path.unlink(missing_ok=True) if text is None else path.write_text(text)
+                build_index.update_index(self.data, [fn], self.root)
+                self.assertEqual(path.read_text(), full)
+
+    def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
+        built = []
+
+        def build(root, task, ci_run, out):
+            if task == 'bad':
+                raise ValueError('refused')
+            built.append((task, ci_run))
+        with mock.patch.object(record, 'build_match_record', build), mock.patch.object(record.sys, 'stderr'):
+            record.build_match_records(self.root, [['a', 1], ['bad', 2], ['c', 3]], self.root)
+        self.assertEqual(built, [('a', 1), ('c', 3)])
+
     def test_an_unpublished_function_is_still_refused(self):
         self.data['functions'].remove(self.fn)
         self.save()

@@ -76,7 +76,8 @@ A function is accepted only when ALL of these hold:
      48 MiB (`LARGE_INVENTORY_MIB` in `tools/check.py`); past 40 MiB the check prints a warning
      but still passes. The same text, content and existing metadata validation checks still apply.
    - `tools/lint_reconstruction.py` reports nothing for any file under `reconstruction/` (run
-     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays, `\x` byte strings,
+     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays (except a recorded library table,
+     `PROVENANCE.md`, "Library lookup tables"), `\x` byte strings,
      codegen-only pragmas or `__declspec`; header fields present; include style. `__forceinline`,
      `noinline`, `[[msvc::...]]` attributes and codegen intrinsics (`INTRINSICS` there) each
      carry a justification comment on the same or the previous line. A file holding a
@@ -111,7 +112,7 @@ A function is accepted only when ALL of these hold:
    - code that cannot be what it claims, such as an unreachable branch or impossible type use
      that signals a wrong binding or a wrong class;
    - provenance: code from unlicensed projects other than the permitted sibling decompilations
-     `momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) and game-only `fo4-private@1b765c70`, which the
+     `momusdigital/fnv_decomp@2b07cb3e`, `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0), `momusdigital/f4_decomp@ac7151ed` (CC0-1.0) and game-only `fo4-private@1b765c70`, which the
      maintainer allowed (`docs/authorizations.md`, Notes); leaked or proprietary material; a
      source header that does not state provenance and source exposure, or whose origin or licence statement is false; and undeclared reuse of
      sibling code, meaning a unit that reuses a permitted sibling body or a substantial part of
@@ -131,7 +132,8 @@ A function is accepted only when ALL of these hold:
    The Reviewer lists these as `naming_findings` for the function and still approves if no blocking ground holds.
    They are published (next item), so they hold no code, bytes, disassembly or private paths.
 
-   **Admitted Reviewer classes.** The Opus class is admitted. The Terra class as the Reviewer
+   **Admitted Reviewer classes.** The Opus class is admitted, as `claude-opus-5-5` and
+   `claude-opus-5-6`. The Terra class as the Reviewer
    is admitted only as `gpt-6.1-terra` under the `claude-low` profile, through the maintainer's
    Codex subscription and within the exposure in `docs/authorizations.md`. Its blind calibration
    against Opus at revision `2209f4b` covered 67 functions: 60 agreed, 7 were stricter, none
@@ -140,7 +142,8 @@ A function is accepted only when ALL of these hold:
    `.local/reviews/review-p19-wave2-{1..4}.md`. This was one wave at one revision, mostly small
    functions, with only 4 reference rejects.
 
-   The Sonnet class as a Reviewer is admitted only as `claude-sonnet-5-5`, under every profile
+   The Sonnet class as a Reviewer is admitted only as `claude-sonnet-5-5` and
+   `claude-sonnet-5-6`, under every profile
    (including `cheap` and `claude-low`), for any review (ordinary, delta and full) and for the
    strong duties below, by maintainer decision WITHOUT a calibration (`docs/authorizations.md`,
    Notes). The alias `sonnet` is not admitted.
@@ -661,9 +664,13 @@ restrict `--all-approved`, `--label-only` and `--refresh-named` to a subset; a s
 without an `approve` block is refused. Entries outside the selection that were already stale
 before the run may stay stale; the selected ones, and every other entry, must validate.
 
+Compiled object: `contrib.compile_unit`, which contributors and the CI hash job both use, refuses an object that has a section or
+a linker setting that ordinary code does not produce (`tools/object_shape.py`). It backs up the source lint, whose rules read
+the spelling only.
+
 Source lint: `tools/check.py` also runs `tools/lint_reconstruction.py` on every file under
 `reconstruction/` (tracked or new; the index tree with `--staged`). It checks the mechanical part
-of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays or `\x` byte strings,
+of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays (except a recorded library table) or `\x` byte strings,
 universal character names (`\u`, `\U`) anywhere, pragma operators, codegen-only `#pragma` or
 `__declspec`; a justification comment beside `__forceinline`, `noinline`, `[[msvc::...]]` and
 codegen intrinsics; GPL (any case) named in the leading comment of a file with a GPL-licensed
@@ -671,7 +678,7 @@ codegen intrinsics; GPL (any case) named in the leading comment of a file with a
 spelling and licence word on any label for a known community repository, compared without case
 (`COMMUNITY_LICENCES`); every MIT licence notice in a comment complete (copyright line, then
 the permission and disclaimer text matching a stored hash, and the cited repository's whole
-LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
+LICENSE where its pinned clone is under `.local/sources/`); the name-origin label grammar in every unit file except eight legacy ones (`FREEFORM_LABEL_FILES`); the one-line `SPDX-License-Identifier: MIT (CommonLibSSE-NG ...)` notice, whose full text lives once in `licenses/CommonLibSSE-NG.txt`, or the exact line of a library in `LIBRARY_NOTICES` (the open-source libraries recorded in `PROVENANCE.md`), required by that library's `COMMUNITY` label, and, for units a PR adds or changes (`tools/header_check.py`, pr-check `scope`), the compact-header budget (no licence text, at most 6 header lines besides labels, sources and compared functions);
 `SIBLING(...)` labels in every file and `Sibling source:` lines limited to an allowed sibling at
 its pin, the latter with no `..` path component; the header comment fields of
 `reconstruction/README.md`; the one-class-per-pair layout; and include style (quoted repository
@@ -803,6 +810,14 @@ that row. The evidence lists the matching names and the validator requires the f
 symbol to be among them, so both hosts are bound to the same function. The bot builds the evidence only from a run whose head is the revision it reviewed and merged. Only
 `pass` counts: `regressed`, `fail`, `preexisting-fail` and `unverified` give no confirmation, and a
 record without both hosts is refused as before.
+
+When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
+first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
+head's confirmation is reused only when it ran on the registered first host at most two days ago, it is the newest one
+finished from the same inputs, it passed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
+function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one
+that run made, so a change to the host's compiler or runner config since then is not noticed by it. The record is built
+and validated for the new head as before, and the CI hash run is always the new head's own.
 
 For repeated local `ci_target_hash_check.py prepare` runs, reuse the same private `--work` directory
 for each sequential verifier slot. The source worktree retains its trusted base checkout and include

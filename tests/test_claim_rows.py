@@ -71,6 +71,25 @@ class OnDemandSelectionTests(unittest.TestCase):
         got, _ = offers.select_on_demand(table, set(), list(table))
         self.assertEqual(len(got), offers.ON_DEMAND_MAX)
 
+    def test_one_run_covers_the_largest_pr(self):
+        # The bot asks once per head, so a smaller cap would leave the rest of a full-size PR without rows.
+        self.assertGreaterEqual(offers.ON_DEMAND_MAX, pr_bot.MAX_FUNCTIONS)
+
+    def test_extra_rvas_are_read_from_lists_and_repeated_flags(self):
+        seen = []
+
+        def collect(*args):
+            seen.append(args[7])
+            raise ValueError('stop here')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(offers.contrib, 'Ctx'), \
+                mock.patch.object(offers, 'collect', collect):
+            image = Path(tmp) / 'image'
+            image.write_bytes(b'x')
+            for extra in ([], ['--extra-rva', '0x2000,0x2100', '--extra-rva', '0x2200']):
+                with self.assertRaisesRegex(ValueError, 'stop here'):
+                    offers.main(['--image', str(image), '--function-table', str(image), *extra])
+        self.assertEqual(seen, [[], [0x2000, 0x2100, 0x2200]])
+
     def test_the_cap_never_cuts_rows_already_published(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
         retained = sorted(table)[-40:]  # the highest RVAs are what an RVA-ordered cut drops first
@@ -176,6 +195,14 @@ class BotRowsTests(unittest.TestCase):
         self.assertIsNotNone(self.state.get('rows_at'))
         self.assertEqual(self.bot.dropped_claims(self.files), [])
         self.assertEqual(self.bot.units(self.files), {f'{self.UNIT}.cpp': [0x1000, 0x1100]})
+
+    def test_a_full_size_pr_gets_every_row_in_one_publication(self):
+        rvas = [0x6000 + 0x10 * i for i in range(pr_bot.MAX_FUNCTIONS)]
+        (self.bot.tree / f'{self.UNIT}.h').write_text(''.join(f'// {r:#x} U::f{r:x}\n' for r in rvas) + '#pragma once\n')
+        self.table = {r: row() for r in rvas}
+        self.ensure()
+        self.assertEqual([c for c in self.calls if c[0] == 'regenerate'], [('regenerate', rvas)])
+        self.assertEqual(self.bot.dropped_claims(self.files), [])
 
     def test_publication_happens_once_per_head(self):
         self.ensure()

@@ -22,7 +22,7 @@ def task_for(roots, rva):
     return sorted(set(found))
 
 
-# Compiler-generated helpers of a namespace-scope static: the function table's kind -> decoration prefix.
+# Compiler-generated helpers of a static: the function table's kind -> decoration prefix.
 STATIC_HELPER_PREFIX = {'static-initializer': '??__E', 'teardown': '??__F'}
 
 
@@ -37,6 +37,8 @@ def static_helper_lines(kind):
         f'Name the helper in the unit: `// CI hash: 0x<rva> {prefix}<global>@@YAXXZ` (decorated; `{prefix}` is the '
         f'prefix for this kind). The helper is static in the object, so `./sr compare` and the bots compare it '
         'through the internal boundary on its own.',
+        *(['If the static belongs inside a function, write it in that real function; its teardown is named '
+           '`??__F<static>@?<scope>??<function>@YAXXZ` (docs/contributor-card.md).'] if kind == 'teardown' else []),
         'The hash masks relocation fields, so an initialiser/registration helper and a teardown of equal size can '
         'hash alike; name the one of this kind, not its twin, or the second host matches another function.']
 

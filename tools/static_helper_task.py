@@ -1,7 +1,7 @@
 """One-function internal tasks for the compiler-generated static initialisers and teardowns.
 
 The ordinary task and the legacy comparator know external symbols only, and the helpers
-(`??__E...@@YAXXZ`, `??__F...@@YAXXZ`) are COFF static. verification.md (tier 1, item 1) admits them
+(`??__E...@@YAXXZ`, `??__F...@@YAXXZ`, `??__F...@?...@YAXXZ`) are COFF static. verification.md (tier 1, item 1) admits them
 through compare_internal, which pins the symbol by a selector and names every local symbol by a
 scoped key. The PR bot and `contrib.py compare` share this module so that a helper is found, bound and
 keyed the same way on every path.
@@ -47,7 +47,7 @@ def find(repo, task_dir, task, fn, obj_blob):
     the object's single helper of the function's size stands in, so an unambiguous unit needs no line;
     two helpers of one size (an atexit registration and a teardown are both twelve bytes) are never guessed.
     """
-    from ci_target_hash_check import STATIC_HELPER
+    from static_helper_name import STATIC_HELPER
     obj = CoffObject(obj_blob)
     rva = bind.parse_rva(fn['rva'])
     hints = {**bind.unit_hints(repo, dict(task, functions=[fn])), **bind.load_hints(task_dir)}

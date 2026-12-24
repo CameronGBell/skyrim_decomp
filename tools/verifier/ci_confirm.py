@@ -26,7 +26,7 @@ import lint_reconstruction
 import pipeline
 import runners
 import toolsets
-from source_digest import include_closure
+from check_source_digest import include_closure
 from digest_v2 import DIGEST_METHOD, tu_digest
 import progress_io
 import target_hashes

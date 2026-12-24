@@ -23,6 +23,7 @@
 // hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // BodyMotionType and its enumerators: GUESS(low); prefixed forms of the enumerators CommonLibSSE-NG (MIT) lists in hkpMotion::MotionType
 // ContactResponse and its enumerators: GUESS(low); prefixed forms of hkpMaterial::ResponseType in CommonLibSSE-NG (MIT)
@@ -64,6 +65,7 @@ class hkpShape;
 
 // The settings record a serializable object is built from; each class has its own, so this is only its base.
 struct bhkCinfo;
+struct hkConstraintCinfo;
 
 // Copies all four lanes in one move.
 inline void CopyVector(hkVector4& a_out, const hkVector4& a_in)
@@ -254,7 +256,7 @@ struct bhkCinfoProperty
     std::uint64_t unk00;  // 00
 };
 
-// The common base of the settings records; it holds nothing itself.
+// The common base of the settings records; it is empty.
 struct bhkCinfo
 {
 };
@@ -404,6 +406,7 @@ public:
 };
 static_assert(sizeof(hkpMaterial) == 0xC, "hkpMaterial size");
 
+// A partial view of hkpEntity: only the members the bodies use are named.
 class hkpEntity : public hkpWorldObject
 {
 public:
@@ -473,7 +476,7 @@ public:
 
 extern hkError* g_hkError;  // rva: 0x325a898
 
-// The engine's world, reached through ahkpWorld::userData; only its lock is used here.
+// A partial view of bhkWorld, the engine's world reached through ahkpWorld::userData; only its lock is used here.
 class bhkWorld
 {
 public:
@@ -483,6 +486,7 @@ public:
     void UnlockForWrite();  // callee at 0x104fd00
 };
 
+// A partial view of ahkpWorld: only the pointer back to the engine's world is named.
 class ahkpWorld
 {
 public:
@@ -581,6 +585,7 @@ public:
 };
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
+// A partial view of NiStream: only the members the bodies use are named.
 class NiStream
 {
 public:
@@ -617,6 +622,8 @@ static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream iStr offset");
 class bhkRefObject : public NiObject
 {
 public:
+    bhkRefObject();  // callee at 0x1082510
+
     virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
     virtual void AdjustRefCount(bool a_increment);                   // 26
 
@@ -628,6 +635,11 @@ static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject re
 class bhkSerializable : public bhkRefObject
 {
 public:
+    bhkSerializable() : cinfo(nullptr) {}
+
+    // Storage of a failed construction goes back through the global sized delete.
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     virtual hkpWorld* GetWorld1();                     // 27
     virtual ahkpWorld* GetWorld2() const;              // 28
     virtual bool MoveToWorld(bhkWorld* a_world);       // 29
@@ -690,6 +702,13 @@ public:
 class bhkConstraint : public bhkSerializable
 {
 public:
+    bhkConstraint() { ++objectCount; }
+
+    void CopyMembers(bhkConstraint* a_clone, NiCloningProcess& a_cloning);  // callee at 0x1091ca0
+    void CopyConstraintCinfo(hkConstraintCinfo* a_info);                    // callee at 0x1092320
+
+    static std::uint32_t objectCount;
+
     void IncRefCount()
     {
         // Reference counts are shared between engine threads.
@@ -734,9 +753,6 @@ class bhkRigidBody : public bhkEntity
 {
 public:
     bhkRigidBody();  // callee at 0x105c530
-
-    // Storage of a failed construction goes back through the global sized delete.
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // 17, compared: 0x1056e80
     void LoadBinary(NiStream& a_stream) override;                 // 18, compared: 0x10568d0

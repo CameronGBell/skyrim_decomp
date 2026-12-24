@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxSprite: EXE_RTTI
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80: GUESS(low)
+// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80, gLogGotoLabelErrorFmt: GUESS(low)
+// GFxSprite::Functiond62c30: GUESS(low); community placeholder name, x64 index carries shape signatures only
+// GFxSprite::GASObjectInterface_Func10: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -13,6 +15,7 @@
 
 extern const std::uint8_t Vtable_d5b570[];
 extern const std::uint8_t Vtable_cf3620[];
+extern const char gLogGotoLabelErrorFmt[];
 
 class GFxSprite;
 struct GFxAux;
@@ -64,7 +67,7 @@ public:
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void Slot0A();
+    virtual bool Slot0A(void* a, void* b, void* c, void* d);
     virtual bool GASObjectInterface_0B(GASStringContext* a_stringContext, const GASString& a_name, GASValue* a_value);
     virtual void Slot0C();
     virtual void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object);
@@ -533,7 +536,7 @@ public:
     virtual void Slot44();
     virtual void Slot45();
     virtual void Slot46();
-    virtual void Slot47();
+    virtual bool Slot47(int a_code, void* a_object, int a_zero);
     virtual void Slot48();
     virtual void Slot49();
     virtual void Slot4A();
@@ -592,6 +595,7 @@ public:
     void          Functiond5f9b0();
     std::uint32_t Functiond60f20();
     void          Functiond623e0(void* value);
+    bool          Functiond62c30(const void* name, int frameOffset);
     std::uint8_t  Functiond62d50(GASEvent* event);
     void          Functiond62e30();
     void          Functiond63c50();
@@ -602,6 +606,7 @@ public:
     void          Functiond66b00(GFxRefCounted** source);
     void          Functiond64780();
     void          Functiond64890();
+    static bool   GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_arg2, void* a_arg3, void* a_arg4, void* a_arg5);
     void          OnGettingKeyboardFocus(std::uint32_t key);
     bool          OnLosingKeyboardFocus(void* event, std::uint32_t key);
 };

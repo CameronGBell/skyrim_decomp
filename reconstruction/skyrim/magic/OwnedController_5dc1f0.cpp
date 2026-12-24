@@ -6,13 +6,17 @@
 // Adapted bodies: none
 #include "OwnedController_5dc1f0.h"
 
-// The stored attach root when there is one, otherwise the 3D of the target reference, or null.
+// The attach root this controller was given; without one, the 3D of the target reference, or null.
 NiAVObject* OwnedController::GetAttachRoot()
 {
-    NiAVObject* root = unk28;
-    if (!root) {
-        TESObjectREFR* target = GetTargetReference();
-        root = target ? target->Get3D2() : nullptr;
+    NiAVObject* attachRoot = unk28;
+    if (attachRoot == nullptr) {
+        const TESObjectREFR* const reference = GetTargetReference();
+        if (reference != nullptr) {
+            attachRoot = reference->Get3D2();
+        } else {
+            attachRoot = nullptr;
+        }
     }
-    return root;
+    return attachRoot;
 }

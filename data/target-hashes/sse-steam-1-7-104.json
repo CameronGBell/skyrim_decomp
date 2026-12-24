@@ -5,8 +5,8 @@
   "normalization_version": "relocation-masked-sha256-v1",
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
-  "normalizer_sha256": "6552c9b81d09ab60bf2d4e744023cdb299f3beffb4c9044f8f51b2aa8b5d9975",
-  "inventory_sha256": "daf1935969771a4a28234d4766d0b2b4e229caf6922771a77d927faf7fdf7499",
+  "normalizer_sha256": "ecb103c2ac9a3dbd7adbf506ff6f909517f3fee3d6e3786ea629829abe4b4d75",
+  "inventory_sha256": "2ec397e91b4bab8ebd82e22db354d378b0d925d7b735aeba09c1b8e320920829",
   "offered_inventory_sha256": "2d9ecd254a2aaa59dca396e525a4dfceadb1c9f4d5e28604c9e9533e4326df8c",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
@@ -46,6 +46,9 @@
     "reconstruction/recipes/msvc-19.15.26731-o2-reconstruction.json": "9b1b897216b9b01e23d21376eca608a0681a2060ccf758a53f9395e9889a972f",
     "reconstruction/recipes/msvc-19.15.26731-o2-root-includes.json": "3438aaf363e7d26f98c324cbf0186ccb90a769411be311e3eb096b4e51d64151",
     "reconstruction/recipes/msvc-19.15.26731-o2.json": "f8552ef6c47bc6d8221bb43d9ea29f90f47425acdb1479eb365922470d0aef88",
+    "reconstruction/recipes/msvc-19.16.27054-o2-gs-c-reconstruction.json": "009eee6c01b85827609d663367f0b329f0d69900927084140c6910491fc93171",
+    "reconstruction/recipes/msvc-19.16.27054-o2-gs-c-root-includes.json": "667beb8c7c0e3d678f538c94f08cc42a370b83148d8a718925da284091ac06ff",
+    "reconstruction/recipes/msvc-19.16.27054-o2-gs-c.json": "0097c9367d967ae65d25cb5e41a59ad56257d788e1b3b1dd7a035accdf8256a5",
     "reconstruction/recipes/msvc-19.16.27054-o2-gs-reconstruction.json": "f12f9e0e91ad36f915091a3c197af6aaba19805f555653d706aac0513205c7c3",
     "reconstruction/recipes/msvc-19.16.27054-o2-gs-root-includes.json": "eab08fc18ea90dcb0ff39d47c110a4f58d94f4c51773b3e2be74c9b712696827",
     "reconstruction/recipes/msvc-19.16.27054-o2-gs.json": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
@@ -89,62 +92,62 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-001.thb",
-      "sha256": "09fba21d27d08f572f49d2d720f863c189f79c7fdc344b67ce9b72fff04fd08a",
+      "sha256": "ef57ee003c2422708e3cbfb774cec9f54ea11a1343af7561aa2b1dfbd219cc21",
       "count": 10120
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-002.thb",
-      "sha256": "a1faa772ada015529351841a3d966119839cb6df0590fa5b628168685e83f2b3",
+      "sha256": "9f2034f12f341d2b614bcb4dc284a81a61a7f5939b6efa4c1cd378b9c8788415",
       "count": 5097
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-003.thb",
-      "sha256": "649cc91eea743cb53169898de1acd07c27c178f1e2b68eb216950480b3169488",
+      "sha256": "a646cb607dde485386fbe9e8c2ab838cbad2a0caf96fe495a310986fe56b1c0f",
       "count": 5925
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-004.thb",
-      "sha256": "23581532ab61737dc214e9c1866f0c12515b0c28fd5f41ca7ea49cf3285d9c54",
+      "sha256": "5007a9f5d713947c8f65a2db96e1046784e39ba1d50dd0ec0ec48f047629f688",
       "count": 5620
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-005.thb",
-      "sha256": "e6d0a2624c8c842bdc8241fec10dc3999948e884ae65e0e712b33d7cd82bade7",
+      "sha256": "e8e525867e0b0889ae491122487c8d69e1737c8b1375533c84d537f17f5e4c13",
       "count": 4761
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-006.thb",
-      "sha256": "1b0078f23612c47b9cccdbe5b003c015d5f3858328850226a5ae8d478aae6cbb",
+      "sha256": "e597ad09ef7a8586b9171a469158b6f96337baa3d98a11970b21609490e202ab",
       "count": 4757
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-007.thb",
-      "sha256": "beb8b8f52907986fa07909df6e09ab21b4e1e9cad354c41ba456fba7d9ec1039",
+      "sha256": "2c8647b1dd516a8ecbd76c08995cabeb9934d904c66a7370ddbf164f8a1ffd55",
       "count": 5004
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-008.thb",
-      "sha256": "c902d1807161152bd090702e425b7f4a3900732c2125d4ac9640de9c7630bc1d",
+      "sha256": "90c69cc6325cdf4a9bb80181f82512643f972ce16983879e7929a5aa0f291fb7",
       "count": 6797
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-009.thb",
-      "sha256": "988e2fbad7b14a774562cf1bdbf1898d40692c04c2ce306bec286870178bd553",
+      "sha256": "b6ddf91905d39f085579912c8da71afbb0fffadf088dac66d5a6f64d720d30d2",
       "count": 4030
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-010.thb",
-      "sha256": "46d674d14c84c12ee26b7c018285ea6592a7aebb6566df10b742c86ea5751659",
+      "sha256": "111ceda5dfcb70fbc3fa5a7b2b28fb33d60bcafdd0e1e69f223f19e2e2a124ab",
       "count": 5562
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-011.thb",
-      "sha256": "88152a9079d58c1fe05d0355d4f1b683e07ce8749323e9eaca51507a711d0c9c",
+      "sha256": "e0ceb6ef7c7e4e9109d1b8b2fb16738cf5aa800fd2348ce05a8258f18b8072d4",
       "count": 5062
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-012.thb",
-      "sha256": "c41f73f418576745697b409dfc4e2bafedf35e79e6d9f9e1975a9a9128901f5c",
+      "sha256": "ea48f4f8b2ea4395e90c9e9852d73a7df7772c4e63bb7b02e7c702091017d3da",
       "count": 4609
     },
     {
@@ -154,27 +157,27 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-014.thb",
-      "sha256": "470fc6003a84f08feffd70f7afdcbe40106b515d616f1746990b2f13e3161348",
+      "sha256": "70071034dd149212f0b6f90ca6836a28e127e7ff5a43174a43d0bdc4f3c8f1b0",
       "count": 4409
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-015.thb",
-      "sha256": "845134606beb4efd54be6b5f8bef2cf254b35581983c2e2f4d67a6374966e9fd",
+      "sha256": "969abf7b9e28b55c619386d71605771cf55b8153140fa0c332b3979556e8ff5a",
       "count": 5836
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-016.thb",
-      "sha256": "4caadabced45c3e568617e0979a3933f50d5d960ff2fb72d9a63b702348d6275",
+      "sha256": "f9e9f830747187af01363db2339d8dca7af7d6cd6e850ad0d0e3de9113c2f682",
       "count": 3959
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-017.thb",
-      "sha256": "a55debcf0396fbc5741f298669d3e4f5229188f66786bb49ddc1df6117718e73",
+      "sha256": "79e83e04bc9f82ff2997d81e2e4a85d2477bfcbb9b07af6a24343c905db7ffd4",
       "count": 3880
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-018.thb",
-      "sha256": "2d6e5d22579d78f11bcf5b4802697d4eaa17dafded401cbc0d1cd728841f1c29",
+      "sha256": "3e7359c2fda3915ab16ade563708859be71ca790be5c15f13eee33f543eeeeb4",
       "count": 6791
     },
     {
@@ -184,12 +187,12 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-020.thb",
-      "sha256": "83e67b48a08427b71be7a346f574cc0b453c7a46ad2997c142596e3ec480dd97",
+      "sha256": "0be2d4873b6afcacd59ad60eb64d9129944c7a0a74d1cd6885cedc62efbf4afb",
       "count": 4812
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-021.thb",
-      "sha256": "e43b300106e85be1ed7d6665b593eccee60d65df845e207b212095ffcf123f4d",
+      "sha256": "9f3b34cd7773f9227523c316f3a581c6548269cdb7fa04c32b2750ddc56e9fb4",
       "count": 4788
     },
     {
