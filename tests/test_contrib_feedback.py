@@ -429,6 +429,31 @@ class GhTests(unittest.TestCase):
         self.assertIn('The posting tool adds the v2 header', data['brief'])
         self.assertIn('Do not edit code', data['brief'])
 
+    def test_self_review_is_posted_with_gh_pr_comment_only_when_the_rest_quota_is_used_up(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: provider/example-model-2026 · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        for error, code, posted in (('gh: API rate limit exceeded for user ID 1. (HTTP 403)', contrib.OK, 1),
+                                    ('gh: You have exceeded a secondary rate limit. (HTTP 403)', contrib.NETWORK, 0)):
+            comments = []
+
+            def posting(argv, **kw):
+                if argv[1:4] == ['api', '-X', 'POST']:
+                    return subprocess.CompletedProcess(argv, 1, '', error)
+                if argv[1:3] == ['pr', 'comment']:
+                    comments.append((argv[3:], kw['input']))
+                    return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                return self.run_gh(argv, **kw)
+
+            self.ctx.runner = posting
+            with self.subTest(error=error):
+                self.assertEqual(self.invoke(('self-review', '1', '--post', str(path), '--json'))[0], code)
+                self.assertEqual(len(comments), posted)
+                for argv, body in comments:
+                    self.assertEqual(argv, ['1', '--repo', 'example/project', '--body-file', '-'])
+                    self.assertTrue(body.startswith('<!-- self-review v2 '))
+
     def test_self_review_post_validates_and_scans_without_disclosing_rejected_content(self):
         path = Path(self.tmp.name) / 'self-review.txt'
         posts = []
