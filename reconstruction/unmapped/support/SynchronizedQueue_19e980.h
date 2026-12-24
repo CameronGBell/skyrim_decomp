@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // SynchronizedQueue, InterfacedClass: EXE_RTTI
 // ThreadSpecificInterfaceManager, ThreadSpecificInterface, LockFreeQueueInterface, LockFreeQueueNode, AllocateInterface, IncrementCount, DecrementCount, GetCount, GetMaxThreads, ScanForDeletedNodes, GetNextDelete, SetNextDelete: SYMBOLS(tesv-2013-map); the map calls the queue LockFreeQueue
+// LockFreeQueueInterface::LockFreeQueueInterface, LockFreeQueueInterface::operator new, LockFreeQueueInterface::operator delete, a_queue, a_headHazard, a_nextHazard, a_size, a_ptr: GUESS(low)
 // threadID, threadInterface, maxThreads, tlsIndex, interfaces, usedInterfaces, kHazardsPerThread, next, value, nextDelete, queue, headHazard, nextHazard, deletedCount, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/perks/BGSEntryPointFunctionDataBooleanGraphVariable_38e5b0.h"
 #include <cstddef>
 #include <cstdint>
@@ -68,6 +70,14 @@ public:
     class LockFreeQueueInterface
     {
     public:
+        LockFreeQueueInterface(SynchronizedQueue* a_queue, LockFreeQueueNode** a_headHazard, LockFreeQueueNode** a_nextHazard) :
+            queue(a_queue), headHazard(a_headHazard), nextHazard(a_nextHazard), deletedCount(0), deletedNodes(nullptr)
+        {}
+
+        // The engine heap.
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
+
         void ScanForDeletedNodes();
 
         SynchronizedQueue* queue;         // 00
