@@ -48,7 +48,7 @@ small wrapper functions) over scalar, pointer, plain-struct and nested element t
 its own unit natively on Windows (at most four jobs); `index.py sigs`/`leads` and the `tools/f3x64` match, score and
 `cmp_run.py --tag msvclib` steps find unmatched target functions of the same shape. The sources copy no library
 text. `docs/resource-guidelines.md` counts `std::` template instances that the game's own code instantiated as game code, so a
-pass here becomes a reconstruction unit labelled `OBSERVED`; plain C runtime functions and import thunks stay out of scope.
+pass here becomes a reconstruction unit labelled `OBSERVED`. The index does not cover plain C runtime functions; they are drafted like any other function.
 
 **Near pairs (`tools/f3x64/layout.py`, `tools/sibling_layout.py`).** A sibling function whose compiled code equals the target's except
 for numbers or operand widths states facts about the Skyrim layout. `layout.py` lists them per pair from any sibling build (Fallout 3,

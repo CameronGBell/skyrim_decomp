@@ -23,7 +23,7 @@ class StdHeaderTests(unittest.TestCase):
             self.assertIn(name, contrib_screen.STANDARD_HEADERS)
 
     def test_screens_allow_variadic_crt_headers(self):
-        for name in ('cstdarg', 'cstdio'):
+        for name in ('cstdarg', 'cstdio', 'cstdlib'):
             line = f'#include <{name}>'
             self.assertFalse(leakgrep.include_problem(line), name)
             self.assertEqual(contrib_screen.screen(line.encode(), 'reconstruction/test.cpp'), [])
@@ -48,8 +48,9 @@ class StdHeaderTests(unittest.TestCase):
 
             self.assertEqual(contrib_screen.screen_tree(root, 'reconstruction/a/Owner.cpp'), [])
 
-    def test_screens_allow_directxmath_by_its_exact_name(self):
-        allowed, refused = '#include <DirectXMath.h>', ('DirectXMathVector.inl', 'directxmath.h', 'DirectXPackedVector.h')
+    def test_screens_allow_the_directxmath_headers_by_their_exact_names(self):
+        allowed = '#include <DirectXMath.h>\n#include <DirectXPackedVector.h>'
+        refused = ('DirectXMathVector.inl', 'directxmath.h', 'DirectXPackedVector.inl', 'directxpackedvector.h', 'DirectXCollision.h')
         with tempfile.TemporaryDirectory() as tmp:
             unit = Path(tmp) / 'reconstruction/area/W.cpp'
             unit.parent.mkdir(parents=True)
@@ -59,7 +60,8 @@ class StdHeaderTests(unittest.TestCase):
                 unit.write_text(f'#include <{name}>\nint f() {{ return 0; }}\n')
                 self.assertEqual(contrib_screen.screen_tree(Path(tmp), 'reconstruction/area/W.cpp'),
                                  ['include-outside-roots'], name)
-        self.assertFalse(leakgrep.include_problem(allowed))
+        for line in allowed.splitlines():
+            self.assertFalse(leakgrep.include_problem(line), line)
 
     def test_screens_allow_the_crt_stdio_configuration_header(self):
         allowed = '#include <corecrt_stdio_config.h>'
@@ -72,7 +74,7 @@ class StdHeaderTests(unittest.TestCase):
 
     def test_the_allowed_sdk_and_stream_headers_are_in_the_pinned_toolchain(self):
         names = ' '.join(p.read_text(encoding='utf-8').lower() for p in (ROOT / 'tools/toolchain').glob('v141-files-*.json'))
-        for path in ('14.16.27023/include/sstream"', '10.0.19041.0/um/directxmath.h"',
+        for path in ('14.16.27023/include/sstream"', '10.0.19041.0/um/directxmath.h"', '10.0.19041.0/um/directxpackedvector.h"',
                      '10.0.19041.0/ucrt/corecrt_stdio_config.h"'):
             self.assertIn(path, names)
 

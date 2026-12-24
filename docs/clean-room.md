@@ -5,7 +5,7 @@ its existence does not certify Mudcrab or any contributor as clean-room independ
 
 A strict separated workflow assigns binary/source inspection to researchers and independent
 implementation to people who work from reviewed behavior specifications and test observations.
-Track access/exposure rather than relying on repository names. Reading the FNV or Fallout 3 (`momusdigital/f3_decomp`) decompilation,
+Track access/exposure rather than relying on repository names. Reading the FNV, Fallout 3 (`momusdigital/f3_decomp`) or Fallout 4 (`momusdigital/f4_decomp`) decompilation,
 which the maintainer allowed for reconstruction work (`docs/authorizations.md`, Notes), is
 exposure to another game's reconstructed implementation and to names its README attributes to a
 development-build PDB and middleware source. Record it like any other exposure; units carrying

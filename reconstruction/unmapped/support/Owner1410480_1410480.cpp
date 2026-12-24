@@ -14,7 +14,7 @@ void Owner1410480::Function1410480()
     Element1410480* const where = last;
     if (end != where) {
         std::memset(where, 0, sizeof(Element1410480));
-        Callee1410540(where);
+        Callee1410540(&where->inner);
         ++last;
         return;
     }

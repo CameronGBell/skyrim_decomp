@@ -92,6 +92,8 @@ Sol strong Reviewer decision (maintainer decision by awarebayes, 2026-11-13, rec
 
 Sonnet Reviewer decision (maintainer decision by awarebayes, 2026-11-22, recorded by an Engineer; verbatim): "get sonnet admitted now, no eu council decision just edit md". Scope: exactly `claude-sonnet-5-5` under every profile, including `cheap` and `claude-low`, for any review (ordinary, delta and full) and for the strong duties (confirmation of a non-Opus `escalate`, reviews of comparator, validator, verifier and acceptance-rule changes). Sonnet is admitted by maintainer decision WITHOUT a calibration, as Sol was; no calibration pass or parity claim is made. It is also the pr-bot's fallback reviewer when Codex is unavailable and the default Reviewer in the profiles, so Opus is no longer chosen automatically. Limits: Reviewer independence is per run, and a second pass uses a different model from the first review. The deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.
 
+Claude 5.6 Reviewer decision (maintainer decision by Staff-Member, 2026-12-23, recorded by an Engineer; verbatim): "add the 5.6 family" and "5.5 should not be default. 5.6 is cheaper and better in every metric...". Scope: exactly `claude-sonnet-5-6`, with the scope `claude-sonnet-5-5` has above, and exactly `claude-opus-5-6`, with the scope of the Opus class. The 5.6 models are the defaults from now on, including `claude-sonnet-5-6` as the pr-bot's default and fallback Claude reviewer in place of `claude-sonnet-5-5`. The 5.5 models stay admitted; an operator chooses another model with `SR_REVIEW_MODEL`. Admitted WITHOUT a calibration, as Sonnet 5.5 was; no calibration pass or parity claim is made. The limits of the Sonnet decision above apply unchanged.
+
 Terra and Sol Engineer work on local analysis output (maintainer authorization by awarebayes, 2026-11-13, recorded by an Engineer). Verbatim: "ok lets build the generator i think its easy to do? Lets do it with gpt terra subagent? I am running out of my claude sub so lets use gpt terra instead of opus here more?" and "in this session"; the Sol substitution was also authorized by "you can use sol instead of opus fyi". Scope: Terra and Sol, through the maintainer's Codex subscription, may perform Engineer work in this session, including reading local analysis output and reconstructed source for tooling, generator work and integration. This is an exposure and Engineer-role authorization, not a Reviewer calibration or evidence of a match. Limits: nothing game-derived goes into tracked files under this authorization; private analysis stays under `.local/`, no game bytes or raw listings are published, and there is no change to what counts as a match. No Reviewer may review work it drafted, engineered or triaged. This does not grant paid compute or cloud game-data placement.
 
 Engineer role allocation (maintainer statements by awarebayes, 2026-11-13, supplied to the planning orchestrator and recorded by an Engineer): "you can use sol instead of opus fyi" and "lets also use sonnet 5 more for example for merging etc does not need opus". Scope: Opus remains the default Engineer, Sol is the Engineer under `claude-low`, and Sonnet may perform routine merging and integration. This records role allocation only; it grants no additional data exposure, compute or match acceptance.
@@ -316,6 +318,9 @@ Items 4.2 to 4.5 are machinery changes and land with tests like other tooling ch
 
 ### LibTomCrypt and jsoncpp under decision 4.6 (#3876, 2026-12-22)
 
+**Superseded on 2026-12-23 by the next section**, except that a unit written only from the image listing may still land
+with neutral names, the source-exposure line below and no library label. The rest is kept as the record of that day.
+
 Decided 2026-12-22 by an agent of maintainer Staff-Member, who delegated the answer to #3876 ("Do what is best for the
 project"). It extends decision 4.6, made by awarebayes, who may amend or revoke it. Decision 4.6 also covers
 LibTomCrypt and jsoncpp:
@@ -339,6 +344,21 @@ LibTomCrypt and jsoncpp:
   record PR adds to `AREAS` in `tools/unit_paths.py`.
 - That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
 - Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+
+### Permissive open-source libraries need no decision of their own (#4243, 2026-12-23)
+
+Decided by maintainer Staff-Member on 2026-12-23, given in chat and recorded here by an agent. It extends decision 4.6, so
+that contributors no longer have to ask about each library.
+
+- The source of any open-source library in the target may be used when its licence is permissive. `PROVENANCE.md`, "Any
+  other open-source library", lists the licences and says what a new record holds.
+- zlib, libpng, LZ4 with xxHash, LibTomCrypt, jsoncpp, stb, DirectXMath and DirectXTex are recorded; units may use them now.
+- The release in the target need not be established first, and no area under `thirdparty/` is needed: a unit is a new
+  file pair where `contrib.py start` places it, never part of a game class's unit.
+- The decision was to settle all libraries at once. The list of licences, what a record holds and dropping the version
+  and area conditions are the agent's way of writing it down; a maintainer may change them.
+- Proprietary, leaked and unclearly licensed code stays forbidden. The match floor, review, labels and exposure rules
+  are unchanged.
 
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
@@ -408,6 +428,19 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - CommonLibF4 (MIT) may be used for names, declarations and bodies, labelled `COMMUNITY(<owner>/<repo>@<pin>, MIT)` with the MIT notice the lint requires.
 - GPL forks of CommonLibF4 and any other community library are allowed, labelled `COMMUNITY(<owner>/<repo>@<pin>, <SPDX>)`. A GPL-licensed label requires the file's leading comment to state the GPL licence; the label check and the lint already accept any repository and SPDX word.
 - No exposure scope changes: nothing game-derived is published, and no sibling or library is evidence about the Skyrim binary.
+
+**Fallout 4 decompilation `momusdigital/f4_decomp` (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4077).**
+- The public Fallout 4 decompilation `momusdigital/f4_decomp` at revision `ac7151ed0bb37ac342190af869627c2e9fe00e5a` (private clone `.local/sources/f4_decomp`) is allowed on the same terms as the FNV and Fallout 3 ones: its names, declarations and code may be read and reused in reconstructions, including published ones. Its LICENSE is CC0 1.0 for the contributors' own work.
+- Label: `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; each reused body has a `Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>` header line. A later revision is adopted by a tooling PR that moves the pin, like the other CC0 siblings.
+- Many of its names come from Fallout 4 program databases (its `// src:` comments say which). A name taken from this repository carries the `SIBLING` label above. This adds no symbol file to the permitted list.
+- Its own reconstructions of Havok, Gamebryo and other library code are its contributors' work and may be reused. Original SDK source, and any part its comments say was taken from an SDK, stays excluded. libpng, PCRE, expat, zlib and nvapi code in it is not CC0: libpng, PCRE, expat and zlib keep their own licences. The lint refuses a `Sibling source:` line for the folders that hold that code (`src/third_party/`, `src/vs2008/`, `src/vs2010/`); library code elsewhere in the repository is for the reviewer to catch. What is in scope for this project does not change (`docs/resource-guidelines.md`).
+- It is another game built with Visual C++ 2012, so it is never evidence about the Skyrim binary: no layout, vtable slot, offset or address transfers without proof on the Skyrim target. The comparison, review and acceptance rules are unchanged.
+- Compiling it locally with the project's compiler to find leads is allowed; objects, indexes and lead lists stay under `.local/`.
+
+**Lookup tables of recorded libraries (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4224).**
+- The decision was given for MIT libraries. Since the later decision of the same day that permissive libraries need no decision of their own (#4243), the agent that recorded it reads it as covering every library recorded in `PROVENANCE.md`; Staff-Member has not decided that separately, and a maintainer may change it.
+- A unit may define a constant lookup table that an accepted library has in its published source, under the four conditions in `PROVENANCE.md`, "Library lookup tables": accepted library with label and notice; values from the published source, never from the image; the library's form and name, used by compared code; defined once and shared.
+- The lint accepts such a list of bytes only when the whole table matches a recorded digest. Extracted game data stays forbidden (`LEGAL.md`). The comparison and acceptance rules are otherwise unchanged.
 
 **Values from shipped data files in findings (maintainer decision by awarebayes, 2026-11-24, recorded here by the orchestrator).**
 - A finding may publish counts, types, formats and individual values read from the game's shipped plugin and archive files (plugin records, mesh and texture archives) where they explain behaviour.

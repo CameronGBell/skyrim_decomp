@@ -333,9 +333,21 @@ def assemble(work, root, sdk_from=None, wrapper=False):
             env = Path(root) / 'bin' / 'x64' / 'msvcenv.sh'
             env.write_text(''.join(f'MSVCVER={VERSION_DIR}\n' if line.startswith('MSVCVER=') else line
                                    for line in env.read_text().splitlines(keepends=True)))
-            if not (Path(root) / 'kits').exists():
-                (Path(root) / 'kits').symlink_to('Windows Kits')
+            link_wrapper_paths(root)
     return bindir
+
+
+def link_wrapper_paths(root):
+    """The lowercase names msvcenv.sh looks up (kits, vc/tools/msvc), as links next to the real directories.
+
+    Without `vc` the wrapper takes the directory above `root` as its base and names another toolset.
+    A case-insensitive file system already resolves the vc/tools/msvc names, so nothing is added there.
+    """
+    root = Path(root)
+    for link, target in ((root / 'kits', 'Windows Kits'), (root / 'vc', 'VC'),
+                         (root / 'VC' / 'tools', 'Tools'), (root / 'VC' / 'Tools' / 'msvc', 'MSVC')):
+        if not link.exists():
+            link.symlink_to(target)
 
 
 def find_vc_or_none(part):

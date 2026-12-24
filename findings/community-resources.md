@@ -80,8 +80,9 @@ without source ([MCV](https://mcvuk.com/development-news/havok-complete-now-free
 [Engadget](https://www.engadget.com/2008-02-23-havok-offers-pc-game-devs-havok-complete-for-free.html)). Whether it is still
 offered, and which SDK version Skyrim links, were not established. No Havok or Scaleform source is legitimately public.
 Autodesk's [Scaleform help](https://help.autodesk.com/cloudhelp/ENU/Scaleform-Help/cpp_ref/00004.html) publishes 4.x API
-reference documentation only. Verdict: **study only** for API names (they must be labelled as such) and treat both libraries
-as out of scope. Bink is imported from `bink2w64.dll` (measured: 32 imported DLLs, including `bink2w64.dll`, `steam_api64.dll`,
+reference documentation only. Verdict: **study only** for API names (they must be labelled as such) and take no source
+from either vendor. (An earlier version called both libraries out of scope; their functions in the executable are drafted
+like any other.) Bink is imported from `bink2w64.dll` (measured: 32 imported DLLs, including `bink2w64.dll`, `steam_api64.dll`,
 `d3dx9_42.dll`, `MSVCP140.dll`, `VCRUNTIME140.dll` and UCRT `api-ms-win-crt-*`), so no Bink code is linked. No
 DirectXTK/DirectXTex, curl, OpenSSL or SQLite identification strings were found (measured; absence of strings is weak
 evidence). An LZ4-named class exists in RTTI; its implementation version is unknown. No leaked material or unofficial PDB was
