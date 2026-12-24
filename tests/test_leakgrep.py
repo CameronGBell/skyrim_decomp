@@ -127,6 +127,43 @@ class DiffHandling(unittest.TestCase):
         diff = '--- a/x.cpp\n+++ /dev/null\n@@ -1 +0,0 @@\n-mov eax, [ebx]\n'
         self.assertEqual(leakgrep.scan_diff(diff), [])
 
+    def test_an_added_line_cannot_pass_for_a_file_header(self):
+        leak = 'x = DAT_00aabbcc;'
+        for fake in ('++ /dev/null', '++ b/docs/a.md', '++ b/reconstruction/a/B.cpp'):
+            self.assertEqual(leakgrep.scan_diff(diff_of(fake, leak)), [('reconstruction/a/B.cpp', 2, 'decompiler-ident')])
+            # The same with a removed line `-- a`, which reads like the header's first line.
+            diff = ('--- a/reconstruction/a/B.cpp\n+++ b/reconstruction/a/B.cpp\n@@ -3 +3,2 @@\n'
+                    f'--- a\n+{fake}\n+{leak}\n')
+            self.assertEqual(leakgrep.scan_diff(diff), [('reconstruction/a/B.cpp', 4, 'decompiler-ident')])
+            # Callers that hand over one text give a smaller count than it has lines.
+            diff = f'+++ b/note.md\n@@ -0,0 +1 @@\n+a\n+{fake}\n+{leak}\n'
+            self.assertEqual(leakgrep.scan_diff(diff), [('note.md', 3, 'decompiler-ident')])
+
+    def test_the_next_file_of_a_diff_is_named(self):
+        diff = diff_of('int a;', '++ /dev/null', name='docs/a.md') + diff_of('__emit 1', name='docs/b.md')
+        self.assertEqual(leakgrep.scan_diff(diff), [('docs/b.md', 1, 'asm-directive')])
+
+    def test_empty_context_line_without_its_space_counts(self):
+        diff = ('--- a/docs/a.md\n+++ b/docs/a.md\n@@ -1,2 +1,3 @@\n+int a;\n\n keep\n' + diff_of('__emit 1', name='docs/b.md'))
+        self.assertEqual(leakgrep.scan_diff(diff), [('docs/b.md', 1, 'asm-directive')])
+
+    def test_a_rule_met_across_an_odd_line_break_hits(self):
+        for mark in ('\f', '\v'):
+            for line, code in ((f'__declspec({mark}naked) void F();', 'asm-directive'),
+                               (f'mov{mark}eax, dword ptr [rcx+8]', 'asm-mnemonic')):
+                self.assertEqual(leakgrep.scan_diff(diff_of(line)), [('reconstruction/a/B.cpp', 1, code)], repr(line))
+
+    def test_text_after_an_odd_line_break_is_scanned(self):
+        for mark in ('\f', '\v', '\r', '\x1c', '\x85', '\u2028'):
+            line = f'int a;{mark}mov eax, dword ptr [rcx+8]'
+            self.assertEqual(leakgrep.scan_diff(diff_of(line)), [('reconstruction/a/B.cpp', 1, 'asm-mnemonic')], repr(mark))
+            with tempfile.TemporaryDirectory() as d:
+                path = Path(d) / 'p.diff'
+                path.write_bytes(diff_of(line).encode())
+                done = subprocess.run([sys.executable, str(TOOL), '--diff', str(path), '--private-list', str(Path(d) / 'none')],
+                                      capture_output=True, text=True)
+                self.assertEqual(done.returncode, 1, repr(mark))
+
     def test_odd_file_names_are_not_echoed(self):
         hits = leakgrep.scan_diff(diff_of('__emit 1', name='reconstruction/a/Evil name$(x).cpp'))
         self.assertEqual(hits, [('<file 1>', 1, 'asm-directive')])

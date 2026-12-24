@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
+import contrib  # noqa: E402
 import export_pack as ep  # noqa: E402
 import plan_cheap  # noqa: E402
 
@@ -64,6 +65,21 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(ep.table_eligibility(row(1, 'FireEffect'), classes, set()))
         self.assertIn('no area rule', ep.table_eligibility(row(2, 'Unknown'), classes, set()))
         self.assertEqual(ep.area_for('NiCullingProcess', classes), 'netimmerse')
+
+    def test_library_classes_are_planned_like_the_games_own(self):
+        folders = {'hkpWorld': 'bshavok', 'hkbNode': 'bshavok', 'hkaiPath': 'bshavok', 'hkArray': 'bshavok',
+                   'GFxLoader': 'thirdparty/scaleform', 'GASObject': 'thirdparty/scaleform'}
+        for name, folder in folders.items():
+            self.assertEqual(ep.area_for(name), folder, name)
+            area = 'havok' if name.startswith('hk') else 'scaleform'  # the function table's own label
+            self.assertIsNone(ep.table_eligibility(row(1, name), {name: cls([], area=area)}, set()), name)
+            self.assertEqual(ep.unit_paths.unit_dir(name), folder, name)
+            self.assertTrue(contrib.UNIT_PATH.fullmatch(f'reconstruction/{folder}/{name}.cpp'), name)
+        # Names the submit check refuses must not be planned: a drafter could never send them in.
+        for name in ('hkp3AxisSweep', 'hkabcWorld'):
+            self.assertIsNone(contrib.UNIT_PATH.fullmatch(f'reconstruction/bshavok/{name}.cpp'), name)
+            self.assertIsNone(ep.area_for(name), name)
+            self.assertIsNone(ep.unit_paths.unit_dir(name), name)
 
     def test_long_names_remain_distinct_through_planning(self):
         names = ['TES' + 'LongClassName' * 5 + suffix for suffix in ('Alpha', 'Beta')]

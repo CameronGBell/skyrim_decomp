@@ -35,12 +35,11 @@ not count against the header budget, and it feeds the rule ranking at the top of
 **Check the sibling x64 hint first.** `./sr start` prints the closest compiled Fallout siblings (needs `./sr setup`
 once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE` line means the body can be
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
-Stuck or unsure? Ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
+Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 `submit <task> <task>...` (or
 `submit --all-dirty`) puts several tasks' units in one PR; `preflight` takes the same arguments.
 `./sr preflight --base <ref>` checks shared source edits in the working tree. Add `--staged` to check
@@ -57,7 +56,8 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity; an open PR holds its functions until it is merged or closed. When
+Claims lapse 24 hours after your last activity, but not while an open PR of yours links them; an open PR holds its
+functions until it is merged or closed. When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".
@@ -91,9 +91,18 @@ Never post listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics 
 skeleton's short header (below) and fill the `Code origin:` placeholder truthfully in each file,
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
-`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
+`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
+byte arrays is a recorded lookup table of a recorded library (`PROVENANCE.md`, "Library lookup tables").
+Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
+recorded libraries and says how to add one with a permissive licence.
 
-Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+
+For Fallout 4 (`momusdigital/f4_decomp`, CC0-1.0) use `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and
+`Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build, so bodies are often
+close to ours, but layouts and offsets still need proof on the Skyrim target. Each function there has its own copy of the
+types it uses (`f4m_<address>` namespaces): never copy those namespaces or address names, and take nothing its
+comments attribute to an SDK.
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
 and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for
@@ -127,7 +136,7 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 
@@ -169,7 +178,7 @@ Source rules:
   path in the `.cpp`), and with the task's recipe when the unit names none. CI uses that same declared recipe
   for `// CI hash:` requests and falls back to the default v141 recipe for a unit that names none. A recipe
   also names the compiler (by the `cl.exe` hash it records): Havok code uses the `msvc-19.00.23918-*` recipes
-  (VS 2015 Update 2); see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
+  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries only and cannot merge until CI installs it; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
 - PDB layouts: when `start` prints `PDB layout`, read that class header for field names, offsets and bases. A unit that
   already declares the class takes just the members it needs into its own header (a second definition of the class
   in one include closure fails); a unit that does not may include it as `"generated/crashlogger_pdb/types/X.h"` with
@@ -222,6 +231,11 @@ destructors and their adjustor thunks, and overrides named for their base class.
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
 
+A stand-in name that ends in `_<rva>` (`Helper_1a2b30`) should give the RVA of the helper itself in the
+pinned build, not of its caller and not an address from another build. `bind` does not read the name, so
+`compare` and `preflight` print a `name advisory` line when the ending is another known function than the
+bound one. It changes no verdict; check which function the source means.
+
 ## Static initialisers and teardowns
 
 `./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
@@ -247,11 +261,11 @@ A stuck function at a best score of 90% or higher goes to one [permuter run](per
 Verify any winner with `compare` and submit it through the usual flow. For a lower score or
 a run that does not recover a match, park it in the near-miss pool with a give-up record:
 `./sr release 0x<rva> --reason "<one line>" --category <control-flow|register-schedule|inline-set|layout-unknown|eh-frame|callee-missing|signature-wrong|other> --tried "<one short try>" --tried "..." --still-differs "<in words>" --suspected-cause "<one sentence>"`
-releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model and `./sr`. The file is committed by your next `submit`
+releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model (`--model <id>` if another one drafted it) and `./sr`. The file is committed by your next `submit`
 (a PR may carry it with units or notes, or alone); it is words and numbers only, and the leak scan and `tools/giveup.py check` refuse instructions, bytes and paths.
 To share your original best source, add `--draft-from <file.cpp> --best-similarity <percent> --similarity-basis "<metric>"`
 (or `--best-distance <distance>`) to `release`. Use the score measured for that exact source. You can also use
-`./sr note --rva 0x<rva>` with the same give-up and draft flags. The source lands under `drafts/<build>/<rva>.cpp`,
+`./sr note --rva 0x<rva>` with the same give-up and draft flags (`--model` too). The source lands under `drafts/<build>/<rva>.cpp`,
 with its original declaration headers in `drafts/<build>/include/<rva>/`. Keep the declarations beside the source
 or pass `--draft-declarations <dir>` for a separate snapshot directory. Each copied header needs the same
 exposure, provenance and licence labels as a unit header.
@@ -299,8 +313,8 @@ The table below is generated from `tools/verdicts.py`.
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
-The comment's own lines under "Not accepted yet" keep their wording; the table adds the verdict, the strike
-effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 

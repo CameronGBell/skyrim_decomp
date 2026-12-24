@@ -427,16 +427,16 @@ def choose_exemplar(row, exemplars):
     return row['member_list'][0], None
 
 
-MIDDLEWARE = ('Concurrency::', 'bnet', 'hk', 'Scaleform', 'GFx', 'GAS', 'type_info')
+LIBRARY = ('Concurrency::', 'bnet', 'hk', 'Scaleform', 'GFx', 'GAS', 'type_info')
 
 
-def is_middleware(row):
-    """Most owned or named members are Concurrency runtime, Havok, Scaleform or Bethesda.net classes, which the
-    decision table of docs/resource-guidelines.md puts out of scope. `std::` instances are game code there."""
+def is_library(row):
+    """Most owned or named members are Concurrency runtime, Havok, Scaleform or Bethesda.net classes. A label:
+    library code is ranked like the game's own unless --skip-library asks otherwise. `std::` instances are game code."""
     names = [m['owner'] or m['name'] for m in row['member_list'] if m['owner'] or m['name']]
     if not names:
         return False
-    return sum(1 for n in names if n.startswith(MIDDLEWARE)) * 2 > len(names)
+    return sum(1 for n in names if n.startswith(LIBRARY)) * 2 > len(names)
 
 
 def cmd_rank(args):
@@ -447,7 +447,7 @@ def cmd_rank(args):
     for row in clusters.values():
         if args.skip_eh and row['eh']:
             continue
-        if not args.with_middleware and is_middleware(row):
+        if args.skip_library and is_library(row):
             continue
         ex, status = choose_exemplar(row, exemplars)
         ranked.append((score(row, status), row, ex, status))
@@ -482,7 +482,7 @@ def main(argv=None):
     r.add_argument('--exemplars')
     r.add_argument('--top', type=int, default=30)
     r.add_argument('--skip-eh', action='store_true')
-    r.add_argument('--with-middleware', action='store_true')
+    r.add_argument('--skip-library', action='store_true', help='leave out Havok, Scaleform and other library code')
     r.add_argument('--write')
     args = ap.parse_args(argv)
     return {'build': cmd_build, 'show': cmd_show, 'rank': cmd_rank}[args.cmd](args)

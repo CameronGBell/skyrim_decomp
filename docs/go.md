@@ -25,6 +25,8 @@ git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
 cd skyrim_decomp
 ```
 
+If cloning stalls, use `git -c http.version=HTTP/1.1 clone` with the same address.
+
 On Windows use `.\sr.cmd` wherever this page says `./sr`. Run `./sr --json doctor` to see what is
 already present.
 
@@ -146,8 +148,7 @@ claim is what stops someone else spending those hours on the same function. So t
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
-  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
-  example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
+  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
 - Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
   refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
@@ -156,7 +157,8 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
+A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
+(`Claim: #<issue>`) is open, however long the review takes. Once `submit` has opened the PR, the PR itself also
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
@@ -240,9 +242,9 @@ commit (never force-push), and review the new head with a fresh subagent. Treat 
 names a plausibility ground as blocking: the bot rejects those.
 
 `submit` titles the PR with the count and the class ("Reconstruct 45 NiAVObject functions"), or the
-count alone for a mixed batch; addresses go in the body. `--title "..."` sets your own short title. Limits: 2000 functions per PR, and at most **256 functions
-without a published target hash** per PR (the bot publishes at most 256 per run). Larger batches
-are fine within those; do not split for any other reason. One open batch PR at a time is easiest to
+count alone for a mixed batch; addresses go in the body. `--title "..."` sets your own short title. The limit is 256 functions per PR, and functions you offer again count.
+Functions without a published target hash count like any other: the bot publishes the missing hashes before it compares.
+Do not split for any other reason. One open batch PR at a time is easiest to
 keep up with.
 
 ## 10. After it is open

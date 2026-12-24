@@ -187,7 +187,7 @@ with the share of inlined code.
   EH, then 10 with EH, under their own cost profile; continue only if tokens per accepted byte
   stay within twice the small-function figure.
 - **Yield and risk.** Unknown until the pilot: 46.5% of the bytes, and nothing measured here
-  shows it is tractable. Exclude the estimated 1,355 Havok and Scaleform large functions.
+  shows it is tractable. An estimated 1,355 of them are Havok and Scaleform; pilot those separately.
 
 ### P8. An `equivalent` tier under one strict invariance (fallback; build last, if at all)
 

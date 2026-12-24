@@ -186,6 +186,10 @@ def recipe_problem(root, cpp_text, summary):
     if not path.is_file():
         return f'the unit names recipe {recipe}, which does not exist; fix: name a recipe under reconstruction/recipes/'
     if summary.get('recipe_sha256') != hashlib.sha256(path.read_bytes()).hexdigest():
+        used = summary.get('recipe')
+        if not found and used and used != DEFAULT_RECIPE:
+            return (f'the unit has no "// Recipe:" line, so {DEFAULT_RECIPE} is assumed, but the last compare used {used}; '
+                    f'fix: add "// Recipe: {used}" to the unit header, then run compare again')
         return (f'the recipe file {recipe} changed since the last compare; '
                 'fix: run compare again so the report binds the current recipe')
     return None
@@ -201,12 +205,25 @@ def changed_units(root, base, head):
             and n.startswith('reconstruction/') and not n.startswith('reconstruction/recipes/')]
 
 
-def check(root, base, head):
-    """Unit problems for the changed units of `head`, read from git into a scratch copy of the tree."""
-    root = Path(root)
-    names = changed_units(root, base, head)
+def recipe_problems(root, base, head):
+    """Macro flags in the recipes `head` adds or changes: a PR of recipes alone runs no other lint of them."""
+    out = git(root, 'diff', '--no-renames', '--name-only', '--diff-filter=AM', '-z', f'{base}...{head}', '--',
+              'reconstruction/recipes/')
+    names = {n for n in out.decode('utf-8', 'replace').split('\0') if n.endswith('.json')}
     if not names:
         return []
+    _, entries = tree_entries(root, head, cached=False)
+    return [p for name, blob in sorted(blobs(root, entries, names).items())
+            for p in lint_reconstruction.recipe_macro_problems(name, blob)]
+
+
+def check(root, base, head):
+    """Problems of the recipes and units `head` changes; units are read from git into a scratch copy of the tree."""
+    root = Path(root)
+    recipes = recipe_problems(root, base, head)
+    names = changed_units(root, base, head)
+    if not names:
+        return recipes
     # Read the unit pair from the head and its lint dependencies from the trusted base.
     # Git blobs give Windows and sparse checkouts the same inputs as CI.
     pair = {Path(n).with_suffix(ext).as_posix() for n in names for ext in ('.h', '.cpp')}
@@ -225,7 +242,7 @@ def check(root, base, head):
             path = scratch / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(blob)
-        return unit_problems(scratch, names, build)
+        return recipes + unit_problems(scratch, names, build)
 
 
 def main(argv=None):

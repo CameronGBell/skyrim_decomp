@@ -122,9 +122,9 @@ def leakgrep_diagnostics(blob, name):
     """The rules the bot's leakgrep applies to added lines (decompiler-style names such as `param_1`,
     asm lines, byte runs), run here so a contributor finds them before the push. Include and path
     findings are the deterministic screen's and are not repeated."""
-    out = []
+    out, lambdas = [], set()
     for number, line in enumerate(blob.decode('utf-8', 'replace').splitlines(), 1):
-        for code in leakgrep.scan_line(line, path=name):
+        for code in leakgrep.scan_line(line, path=name, lambdas_ok=leakgrep.lambda_line(name, line, lambdas)):
             if code != 'include-outside-roots':
                 out.append(diagnostic(f'{name}:{number}: leakgrep: {code}; fix: remove or rename it; '
                                       'the intake bot refuses this line'))

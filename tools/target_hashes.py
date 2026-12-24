@@ -20,7 +20,6 @@ from pecoff import CoffObject, PeImage, Reject, Reloc, Section
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'relocation-masked-sha256-v1'
-LOAD_WINDOW = 8  # instructions an offset immediate may sit in a register before it is added to the block
 MANIFEST = 'data/target-hashes/sse-steam-1-7-104.json'
 OFFERED = 'data/target-hashes/contributor-targets.json'
 
@@ -59,15 +58,21 @@ def section_hash(section):
 REL32 = 0x04
 
 
-def resolve_self_branches(obj, sym, section):
-    """`section` with each jump to the function's own code resolved, as the linker does (#1403, #2778).
+def resolve_self_references(obj, sym, section, rva):
+    """`section` with its references to itself resolved, as the linker does at `rva` (#1403, #2778, #3514).
 
     MSVC emits a self-recursive tail call as `jmp rel32` with a REL32 relocation to the function's own
     symbol. The linked image holds the resolved displacement, and `target_section` keeps a branch that
     lands inside the function as plain bytes, so the two layouts never agreed. Only a `jmp` or `jcc rel32`
     whose relocation names the function symbol itself and lands inside the section is resolved; a call
     to itself stays a relocation on both sides, and every other byte and relocation is kept as it was.
+
+    A switch table stands behind the code in the function's own section. Its entries and the operands that
+    read it are ADDR32NB relocations to labels of that section; the linked image holds the labels' RVAs, and
+    `target_section` keeps them as plain bytes. Such a relocation is resolved wherever it leads: a case that
+    goes elsewhere is a byte difference, and none passes for a reference to another section.
     """
+    layout(section)  # overlapping relocations are refused while all of them are still there
     keep, data = [], bytearray(section.data)
     for rel in section.relocs:
         target = obj.symbols.get(rel.symbol)
@@ -78,6 +83,10 @@ def resolve_self_branches(obj, sym, section):
             if 0 <= lands < len(data):
                 struct.pack_into('<i', data, at, lands - (at + 4))
                 continue
+        if rel.kind == compare.ADDR32NB and target is not None and target.section == sym.section:
+            address = rva + target.value + struct.unpack_from('<I', data, at)[0]
+            struct.pack_into('<I', data, at, address & 0xFFFFFFFF)
+            continue
         keep.append(rel)
     if len(keep) == len(section.relocs):
         return section
@@ -87,150 +96,182 @@ def resolve_self_branches(obj, sym, section):
     return out
 
 
-def target_section(data, rva, tls_index=None, tls_size=None):
+def switch_entries(data, rva, at):
+    """The entries of the switch table at offset `at` of a function's bytes, [] when none stands there (#3514).
+
+    MSVC writes the table behind the function's code: aligned dwords, each the RVA of a place in the function.
+    One such dword can be chance, so a table has two at least.
+    """
+    entries = []
+    while not (rva + at) & 3 and at + 4 <= len(data):
+        entry = struct.unpack_from('<I', data, at)[0]
+        if not rva <= entry < rva + len(data):
+            break
+        entries.append(entry)
+        at += 4
+    return entries if len(entries) > 1 else []
+
+
+def followed_fields(code, rva, tls_size, cases):
+    """The fields that only the value of a register tells from plain numbers: the offsets of those that hold a
+    thread-local variable's offset in the TLS section (SECREL), and {offset: RVA} of those that hold the RVA of
+    what is read through the image base (ADDR32NB).
+
+    `code` is [(instruction, constant offsets)] in address order, `cases` maps the address of a switch's jump to
+    the addresses of its cases. `gs:[58h]` is the thread's table of TLS blocks, so whatever is read from it by
+    index is a block, and a constant added to a block is such an offset (#3983). The compiler loads that constant
+    and the block apart from each other and on more than one path, so the registers are followed along the control
+    flow, not down the listing. Per register the state is 'table', 'slot' (address of a table entry), 'block',
+    'image' (the image base), or the set of immediate fields its value may come from. Where paths meet, the sets
+    are joined, a register known on one path only stays known, and of two different kinds the first one found
+    stays. So a register may be taken for a block on a path where it is none. The image base is stricter: it has
+    to be in the register on every path. Values kept on the stack are not followed.
+    """
+    from iced_x86 import FlowControl, InstructionInfoFactory, Mnemonic, OpAccess, OpKind, Register, RegisterExt
+    full, width = RegisterExt.full_register, RegisterExt.size
+    volatile = (Register.RAX, Register.RCX, Register.RDX, Register.R8, Register.R9, Register.R10, Register.R11)
+    writes = {OpAccess.WRITE, OpAccess.COND_WRITE, OpAccess.READ_WRITE, OpAccess.READ_COND_WRITE}
+    calls = (FlowControl.CALL, FlowControl.INDIRECT_CALL)
+    info = InstructionInfoFactory()
+    found, entry, by_ip = set(), {}, {ins.ip: (ins, fields) for ins, fields in code}
+
+    def after(ins, fields, state):
+        """The register state after `ins`; adds the fields it proves to `found`."""
+        if ins.mnemonic == Mnemonic.NOP:
+            return state  # padding: its memory operand is no access and has no field
+        offset = ins.ip - rva
+        memory = any(ins.op_kind(k) == OpKind.MEMORY for k in range(ins.op_count))
+        base, index = full(ins.memory_base), full(ins.memory_index)
+        dest = full(ins.op0_register) if ins.op_count and ins.op0_kind == OpKind.REGISTER else None
+        source = full(ins.op1_register) if ins.op_count > 1 and ins.op1_kind == OpKind.REGISTER else None
+        plain = memory and ins.segment_prefix == Register.NONE and not ins.is_ip_rel_memory_operand
+
+        def loaded(reg):
+            held = state.get(reg)
+            return held if isinstance(held, frozenset) else frozenset()
+        bare = plain and ins.memory_displacement == 0
+        entry_address = bare and index != Register.NONE and ins.memory_index_scale == 8 and state.get(base) == 'table'
+        block_operand = entry_address or (bare and index == Register.NONE and state.get(base) == 'slot')
+        if plain and state.get(base) == 'block' and index == Register.NONE:
+            if fields.displacement_size == 4 and 0 <= ins.memory_displacement < tls_size:
+                found.add(offset + fields.displacement_offset)
+        elif bare and index != Register.NONE and ins.memory_index_scale == 1:
+            for held, other in ((base, index), (index, base)):
+                if state.get(held) == 'block':
+                    found.update(loaded(other))
+        if ins.mnemonic == Mnemonic.ADD and dest is not None:
+            if state.get(dest) == 'block':
+                if fields.immediate_size == 4 and 0 <= ins.immediate(1) < tls_size:
+                    found.add(offset + fields.immediate_offset)
+                found.update(loaded(source))
+            elif state.get(source) == 'block' or block_operand:
+                found.update(loaded(dest))
+
+        new = None
+        size = width(ins.op0_register) if dest is not None else 0
+        if ins.mnemonic == Mnemonic.MOV and dest is not None:
+            if (memory and ins.memory_segment == Register.GS and base == Register.NONE and index == Register.NONE
+                    and ins.memory_displacement == 0x58 and size == 8):
+                new = 'table'
+            elif block_operand and size == 8:
+                new = 'block'
+            elif source is not None and (size == 8 or size == 4 and loaded(source)):
+                new = state.get(source)
+            elif (ins.op1_kind == OpKind.IMMEDIATE32 and fields.immediate_size == 4
+                    and 0 <= ins.immediate32 < tls_size):
+                new = frozenset((offset + fields.immediate_offset,))
+        elif ins.mnemonic == Mnemonic.LEA and entry_address and size == 8:
+            new = 'slot'
+        elif (ins.mnemonic == Mnemonic.LEA and ins.is_ip_rel_memory_operand and ins.ip_rel_memory_address == 0
+                and size == 8):
+            new = 'image'
+        out = dict(state)
+        for used in info.info(ins).used_registers():
+            if used.access in writes:
+                out.pop(full(used.register), None)
+        if ins.flow_control in calls:  # a callee keeps the non-volatile registers
+            for reg in volatile:
+                out.pop(reg, None)
+        if new:
+            out[dest] = new
+        return out
+
+    def meet(ip, state):
+        """Merge `state` into what is known at `ip`; True when that instruction must be looked at again."""
+        if ip not in entry:
+            entry[ip] = dict(state)
+            return True
+        known, changed = entry[ip], False
+        for reg in [reg for reg, value in known.items() if value == 'image' and state.get(reg) != 'image']:
+            del known[reg]
+            changed = True
+        for reg, value in state.items():
+            if value == 'image':  # needed on every path, so one path adds nothing
+                continue
+            old = known.get(reg)
+            both = isinstance(old, frozenset) and isinstance(value, frozenset)
+            merged = value if old is None else old | value if both else old
+            if merged != old:
+                known[reg], changed = merged, True
+        return changed
+
+    for first, _fields in code:  # code that no followed path reaches starts with nothing known
+        if first.ip in entry or first.mnemonic == Mnemonic.NOP:  # padding behind a jump is never run
+            continue
+        entry[first.ip] = {}
+        work = [first.ip]
+        while work:
+            ins, fields = by_ip[work.pop()]
+            state = after(ins, fields, entry[ins.ip])
+            following = []
+            if ins.flow_control in (FlowControl.NEXT, FlowControl.CONDITIONAL_BRANCH, *calls):
+                following.append(ins.next_ip)
+            if ins.flow_control in (FlowControl.CONDITIONAL_BRANCH, FlowControl.UNCONDITIONAL_BRANCH):
+                following.append(ins.near_branch_target)
+            following += cases.get(ins.ip, ())
+            work += [ip for ip in following if ip in by_ip and meet(ip, state)]
+    images = {}
+    for ins, fields in code:
+        held = [entry.get(ins.ip, {}).get(full(reg)) for reg in (ins.memory_base, ins.memory_index)]
+        if 'image' in held and fields.displacement_size == 4 and 0 < ins.memory_displacement < 1 << 31:
+            images[ins.ip - rva + fields.displacement_offset] = ins.memory_displacement
+    return found, images
+
+
+def target_section(data, rva, tls_size=None):
     """Infer link-dependent REL32, TLS SECREL and image-relative ADDR32NB fields from the linked image.
 
     A linked PE has no original COFF relocation table. These inferred fields are advisory;
     other relocation shapes and linker transformations can use a private, checked override.
     No other immediates, register operands, internal branches or padding are erased.
+    `followed_fields` finds the thread-local and the image-relative fields.
 
     ADDR32NB (#2778): MSVC reads a global table as `lea r, [rip+__ImageBase]` followed by
     `[r + index*scale + disp32]`, where disp32 is the table's RVA. A register is taken to hold the
-    image base from a rip-relative `lea` of address 0 until it is written, until a call when it is
-    volatile, or until control flow other than a conditional branch; a positive disp32 of a memory
-    operand that uses it as base or index is then such a field.
+    image base from a rip-relative `lea` of address 0 until it is written, or until a call when it is
+    volatile, on every path; a positive disp32 of a memory operand with it as base or index is such a field.
+
+    A switch table is read the same way but stands behind the code, inside the function's range (#3514).
+    The code ends where the first such table starts. The tables stay exact bytes, and so does the operand
+    that reads one: neither is a field, and `resolve_self_references` gives the candidate the same bytes.
     """
-    from iced_x86 import (Decoder, FlowControl, InstructionInfoFactory, Mnemonic, OpAccess,
-                          OpKind, Register, RegisterExt)
-    CALL_CLOBBERED = (Register.RAX, Register.RCX, Register.RDX, Register.R8, Register.R9, Register.R10,
-                      Register.R11)
+    from iced_x86 import Decoder, FlowControl, Mnemonic, OpKind, Register
     decoder = Decoder(64, data, ip=rva)
     relocs = []
-    secrel_fields = set()
-    info = None
-    tls_regs = {}
-    offset_loads = {}
-    guard_loads = {}
-    guard_start = None
-    image_base_regs = set()
-    addr32nb_fields = set()
-    writes = {OpAccess.WRITE, OpAccess.COND_WRITE, OpAccess.READ_WRITE, OpAccess.READ_COND_WRITE}
-    full = RegisterExt.full_register
+    code = []
+    follow = False
+    end, places, table, jumps = len(data), set(), None, {}
 
-    def in_template(value):
-        return 0 <= value < (tls_size if tls_size is not None else 1 << 31)
-
-    for number, ins in enumerate(decoder):
-        if ins.is_invalid:
+    for ins in decoder:
+        offset = ins.ip - rva
+        if offset >= end:
+            break
+        if ins.is_invalid or offset + ins.len > end:
             raise ValueError('unsupported target instruction')
         fields = decoder.get_constant_offsets(ins)
-        offset = ins.ip - rva
         memory = any(ins.op_kind(k) == OpKind.MEMORY for k in range(ins.op_count))
-        image_base_lea = (ins.mnemonic == Mnemonic.LEA and ins.is_ip_rel_memory_operand
-                          and ins.ip_rel_memory_address == 0 and ins.op0_kind == OpKind.REGISTER
-                          and RegisterExt.size(ins.op0_register) == 8)
-        if image_base_regs:
-            # [image base + index*scale + disp32]: disp32 is an RVA the linker wrote (ADDR32NB).
-            uses = {full(ins.memory_base), full(ins.memory_index)} - {Register.NONE} if memory else set()
-            if (uses & image_base_regs and not ins.is_ip_rel_memory_operand and fields.displacement_size == 4
-                    and 0 < ins.memory_displacement < 1 << 31):
-                addr32nb_fields.add(offset + fields.displacement_offset)
-            if info is None:
-                info = InstructionInfoFactory()
-            for used in info.info(ins).used_registers():
-                if used.access in writes:
-                    image_base_regs.discard(full(used.register))
-            if ins.flow_control in (FlowControl.CALL, FlowControl.INDIRECT_CALL):
-                image_base_regs.difference_update(CALL_CLOBBERED)
-            elif ins.flow_control not in (FlowControl.NEXT, FlowControl.CONDITIONAL_BRANCH):
-                image_base_regs.clear()
-        if image_base_lea:
-            image_base_regs.add(full(ins.op0_register))
-        tls_array = (memory and ins.memory_segment == Register.GS and ins.memory_base == Register.NONE
-                     and ins.memory_index == Register.NONE and ins.memory_displacement == 0x58)
-        imm32_load = (ins.mnemonic == Mnemonic.MOV and ins.op0_kind == OpKind.REGISTER
-                      and ins.op1_kind == OpKind.IMMEDIATE32 and fields.immediate_size == 4)
-        # Keep the local-static guard's existing immediate mask.
-        if imm32_load:
-            guard_loads[full(ins.op0_register)] = (number, offset + fields.immediate_offset)
-        elif tls_array and ins.mnemonic == Mnemonic.MOV and ins.op1_kind == OpKind.MEMORY:
-            guard_start = number
-        elif (guard_start is not None and number - guard_start <= 8 and ins.memory_base != Register.NONE
-              and ins.memory_index != Register.NONE and ins.memory_index_scale == 1
-              and ins.memory_displacement == 0 and not ins.is_ip_rel_memory_operand):
-            for reg in (ins.memory_base, ins.memory_index):
-                loaded = guard_loads.pop(full(reg), None)
-                if loaded and number - loaded[0] <= 8:
-                    secrel_fields.add(loaded[1])
-
-        index_load = (tls_index is not None and ins.is_ip_rel_memory_operand
-                      and ins.ip_rel_memory_address == tls_index)
-        if tls_array or index_load or tls_regs:
-            base, index = ins.memory_base, ins.memory_index
-            dest, rhs = full(ins.op0_register), full(ins.op1_register)
-            block = tls_regs.get(full(base)) == 'block'
-            field = None
-            # The section offset can be a disp32, or an imm32 added to the block.
-            if (memory and ins.segment_prefix == Register.NONE and block and index == Register.NONE
-                    and fields.displacement_size == 4 and in_template(ins.memory_displacement)):
-                field = offset + fields.displacement_offset
-            if ins.mnemonic == Mnemonic.ADD and ins.op0_kind == OpKind.REGISTER and tls_regs.get(dest) == 'block':
-                if fields.immediate_size == 4 and in_template(ins.immediate(1)):
-                    field = offset + fields.immediate_offset
-                elif ins.op1_kind == OpKind.REGISTER:
-                    loaded = offset_loads.pop(rhs, None)
-                    if loaded and number - loaded[0] <= LOAD_WINDOW:
-                        field = loaded[1]
-            elif (ins.mnemonic == Mnemonic.ADD and ins.op0_kind == OpKind.REGISTER
-                    and ins.op1_kind == OpKind.REGISTER and tls_regs.get(rhs) == 'block'):
-                # The offset register is the destination and the block the addend.
-                loaded = offset_loads.pop(dest, None)
-                if loaded and number - loaded[0] <= LOAD_WINDOW:
-                    field = loaded[1]
-            elif (memory and ins.segment_prefix == Register.NONE and base != Register.NONE
-                    and index != Register.NONE and ins.memory_index_scale == 1 and ins.memory_displacement == 0
-                    and not ins.is_ip_rel_memory_operand):
-                # [block + offset register], however the access uses it (lea, load, store, compare).
-                for held, other in ((base, index), (index, base)):
-                    loaded = offset_loads.get(full(other)) if tls_regs.get(full(held)) == 'block' else None
-                    if loaded and number - loaded[0] <= LOAD_WINDOW:
-                        field = loaded[1]
-                        break
-            if field is not None:
-                secrel_fields.add(field)
-
-            state = None
-            if ins.mnemonic == Mnemonic.MOV and ins.op0_kind == OpKind.REGISTER:
-                if tls_array and RegisterExt.size(ins.op0_register) == 8:
-                    state = 'array'
-                elif index_load and RegisterExt.size(ins.op0_register) == 4:
-                    state = 'index'
-                elif (memory and ins.segment_prefix == Register.NONE and tls_regs.get(base) == 'array'
-                      and ins.memory_displacement == 0 and ins.memory_index_scale == 8
-                      and index != Register.NONE and (tls_index is None or tls_regs.get(index) == 'index')
-                      and RegisterExt.size(ins.op0_register) == 8):
-                    state = 'block'
-                elif ins.op1_kind == OpKind.REGISTER and RegisterExt.size(ins.op0_register) == 8:
-                    state = tls_regs.get(rhs)
-            if info is None:
-                info = InstructionInfoFactory()
-            for used in info.info(ins).used_registers():
-                if used.access in writes:
-                    reg = full(used.register)
-                    tls_regs.pop(reg, None)
-                    offset_loads.pop(reg, None)
-            if state:
-                tls_regs[dest] = state
-            if imm32_load and in_template(ins.immediate32):
-                offset_loads[dest] = (number, offset + fields.immediate_offset)
-            if ins.flow_control in (FlowControl.CALL, FlowControl.INDIRECT_CALL):
-                # A callee keeps the non-volatile registers, so the block and offsets held there survive a call.
-                for reg in CALL_CLOBBERED:
-                    tls_regs.pop(reg, None)
-                    offset_loads.pop(reg, None)
-            elif ins.flow_control not in (FlowControl.NEXT, FlowControl.CONDITIONAL_BRANCH):
-                tls_regs.clear()
-                offset_loads.clear()
+        code.append((ins, fields))
+        follow = follow or memory and ins.memory_segment == Register.GS
         if ins.is_ip_rel_memory_operand:
             if ins.memory_base != Register.RIP or fields.displacement_size != 4:
                 raise ValueError('unsupported IP-relative field')
@@ -239,15 +280,36 @@ def target_section(data, rva, tls_index=None, tls_size=None):
             if kind is None:
                 raise ValueError('unsupported REL32 tail')
             relocs.append(Reloc(offset + fields.displacement_offset, 0, kind))
+            follow = follow or ins.mnemonic == Mnemonic.LEA and ins.ip_rel_memory_address == 0
+        elif memory and fields.displacement_size == 4:
+            at = ins.memory_displacement - rva
+            if offset + ins.len <= at < len(data):
+                places.add(at)
+                if switch_entries(data, rva, at):
+                    end, table = min(end, at), at
+        if ins.flow_control == FlowControl.INDIRECT_BRANCH and table is not None:
+            jumps[ins.ip], table = table, None
         if ins.op_count and ins.op0_kind == OpKind.NEAR_BRANCH64:
             if (ins.flow_control == FlowControl.CALL
                     or not rva <= ins.near_branch_target < rva + len(data)):
                 if fields.immediate_size != 4:
                     raise ValueError('unsupported external branch')
                 relocs.append(Reloc(offset + fields.immediate_offset, 0, 0x04))
+    # A field would hide which table a rip-relative operand names.
+    if any(ins.is_ip_rel_memory_operand and end <= ins.ip_rel_memory_address - rva < len(data) for ins, _ in code):
+        raise ValueError('unsupported switch table reference')
+    if follow:
+        stops = [*sorted(places), len(data)]  # a table ends where the next one starts
+        cases = {jump: switch_entries(data[:next(stop for stop in stops if stop > at)], rva, at)
+                 for jump, at in jumps.items()}
+        secrel, images = followed_fields(code, rva, 1 << 31 if tls_size is None else tls_size, cases)
+        relocs.extend(Reloc(field, 0, compare.SECREL) for field in secrel)
+        for field, address in images.items():
+            if not rva <= address < rva + len(data):
+                relocs.append(Reloc(field, 0, compare.ADDR32NB))
+            elif address < rva + end:  # what was read as code holds data, and fields found in it may be wrong
+                raise ValueError('unsupported data in the code')
     sec = Section(1, '.text', 0, 0, 0, 0, 0, 0, 0)
-    relocs.extend(Reloc(field, 0, compare.SECREL) for field in secrel_fields)
-    relocs.extend(Reloc(field, 0, compare.ADDR32NB) for field in addr32nb_fields)
     sec.data, sec.relocs = data, sorted(relocs, key=lambda r: r.offset)
     layout(sec)
     return sec
@@ -306,7 +368,7 @@ def candidate(blob, symbol, target):
     sym, section = compare.find_function(obj, symbol)
     if len(section.data) != target['size']:
         return 'mismatch'
-    got = section_hash(resolve_self_branches(obj, sym, section))
+    got = section_hash(resolve_self_references(obj, sym, section, target.get('rva', 0)))
     # A different relocation layout is not comparable with this target extraction.
     if got['layout_sha256'] != target['layout_sha256']:
         return 'no-target'
@@ -319,7 +381,7 @@ def generate(root, image_path, overrides=None):
     if target['status'] != 'pinned' or digest(image_bytes) != target['image_sha256']:
         raise ValueError('image is not the pinned target')
     image = PeImage(image_bytes)
-    tls_start, tls_end, tls_index = image.tls_template() if image.tls_dir[0] else (0, 0, None)
+    tls_start, tls_end, _index = image.tls_template() if image.tls_dir[0] else (0, 0, None)
     inventory_bytes = (root / 'data/progress.json').read_bytes()
     inventory = progress_io.loads(inventory_bytes)
     offered_bytes = (root / OFFERED).read_bytes()  # binds the parts by their digests
@@ -337,7 +399,7 @@ def generate(root, image_path, overrides=None):
             raise ValueError('inventory identity invalid')
         data = image.read(fn['rva'], fn['size'], 'target hash')[1]
         try:
-            sec = target_section(data, fn['rva'], tls_index, tls_end - tls_start)
+            sec = target_section(data, fn['rva'], tls_end - tls_start)
             extraction = 'linked-reference-inference'
         except ValueError:
             # Preserve exact bytes for unsupported instruction streams. Such rows are available

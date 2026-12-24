@@ -44,7 +44,7 @@ static_assert(offsetof(ActorValueInfo_6c4cb0, flags) == 0x60, "ActorValueInfo_6c
 struct ActorValueList_6c4cb0
 {
     std::uint8_t           unk00[8];      // 00
-    ActorValueInfo_6c4cb0* actorValues[1];  // 08
+    ActorValueInfo_6c4cb0* actorValues[164];  // 08
 };
 static_assert(offsetof(ActorValueList_6c4cb0, actorValues) == 0x08, "ActorValueList_6c4cb0::actorValues offset");
 

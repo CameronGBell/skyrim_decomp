@@ -18,6 +18,7 @@ import argparse
 import bisect
 from collections import Counter, defaultdict
 from contextlib import contextmanager
+import functools
 import hashlib
 import json
 import os
@@ -716,18 +717,46 @@ FUNCLET_SCAN_LIMIT = 0x100
 
 
 def starts_function(img, target):
-    """True for a .pdata function start, or an aligned code address after int3 padding or a .pdata range's end
-    (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
+    """True for a .pdata function start, or an aligned code address after int3 padding, a .pdata range's end or
+    another leaf (a leaf function has no .pdata entry, and the shared destructors a funclet jumps to are often leaves)."""
     if target in img.pdata_at:
         return True
     try:
         sec = img.section(target)
         if not (sec and sec.flags & 0x20000000 and target % 16 == 0):
             return False
-        # Aligned and either padded with int3 before it or starting right where a .pdata range ends.
-        return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+        return _after_padding(img, target) or _after_leaf(img, target)
     except Exception:
         return False
+
+
+def _after_padding(img, target):
+    """Whether aligned `target` has int3 before it or starts right where a .pdata range ends."""
+    return img.read(target - 1, 1) == b'\xcc' or any(e == target for _b, e, _u in img.pdata_intersecting(target - 0x400, target))
+
+
+def _after_leaf(img, target):
+    """Whether aligned `target` directly follows leaf code that fills its last 16 bytes, so no int3 separates the two.
+
+    The code from the nearest padded start before it must decode up to `target`, end there in a return or a jump,
+    and hold no branch that could continue at or past `target`: an aligned label inside one leaf is not a start.
+    """
+    start = next((a for a in range(target - 16, target - FUNCLET_SCAN_LIMIT - 1, -16) if _after_padding(img, a)), None)
+    if start is None or img.pdata_intersecting(start, target + 1):
+        return False
+    blob = img.read(start, target - start)
+    i, flow = 0, None
+    while i < len(blob):
+        ins = x64.decode(blob, i, start + i)
+        flow = ins.flow
+        if flow == x64.IJMP:
+            return False  # a switch: its cases are reached through a table
+        if flow in (x64.JCC, x64.JMP) and not start <= ins.target < target:
+            # Only a long jump to somewhere else leaves the function: a tail jump.
+            if flow == x64.JCC or ins.rel[1] != 4 or target <= ins.target < target + FUNCLET_SCAN_LIMIT:
+                return False
+        i += ins.length
+    return i == len(blob) and flow in (x64.RET, x64.JMP)
 
 
 def funclet_branch_refs(img, rva, funclets):
@@ -773,6 +802,42 @@ def funclet_branch_refs(img, rva, funclets):
     return rows
 
 
+def leaf_body(img, rva, gmeta, grefs):
+    """(analysis facts, references) of a leaf without the other functions that the analysis put into its body.
+
+    Where no function is defined at the target of a leaf's conditional tail jump, the analysis follows the jump
+    and counts the target's code as the leaf's own. The size then ran to that code and the jump target was not
+    listed, so the compare could neither size the leaf nor bind the jump. A separate piece that starts a function
+    and is jumped to marks this; the leaf is then the piece that starts it, and its references and computed
+    jumps are that piece's.
+    """
+    ranges = gmeta['ranges']
+    own = next(((a, b) for a, b in ranges if a <= rva < b), None)
+    jumped = {r['target'] for r in grefs if r['mnemonic'].startswith('J')}
+    if own is None or not any(a != own[0] and a in jumped and starts_function(img, a) for a, _b in ranges):
+        return gmeta, grefs
+    rows = []
+    for r in grefs:
+        if not own[0] <= rva + r['offset'] < own[1]:
+            continue
+        if r['target_entry'] == rva and not own[0] <= r['target'] < own[1]:
+            # The analysis names the leaf as the target's function; 0 keeps a target inside another one refused.
+            r = dict(r, target_entry=r['target'] if starts_function(img, r['target']) else 0)
+        rows.append(r)
+    gmeta = dict(gmeta, ranges=[own])
+    code, at, jumps = img.read(own[0], own[1] - own[0]), 0, 0
+    try:
+        while at < len(code):
+            ins = x64.decode(code, at, own[0] + at)
+            jumps += ins.flow == x64.IJMP
+            at += ins.length
+    except x64.DecodeError:
+        return gmeta, rows  # keep the analysis' own counts: too many jumps only makes the verdict stricter
+    targets = {r['target'] for r in rows if r['mnemonic'] == 'JMP' and r['ref_type'] in ('INDIRECTION', 'COMPUTED_JUMP')}
+    gmeta.update(computed_jumps=jumps, computed_targets=len(targets))
+    return gmeta, rows
+
+
 def classify(img, addrlib, communities, rva, gmeta, grefs):
     """Return the pack facts for one function: range, unwind, exception data, references and a
     verdict against comparator contract v2."""
@@ -780,6 +845,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
     if not gmeta or not gmeta['found']:
         return {'rva': rva, 'verdict': 'unsupported', 'reasons': ['not-a-function'], 'cautions': []}
     entry = img.pdata_at.get(rva)
+    if not entry and len(gmeta['ranges']) > 1:
+        gmeta, grefs = leaf_body(img, rva, gmeta, grefs)
     ranges = gmeta['ranges']
     body_lo = min(r[0] for r in ranges)
     body_hi = max(r[1] for r in ranges)
@@ -1706,18 +1773,18 @@ def shared_unit_functions(root=None):
     root = Path(root or REPO)
     out = defaultdict(list)
     progress = progress_io.load(root / 'data/progress.json')
-    for fn in progress['functions']:
-        path = fn.get('report')
-        if not path:
-            continue
-        try:
-            record = json.loads(record_store.read_text(root / path))
-        except FileNotFoundError:
-            continue
+    found = {}
+    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+        record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
         if unit:
-            symbol = run.get('function', {}).get('symbol')
+            found[path] = unit, run.get('function', {}).get('symbol')
+    for fn in progress['functions']:
+        path = fn.get('report')
+        if path in found:
+            unit, symbol = found[path]
             out[unit].append({'function_id': fn['id'], 'status': fn['status'], 'record': path,
                               'rva': hex(fn['rva']), 'size': fn['size'], 'symbol': symbol, 'community_name': fn['name']})
     return out
@@ -1757,6 +1824,10 @@ def regression_symbols(shared, build_id, root=None):
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
+# hk, hkp, hkb, hkai, hknp and so on. These are current folders, as in unit_paths.RULES: tools/stamp.py writes a
+# unit straight into the folder `area_for` names.
+LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,2}[A-Z]'), 'bshavok'),
+                    (re.compile(r'(?:GFx|GAS)[A-Z]'), 'thirdparty/scaleform'))
 ACTOR_CLASSES = {'Actor', 'Character', 'PlayerCharacter'}
 
 
@@ -1766,6 +1837,9 @@ def area_for(cls, classes=None):
         return 'actors'
     for prefix, area in AREA_PREFIXES:
         if cls.startswith(prefix) and cls[len(prefix):len(prefix) + 1].isupper():
+            return area
+    for pattern, area in LIBRARY_PREFIXES:
+        if pattern.match(cls):
             return area
     if cls.endswith('Process'):
         return 'actors'
@@ -2141,6 +2215,12 @@ def progress_rows(root=None):
     return {f['id']: f for f in data['functions']}
 
 
+@functools.lru_cache(maxsize=4)
+def brief_rows(root):
+    """`progress_rows`, read once per run for the briefs."""
+    return progress_rows(root)
+
+
 def function_id(task, f):
     return f.get('function_id') or f'{task["build_id"]}-{f["rva"]}'
 
@@ -2159,7 +2239,7 @@ def task_evidence(task, rows):
 
 def evidence_brief_lines(task, rows=None):
     try:
-        rows = progress_rows() if rows is None else rows
+        rows = brief_rows(REPO) if rows is None else rows
     except (OSError, ValueError, KeyError):
         return []
     files = task_evidence(task, rows)
@@ -2293,9 +2373,12 @@ def listing_traits(listing, function):
     return traits
 
 
-def repository_headers(root=None):
-    """{class: 'area/Class.h'} for every header under reconstruction/."""
-    root = Path(root or REPO)
+@functools.lru_cache(maxsize=4)
+def repository_headers(root):
+    """{class: 'area/Class.h'} for every header under reconstruction/.
+
+    Read once per run: every brief asks for it, and listing the whole tree takes seconds.
+    """
     return {p.stem: p.relative_to(root / 'reconstruction').as_posix() for p in (root / 'reconstruction').rglob('*.h')}
 
 
@@ -2431,7 +2514,8 @@ def render_group_brief(group, gdir):
 # ---------------------------------------------------------------------------------------------
 # plan: propose class-grouped units from the community-named survey.
 
-MIDDLEWARE = re.compile(r'^(GFx\w*|GAS\w*|Scaleform|hk[A-Z]\w*|Bink\w*|SKSE|REL|stl|std|WinAPI)$')
+# Names of a separate DLL or of the community headers' own helpers: no function of the executable.
+NOT_IN_IMAGE = re.compile(r'^(Bink\w*|SKSE|REL|stl|WinAPI)$')
 KIND_ORDER = ('form', 'extra-data', 'netimmerse', 'bs-utility', 'menu-ui', 'magic-effect', 'actor',
               'manager-singleton')
 BENIGN_CAUTION = 'no-pdata: leaf'
@@ -2497,8 +2581,8 @@ def plan_candidates(rows, accepted, existing_units, area_overrides, extend, opts
         if not cls:
             reject('free function (no owning class)')
             continue
-        if any(MIDDLEWARE.match(p) for p in parts[:-1]):
-            reject('middleware or non-engine namespace')
+        if any(NOT_IN_IMAGE.match(p) for p in parts[:-1]):
+            reject('namespace that is not in the executable')
             continue
         if r['verdict'] == 'unsupported':
             reject('unsupported by comparator v2')
@@ -2721,7 +2805,6 @@ def cmd_plan(args):
 # ---------------------------------------------------------------------------------------------
 # plan --order fanin: whole-image ordering from build_function_table.py.
 
-OUT_OF_SCOPE_AREAS = {'havok', 'scaleform', 'std', 'bnet'}
 SIZE_BUCKETS = ((32, '<=32'), (64, '33-64'), (128, '65-128'), (256, '129-256'), (512, '257-512'), (None, '>512'))
 NAME_ORDER = {'ng-slot': 0, 'ng-id': 1, 'po3-slot': 2, 'po3-id': 3, 'meh321': 4}
 
@@ -2771,8 +2854,6 @@ def table_eligibility(row, classes, claimed, max_bytes=None):
         return 'class has no primary vftable to check'
     if not c.get('passes'):
         return 'class fails the per-class checks'
-    if c['area'] in OUT_OF_SCOPE_AREAS:
-        return 'middleware or std area'
     if '<' in cls or '::' in cls:
         return 'template or nested class (no unit name rule)'
     area = area_for(cls, classes)

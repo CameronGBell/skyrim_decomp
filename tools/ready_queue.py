@@ -4,7 +4,7 @@ A function is ready when every function it calls or tail-calls is already matche
 function compiles against real declarations of its callees, so a drafter needs no stand-in
 symbols for them. Calls through import thunks are left out of the callee sets, since an import
 stub is never matched, and so are calls to the compiler-runtime helpers in `CRT_CALLEES`, which
-drafts bind by their runtime names and which are never drafted. The functions that unblock the
+drafts bind by their runtime names; the helpers are queued themselves like any other function. The functions that unblock the
 most callers per byte come first (`unlock_rank`, see `rank`); the rest are ordered by size bucket
 (small first) and, inside a bucket, by how many other unmatched functions call them (more first),
 so each match also moves callers toward ready. Beside the ready entries, `hubs` lists the unmatched
@@ -40,7 +40,7 @@ HUB_TOP = 500
 # Compiler-runtime (CRT/vcruntime) functions linked into each build, {build id: {rva: runtime name}}.
 # The compiler emits calls to them (function-local statics, atexit registration of static
 # destructors, array new/delete with constructors or destructors, stack probes), so a draft binds
-# them by these names and never reconstructs them. Kept only where matched functions or unit symbol
+# them by these names without waiting for their own match. Kept only where matched functions or unit symbol
 # maps on main already bind the RVA by that name. The /GS helpers (__security_check_cookie,
 # __report_rangecheckfailure) are left out until a /GS match (a `-gs` recipe, #2107) is merged and
 # binds them; __security_check_cookie is in the public symbol map meanwhile. _CxxThrowException is
@@ -83,7 +83,8 @@ def rank(rows, matched, runtime=frozenset()):
     Only ordinary functions the local classifier has not marked unsupported are queued; other
     kinds have their own generators. A callee that is not matched, whatever its kind, keeps its
     caller out of the ready set, except an import thunk or a compiler-runtime function (an RVA in
-    `runtime`), which is never matched and is left out. Runtime functions are not queued either.
+    `runtime`), which callers bind by name. Runtime functions are queued themselves, with no callers
+    to unblock.
 
     Each entry has `blocks` (unmatched callers), `unlocks` (callers whose last missing callee it
     is) and `unlock`, the sum over supported callers of 1 / (their missing callees). The
@@ -95,8 +96,7 @@ def rank(rows, matched, runtime=frozenset()):
     `hub_rank` and `missing`, its own unmatched callees by RVA.
     """
     kinds = {r['rva']: r.get('kind') for r in rows}
-    open_rows = [r for r in rows if r.get('kind') == 'ordinary' and r['rva'] not in matched
-                 and r['rva'] not in runtime]
+    open_rows = [r for r in rows if r.get('kind') == 'ordinary' and r['rva'] not in matched]
     open_rva = {r['rva'] for r in open_rows}
     pending = {r['rva']: {c for c in callee_set(r) - matched - runtime
                           if c != r['rva'] and kinds.get(c) != 'import-thunk'}
