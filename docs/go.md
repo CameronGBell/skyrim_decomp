@@ -165,7 +165,7 @@ holds the functions it lists (its body carries a claim block) until it is merged
 and you have 24 hours from that line to do what the status asks. Waiting on you means:
 - a review finding, or a rejected check;
 - a missing self-review or claim link;
-- a conflict with main.
+- a conflict with main, or a branch behind main that the bot cannot update itself.
 
 The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
 act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours

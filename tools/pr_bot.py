@@ -141,8 +141,13 @@ AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
 REVIEW_BACKENDS = ('codex', 'agy', 'session')
 CLAUDE_CLI_REFUSED = ('the bot does not review through the Claude CLI: a few reviews can use up a large part of a plan\'s '
                       'usage limit. Set SR_REVIEW_BACKEND to codex or agy, or review one PR at a time from a desktop '
-                      'session with `python3 tools/pr_bot_service.py session NUMBER` (docs/pr-bot-service.md)')
+                      'session with `python3 tools/pr_bot_service.py session NUMBER` (docs/pr-bot-service.md). Also remove '
+                      'a leftover SR_REVIEW_MODEL = "claude-...", which the other reviewers cannot run')
 SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
+# What the chart jobs push to main, mostly right after a landing. No record or check of a landing reads these.
+CHART_FILES = ('LEADERBOARD.md', 'data/contributors.json', 'docs/leaderboard.svg', 'docs/progress-trend.svg',
+               'docs/summary.svg', 'docs/milestones/')
+CHART_RACES = 5  # times one finished landing is moved onto a main that only got new charts
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -329,7 +334,16 @@ Never quote source, listings or packs in your answer.
 EXPOSURE = ("Exposure authorization: docs/authorizations.md, Notes, profile `claude-low`, permits Terra and Sol "
             "to read reconstructed source, sanitized reports and function packs through the maintainer's own "
             "Codex subscription. Read the packs whenever the form of the source alone does not settle checklist "
-            "item 1, and say nothing about their content beyond the verdict.")
+            "item 1, and say nothing about their content beyond the verdict. A desktop session's reviewer who answers "
+            "this prompt while Codex is out reads them under the operator's own local authorization.")
+
+
+def comparator_passed(report):
+    """True when the comparator report file `report` says pass; an unreadable one proves nothing."""
+    try:
+        return json.loads(report.read_text(encoding='utf-8')).get('result') == 'pass'
+    except (OSError, ValueError, AttributeError):
+        return False
 
 
 def review_backend_name(value=None):
@@ -355,6 +369,8 @@ def session_answer_problem(text, prompt, model):
         return 'it holds no complete JSON object'
     if value.get('model') != model:
         return f'"model" is {value.get("model")!r}, expected {model!r}'
+    if '"leak"' in prompt and value.get('leak') not in ('yes', 'no'):
+        return '"leak" is not "yes" or "no"'
     asked = re.search(r'^Functions under review: (.+)$', prompt, re.M)
     if asked:
         rows = value.get('functions')
@@ -364,6 +380,28 @@ def session_answer_problem(text, prompt, model):
         if missing:
             return f'{len(missing)} function(s) have no verdict: {", ".join(missing[:5])}'
     return None
+
+
+def short_diff(diff, least=60, times=3):
+    """`diff` with every long line that repeats at least `times` times shown in full once, under a short mark.
+
+    The licence and exposure lines that every unit must carry were 40% of the diff of a PR of small functions.
+    The mark holds a digest of the diff, so no text in the diff can pass itself off as one. Git's six header lines of an
+    added file become one; a line of a file's own text always starts with +, - or a space, so none is taken for them.
+    """
+    whole = diff
+    diff = re.sub(r'^diff --git a/(\S+) b/\1\nnew file mode 100644\nindex \S+\n--- /dev/null\n\+\+\+ b/\1\n@@ -0,0 \+\S+ @@$',
+                  r'new file \1', diff, flags=re.M)
+    rows = diff.split('\n')
+    seen = collections.Counter(row for row in rows if len(row) >= least and row[0] in '+- ' and not row.startswith(('+++ ', '--- ')))
+    marks = {row: i for i, row in enumerate((row for row, n in seen.items() if n >= times), 1)}
+    if not marks:
+        return diff
+    key = hashlib.sha256(whole.encode(errors='replace')).hexdigest()[:8]
+    table = '\n'.join(f'<{key}:{i}> = {row}' for row, i in marks.items())
+    return (f'Lines that repeat are written out once here. In the diff a line `<{key}:N>` stands for the whole line N of '
+            f'this list, with its +, - or space; read it as if it were printed there.\n{table}\n\n'
+            + '\n'.join(f'<{key}:{marks[row]}>' if row in marks else row for row in rows))
 
 
 def exposure_notice(backend='codex'):
@@ -502,6 +540,12 @@ class ReviewerPaused(Waiting):
     def __init__(self, text, until):
         super().__init__(text)
         self.until = until
+
+
+class ReviewTimeout(Waiting):
+    """One review call ran out of time. Repeats on one head are said on the PR and end like those of a `HostFailure`."""
+
+    public = 'the review ran out of time'
 
 
 class SmallFixOffered(Waiting):
@@ -914,6 +958,12 @@ CONFLICT_SHOWN = 8
 CONFLICT_LOGIC = 3
 
 MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
+# Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
+# merge starts a new run, and main can move again before it is read.
+OLD_BASE_MERGES = 3
+OLD_BASE_COMMENT = ('Main changed files your units use after the last CI run of this branch, so the bot merged main into '
+                    'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
+                    'head. You only need to act if a later status here asks you to.')
 
 
 def branch_url(owner, name):
@@ -1026,6 +1076,13 @@ HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head the 
                         'retries it, and a new push is checked again at once.')
 
 
+REVIEW_TIMEOUT_COMMENT = ('The review of this head ran out of time several times in a row; nothing was merged. This is not a '
+                          'finding about your PR. The bot retries with a growing delay.')
+REVIEW_BREAKER_COMMENT = ('The review of this head ran out of time every time, so this bot has stopped retrying it and given '
+                          'the PR back; nothing was merged. This is not a finding about your PR. Another bot host may take '
+                          'it, a deploy of the bot retries it, and a new push is checked again at once.')
+
+
 def host_failure_text(comment, exc, record):
     """A host-failure sticky that says why: the bot's own wording of the failure (`HostFailure.public`, host paths
     and hashes removed), the failing tool's own error with leak-scan hits censored (`HostFailure.error`), how often
@@ -1037,7 +1094,7 @@ def host_failure_text(comment, exc, record):
         # The tool's own words, leak-censored (`Bot.publishable_error`): what a reader needs to fix the cause.
         lines.append(f'- Error: `{error}`')
     lines.append(f'- Same failure {record["count"]} times in a row')
-    if comment == HOST_FAILURE_COMMENT:
+    if comment in (HOST_FAILURE_COMMENT, REVIEW_TIMEOUT_COMMENT):
         at = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(record['next']))
         # The claim is given back while backing off, so another bot host may take the PR before then.
         lines.append(f'- Next try: about {at}, unless another bot host takes the PR first')
@@ -1087,13 +1144,30 @@ OVERDUE_CLOSE_COMMENT = (
     'PR; someone else may claim them first.')
 
 
+def old_base_only(refused):
+    """The functions of `refused` ({rva: [finding]}) whose only fault is that the CI run compiled an older main.
+
+    The CI digest must be the one that differs: when only the two hosts disagree, the bot's own compare is the old one."""
+    import prereview
+    ci_run = prereview.OLD_BASE_ADVICE[0]
+    return {rva for rva, lines in refused.items() if any(line.endswith(ci_run) for line in lines)
+            and all(line.endswith(prereview.OLD_BASE_ADVICE) for line in lines)}
+
+
+def bot_side_verdicts(decision):
+    """The verdicts of `decision` that the bot may still change by itself. A precheck that only needs main in the
+    author's branch is not one once the bot found that it cannot merge it (`author_must_merge`)."""
+    found = BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values())
+    return found - {'fail:precheck'} if decision.get('author_must_merge') else found
+
+
 def decision_waits_on_author(decision):
     """True when a finished decision names something the author must fix: a leak the review found, a block in
     AUTHOR_BLOCKS, or (unblocked, or blocked on companion/stale functions) a failing verdict that is not bot-side.
     An unreadable review, a decision whose functions are only debt or all match, and every bot-side block do not."""
     if not decision or decision.get('merge'):
         return False
-    if BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values()):
+    if bot_side_verdicts(decision):
         # As in `decision_meta`: one bot-side verdict makes the whole status the bot's to retry, with no notice.
         return False
     blocked = decision.get('blocked')
@@ -1103,8 +1177,7 @@ def decision_waits_on_author(decision):
         return True
     if blocked not in (None, 'companion', 'stale'):
         return False
-    return any(str(v).startswith('fail:') and v not in BOT_SIDE_VERDICTS
-               for v in (decision.get('verdicts') or {}).values())
+    return any(str(v).startswith('fail:') for v in (decision.get('verdicts') or {}).values())
 # A retry preserves the review and the hash-run result. The scan has its own cache key.
 RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_base',
                'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked', 'told', 'blocked_told')
@@ -1146,8 +1219,8 @@ def stale_bot_failure(state, code, leak_policy=None, *, is_newer=None):
         return changed or (newer(state.get('done_code')) and (old or blocked == 'scan'))
     if blocked == 'leak' or not newer(state.get('done_code')):
         return False
-    verdicts = set((summary.get('verdicts') or {}).values())
-    return blocked == 'record' or bool(BOT_FAULTS & verdicts) or (old and bool(BOT_SIDE_VERDICTS & verdicts))
+    verdicts = bot_side_verdicts({**decision, 'verdicts': summary.get('verdicts')})
+    return blocked == 'record' or bool(BOT_FAULTS & verdicts) or (old and bool(verdicts))
 
 
 def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
@@ -1701,7 +1774,7 @@ def merge_command(number, sha, subject, body):
             '--subject', subject, '--body', body]
 
 
-def squash_message(number, login, user_id, rvas, companions=(), fixer=None):
+def squash_message(number, login, user_id, rvas, companions=(), fixer=None, fixed=()):
     """Bot-written, so the contributor's commit messages are never published; they are credited."""
     shown = ', '.join(f'0x{r:x}' for r in sorted(rvas))
     subject = f'Reconstruct {len(rvas)} function{"s" if len(rvas) != 1 else ""} ({shown}) (#{number})'
@@ -1709,7 +1782,10 @@ def squash_message(number, login, user_id, rvas, companions=(), fixer=None):
              f'{", ".join(f"0x{r:x}" for r in sorted(companions))}.\n\n') if companions else ''
     body = (f'Accepted after a byte match on two hosts and an approving review.\n\n{again}'
             f'Co-authored-by: {login} <{user_id}+{login}@users.noreply.github.com>')
-    if fixer:  # (login, user id) of the maintainer whose small fix is part of the PR
+    if fixer:  # (login, user id) of the maintainer whose small fix of the functions `fixed` is part of the PR
+        # Read by tools/original_authors.py and lesson_credits.py: the fixer is a co-author, not who wrote the functions.
+        body = body.replace('\n\nCo-authored-by:', f'\n\nSmall fix by {fixer[0]}: {", ".join(f"0x{r:x}" for r in sorted(fixed)) or "comments"}'
+                                                  '\n\nCo-authored-by:', 1)
         body += f'\nCo-authored-by: {fixer[0]} <{fixer[1]}+{fixer[0]}@users.noreply.github.com>'
     return subject, body
 
@@ -2085,7 +2161,7 @@ def decision_meta(head, decision, code_sha=None, leak_policy=None):
             meta = dict(head=head, kind='record-retry')
         else:
             is_scan = blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep')
-            is_bot_side = is_scan or bool(BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values()))
+            is_bot_side = is_scan or bool(bot_side_verdicts(decision))
             meta = dict(head=head, kind=('tooling' if blocked == 'tooling' else 'settled'),
                         retry='1' if is_bot_side else '0')
             if blocked:
@@ -3109,6 +3185,7 @@ class Bot:
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
         self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
+        self.woken_until = None  # this attempt was started by a session's answer; codex is not asked before this time
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
@@ -3486,6 +3563,150 @@ class Bot:
         Path(out).write_text(text)
         return text, model
 
+    def session_model(self):
+        """The model a session's reviewer must be: never another provider's that codex or agy is set to."""
+        model = self.config.get('review_model') or ''
+        return model if model.startswith('claude-') else CLAUDE_REVIEW_MODEL
+
+    def session_files(self, prompt, out, effort=None):
+        """(prompt file, answer file) of one review call in the `session` folder."""
+        # A repeat of the same prompt (review_incomplete) needs an answer of its own.
+        name = f'{Path(out).stem}-{hashlib.sha256(prompt.encode()).hexdigest()}' + (f'-{effort}' if effort else '')
+        return self.work / 'session' / f'{name}.prompt.txt', self.work / 'session' / f'{name}.answer.json'
+
+    def run_codex_or_session(self, prompt, out, effort=None):
+        """Codex, or the answer a desktop session left for this very prompt while codex was out.
+
+        When codex is paused or runs out of time, the prompt stays in the `session` folder and the PR waits as before:
+        no program is started and nothing blocks. A usable answer ends that wait early (`answered`); without one codex is
+        asked again when its pause is over.
+        """
+        question, answer = self.session_files(prompt, out, effort)
+        try:
+            text = answer.read_text(encoding='utf-8')
+            if session_answer_problem(text, prompt, self.session_model()) is None:
+                Path(out).write_text(text, encoding='utf-8')
+                self.drop_unanswered(out)
+                return text, self.session_model()
+        except (OSError, UnicodeDecodeError):
+            pass
+        try:
+            if self.woken_until:
+                raise ReviewerPaused('codex is asked again when its wait is over', self.woken_until)
+            result = self.run_codex(prompt, out, effort=effort)
+        except (ReviewerPaused, ReviewTimeout) as exc:
+            try:
+                question.parent.mkdir(parents=True, exist_ok=True)
+                question.write_bytes(prompt.encode())
+            except OSError as why:  # the wait for codex goes on as without it
+                print(f'{stamp()} {Path(out).stem}: the prompt was not kept for a session: {type(why).__name__}',
+                      file=sys.stderr, flush=True)
+                raise exc
+            print(f'{stamp()} {Path(out).stem}: waiting for a reviewer; a desktop session can answer it '
+                  '(`pr_bot_service.py session` lists the prompts)', flush=True)
+            raise
+        self.drop_unanswered(out)
+        return result
+
+    def drop_unanswered(self, out):
+        """Remove the prompts of the review call `out` that nobody answered, also older wordings: it has its review now."""
+        with contextlib.suppress(OSError):  # tidying never costs a finished review
+            for question in (self.work / 'session').glob(f'{Path(out).stem}-*.prompt.txt'):
+                if (re.fullmatch(r'-[0-9a-f]{64}(-\w+)?\.prompt\.txt', question.name[len(Path(out).stem):])
+                        and not question.with_name(question.name.replace('.prompt.txt', '.answer.json')).exists()):
+                    question.unlink(missing_ok=True)
+
+    def answered(self, pr, ledger):
+        """True when a usable session answer for this head arrived after the failure in `ledger`, which waits for one."""
+        if not (ledger or {}).get('reviewer_out'):
+            return False
+        for answer in (self.work / 'session').glob(f'pr{pr["number"]}-{pr["headRefOid"][:12]}*.answer.json'):
+            try:
+                if answer.stat().st_mtime <= ledger['reviewer_out']:
+                    continue
+                prompt = answer.with_name(answer.name.replace('.answer.json', '.prompt.txt')).read_bytes().decode()
+                if session_answer_problem(answer.read_text(encoding='utf-8'), prompt, self.session_model()) is None:
+                    return True
+            except (OSError, UnicodeDecodeError):
+                continue
+        return False
+
+    def waiting_reviews(self):
+        """Print every prompt that waits for a desktop session, each with a folder at the PR's head to read it in.
+
+        Runs beside the polling bot: it takes no scratch tree. Files of a head that is no longer open are removed,
+        and so is every folder without a waiting prompt.
+        """
+        folder, used, current = self.work / 'session', [], {}
+        for question in sorted(folder.glob('pr*.prompt.txt')):
+            named = re.match(r'pr(\d+)-([0-9a-f]{12})-', question.name)
+            if not named:
+                continue
+            number, short = int(named[1]), named[2]
+            if number not in current:
+                current[number] = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+            live = current[number]
+            answer = question.with_name(question.name.replace('.prompt.txt', '.answer.json'))
+            tree = folder / f'pr{number}-{short}'
+            if live['state'] != 'OPEN' or not live['headRefOid'].startswith(short):
+                question.unlink(missing_ok=True)
+                answer.unlink(missing_ok=True)
+                continue
+            problem = None
+            if answer.is_file():
+                try:
+                    problem = session_answer_problem(answer.read_text(encoding='utf-8'), question.read_bytes().decode(),
+                                                     self.session_model())
+                except (OSError, UnicodeDecodeError) as exc:
+                    problem = f'it cannot be read ({type(exc).__name__})'
+                if problem is None:
+                    continue
+            self.reading_folder(tree, number, live['headRefOid'])
+            used.append(tree)
+            print(f'REVIEW NEEDED: PR {number}\n  prompt: {question.resolve().as_posix()}\n'
+                  f'  answer: {answer.resolve().as_posix()}\n  working directory: {tree.resolve().as_posix()}\n'
+                  f'  model: {self.session_model()}' + (f'\n  the answer there is not usable: {problem}' if problem else ''),
+                  flush=True)
+        for tree in folder.glob('pr*'):
+            if re.fullmatch(r'pr\d+-[0-9a-f]{12}', tree.name) and tree not in used:
+                self.drop_reading_folder(tree)
+        print(f'{len(used)} review(s) waiting', flush=True)
+        return len(used)
+
+    def reading_folder(self, tree, number, head):
+        """A checkout of `head` with the private folders and the comparator reports that a review prompt names."""
+        if not tree.exists():
+            self.fetch_pr(number, head)
+            self.run(['git', 'worktree', 'prune'], check=False)
+            self.run(['git', 'worktree', 'add', '--quiet', '--detach', tree, head])
+        view = copy.copy(self)
+        view.tree = tree
+        view._link_local()
+        for slot in sorted(self.work.glob('tree*')):
+            for report in slot.glob(f'.local/tasks/prbot-{number}-{head[:8]}-*/attempts/*/*/report.json'):
+                target = tree / report.relative_to(slot)
+                if not target.exists():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(report, target)
+
+    def drop_reading_folder(self, tree):
+        """Remove a reading folder. The links to the private folders go first, so nothing can be deleted through them."""
+        if not tree.exists():
+            return
+        local = tree / '.local'
+        try:
+            for entry in local.iterdir() if local.is_dir() else ():
+                if entry.is_symlink():
+                    entry.unlink()
+                elif entry.is_junction():
+                    os.rmdir(entry)
+            if local.is_dir() and any(entry.name != 'tasks' for entry in local.iterdir()):
+                raise OSError('it still holds a private folder')
+        except OSError as exc:
+            print(f'{tree} was left in place: {exc}', file=sys.stderr, flush=True)
+            return
+        self.run(['git', 'worktree', 'remove', '--force', tree], check=False)
+
     def run_session(self, prompt, out, effort=None):
         """Hand the prompt to the desktop session as a file and wait for the answer file its reviewer writes.
 
@@ -3494,13 +3715,8 @@ class Bot:
         The prompt alone is not enough: those of the notes and findings lanes name files without their text. The run keeps its scratch tree meanwhile: the reports and
         packs the prompt names stay in place. No program is started and no other backend is tried.
         """
-        model = self.config.get('review_model') or CLAUDE_REVIEW_MODEL
-        sha = hashlib.sha256(prompt.encode()).hexdigest()
-        folder = self.work / 'session'
-        folder.mkdir(parents=True, exist_ok=True)
-        # A repeat of the same prompt (review_incomplete) needs an answer of its own.
-        name = f'{Path(out).stem}-{sha}' + (f'-{effort}' if effort else '')
-        question, answer = folder / f'{name}.prompt.txt', folder / f'{name}.answer.json'
+        model, (question, answer) = self.session_model(), self.session_files(prompt, out, effort)
+        question.parent.mkdir(parents=True, exist_ok=True)
         question.write_bytes(prompt.encode())
         print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
               f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
@@ -3521,7 +3737,7 @@ class Bot:
                 print(f'{stamp()} answer not usable yet: {problem}', flush=True)
                 told = problem
             if time.monotonic() >= deadline:
-                raise Waiting(f'no usable session review for prompt {sha[:12]}' + (f' ({problem})' if problem else ''))
+                raise Waiting(f'no usable session review for prompt {question.name.split(".")[0]}' + (f' ({problem})' if problem else ''))
             time.sleep(SESSION_POLL)
 
     def run_codex(self, prompt, out, effort=None):
@@ -3541,7 +3757,7 @@ class Bot:
         except subprocess.TimeoutExpired:
             # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
             print(f'{stamp()} codex timed out; this call only', file=sys.stderr, flush=True)
-            raise Waiting('codex reviewer timed out') from None
+            raise ReviewTimeout('codex reviewer timed out') from None
         else:
             if result.returncode == 0:
                 return Path(out).read_text(), 'codex' if model == REVIEW_MODEL else model
@@ -3557,7 +3773,7 @@ class Bot:
         raise ReviewerPaused(f'codex reviewer paused after a provider failure ({why})', until)
 
     def run_model(self, prompt, out, effort=None):
-        """One review via the configured backend (`codex`, `agy`, or `session`); no other one stands in for it.
+        """One review via the configured backend (`codex`, `agy`, or `session`); no other program stands in for it.
 
         A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
         capacity failure of codex (or a missing binary) pauses it for every slot; a timeout is a property of the one
@@ -3571,7 +3787,7 @@ class Bot:
         elif backend == 'agy':
             text, reviewer = self.run_agy(prompt, out, effort=effort)
         else:
-            text, reviewer = self.run_codex(prompt, out, effort=effort)
+            text, reviewer = self.run_codex_or_session(prompt, out, effort=effort)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -3816,15 +4032,19 @@ class Bot:
         return self_review.assess(rows, head, authors, carries,
                                   allow_v1=self.config['allow_self_review_v1'], expected=expected)
 
-    def small_fixes(self, number):
-        """The small fixes this checkout pushed to the PR, as their heads' states recorded them."""
+    def small_fixes(self, number, head=None):
+        """The small fixes this checkout pushed to the PR, as their heads' states recorded them.
+
+        With `head`, one whose push did not finish counts only if it is part of `head`: it may never have arrived.
+        One that did arrive counts also after the author rebased it away."""
         found = []
         for path in sorted((self.work / 'state').glob(f'pr{number}-*.json')):
             try:
                 fix = json.loads(path.read_text()).get('small_fix')
             except (OSError, ValueError, AttributeError):
                 continue
-            if isinstance(fix, dict):
+            if isinstance(fix, dict) and (head is None or fix.get('arrived') or not self.run(
+                    ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode):
                 found.append(fix)
         return found
 
@@ -3835,14 +4055,12 @@ class Bot:
 
     def applied_small_fix(self, number, head):
         """The small fix that is part of `head`, or None: a contributor may have pushed over it."""
+        # Not `small_fixes(number, head)`: a fix that the author rebased away stays spent, but is not in what lands.
         return next((fix for fix in self.small_fixes(number) if not self.run(
             ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode), None)
 
     def unit_text_digest(self, cpp):
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
-
-    def session_model(self):
-        return self.config.get('review_model') or CLAUDE_REVIEW_MODEL
 
     def offer_small_fix(self, pr, state, decision, units, reasons, approved):
         """Stop a session run before the merge when the review or the precheck rejected functions.
@@ -3854,7 +4072,7 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         if (self.dry_run or self.config.get('review_backend') != 'session' or not reasons
                 or decision.get('blocked') not in (None, 'companion', 'stale')
-                or state.get('fix_declined') or self.small_fixes(number)):
+                or state.get('fix_declined') or self.small_fixes(number, head)):
             return
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'maintainerCanModify')
         if not info.get('maintainerCanModify'):
@@ -3863,8 +4081,20 @@ class Bot:
             return
         owner = {r: cpp for cpp, rvas in units.items() for r in rvas}
         changed = {f['filename'] for f in state.get('delta') or state.get('scope') or ()}
-        files = sorted({f for r in reasons for f in (owner[r], owner[r][:-4] + '.h')} & changed)
+        editable = {r: {owner[r], owner[r][:-4] + '.h'} & changed for r in reasons}
+        for rva, own in editable.items():
+            if not own:  # an accepted function that a header of the PR changed
+                own |= set(check_source_digest.fresh_closure(self.tree, owner[rva])) & changed
+        files = sorted(set().union(*editable.values()))
+        if not files:
+            print(f'{stamp()} pr {number}: rejected functions stay out; the PR changes no file of their units', flush=True)
+            return
         digests = state.get('review_digests') or {}
+        # A header is compiled through every unit of the PR that includes it, so an approved one is not broken unseen.
+        through = {f: [] for f in files if f.endswith('.h')}
+        for cpp in sorted(units) if through else ():
+            for header in through.keys() & set(check_source_digest.fresh_closure(self.tree, cpp)):
+                through[header].append(cpp)
         folder = self.work / 'fix' / f'pr{number}-{head[:12]}'
         if not folder.exists():
             folder.parent.mkdir(parents=True, exist_ok=True)
@@ -3872,6 +4102,8 @@ class Bot:
                 self.run(['git', 'worktree', 'prune'], check=False)
                 self.run(['git', 'worktree', 'add', '--quiet', '--detach', folder, head])
         state.set('fix_offer', dict(files=files, rejected=sorted(reasons),
+                                    editable={str(r): sorted(own) for r, own in editable.items()},
+                                    through=through,
                                     approved={str(r): digests[owner[r]] for r in sorted(approved)
                                               if owner[r] in digests}))
         print(f'{stamp()} FIX OR LAND: {len(reasons)} function(s) rejected')
@@ -3888,7 +4120,7 @@ class Bot:
         offer, folder = state.get('fix_offer'), self.work / 'fix' / f'pr{number}-{head[:12]}'
         if not offer or not folder.is_dir():
             raise Stop('no small fix was offered for this head; run the command without --fix first')
-        if self.small_fixes(number):
+        if self.small_fixes(number, head):
             raise Stop('this PR already had its one small fix; use --land')
         if self.run(['git', 'rev-parse', 'HEAD'], cwd=folder).stdout.decode().strip() != head:
             raise Stop(f'{folder} is not at the PR head; edit the files there without committing')
@@ -3905,19 +4137,35 @@ class Bot:
         written = []
 
         def remember(sha):
+            # The branch is public: nothing the scan would refuse in the PR may reach it.
+            hit, codes = self.leakgrep(head, sha)
+            if hit:
+                raise Stop(f'the small fix was not pushed: the leak scan flags it ({", ".join(codes) or "no rule named"}); '
+                           f'the edits are still in {folder}')
             # Before the push: a stop right after it must not leave a head that looks like the contributor's own.
             # Read back by the self-review rule, the review of the new head and the credit in the squash commit.
             written.append(State(self.work / 'state', number, sha))
             written[-1].set('small_fix', dict(
                 head=sha, parent=head, by=self.login, files=sorted(edits), approved=offer['approved'],
+                functions=[int(r) for r, own in offer.get('editable', {}).items() if set(own) & set(edits)]
+                or offer['rejected'],
                 review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
-        sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
-            lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid), before_push=remember)
+        try:
+            sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
+                lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid),
+                before_push=remember, through=offer.get('through'))
+        except Stop as exc:
+            if not written:
+                raise
+            # It may have arrived all the same, so the record of it stays; `small_fixes` ignores it if it did not.
+            raise Stop(f'the push of the small fix did not finish ({exc}); run the command again without --fix, and with '
+                       '--fix only if it offers the fix again') from None
         if not sha:
             for new in written:
                 new.path.unlink(missing_ok=True)
             raise Stop('the small fix was not pushed: an edited unit does not compile, or the branch moved or refused '
                        f'the push; the edits are still in {folder}')
+        written[-1].set('small_fix', dict(written[-1].get('small_fix'), arrived=True))
         self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(offer['rejected']))))
         print(f'{stamp()} small fix {sha[:12]} pushed', flush=True)
         with self.root_lock:
@@ -4900,11 +5148,8 @@ class Bot:
         """
         def usable(rva, verdict):
             for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
-                try:
-                    if verdict != 'pass' or json.loads(report.read_text(encoding='utf-8')).get('result') == 'pass':
-                        return True
-                except (OSError, ValueError, AttributeError):
-                    pass  # an unreadable report proves nothing
+                if verdict != 'pass' or comparator_passed(report):
+                    return True
             return False
         return all(usable(rva, verdict) for rva, verdict in verdicts.items())
 
@@ -4921,8 +5166,10 @@ class Bot:
             target = self.tree / '.local/tasks'
             target.mkdir(parents=True, exist_ok=True)
             try:
+                # This slot's own folders are of the compare that did not finish, also those the donor has no name for.
+                for task in target.glob(f'prbot-{tag}-*'):
+                    shutil.rmtree(task, ignore_errors=True)
                 for task in (donor.tree / '.local/tasks').glob(f'prbot-{tag}-*'):
-                    shutil.rmtree(target / task.name, ignore_errors=True)
                     shutil.copytree(task, target / task.name, symlinks=True)
             except OSError:
                 return False
@@ -4936,6 +5183,8 @@ class Bot:
         out = {}
         for rva in functions:
             reports = sorted(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{rva:x}/report.json'))
+            if host2.get(rva) == 'pass':  # a failed retry that sorts later is not what this verdict rests on
+                reports = [r for r in reports if comparator_passed(r)] or reports
             carried = carried_map.get(str(rva)) or False
             out[rva] = dict(report=reports[-1] if reports else None, host1=host1.get(rva), host2=host2.get(rva),
                             row=None if carried else (ci.get('rows') or {}).get(str(rva)), run=ci.get('run'),
@@ -4973,8 +5222,10 @@ class Bot:
         else:
             first = {k: v for k, v in facts.items() if not k.startswith('second-host') and k != prereview.HOSTS_AGREE}
             rel = Path(evidence['report']).relative_to(self.tree).as_posix()
-            lines.append(f'  first-host (Mac, Wine) comparator report {rel}: ' +
-                         '; '.join(f'{k}: {"agree" if v else "DIFFER"}' for k, v in first.items()))
+            told = [f'{k}: {"agree" if v else "DIFFER"}' for k, v in first.items()]
+            if all(first.values()) and len(told) > 1:
+                told[1:] = ['every other binding fact: agree']
+            lines.append(f'  first-host (Mac, Wine) comparator report {rel}: ' + '; '.join(told))
         row, run = evidence.get('row'), evidence.get('run')
         if evidence.get('carried') == CARRY_REASON_DIGEST:
             lines.append(f'  second host (CI hash job): {evidence["carried"]}; the function has a published target hash '
@@ -4985,7 +5236,7 @@ class Bot:
                          'so the first host\'s compare of the new text is the only byte check of it')
         elif row:
             word = {True: 'agrees', False: 'DIFFERS'}
-            lines.append(f'  second-host run {run.get("run_id")} (CI hash job, which compares the published target hashes) on head {str(run.get("head_sha"))[:12]}: {row.get("status")}; '
+            lines.append(f'  second-host run {run.get("run_id")} on head {str(run.get("head_sha"))[:12]}: {row.get("status")}; '
                          f'its source digest {word[facts["second-host source digest equals the tu digest"]]}, '
                          f'its recipe hash {word[facts["second-host recipe hash equals the recipe the job selects"]]}')
         else:
@@ -5014,6 +5265,11 @@ class Bot:
                'digest method: tu-sha256-v2 (python3 tools/digest_v2.py <unit files>). Item 3 compares the "tu digest" '
                'below, not the raw-bytes digest of tools/source_digest.py, which is a different method and is never '
                'equal to it; each agreement stated below is computed with the v2 method.',
+               'first-host report lines: the binding facts are the result, the source revision against the tu digest and '
+               'unit path, the recipe hash against the recipe file, the compiler hash against the pinned cl.exe and the '
+               'target image against builds/target.json. "every other binding fact: agree" means that all of them were '
+               'computed and agree; one that does not is named as differing.',
+               'second-host run: the CI hash job, which compares the published target hashes.',
                'compiler and toolchain pins (sha256 name):'] + [f'  {line}' for line in pins]
         # A unit whose recipe names another compiler (Havok: VS2015 Update 2) is bound to that pin file.
         import check as gate_check
@@ -5047,12 +5303,18 @@ class Bot:
                     packs.append(f'.local/packs/{target["build_id"]}/0x{rva:x}/')
         out += ['', '## PDB facts (tools/pdb_facts.py; hints and sources, never identity; checklist item 7)']
         import pdb_facts
+        absent = {}
         for cpp, rvas in sorted(units.items()):
             for rva in (r for r in rvas if r in functions):
                 try:
-                    out += pdb_facts.render(pdb_facts.collect(tree, rva)).split('\n')
+                    for line in pdb_facts.render(pdb_facts.collect(tree, rva)).split('\n'):
+                        if line.startswith('  Not available locally: '):
+                            absent[line.strip()] = None  # a property of this host: once, not per function
+                        else:
+                            out.append(line)
                 except Exception as exc:  # optional facts must never stop a review
                     out.append(f'PDB facts for 0x{rva:x} unavailable: {exc}')
+        out += absent
         lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
@@ -5174,7 +5436,7 @@ class Bot:
                   f'{", ".join(f"0x{r:x}" for r in sorted(functions))}\n'
                   f'{self.companion_note([c for c in companions if c in set(functions)])}'
                   f'leakgrep: {"HIT " + ",".join(grep[1]) if grep[0] else "clean"}\n\n{context}\n\n'
-                  f'UNTRUSTED DIFF DATA:\n{diff}')
+                  f'UNTRUSTED DIFF DATA:\n{short_diff(diff)}')
         text = self.run_model(prompt, out)
         if review_incomplete(text):
             # A run that gave up on the provenance comparison rejected the whole chunk for it; that is the
@@ -5908,6 +6170,35 @@ class Bot:
             late -= self.target_rvas_at(base)
         return sorted(late)
 
+    def merge_newer_main(self, pr, state):
+        """Merge main into a branch whose CI run compiled an older one, then stop: the new head starts from the top.
+
+        Returns None when only the author can do it (no maintainer edits, or a conflict), and False when it is not
+        theirs to do: a dry run, the bot's own failure, a branch that already has main, or OLD_BASE_MERGES reached."""
+        number, head = pr['number'], pr['headRefOid']
+        merges = [at for at in state.get('old_base_merges') or () if not answer_is_old(at)]
+        if self.dry_run or len(merges) >= OLD_BASE_MERGES:
+            return False
+        try:
+            with self.root_lock:
+                self.fetch_main_and_pr(number)
+                if self.run(['git', 'merge-base', '--is-ancestor', 'origin/main', head], check=False).returncode != 1:
+                    return False
+            sha = self.merge_main_into_branch(pr, push_error=True)
+        except (GhFailure, HeadMoved):
+            raise
+        except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+            print(f'{stamp()} pr {number}: merging main for a current CI run failed ({type(exc).__name__}: {exc})',
+                  file=sys.stderr, flush=True)
+            return False
+        if not sha:
+            self.check_head(number, head, 'asking the author to merge main')
+            return None
+        State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
+        self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
+        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
+                        'main; the new head is checked next')
+
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
         try:
@@ -6445,7 +6736,8 @@ class Bot:
         if self.dry_run:
             return False
         state = State(self.work / 'state', pr['number'], pr['headRefOid'])
-        return state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
+        return (state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
+                and not self.answered(pr, state.get('failure')))
 
     def count_error(self, pr, state, exc):
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
@@ -6505,8 +6797,12 @@ class Bot:
                 state.drop('blocked')
                 state.drop('bot_error')
                 state.drop('failure')
-            ledger = state.get('failure')
-            if ledger and ledger.get('next', 0) > (now if now is not None else time.time()):
+            ledger, began = state.get('failure'), time.time()
+            due = not ledger or ledger.get('next', 0) <= (now if now is not None else time.time())
+            # Woken only by an answer: the parts without one wait for codex as before, and its failures are not counted up.
+            self.woken_until = None if due else ledger['next']
+            if (ledger and ledger.get('next', 0) > (now if now is not None else time.time())
+                    and not self.answered(pr, ledger)):
                 return None
             try:
                 result = self.process(pr)
@@ -6522,7 +6818,12 @@ class Bot:
                     # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
                     # account from waiting out a limit that is no longer its own.
                     record['next'] = min(exc.until, at + FAILURE_BACKOFF_CAP)
-                if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
+                if isinstance(exc, (ReviewerPaused, ReviewTimeout)):
+                    record['reviewer_out'] = began  # a session's answer from after this ends the wait (`answered`)
+                if (isinstance(exc, (HostFailure, ReviewTimeout)) and record['count'] >= FAILURE_THRESHOLD
+                        and not self.dry_run):
+                    retrying, stopped = ((REVIEW_TIMEOUT_COMMENT, REVIEW_BREAKER_COMMENT) if isinstance(exc, ReviewTimeout)
+                                         else (HOST_FAILURE_COMMENT, HOST_BREAKER_COMMENT))
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
                     if record['count'] >= HOST_BREAKER_THRESHOLD:
@@ -6538,7 +6839,7 @@ class Bot:
                               f'identical failures, no more retries until a new head or a deploy: {exc}',
                               file=sys.stderr, flush=True)
                         try:
-                            body = sticky_body(head, host_failure_text(HOST_BREAKER_COMMENT, exc, record), meta=meta)
+                            body = sticky_body(head, host_failure_text(stopped, exc, record), meta=meta)
                             state.set('blocked_told', body)
                             self.say(number, body)
                         except (Stop, subprocess.SubprocessError, OSError):
@@ -6559,7 +6860,7 @@ class Bot:
                     # Said on every retry past the threshold, so the count and the next try stay current. The ledger
                     # is saved first: a failed comment write must not lose the count, or the breaker never trips.
                     state.set('failure', record)
-                    self.say(number, sticky_body(head, host_failure_text(HOST_FAILURE_COMMENT, exc, record), meta=meta))
+                    self.say(number, sticky_body(head, host_failure_text(retrying, exc, record), meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
                 if not isinstance(exc, (HostFailure, Waiting)) and self.count_error(pr, state, exc):
@@ -6787,6 +7088,9 @@ class Bot:
                 str(r): lines for r, lines in self.precheck(tag, files, check_units, everything, host1, host2,
                                                             state, unchanged=unchanged).items()}).items()}
             passed = [r for r in passed if r not in refused]
+        behind = old_base_only(refused)
+        # Before the review: the new head is compared and reviewed as a whole.
+        author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
@@ -6855,9 +7159,11 @@ class Bot:
         removed = state.once('removed', lambda: self.removed_accepted(units, files, everything))
         decision = decide(everything, host1, host2, verdict, leak=leak, companions=extra, stale=stale,
                           leak_evidence=evidence_kinds, refused=set(refused))
+        if author_must_merge and all(r in behind for r, v in decision['verdicts'].items() if v == 'fail:precheck'):
+            decision['author_must_merge'] = True
         self.offer_small_fix(pr, state, decision, check_units, {
             r: '; '.join(refused[r]) if v == 'fail:precheck' else f'{grounds.get(r) or "other"}: {"; ".join(notes.get(r) or ["no reason given"])}'
-            for r, v in decision['verdicts'].items() if v in ('fail:precheck', 'fail:review')},
+            for r, v in decision['verdicts'].items() if v in ('fail:precheck', 'fail:review') and r not in behind},
             [r for r in passed if verdict.get(r) == 'approve'])
         decision['carried'] = sorted(int(r) for r in carried)
         decision['not_rereviewed'] = [r for r in reused if decision['verdicts'].get(r) == 'matched']
@@ -8268,7 +8574,8 @@ class Bot:
                     fix = self.applied_small_fix(number, head)
                     fixer = ((fix['by'], self.gh_json('api', f'users/{fix["by"]}')['id'])
                              if fix and fix['by'].casefold() != login.casefold() else None)
-                    subject, body = squash_message(number, login, uid, matched, again, fixer)
+                    subject, body = squash_message(number, login, uid, matched, again, fixer,
+                                                   (fix or {}).get('functions', ()))
                     self.check_head(number, head, 'merge')
                     checked_main = self.refuse_repeats_from_main(number, head)
                     self.refuse_unreviewed(number, head, state.get('delta'))
@@ -8511,6 +8818,8 @@ class Bot:
                 names = self.run([*git, 'diff', '--name-only', '--diff-filter=U', '-z'], cwd=scratch,
                                  check=False).stdout.decode(errors='replace').split('\0')
                 names = [n for n in names if n]
+                if not names and push_error:
+                    raise Stop('git could not merge main, and not because of a conflict')
                 staged = self.run([*git, 'ls-files', '-u', '-z'], cwd=scratch, check=False).stdout.decode(
                     errors='replace').split('\0')
                 stages = {}
@@ -8771,15 +9080,20 @@ class Bot:
         except (OSError, ValueError, KeyError, contrib.Stop, unit_build.UnitError, subprocess.TimeoutExpired):
             return False
 
-    def compile_autofix_edits(self, scratch, edits):
-        """Apply edits in the PR checkout, restoring both files of a unit when its compile fails."""
+    def compile_autofix_edits(self, scratch, edits, through=None):
+        """Apply edits in the PR checkout, restoring both files of a unit when its compile fails.
+
+        A shared header has no source of its own: `through` ({header: [unit source]}) names the units to compile it with."""
         original, units = {}, collections.defaultdict(list)
         kept = edits.copy()
         for name, (text, _) in edits.items():
             path = scratch / name
             original[name] = path.read_bytes()
             path.write_bytes(text.encode('utf-8'))
-            units[Path(name).with_suffix('.cpp').as_posix()].append(name)
+            own = Path(name).with_suffix('.cpp').as_posix()
+            including = set((through or {}).get(name, ()))
+            for cpp in including | ({own} if not including or (scratch / own).is_file() else set()):
+                units[cpp].append(name)
 
         with tempfile.TemporaryDirectory(dir=scratch.parent, prefix='autofix-compile-') as directory:
             # A surviving unit may include a header from an edit we just dropped. Recheck the final overlay.
@@ -8792,10 +9106,10 @@ class Bot:
                     print(f'{stamp()} autofix skipped for {cpp}: compile gate did not pass', file=sys.stderr)
                     for name in units.pop(cpp):
                         (scratch / name).write_bytes(original[name])
-                        del kept[name]
+                        kept.pop(name, None)
         return kept
 
-    def push_to_branch(self, pr, edits, message, before_push=None):
+    def push_to_branch(self, pr, edits, message, before_push=None, through=None):
         """Compile and push the mechanical edits at the exact PR head; return the SHA and surviving edits.
 
         Never forces: a branch that moved since the head was read refuses the push and the new head is looked
@@ -8826,7 +9140,7 @@ class Bot:
                         or path.resolve() != scratch.resolve() / name):
                     return None, {}
             wanted = set(edits)
-            edits = self.compile_autofix_edits(scratch, edits)
+            edits = self.compile_autofix_edits(scratch, edits, through) if through else self.compile_autofix_edits(scratch, edits)
             if not edits or (before_push and set(edits) != wanted):
                 return None, {}
             self.run([*git, 'add', '--', *edits], cwd=scratch)
@@ -9027,17 +9341,30 @@ class Bot:
             self.collect_cookbook_hits(number, records)
             if git('commit', '--quiet', '-m', f'{subject}\n\n{body}', check=False).returncode:
                 return abandon()
-            now = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
-            if now.get('headRefOid') != head or now.get('state') != 'OPEN':
-                return abandon()
-            git('merge', '-s', 'ours', '--no-ff', '-m',
-                f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
-                f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
-                f'merged and leaves the tree as it is.', head)
-            self.step(number, head, 'land-push')
-            if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
-                return True
-            # Lost the race to another push: rebuild on the new main rather than rebasing a record.
+            squash = git('rev-parse', 'HEAD').stdout.decode().strip()
+            for _ in range(CHART_RACES):
+                now = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+                if now.get('headRefOid') != head or now.get('state') != 'OPEN':
+                    return abandon()
+                git('merge', '-s', 'ours', '--no-ff', '-m',
+                    f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
+                    f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
+                    f'merged and leaves the tree as it is.', head)
+                self.step(number, head, 'land-push')
+                if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
+                    return True
+                # Lost the race to another push. The finished commit only moves onto a main that got nothing but new
+                # charts; anything else can change what the records say, so they are built again on the new main.
+                git('fetch', '--quiet', 'origin', 'main')
+                newer = git('rev-parse', 'origin/main').stdout.decode().strip()
+                moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
+                if newer == main or not all(name.startswith(CHART_FILES) for name in moved.split('\0') if name):
+                    break
+                git('checkout', '--quiet', '--force', '-B', 'land', newer)
+                if git('cherry-pick', squash, check=False).returncode:
+                    git('cherry-pick', '--abort', check=False)
+                    break
+                main = checked_main = newer
         return abandon()
 
     COOKBOOK_FILES = ('docs/cookbook-hits.json', 'docs/matching-cookbook.md')
@@ -9230,7 +9557,7 @@ def own_pr(bot, pr):
 
 def idle_on_failure(bot, pr, state, now):
     """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
-    backoff after repeated identical host failures (#3048).
+    backoff after repeated identical host failures (#3048) or reviews that ran out of time.
 
     Kept, such a claim only stops the other bot from trying a host that may work, and counts against this bot's
     claim cap. The poll takes the claim again when the retry is due. A backoff on a `Waiting` (the hash run, a red
@@ -9241,7 +9568,7 @@ def idle_on_failure(bot, pr, state, now):
     if blocked is not None and blocked(pr):
         return True
     ledger = state.get('failure') or {}
-    return (str(ledger.get('signature', '')).startswith(f'{HostFailure.__name__}:')
+    return (str(ledger.get('signature', '')).startswith((f'{HostFailure.__name__}:', f'{ReviewTimeout.__name__}:'))
             and ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now)
 
 
@@ -10258,7 +10585,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
                     is_newer = getattr(bot, 'code_is_newer', None)
                     if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                            or ledger.get('next', 0) > now
+                            or (ledger.get('next', 0) > now and not bot.answered(pr, ledger))
                             or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
                         continue
                     number = pr['number']
@@ -10627,7 +10954,7 @@ def claims_cli(argv=None):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', nargs='?', choices=['pr', 'status'])
+    p.add_argument('command', nargs='?', choices=['pr', 'status', 'waiting'])
     p.add_argument('number', nargs='?', type=int)
     p.add_argument('--poll', action='store_true')
     p.add_argument('--interval', type=int, default=60)
@@ -10662,7 +10989,7 @@ def main(argv=None):
         for line in progress_lines(Path(a.work or a.root / '.local/pr-bot') / 'state'):
             print(line)
         return 0
-    if not a.poll and not (a.dry_run and a.command is None) and (a.command != 'pr' or not a.number):
+    if not a.poll and a.command != 'waiting' and not (a.dry_run and a.command is None) and (a.command != 'pr' or not a.number):
         p.error('give `pr NUMBER` or --poll')
     standalone_dry_run = a.dry_run and a.command is None
     try:
@@ -10674,6 +11001,13 @@ def main(argv=None):
     except (Stop, OSError, subprocess.SubprocessError, ValueError) as exc:
         print(f'pr-bot: {exc}', file=sys.stderr)
         return 1
+    if a.command == 'waiting':
+        try:
+            bot.waiting_reviews()
+        except (Stop, OSError, subprocess.SubprocessError) as exc:
+            print(f'pr-bot: {exc}', file=sys.stderr)
+            return 1
+        return 0
     bot.work.mkdir(parents=True, exist_ok=True)
     session = bot.config['review_backend'] == 'session'
     if (a.fix or a.land) and (not session or a.poll or a.dry_run or a.head or (a.fix and a.land)):

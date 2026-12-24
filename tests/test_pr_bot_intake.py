@@ -317,6 +317,43 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def racing(self, name, times=1):
+        """Someone else pushes `name` to main right before each of the first `times` pushes; returns the record runs."""
+        ran, plain, left = [], self.bot.run, [times]
+
+        def run(argv, **kw):
+            if 'tools/record.py' in [str(a) for a in argv]:
+                ran.append(1)
+            if 'HEAD:main' in argv and left[0]:
+                left[0] -= 1
+                (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / name).write_text(f'{left[0]}\n')
+                git(self.root, 'add', '-A')
+                git(self.root, 'commit', '-q', '-m', 'race')
+                git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+            return plain(argv, **kw)
+        self.bot.run = run
+        return ran
+
+    def test_a_landing_that_lost_to_new_charts_keeps_its_records(self):
+        ran = self.racing('docs/summary.svg', times=3)
+        self.assertTrue(self.land())
+        self.assertEqual(len(ran), 1)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main~2'), git(self.root, 'rev-parse', 'main'))
+        self.assertEqual(git(self.origin, 'rev-parse', 'main^2'), self.head)
+        names = git(self.origin, 'show', '--name-only', '--format=', 'main^1').split()
+        self.assertEqual(sorted(names), ['reconstruction/U.cpp', 'reports/0x1000.json'])
+        self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', 'main^1'))
+
+    def test_a_landing_that_lost_to_anything_else_builds_its_records_again(self):
+        for i, name in enumerate(('reconstruction/W.cpp', 'data/other.json')):
+            with self.subTest(name=name):
+                if i:
+                    self.setUp()
+                ran = self.racing(name)
+                self.assertTrue(self.land())
+                self.assertEqual(len(ran), 2)
+
     def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
         """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
         unit = self.root / 'reconstruction/V.cpp'

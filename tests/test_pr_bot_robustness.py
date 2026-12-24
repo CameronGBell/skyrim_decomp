@@ -551,6 +551,21 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
 
+    def test_a_review_that_always_times_out_is_said_on_the_pr_and_stops(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        now = 1000.0
+        for run in range(1, pr_bot.HOST_BREAKER_THRESHOLD):
+            with self.assertRaises(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=now)
+            self.assertEqual(len(bot.comments), int(run >= pr_bot.FAILURE_THRESHOLD))
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIn('The review of this head ran out of time several times', bot.comments[0]['body'])
+        self.assertIn('Next try', bot.comments[0]['body'])
+        self.assertIsNone(bot.attempt(PR, now=now))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertNotIn('verifier host', bot.comments[0]['body'])
+        self.assertTrue(bot.bot_error_blocked(PR))
+
     def bot_whose_release_fails_with(self, exc):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
         tries = []
@@ -661,6 +676,38 @@ class AttemptTests(WorkDir):
             self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 4000.0)
         self.assertIsNone(bot.attempt(PR, now=3999.0))
         self.assertEqual((bot.runs, bot.comments), (4, []))
+
+    def test_a_session_answer_ends_the_wait_for_a_paused_reviewer_once(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertIsNone(bot.attempt(PR, now=6.0))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        answer = folder / f'{name}.answer.json'
+        answer.write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        later = time.time() + 60
+        os.utime(answer, (later, later))
+        with self.assertRaises(pr_bot.ReviewerPaused):  # tried again before 4000
+            bot.attempt(PR, now=6.0)
+        self.assertEqual(bot.woken_until, 4000.0)
+        os.utime(answer, (1, 1))  # older than that try, which did not get through with it
+        self.assertIsNone(bot.attempt(PR, now=7.0))
+        self.assertEqual(bot.runs, 2)
+
+    def test_an_answer_reopens_a_head_that_was_blocked_after_too_many_timeouts(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        for i in range(pr_bot.HOST_BREAKER_THRESHOLD):
+            with contextlib.suppress(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=1e6 * (i + 1))
+        self.assertTrue(bot.bot_error_blocked(PR))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        (folder / f'{name}.answer.json').write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        os.utime(folder / f'{name}.answer.json', (time.time() + 60,) * 2)
+        self.assertFalse(bot.bot_error_blocked(PR))
 
     def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
         bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))

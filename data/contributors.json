@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 30870,
-      "matched_bytes": 1501171
+      "verified_matches": 30972,
+      "matched_bytes": 1521477
     },
     "struggle387": {
       "handle": "struggle387",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3062,
-      "matched_bytes": 259644
+      "verified_matches": 3176,
+      "matched_bytes": 272735
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5164,
-      "matched_bytes": 725635
+      "verified_matches": 5272,
+      "matched_bytes": 745753
     }
   }
 }
