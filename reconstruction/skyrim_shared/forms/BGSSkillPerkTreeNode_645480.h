@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling game-code through the included array header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the append is the body of BSTArray::Add in the included array header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSPerk, ActorValueInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // BGSSkillPerkTreeNode, BGSSkillPerkTreeNode::children, BGSSkillPerkTreeNode::parents, index, perk, perkGridX, perkGridY, associatedSkill, horizontalPosition, verticalPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayFindAppend_645480::Append: SIBLING(fo4-private@1b765c70, author-permission)
 // AddChild, AddParent, a_child, a_parent, unk0C, unk48, unk54: GUESS(low)

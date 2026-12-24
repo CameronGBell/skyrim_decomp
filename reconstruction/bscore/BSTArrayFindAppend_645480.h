@@ -12,7 +12,7 @@
 #include <cstdint>
 
 // The growth step of an engine array: takes the array base, the allocator, the slots allocated and the item size;
-// returns the index of the new slot.
+// returns the index of the new slot, or 0xFFFFFFFF when there is no room.
 std::uint32_t AddUninitialized_ce0a20(BSTArrayBase* a_base, const BSTArrayBase::IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);
 
 // An engine array of pointers on the heap.
