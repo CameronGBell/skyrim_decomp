@@ -8,8 +8,9 @@
 #include "WerewolfEffect_5e7b80.h"
 
 // Does nothing unless the caster's handle gives an actor. Calls the actor's slot A2 and 0x66fca0. When it is the actor
-// at 0x31df300, also passes false to 0x7ae150 of the player controls and true to 0x95f730 of the menu controls. Last,
-// when the base effect exists and its associated form is a race, preloads that race's models for the actor.
+// that the global at 0x31df300 points to, also passes false to 0x7ae150 of the player controls and true to 0x95f730 of
+// the menu controls. Last, when the base effect exists and its associated form is a race, preloads that race's models
+// for the actor.
 void WerewolfEffect::Start()
 {
     const ActorHandle handle(caster);
