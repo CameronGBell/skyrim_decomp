@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the Fallout 3 sibling through the quaternion conversion; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing and its run-time type information; the Fallout 3 sibling through the quaternion conversion; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the update follows FurnitureCameraState::Update of reconstruction/skyrim/camera/FurnitureCameraState_8f66f0.cpp; the quaternion conversion adapts NiQuaternion::ToRotation of reconstruction/gamebryo/nimain/NiQuaternion_2fbdf0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8f7700 IronSightsState::Update
