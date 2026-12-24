@@ -207,6 +207,12 @@ class BatchBuild(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,'layout mismatch'):
                         batch.compile_batch(request,root,bindir,root/'layout')
 
+    def test_a_unit_whose_compiler_the_job_lacks_is_an_error_that_names_it(self):
+        unit=dict(unit='reconstruction/u.cpp',task_id='u',rva='0x1',recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json')
+        with tempfile.TemporaryDirectory() as tmp,patch.object(batch.target_hashes,'load_manifest',return_value={'functions':[]}):
+            with self.assertRaisesRegex(batch.toolsets.ToolsetMissing,'^toolset 19.00.23506 not installed$'):
+                batch.compile_batch(dict(units=[unit]),Path(tmp),Path(tmp)/'a/b/c/d/e/f/g',Path(tmp)/'objects')
+
     def test_a_switch_is_confirmed_by_its_tables_too(self):
         from pecoff import PeImage,Reloc,Section
         import target_hashes
@@ -272,6 +278,17 @@ class Config(unittest.TestCase):
             runners.for_confirm(runners.validate(raw))
         raw['attempt']='ci'
         with self.assertRaisesRegex(runners.RunnerError,'confirmation host only'):runners.validate(raw)
+
+    def test_ci_host_refuses_a_compiler_its_workflow_does_not_install_before_any_dispatch(self):
+        steps=(ROOT/'.github/workflows/ci-confirm.yml').read_text()
+        installed={toolset for toolset in client.toolsets.known(ROOT) if f"outputs.toolsets, '{toolset}')" in steps}
+        self.assertEqual(set(client.WORKFLOW_TOOLSETS),installed|{client.toolsets.DEFAULT})
+        with patch.object(client.pipeline,'load_task',return_value=dict(task_id='u',toolset='19.00.23506')),\
+                patch.object(client,'command') as command,patch.object(client,'submit') as submit:
+            with self.assertRaisesRegex(ValueError,'u: toolset 19.00.23506 not installed by the ci-confirm workflow'):
+                client.run(ROOT,['u'])
+        command.assert_not_called()
+        submit.assert_not_called()
 
     def test_ci_host_accepts_the_moved_repository_name_only_for_this_project(self):
         mac=dict(backend='local',host_id='mac-wine',machine='maintainer-mac',loader='wine',

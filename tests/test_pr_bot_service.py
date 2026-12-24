@@ -144,6 +144,14 @@ class ServiceTests(unittest.TestCase):
         self.path.write_text(self.path.read_text().replace('SR_REVIEW_BACKEND = "agy"', 'SR_REVIEW_BACKEND = "bogus"'))
         bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
         self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
+        self.path.write_text(self.path.read_text().replace('"bogus"', '"claude"'))
+        refused = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
+        self.assertTrue(any('does not review through the Claude CLI' in item for item in refused))
+
+    def test_an_installed_claude_does_not_stand_in_for_a_missing_codex(self):
+        found = service.check(self.config('linux'), 'linux', self.mock_git(),
+                              lambda exe, **kwargs: None if exe == 'codex' else exe)
+        self.assertTrue(any('reviewer CLI (codex)' in item for item in found))
 
     def test_the_bot_reads_and_writes_utf_8_on_every_system(self):
         env = self.config().env()

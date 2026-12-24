@@ -654,7 +654,7 @@ class AttemptTests(WorkDir):
         self.assertEqual((bot.runs, bot.comments), (3, []))
 
     def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
-        bot = self.bot_failing_with(pr_bot.ReviewerPaused('claude reviewer paused', 4000.0))
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
         for now in (5.0, 4001.0, 4002.0, 4003.0):  # no doubling delay however often it repeats
             with self.assertRaises(pr_bot.ReviewerPaused):
                 bot.attempt(PR, now=now)
@@ -663,7 +663,7 @@ class AttemptTests(WorkDir):
         self.assertEqual((bot.runs, bot.comments), (4, []))
 
     def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
-        bot = self.bot_failing_with(pr_bot.ReviewerPaused('claude reviewer paused', 20_000.0))
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
         with self.assertRaises(pr_bot.ReviewerPaused):
             bot.attempt(PR, now=5.0)
         self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 5.0 + pr_bot.FAILURE_BACKOFF_CAP)
