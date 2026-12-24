@@ -9,6 +9,8 @@
 
 #include <cstdint>
 
+// RULE-EXCEPTION: R1, declarations/BSTEventSink.h only declares the destructor of a sink. The exit functions compared
+// here have it expanded in place, which needs a body, so the sink comes from bscore/BSTEventSink.h.
 #include "../../bscore/BSTEventSink.h"
 
 struct TESSleepStartEvent;

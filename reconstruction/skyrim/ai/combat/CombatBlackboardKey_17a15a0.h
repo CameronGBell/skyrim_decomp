@@ -23,8 +23,8 @@ template <class First, class Second>
 struct BSTTuple;
 
 // The base of every combat blackboard key: what the blackboard needs to know about an entry of any type.
-// The CrashLogger layout puts the name in this class. It is declared in the derived key here, because this
-// class's destructor leaves the name alone and its GetName has no body.
+// The CrashLogger layout puts the name in this class. It is declared in the derived key here, because the
+// compared exit functions release the name before they call this class's destructor.
 class CombatBlackboardKeyBase
 {
 public:

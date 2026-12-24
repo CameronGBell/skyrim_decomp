@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // PlayerSleepWaitMovementControllerAdapter, PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadedSetVisitor, LoadedHandleList, g_loadedHandleList, unk00, unk38: GUESS(low)
-// handles, count, ForEach, keepGoing, i, handle: GUESS(low)
+// LoadedSetVisitor::Visit, handles, count, ForEach, keepGoing, i, handle: GUESS(low)
 #pragma once
 
 #include <cstdint>

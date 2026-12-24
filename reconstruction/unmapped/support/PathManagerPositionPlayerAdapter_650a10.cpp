@@ -7,7 +7,8 @@
 // Adapted bodies: none
 #include "PathManagerPositionPlayerAdapter_650a10.h"
 
-// Marks the player state active before the packages update, and settles and clears it after they have.
+// Sets the active flag of the player state before the packages update. After they have, passes the state to a callee
+// whose purpose is unknown and clears the flag.
 BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(const PositionPlayerEvent* incoming, BSTEventSource<PositionPlayerEvent>*)
 {
     ScopedCtx_147420 scope(0x4BU);
