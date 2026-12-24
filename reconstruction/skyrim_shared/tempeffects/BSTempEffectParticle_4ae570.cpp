@@ -9,6 +9,7 @@
 // CI hash: 0x4ae570 ??0BSTempEffectParticle@@QEAA@XZ
 // CI hash: 0x4ae660 ??0BSTempEffectParticle@@QEAA@PEAVTESObjectCELL@@MPEBDPEAVNiAVObject@@@Z
 // Adapted bodies: none known. The origin check reports NiPointer::NiPointer as similar to the files on the Sibling source lines; they were not opened while drafting.
+// a_cell, a_lifetime, a_modelName, a_spawnNode: GUESS(low); parameter names
 #include "BSTempEffectParticle_4ae570.h"
 
 // Sets up an empty particle effect.
