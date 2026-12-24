@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; sibling declarations through another repo unit; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_rotation: GUESS(low); parameter names
 // TESCameraState, ThirdPersonState, PlayerInputHandler, GetRotation, UpdateRotation, Unk_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuaternion: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in reconstruction/gamebryo/nimain/NiQuaternion_2fbdf0.h
 // NiMatrix3, NiPoint3: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); declared in the same header

@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_rhs, a_object, a_data, a_key: GUESS(low); parameter names
 // MovementControllerNPC, unk198, unk1A8, BSTSmartPointer, BSTSmartPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Obj798c30Data, Obj798c30Receiver, MovementKey: STANDIN GUESS(low)
 // MovementControllerNPC::Function798c30, FunctionSlot01, FunctionSlot02, FunctionSlot03, FunctionSlot00, ptr, refCount, Release, unk008, unk19C, data, g_movementKey3350a40, g_unk31e0b30: GUESS(low)

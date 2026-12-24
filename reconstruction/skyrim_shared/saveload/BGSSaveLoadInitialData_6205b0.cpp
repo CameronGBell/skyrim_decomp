@@ -5,6 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // CI hash: 0x6205b0 ?GetInitialDataType@BGSSaveLoadInitialData@@SA?AW4InitialDataType@1@III@Z
+// a_flags, a_bit: GUESS(low); parameter names
 #include "BGSSaveLoadInitialData_6205b0.h"
 
 // True when the given bit of the flag word is set.

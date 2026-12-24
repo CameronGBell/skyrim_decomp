@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; fo4-private@1b765c70 names through reconstruction/skyrim_shared/pathfinding/PathBuilderFlight_5019e0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_other, a_location, a_radius, a_height, a_out: GUESS(low); parameter names
 // PathBuilderFlight, PathBuilderFlight::GetMaximumHeightAtLocation, PathingRequestFly, NiPoint3, arRequest, arLocation, afRadius, arHeight: SIBLING(fo4-private@1b765c70, author-permission); declarations follow the unit of the caller
 // CountedPtr501900, HeightQuery501900, HeightSource501900, SourceSlot501900, FlyRequestData501900, data, source, pointer, refCount: GUESS(low)
 // AddRef, DeleteThis, Unk00, Unk01, Unk02, Unk03, Unk04, GetQuery, GetSource, QueryHeight, Release, unk00: GUESS(low)

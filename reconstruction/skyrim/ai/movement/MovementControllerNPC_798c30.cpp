@@ -7,7 +7,7 @@
 #include "MovementControllerNPC_798c30.h"
 
 // Hands the pending movement data to its receiver, when there is one, and drops it either way. While the
-// global is set, this waits until both counters are above zero.
+// global is set, it does nothing unless both counters are above zero.
 void MovementControllerNPC::Function798c30()
 {
     if (data && (!g_unk31e0b30 || (unk1A8 > 0 && unk198 > 0))) {

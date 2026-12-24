@@ -1,6 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the if-block follows reconstruction/skyrim/ai/BGSAIWorldLocationPointRadius.cpp.
 // SPDX-License-Identifier: CC0-1.0
+// a_pos, a_cell, a_space, a_radius: GUESS(low); parameter names
 // BGSAIWorldLocationPointRadius: EXE_RTTI
 // Clone, PointLocationVec3, x, y, z, PointLocationCell, unknown00, unknown41, cellFlags, worldSpace, kInteriorCellFlag, kPointRadiusMemoryContext: GUESS(low)
 // PointRadiusAllocator, Allocate, g_pointRadiusAllocator, g_minPointRadius: GUESS(low)

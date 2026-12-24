@@ -4,6 +4,7 @@
 // 0x2a4540 ImageSpaceModifierInstanceForm::PrintInfo
 // CI hash: 0x2a4540 ?PrintInfo@ImageSpaceModifierInstanceForm@@UEAAXPEAD@Z
 // Adapted bodies: none
+// a_dstBuf: GUESS(low); parameter names
 #include "ImageSpaceModifierInstanceForm_2a4540.h"
 
 // Writes one line naming the modifier, or both modifiers when a second one is set.

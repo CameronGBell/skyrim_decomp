@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_skill: GUESS(low); parameter names
 // PlayerSkills, PlayerSkills::Data, SkillData, xp, levelThreshold, skills, legendaryLevels, level, data, kOneHanded: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // PlayerSkills::GetSkillData, FindSkill, kSkillCount, a_actorValue, a_level, a_xp, a_levelThreshold, a_legendaryLevel: GUESS(low)
 #pragma once

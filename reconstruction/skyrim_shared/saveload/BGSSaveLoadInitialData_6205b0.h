@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing; through TESObjectREFR_2df5b0.h and TESDataHandler_1c3680.h, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_formID, a_formType, a_changeFlags: GUESS(low); parameter names
 // kCellDetachTimeBit, kCellExteriorCharBit, kCellExteriorShortBit, kRefMoved, kRefHavokMoved, kRefCellChanged, kRefPromoted, kCellFormType: GUESS(low); local names for the change flags and the form type that the community header declares for cells and references
 // IsFlagBitSet6205b0, BGSSaveLoadInitialData, BGSSaveLoadInitialData::GetInitialDataType, InitialDataType, kNone, kExteriorCellChar, kExteriorCellShort, kInteriorCell, kRefMovedData, kRefCreated, kRefCellChangedData, g_dataHandler219ded8: GUESS(low)
 #pragma once

@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing and its run-time type information; through BSTArray_3aa130.h, sibling game-code names and body).
 // Code origin: original declarations from the pinned image listing; the append body is the shared one in BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low); parameter names
 // BSTArray: EXE_RTTI
 // BSScrapArrayAllocator: EXE_RTTI STANDIN
 // BSTArray::Add, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); as labelled in BSTArray_3aa130.h, where the Add body stands

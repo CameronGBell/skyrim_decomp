@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the loaded-data layout follows reconstruction/skyrim_shared/world/TESObjectLAND_2ad0e0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_area, a_position: GUESS(low); parameter names
 // TESObjectLAND: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectLAND::parentCell, TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2b24d0, GetCellX, GetCellY, LandLoadedData, cellX, cellY, unk00, unk38: GUESS(low)

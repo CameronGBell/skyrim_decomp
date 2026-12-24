@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototype from reconstruction/unmapped/support/RagdollFurnitureListener_403a50.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_index, a_size: GUESS(low); parameter names
 // RagdollBody, RagdollListenerArray, RagdollListenerBase08, RagdollBodyListeners, GetBodyListeners, first, second, entries00, count08, capacity0A, kDontDeallocate, unk00, extended2B8: GUESS(low)
 // hkMemoryRouter, hkMemoryAllocator, Slot00, allocator58, g_hkMemoryRouterTlsSlot: GUESS(low) STANDIN
 // TlsGetValue: OBSERVED; Windows function the image imports
