@@ -16,8 +16,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1632,
-      "matched_bytes": 184669
+      "verified_matches": 1630,
+      "matched_bytes": 184323
     },
     "ariizona": {
       "handle": "ariizona",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 651,
-      "matched_bytes": 71490
+      "verified_matches": 679,
+      "matched_bytes": 73119
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -277,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 181,
-      "matched_bytes": 15493
+      "verified_matches": 180,
+      "matched_bytes": 15400
     },
     "staff-member": {
       "handle": "staff-member",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4840,
-      "matched_bytes": 669899
+      "verified_matches": 4955,
+      "matched_bytes": 689363
     }
   }
 }
