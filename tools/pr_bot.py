@@ -2168,9 +2168,12 @@ def finish_sticky(head, state, decision, comment=None, leak_codes=(), *, code_sh
     if dropped:
         text = dropped_claims_text(dropped) if text == 'Nothing to report.' else f'{text}\n{dropped_claims_text(dropped)}'
         create = True
-    if notice := state.get('self_review_notice'):
+    notice = state.get('self_review_notice')
+    create = create or bool(notice)
+    if reviewer := state.get('reviewer'):  # the comment carries the operator's name, so it says whose model is whose
+        notice = ' '.join(filter(None, (f'This bot reviewed the PR with `{reviewer_model_id(reviewer)}`.', notice)))
+    if notice:
         text = f'{text}\n\n{notice}'
-        create = True
     meta = decision_meta(head, fixed, code_sha, leak_policy) if code_sha is not None else None
     return sticky_body(head, text, state.get('batch'), meta=meta), create
 
@@ -3696,7 +3699,7 @@ class Bot:
         verdict, review, gaps = self.self_review_assess(pr, rows)
         notice = None
         if review and review.model:
-            notice = f'Author self-review model: `{review.model}`.'
+            notice = f"The author's self-review used `{review.model}`."
         elif review:
             notice = ('The intake gate used a v1 author self-review. Use v2 next time to disclose the model '
                       'and checks.')
