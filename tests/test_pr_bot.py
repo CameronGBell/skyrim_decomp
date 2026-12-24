@@ -549,6 +549,15 @@ class OriginFindingTests(unittest.TestCase):
                        '// Sibling source: momusdigital/fnv_decomp@deadbeef src/Game/Thing.cpp'):
             self.assertEqual(pr_bot.origin_findings([origin_hit()], {UNIT: header})[0], [(UNIT, 'invalid-label')])
 
+    def test_a_library_copy_outside_cc0_is_a_note_without_the_line_the_lint_refuses(self):
+        named, line = '// Resemblance: as check_origin accepts it', '// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3'
+        hit = origin_hit('momusdigital/f4_decomp', 'src/vs2010/a.c')
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: named}), ([], [UNIT]))
+        self.assertEqual(pr_bot.origin_findings([dict(hit, declared=False)], {UNIT: named})[0], [(UNIT, 'unlabelled')])
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: line})[0], [(UNIT, 'invalid-label')])
+        other = origin_hit('momusdigital/f4_decomp', 'src/f4global/a.cpp')  # any other folder still needs its line
+        self.assertEqual(pr_bot.origin_findings([other], {UNIT: named})[0], [(UNIT, 'invalid-label')])
+
     def test_a_declared_mit_community_body_is_a_note(self):
         hit = dict(origin_hit('CharmedBaryon/CommonLibSSE-NG', 'src/Thing.cpp'), licence='MIT')
         self.assertEqual(pr_bot.origin_findings([hit], {UNIT: '// Adapted bodies: Thing::Run'}), ([], [UNIT]))

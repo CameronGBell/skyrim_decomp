@@ -204,7 +204,12 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   <repo>@<pin> <path>:<line> (<licence>); that file was not opened while drafting and nothing was
   adapted from it.` A sibling resemblance also needs its `// Sibling source: <repo>@<pin>
   <path>:<line> resembles <Class::method> (not opened while drafting; nothing was adapted from it;
-  <licence>)` line. The tool then prints `declares it not opened`. `trivial`
+  <licence>)` line. The tool then prints `declares it not opened`.
+  Library code that a sibling's CC0 licence does not cover (`src/third_party/`, `src/vs2008/` and `src/vs2010/` of
+  `momusdigital/f4_decomp`) never gets that line: adapt the body from the library's own source, give the function the
+  library's `COMMUNITY` label, and name the resemblance in one sentence as `// Resemblance: the origin check reports <function>
+  (<path>:<line>) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence;
+  that file was not opened while drafting and nothing was adapted from it.` `trivial`
   lines (an empty body or one `return` of a constant, a member, `this` or a comparison of those) need nothing per body. It cannot see a body renamed or moved to another class,
   so declare those yourself.
 - Before you draft, read `docs/matching-cookbook.md` once. A flag bit the target tests as a load,

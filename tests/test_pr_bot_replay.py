@@ -1987,6 +1987,9 @@ class StaleRejectionTests(Replay):
         self.assertEqual(self.w.compiled, [])
 
         new = self.w.bot(code_sha='b' * 40, max_functions=2)
+        self.w.poll(new)
+        self.assertFalse(self.merged(7))  # answered a moment ago: an update alone does not claim it again
+        self.w.state(new, 7).set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
         log = self.w.poll(new)
         self.assertTrue(self.merged(7), log)
         self.assertIsNone(self.w.state(new, 7).get('rejected'))
@@ -2042,6 +2045,13 @@ class StaleBotFailureTests(Replay):
         state.set('summary', dict(blocked=None, verdicts={'0x1000': 'fail:host2'}))
         self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40))
         self.assertFalse(pr_bot.settled(state, None, 'a' * 40))
+        for verdict, again in (('fail:host1', False), ('fail:host2', False), ('fail:precheck', False),
+                               ('fail:record', True), ('fail:missing', True)):  # an answer waits, a bot fault does not
+            state.set('summary', dict(blocked=None, verdicts={'0x1000': verdict}))
+            state.set('answered_at', time.time())
+            self.assertEqual(pr_bot.stale_bot_failure(state, 'a' * 40), again, verdict)
+            state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+            self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40), verdict)
         self.assertTrue(pr_bot.settled(state, None, None))
 
     def test_a_review_rejection_or_a_merged_head_is_never_stale(self):
