@@ -18,7 +18,11 @@ SECTIONS = frozenset((
     '.pdata', '.xdata', '.xdata$x',                             # unwind data, throw information
     '.tls', '.tls$', '.CRT$XCU', '.CRT$XDU',                    # thread-local data, lists of initialisers
     '.drectve', '.debug$S', '.chks64'))
-SETTING = re.compile(r'/(?:DEFAULTLIB:"(?:MSVCRT|OLDNAMES|MSVCPRT|UUID)(?:\.LIB)?"|FAILIFMISMATCH:"\w+=[\w.]+"|INCLUDE:\S+)', re.I)
+# cl writes this one by itself where a vectorized loop tests the processor: `/O2` and, with no include,
+# `void f(int* a, const int* b, int n) { for (int i = 0; i < n; ++i) a[i] *= b[i]; }`. Only this exact word.
+ISA_AVAILABLE = '/alternatename:__isa_available=__isa_available_default'
+SETTING = re.compile(r'/(?:DEFAULTLIB:"(?:MSVCRT|OLDNAMES|MSVCPRT|UUID)(?:\.LIB)?"|FAILIFMISMATCH:"\w+=[\w.]+"|INCLUDE:\S+)'
+                     rf'|(?-i:{re.escape(ISA_AVAILABLE)})', re.I)
 
 
 def object_problem(blob):

@@ -516,7 +516,7 @@ def candidate(blob, symbol, target):
     sym, section = found
     if len(section.data) != target['size']:
         return 'mismatch'
-    got = hashes.section_hash(hashes.resolve_self_branches(obj, sym, section))
+    got = hashes.section_hash(hashes.resolve_self_references(obj, sym, section, target.get('rva', 0)))
     if got['layout_sha256'] != target['layout_sha256']:
         return 'no-target'
     return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'

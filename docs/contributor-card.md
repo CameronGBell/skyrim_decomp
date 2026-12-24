@@ -230,6 +230,11 @@ destructors and their adjustor thunks, and overrides named for their base class.
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
 
+A stand-in name that ends in `_<rva>` (`Helper_1a2b30`) should give the RVA of the helper itself in the
+pinned build, not of its caller and not an address from another build. `bind` does not read the name, so
+`compare` and `preflight` print a `name advisory` line when the ending is another known function than the
+bound one. It changes no verdict; check which function the source means.
+
 ## Static initialisers and teardowns
 
 `./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)

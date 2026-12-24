@@ -74,6 +74,7 @@ import tempfile
 import threading
 import time
 import traceback
+import zoneinfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bounded_run  # noqa: E402
@@ -150,11 +151,12 @@ AGY_SETTINGS = json.dumps({
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = 40
 REVIEW_CHUNK_WORKERS = 6
-CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure or timeout
+FNV_INDEX = '.local/analysis/fnv_index.jsonl'
+CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
 CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
-                             r'\bauth\b|authentication|token expired|not authenticated|hit your limit', re.I)
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:[\w-]+ )?limit', re.I)
 # The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
 SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
@@ -166,6 +168,45 @@ def claude_failure(result, failure):
         return failure
     tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
     return tail[-1][:200] if tail else result.returncode
+
+
+# "You've hit your 5-hour limit · resets 3:40am (America/New_York)"; a weekly limit also names the date.
+LIMIT_RESET = re.compile(r'hit your [^\n]{0,40}?limit\b[^\n]{0,20}?\bresets (?:at )?'
+                         r'(?:(?P<month>[a-z]{3}) (?P<day>\d{1,2})(?:,| at) )?'
+                         r'(?P<hour>\d{1,2})(?::(?P<minute>\d\d))?(?P<half>am|pm)(?: \((?P<zone>[\w/+-]+)\))?', re.I)
+MONTHS = ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec')
+LIMIT_SLACK = 60  # seconds after the stated reset before Claude is asked again
+LIMIT_JUST_PASSED = 600  # a stated time this recently gone is the reset just passed, not tomorrow's
+LIMIT_PAUSE_CAP = 6 * 3600  # a weekly limit is probed this often: the operator may have changed the account
+
+
+def claude_pause(said, now):
+    """Seconds to skip Claude after it said `said` at `now`: until the reset time it gives, else CODEX_PAUSE."""
+    match = LIMIT_RESET.search(said)
+    if not match:
+        return CODEX_PAUSE
+    try:
+        zone = zoneinfo.ZoneInfo(match['zone']) if match['zone'] else None
+    except (zoneinfo.ZoneInfoNotFoundError, ValueError, OSError):
+        zone = None  # Windows Python has no zone data; the CLI names this machine's own zone, so local time is right
+    try:
+        hour = int(match['hour'])
+        if not 1 <= hour <= 12:
+            return CODEX_PAUSE
+        # Naive local time without a zone: timestamp() then applies the machine's own rules, daylight saving included.
+        today = datetime.datetime.fromtimestamp(now, zone)
+        reset = today.replace(hour=hour % 12 + (12 if match['half'].lower() == 'pm' else 0),
+                              minute=int(match['minute'] or 0), second=0, microsecond=0)
+        if match['month']:
+            reset = reset.replace(month=MONTHS.index(match['month'].lower()) + 1, day=int(match['day']))
+            near = [reset.replace(year=reset.year + n) for n in (-1, 0, 1)]
+        else:
+            near = [reset + datetime.timedelta(days=n) for n in (-1, 0, 1)]
+        # The first of them that is not long gone: read just after midnight, 11:59pm is yesterday's.
+        wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
+    except (ValueError, OverflowError, OSError):
+        return CODEX_PAUSE  # not a date or time
+    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > 0 else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -472,6 +513,14 @@ class Waiting(Stop):
     """An external job has not finished yet. A long queue is not a fault, so the error breaker never counts it."""
 
 
+class ReviewerPaused(Waiting):
+    """The reviewer is skipped for every PR until `until`, so no head is worth another try before then."""
+
+    def __init__(self, text, until):
+        super().__init__(text)
+        self.until = until
+
+
 class SelfReviewHold(Exception):
     """The author needs to post a ready self-review before review can start."""
 
@@ -627,10 +676,9 @@ def fill_missing_sizes(task_json, sizes):
 
 
 def binding_image_bytes(tree):
-    """The target image the attempt binds against (`.local/verifier/config.json` "image"), or None."""
-    path = Path(tree) / '.local/verifier/config.json'
+    """The target image the attempt binds against (static_helper_task.binding_config), or None."""
     try:
-        image = json.loads(path.read_text()).get('image') if path.is_file() else None
+        image = static_helper_task.binding_config(tree, Path(tree) / '.local/tasks/any').get('image')
         return Path(image).read_bytes() if image and Path(image).is_file() else None
     except (OSError, ValueError):
         return None
@@ -3367,8 +3415,8 @@ class Bot:
 
     def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
         if self.clock() < self.claude_paused_until[0]:
-            raise Waiting('claude reviewer paused after a provider failure')
-        text = None
+            raise ReviewerPaused('claude reviewer paused after a provider failure', self.claude_paused_until[0])
+        text, pause = None, CODEX_PAUSE
         try:
             # Without the operator's connected MCP tools and skills: the reviewer may not use them, and their
             # descriptions alone can be over 100,000 tokens in every request.
@@ -3391,13 +3439,15 @@ class Bot:
                 combined = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
                 if ACCOUNT_FAILURE.search(combined):
                     why = 'account or capacity error'
+                    pause = claude_pause(str(claude_failure(result, failure)), self.clock())
                 else:
                     raise Stop(f'claude failed ({claude_failure(result, failure)})')
         if text is None:
-            self.claude_paused_until[0] = self.clock() + CODEX_PAUSE
-            print(f'{stamp()} claude unavailable ({why}); claude skipped for {CODEX_PAUSE // 60} min',
+            # Calls of one PR fail together; a busy server's short pause never cuts a known reset time short.
+            until = self.claude_paused_until[0] = max(self.claude_paused_until[0], self.clock() + pause)
+            print(f'{stamp()} claude unavailable ({why}); claude skipped for {round((until - self.clock()) / 60)} min',
                   file=sys.stderr, flush=True)
-            raise Waiting(f'claude reviewer paused after a provider failure ({why})')
+            raise ReviewerPaused(f'claude reviewer paused after a provider failure ({why})', until)
         return text, model
 
     def run_agy(self, prompt, out, effort=None):
@@ -3473,7 +3523,13 @@ class Bot:
                     skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
                     print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
             if text is None:
-                text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
+                try:
+                    text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
+                except ReviewerPaused as exc:
+                    # Codex is the first choice here, so the PR waits for whichever of the two is back first.
+                    if self.clock() >= self.codex_paused_until[0]:
+                        raise Waiting(str(exc)) from None
+                    raise ReviewerPaused(str(exc), min(exc.until, self.codex_paused_until[0])) from None
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -4811,22 +4867,37 @@ class Bot:
         lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
+        index = self.fnv_index_readable()
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
-                'For the provenance comparison read .local/analysis/fnv_index.jsonl and the pinned FNV source '
-                'files it identifies. ' + exposure_notice(self.config.get('review_backend')),
+                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. '
+                 if index else
+                 f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
+                 'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
+                 'undeclared reuse or a false origin or licence statement is a blocking ground. Record the gap once, as '
+                 'the note "FNV index not available on this host" on the first function only. ') + exposure_notice(self.config.get('review_backend')),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
                 'them as context for how these functions use them, as the runbook does for the rest of a unit. The second-host run '
                 'required by item 3 is the CI hash job listed per function; a function listed as passing on both '
-                'hosts has both. The unit files are in the working directory at the paths above. Provenance (item 2): a clean '
-                'body origin report plus your own spot check of the FNV index is enough when the unit claims no '
-                'adaptation; "unverified" alone is not a ground to reject.']
+                'hosts has both. The unit files are in the working directory at the paths above. Provenance (item 2): '
+                + ('a clean body origin report plus your own spot check of the FNV index is enough when the unit claims '
+                   'no adaptation; "unverified" alone is not a ground to reject.' if index else
+                   'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
+
+    def fnv_index_readable(self):
+        """Whether the reviewer can open the FNV index. The Claude CLI refuses a file outside its working directory,
+        also behind a link inside it, and each reviewer that was sent there anyway spent turns on the refusals."""
+        path = self.tree / FNV_INDEX
+        if not path.is_file():
+            return False
+        return (review_backend_name(self.config.get('review_backend')) != 'claude'
+                or path.resolve().is_relative_to(self.tree.resolve()))
 
     def body_origin(self, files, old_flags=()):
         """Lines for the runbook's provenance item, which starts from the list of bodies like a community one.
@@ -5357,7 +5428,7 @@ class Bot:
                         image.append(binding_image_bytes(self.tree))
                     try:
                         listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
-                        why_not = None if image[0] else 'no binding image in .local/verifier/config.json'
+                        why_not = None if image[0] else 'no binding image: neither .local/verifier/config.json nor a local runner names one'
                     except Exception as exc:  # the attempt still runs; bind then names what it left unbound
                         listed, why_not = [], f'{type(exc).__name__}: {exc}'
                     if why_not:
@@ -6231,6 +6302,11 @@ class Bot:
                 previous = state.get('failure')
                 at = now if now is not None else time.time()
                 record = failure_record(previous, failure_signature(exc), at)
+                if isinstance(exc, ReviewerPaused):
+                    # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
+                    # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
+                    # account from waiting out a limit that is no longer its own.
+                    record['next'] = min(exc.until, at + FAILURE_BACKOFF_CAP)
                 if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
