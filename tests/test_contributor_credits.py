@@ -95,6 +95,49 @@ class Credits(unittest.TestCase):
                 json.dumps({'next_candidate_count': 7, 'claim_function_count': 3}))
             self.assertEqual(board.window_counts(tmp), (7, 3))
 
+    def test_the_leaderboard_ranks_people_by_bytes_and_leaves_out_models_and_tools(self):
+        functions = []
+        for i, (size, record) in enumerate(((10, dict(submitter='many')), (10, dict(submitter='many')),
+                                            (5000, dict(submitter='large')), (9000, dict(drafter_model='gpt-6.1-sol')),
+                                            (9000, dict(origin=dict(family='synthetic'))))):
+            (self.root / f'reports/{i}.json').write_text(json.dumps(record))
+            functions.append(dict(id=f'f{i}', build_id='b', rva=4096 + i, size=size, status='matched',
+                                  report=f'reports/{i}.json'))
+        rows = board.standings(self.root, dict(functions=functions))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual([r['contributor'] for r in board.people(rows)], ['@large', '@many'])
+        self.assertEqual([r['bands'] for r in board.people(rows)],
+                         [[[0, 0]] * 4 + [[1, 5000]], [[2, 20]] + [[0, 0]] * 4])
+        page, text = board.html(rows), board.markdown(rows)
+        for shown in (page, text):
+            self.assertLess(shown.index('large'), shown.index('many'))
+            for hidden in ('project agents', 'gpt-6.1-sol', 'Scripts and tools'):
+                self.assertNotIn(hidden, shown)
+        self.assertIn('aria-sort="descending"><button type="button" data-sort="bytes">', page)
+        self.assertIn('href="https://github.com/large"', page)
+        self.assertIn('data-bands="2:20,0:0,0:0,0:0,0:0"', page)
+        self.assertIn('Contributors listed</span> <b>2</b>', page)
+        self.assertEqual([board.band(n) for n in (1, 255, 256, 511, 512, 1023, 1024, 4095, 4096)],
+                         [0, 0, 1, 1, 2, 2, 3, 3, 4])
+
+    def test_the_readme_picture_shows_everyone_and_loads_nothing(self):
+        import xml.etree.ElementTree as ET
+        rows = [dict(contributor=f'@user{i}', functions=i, bytes=1000 - i, bands=[], tier=board.tier(i)) for i in range(1, 13)]
+        rows.insert(0, dict(contributor='project agents (gpt-6.1-sol)', functions=9, bytes=9999, bands=[], tier='Contributor'))
+        svg = board.picture(rows)
+        words = [''.join(node.itertext()) for node in ET.fromstring(svg).iter('{http://www.w3.org/2000/svg}text')]
+        self.assertIn('user1', words)
+        self.assertIn('user1010+', words)
+        self.assertIn('user1210+', words)
+        self.assertLess(words.index('user1'), words.index('user1210+'))
+        self.assertNotIn('project agents', svg)
+        self.assertEqual(svg.count('@font-face'), 1)
+        self.assertEqual(svg.count('http'), 1)  # the SVG namespace only
+        for forbidden in ('<script', '<image', '@import'):
+            self.assertNotIn(forbidden, svg)
+        self.assertIn('No accepted contributions yet', board.picture([]))
+        ET.fromstring(board.picture([]))
+
     def events(self):
         return dict(schema=1, contributors=dict(alice=dict(false_claims=[
             dict(pr=n, head='a' * 40, rvas=['0x1000'], check_run=n) for n in range(1, 4)], cleared_strikes=0)))
@@ -201,8 +244,6 @@ class SiteCreditRendering(unittest.TestCase):
                   patch.object(site.subprocess, 'check_output', side_effect=[b'synthetic-revision', b'']),
                   patch.object(site.build_model_trend, 'GitBlobs'),
                   patch.object(site.build_model_trend, 'history', return_value=([], [])),
-                  patch.object(site.build_model_trend, 'render', return_value='<svg/>'),
-                  patch.object(site.build_model_trend, 'render_cumulative', return_value='<svg/>'),
                   patch.object(site, 'render', return_value='<main>synthetic report</main>'),
                   patch.object(site, 'render_join', return_value='<main>synthetic guide</main>'),
                   patch('builtins.print')):

@@ -243,6 +243,76 @@
       });
     });
 
+    /* Leaderboard: a column heading sorts by that column, and again the other way round. The rank is
+       the place by the number last sorted on, so it holds while the names are in alphabetical order. */
+    $$('.ranking').forEach(function (table) {
+      var body = table.tBodies[0];
+      var rows = $$('tr[data-name]', body);
+      var heads = $$('[data-sort]', table);
+      var labels = table.getAttribute('data-labels').split('|');
+      var value = function (row, key) {
+        var text = row.getAttribute('data-' + key);
+        return key === 'name' ? text : Number(text);
+      };
+      var compare = function (key) {
+        return function (a, b) {
+          var x = value(a, key), y = value(b, key);
+          return x < y ? -1 : x > y ? 1 : 0;
+        };
+      };
+      var close = function (row) {
+        var next = row.nextElementSibling;
+        if (next && next.className === 'sizes') body.removeChild(next);
+        $('.more', row).setAttribute('aria-expanded', 'false');
+      };
+      heads.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var key = button.getAttribute('data-sort'), cell = button.parentNode;
+          var was = cell.getAttribute('aria-sort');
+          var order = was === 'descending' ? 'ascending' : was === 'ascending' ? 'descending' : key === 'name' ? 'ascending' : 'descending';
+          heads.forEach(function (b) { b.parentNode.setAttribute('aria-sort', b === button ? order : 'none'); });
+          rows.forEach(close);
+          rows.sort(compare(key));
+          if (order === 'descending') rows.reverse();
+          rows.forEach(function (row, i) {
+            if (key !== 'name') row.cells[0].textContent = order === 'descending' ? i + 1 : rows.length - i;
+            body.appendChild(row);
+          });
+        });
+      });
+      rows.forEach(function (row) {
+        $('.more', row).addEventListener('click', function () {
+          if (this.getAttribute('aria-expanded') === 'true') { close(row); return; }
+          this.setAttribute('aria-expanded', 'true');
+          var total = value(row, 'bytes'), detail = document.createElement('tr'), cell = document.createElement('td');
+          var list = document.createElement('ul');
+          detail.className = 'sizes';
+          cell.colSpan = 4;
+          list.className = 'meters';
+          row.getAttribute('data-bands').split(',').forEach(function (pair, i) {
+            var part = pair.split(':').map(Number), share = total ? part[1] / total : 0;
+            var item = document.createElement('li');
+            [['what', labels[i]], ['much', part[0].toLocaleString('en-US') + (part[0] === 1 ? ' function · ' : ' functions · ') +
+              part[1].toLocaleString('en-US') + ' bytes · ' + (share * 100).toFixed(1) + '%'], ['bar level', '']].forEach(function (piece) {
+              var span = document.createElement('span');
+              span.className = piece[0];
+              span.textContent = piece[1];
+              if (!piece[1]) {
+                span.setAttribute('aria-hidden', 'true');
+                span.style.setProperty('--v', share);
+                span.appendChild(document.createElement('i'));
+              }
+              item.appendChild(span);
+            });
+            list.appendChild(item);
+          });
+          cell.appendChild(list);
+          detail.appendChild(cell);
+          body.insertBefore(detail, row.nextSibling);
+        });
+      });
+    });
+
     /* Charts: pointing at a plate, or walking it with the arrow keys, reads out one day. */
     $$('.plot').forEach(function (plot) {
       var marks = $$('[data-read]', plot);

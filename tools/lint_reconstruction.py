@@ -11,17 +11,18 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 - banned constructs, checked on the spliced logical lines of tools/source_digest.py (backslash-
   newline joined first) and on all text alike, comments and literals included: there is no
   lexer to mislead, so a word in prose is refused too (over-refusal is the accepted direction).
-  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, token
-  pasting `##`, a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
+  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, `__identifier`, token
+  pasting `##` or by a macro of the standard headers (`PASTE_MACRO`), a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
   keyword, `__emit` or a code-generation-only `__declspec` argument, `__declspec(...)` with
   `naked`, `code_seg`, `allocate` or `safebuffers` anywhere in its argument list, digit
   separators (`1'000`, refused so that no literal can hide from the byte-list rule), string
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
-  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
-  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  character names (`\\u`, `\\U`) anywhere. `allocate` is accepted as an allocator's member
+  `T* allocate(std::size_t ...)`, because the C++ standard fixes the name, in whole-line `//` comments that
+  name it, such as labels, and in a string with other words on a line without `/`, `\\` or a character literal, for messages that must keep their
+  text (`mask_allocator_members`). In return no `#define` may name
   `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
   control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
@@ -67,12 +68,15 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 
 The byte-data rules (`\\x` strings, byte lists) are heuristics: they catch the obvious ways of
 smuggling code or data bytes into source, not every way. The Reviewer remains responsible for
-rejecting source whose content is raw bytes in any spelling (docs/verification.md).
+rejecting source whose content is raw bytes in any spelling (docs/verification.md). The one exception is a
+recorded lookup table of a recorded library (LIBRARY_TABLES).
 
     python3 tools/lint_reconstruction.py [files...]   # default: every file under reconstruction/
     python3 tools/lint_reconstruction.py --skeleton-ok [files...]   # a fresh skeleton: all else must pass
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
+import bisect
+import functools
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -100,15 +104,19 @@ ALLOWED_PRAGMAS = {'once', 'pack', 'warning'}
 # The area is one or more lower-case folders (tools/unit_paths.py); a folder of the earlier
 # single-level layout is accepted too while units written against it are still landing.
 SOURCE = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
+# Refused unread beyond this, which bounds the time any rule below can take; intake allows changed files 64 KiB.
+MAX_UNIT_BYTES = 256 * 1024
 FREE_FUNCTION_PREFIX = 'FreeFunction_'
 FREE_FUNCTION_UNIT = re.compile(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+')
 FREE_FUNCTION_TOKENS = re.compile(
-    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]*?[\s*&]'
-    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{}]*\)[^;{}]*;'
-    r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[{}]', re.M)
+    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]{0,2000}?[\s*&]'
+    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{})]*\)[^;{}]*;'
+    r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
+    r'|\bnamespace\s+(?P<namespace>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\{|[{}]', re.M)
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
 SPLIT_TAG = re.compile(r'_[0-9a-f]{3,8}$')
 CODEGEN_DECLSPEC = r'naked|code_seg|allocate|safebuffers'
+CODEGEN_WORD = re.compile(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])')
 # The member every standard allocator must have, `T* allocate(std::size_t a_count)`, declared, defined or
 # explicitly instantiated. In a `__declspec` list MSVC skips tokens it does not know, so a `*` before the word
 # proves nothing there; what does is that only the segment name may follow `allocate(`. A type is a syntax
@@ -124,22 +132,36 @@ DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
 # A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
 # comment or a string around it: nothing on such a line is code.
 COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
+# A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
+# a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
+# starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
+# A string that holds nothing but the word is not exempt: only MESSAGE_STRING, which no compiler extension takes for a name.
+STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
+MESSAGE_STRING = re.compile(r'"(?=[^"]*\ballocate\b)(?=[^"]*\b(?!allocate\b)[A-Za-z]{2,}\b)[^"]* [^"]*"')
 ASM = r'__asm__|__asm|_asm|asm'
+# Macros of the pinned toolchains' standard headers that paste two tokens, and those that hand their arguments to one:
+# `##` under another name. Collected from the headers that contrib_screen.STANDARD_HEADERS reaches.
+PASTE_MACRO = re.compile(r'(?<![A-Za-z0-9_])(?:_CRT_CONCATENATE_?|_CONCATX?|_{2,3}MKID|__GENSYM|CSALCAT[12]|_Csalcat[12]_'
+                         r'|_Internal_create_CSAL_identifier_|_Create_lock_level_|__declare_lock_level'
+                         r'|_Lock_level_order_|__lock_level_order|_IMPLEMENT_INVOKE|_INTRIN_(?:RELAXED|ACQUIRE|RELEASE)'
+                         r'|_ATOMIC_(?:LOAD|STORE|EXCHANGE|COMPARE_EXCHANGE|FETCH|LOCK_FREE_PRIM|LOCKING_PRIM)[A-Z_]*)'
+                         r'(?![A-Za-z0-9_])')
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
 BANNED = (
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{ASM})(?![A-Za-z0-9_])'), 'inline assembly'),
     (re.compile(r'(?<![A-Za-z0-9_])__emit(?![A-Za-z0-9_])'), '__emit'),
     (re.compile(r'(?<![A-Za-z0-9_])(?:__pragma|_Pragma)(?![A-Za-z0-9_])'), 'pragma operator'),
+    (re.compile(r'(?<![A-Za-z0-9_])__identifier(?![A-Za-z0-9_])'), '__identifier'),
     (re.compile(r'##'), 'token pasting (##)'),
+    (PASTE_MACRO, 'token pasting (a macro of the standard headers)'),
     # Refused as bare words, not only inside a parsed `__declspec(...)`: the keyword can reach its
     # argument list through an identity macro or with a comment before the parenthesis.
-    (re.compile(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])'),
+    (CODEGEN_WORD,
      'codegen-only __declspec word (naked, code_seg, allocate, safebuffers)'),
     # A numeric literal with a separator; `u8'a'` and other prefixed character literals start
     # with a letter and are not matched.
     (re.compile(r"(?<![A-Za-z0-9_.])\.?\d[0-9A-Za-z_.]*'[0-9A-Za-z]"), "digit separator (')"),
-    (re.compile(r'"(?:[^"\\\n]|\\.)*(?:\\x[0-9A-Fa-f]{1,2}(?:[^"\\\n]|\\.)*){4,}"'), 'string of \\x byte escapes'),
     # A universal character name can spell any character of an identifier or literal in a way the
     # other rules do not read; nothing in a reconstruction needs one.
     (re.compile(r'\\[uU]'), 'universal character name (\\u or \\U escape)'),
@@ -157,7 +179,7 @@ JUSTIFIED = (
     (re.compile(r'\[\[\s*msvc\s*::'), '[[msvc::...]] attribute'),
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{INTRINSICS})(?![A-Za-z0-9_])'), 'codegen intrinsic'),
 )
-JUSTIFICATION = re.compile(r'//\s*(\S+\s+){2,}\S')
+BYTE_ESCAPE = re.compile(r'\\x[0-9A-Fa-f]')
 DECLSPEC = re.compile(r'(?<![A-Za-z0-9_])__declspec\s*\(')
 # Name-origin label grammar (docs/drafter-card.md), enforced in every unit file except the
 # few that predate it and keep free-form labels: editing them would change their digests and
@@ -186,7 +208,20 @@ LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z
 # citing anything else is refused, so a new sibling needs a recorded decision and an entry here.
 SIBLING_SOURCES = {'momusdigital/fnv_decomp': ('2b07cb3e', 'CC0-1.0'),
                    'momusdigital/f3_decomp': ('f5bac1b5', 'CC0-1.0'),
+                   'momusdigital/f4_decomp': ('ac7151ed', 'CC0-1.0'),
                    'fo4-private': ('1b765c70', 'author-permission')}
+# Folders of a sibling that hold third-party library code, which its CC0 licence does not cover: zlib,
+# nvapi (vs2008), and libpng, PCRE and expat (vs2010). A `Sibling source:` line there would claim CC0 for it.
+SIBLING_NOT_CC0 = {'momusdigital/f4_decomp': {('src', 'third_party'), ('src', 'vs2008'), ('src', 'vs2010')}}
+
+
+def outside_cc0(repo, path):
+    """Whether `path` is in such a folder, however it is spelled: `//`, `./`, another case, or the trailing
+    dots Windows ignores all open the same file in a clone."""
+    parts = tuple(p.rstrip('. ').lower() for p in PurePosixPath(path).parts)
+    return parts[:2] in SIBLING_NOT_CC0.get(repo, ())
+
+
 # Earlier pins whose labels stay valid: merged units are never rewritten when a pin moves, and each
 # pin carries the licence word it was recorded with.
 SIBLING_LEGACY_PINS = {'momusdigital/fnv_decomp': (('91e1b6e8', 'no-licence'),)}
@@ -225,24 +260,70 @@ def spliced_text(blob, name):
     return '\n'.join(logical_lines(blob, name))
 
 
+@functools.lru_cache(maxsize=4)
+def newlines(text):
+    """The positions of the line feeds in `text`."""
+    return [m.start() for m in re.finditer('\n', text)]
+
+
 def line_of(text, pos):
-    return text.count('\n', 0, pos) + 1
+    # Not a count from the start: a hostile file can have a finding on every line.
+    return bisect.bisect_left(newlines(text), pos) + 1
 
 
-def declspec_arguments(text):
-    """(position, argument text) of every `__declspec(...)`, up to its balanced closing parenthesis."""
+def byte_string(text):
+    """Position of the first string literal with four or more `\\x` escapes on its line, or None.
+
+    Any `"` may be the opening one, as no comment or literal state is kept. Each line is read once, from its end:
+    `found[i]` is the number of escapes from i to the closing quote, None when there is none.
+    """
+    start = 0
+    for line in text.split('\n'):
+        if line.count('\\x') >= 4:
+            found = [None] * (len(line) + 2)
+            for i in range(len(line) - 1, -1, -1):
+                if line[i] == '"':
+                    found[i] = 0
+                elif line[i] != '\\':
+                    found[i] = found[i + 1]
+                elif found[i + 2] is not None:
+                    found[i] = found[i + 2] + bool(BYTE_ESCAPE.match(line, i))
+            for i, char in enumerate(line):
+                if char == '"' and (found[i + 1] or 0) >= 4:
+                    return start + i
+        start += len(line) + 1
+    return None
+
+
+def codegen_declspecs(text):
+    """The position of every `__declspec(...)` with a codegen-only word before its balanced closing parenthesis, or
+    before the end of the text when it has none. The text is read once, however many there are or how they nest."""
+    words = [m.span() for m in CODEGEN_WORD.finditer(text)]
+    if not words:
+        return []
+    closing, opened = {}, []
+    for paren in re.finditer(r'[()]', text):
+        if paren.group() == '(':
+            opened.append(paren.start())
+        elif opened:
+            closing[opened.pop()] = paren.start()
+    out = []
     for m in DECLSPEC.finditer(text):
-        depth, i = 1, m.end()
-        while i < len(text) and depth:
-            depth += {'(': 1, ')': -1}.get(text[i], 0)
-            i += 1
-        yield m.start(), text[m.end():i - 1]
+        after = bisect.bisect_left(words, (m.end(), 0))
+        if after < len(words) and words[after][1] <= closing.get(m.end() - 1, len(text)):
+            out.append(m.start())
+    return out
 
 
 def literal_value(item):
     lit = INT_LITERAL.fullmatch(item)
     if lit:
-        return int(lit.group(1), 0)
+        number = lit.group(1)
+        if not number.isascii():  # digits of another script: no compiler reads them, count them as a byte
+            return 0
+        base = 16 if number[:2] in ('0x', '0X') else 8 if re.fullmatch('0[0-7]*', number) else 10
+        digits = number.lstrip('0xX')
+        return int(digits or '0', base) if len(digits) <= 20 else 1 << 64  # Python refuses very long ones
     ch = CHAR_LITERAL.fullmatch(item)
     if ch:
         body = ch.group(1)
@@ -255,11 +336,19 @@ def literal_value(item):
 
 
 def mask_allocator_members(text):
-    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
-    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member or stands in
+    a string with other words (STRING_LINE, MESSAGE_STRING), such as the text of an upstream error message.
+    Every other use is left for the caller to refuse: a call, prose after code. The caller must
     also refuse what `reserved_define` finds, which is what makes this safe."""
+    def blank(m):
+        return re.sub(r'\ballocate\b', '_' * 8, m.group())
+
+    def message(m):
+        return blank(m) if MESSAGE_STRING.fullmatch(m.group()) else m.group()
+
     masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
-    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', message, m.group()), masked)
+    return COMMENT_LINE.sub(blank, masked)
 
 
 def reserved_define(text):
@@ -292,6 +381,197 @@ def recipe_macro_problems(name, blob):
             for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
 
 
+# Lookup tables of a recorded library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
+# lookup tables"): (repository, revision) -> file -> table -> SHA-256 of its initializer (`table_digest`). PROVENANCE.md
+# says which parts of each library are covered. Computed from the published
+# source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
+LIBRARY_TABLE_SOURCES = {
+    ('nothings/stb', '21866938'): {
+        'stb_image.h': {
+            'stbi__jpeg_dezigzag': 'ad7cc9914ffd0c6d8ed300f4e44b5b14e17e5ad4c40e1200e7d2f1a748bebeb4',
+            'stbi__zlength_extra': 'e98a8c641f0f1ec91fac13f052287d178eb2d37d816af580744101b8f82ef30f',
+            'stbi__zdist_extra': '65c9672ab40b26d9bf7aa9bf1dc44396471b2003e459762069e9fb1322d6e2b2',
+            'length_dezigzag': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+            'stbi__zdefault_length': 'dc6a6d2cba65a5f3789ab7dc6d168814039706323bbf7738b5a2687eddbdc5d2',
+            'stbi__zdefault_distance': 'd993f7d79aaad9daec925f71e7d07e4ed5f933824dee06865adcb81965f0ffe5',
+            'png_sig': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+            'stbi__depth_scale_table': '8a219a2f1ec3c18aa64ac919c58fe48062afe6c3ad685949309c3f42db0f60bb',
+            'mul_table': '15a8108c3948418e7c72dd9fda6fc44755d30c1416b9286dce94b5ea83632e82',
+            'shift_table': 'fbf569d509e421b90a597aa65e34eca743e35db7dd8c43710d9548559c1b988e',
+        },
+    },
+    ('madler/zlib', '30a1c706'): {
+        'crc32.c': {
+            'p': '3c8db63ed194640bcafd0d891df409c8d4c69b52b57780183082b39bfca8c87f',
+        },
+        'infback.c': {
+            'order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'inflate.c': {
+            'order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'inftrees.c': {
+            'lext': '26d2e2d3689b6fa6881644ab8182dae823f0a278d72ac48aefdaaf089ee5db20',
+            'dext': '2e3de2045627701b1de52c4aa5dd7049be9c9a8891cd2183afe95bb70cfeaced',
+        },
+        'trees.c': {
+            'extra_lbits': 'e742b32ef1f9a77d245410fad3335c7c48a32b00c7331c661c4fb89159fc8356',
+            'extra_dbits': '65c9672ab40b26d9bf7aa9bf1dc44396471b2003e459762069e9fb1322d6e2b2',
+            'extra_blbits': 'bd6327c4ff03c329b186dd0befde75aa6b48698e7215f7714ba356aa2e249cc3',
+            'bl_order': '31c0a3ef3fbe407a50358f7e264930b82175d0e71d4abd7994b2441367950c4a',
+        },
+        'trees.h': {
+            '_dist_code': 'aefd45862595185f1058dd6b69b2949320f9a68aebe34bf1822c23405ce9a255',
+            '_length_code': '9bd2136316c911be4e60a17529dc054498b7635c5910df9ae7c096c1caf80aea',
+            'base_length': '0db60ddee86a4538df752ddd2d3230b5f5bfa87379c6d85f3b41bc7f5f9d5760',
+        },
+    },
+    ('lz4/lz4', 'd86dc916'): {
+        'lib/lz4.c': {
+            'DeBruijnBytePos[64]': '848a4d4edca86fa82d228f76fbf8e445034ac493a0d96b643775766691ea40b5',
+            'DeBruijnBytePos[32]': '3af03340d3ffde784fb4e5f1c28bc27256334ee68b2f8242883659dc9dd7cdc2',
+            'dec32table': '97e08b9e19097179507b4137cd4cf19105a4351c04242c224427108603112fe1',
+        },
+    },
+    ('pnggroup/libpng', '413ed282'): {
+        'png.c': {
+            'png_sig': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+            'png_signature': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+        },
+        'pngerror.c': {
+            'png_digit': '8aff32e9959f2e02230924af845c673294c2524d66ac9924749a470df356d95e',
+        },
+        'pngtrans.c': {
+            'onebppswaptable': 'c032e838a57d6c58235788a2359eee8a8208b4e529311cd9218c44ad7f411d2f',
+            'twobppswaptable': 'a73e6592a718dc993ac36f8966dc01448c86c8878aa72be0aacc9185833560ef',
+            'fourbppswaptable': '630f488e53b969aaf387485bff04500a8cb1fa656b5f78d863c2939809ffa8f1',
+        },
+        'pngwutil.c': {
+            'png_signature': '87485d1aaf8daa49499bc92a72db4fa0b6082f825d11d2ac9c07b3100b0837aa',
+        },
+    },
+    ('libtom/libtomcrypt', 'bbc52b9e'): {
+        'src/ciphers/aes/aes_tab.c': {
+            'Te4_0': 'b1b04cf5fde06a8a722667e7c3c6e0bb8b73bf73ac67a4bd45c41a17dfa11151',
+        },
+        'src/ciphers/des.c': {
+            'bytebit': 'a5458287f01ec12021a33cd1b7d89e1b909c2e7628cd6ce8ae1ec255a6e8716a',
+            'pc1': '24fc967a230d1ab76469ce45362910e10d2ed86ef600195c507d3cfe0fdd52a9',
+            'totrot': '5dcf7427b69598742cba37869c20f21d6541ba9922e642adac1cbbb6301c3e86',
+            'pc2': '02d89a3396016f06e00c649b838924b404c31281164bc3daed9e7960ff26ac7f',
+        },
+        'src/ciphers/kasumi.c': {
+            'S7': 'b05cef372dd4ca9821aceb7a87d759fe2b19ea0d5d35dd788fadc7796b8640a1',
+        },
+        'src/ciphers/noekeon.c': {
+            'RC': 'e7eac1fcbabf70e8fd7282540117a66f84a60c5d2a0d047d791d1e3019aef146',
+        },
+        'src/ciphers/rc2.c': {
+            'permute': '377aab84d5914fab061e51d9545df2e199e5fd8db5877dd15131d26da604afaa',
+        },
+        'src/ciphers/safer/safer_tab.c': {
+            'safer_ebox': '860d781f5252b7ae0df4f0b7b05ebef9d6421fa397b5b526b046c5f2a5d1975b',
+            'safer_lbox': '88e09d64cb7819e39f2b63d6d62df6d5c22cec16b684139ebbecaf6aa3e99959',
+        },
+        'src/ciphers/safer/saferp.c': {
+            'safer_bias': 'ffdc38800a82a305a83efe796d1bfcb11a4ce87240d05cfd40a58a6904374f47',
+        },
+        'src/ciphers/skipjack.c': {
+            'sbox': '588ba751c004e456fbaba5222ef37b56de3f2c6e7ebc03e5f90d4bb3d6057274',
+            'keystep': '5d463a92546e17a5fad4c89e3f3fac8636d4eb255f3ab1ac3a41158e217dae25',
+            'ikeystep': '4d55d6548cb1f0501fb09f2f55257aaec001b00dfc62a94612b31e8c8bb9e450',
+        },
+        'src/ciphers/twofish/twofish.c': {
+            'RS': '87ced37f1231457b2cef8c0d46c466f8801b4c91fbd8e9327bbdee4d09df25d5',
+            'qbox': 'cd7c10c9047e342ff9a367f25015a55134fcd318e87e8f1ceb747e12282542bc',
+        },
+        'src/ciphers/twofish/twofish_tab.c': {
+            'SBOX': 'bdbc6de223733875b7d2a0a59a37354c97d446f77150027f04d2d5791d469b3c',
+        },
+        'src/encauth/gcm/gcm_gf_mult.c': {
+            'gcm_shift_table': 'bc0a68bc513b583978b4286f468ddd894da988a84d41dc4ca884f4401747dda3',
+            'mask': '7de8180713e9c3fc98b0f4214705b292aa415a5775261fcda3261987da26cd1d',
+        },
+        'src/encauth/ocb/ocb_init.c': {
+            'polys': '8fb148c92dab461ecebbb63b5171abcc419bf57a6346d0fa5d19ef868d7dda98',
+        },
+        'src/hashes/md2.c': {
+            'PI_SUBST': 'f9eda460627a6333fedf206a72ca4ccf2b23444ca9ed058032592bce8518ae65',
+        },
+        'src/hashes/md5.c': {
+            'Worder': '86f7ef4332ea3ab26bc871eff4460dd9ff2047cabf7d168e9fcb54127c26f4f5',
+            'Rorder': '6dd477ff14cc67730efd9006d14528ead1d3055e4a8e869ea2805304bf93f811',
+        },
+        'src/mac/pmac/pmac_init.c': {
+            'polys': '8fb148c92dab461ecebbb63b5171abcc419bf57a6346d0fa5d19ef868d7dda98',
+        },
+        'src/misc/base64/base64_decode.c': {
+            'map': '31373b0c394b4149138d42df8555a620664105ed12adcf282ee4ff91d2a47183',
+        },
+    },
+    ('microsoft/DirectXMath', 'd9639569'): {
+        'XDSP/XDSP.h': {
+            'cSwizzleTable': 'a73e6592a718dc993ac36f8966dc01448c86c8878aa72be0aacc9185833560ef',
+        },
+    },
+    ('microsoft/DirectXTex', '8fe9c87d'): {
+        'DirectXTex/BC.cpp': {
+            'pSteps8': '4a49dadfff8d63baff611bc0fb5dc05e85b2461e5b746aafa43281a517998d12',
+        },
+        'DirectXTex/BC6HBC7.cpp': {
+            'g_aWeights3': '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db',
+            'g_aWeights4': 'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760',
+            'g_aPartitionTable': '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0',
+            'D3DX_BC6H::ms_aInfo': '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281',
+            'D3DX_BC6H::ms_aModeToInfo': 'd4d2669ad6a5c9c59dad3363a68fcb2e27ddec7a36c1cc3a02103a83f68e4580',
+            'D3DX_BC7::ms_aInfo': '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6',
+        },
+    },
+}
+LIBRARY_TABLES = {}  # digest -> {repository: where it is}; two libraries can have the same values
+for (_repository, _revision), _files in LIBRARY_TABLE_SOURCES.items():
+    for _file, _tables in _files.items():
+        for _name, _digest in _tables.items():
+            _places = LIBRARY_TABLES.setdefault(_digest, {})
+            _place = f'{_file} at {_revision}, {_name}'
+            _places[_repository] = f'{_places[_repository]}; {_place}' if _repository in _places else _place
+C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
+TABLE_START = re.compile(r'=\s*\{')
+OPEN_BRACE = re.compile(r'\{')
+
+
+def table_digest(initializer):
+    """SHA-256 of a braced initializer without comments, white space and trailing commas."""
+    return hashlib.sha256(re.sub(r',(?=\})', '', re.sub(r'\s+', '', C_COMMENT.sub('', initializer))).encode()).hexdigest()
+
+
+def library_table_braces(text):
+    """The positions of every `{` in `text` that belongs to a table of LIBRARY_TABLES whose library the file labels.
+
+    Untrusted files of any size come here, so each part of the text is read a fixed number of times.
+    """
+    tables = {digest for digest, places in LIBRARY_TABLES.items()
+              if any(f'COMMUNITY({repository}@' in text for repository in places)}
+    if not tables:
+        return set()
+    code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+    ends, opened = {}, []
+    for brace in re.finditer(r'[{}]', code):
+        if brace.group(0) == '{':
+            opened.append(brace.start())
+        elif opened:
+            ends[opened.pop()] = brace.end()
+    out, done = set(), 0
+    for start in TABLE_START.finditer(code):
+        first = start.end() - 1
+        if first < done or first not in ends:  # inside the last initializer, or never closed
+            continue
+        done = ends[first]
+        if table_digest(code[first:done]) in tables:
+            out.update(m.start() for m in OPEN_BRACE.finditer(code, first, done))
+    return out
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
@@ -300,29 +580,43 @@ def construct_problems(name, text):
         hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = byte_string(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: string of \\x byte escapes is not allowed')
     pos = reserved_define(text)
     if pos is not None:
         problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
                         'const, a codegen-only __declspec argument or a /* on the same line is not allowed')
-    for pos, args in declspec_arguments(text):
-        if re.search(rf'(?<![A-Za-z0-9_])(?:{CODEGEN_DECLSPEC})(?![A-Za-z0-9_])', args):
-            problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
+    for pos in codegen_declspecs(text):
+        problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
     lines = text.split('\n')
+
+    @functools.cache
+    def justified(number):
+        """Whether line `number` has a comment of three or more words after `//`, or a line before it that is one."""
+        before = lines[number - 2].strip() if number > 1 else ''
+        return any(len(part.partition('//')[2].split()) >= 3
+                   for part in (lines[number - 1], before if before.startswith('//') else ''))
+
     for pattern, what in JUSTIFIED:
         for hit in pattern.finditer(text):
             number = line_of(text, hit.start())
-            here, before = lines[number - 1], lines[number - 2].strip() if number > 1 else ''
-            if not (JUSTIFICATION.search(here) or (before.startswith('//') and JUSTIFICATION.search(before))):
+            if not justified(number):
                 problems.append(f'{name}:{number}: {what} needs a justification comment (three or more words '
                                 'after //) on the same or the previous line')
     for m in DEFINE.finditer(text):
         if DEFINE_BANNED.search(m.group(1)):
             problems.append(f'{name}:{line_of(text, m.start())}: #define naming __declspec, a pragma operator, '
                             'assembly, __emit or a codegen-only __declspec argument is not allowed')
+    library_tables = None
     for m in BRACED.finditer(text):
         values = [literal_value(x.strip()) for x in m.group(1).split(',') if x.strip()]
         values = [v for v in values if v is not None]
         if len(values) >= 8 and all(v <= 0xFF for v in values):
+            if library_tables is None:
+                library_tables = library_table_braces(text)
+            if m.start() in library_tables:
+                continue
             problems.append(f'{name}:{line_of(text, m.start())}: braced list of 8+ byte-sized integer or '
                             'character literals (raw bytes?)')
     for m in PRAGMA_LINE.finditer(text):
@@ -367,12 +661,12 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
 SYMBOLS_LABEL = re.compile(r'SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)')
 # Words that name a sibling or a symbol file in a `Source exposure:` statement. Letters and digits
 # bound them, not `\b`, so `fnv_decomp`, `siblings` and `PDBs` count while `0xf3` and `bitmap` do not.
-EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4)(?![a-z0-9])')
+EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4|f4)(?![a-z0-9])')
 EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 # The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
 # build's symbol file is not the sibling's source: neither phrase names the other kind of source.
 EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
-EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+){1,20}(?:builds?[ -]+)?(?:linker[ -]+)?'
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
@@ -468,6 +762,10 @@ def sibling_header_problems(name, header, strict_pins=False):
             from fo4_private import allowed_path
             if not allowed_path(m.group(3)):
                 problems.append(f'{name}: fo4-private citation is outside the allowed game-code folders')
+        if outside_cc0(m.group(1), m.group(3)):
+            problems.append(f'{name}: {m.group(3)} is third-party library code that {m.group(1)} does not license as '
+                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes) and name a '
+                            'resemblance to this copy as docs/drafter-card.md, "Declare adapted bodies", says')
         problems += sibling_problems(name, m.group(1), m.group(2), strict_pins=strict_pins)
     return problems
 
@@ -501,7 +799,7 @@ def label_problems(name, text, header, ext):
     return problems
 
 
-GPL_LABEL = re.compile(r'COMMUNITY\([^)]*,\s*(?:A|L)?GPL', re.I)
+GPL_LABEL = re.compile(r'COMMUNITY\([^()]*,\s*(?:A|L)?GPL', re.I)  # not past the next `(`, or many unclosed labels take minutes
 # The licence word each known community repository's labels carry (docs/drafter-card.md and
 # docs/authorizations.md): a label stating another licence for one of these misstates provenance.
 # A repository not listed here is not refused by this rule; the Reviewer judges its licence word.
@@ -513,6 +811,10 @@ COMMUNITY_LICENCES = {
     'microsoft/DirectXTex': 'MIT',
     'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
+    'madler/zlib': 'Zlib',
+    'lz4/lz4': 'BSD-2-Clause',
+    'libtom/libtomcrypt': 'public-domain',
+    'open-source-parsers/jsoncpp': 'MIT',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -540,7 +842,10 @@ def comment_runs(text):
     for line in text.split('\n') + ['']:
         stripped = line.strip()
         if stripped.startswith(('//', '/*', '*')):
-            current.append(re.sub(r'^(?://+|/\*+|\*+(?!/))|\*+/$', '', stripped).strip())
+            inner = re.sub(r'^(?://+|/\*+|\*+(?!/))', '', stripped)
+            if inner.endswith('*/'):
+                inner = inner[:-1].rstrip('*')
+            current.append(inner.strip())
         elif current:
             runs.append(current)
             current = []
@@ -598,6 +903,7 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
+        ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -607,9 +913,21 @@ LIBPNG_COPYRIGHT = ('Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 19
 OTHER_LIBRARIES = {
     'pnggroup/libpng': (f'SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; {LIBPNG_COPYRIGHT}; '
                         f'full text: {LIBPNG_TEXT})', LIBPNG_TEXT, LIBPNG_COPYRIGHT),
+    **{repo: (f'SPDX-License-Identifier: {licence} ({library}, {copyright_line}; full text: {path})', path, copyright_line)
+       for repo, licence, library, path, copyright_line in (
+           ('madler/zlib', 'Zlib', 'altered from zlib 1.2.7', 'licenses/zlib-1.2.7.txt',
+            'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
+           ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
+           ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+       )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
-OTHER_TEXT_SHA256 = {LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6'}
+OTHER_TEXT_SHA256 = {
+    LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6',
+    'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
+    'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
+    'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+}
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
@@ -639,7 +957,7 @@ def lacks_ng_notice(header):
 def expected_mit_line(line):
     """The exact notice line a misspelt `line` most likely means: the library it names, else NG."""
     for repo, (exact, _path, _copyright) in LIBRARY_NOTICES.items():
-        if repo.split('/')[1].casefold() in line.casefold():
+        if re.search(rf"(?<![a-z0-9]){re.escape(repo.split('/')[1])}", line, re.IGNORECASE):
             return exact
     return SPDX_MIT
 
@@ -656,17 +974,22 @@ def library_notice_problems(name, text, header):
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
-    MIT_LIBRARIES, and a `Libpng` line is the exact libpng notice; a CC0 line is exact and does not
+    MIT_LIBRARIES, and a line with the licence of one in OTHER_LIBRARIES is that library's exact notice; a CC0 line is exact and does not
     share a unit with another licence's line (those units keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
-    for exact, _path, _copyright in OTHER_LIBRARIES.values():
-        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
-        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
-                     if line.casefold().startswith(word.casefold()) and line != exact]
-    if any('CC0' in line and line != SPDX_CC0 for line in lines):
+    library_lines = [exact for exact, _path, _copyright in OTHER_LIBRARIES.values()]
+    for line in lines:
+        if line in library_lines or line == SPDX_CC0:
+            continue
+        # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
+        same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
+        named = expected_mit_line(line)
+        if same and (named in same or 'CC0' not in line):  # a CC0 line that names no library is ours, see below
+            problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
+    if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')
@@ -867,13 +1190,15 @@ def free_function_header_problems(blob, name, header):
     labelled = {n.strip() for line in header.splitlines()
                 if (label := LABEL_LINE.match(line)) and ORIGIN_LABEL.search(label['labels'])
                 for n in label['names'].split(',')}
-    depth = 0
+    # The open braces: a namespace's name, or None for a class, a body or an anonymous namespace. A function of a
+    # named namespace is a free function; its label may give the plain or the qualified name.
+    scopes = []
     for token in FREE_FUNCTION_TOKENS.finditer(code):
-        if token[0] == '{':
-            depth += 1
+        if token['namespace'] or token[0] == '{':
+            scopes.append(token['namespace'])
         elif token[0] == '}':
-            depth -= 1
-        elif depth == 0 and token['name'] in labelled:
+            del scopes[-1:]
+        elif token['name'] and None not in scopes and labelled & {token['name'], '::'.join([*scopes, token['name']])}:
             return []
     return [f'{name}: header must declare a free function with a name-origin label']
 
@@ -901,6 +1226,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     if '/' in area and area not in unit_paths.AREAS:
         return [f'{name}: area {area} is not one of tools/unit_paths.py AREAS']
     blob = (root / name).read_bytes()
+    if len(blob) > MAX_UNIT_BYTES:
+        return [f'{name}: larger than {MAX_UNIT_BYTES // 1024} KiB; split the unit']
     try:
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
@@ -1002,14 +1329,16 @@ def declared_by_include(root, name, targets, classes):
     then names its class by including that header instead of repeating the definition (which R1
     refuses). Comments are stripped first, so a class named only in a comment does not count.
     """
-    for kind, target in targets:
-        if kind != '"':
-            continue
+    read = set()
+    for target in dict.fromkeys(target for kind, target in targets if kind == '"'):
         candidates = [posixpath.normpath(posixpath.join(posixpath.dirname(name), target))]
         candidates += [posixpath.normpath(posixpath.join(base, target)) for base in INCLUDE_ROOTS]
         for found in candidates:
             if found == name or not found.startswith('reconstruction/') or not (root / found).is_file():
                 continue
+            if found in read:  # the same header in another spelling
+                break
+            read.add(found)
             try:
                 code = strip_comments((root / found).read_bytes(), found, keep_provenance=False)
             except (OSError, ValueError):

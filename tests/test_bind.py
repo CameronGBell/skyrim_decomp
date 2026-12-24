@@ -241,6 +241,41 @@ class BindTests(unittest.TestCase):
         report, _ = self.run_bind()
         self.assertEqual(report['functions'][0]['how'], 'hint')
 
+    def image_table_read(self, base_load, addend=0):
+        """Object and image of a read of gSyntheticBase indexed from a base register; the table is at an unlisted RVA."""
+        def code(lea, disp):
+            # lea rax, [rip+lea] (or the given base load); mov eax, [rax+rcx*4+disp]; ret; padding
+            head = b'\x48\x8d\x05' + lea.to_bytes(4, 'little', signed=True) if base_load is None else base_load
+            return (head + b'\x8b\x84\x88' + disp.to_bytes(4, 'little') + b'\xc3').ljust(len(fx.CODE), b'\x90')
+
+        relocs = ((0x0A, fx.BASE, fx.ADDR32NB),)
+        if base_load is None:
+            relocs += ((0x03, '__ImageBase', fx.REL32),)
+        (self.root / 'obj').write_bytes(fx.coff_object(code=code(0, addend), relocs=relocs,
+                                                       extra=[('__ImageBase', 0, 0, 0, 2)]))
+        linked = code(-(fx.LAYOUT[fx.FUNCTION] + 7), fx.LAYOUT[fx.COUNTER] + addend)
+        (self.root / 'image').write_bytes(fx.pe_image(patch=dict(enumerate(linked))))
+        report, symbols = self.run_bind()
+        return report, symbols.get(fx.BASE, {}).get('rva')
+
+    def check_image_table(self, addend):
+        report, rva = self.image_table_read(None, addend)
+        self.assertEqual(rva, fx.LAYOUT[fx.COUNTER])
+        self.assertEqual({r['symbol']: r['how'] for r in report['references']}[fx.BASE], 'position')
+
+    def test_table_read_through_the_image_base_binds_by_position(self):
+        # The pack does not list the table; the target's own operand at that offset names it.
+        self.check_image_table(0)
+
+    def test_row_of_a_table_read_through_the_image_base_binds_the_table(self):
+        self.check_image_table(0x60)
+
+    def test_table_operand_without_the_image_base_does_not_bind(self):
+        # mov rax, [rdx+0]: the target's base register is not the image base, so its field is no address.
+        report, rva = self.image_table_read(bytes.fromhex('488b8200000000'))
+        self.assertIsNone(rva)
+        self.assertIn(fx.BASE, report['unbound_references'])
+
     def test_misaligned_position_does_not_bind_an_unknown_address(self):
         (self.root / 'image').write_bytes(fx.pe_image(link_addresses={fx.CALLEE: 0x1008}))
         report, symbols = self.run_bind()
@@ -268,6 +303,117 @@ class BindTests(unittest.TestCase):
             loaded = bind.Names('toy-undname')
             loaded.load(names)
         self.assertEqual(loaded(names[0]), 'Demangled::FSynthetic0x')
+
+
+class SwitchTableBindTests(unittest.TestCase):
+    """A function that reads a table of its own while its range holds its switch tables (invented code)."""
+
+    FUNCTION, ROWS = 'SyntheticRowSwitch', 'gSyntheticRows'
+    CODE = bytes.fromhex(
+        '488d1500000000'    # +0x00 lea   rdx, [rip+__ImageBase]     (REL32 at +0x03)
+        '448b848a00000000'  # +0x07 mov   r8d, [rdx+rcx*4+rows]      (ADDR32NB at +0x0b)
+        '0fb6840a00000000'  # +0x0f movzx eax, byte [rdx+rcx+index]  (ADDR32NB at +0x13)
+        '8b8c8200000000'    # +0x17 mov   ecx, [rdx+rax*4+first]     (ADDR32NB at +0x1a)
+        '4803ca'            # +0x1e add   rcx, rdx
+        'ffe1'              # +0x21 jmp   rcx
+        '418bc0c3'          # +0x23 case 0: mov eax, r8d; ret
+        '8b8c8a00000000'    # +0x27 case 1: mov ecx, [rdx+rcx*4+second]  (ADDR32NB at +0x2a)
+        '4803ca'            # +0x2e add   rcx, rdx
+        'ffe1'              # +0x31 jmp   rcx
+        '33c0c3'            # +0x33 case 2: xor eax, eax; ret
+        'cccc')             # +0x36 alignment
+    FIRST, INDEX, SECOND = 0x38, 0x40, 0x44
+    LABELS = {'$case0': 0x23, '$case1': 0x27, '$case2': 0x33, '$first': FIRST, '$index': INDEX, '$second': SECOND}
+    # Two entries, the byte index table of the first switch (values that are no instruction), two entries.
+    TABLES = bytes(8) + b'\x06' * 4 + bytes(8)
+    DATA = struct.pack('<4I', 3, 1, 4, 1)
+
+    def unit(self):
+        unit = fx.Unit()
+        f = unit.section('.text$mn', self.CODE + self.TABLES, fx.SCN_TEXT)
+        unit.define(self.FUNCTION, f, storage=fx.STORAGE_EXTERNAL, function=True)
+        for label, at in self.LABELS.items():
+            unit.define(label, f, at, fx.STORAGE_LABEL)
+        unit.define(self.ROWS, unit.section('.rdata', self.DATA, fx.SCN_RDATA8))
+        unit.external('__ImageBase')
+        unit.reloc(f, 0x03, '__ImageBase', fx.REL32)
+        for at, name in ((0x0b, self.ROWS), (0x13, '$index'), (0x1a, '$first'), (0x2a, '$second'),
+                         (self.FIRST, '$case0'), (self.FIRST + 4, '$case1'),
+                         (self.SECOND, '$case2'), (self.SECOND + 4, '$case0')):
+            unit.reloc(f, at, name, fx.ADDR32NB)
+        return unit
+
+    def bind_and_compare(self, patches=None):
+        """(bind's report, its symbols, the comparator's report) without a hint and without a listed reference."""
+        unit = self.unit()
+        args = fx.unit_inputs(unit, self.FUNCTION, {}, image=unit.link({}, patches=patches))
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'pack.json').write_text(json.dumps({'references': []}))
+            (root / 'symbols.json').write_text(json.dumps({'schema': 1, 'symbols': {}}))
+            (root / 'task.json').write_text(json.dumps({'symbols': 'symbols.json', 'functions': [
+                {'rva': args['task']['rva'], 'size': args['task']['size'], 'symbol': self.FUNCTION, 'pack': '.'}]}))
+            (root / 'obj').write_bytes(args['object_bytes'])
+            (root / 'image').write_bytes(args['image_bytes'])
+            report = bind.bind(root, root / 'obj', root / 'image', repo=root)
+            symbols = json.loads((root / 'symbols.json').read_text())['symbols']
+        args['symbol_map']['symbols'] = symbols
+        return report, symbols, compare(**args)
+
+    def fields(self, code, tables=TABLES, rva=0x1200, **operands):
+        """`image_base_fields` of the linked function; `operands` replaces what the operand at an offset names."""
+        names = {0x0b: 0x2010, 0x13: rva + self.INDEX, 0x1a: rva + self.FIRST, 0x2a: rva + self.SECOND,
+                 **{int(at[1:], 16): value for at, value in operands.items()}}
+        linked = bytearray(code + tables)
+        struct.pack_into('<i', linked, 3, -(rva + 7))
+        for at, value in names.items():
+            struct.pack_into('<I', linked, at, value)
+        image = SimpleNamespace(image_base=0x140000000,
+                                read=lambda at, size, _what: (None, bytes(linked[at - rva:at - rva + size])))
+        return bind.image_base_fields(image, rva, len(linked))
+
+    @staticmethod
+    def entries(*offsets, rva=0x1200):
+        return fx.dwords(*(rva + at for at in offsets))
+
+    def test_a_table_binds_by_position_and_the_function_passes(self):
+        report, symbols, result = self.bind_and_compare()
+        self.assertEqual({r['symbol']: r['how'] for r in report['references']}, {self.ROWS: 'position'})
+        self.assertEqual(symbols[self.ROWS]['rva'], 0x2000)
+        self.assertEqual(result['result'], 'pass', result.get('reason'))
+
+    def test_a_table_with_other_content_stays_unbound(self):
+        report, symbols, result = self.bind_and_compare({0x2004: b'\x02'})
+        self.assertIn(self.ROWS, report['unbound_references'])
+        self.assertIn('literal-content-mismatch: COMDAT data', '\n'.join(bind.describe(report, ROOT)))
+        self.assertNotIn(self.ROWS, symbols)
+        self.assertEqual(result['reason'], 'unresolved-symbol')
+
+    def test_a_switch_table_with_another_entry_still_fails(self):
+        _report, symbols, result = self.bind_and_compare({0x1200 + self.SECOND: self.entries(0x23)})
+        self.assertIn(self.ROWS, symbols)
+        self.assertEqual(result['reason'], 'relocation-target-mismatch')
+
+    def test_only_operands_before_the_first_table_are_read(self):
+        # Every table decodes here, and the bytes after them read [rdx+0x2010]; the code names the later table first.
+        tables = (self.entries(0x23, 0x33) + b'\x00\x01' * 2 + self.entries(0x33, 0x23)
+                  + b'\x8b\x8a' + fx.dwords(0x2010) + b'\x06' * 6)
+        first, index, second = (0x1200 + at for at in (self.FIRST, self.INDEX, self.SECOND))
+        self.assertEqual(self.fields(self.CODE, tables, x1a=second, x2a=first),
+                         {0x0b: 0x2010, 0x13: index, 0x1a: second, 0x2a: first})
+
+    def test_code_that_is_not_read_up_to_a_switch_table_places_nothing(self):
+        tables = self.entries(0x23, 0x27) + b'\x06' * 4 + self.entries(0x33, 0x23)
+        self.assertIn(0x0b, self.fields(self.CODE, tables))
+        cases = {
+            'no table': (self.CODE, b'\x06' * 20, {}),
+            'no instruction before the table': (self.CODE[:0x36] + b'\x06\x06', tables, {}),
+            'an operand names a place in the code': (self.CODE, tables, {'x0b': 0x1223}),
+            'the table starts inside an instruction': (self.CODE[:0x36] + b'\x48\xb8', tables, {}),
+        }
+        for name, (code, data, operands) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.fields(code, data, **operands), {})
 
 
 class EarlierDraftBindTests(unittest.TestCase):

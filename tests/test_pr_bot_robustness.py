@@ -220,6 +220,17 @@ class PrecheckTests(WorkDir):
         self.assertNotIn('fo4-private', published)
         self.assertNotIn('src/Secret', published)
 
+    def test_a_long_origin_finding_is_shown_in_full(self):
+        name = 'BGSGamebryoSequenceGenerator'
+        hit = {'function': f'{name}::{name}', 'file': f'reconstruction/gamebryo/nianimation/{name}_baf300.cpp',
+               'repo': 'momusdigital/f4_decomp', 'path': 'src/f4staging/f4blk_141710000_8_o2.cpp', 'trivial': False,
+               'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{hit["file"]}: {text}'
+        self.assertGreater(len(line), 300)
+        self.assertEqual(pr_bot.publishable_finding(line), line)
+        self.assertNotIn('0x90', pr_bot.publishable_finding(line + ' ' + ' '.join(['0x90'] * 8)))
+
     def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
         hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
                'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
@@ -261,6 +272,11 @@ class PrereviewUnitTests(unittest.TestCase):
             good = {'recipe_sha256': prereview.hashlib.sha256(b'{}').hexdigest()}
             self.assertIsNone(prereview.recipe_problem(root, '// none\n', good))
             self.assertIn('changed since the last compare', prereview.recipe_problem(root, '// none\n', {'recipe_sha256': 'x'}))
+            missing = prereview.recipe_problem(root, '// none\n', {
+                'recipe_sha256': 'x', 'recipe': 'reconstruction/recipes/other.json'})
+            self.assertIn('has no "// Recipe:" line', missing)
+            self.assertIn('add "// Recipe: reconstruction/recipes/other.json"', missing)
+            self.assertNotIn('changed since', missing)
             self.assertIn('does not exist', prereview.recipe_problem(
                 root, '// Recipe: reconstruction/recipes/nope.json\n', good))
 
@@ -936,6 +952,19 @@ class PoolTests(WorkDir):
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
 
+    def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
+        prs = self.prs(1, 2)
+        prs[0]['author'] = {'login': FakeBot(self.work).login}
+        prs[0]['labels'] = [{'name': pr_bot.OPT_IN_LABEL}]
+        for setting, expected in (('', [2]), ('1', [1, 2])):
+            with self.subTest(setting=setting), mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': setting}):
+                taken = []
+                bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
+                view = bot.gh_json
+                bot.gh_json = lambda *a: dict(view(*a), labels=prs[0]['labels']) if a[:2] == ('pr', 'view') else view(*a)
+                self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=lambda s: None, rounds=1), 0)
+                self.assertEqual(sorted(taken), expected)
+
     def test_a_new_pin_stops_new_work_and_the_bot_exits_once_the_running_prs_finish(self):
         marker = Path(tempfile.mkdtemp()) / 'pin'
         marker.write_text('old')
@@ -1172,7 +1201,7 @@ class PoolTests(WorkDir):
         # A longer configured stage lengthens the cap with it.
         self.assertGreater(pr_bot.drain_cap(dict(config, compare_timeout=100000)), 100000 + config['model_timeout'])
 
-    def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
+    def test_a_drain_without_a_timeout_argument_waits_out_a_stage_of_less_than_an_hour(self):
         release, started = threading.Event(), threading.Event()
         self.addCleanup(release.set)
         marker = Path(tempfile.mkdtemp()) / 'pin'
@@ -1184,7 +1213,6 @@ class PoolTests(WorkDir):
             release.wait(10)
         bot = self.pool_bot(lambda *a: self.prs(1), long_stage)
         bot.work.mkdir(parents=True, exist_ok=True)
-        config = bot.config
 
         def sleep(seconds):
             ticks.append(1)
@@ -1193,7 +1221,7 @@ class PoolTests(WorkDir):
                 marker.write_text('new')
                 now[0] = 100.0
             elif len(ticks) == 2:
-                now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
+                now[0] = 100.0 + pr_bot.bot_status.HURRIED_DRAIN - 1
             else:
                 release.set()
         self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, workers=1, sleep=sleep, clock=lambda: now[0],
@@ -1279,6 +1307,7 @@ class PoolTests(WorkDir):
         self.assertEqual(calls.count(1), 1)
         self.assertEqual(calls.count(2), 1)
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_oldest_prs_fill_all_slots_without_reserving_for_later_outside_pr(self):
         release, calls, listing = threading.Event(), [], []
 
@@ -1306,6 +1335,7 @@ class PoolTests(WorkDir):
         self.assertEqual(sorted(calls[:2]), [1, 2])
         self.assertNotIn(3, calls[:2])
 
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_free_slots_go_to_oldest_prs_regardless_of_author(self):
         release, calls = threading.Event(), []
 
@@ -1340,6 +1370,27 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
 
+    def test_without_a_load_average_the_third_slot_goes_by_the_cores_in_use(self):
+        with mock.patch.object(os, 'getloadavg', side_effect=OSError, create=True):
+            for share, free in ((0.0, True), (0.9, True), (0.95, False), (None, False)):
+                with self.subTest(share=share):
+                    self.assertEqual(pr_bot.slot_free(2, 3, cpu_share=lambda: share), free)
+            self.assertFalse(pr_bot.slot_free(2, 3, cpu_share=mock.Mock(side_effect=OSError)))
+
+    def test_the_cpu_share_covers_the_time_between_two_looks(self):
+        looks = iter([(100, 1000), (140, 1100), (141, 1200), (900, 9000), (950, 9100)])  # idle, total
+        now = iter([0, 2, 60, 62, 120, 1000, 1060])
+        share = pr_bot.CpuShare(read=lambda: next(looks), clock=lambda: next(now))
+        seen = [share() for _ in range(7)]
+        self.assertEqual([None if value is None else round(value, 2) for value in seen],
+                         [None, None, 0.6, 0.6, 0.99, None, 0.5])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows only')
+    def test_windows_reports_its_processor_times(self):
+        idle, total = pr_bot.windows_cpu_times()
+        self.assertTrue(0 < idle < total)
+
+    @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):
         release, calls = threading.Event(), []
 

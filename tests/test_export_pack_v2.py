@@ -279,6 +279,55 @@ class ExportV2Tests(unittest.TestCase):
         hit = ep.funclet_branch_refs(Img(), 0x1000, [(0x1000, None)])
         self.assertEqual([(h['target'], h['mnemonic']) for h in hit], [(0x5000, 'CALL'), (0x7000, 'JMP')])
 
+    def leaf_image(self, first, second=b'\x48\x89\x01\xc3', pdata=()):
+        """Synthetic code: a .pdata function 0x1000-0x1015, int3 up to 0x1020, then leaf `first` with `second` after it."""
+        code = (b'\x90' * 0x15).ljust(0x20, b'\xcc') + (first + second).ljust(0x80, b'\xcc')
+        entries = [(0x1000, 0x1015, 0), *pdata]
+
+        class Sec:
+            flags = 0x20000000
+
+        class Img:
+            pdata_at = {b: (e, u) for b, e, u in entries}
+
+            def section(self, rva):
+                return Sec() if 0x1000 <= rva < 0x1000 + len(code) else None
+
+            def pdata_intersecting(self, start, end):
+                return [e for e in entries if e[0] < end and e[1] > start]
+
+            def read(self, rva, size):
+                return code[rva - 0x1000:rva - 0x1000 + size]
+
+        return Img()
+
+    def test_leaf_right_after_an_unpadded_leaf_is_a_function_start(self):
+        leaf = b'\x33\xc0' + b'\x90' * 13 + b'\xc3'  # xor eax, eax; nops; ret: exactly 16 bytes, so no int3 follows
+        self.assertTrue(ep.starts_function(self.leaf_image(leaf), 0x1030))
+        # A run of such leaves, one that ends in a tail jump, and one with a branch of its own.
+        self.assertTrue(ep.starts_function(self.leaf_image(leaf + leaf), 0x1040))
+        self.assertTrue(ep.starts_function(self.leaf_image(b'\x90' * 11 + b'\xe9\x00\x10\x00\x00'), 0x1030))
+        self.assertTrue(ep.starts_function(self.leaf_image(b'\x74\x02' + b'\x90' * 13 + b'\xc3'), 0x1030))
+
+    def test_aligned_address_inside_a_leaf_is_not_a_function_start(self):
+        ret = b'\xc3'
+        refused = {
+            'the code before it falls through': b'\x90' * 16,
+            'a conditional branch reaches it': b'\x74\x0e' + b'\x90' * 13 + ret,
+            'a conditional branch passes it': b'\x74\x10' + b'\x90' * 13 + ret,
+            'a short jump reaches it': b'\xeb\x0e' + b'\x90' * 13 + ret,
+            'it is inside an instruction': b'\x90' * 15 + b'\xb8',
+            'a switch jump comes before it': b'\xff\xe0' + b'\x90' * 13 + ret,
+        }
+        for why, first in refused.items():
+            with self.subTest(why):
+                self.assertFalse(ep.starts_function(self.leaf_image(first), 0x1030))
+        leaf = b'\x90' * 15 + ret
+        with self.subTest('unaligned'):
+            self.assertFalse(ep.starts_function(self.leaf_image(leaf), 0x1031))
+        with self.subTest('inside a .pdata range'):
+            self.assertFalse(ep.starts_function(self.leaf_image(leaf, pdata=[(0x1020, 0x1034, 0)]), 0x1030))
+
     def test_seh_scope_table_with_filter_funclet(self):
         unit = fx.seh_unit()
         fact, image, *_ = self.facts(unit, fx.SEH_FUNCTION)

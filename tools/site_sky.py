@@ -137,7 +137,7 @@ def render(data, scope, root, version):
                        f'<th scope="col">Matched</th></tr></thead><tbody>{rows}</tbody></table></details></div>')
         strip.append(f'<button type="button" class="skill" data-skill="{key}" aria-pressed="{"true" if n == 0 else "false"}">'
                      f'<span>{short}</span><b>{done:,}</b><i class="trap" style="--v:{done / total:.4f}"><i></i></i></button>')
-    # Over the denominator only the accepted functions inside it count, as in the README picture.
+    # Over the denominator only the accepted functions inside it count, as in the README's first picture (tools/build_summary_svg.py).
     vitals = (vital('Functions', 'magicka', st['matched_in'], den['functions'], f'{st["matched_in"]:,}/{den["functions"]:,}')
               + vital('Bytes', 'health', st['matched_in_bytes'], den['bytes'],
                       f'{st["matched_in_bytes"] / 1e6:.2f}/{den["bytes"] / 1e6:.2f} MB')

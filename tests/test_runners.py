@@ -66,6 +66,19 @@ class Config(unittest.TestCase):
         # An ssh host gets units in batches by default; a local host one at a time.
         self.assertEqual((c['hosts']['mac']['batch'], c['hosts']['winpc']['batch']), (1, 8))
 
+    def test_the_two_that_setup_once_wrote_follows_the_cores(self):
+        def limit(cores=12, **over):
+            made = host(**{'host_id': 'local-wine', 'machine': 'operator-workstation', **over})
+            with mock.patch.object(runners.local_load.os, 'cpu_count', return_value=cores):
+                return runners.validate(config(hosts={'mac': made, 'winpc': ssh_host()}), root='/repo')['hosts']['mac']['max_parallel']
+        self.assertEqual([limit(), limit(2), limit(64), limit(host_id='local-native')], [6, 2, 8, 6])
+        for kept in (dict(max_parallel_fixed=True), dict(machine='other'), dict(host_id='mac-wine')):
+            self.assertEqual(limit(**kept), 2)
+        self.assertEqual([limit(max_parallel=n) for n in (1, 3, 5)], [1, 3, 5])  # any other number was chosen
+        plain = host()
+        del plain['max_parallel']
+        self.assertEqual(runners.validate(config(hosts={'mac': plain, 'winpc': ssh_host()}), root='/repo')['hosts']['mac']['max_parallel'], 1)
+
     def test_host_objdump_is_optional_and_kept(self):
         c = runners.validate(config(hosts={'mac': host(objdump='llvm-objdump'),
                                            'winpc': ssh_host(objdump='C:/example/llvm/llvm-objdump.exe')}), root='/repo')
@@ -748,7 +761,7 @@ class AgentEndToEnd(unittest.TestCase):
         (bindir / 'cl').write_text(FAKE_CL)
         (bindir / 'cl').chmod(0o755)
         files = {}
-        for name in ('tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
+        for name in ('tools/compare_lambda.py', 'tools/compare_signed.py', 'tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
                      'tools/literal_content.py', 'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py'):
             files[name] = ROOT / name
         pins = src / 'tools/verifier/pinned.sha256'

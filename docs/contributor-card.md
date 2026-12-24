@@ -35,12 +35,11 @@ not count against the header budget, and it feeds the rule ranking at the top of
 **Check the sibling x64 hint first.** `./sr start` prints the closest compiled Fallout siblings (needs `./sr setup`
 once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE` line means the body can be
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
-Stuck or unsure? Ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
+Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 `submit <task> <task>...` (or
 `submit --all-dirty`) puts several tasks' units in one PR; `preflight` takes the same arguments.
 `./sr preflight --base <ref>` checks shared source edits in the working tree. Add `--staged` to check
@@ -91,9 +90,18 @@ Never post listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics 
 skeleton's short header (below) and fill the `Code origin:` placeholder truthfully in each file,
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
-`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
+`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
+byte arrays is a recorded lookup table of a recorded library (`PROVENANCE.md`, "Library lookup tables").
+Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
+recorded libraries and says how to add one with a permissive licence.
 
-Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+
+For Fallout 4 (`momusdigital/f4_decomp`, CC0-1.0) use `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and
+`Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build, so bodies are often
+close to ours, but layouts and offsets still need proof on the Skyrim target. Each function there has its own copy of the
+types it uses (`f4m_<address>` namespaces): never copy those namespaces or address names, and take nothing its
+comments attribute to an SDK.
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
 and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for
@@ -127,7 +135,7 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 
@@ -299,8 +307,8 @@ The table below is generated from `tools/verdicts.py`.
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
-The comment's own lines under "Not accepted yet" keep their wording; the table adds the verdict, the strike
-effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 
