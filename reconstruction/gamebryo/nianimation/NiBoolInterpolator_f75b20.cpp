@@ -26,8 +26,9 @@ inline std::uint8_t TakeValuef75b20(NiBoolInterpolator& a_interpolator, float a_
     return a_interpolator.boolValue;
 }
 
-// Reads the stored value when the time has not changed. Otherwise takes a new value from the key list, if there is one,
-// and stores the time when the value is valid.
+// Reads the stored value when the time equals the last time. Otherwise takes a new value from the key list, if there is
+// one, and stores the time when the value is valid. A valid value goes to the output and the function returns true; for
+// the invalid value the output is false and so is the answer.
 bool NiBoolInterpolator::Update6(float a_time, NiObjectNET*, bool& a_value)
 {
     if (a_time == lastTime) {

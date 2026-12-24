@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and its run-time type information; CrashLogger PDB names; cited public declarations).
-// Code origin: original reconstruction from the pinned image listing of the blend and spline code.
+// Code origin: original reconstruction from the pinned image listing of the blend code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xf74870 NiBlendQuaternionInterpolator::Update4
@@ -9,9 +9,10 @@
 
 // Writes the rotation at a time to the result and returns whether there is one.
 // With one active source it asks that source, at the cached time when kUseCachedTimef74870 is set and at the given time
-// otherwise. When that time is invalid or the source has no value, the default goes to the result and the function
-// returns false. With several sources it returns what the blend of their values gives. With none it returns false and
-// leaves the result alone. The given time is remembered in every case.
+// otherwise. The source's answer is stored in the value member and copied to the result. When that time is invalid or
+// the source returns false, the default goes to both the result and the value member, and the function returns false.
+// With several sources it computes the normalized weights and returns what the blend of the values gives. With none it
+// returns false and leaves the result and the value member alone. The given time is stored as the last time in every case.
 bool NiBlendQuaternionInterpolator::Update4(float time, NiObjectNET* target, NiQuaternion& result)
 {
     bool updated = false;
