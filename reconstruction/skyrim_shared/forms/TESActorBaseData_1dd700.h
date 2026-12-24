@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the removal and the position type come from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// AppendFaction: GUESS(low); the name is ours, the body: SIBLING(fo4-private@1b765c70, author-permission)
+// AppendFaction: GUESS(low) SIBLING(fo4-private@1b765c70, author-permission); our name, the sibling body
 // BSTArray202ba0, BSTArray202ba0::RemoveAt, BSTArrayIterator202ba0: from reconstruction/unmapped/support/FreeFunction_202ba0.h, labelled there
 // BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared and labelled in the included bscore/BSTArray_3aa130.h
 // TESActorBaseData, TESActorBaseData::factions, FACTION_RANK, faction, rank, TESFaction, TESActorBase, TESBoundAnimObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
