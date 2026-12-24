@@ -7,15 +7,18 @@
 // Adapted bodies: none
 #include "NiBlendQuaternionInterpolator_f74870.h"
 
-// With one active source, takes its value, or the default when the time is invalid or the source has none.
-// With several, blends their values. Remembers the time in every case.
+// Writes the rotation at a time to the result and returns whether there is one.
+// With one active source it asks that source, at the cached time when kUseCachedTimef74870 is set and at the given time
+// otherwise. When that time is invalid or the source has no value, the default goes to the result and the function
+// returns false. With several sources it returns what the blend of their values gives. With none it returns false and
+// leaves the result alone. The given time is remembered in every case.
 bool NiBlendQuaternionInterpolator::Update4(float time, NiObjectNET* target, NiQuaternion& result)
 {
     bool updated = false;
     const std::uint8_t count = interpCount;
     if (count == 1) {
         float updateTime = time;
-        if ((flags & 1) != 0) {
+        if ((flags & kUseCachedTimef74870) != 0) {
             updateTime = cachedTime;
         }
         if (updateTime == gInvalidTime) {

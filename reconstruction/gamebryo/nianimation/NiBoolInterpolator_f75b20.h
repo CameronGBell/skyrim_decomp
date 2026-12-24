@@ -7,7 +7,6 @@
 
 #include "NiBoolInterpolator_f75d10.h"
 
-// Returns the value of a key list at a time, and keeps the index it found for the next search. Callee at 0xf8fe00,
-// declared only.
+// Callee at 0xf8fe00, declared only. Guess: gives the value of a key list at a time and updates the last index.
 bool InterpolateBoolf8fe00(float a_time, NiBoolKey* a_keys, std::uint32_t a_type, std::uint32_t a_numKeys,
                            std::uint32_t& a_lastIdx, std::uint8_t a_keySize);
