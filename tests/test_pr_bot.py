@@ -2486,18 +2486,22 @@ class ReviewContextTests(unittest.TestCase):
             self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
 
     def test_claude_is_not_sent_to_an_index_outside_its_working_directory(self):
+        refused = 'If that read is refused, do not try again, and do not reject for it: record it once, as ' + self.NO_INDEX
         with tempfile.TemporaryDirectory() as other:
-            outside = Path(other) / 'fnv_index.jsonl'
-            outside.write_text('{}\n')
-            index = self.tree / pr_bot.FNV_INDEX
-            index.parent.mkdir(parents=True)
-            try:
-                index.symlink_to(outside)
-            except OSError:
-                self.skipTest('this account may not create symlinks')
-            for backend, readable in (('codex', True), ('claude', False)):
-                self.bot.config['review_backend'] = backend
-                self.assertEqual(self.bot.fnv_index_readable(), readable)
+            (Path(other) / 'fnv_index.jsonl').write_text('{}\n')
+            link = (self.tree / pr_bot.FNV_INDEX).parent
+            if sys.platform == 'win32':
+                import _winapi
+                _winapi.CreateJunction(other, str(link))  # as the bot links it; needs no symlink privilege
+            else:
+                link.symlink_to(other, target_is_directory=True)
+            self.addCleanup(link.rmdir if sys.platform == 'win32' else link.unlink)
+            for backend, sent, warned in (('codex', True, True), ('agy', True, False), ('claude', False, False)):
+                with self.subTest(backend=backend):
+                    self.bot.config['review_backend'] = backend
+                    text = self.context()
+                    self.assertEqual((self.READ_INDEX in text, refused in text), (sent, warned))
+                    self.assertEqual(self.NO_INDEX in text, backend != 'agy')
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)
