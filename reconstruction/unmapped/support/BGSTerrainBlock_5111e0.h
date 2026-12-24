@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BGSTerrainBlock, BGSTerrainBlock::Attach: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSTerrainBlock::Detach, asGeometry, unknown40: GUESS(low)
+// NiAVObject: EXE_RTTI STANDIN; the type name only
 // BGSTerrainBlock_Tag_tls_0x768, BGSTerrainBlock_Scope, BGSTerrainBlock_Update, BGSTerrainBlock_Node, BGSTerrainBlock_Ops, BGSTerrainBlock_Vector, BGSTerrainBlock_UpdateNode, BGSTerrainBlock_World, BGSTerrainBlock_Tile, BGSTerrainBlock_LandRoot, BGSTerrainBlock_PrepareProperty, BGSTerrainBlock_Manager, BGSTerrainBlock_Resources, BGSTerrainBlock_Register, BGSTerrainBlock_Prepare, BGSTerrainBlock_Scope::~BGSTerrainBlock_Scope, saved, time, flags, unknown00, getGeometry, unknown50, getProperty, unknown60, attachChild, unknown1B0, detachChild, x, y, z, ops, unknown08, position, unknown78, children, unknown120, count, context, BGSTerrainBlock_Context, world, packedLevel, tile, terrain, detail, root, ready, attached, registered: GUESS(low)
 #pragma once
 

@@ -58,6 +58,7 @@ struct HitArray1061760 : hkArray<hkpWorldRayCastOutput>
     static constexpr std::int32_t kDontDeallocate = static_cast<std::int32_t>(0x80000000);
     static constexpr int kHitCapacity = 8;
 
+    // Starts with no hits, in the array's own storage, which is never freed.
     HitArray1061760() :
         hkArray<hkpWorldRayCastOutput>{storage, 0, kDontDeallocate | kHitCapacity}
     {

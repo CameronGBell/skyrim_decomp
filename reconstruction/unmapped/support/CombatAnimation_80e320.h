@@ -63,7 +63,7 @@ struct AnimKeyList
 
     const NiPoint3* ComputeLastKey();  // callee at 0x53fff0, not compared here
 
-    // Gives the last key, asking for it when the list holds none past the first usable index.
+    // Gives the last key, or asks ComputeLastKey when the list holds no key at or past the first usable index.
     const NiPoint3* GetLastKey()
     {
         const std::uint32_t firstIndex = ~lowByte & 1;
