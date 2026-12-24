@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h).
+// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the constructor is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5cfc30 MagicCaster::PostCreationCallback::PostCreationCallback
 // CI hash: 0x5cfc30 ??0PostCreationCallback@MagicCaster@@QEAA@PEAV1@_NPEAX2M1122@Z
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1256 resembles PostCreationCallback::PostCreationCallback (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "MagicCaster_5cfc30.h"
 
 // Stores the arguments, then asks the caster for its actor and stores that too.

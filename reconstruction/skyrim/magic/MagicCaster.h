@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the public Fallout 4 sibling, named by the origin check only).
 // AIFormulas::GetSoundLevelValue follows powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0, used as a naming source per docs/authorizations.md).
 // Adapted code: the inline body of BSTArray::operator[] is adapted from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/B/BSTArray.h under its MIT licence (its assert dropped, the data member indexed directly instead of through data()).
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice, from its LICENSE at b93280e, is kept as it requires:
@@ -32,6 +32,7 @@
 // AIFormulas AIFormulas::GetSoundLevelValue: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ApplySoundEvent: GUESS(low); callee at RVA 0x69fe50 has no community name; bound by hint.
 // MagicCaster::PostCreationCallback: EXE_RTTI
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../bscore/BSPointerHandleManagerInterface.h"

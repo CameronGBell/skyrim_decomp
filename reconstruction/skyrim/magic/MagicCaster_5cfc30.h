@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h).
+// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the constructor is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: STANDIN EXE_RTTI; only its nested interface is declared
