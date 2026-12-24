@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through shared headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the walk follows the shape of reconstruction/gamebryo/nimain/NiAVObject_2f77f0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// WalkResult1f7720, kContinue, kStop, Entry1f7720, next, previous, item, Obj1f7720, unk128, entries, Receiver1f7720, Slot00, Slot01, Visitor1f7720, receiver, gRtti331f120, gRtti332e1b0, IsKindOf1f7720, object, type, target, visitor, node, entry, holder, result, count, i, Walk1f7720, GetNext1f7720, position: GUESS(low)
+// WalkResult1f7720, kContinue, kStop, Entry1f7720, next, previous, item, Obj1f7720, unk128, entries, Receiver1f7720, Slot00, Slot01, Visitor1f7720, receiver, gRtti331f120, gRtti332e1b0, IsKindOf1f7720, object, type, target, visitor, node, entry, holder, result, count, i, Walk1f7720, Visitor, GetNext1f7720, position: GUESS(low)
 // NiAVObject, NiNode, GetRTTI, AsNode, children, GetSize, GetAt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI, baseRTTI: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once

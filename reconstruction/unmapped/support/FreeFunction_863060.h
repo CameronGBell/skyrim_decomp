@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the steps follow reconstruction/unmapped/support/ArraySort_1c5400.h; the storage accessor is adapted from a community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Item863060, unk00, key, Order863060, a_left, a_right, Array863060, Item, Exchange863060, first, second, value, Partition863060, low, high, pivot, Function863060, a_array, a_order, a_index, a_low, a_high, middle, unk0C: GUESS(low)
+// Item863060, unk00, key, Order863060, a_left, a_right, Array863060, ItemAt863060, Exchange863060, first, second, value, Partition863060, low, high, pivot, Function863060, a_array, a_order, a_index, a_low, a_high, middle, unk0C: GUESS(low)
 // BSTSmallArray, GetData, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -39,7 +39,7 @@ struct Order863060
 using Array863060 = BSTSmallArray<0x400>;
 
 // The element at a position of the array.
-inline Item863060& Item(Array863060& a_array, std::uint32_t a_index)
+inline Item863060& ItemAt863060(Array863060& a_array, std::uint32_t a_index)
 {
     return static_cast<Item863060*>(a_array.GetData())[a_index];
 }
@@ -56,19 +56,19 @@ inline std::uint32_t Partition863060(Array863060& a_array, const Order863060& a_
 {
     std::uint32_t low = a_low;
     std::uint32_t high = a_high;
-    Item863060& pivot = Item(a_array, a_low);
+    Item863060& pivot = ItemAt863060(a_array, a_low);
     while (low < high) {
-        while (low < high && a_order(Item(a_array, high), pivot) > 0) {
+        while (low < high && a_order(ItemAt863060(a_array, high), pivot) > 0) {
             --high;
         }
-        while (low < high && a_order(Item(a_array, low), pivot) <= 0) {
+        while (low < high && a_order(ItemAt863060(a_array, low), pivot) <= 0) {
             ++low;
         }
         if (low < high) {
-            Exchange863060(Item(a_array, low), Item(a_array, high));
+            Exchange863060(ItemAt863060(a_array, low), ItemAt863060(a_array, high));
         }
     }
-    Exchange863060(Item(a_array, a_low), Item(a_array, high));
+    Exchange863060(ItemAt863060(a_array, a_low), ItemAt863060(a_array, high));
     return high;
 }
 
