@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::caster, VampireLordEffect, Actor::PreloadRaceModels: CRASHLOGGER_PDB(59818@2026.10.24); Start and Finish are slots 0x14 and 0x15 of reconstruction/generated/crashlogger_pdb/types/ActiveEffect_vtbl.h, the caster offset follows types/ActiveEffect.h
 // ActiveEffect::Slot00..Slot13, ActiveEffect::unk08, ActorRefPtr, Actor::Slot01..SlotA2, Actor::Function66fca0, EffectSetting::unk00, FormCast, T, a_form, result, a_value: STANDIN GUESS(low)
-// Actor, ActorHandle, PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// Actor, ActorHandle, PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with the bases and the methods the units call
 // TESForm, TESForm::formType, TESObjectREFR, TESRace, EffectSetting, EffectSetting::associatedForm, ActiveEffect::GetBaseObject, a_race: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the units need
 // TESForm::unk08, TESForm::unk1B: GUESS(low)
 // TESRace::kFormType: GUESS(medium); the type byte that the image compares before it preloads the race models
 // g_global31dfd78: GUESS(low); the name a merged unit already uses
-// MenuControls: from skyrim/interface/MenuControls_95f730.h, labelled there
+// MenuControls, MenuControls::Function95f730: from skyrim/interface/MenuControls_95f730.h, labelled there
 // PlayerControls::Function7ae170, PlayerControls::Function7ae150, g_playerControls31a5698, g_actor31df300: GUESS(low); the merged units skyrim/controls/PlayerControls_7ae170.h, skyrim/controls/PlayerControls_7ae150.h and the units that compare against the actor at RVA 0x31df300 use the same names
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
