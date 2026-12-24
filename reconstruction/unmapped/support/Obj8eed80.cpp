@@ -6,7 +6,7 @@
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through reconstruction/bscore/BSTArray_3aa130.h
 #include "Obj8eed80.h"
 
-// Copies every value of a_rhs and then its array.
+// Copies the values of a_rhs, all but unk04, and then its array.
 Obj8eed80::Obj8eed80(const Obj8eed80& a_rhs) :
     unk00(a_rhs.unk00),
     unk08(a_rhs.unk08),

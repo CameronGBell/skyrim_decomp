@@ -22,6 +22,7 @@ inline bool HasBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 
 // Appends a_ref to the array when it is an enabled, undeleted door with teleport data whose base is not g_form31df298.
+// Returns kContinue in every case.
 std::uint32_t Obj2d1e70::operator()(NiPointer<TESObjectREFR> a_ref) const
 {
     if (a_ref && !HasBit(a_ref->formFlags, kDisabledBit) && !HasBit(a_ref->formFlags, kDeletedBit) &&

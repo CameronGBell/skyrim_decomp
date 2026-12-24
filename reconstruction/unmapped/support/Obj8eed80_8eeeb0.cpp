@@ -4,6 +4,7 @@
 // 0x8eeeb0 Obj8eed80::Obj8eed80
 // CI hash: 0x8eeeb0 ??0Obj8eed80@@QEAA@AEBUSource8eeeb0@@@Z
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through reconstruction/bscore/BSTArray_3aa130.h
+// a_source: GUESS(low); parameter names
 #include "Obj8eed80_8eeeb0.h"
 
 // Starts from the default values and copies the array of a_source.

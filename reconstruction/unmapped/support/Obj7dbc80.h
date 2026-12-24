@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SmallStorage7dbc80: GUESS(low) STANDIN; stands for BSTSmallArrayHeapAllocator, the name in the run-time type information
 // Obj7dbc80: GUESS(low); no owner evidence, named by address
-// Obj7dbc80::Obj7dbc80, Element7dbc80, Element7dbc80::Element7dbc80, Table7dbc80, Table7dbc80::Table7dbc80, Singleton7dbc80, Singleton7dbc80::Singleton7dbc80, Singleton7dbc80::~Singleton7dbc80, SmallStorage7dbc80::SmallStorage7dbc80, Allocate, Reallocate, Deallocate, QBuffer, g_obj7dbc80, g_invalid7dbc80, kCount, capacity, heap, local, items, i, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, N, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
+// Obj7dbc80::Obj7dbc80, Element7dbc80, Element7dbc80::Element7dbc80, Table7dbc80, Table7dbc80::Table7dbc80, Singleton7dbc80, Singleton7dbc80::Singleton7dbc80, Singleton7dbc80::~Singleton7dbc80, SmallStorage7dbc80::SmallStorage7dbc80, Allocate, Reallocate, Deallocate, ItemBlock, g_obj7dbc80, g_invalid7dbc80, kCount, capacity, heap, local, items, i, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, N, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -26,7 +26,7 @@ public:
     void Deallocate();
 
     // The element block: in place while the capacity is negative, else on the heap.
-    void* QBuffer() { return capacity < 0 ? local : heap; }
+    void* ItemBlock() { return capacity < 0 ? local : heap; }
 
     std::int32_t capacity;  // 00
     std::uint32_t unk04;    // 04
@@ -67,7 +67,7 @@ struct Table7dbc80 : SmallStorage7dbc80<0xA0>, BSTArrayBase
     {
         iSize = 0;
         if (InitialReserve(BSTArrayAllocatorFunctor<SmallStorage7dbc80<0xA0>>(this), kCount, sizeof(Element7dbc80))) {
-            Element7dbc80* const items = static_cast<Element7dbc80*>(QBuffer());
+            Element7dbc80* const items = static_cast<Element7dbc80*>(ItemBlock());
             for (std::uint32_t i = 0; i < kCount; ++i) {
                 new (items + i) Element7dbc80;
             }

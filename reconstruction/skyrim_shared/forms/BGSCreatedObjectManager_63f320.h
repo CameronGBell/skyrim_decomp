@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; community headers through BSSpinLock.h; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; BSSpinLock comes from the shared bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_lock: GUESS(low); parameter names
 // BGSCreatedObjectManager: EXE_RTTI
 // BGSCreatedObjectManager::AddPoison, BGSCreatedObjectManager layout (potions, lock): CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard, BSSpinLockGuard::_lock, potions, poisons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor's null test is as the listing has it
