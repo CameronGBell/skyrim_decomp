@@ -16,8 +16,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1632,
-      "matched_bytes": 184669
+      "verified_matches": 1630,
+      "matched_bytes": 184323
     },
     "ariizona": {
       "handle": "ariizona",
@@ -36,6 +36,15 @@
       "label": null,
       "verified_matches": 7001,
       "matched_bytes": 397235
+    },
+    "bastard07": {
+      "handle": "bastard07",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 50
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -70,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 651,
-      "matched_bytes": 71490
+      "verified_matches": 679,
+      "matched_bytes": 73119
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -268,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 181,
-      "matched_bytes": 15493
+      "verified_matches": 180,
+      "matched_bytes": 15400
     },
     "staff-member": {
       "handle": "staff-member",
