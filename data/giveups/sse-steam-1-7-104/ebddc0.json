@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xebddc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an interlocked compare-exchange loop",
+        "volatile shared cursors",
+        "std::atomic, as a test only"
+      ],
+      "still_differs": "the draft keeps the compare-exchange values in registers",
+      "suspected_cause": "an atomic wrapper of the engine",
+      "best_similarity": 11.4,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

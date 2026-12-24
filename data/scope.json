@@ -48,7 +48,7 @@
       "functions": 70156,
       "bytes": 15809731,
       "basis": "estimated",
-      "treatment": "in_scope",
+      "treatment": "game",
       "method": "Nearest vftable-labelled neighbour in .text$mn is an engine class; neighbourhood heuristic, upper end counts some std-labelled neighbourhoods."
     },
     {
@@ -57,7 +57,7 @@
       "functions": 9398,
       "bytes": 2580317,
       "basis": "estimated",
-      "treatment": "out_of_scope",
+      "treatment": "library",
       "method": "Nearest vftable-labelled neighbour is an hk* class. A 256 KiB window method gives about 7,600 functions, findings/community-resources.md."
     },
     {
@@ -66,7 +66,7 @@
       "functions": 2058,
       "bytes": 661641,
       "basis": "estimated",
-      "treatment": "out_of_scope",
+      "treatment": "library",
       "method": "Nearest vftable-labelled neighbour is a GFx class; most Scaleform code has no RTTI so this is a lower bound of at least 800 by the window method."
     },
     {
@@ -75,7 +75,7 @@
       "functions": 2651,
       "bytes": 363152,
       "basis": "estimated",
-      "treatment": "out_of_scope",
+      "treatment": "library",
       "method": "Nearest vftable-labelled neighbour is a bnet class. Window method: about 2,900 functions."
     },
     {
@@ -84,8 +84,8 @@
       "functions": 5883,
       "bytes": 1078377,
       "basis": "estimated",
-      "treatment": "out_of_scope",
-      "method": "Nearest vftable-labelled neighbour is a std or Concurrency class. Not split: std:: template instances the game instantiated are game code and counted when matched (docs/resource-guidelines.md); plain C runtime functions stay out of scope. This estimate has no measured split, so it stays a denominator estimate and is never edited by hand to follow matches."
+      "treatment": "library",
+      "method": "Nearest vftable-labelled neighbour is a std or Concurrency class. Not split: std:: template instances the game instantiated are game code and counted when matched (docs/resource-guidelines.md); plain C runtime functions are library code. This estimate has no measured split, so it stays a denominator estimate and is never edited by hand to follow matches."
     },
     {
       "id": "init",
@@ -120,7 +120,7 @@
       "functions": 1948,
       "bytes": 9844,
       "basis": "measured",
-      "treatment": "out_of_scope",
+      "treatment": "separate",
       "method": "Ghidra thunk and import-name classification."
     },
     {
@@ -207,7 +207,7 @@
         "functions": 2152,
         "bytes": 289230,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "NiStream",
@@ -404,7 +404,7 @@
         "functions": 6241,
         "bytes": 720751,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "BSTDerivedCreator<>",
@@ -601,7 +601,7 @@
         "functions": 3472,
         "bytes": 602161,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "TESObjectREFR",
@@ -798,7 +798,7 @@
         "functions": 538,
         "bytes": 180713,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "Actor",
@@ -845,7 +845,7 @@
         "functions": 552,
         "bytes": 70922,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "ActorMagicCaster",
@@ -1042,7 +1042,7 @@
         "functions": 11959,
         "bytes": 1502195,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [
           {
             "name": "CombatBehaviorTreeNodeObjectBase<>",
@@ -1239,7 +1239,7 @@
         "functions": 3039,
         "bytes": 475164,
         "basis": "measured",
-        "treatment": "out_of_scope",
+        "treatment": "library",
         "classes": [
           {
             "name": "hkp3AxisSweep",
@@ -1436,7 +1436,7 @@
         "functions": 20,
         "bytes": 2563,
         "basis": "measured",
-        "treatment": "out_of_scope",
+        "treatment": "library",
         "classes": [
           {
             "name": "GFxMovieView",
@@ -1519,7 +1519,7 @@
         "functions": 263,
         "bytes": 30010,
         "basis": "measured",
-        "treatment": "out_of_scope",
+        "treatment": "library",
         "classes": [
           {
             "name": "Callback<>",
@@ -1578,7 +1578,7 @@
         "functions": 1018,
         "bytes": 29461,
         "basis": "measured",
-        "treatment": "out_of_scope",
+        "treatment": "library",
         "classes": [
           {
             "name": "_Func_impl_no_alloc<>",
@@ -1637,7 +1637,7 @@
         "functions": 81378,
         "bytes": 17102053,
         "basis": "measured",
-        "treatment": "in_scope",
+        "treatment": "game",
         "classes": [],
         "method": "Ordinary functions no vftable slot or approved id name ties to a class. Of them, 8,751 (1,577,974 bytes) lie within 4 KiB between two functions of one class: an address-neighbourhood estimate, not an attribution.",
         "adjacent_estimate": {

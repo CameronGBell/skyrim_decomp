@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from repo_fixture import rmtree
 
@@ -100,6 +101,19 @@ class UnitTable(unittest.TestCase):
         self.assertEqual(ep.task_evidence(task, rows), [FINDING, 'findings/other.md'])
         self.assertIn(f'`{FINDING}`', lines[-1])
         self.assertEqual(ep.evidence_brief_lines(dict(task, functions=[]), rows), [])
+
+    def test_the_briefs_of_one_run_read_the_inventory_and_the_headers_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'reconstruction/area').mkdir(parents=True)
+            (root / 'reconstruction/area/Foo.h').write_text('')
+            with mock.patch.object(ep, 'progress_rows', return_value={}) as rows, mock.patch.object(ep, 'REPO', root):
+                for _ in range(3):
+                    self.assertEqual(ep.evidence_brief_lines({'functions': []}), [])
+            self.assertEqual(rows.call_count, 1)
+            headers = ep.repository_headers(root)
+            self.assertEqual(headers, {'Foo': 'area/Foo.h'})
+            self.assertIs(ep.repository_headers(root), headers)
 
     def test_check_labels_accepts_the_generated_table(self):
         import check_labels

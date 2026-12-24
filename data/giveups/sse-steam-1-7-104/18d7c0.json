@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline pair operator==, several loop and compare spellings",
+        "flag loop with select"
+      ],
+      "still_differs": "the draft lacks one repeated return block",
+      "suspected_cause": "the original comparison operator",
+      "best_similarity": 87.43,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

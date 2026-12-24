@@ -240,8 +240,6 @@ def build(data, trends_file=None):
         shutil.copytree(ROOT / 'site/ui', output / 'ui', dirs_exist_ok=True)
     if (ROOT / 'docs/go.md').exists():
         (output / 'agents.md').write_text(agent_page((ROOT / 'docs/go.md').read_text(encoding='utf-8')), encoding='utf-8')
-    (output / 'model-trend.svg').write_text(build_model_trend.render(trends), encoding='utf-8')
-    (output / 'progress-trend.svg').write_text(build_model_trend.render_cumulative(trends), encoding='utf-8')
     for name in ('progress.svg', 'progress-map.svg'):
         graphic = ROOT / 'docs' / name
         if graphic.exists():

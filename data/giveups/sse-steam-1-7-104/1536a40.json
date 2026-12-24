@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1536a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "member assignments in offset order",
+        "value-initialised colour",
+        "value-initialised depth of field",
+        "colour assigned after depth of field"
+      ],
+      "still_differs": "the draft writes the members in another order",
+      "suspected_cause": "the original member initialisers",
+      "best_similarity": 86.24,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

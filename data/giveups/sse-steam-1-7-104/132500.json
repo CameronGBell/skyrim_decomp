@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x132500",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "an explicit instantiation of allocator_traits construct",
+        "std::allocator construct",
+        "a free function that calls allocator construct",
+        "a custom allocator"
+      ],
+      "still_differs": "the draft does not store its first argument",
+      "suspected_cause": "the type or form of the first parameter",
+      "best_similarity": 82.64,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

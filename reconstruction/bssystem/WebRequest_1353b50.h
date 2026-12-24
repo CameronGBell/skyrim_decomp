@@ -1,0 +1,99 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Reply1353b50, Reply1356040, Reply1357580, Reply13598f0, Reply135b200, Reply1362720, Reply1363320, Reply13642a0, Reply1367130, Reply1368430, Reply1368ec0, Reply1369d00, Reply137f7f0, Reply139d050, Reply139f230, Reply13cd7c0, Reply14241f0, Reply143d090: GUESS(low) STANDIN; what each request asks for is not known
+// WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk0C, unk10, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
+// a_method, a_settings, a_priority, a_callback, a_isSecure, a_canRetry: GUESS(low); the constructor only passes them on
+#pragma once
+
+#include <cstdint>
+
+extern const wchar_t g_acceptHeader[];  // external: 0x1af2028, the name of the header
+extern const wchar_t g_acceptedType[];  // external: 0x1b0d650, the content type the request accepts
+
+class WebRequestBase
+{
+public:
+    // callee at 0x13d39a0
+    WebRequestBase(std::uint32_t a_method, void* a_settings, std::uint32_t a_priority, bool a_isSecure, bool a_canRetry);
+    virtual ~WebRequestBase();  // callee at 0x13283c0
+
+    void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
+
+    std::uint32_t unk08;                 // 08
+    bool          unk0C;                 // 0C
+    std::uint64_t unk10[0x21FA8 / 8];  // 10
+};
+static_assert(sizeof(WebRequestBase) == 0x21FB8, "the result follows the base");
+
+// What the server sent back.
+struct WebRequestResult
+{
+    WebRequestResult();  // callee at 0x12ffec0
+    ~WebRequestResult();  // callee at 0x128b600
+
+    std::uint64_t unk00;                // 00
+    std::uint64_t unk08[0x1068 / 8];  // 08
+};
+
+// Who hears about a reply; it can only be handed on.
+template <class Reply>
+struct RequestCallback
+{
+    RequestCallback(RequestCallback&& a_other) : target(a_other.target), context(a_other.context)
+    {
+        a_other.target = nullptr;
+        a_other.context = nullptr;
+    }
+
+    ~RequestCallback();  // declared only; the addresses are in the .cpp
+
+    void* target;   // 00
+    void* context;  // 08
+};
+
+// A request that accepts one type of content.
+template <class Reply>
+class WebRequest : public WebRequestBase
+{
+public:
+    WebRequest(std::uint32_t a_method, void* a_settings, std::uint32_t a_priority, RequestCallback<Reply>&& a_callback, bool a_isSecure,
+        bool a_canRetry);
+    ~WebRequest() override;
+
+    void Prepare();
+
+    WebRequestResult       result;    // 21FB8
+    RequestCallback<Reply> callback;  // 23028
+    void*                  unk23038;  // 23038
+};
+
+template <class Reply>
+WebRequest<Reply>::WebRequest(std::uint32_t a_method, void* a_settings, std::uint32_t a_priority, RequestCallback<Reply>&& a_callback, bool a_isSecure,
+    bool a_canRetry) :
+    WebRequestBase(a_method, a_settings, a_priority, a_isSecure, a_canRetry),
+    callback(static_cast<RequestCallback<Reply>&&>(a_callback)),
+    unk23038(nullptr)
+{
+    Prepare();
+    SetHeader(g_acceptHeader, g_acceptedType);
+}
+
+struct Reply1353b50;
+struct Reply1356040;
+struct Reply1357580;
+struct Reply13598f0;
+struct Reply135b200;
+struct Reply1362720;
+struct Reply1363320;
+struct Reply13642a0;
+struct Reply1367130;
+struct Reply1368430;
+struct Reply1368ec0;
+struct Reply1369d00;
+struct Reply137f7f0;
+struct Reply139d050;
+struct Reply139f230;
+struct Reply13cd7c0;
+struct Reply14241f0;
+struct Reply143d090;

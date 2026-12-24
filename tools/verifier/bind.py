@@ -55,7 +55,10 @@ the game encodes; in order:
 2. an entry already in `symbols.json`;
 3. by position: the target's own relocated field at the same offset, decoded from the local
    image, when that RVA is one of the pack's listed references of this function (so a
-   misaligned candidate cannot bind a wrong address: the decoded value must be a known target);
+   misaligned candidate cannot bind a wrong address: the decoded value must be a known target).
+   A table read through the image base (`[base + index + table]`) is not in the pack's list; there the
+   target's own code must have such an operand at that offset (`image_base_fields`; a range that cannot be
+   decoded to its end is read up to the function's first switch table);
 4. the one pack reference whose community name equals the symbol's qualified name, or failing
    that its member name.
 
@@ -134,6 +137,7 @@ import shutil
 import struct
 import subprocess
 import sys
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -285,7 +289,8 @@ def admitted_static_helper(obj, name):
     Such a helper is not an external definition, so this binder cannot bind it by name; it is compared on its
     own through the internal boundary (tools/static_helper_task.py), and is neither unbound nor an ignored hint.
     """
-    if not name.startswith('??__') or not name.endswith('@@YAXXZ'):
+    from static_helper_name import STATIC_HELPER
+    if not STATIC_HELPER.fullmatch(name):
         return False
     from ci_target_hash_check import static_helper  # lazy: that module imports this one's callers
     try:
@@ -595,6 +600,73 @@ def by_position(image, fn_rva, rel):
     if rel.kind == ADDR32NB:
         return struct.unpack('<I', field)[0]
     return None
+
+
+def image_base_fields(image, rva, size):
+    """{field offset: target RVA} of the function's image-base-relative operands (`[base + index + table]`).
+
+    The analysis lists no reference for such an operand, so a pack does not name a table read this way. The
+    image's own code does: the operand's base register holds the image base. A range that cannot be decoded to
+    its end is read up to the function's first switch table. Empty when there is none, when decoding does not end
+    exactly there, or when an operand names a place in what was read as code.
+    """
+    if image is None or not size:
+        return {}
+    imagemodel, x64 = decoder()
+    end = rva + size
+    try:
+        code = image.read(rva, size, 'bind')[1]
+        rows = imagemodel.field_records(code, rva, size, image.image_base, end)[0]
+    except Reject:
+        return {}
+    except x64.DecodeError:
+        table = switch_table_offset(code, rva, image.image_base)
+        if table is None:
+            return {}
+        rows, _insns, _flags, stop = imagemodel.field_records(code, rva, size, image.image_base, end, table_start=table)
+        if stop != table or any(kind == 'ADDR32NB' and rva <= target < rva + table
+                                for _offset, _width, kind, _tail, target in rows):
+            return {}
+    return {offset: target for offset, _width, kind, _tail, target in rows if kind == 'ADDR32NB'}
+
+
+def decoder():
+    """The instruction decoder of tools/analysis (imagemodel, x64), imported only when code must be read."""
+    analysis = str(REPO / 'tools/analysis')
+    if analysis not in sys.path:
+        sys.path.append(analysis)
+    import imagemodel
+    import x64
+    return imagemodel, x64
+
+
+def switch_table_offset(code, rva, image_base):
+    """Offset of the first switch table in the function's own range, or None.
+
+    MSVC puts the tables after the code, and the recorded range can hold them. A table is what an
+    image-base-relative operand of an instruction before it names, inside the range and no later than the
+    first bytes that are no instruction, when it starts with a run of addresses in the range
+    (`export_pack.tables_in_range`).
+    """
+    imagemodel, x64 = decoder()
+    import export_pack
+    stopped = 0
+    try:
+        while stopped < len(code):
+            stopped += x64.decode(code, stopped, stopped, len(code)).length
+    except x64.DecodeError:
+        pass
+    end = rva + len(code)
+    own = SimpleNamespace(read=lambda at, count: code[at - rva:at - rva + count])
+    fields = imagemodel.field_records(code, rva, len(code), image_base, end, table_start=stopped)[0]
+    first = None
+    for offset, _width, kind, _tail, target in fields:
+        if first is not None and offset >= first:
+            break  # table data that happened to decode
+        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
+                and export_pack.tables_in_range(own, rva, end, {target})):
+            first = min(target - rva, first if first is not None else target - rva)
+    return first
 
 
 pool_constant_bytes = literal_content.pool_constant
@@ -1650,6 +1722,7 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         fn_rva = parse_rva(fn['rva'])
         refs = pack_references(repo, fn)
         known = {r for r, _ in refs}
+        table_fields = None  # read once, and only for an image-base-relative reference
         calls, places = lifetime_calls(repo, fn)
         life_known = {r for entries in calls.values() for r, _ in entries}
         life_refs = [(r, [n]) for entries in calls.values() for r, n in entries if n]
@@ -1743,6 +1816,12 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                 pos, addend = None, 0
                 if value is None and base is not None:
                     pos = by_position(image, base, rel)
+                    if rel.kind == ADDR32NB and pos is not None and not is_funclet:
+                        if table_fields is None:
+                            size = parse_rva(fn['size']) if fn.get('size') is not None else None
+                            table_fields = image_base_fields(image, fn_rva, size)
+                        if table_fields.get(rel.offset) == pos:
+                            accept = accept | {pos}
                     # The field encodes the symbol plus the member offset the candidate stores in it, and
                     # the comparator adds that offset back, so the symbol's own RVA is what is bound. The
                     # pack lists the address actually used, so either form is evidence.

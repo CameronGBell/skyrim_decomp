@@ -21,10 +21,9 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
 A function counts as `matched` only after both host comparisons and one review; a local pass is a
 candidate. A function that fails stays a draft and the bot comment names a reason code. The bot keeps
 one comment per PR and edits it for each new push. Fix it and push to the same branch.
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 
 ## Check the generators first
 
@@ -70,7 +69,7 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 
@@ -100,6 +99,7 @@ Static initialisers and teardowns (`./sr sheet <rva>` shows a `static-initialize
 source, a namespace-scope static global of its real type, and name the compiler-made helper in a
 `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line (`??__E` for an initialiser). `compare`, the bot and the CI hash job compare
 the helper on its own through the internal comparator; do not hand-write the helper or add a global only to produce it.
+The teardown of a static inside a function is named differently: see [the contributor card](contributor-card.md).
 An initialiser and a teardown of equal size can hash alike, so the line must name the one of the row's kind.
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections. Optional
@@ -202,7 +202,7 @@ terms; the project grants no rights in the game. Continue only if they agree.
 Packs, listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics and paths never go
 into a commit, PR, issue or comment. A PR containing disassembly or decompiler names (`FUN_`,
 `param_1`, `local_28`), inline assembly, byte arrays or host paths is blocked by an automatic scan
-that reports only rule codes and line numbers. Squash merging replaces your commit messages with the
+that reports only rule codes and line numbers (one exception for byte arrays: `PROVENANCE.md`, "Library lookup tables"). Squash merging replaces your commit messages with the
 bot's, so your history is not published.
 
 ## If you can't match it
@@ -259,6 +259,11 @@ Steam credentials.
 adds a private `decomp.c`. Treat it as an untrusted hint for control flow and types; write your own
 source, because `compare` decides the match.
 
+You can match without it. `start` still writes the function's machine code from your own copy of the game
+(`listing.txt`, which needs LLVM; `setup` offers to install it): draft from that and run `compare`. The 18 GiB
+is free RAM, not installed RAM, so on a computer with more than that, close other programs and run
+`./sr --yes setup` again to get the decompiler.
+
 ## Recommended: CrashLogger PDB names
 
 The repository carries names and layouts generated from the community "CrashLogger PDBs"
@@ -307,6 +312,9 @@ deletion-only branch. Remove the unit first, in a pull request that does nothing
   the same pull request takes it out of this route.
 - No `matched` function may lose its unit: each function the files name is not `matched`, or its record names
   another unit that stays.
+- A function that is not `matched` can still keep the record of an older attempt. The check then names it: ask a
+  maintainer to run `python3 tools/unit_deletion.py release 0x<rva>` in a separate pull request, and then update
+  your branch from `main`.
 - Claim the functions that are not `matched` first, and wait until the claim is at least 15 minutes old, also for
   a single function. Then open the pull request with `gh pr create`, with the `Claim: #<issue>` line and the
   reason in its description, and post a self-review (`python3 tools/contrib.py self-review <PR>`,

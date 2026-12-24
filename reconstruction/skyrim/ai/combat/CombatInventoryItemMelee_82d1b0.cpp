@@ -1,13 +1,14 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: drafted from the pinned image listing and the CrashLogger PDB name; no upstream code adapted.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names and layouts; FO4 PDB hints; through CombatObject.h, CommonLibSSE-NG declarations).
+// Code origin: adapted from the merged unit skyrim/ai/combat/CombatInventoryItemOneHandedBlock_82e0e0 (0x82e0e0): same constructor for another item class; callees, data and types checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x82d1b0 CombatInventoryItemMelee::ctor
-// Adapted bodies: none
+// CI hash: 0x82d1b0 ??0CombatInventoryItemMelee@@QEAA@PEAVTESForm@@MM@Z
+// Adapted bodies: CombatInventoryItemMelee::CombatInventoryItemMelee from reconstruction/skyrim/ai/combat/CombatInventoryItemOneHandedBlock_82e0e0.cpp
 #include "CombatInventoryItemMelee_82d1b0.h"
 
-// CombatInventoryItemMelee::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-CombatInventoryItemMelee::CombatInventoryItemMelee(void* a_first, void* a_second, float a_value)
-    : CombatInventoryItem()
+// Constructs the base and keeps the item's maximum range.
+CombatInventoryItemMelee::CombatInventoryItemMelee(TESForm* a_item, float a_itemScore, float a_maxRange) :
+    CombatInventoryItem(a_item, a_itemScore)
 {
-    value30 = a_value;
+    maxRange = a_maxRange;
 }

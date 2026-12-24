@@ -6,8 +6,10 @@
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TargetEffect::Dispel, MagicTarget::DispelEffectsFromItem_1405527C0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is part of the recorded name, not an address in this build
-// TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, unknown08, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
+// TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, MagicTarget::unk08, MagicTarget::unk10, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
 // MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low)
+// MagicTarget::ForEachActiveEffectVisitor: EXE_RTTI
+// MagicTarget::ForEachActiveEffectVisitor::Accept: CRASHLOGGER_PDB(59818@2026.10.24); the return type is a guess
 #pragma once
 
 #include <cstdint>
@@ -46,6 +48,14 @@ public:
 class MagicTarget
 {
 public:
+    // Base of the functors that walk the active effects.
+    class ForEachActiveEffectVisitor
+    {
+    public:
+        virtual ~ForEachActiveEffectVisitor() {}                   // 00
+        virtual std::uint32_t Accept(TargetEffect* a_effect) = 0;  // 01
+    };
+
     virtual ~MagicTarget();
     virtual bool AddTarget(void*);
     virtual TESObjectREFR* GetTargetStatsObject();  // compared: 0x17ee10
@@ -59,9 +69,8 @@ public:
     void DispelEffectsFromItem_1405527C0(void* a_item, bool a_flag);
     float Function5d1930(void* a_item);
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown08[0x10];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 

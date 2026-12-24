@@ -17,7 +17,8 @@ checkouts are private clones under `.local/`, so CI does not run it. It reports,
   that class (or a base) is reported with a suggestion to use the community label;
 - a name labelled SIBLING(<owner>/<repo>@<rev>, ...) must exist in that sibling decompilation's
   clone ("sibling_checkouts" in the config, default `.local/sources/fnv_decomp`): in its headers
-  under `include/`, or as a compiled function of that class in its `build/units.json`; a GUESS
+  under `include/`, as a compiled function of that class in its build list (`build/units.json`, or
+  the files of `build/units/`), or in a file the unit cites on a `Sibling source:` line; a GUESS
   name the sibling has in the same class is reported with a suggestion to use SIBLING;
 - every `Sibling source: <repo>@<rev> <path>[:<line>]` header line names a file (and a line within
   it) that exists in the clone;
@@ -61,11 +62,13 @@ DEFAULT_CHECKOUTS = {
 # only its allowed game-code folders and never mixed generated aggregates.
 DEFAULT_SIBLINGS = {'momusdigital/fnv_decomp': '.local/sources/fnv_decomp',
                     'momusdigital/f3_decomp': '.local/sources/f3_decomp',
+                    'momusdigital/f4_decomp': '.local/sources/f4_decomp',
                     'fo4-private': '.local/sources/fo4-private'}
 SIBLING_DIRS = ('include',)
 # Name lists at a checkout's root, read as declarations (meh321's has no headers).
 NAME_LISTS = ('skyrimae.rename',)
 UNITS_LIST = 'build/units.json'
+UNITS_DIR = 'build/units'  # f4_decomp splits the same list over numbered files here
 COMMUNITY = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), [^)]*\)')
 SIBLING = re.compile(rf'SIBLING\(({SIBLING_ID})@([0-9a-f]{{7,40}}), [^)]*\)')
 NAME = re.compile(r'~?[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*')
@@ -161,7 +164,7 @@ def enumerators(body):
 class Index:
     """Scopes, declared identifiers and enum values of one community checkout."""
 
-    def __init__(self, root, dirs=('include', 'src'), function_names=False):
+    def __init__(self, root, dirs=('include', 'src'), function_names=False, lists=True):
         self.root = Path(root)
         self.scopes = {}     # simple name -> {'declared': set, 'bases': set}
         self.enums = {}      # enum simple name -> {enumerator: set of values (None when unknown)}
@@ -184,11 +187,25 @@ class Index:
                     self.tokens.update(fn['qualified'].split('::'))
                     entry = self.scopes.setdefault(fn['class'].split('::')[-1], {'declared': set(), 'bases': set()})
                     entry['declared'].add(fn['name'])
+        if not lists:
+            return
         for name in NAME_LISTS:
             if (self.root / name).is_file():
                 self.add_name_list(self.root / name)
         if (self.root / UNITS_LIST).is_file():
             self.add_units(self.root / UNITS_LIST)
+        for path in sorted((self.root / UNITS_DIR).glob('*.json')):
+            self.add_units(path)
+
+    @classmethod
+    def of_files(cls, root, paths):
+        """An index of just these files (relative paths) of a checkout, without its name or build lists."""
+        index = cls(root, dirs=(), lists=False)
+        for rel in paths:
+            raw = (index.root / rel).read_text(errors='replace')
+            index.lines[rel] = raw.splitlines()
+            index.add(strip(raw), rel)
+        return index
 
     def add_units(self, path):
         """A sibling decompilation's build list (fnv_decomp's `build/units.json`): every compiled
@@ -417,6 +434,33 @@ class Checker:
                 self.indexes[key] = Index(path, dirs=SIBLING_DIRS)
         return self.indexes[key]
 
+    def cited_index(self, repo, path):
+        """The sibling files the unit (this file and its .h/.cpp partner) cites, indexed, or None.
+
+        f4_decomp declares most types inside the source file that uses them, so its headers and build
+        list do not hold every name a cited body gives. Reading all of its sources takes about a minute;
+        the cited files are the ones the unit says it used. The anonymous sibling is never read here."""
+        root = self.siblings.get(repo)
+        if repo == 'fo4-private' or repo not in SIBLING_SOURCES or root is None or not root.is_dir():
+            return None
+        head, base, cited = checkout_head(root), root.resolve(), set()
+        for part in {path, path.with_suffix('.h'), path.with_suffix('.cpp')}:
+            if not part.is_file():
+                continue
+            for m in SIBLING_HEADER.finditer(part.read_text()[:4000]):
+                rel = m.group(3)
+                if m.group(1) != repo or not head or not head.startswith(m.group(2)) or '..' in Path(rel).parts:
+                    continue
+                target = (root / rel).resolve()
+                if target.is_relative_to(base) and target.is_file():
+                    cited.add(rel)
+        if not cited:
+            return None
+        key = ('cited', repo, tuple(sorted(cited)))
+        if key not in self.indexes:
+            self.indexes[key] = Index.of_files(root, sorted(cited))
+        return self.indexes[key]
+
     def index(self, repo, rev, where, findings, sibling=False):
         path = (self.siblings if sibling else self.checkouts).get(repo)
         if path is None or not path.is_dir():
@@ -472,6 +516,9 @@ class Checker:
                         community_names[name] = (repo, index)
                         community_names.setdefault(name.split('::')[-1], (repo, index))
                     if all(index.has(name, hint) is None for hint in hints):
+                        cited = self.cited_index(repo, path) if sibling else None
+                        if cited is not None and any(cited.has(name, hint) for hint in hints):
+                            continue
                         where_in = name.rsplit('::', 1)[0] if '::' in name else ' or '.join(h for h in hints if h)
                         findings.append(f'{where}: a SIBLING-labelled name has no declaration in the sibling checkout'
                                         if sibling and self.no_sibling_names else
@@ -485,9 +532,9 @@ class Checker:
                         if '::' not in name and hint is None:
                             continue
                         found = None
-                        for repo, path in self.checkouts.items():
-                            if path.is_dir():
-                                index = self.indexes.get(repo) or self.indexes.setdefault(repo, Index(path))
+                        for repo, checkout in self.checkouts.items():
+                            if checkout.is_dir():
+                                index = self.indexes.get(repo) or self.indexes.setdefault(repo, Index(checkout))
                                 if index.has(name, hint) == 'scope':
                                     found = repo
                                     break
