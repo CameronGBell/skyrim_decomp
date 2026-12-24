@@ -117,8 +117,11 @@ that a library recorded here defines in its published source, whatever its permi
    holds only tables does not pass the lint.
 
 The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
-in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,
-file and table; do not post the values. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
+in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). At the revisions it names, it holds
+every such table of these parts: stb's `stb_image.h`, the main folders of zlib and libpng, `lib/` of LZ4, `src/` of
+LibTomCrypt without the self-test data, DirectXMath, and the C++ files in `DirectXTex/`. Other parts (the other stb
+headers, examples, `contrib/`, shaders) are not covered. For another table, open an issue that names the library,
+revision, file and table; do not post the values. The record of a new library brings its tables along. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
 no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;
