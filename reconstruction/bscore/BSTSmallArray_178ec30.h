@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTSmallArray_19aa30.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTSmallArray_19aa30.h; CrashLogger PDB names).
 // Code origin: original, except the inline BSTSmallArrayHeapAllocator::GetData, which is adapted in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmallArrayHeapAllocator::GetData, through BSTSmallArray_19aa30.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT).
 // bhkCharProxyController: EXE_RTTI
+// BSXAudio2Audio::CreateMonitor, BSXAudio2Audio::ReleaseMonitor, ActorMagicCaster::dtor_impl, BSResource::ID::ID (named in comments): CRASHLOGGER_PDB(59818@2026.10.24)
 // Position523470, x, y, z, ResourceIDcdb780, unk00, MonitorSlotcd7cc0, unk08, Buffercdc470: GUESS(low)
 #pragma once
 

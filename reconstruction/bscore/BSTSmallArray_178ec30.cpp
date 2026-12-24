@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTSmallArray_19aa30.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSTSmallArray_19aa30.h; CrashLogger PDB names).
 // Code origin: original, except the inline BSTSmallArrayHeapAllocator::GetData, which is adapted in the included header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTSmallArrayHeapAllocator::GetData, through BSTSmallArray_19aa30.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT).
 // g_positions20b3660, g_casterNumbers20b4880, g_menuNumbers20baeb8, g_menuNumbers20bb138, g_monitorSlots20cc7e0, g_monitorSlots20cc870, g_resourceIDs20cc938, g_freeBuffers20cc970, g_charProxyControllers: GUESS(low); named after the content, with the address where the use is not clear
+// BSXAudio2Audio::CreateMonitor, BSXAudio2Audio::ReleaseMonitor, ActorMagicCaster::dtor_impl, BSResource::ID::ID (named in comments): CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x178ec30 g_positions20b3660 (teardown)
 // CI hash: 0x178ec30 ??__Fg_positions20b3660@@YAXXZ
 // 0x1791d30 g_casterNumbers20b4880 (teardown)
@@ -25,7 +26,7 @@
 
 // Small arrays released when the process ends. The number of elements that fit inline is the size
 // in the run-time type name of the allocator, divided by the size of an element.
-static BSTSmallArray<Position523470, 9> g_positions20b3660;  // 0x20b3660; 0x523470 adds up to nine positions and 0x523200 takes one out
+static BSTSmallArray<Position523470, 9> g_positions20b3660;  // 0x20b3660; 0x523470 puts up to nine positions in it and 0x523200 takes one out
 static BSTSmallArray<std::uint32_t, 1> g_casterNumbers20b4880;  // 0x20b4880; 0x5c1120 adds the number that an actor caster keeps at 0xF4, once each; ActorMagicCaster::dtor_impl (0x5bf230) uses the array too
 static BSTSmallArray<std::int32_t, 10> g_menuNumbers20baeb8;  // 0x20baeb8; 0x9449e0 fills it with the numbers of a script array, and 0x945e20 gives them back to the script
 static BSTSmallArray<std::int32_t, 9> g_menuNumbers20bb138;  // 0x20bb138; 0x9534e0 fills it with the numbers of a script array, and 0x9547b0 gives them back to the script
