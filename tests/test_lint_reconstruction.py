@@ -502,7 +502,8 @@ class LibraryTableTests(unittest.TestCase):
     LABEL = '// g_toy: COMMUNITY(someone/toylib@0123abcd, MIT)\n'
 
     def setUp(self):
-        known = {lint.table_digest('{ %s }' % self.ROWS): ('someone/toylib', 'toy.cpp at 0123abcd, g_toy')}
+        known = {lint.table_digest('{ %s }' % self.ROWS): {'someone/toylib': 'toy.cpp at 0123abcd, g_toy',
+                                                             'someone/twin': 'twin.c at 4567cdef, g_twin'}}
         patch = mock.patch.object(lint, 'LIBRARY_TABLES', known)
         patch.start()
         self.addCleanup(patch.stop)
@@ -514,6 +515,9 @@ class LibraryTableTests(unittest.TestCase):
     def test_the_recorded_table_is_accepted_in_any_layout(self):
         self.assertEqual(self.hits(self.ROWS), 0)
         self.assertEqual(self.hits(self.ROWS.replace(' ', '').rstrip(',') + ' // the last row'), 0)
+
+    def test_the_same_values_in_a_second_library_are_accepted_under_its_label(self):
+        self.assertEqual(self.hits(self.ROWS, '// g_twin: COMMUNITY(someone/twin@4567cdef, Zlib)\n'), 0)
 
     def test_the_library_label_is_required(self):
         for label in ('', '// g_toy: COMMUNITY(someone/other@0123abcd, MIT)\n'):
@@ -550,10 +554,12 @@ class LibraryTableTests(unittest.TestCase):
 
 class LibraryTableRecordTests(unittest.TestCase):
     def test_every_recorded_table_names_a_known_library_and_its_revision(self):
-        for digest, (repository, place) in lint.LIBRARY_TABLES.items():
+        for digest, places in lint.LIBRARY_TABLES.items():
             self.assertRegex(digest, r'\A[0-9a-f]{64}\Z')
-            self.assertIn(repository, lint.MIT_LIBRARIES)
-            self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+            self.assertTrue(places)
+            for repository, place in places.items():
+                self.assertIn(repository, lint.LIBRARY_NOTICES)
+                self.assertRegex(place, r' at [0-9a-f]{8}, \S')
 
 
 class LineNumberTests(unittest.TestCase):
