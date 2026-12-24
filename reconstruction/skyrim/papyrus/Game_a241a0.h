@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, IVirtualMachine, IVirtualMachine::TraceStack, Severity, Severity::kError, a_str, a_stackID, a_severity, a_radius: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the unit needs
 // TES: EXE_RTTI
-// Game::Functiona241a0, Game::Functiona24450, TES::Function1aa430, TES::Function1aa4b0, TESForm::Slot01, TESForm::Slot26, TESForm::Slot27, TESForm::unk08, IVirtualMachine::Slot00, IVirtualMachine::Slot01, a_vm, a_stackId, a_base, a_x, a_y, a_z, a_form, a_searchFrom, a_result, result, found, searchFrom, handle: GUESS(low)
+// Game::Functiona241a0, Game::Functiona24450, TES::Function1aa430, TES::Function1aa4b0, TESForm::Slot01..Slot27, TESForm::unk08, IVirtualMachine::Slot00, IVirtualMachine::Slot01, a_vm, a_stackId, a_base, a_x, a_y, a_z, a_form, a_searchFrom, a_result, result, found, searchFrom, handle: GUESS(low)
 // Game: GUESS(low); the script functions of the game type
 // NiPoint3: from reconstruction/unmapped/support/NiPoint3_1a18a0.h, labelled there
 // g_tes32303b8, g_invalidHandle219e55c, g_text199f740: GUESS(low); the logged text stays in the image
@@ -82,8 +82,7 @@ public:
     virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
 };
 
-// The two searches take the radius as a float; the accepted units of the searches declare a 64-bit value there and
-// only pass it on.
+// The two searches that the script functions call.
 class TES
 {
 public:
