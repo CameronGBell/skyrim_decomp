@@ -37,10 +37,9 @@ once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE`
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
 Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 `submit <task> <task>...` (or
 `submit --all-dirty`) puts several tasks' units in one PR; `preflight` takes the same arguments.
 `./sr preflight --base <ref>` checks shared source edits in the working tree. Add `--staged` to check
@@ -93,6 +92,8 @@ including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
 `\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
 byte arrays is a recorded lookup table of an MIT library (`PROVENANCE.md`, "Library lookup tables").
+Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
+recorded libraries and says how to add one with a permissive licence.
 
 FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
 
@@ -134,7 +135,7 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 

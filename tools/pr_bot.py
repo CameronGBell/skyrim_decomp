@@ -94,7 +94,7 @@ import header_check  # noqa: E402
 import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
-from contrib_publication import MAX_FUNCTIONS  # noqa: E402
+from contrib_publication import MAX_FUNCTIONS, PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
@@ -132,7 +132,7 @@ CHECK_JOBS = ('check', 'Infrastructure checks / check')
 REVIEW_MODEL = 'gpt-6.1-terra'
 # Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
 CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
-CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
+CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-6'
 AGY_BIN = shutil.which('agy') or 'agy'
 AGY_REVIEW_MODEL = 'gemini-4-neon-high'
 AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
@@ -219,7 +219,7 @@ BATCH_LINE = ('Small request: please batch 50 to 200 functions in one PR next ti
               'mixing classes is fine; each PR costs a full verification and merge cycle. This one is still processed.')
 # A merged PR this large gets a thank-you inside the one sticky comment.
 BIG_PR_FUNCTIONS = 50
-BIG_PR_THANKS = 'Thank you for a big batch. Send the next one whenever it is ready; more per PR is welcome.'
+BIG_PR_THANKS = f'Thank you for a big batch. Send the next one whenever it is ready; up to {PR_FUNCTIONS} functions per PR is welcome.'
 RUNBOOK = 'docs/reviewer-runbook.md'
 # Generated from data/progress.json; a mapping PR omits them and the bot regenerates them on main.
 GENERATED = frozenset(('reconstruction/INDEX.md', 'docs/progress.svg', 'docs/progress-map.svg'))
@@ -2956,7 +2956,8 @@ class Bot:
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
-                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400, hash_wait=1800, max_functions=MAX_FUNCTIONS),
+                            review_workers=REVIEW_CHUNK_WORKERS, compare_workers=None, compare_timeout=5400,
+                            max_pr_files=os.environ.get('SR_MAX_PR_FILES', ''), hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
         self.main_watch = MainWatch(self.fetch_main_red)
@@ -3127,17 +3128,26 @@ class Bot:
         self.login = operator_login(self.run, self.github_env)
 
     def resolve_maintainers(self):
-        override = repo_slug.configured_maintainers(self.github_env)
-        if override is not None:
-            self.maintainers = override
-        else:
-            try:
-                pages = self.gh_json('api', '--paginate', '--slurp',
-                                     f'repos/{REPOSITORY}/collaborators?per_page=100', timeout=30)
-                self.maintainers = repo_slug.collaborator_maintainers(row for page in pages for row in page)
-            except (Stop, OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
-                print('GitHub collaborators lookup failed; using the legacy maintainer set. '
-                      'Set SR_MAINTAINERS if needed.', file=sys.stderr)
+        """GitHub's maintainers plus any in SR_MAINTAINERS. The setting cannot replace the list: a copy goes stale, and a
+        bot that does not know a new maintainer takes the PRs that maintainer's bot is working on."""
+        configured = repo_slug.configured_maintainers(self.github_env)
+        try:
+            pages = self.gh_json('api', '--paginate', '--slurp',
+                                 f'repos/{REPOSITORY}/collaborators?per_page=100', timeout=30)
+            listed = repo_slug.collaborator_maintainers(row for page in pages for row in page)
+        except (Stop, OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+            used = 'the legacy maintainer set' if configured is None else 'only SR_MAINTAINERS'
+            print(f'GitHub collaborators lookup failed; using {used}. '
+                  'A maintainer missing from it is ignored, and so are their claims: set SR_MAINTAINERS to all of them.',
+                  file=sys.stderr)
+            if configured is not None:
+                self.maintainers = configured
+            return
+        missing = sorted(listed - configured) if configured else []
+        if missing:
+            print(f'SR_MAINTAINERS lacks {", ".join(missing)}; counting them, as GitHub lists them as maintainers',
+                  file=sys.stderr)
+        self.maintainers = listed | (configured or frozenset())
 
     def authenticate(self):
         self.identify()
@@ -3303,8 +3313,11 @@ class Bot:
             raise Waiting('claude reviewer paused after a provider failure')
         text = None
         try:
+            # Without the operator's connected MCP tools and skills: the reviewer may not use them, and their
+            # descriptions alone can be over 100,000 tokens in every request.
             result = self.claude_call(model, prompt, out, [
                 CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
+                '--strict-mcp-config', '--disable-slash-commands',
                 '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
         except FileNotFoundError:
             why = 'claude binary missing'
@@ -3477,16 +3490,18 @@ class Bot:
         units = self_review.changed_units(self.changed_files(number))
         if not units:
             return {}
-        texts = {}
         with self.root_lock:
             self.fetch_missing_head(number, head)
             base = self.run(['git', 'merge-base', 'origin/main', head]).stdout.decode().strip()
-            for unit in units:
-                texts[unit] = tuple([shown.stdout.decode('utf-8', 'replace') for suffix in self_review.UNIT_SUFFIXES
-                                     if (shown := self.run(['git', 'show', f'{ref}:{unit[:-4]}{suffix}'],
-                                                           check=False)).returncode == 0]
-                                    for ref in (head, base))
-        return texts
+            specs = {(unit, ref): [f'{ref}:{unit[:-4]}{suffix}' for suffix in self_review.UNIT_SUFFIXES]
+                     for unit in units for ref in (head, base)}
+            # One git process for all of them: one each took about 7 minutes on Windows for a PR of 1,896 units.
+            blobs = self._cat_file_batch(self.run, list(dict.fromkeys(s for group in specs.values() for s in group)))
+        if blobs is None:
+            raise Stop(f'could not read the changed units of PR #{number}')
+        return {unit: tuple([blobs[spec].decode('utf-8', 'replace') for spec in specs[unit, ref]
+                             if blobs[spec] is not None] for ref in (head, base))
+                for unit in units}
 
     def self_review_expected(self, pr):
         """{unit: {rva: claimed on base}} the PR's changed units claim at head, as `self-review` lists them."""
@@ -3512,6 +3527,35 @@ class Bot:
                         and (text := function_text(then, name)) is not None and text == function_text(now, name))
                 (kept if same else touched).add(rva)
         return kept - touched
+
+    def check_size(self, pr, files):
+        """Reject a PR that gives the bot more than PR_FUNCTIONS functions to work through.
+
+        In a unit where the PR adds or changes functions only those count. A unit whose code it leaves as it was, as
+        in a PR that offers merged functions again, is compared and recorded as a whole, so all of its functions
+        count. In a PR of one unit only functions new to that unit count, since the others cannot be split off.
+        """
+        if pr['number'] < PR_FUNCTIONS_FROM_PR:
+            return
+        from digest_v2 import same_code
+        changed = set(self_review.changed_units(files))
+        texts = {unit: sides for unit, sides in self.changed_unit_texts(pr).items() if unit in changed}
+        expected = self_review.expected_functions(texts)  # {unit: {rva: whether the unit claims it on the base}}
+        if len(expected) == 1:
+            expected = {unit: {rva: old for rva, old in rvas.items() if not old} for unit, rvas in expected.items()}
+        claimed = {unit: set(rvas) for unit, rvas in expected.items()}
+        if sum(map(len, claimed.values())) <= PR_FUNCTIONS:
+            return
+        inherited, count = self.inherited_functions(pr), 0
+        for unit, rvas in claimed.items():
+            head, base = texts[unit]
+            untouched = len(head) == len(base) and all(
+                same_code(old.encode('utf-8'), new.encode('utf-8'), unit) for old, new in zip(base, head))
+            count += len(rvas if untouched else rvas - inherited or rvas)
+        if count > PR_FUNCTIONS:
+            raise Rejected('functions', f'This PR has {count} functions to verify, over the limit of {PR_FUNCTIONS} '
+                           'per PR. Functions that are offered again count too. Please split it into PRs of at most '
+                           f'{PR_FUNCTIONS} functions, so the bots can share them; the bot checks again on the next push.')
 
     REVIEWED_PATHS = ('reconstruction/', 'drafts/')
 
@@ -3717,6 +3761,8 @@ class Bot:
         """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
         if not specs:
             return {}
+        if any('\n' in spec for spec in specs):
+            return None  # git would read one such name as several requests, and every later answer would shift
         payload = ('\n'.join(specs) + '\n').encode('utf-8')
         res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
         if res.returncode != 0:
@@ -3745,7 +3791,7 @@ class Bot:
                 return None
             out[spec] = data[pos:end]
             pos = end + 1
-        return out
+        return out if pos == len(data) else None
 
     def is_comment_only_pr(self, pr, files=None):
         """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
@@ -5186,6 +5232,17 @@ class Bot:
             return None
         return retry
 
+    def earlier_tasks(self, tag):
+        """The PR's comparator task directories of other heads, and of this one in other slots."""
+        found, number = [], re.fullmatch(r'([0-9]+)-[0-9a-f]{8}', tag)
+        if number is None:
+            return found  # a compare of the merge base belongs to no head
+        for tree in {self.tree, *self.work.glob('tree*')}:
+            for task in (tree / '.local/tasks').glob(f'prbot-{number[1]}-*'):
+                if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
+                    found.append(task)
+        return sorted(found)
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -5765,22 +5822,55 @@ class Bot:
             yield
             return
         progress.begin(stage, len(items))
-        pending = set(items)
+        pending, lock = set(items), threading.Lock()
 
         def update():
-            done = {item for item in pending if finished(item)}
-            pending.difference_update(done)
+            with lock:
+                done = {item for item in pending if finished(item)}
+                pending.difference_update(done)
             if done:
                 progress.advance(count=len(done))
         with progress.heartbeat(tick=update):
             yield
         update()
 
+    def reuse_confirms(self, dests):
+        """The directories of `dests` that a passing confirmation from an earlier head, or from before a restart, was
+        made for from exactly the same inputs (tools/verifier/reuse_confirms.py checks that and copies it over)."""
+        kept = {}
+        for tag in {'-'.join(dest.parent.name.split('-')[1:3]) for dest in dests}:
+            for task in self.earlier_tasks(tag):
+                for mark in task.glob('confirm-*/.confirm-done.json'):
+                    kept.setdefault((task.name.split('-')[1], mark.parent.name), []).append(str(mark.parent))
+        wanted = {}
+        for dest in dests:
+            donors = kept.get((dest.parent.name.split('-')[1], dest.name), [])
+            if donors or (dest / '.confirm-done.json').is_file():
+                wanted[str(dest)] = donors
+        if not wanted:
+            return set()
+        try:
+            done = self.run([sys.executable, 'tools/verifier/reuse_confirms.py'], cwd=self.tree, check=False,
+                            input=json.dumps(wanted).encode(), timeout=self.config['compare_timeout'])
+            reused = {dest for dest in dests if str(dest) in json.loads(done.stdout.decode().strip().splitlines()[-1])}
+        except (Stop, subprocess.TimeoutExpired, OSError, ValueError, IndexError, TypeError) as exc:
+            # Only a speed-up; every one is then confirmed as usual.
+            print(f'{stamp()} records: no confirmation reused ({type(exc).__name__})', file=sys.stderr, flush=True)
+            return set()
+        why = stderr_tail(done.stderr)
+        print(f'{stamp()} records: {len(reused)} of {len(dests)} confirmation(s) reused' + (f'; last problem: {why}' if why else ''),
+              flush=True)
+        return reused
+
     def confirm_all(self, dests, checked=None):
         """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
         by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
         restarted record build carries on where it stopped. A run that never completes stops the build.
         Each directory is added to the set `checked` once the ordinary host is through with it."""
+        reused = self.reuse_confirms(dests)
+        if checked is not None:
+            checked |= reused
+        dests = [dest for dest in dests if dest not in reused]
         if not dests:
             return
         if self.config.get('compare_prefetch', True):
@@ -5854,7 +5944,7 @@ class Bot:
             raise Stop(f'could not read PR #{number} body to verify re-recorded symbols') from exc
 
     def build_records(self, tag, units, rvas, state):
-        """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
+        """Match records for the accepted functions: the first host's comparator output plus the CI map.
 
         Each function is its own one-function task so that a sibling that failed on the Mac cannot
         hold it back. Nothing is dispatched to CI: the hash run of the reviewed head is the second host.
@@ -5950,11 +6040,17 @@ class Bot:
         for job in jobs:
             made_at(job).unlink(missing_ok=True)
         workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
-        paths = {job[0]: made_at(job) for job in jobs}
-        with self.counting(tag, 'record-build', paths, lambda rva: rva in built or rva in failed or paths[rva].is_file()), \
+        paths, through = {job[0]: made_at(job) for job in jobs}, set()
+
+        def make_counted(job):
+            try:
+                return make(job)
+            finally:
+                through.add(job[0])
+        with self.counting(tag, 'record-build', paths, lambda rva: rva in through or paths[rva].is_file()), \
                 ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
-            for rva, ok in pool.map(make, jobs):
+            for rva, ok in pool.map(make_counted, jobs):
                 (built if ok else failed).add(rva)
         if (progress := self.progress_of(tag.split('/')[0])) is not None:
             progress.begin('finish', 1)
@@ -6224,6 +6320,7 @@ class Bot:
         if lane:
             progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
+        self.check_size(pr, files)  # after the lanes that compile and record nothing
         if state.once('autofix_tried', lambda: self.autofix(pr, state, files)):
             # The branch has a new head; this one is finished and the next tick starts the new one.
             summary = dict(pr=number, head=head, blocked=None, merge=False, verdicts={},
@@ -8960,6 +9057,10 @@ COMPARE_WORKERS = 4
 # is compared with this many times the core count.
 EXTRA_SLOT_LOAD_FACTOR = 2
 BASE_SLOTS = 2
+# A machine with few cores leaves a large PR to the other bots first: there it would hold a slot for hours or days.
+LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any size at once
+LARGE_PR_FILES_PER_CORE = 150  # changed files; a new function is usually two
+LARGE_PR_WAIT = 24 * 3600  # seconds after which it takes the PR anyway, so none waits for a bot that is not there
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
 # Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
 # threads and how many held heads it queues at once, so a long list of holds cannot flood it.
@@ -8998,7 +9099,7 @@ def attempt_host_jobs(cores=None):
         config = json.loads(runners.config_path().read_text())
         forced = os.environ.get('SR_ATTEMPT_HOST')
         names = [forced] if forced else [*config.get('attempt_prefer', []), config['attempt']]
-        jobs = [config['hosts'][name].get('max_parallel') for name in names]
+        jobs = [runners.job_limit(config['hosts'][name]) for name in names]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return 0
     return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
@@ -9096,6 +9197,30 @@ def awaiting_self_review(state):
 def holds_claim(bot, pr):
     """True when the listing shows the PR assigned to this bot's login."""
     return any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or [])
+
+
+def pr_file_limit(config, cores=None):
+    """The changed files above which this bot leaves a PR to others first, or None: `SR_MAX_PR_FILES` (0 is no
+    limit), else by the logical cores of this machine."""
+    limit = str(config.get('max_pr_files') or '').strip()
+    if limit.isdecimal():
+        return int(limit) or None
+    cores = cores or os.cpu_count() or 1
+    return None if cores >= LARGE_PR_CORES else cores * LARGE_PR_FILES_PER_CORE
+
+
+def left_to_others(bot, pr, state, now):
+    """True while this bot leaves a PR too large for its machine to the other bots. One it already holds it finishes."""
+    limit, files = pr_file_limit(bot.config), pr.get('changedFiles') or 0
+    if limit is None or files <= limit or holds_claim(bot, pr):
+        return False
+    since = state.get('too_large_since')
+    if since is None:
+        since = now
+        state.set('too_large_since', since)
+        print(f'{stamp()} poll: PR #{pr["number"]} changes {files} files, over this machine\'s {limit}; left to the '
+              f'other bots for {LARGE_PR_WAIT // 3600} hours', flush=True)
+    return now - since < LARGE_PR_WAIT
 
 
 def say_claim_cap(refusal, waiting):
@@ -9379,9 +9504,22 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
         except OSError:
             print('another pr_bot --poll holds the lock', file=sys.stderr)
             return 1
+        clear_git_locks(bot.work)
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
                      refill_every, await_housekeeping, restart_on, watcher, watch_every, drain_timeout,
                      force_exit, clock, board)
+
+
+def clear_git_locks(work):
+    """Remove the `index.lock` a killed git left in a scratch tree; every checkout in that tree fails until it is gone.
+    Only for the holder of poll.lock: the trees are its own, and none of its git commands runs yet."""
+    for lock in sorted(work.glob('tree*/.git/index.lock')):
+        try:
+            lock.unlink()
+        except OSError as exc:
+            print(f'cannot remove the leftover git lock {lock}: {exc}', file=sys.stderr)
+        else:
+            print(f'removed the leftover git lock {lock}', flush=True)
 
 
 def watch_main_held(env):
@@ -9558,7 +9696,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                                   '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,'
-                                  'assignees,updatedAt')
+                                  'assignees,updatedAt,changedFiles')
                 gh.succeeded()
                 listed = time.time()
                 for pr in prs:
@@ -9636,6 +9774,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
+                    # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
+                    if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
@@ -9690,6 +9831,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     finally:
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+        if board is not None:
+            board.keep_work()
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
@@ -9705,11 +9848,14 @@ def is_transient_gh_failure(exc):
 
 
 def dry_run_sample(bot, directory, limit, skipped=None):
-    """The most recently updated open PRs the bot would process, plus heads with a saved bot error.
+    """The most recently updated small open PRs the bot would process, plus small heads with a saved bot error.
 
-    The number of a PR that should have been sampled but could not be is appended to `skipped`.
+    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. Those looked at come last,
+    marked `large`: the replay runs them, smallest first, only while nothing has tested the candidate. The number of a PR that should
+    have been sampled but could not be is appended to `skipped`.
     """
     skipped = [] if skipped is None else skipped
+    large, looks = [], 0
     pages = bot.gh_json('api', '--paginate', '--slurp',
                         f'repos/{REPOSITORY}/pulls?state=open&sort=updated&direction=desc&per_page=100')
     selected, recent, known, seen = [], 0, {}, set()
@@ -9717,7 +9863,7 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         number, head = row['number'], row['head']['sha']
         key = directory / f'pr{number}-{head[:12]}.json'
         blocked = (read_json(key) or {}).get('blocked') == 'bot-error'
-        if number in seen or (recent >= limit and not blocked):
+        if number in seen or ((recent >= limit or looks >= REPLAY_LOOKS) and not blocked):
             continue
         pr = dict(number=number, headRefOid=head, author=row.get('user'), baseRefName=row['base']['ref'],
                   isDraft=row.get('draft'), labels=row.get('labels'))
@@ -9726,9 +9872,10 @@ def dry_run_sample(bot, directory, limit, skipped=None):
             eligible = bool(pollable([pr], bot.maintainers))
             if not blocked and not eligible:
                 continue
-            # The paginated REST listing is ordered but omits mergeability.
+            looks += 1
+            # The paginated REST listing is ordered but omits mergeability and size.
             live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state,changedFiles')
         except GhFailure as exc:
             if not is_transient_gh_failure(exc):
                 raise
@@ -9739,13 +9886,45 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
             skipped.append(number)
             continue
-        selected.append({**pr, **live, 'saved_error': blocked})
         seen.add(number)
+        found = {**pr, **live, 'saved_error': blocked}
+        if live.get('changedFiles', 0) > REPLAY_MAX_FILES:
+            large.append(found)
+            continue
+        selected.append(found)
         recent += eligible
-    return selected
+    return selected + [{**pr, 'large': True} for pr in large]
 
 
-REPLAY_MIN_PRS = 3  # a sampled replay that stops early must have tested the candidate on at least this many PRs
+REPLAY_PRS = 3  # a sampled replay ends once this many PRs ran the candidate's own code
+REPLAY_MAX_FILES = 40  # a PR that changes more files is replayed only when no smaller one tested anything
+REPLAY_LOOKS = 30  # recent PRs whose size is looked up for one sample; each is one GitHub call
+
+
+SELF_TEST = 'test_pr_bot_replay.UpdateSelfTest'  # run from tests/, so an installed `tests` package cannot shadow it
+SELF_TEST_TIMEOUT = 120
+
+
+def self_test():
+    """Run a made-up PR from intake to merge with this checkout's code; None when it passes, else what went wrong.
+
+    Everything outside the bot is a script there, so it needs no open PR, network, compiler or reviewer. That makes
+    it the check for a repository that has no PRs yet. The bot's own settings, its GitHub token and
+    the host's Git settings are left out: this is unverified code, and a host that signs its commits has no key for the
+    made-up author. PYTHONSAFEPATH would hide the test module.
+    """
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith(('SR_', 'GIT_', 'GH_', 'GITHUB_', 'PYTHONSAFEPATH'))}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
+    try:
+        done = subprocess.run([sys.executable, '-m', 'unittest', SELF_TEST], cwd=ROOT / 'tests', env=env, capture_output=True,
+                              text=True, errors='replace', timeout=SELF_TEST_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return f'no result after {SELF_TEST_TIMEOUT} s'
+    if done.returncode:
+        print(done.stderr[-3000:], file=sys.stderr, flush=True)  # the traceback, for the operator's log
+        return (done.stderr.strip().splitlines() or [f'exit {done.returncode}'])[-1][:200]
+    return None
 
 
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
@@ -9755,14 +9934,14 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
     PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
-    a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
+    a replay in which every PR was skipped, because it ran none of the candidate.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
+    When a sampled replay had no PR to run, or only settled and conflicting ones, `self_test` decides instead.
 
-    A sampled replay runs the heads with a saved bot error first. Once half of the deploy's time limit is gone it
-    starts no further PR if the candidate did real work on REPLAY_MIN_PRS, or if one already failed; saved-error heads
-    still run until three quarters.
-    The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open could never
-    take an update.
+    A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
+    REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
+    enough. The deploy kills a
+    replay at the limit and drops all its results, so without this a slow host could never take an update.
     """
     began = time.monotonic()
     budget = pr_bot_deploy.dry_run_timeout_from_env() / 2 if sample_limit is not None else None
@@ -9786,13 +9965,13 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
     tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
-    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: (
+        pr.get('changedFiles', 0) if pr.get('large') else 0, not pr.get('saved_error')))
     for done, pr in enumerate(ordered):
         spent = time.monotonic() - began
-        if budget is not None and spent >= budget and (failures or tested >= REPLAY_MIN_PRS and (
-                not pr.get('saved_error') or spent >= 1.5 * budget)):
+        if budget is not None and tested + failures >= (1 if spent >= budget or pr.get('large') else REPLAY_PRS):
             left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
-            print(f'{stamp()} dry run: {spent / 60:.0f} min gone; stopping after {done} of {len(prs)} PR(s), '
+            print(f'{stamp()} dry run: {spent:.0f} s gone; stopping after {done} of {len(prs)} PR(s), '
                   f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
             break
         try:
@@ -9830,6 +10009,12 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         failures = 1
         bot.replay_ran_nothing = True
         reasons.append(f'no sampled PR ran ({skipped} skipped)')
+    if sample_limit is not None and not tested and not failures:
+        problem = self_test()
+        print(f'{stamp()} dry run: no open PR tested this version; built-in test PR: {problem or "ok"}', flush=True)
+        if problem:
+            failures = 1
+            reasons.append(f'built-in test PR: {problem}')
     if failures:
         print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
               file=sys.stderr, flush=True)

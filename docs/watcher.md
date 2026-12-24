@@ -13,8 +13,8 @@ Use `/pr-watch` to check access and triage the queue, or `/pr-stop-watch` to sto
 Give the bot a fixed GitHub token in `GH_TOKEN`. Both `gh` and its HTTPS Git credential helper
 honour it. Set `SR_BOT_LOGIN` to your GitHub login so startup refuses a token for a different
 account. The bot loads the repository's maintain and admin collaborators at startup. Set
-`SR_MAINTAINERS` to the comma-separated maintainer logins to override that list, including when
-the token cannot list collaborators and discovery falls back to the legacy maintainer.
+`SR_MAINTAINERS` to the comma-separated maintainer logins only when the token cannot list
+collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
 For manual work, self-assign in GitHub before writing to the PR.

@@ -103,11 +103,13 @@ ALLOWED_PRAGMAS = {'once', 'pack', 'warning'}
 # The area is one or more lower-case folders (tools/unit_paths.py); a folder of the earlier
 # single-level layout is accepted too while units written against it are still landing.
 SOURCE = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
+# Refused unread beyond this, which bounds the time any rule below can take; intake allows changed files 64 KiB.
+MAX_UNIT_BYTES = 256 * 1024
 FREE_FUNCTION_PREFIX = 'FreeFunction_'
 FREE_FUNCTION_UNIT = re.compile(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+')
 FREE_FUNCTION_TOKENS = re.compile(
-    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]*?[\s*&]'
-    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{}]*\)[^;{}]*;'
+    r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]{0,2000}?[\s*&]'
+    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{})]*\)[^;{}]*;'
     r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
     r'|\bnamespace\s+(?P<namespace>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\{|[{}]', re.M)
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
@@ -144,7 +146,6 @@ BANNED = (
     # A numeric literal with a separator; `u8'a'` and other prefixed character literals start
     # with a letter and are not matched.
     (re.compile(r"(?<![A-Za-z0-9_.])\.?\d[0-9A-Za-z_.]*'[0-9A-Za-z]"), "digit separator (')"),
-    (re.compile(r'"(?:[^"\\\n]|\\.)*(?:\\x[0-9A-Fa-f]{1,2}(?:[^"\\\n]|\\.)*){4,}"'), 'string of \\x byte escapes'),
     # A universal character name can spell any character of an identifier or literal in a way the
     # other rules do not read; nothing in a reconstruction needs one.
     (re.compile(r'\\[uU]'), 'universal character name (\\u or \\U escape)'),
@@ -162,7 +163,7 @@ JUSTIFIED = (
     (re.compile(r'\[\[\s*msvc\s*::'), '[[msvc::...]] attribute'),
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{INTRINSICS})(?![A-Za-z0-9_])'), 'codegen intrinsic'),
 )
-JUSTIFICATION = re.compile(r'//\s*(\S+\s+){2,}\S')
+BYTE_ESCAPE = re.compile(r'\\x[0-9A-Fa-f]')
 DECLSPEC = re.compile(r'(?<![A-Za-z0-9_])__declspec\s*\(')
 # Name-origin label grammar (docs/drafter-card.md), enforced in every unit file except the
 # few that predate it and keep free-form labels: editing them would change their digests and
@@ -254,6 +255,30 @@ def line_of(text, pos):
     return bisect.bisect_left(newlines(text), pos) + 1
 
 
+def byte_string(text):
+    """Position of the first string literal with four or more `\\x` escapes on its line, or None.
+
+    Any `"` may be the opening one, as no comment or literal state is kept. Each line is read once, from its end:
+    `found[i]` is the number of escapes from i to the closing quote, None when there is none.
+    """
+    start = 0
+    for line in text.split('\n'):
+        if line.count('\\x') >= 4:
+            found = [None] * (len(line) + 2)
+            for i in range(len(line) - 1, -1, -1):
+                if line[i] == '"':
+                    found[i] = 0
+                elif line[i] != '\\':
+                    found[i] = found[i + 1]
+                elif found[i + 2] is not None:
+                    found[i] = found[i + 2] + bool(BYTE_ESCAPE.match(line, i))
+            for i, char in enumerate(line):
+                if char == '"' and (found[i + 1] or 0) >= 4:
+                    return start + i
+        start += len(line) + 1
+    return None
+
+
 def codegen_declspecs(text):
     """The position of every `__declspec(...)` with a codegen-only word before its balanced closing parenthesis, or
     before the end of the text when it has none. The text is read once, however many there are or how they nest."""
@@ -277,7 +302,12 @@ def codegen_declspecs(text):
 def literal_value(item):
     lit = INT_LITERAL.fullmatch(item)
     if lit:
-        return int(lit.group(1), 0)
+        number = lit.group(1)
+        if not number.isascii():  # digits of another script: no compiler reads them, count them as a byte
+            return 0
+        base = 16 if number[:2] in ('0x', '0X') else 8 if re.fullmatch('0[0-7]*', number) else 10
+        digits = number.lstrip('0xX')
+        return int(digits or '0', base) if len(digits) <= 20 else 1 << 64  # Python refuses very long ones
     ch = CHAR_LITERAL.fullmatch(item)
     if ch:
         body = ch.group(1)
@@ -386,6 +416,9 @@ def construct_problems(name, text):
         hit = pattern.search(masked)
         if hit:
             problems.append(f'{name}:{line_of(text, hit.start())}: {what} is not allowed')
+    pos = byte_string(text)
+    if pos is not None:
+        problems.append(f'{name}:{line_of(text, pos)}: string of \\x byte escapes is not allowed')
     pos = reserved_define(text)
     if pos is not None:
         problems.append(f'{name}:{line_of(text, pos)}: the word define followed by size_t, size_type, std, '
@@ -393,11 +426,18 @@ def construct_problems(name, text):
     for pos in codegen_declspecs(text):
         problems.append(f'{name}:{line_of(text, pos)}: codegen-only __declspec is not allowed')
     lines = text.split('\n')
+
+    @functools.cache
+    def justified(number):
+        """Whether line `number` has a comment of three or more words after `//`, or a line before it that is one."""
+        before = lines[number - 2].strip() if number > 1 else ''
+        return any(len(part.partition('//')[2].split()) >= 3
+                   for part in (lines[number - 1], before if before.startswith('//') else ''))
+
     for pattern, what in JUSTIFIED:
         for hit in pattern.finditer(text):
             number = line_of(text, hit.start())
-            here, before = lines[number - 1], lines[number - 2].strip() if number > 1 else ''
-            if not (JUSTIFICATION.search(here) or (before.startswith('//') and JUSTIFICATION.search(before))):
+            if not justified(number):
                 problems.append(f'{name}:{number}: {what} needs a justification comment (three or more words '
                                 'after //) on the same or the previous line')
     for m in DEFINE.finditer(text):
@@ -462,7 +502,7 @@ EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z
 # The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
 # build's symbol file is not the sibling's source: neither phrase names the other kind of source.
 EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
-EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+){1,20}(?:builds?[ -]+)?(?:linker[ -]+)?'
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
@@ -606,6 +646,10 @@ COMMUNITY_LICENCES = {
     'microsoft/DirectXTex': 'MIT',
     'nothings/stb': 'MIT',
     'pnggroup/libpng': 'Libpng',
+    'madler/zlib': 'Zlib',
+    'lz4/lz4': 'BSD-2-Clause',
+    'libtom/libtomcrypt': 'public-domain',
+    'open-source-parsers/jsoncpp': 'MIT',
 }
 COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
@@ -633,7 +677,10 @@ def comment_runs(text):
     for line in text.split('\n') + ['']:
         stripped = line.strip()
         if stripped.startswith(('//', '/*', '*')):
-            current.append(re.sub(r'^(?://+|/\*+|\*+(?!/))|\*+/$', '', stripped).strip())
+            inner = re.sub(r'^(?://+|/\*+|\*+(?!/))', '', stripped)
+            if inner.endswith('*/'):
+                inner = inner[:-1].rstrip('*')
+            current.append(inner.strip())
         elif current:
             runs.append(current)
             current = []
@@ -691,6 +738,7 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXMath', 'DirectXMath', 'licenses/DirectXMath.txt', MICROSOFT_COPYRIGHT),
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
+        ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -700,9 +748,21 @@ LIBPNG_COPYRIGHT = ('Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 19
 OTHER_LIBRARIES = {
     'pnggroup/libpng': (f'SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; {LIBPNG_COPYRIGHT}; '
                         f'full text: {LIBPNG_TEXT})', LIBPNG_TEXT, LIBPNG_COPYRIGHT),
+    **{repo: (f'SPDX-License-Identifier: {licence} ({library}, {copyright_line}; full text: {path})', path, copyright_line)
+       for repo, licence, library, path, copyright_line in (
+           ('madler/zlib', 'Zlib', 'altered from zlib 1.2.7', 'licenses/zlib-1.2.7.txt',
+            'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
+           ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
+           ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+       )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
-OTHER_TEXT_SHA256 = {LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6'}
+OTHER_TEXT_SHA256 = {
+    LIBPNG_TEXT: 'cd6adf75027c2108ab601a0c07d3c2291642482ebc277f6b7b8087a802c3d8c6',
+    'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
+    'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
+    'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+}
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
 SPDX_LINE = re.compile(r'^//[ \t]*SPDX-License-Identifier:.*$', re.M)
@@ -749,17 +809,22 @@ def library_notice_problems(name, text, header):
 
 def spdx_problems(name, header):
     """A `SPDX-License-Identifier: MIT` line is the exact one-line notice of NG or of a library in
-    MIT_LIBRARIES, and a `Libpng` line is the exact libpng notice; a CC0 line is exact and does not
+    MIT_LIBRARIES, and a line with the licence of one in OTHER_LIBRARIES is that library's exact notice; a CC0 line is exact and does not
     share a unit with another licence's line (those units keep their own licence)."""
     lines = [line.lstrip('/ \t').rstrip() for line in SPDX_LINE.findall(header)]
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
-    for exact, _path, _copyright in OTHER_LIBRARIES.values():
-        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
-        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
-                     if line.casefold().startswith(word.casefold()) and line != exact]
-    if any('CC0' in line and line != SPDX_CC0 for line in lines):
+    library_lines = [exact for exact, _path, _copyright in OTHER_LIBRARIES.values()]
+    for line in lines:
+        if line in library_lines or line == SPDX_CC0:
+            continue
+        # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
+        same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
+        named = expected_mit_line(line)
+        if same and (named in same or 'CC0' not in line):  # a CC0 line that names no library is ours, see below
+            problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
+    if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')
@@ -996,6 +1061,8 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
     if '/' in area and area not in unit_paths.AREAS:
         return [f'{name}: area {area} is not one of tools/unit_paths.py AREAS']
     blob = (root / name).read_bytes()
+    if len(blob) > MAX_UNIT_BYTES:
+        return [f'{name}: larger than {MAX_UNIT_BYTES // 1024} KiB; split the unit']
     try:
         text = blob.decode('utf-8')
     except UnicodeDecodeError:
@@ -1097,14 +1164,16 @@ def declared_by_include(root, name, targets, classes):
     then names its class by including that header instead of repeating the definition (which R1
     refuses). Comments are stripped first, so a class named only in a comment does not count.
     """
-    for kind, target in targets:
-        if kind != '"':
-            continue
+    read = set()
+    for target in dict.fromkeys(target for kind, target in targets if kind == '"'):
         candidates = [posixpath.normpath(posixpath.join(posixpath.dirname(name), target))]
         candidates += [posixpath.normpath(posixpath.join(base, target)) for base in INCLUDE_ROOTS]
         for found in candidates:
             if found == name or not found.startswith('reconstruction/') or not (root / found).is_file():
                 continue
+            if found in read:  # the same header in another spelling
+                break
+            read.add(found)
             try:
                 code = strip_comments((root / found).read_bytes(), found, keep_provenance=False)
             except (OSError, ValueError):
