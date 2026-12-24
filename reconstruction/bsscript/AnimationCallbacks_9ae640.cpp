@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "AnimationCallbacks_9ae640.h"
 
-// Stops listening to the watched object, if it still exists. The list then releases its callbacks.
+// Stops listening to the watched object, if it still exists. The list of callbacks is destroyed after that.
 SkyrimScript::Internal::AnimationCallbacks::~AnimationCallbacks()
 {
     if (AnimationEventSource* source = FindEventSource(targetId)) {

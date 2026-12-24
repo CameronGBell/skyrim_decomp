@@ -14,8 +14,8 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
 // Takes a lock when it is constructed and releases it when it is destroyed.
-// The community class holds a reference. Here it is a pointer, because the functions that destroy a guard
-// test it before they release the lock (UI3DSceneManager_98aae0.cpp).
+// The community class holds a reference. Here it is a pointer, because UI3DSceneManager_98aae0.cpp, which destroys a guard,
+// matches only with a test before the lock is released.
 // RULE-EXCEPTION: R1, the compared function is this constructor out of line; the other declarations of this
 // class (ActorProcess_726ee0.h, PlayerCharacter_75b510.h) define it inside the class, so they cannot be reused.
 class BSSpinLockGuard

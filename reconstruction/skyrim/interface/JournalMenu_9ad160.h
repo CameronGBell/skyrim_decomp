@@ -4,7 +4,7 @@
 // JournalMenu, BSSystemEvent: EXE_RTTI
 // BGSSaveLoadManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_saveLoadManager3223e60, g_unk20bc9c8, BGSSaveLoadManager::Function625850, a_request: GUESS(low)
-// BSSystemEvent::gap00, BSSystemEvent::eventType: GUESS(low)
+// BSSystemEvent::unk00, BSSystemEvent::eventType: GUESS(low)
 // kRefreshMenu, kRequestSaveLoad, kSaveLoadRequest: GUESS(low); named after what the handler does with them
 #pragma once
 
@@ -19,7 +19,7 @@ class JournalMenu;
 class BSSystemEvent
 {
 public:
-    std::uint8_t gap00[0x10];  // 00
+    std::uint8_t unk00[0x10];  // 00
     std::uint32_t eventType;   // 10
 };
 static_assert(offsetof(BSSystemEvent, eventType) == 0x10, "BSSystemEvent::eventType offset");

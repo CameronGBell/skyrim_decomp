@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "JournalMenu_9ad160.h"
 
-// Refreshes the open journal or passes a request on to the save manager, depending on the event.
+// Reacts to two event types. The first calls a method of the menu (guess: a refresh). The second sends a request to the
+// save manager, but only while the global flag is set.
 BSEventNotifyControl JournalMenu::ProcessEvent(const BSSystemEvent* incoming, BSTEventSource<BSSystemEvent>* sender)
 {
     switch (incoming->eventType) {

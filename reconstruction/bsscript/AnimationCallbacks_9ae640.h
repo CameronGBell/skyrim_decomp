@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimScript, Internal, AnimationCallbacks, BSAnimationGraphEvent: EXE_RTTI
 // BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AnimationEventSource, AnimationEventSource::RemoveSink, FindEventSource, CallbackList, callbacks, a_targetId, targetId: GUESS(low)
+// AnimationEventSource, AnimationEventSource::RemoveSink, FindEventSource, CallbackList, callbacks, a_sink, a_targetId, targetId: GUESS(low)
 // AnimationCallbacks::unk10, AnimationCallbacks::unk20, CallbackList::unk00: GUESS(low)
 #pragma once
 

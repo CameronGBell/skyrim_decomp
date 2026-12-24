@@ -5,7 +5,7 @@
 // AttachChild: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode, NiAVObject, NiNode::AttachChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); included from declarations/NiNode.h
 // menuObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the root type here is NiNode
-// unk00, unk30, a_child, a_index: GUESS(low)
+// lock, unk00, unk30, a_child, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>

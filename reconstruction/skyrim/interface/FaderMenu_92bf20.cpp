@@ -5,6 +5,7 @@
 // 0x92bf20 FaderMenu::AdvanceMovie
 // CI hash: 0x92bf20 ?AdvanceMovie@FaderMenu@@UEAAXMI@Z
 // Adapted bodies: none.
+// argument (local name), a_interval, a_currentTime: GUESS(low)
 #include "FaderMenu_92bf20.h"
 
 // Advances the movie and, while the flag is set, passes it the setting once a frame.

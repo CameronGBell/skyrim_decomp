@@ -7,7 +7,7 @@
 // kNone: OBSERVED; value from the constructor's store, community headers for other runtimes differ
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, GPtr, FxDelegateHandler, CallbackProcessor, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView, FxDelegate, GFxValue, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, GFxMovieView::CreateArray, GFxMovieView::CreateFunction, GFxMovieView::SetVariable, GFxMovieView::GetVariable, GFxMovieView::SetVariableArray, GFxMovieView::SetVariableArraySize, GFxMovieView::GetVariableArraySize, GFxMovieView::GetVariableArray, GFxMovieView::Invoke: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxMovieView::InvokeFormat: GUESS(low); the community header calls both Invoke
+// GFxMovieView::InvokeFormat, a_methodName, a_result, a_args, a_numArgs: GUESS(low); the community header calls both methods Invoke
 // IMenu::IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove, p117_3cd9e0, LockedSource_F068_3cd9e0: GUESS(low)
 #pragma once
@@ -76,7 +76,7 @@ static_assert(sizeof(FxDelegateHandler) == 0x10, "FxDelegateHandler size");
 
 class GFxValue;
 
-// The slots before Invoke are listed by their community names only; their parameters are left out.
+// The slots before Invoke are listed by name only, with their parameters left out.
 class GFxMovieView : public GRefCountBase
 {
 public:
