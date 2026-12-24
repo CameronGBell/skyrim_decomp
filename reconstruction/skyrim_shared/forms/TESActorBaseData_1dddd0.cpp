@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; the pinned image listing; project actor units; FO3 sibling resemblance, not opened).
+// Source exposure: mixed (community headers; the pinned image listing; project actor units; FO3 sibling resemblance, not opened; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the rank search follows TESActorBaseData::Function1dd650 in reconstruction/skyrim_shared/forms/TESActorBaseData.cpp; the rest is from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1dddd0 TESActorBaseData::Function1dddd0
 // CI hash: 0x1dddd0 ?Function1dddd0@TESActorBaseData@@QEBAXI@Z
 // Adapted bodies: FindFactionRank, from TESActorBaseData::Function1dd650 in reconstruction/skyrim_shared/forms/TESActorBaseData.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESActorBaseData_1dddd0.h"
 
 // The bit of the faction flags that leaves a faction out of the search.

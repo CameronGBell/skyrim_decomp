@@ -9,7 +9,8 @@
 
 struct ReferenceEntries;
 
-// The per-reference test: keeps the first reference whose base form has the searched form type.
+// The per-reference test: keeps the first reference whose base form has the searched form type, passing over
+// deleted references when skipDeleted is set.
 struct FindVisit2db430
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> reference) const

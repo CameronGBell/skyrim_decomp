@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; 2013 symbol map names; the pinned image listing; project cell units; FNV and FO3 sibling resemblances, not opened).
+// Source exposure: mixed (community declarations; 2013 symbol map names; the pinned image listing; project cell units; FNV and FO3 sibling resemblances, not opened; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the table walk adapts reconstruction/skyrim_shared/world/ForEachReferenceFunc_1abd40.h; the visitor is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:49032 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,6 +10,13 @@
 // ConstIterator, GetOccupied, BeginImpl, EndImpl: SYMBOLS(tesv-2013-map); from reconstruction/skyrim_shared/world/ForEachReferenceFunc_1abd40.h
 // Entry, key, current, end, entries, capacity, unk00, unk08, a_start, a_end, a_current, first, start, last, occupied, Attach, it, result: GUESS(low)
 // FindVisit2db430, FindVisitRef2db430, Walk2dbd40: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_e_f4.cpp:659 resembles TESForm::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:23 resembles NiPointer::Attach (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_f4.cpp:474 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <intrin.h>
@@ -31,11 +38,13 @@ public:
 class BSHandleRefObject : public NiRefObject
 {
 public:
+    // Adds one holder.
     void AcquireHandleReference()
     {
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // volatile: the interlocked intrinsic takes a volatile long pointer; holders on other threads count too
     }
 
+    // Removes one holder; the last strong one deletes the object.
     void ReleaseHandleReference()
     {
         const std::uint32_t remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount));  // volatile: the interlocked intrinsic takes a volatile long pointer; holders on other threads release too
@@ -53,6 +62,7 @@ public:
 
     virtual ~TESForm();
 
+    // Whether the deleted flag is set.
     bool IsDeleted() const { return (formFlags & kDeleted) != 0; }
 
     std::uint64_t unk08;
@@ -85,6 +95,7 @@ public:
         Attach(a_other.pointee);
     }
 
+    // Adds a holder to a_other and points at it; the old object is not released here.
     void Attach(T* a_other)
     {
         if (a_other) {
@@ -129,7 +140,8 @@ namespace BSContainer
     };
 }
 
-// The per-reference test: keeps the first reference of the searched base form.
+// The per-reference test: keeps the first reference of the searched base form, passing over deleted
+// references when skipDeleted is set.
 struct FindVisit2db380
 {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> reference) const
@@ -170,6 +182,7 @@ struct ReferenceEntries
 
         bool operator!=(const ConstIterator& a_other) const { return current != a_other.current; }
         const Entry& operator*() const { return *current; }
+        // Moves to the next used entry.
         const ConstIterator& operator++()
         {
             do {
@@ -197,6 +210,7 @@ struct ReferenceEntries
         return current;
     }
 
+    // The first used entry, or an empty iterator without storage.
     ConstIterator BeginImpl() const
     {
         ConstIterator first;
@@ -208,6 +222,7 @@ struct ReferenceEntries
         return first;
     }
 
+    // The end of the storage, or an empty iterator without storage.
     ConstIterator EndImpl() const
     {
         if (Entry* start = entries) {

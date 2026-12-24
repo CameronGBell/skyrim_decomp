@@ -6,7 +6,7 @@
 // Adapted bodies: GetOccupied, BeginImpl, EndImpl, the iterator and the walk from reconstruction/skyrim_shared/world/ForEachReferenceFunc_1abd40.h.
 #include "ReferenceEntries_2dbd40.h"
 
-// Hands each reference of the set to the visitor until it asks to stop; returns its last answer.
+// Hands each reference of the set to the visitor until it asks to stop; returns its last answer, or kContinue for an empty set.
 BSContainer::ForEachResult ReferenceEntries::Walk2dbd40(const FindVisitRef2db430& a_visit) const
 {
     ConstIterator it = BeginImpl();

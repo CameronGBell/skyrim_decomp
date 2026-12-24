@@ -7,7 +7,7 @@
 #include "BGSSkillPerkTreeNode_645480.h"
 
 // Lists a_parent above this node, and this node under it, unless it is listed already.
-// BGSSkillPerkTreeNode::AddParent: SIBLING(fo4-private@1b765c70, author-permission)
+// BUG: original does not check that the append had room: if neither list can grow, the two functions call each other without end.
 void BGSSkillPerkTreeNode::AddParent(BGSSkillPerkTreeNode* a_parent)
 {
     if (BSTArrayFindAppend_645480::Find(parents, a_parent) == BSTArrayFindAppend_645480::kNotFound) {

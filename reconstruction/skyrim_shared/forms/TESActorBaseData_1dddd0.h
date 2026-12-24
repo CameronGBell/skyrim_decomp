@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing; project actor units; FO3 sibling resemblance, not opened).
+// Source exposure: mixed (community headers; the pinned image listing; project actor units; FO3 sibling resemblance, not opened; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the rank search follows TESActorBaseData::Function1dd650 in reconstruction/skyrim_shared/forms/TESActorBaseData.cpp; the rest is from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPC, TESBoundAnimObject, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

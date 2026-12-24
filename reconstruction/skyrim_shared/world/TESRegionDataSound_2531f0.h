@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the position class follows BSTArrayIterator of reconstruction/bsshader/ShadowSceneNode.h and the append is the included array helper.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRegionDataSound, TESRegionDataSound::sounds, TESRegionDataSound::Sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SoundPosition, BeginSounds, EndSounds: SIBLING(fo4-private@1b765c70, author-permission)
+// SoundPosition, BeginSounds, EndSounds: GUESS(low); the shape follows BSTArrayIterator of reconstruction/bsshader/ShadowSceneNode.h
 // FindSound, a_sound, index, i, listed, a_sounds, a_current, a_rhs, current, searching, it: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #pragma once
@@ -21,7 +21,7 @@ public:
     // Stands where a_rhs stands.
     SoundPosition(const SoundPosition& a_rhs) : current(a_rhs.current) {}
 
-    // Releases nothing.
+    // Releases nothing; the match needs it declared (without it the function is 255 bytes, not 281).
     ~SoundPosition() {}
 
     // The record at this position.
