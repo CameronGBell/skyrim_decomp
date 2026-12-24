@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "FinishActiveEffectVisitor_5ba820.h"
 
-// Stops the walk at another effect that has the same archetype and the same value at 0x90.
+// Stops the walk at another effect that has the same archetype and the same value at 0x90. When the
+// archetypes agree, found keeps the outcome of the value comparison.
 BSContainer::ForEachResult FinishActiveEffectVisitor::Accept(ActiveEffect* a_effect)
 {
     BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;

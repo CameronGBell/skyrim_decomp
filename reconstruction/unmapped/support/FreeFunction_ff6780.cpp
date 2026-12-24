@@ -7,7 +7,9 @@
 // Adapted bodies: none
 #include "FreeFunction_ff6780.h"
 
-// Gives the first segment slot the whole shape's triangle count and flags it, then flags every other slot that has triangles.
+// Sets flags of the first segment slot to 1 and gives it the whole shape's triangle count. In every later slot it clears
+// flags, and sets unkFlags to 1 when unkTriCount is not zero. Then it clears unk170 of the shape and copies its segment
+// count to unkSegCount.
 void FinalizeSegments(BSSubIndexTriShape* a_shape)
 {
     a_shape->segmentData[0].flags = 1;

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatAreaHoldPosition, CombatAreaReference, CombatAreaRadius, CombatArea, CombatObject, NiRefObject: EXE_RTTI STANDIN; only what the constructor needs
 // AITimer: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, BGSSaveGameBuffer, BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // CombatAreaHoldPosition::CombatAreaHoldPosition: EXE_RTTI; CrashLogger names this address after the base CombatAreaReference, but the object ends up with the CombatAreaHoldPosition vtable
 // NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::refCount, NiRefObject::unk0C, gRefObjectCount, gAITimerClock, AITimer::Start, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::reference, CombatAreaReference::unk54, kRadiusAreaType, kHoldPositionAreaType, kTimerSeconds, a_owner, a_location, a_radius, a_duration: GUESS(low)
@@ -36,6 +37,7 @@ struct AITimer
     float timer;    // 04
 };
 
+// The three coordinates only; a stand-in for the shared class.
 struct NiPoint3
 {
     float x;  // 00

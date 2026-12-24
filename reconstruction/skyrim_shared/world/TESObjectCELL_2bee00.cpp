@@ -6,8 +6,9 @@
 // Adapted bodies: none
 #include "TESObjectCELL_2bee00.h"
 
-// Uses the cell's own height unless it reaches the limit that asks for the world's default.
-// A height that is not a number stays the cell's own.
+// Returns kNoWaterHeight for a cell without water, for an interior, and for a height at or above kOwnWaterHeightLimit
+// without a world space. Below the limit it returns the cell's own height, at or above it the world space's default.
+// A height that is not a number counts as below the limit.
 float TESObjectCELL::GetExteriorWaterHeight() const
 {
     float height = kNoWaterHeight;

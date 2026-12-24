@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "NiStream_ee50f0.h"
 
-// Reads the next link id from the input stream and queues it for later resolution.
+// Reads the next link id from the input stream and appends it to the thread's list of loaded link ids.
 void NiStream::LoadLinkID()
 {
     std::uint32_t linkID;

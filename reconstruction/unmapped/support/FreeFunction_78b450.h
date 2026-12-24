@@ -4,7 +4,7 @@
 // BeginLowActorUpdate: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetEvent: OBSERVED; the kernel32 import
 // LowActorUpdate78b450, a_seconds, a_value, a_flag, a_value2, a_batchSize, a_event: GUESS(low)
-// gStartTicks, gBudgetTicks, gTicksPerSecond, gProcessed, gNextIndex, gBatchSize, gActiveCount, gDoneEvent, gValue3245510, gValue3245514, gFlag3245518, gFlag3245519: GUESS(low)
+// gStartTicks, gBudgetTicks, gTicksPerSecond, gProcessed, gNextIndex, gBatchSize, gActiveCount, gDoneEvent, gValue3245510, gValue3245514, gFlag3245518, gFlag3245519: GUESS(low); the uses of the globals outside this function were not checked
 #pragma once
 
 #include <cstdint>
@@ -26,7 +26,7 @@ extern float         gValue3245514;
 extern bool          gFlag3245518;
 extern bool          gFlag3245519;
 
-// The object the caller holds while one low-process update runs.
+// STANDIN: the value the function returns; only its destructor is declared.
 struct LowActorUpdate78b450
 {
     ~LowActorUpdate78b450();
