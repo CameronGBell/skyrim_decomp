@@ -208,7 +208,8 @@ Results include public identities and digests, `hash-match`, `mismatch` or `no-t
 function, and `acceptance: not-evaluated`. A compile failure is a `mismatch` whose `reason` starts
 with `compile-failed`. When compiler errors are available, the CI log and the result row include
 up to five recent errors with repository-relative source locations, diagnostic codes and fixed
-messages. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
+messages; when the compiled object itself is refused (`tools/object_shape.py`), they give one of two
+fixed texts. The bot retains the reason in its state. Raw diagnostic text, quoted source, host paths,
 bytes and objects stay in scratch. Mismatches fail the advisory job, while absent coverage remains
 visibly `no-target`. No-target is never hash equality. The compiler's parser still receives untrusted
 C++, bounded by compile and job timeouts on a runner without private data.
