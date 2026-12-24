@@ -13,7 +13,8 @@
 #include <cstdint>
 #include <utility>
 
-// The steps that sort a range of an engine array with a comparison that answers negative, zero or positive.
+// The steps that sort a range of an engine array. Partition and PartitionBytes take a comparison that answers negative,
+// zero or positive; PartitionBytesAfter takes a test that answers true or false.
 struct ArraySort_1c5400
 {
     // The element at a position of the array.
