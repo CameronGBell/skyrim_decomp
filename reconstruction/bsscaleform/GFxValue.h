@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::kManagedBit: GUESS(low); the index of the bit that the community header gives as a mask
-// GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue, a_string, a_data, a_name, a_isDObj: GUESS(low)
+// GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue, a_string, a_data, a_name, a_value, a_object, a_isDObj: GUESS(low)
 // GFxValue::GFxValue, GFxValue::number, GFxValue::string, GFxValue::kNumber, GFxValue::kString, GFxValue::kDisplayObject, GFxValue::kTypeMask, GFxValue::IsDisplayObject, GFxValue::SetMember, GFxValue::ObjectInterface::SetMember: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:126 resembles GFxValue::~GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
