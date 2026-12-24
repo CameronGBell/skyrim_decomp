@@ -9,8 +9,8 @@
 // Adapted bodies: none.
 #include "BipedAnim_173dca0.h"
 
-// Starts empty and is released when the process ends.
+// Declared empty here, and released when the process ends.
 static BipedAnimPointer g_emptyBiped219e560;
 
-// A second one, used the same way.
+// A second one of the same type.
 static BipedAnimPointer g_emptyBiped31df3d0;
