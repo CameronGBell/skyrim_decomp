@@ -1,6 +1,7 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
+// scope (local name): GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x650a10 PathManagerPositionPlayerAdapter::ProcessEvent
 // Adapted bodies: none

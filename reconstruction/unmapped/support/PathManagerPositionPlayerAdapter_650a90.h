@@ -5,6 +5,7 @@
 // PositionPlayerEvent, TESSleepStartEvent, TESSleepStopEvent, TESWaitStartEvent, TESWaitStopEvent: EXE_RTTI
 // ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kPathManagerContext, kEventContinue: GUESS(low)
+// a_event, a_eventSource: GUESS(low)
 #pragma once
 
 #include <cstddef>

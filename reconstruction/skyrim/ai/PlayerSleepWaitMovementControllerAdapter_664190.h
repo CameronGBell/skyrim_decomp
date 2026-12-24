@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing; class and function names from CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // PlayerSleepWaitMovementControllerAdapter, PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadedSetVisitor, LoadedHandleList, g_loadedHandleList, unk00, unk38: GUESS(low)
+// handles, count, ForEach, keepGoing, i, handle: GUESS(low)
 #pragma once
 
 #include <cstdint>

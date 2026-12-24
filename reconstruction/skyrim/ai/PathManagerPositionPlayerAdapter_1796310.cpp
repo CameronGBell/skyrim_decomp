@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; community event declarations).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; community event declarations; CrashLogger PDB names).
 // Code origin: original; the adapter types are declared with the base order the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_pathManagerPositionPlayerAdapter, g_playerSleepWaitMovementControllerAdapter: GUESS(low)

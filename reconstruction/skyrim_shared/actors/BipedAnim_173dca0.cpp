@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; BipedAnim from BipedAnim_217d30.h).
+// Source exposure: mixed (the pinned image listing; community declarations; BipedAnim from BipedAnim_217d30.h; CrashLogger PDB names).
 // Code origin: original; two static holders, both empty defaults
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_emptyBiped219e560, g_emptyBiped31df3d0: GUESS(low)

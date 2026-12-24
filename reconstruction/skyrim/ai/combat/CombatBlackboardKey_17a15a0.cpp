@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSFixedString.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through BSFixedString.h; CrashLogger PDB names).
 // Code origin: original; the static objects are declared with the types the run-time type information records.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_combatBlackboardKey3254a30, g_combatBlackboardKey3254a50, g_combatBlackboardKey3254a40, g_combatBlackboardKey3254a10, g_combatBlackboardKey3254a60, g_combatBlackboardKey3254a20, g_combatBlackboardKey20b9d48, g_combatBlackboardKey20b9e80, g_combatBlackboardKey20b9ea8, g_combatBlackboardKey20b9ee8, g_combatBlackboardKey20b9ff0: GUESS(low)

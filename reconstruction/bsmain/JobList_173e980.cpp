@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the unit TES_1a9660.h names the JobList class and the first two globals).
+// Source exposure: mixed (the pinned image listing; the unit TES_1a9660.h names the JobList class and the first two globals; CrashLogger PDB names).
 // Code origin: original; each global is declared as an owning pointer.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.

@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // ScopedCtx_147420, PlayerState_650a10, g_tlsMemCtx, Function4d45c0, Function11f3cc0: GUESS(low)
+// a_tag, prev, unk00, activeFlag, a_state: GUESS(low)
 #pragma once
 
 #include <cstddef>

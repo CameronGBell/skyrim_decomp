@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through BSTSmartPointer.h).
+// Source exposure: mixed (the pinned image listing; community declarations through BSTSmartPointer.h; CrashLogger PDB names).
 // Code origin: original; two static holders of the shared smart pointer type
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // g_preloadParent31ecc18: GUESS(low); CrashLogger names its filler InitGlobalPreloadParent

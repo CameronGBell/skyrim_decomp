@@ -6,6 +6,7 @@
 // CombatBlackboardKeyBase::GetObjectSize, CreateObject, DestroyObject, GetName, SaveObject, LoadObject: CRASHLOGGER_PDB(59818@2026.10.24); the parameter types are guesses
 // BGSSaveGameBuffer, BGSLoadGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBlackboardKey::name: GUESS(low); the start-up code fills it from a text
+// a_object, a_buffer: GUESS(low)
 #pragma once
 
 #include <cstdint>
