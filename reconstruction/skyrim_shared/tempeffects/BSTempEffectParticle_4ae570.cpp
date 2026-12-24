@@ -9,7 +9,6 @@
 // CI hash: 0x4ae570 ??0BSTempEffectParticle@@QEAA@XZ
 // CI hash: 0x4ae660 ??0BSTempEffectParticle@@QEAA@PEAVTESObjectCELL@@MPEBDPEAVNiAVObject@@@Z
 // Adapted bodies: none known. The origin check reports NiPointer::NiPointer as similar to the files on the Sibling source lines; they were not opened while drafting.
-// a_cell, a_lifetime, a_modelName, a_spawnNode: GUESS(low); parameter names
 #include "BSTempEffectParticle_4ae570.h"
 
 // Sets up an empty particle effect.
@@ -30,7 +29,7 @@ BSTempEffectParticle::BSTempEffectParticle() :
     spawnNodeTransform.MakeIdentity();
 }
 
-// Sets up a particle effect for a model in a cell, optionally following a node.
+// Sets up a particle effect for a model in a cell and keeps a reference to a_spawnNode, which may be null.
 BSTempEffectParticle::BSTempEffectParticle(TESObjectCELL* a_cell, float a_lifetime, const char* a_modelName, NiAVObject* a_spawnNode) :
     BSTempEffect(a_cell, a_lifetime),
     particleObject(), cloneTask{nullptr}, modelName(a_modelName), dynamicCellNode(), translate{g_pointOrigin331c458.x, g_pointOrigin331c458.y, g_pointOrigin331c458.z},
