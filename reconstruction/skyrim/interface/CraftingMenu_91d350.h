@@ -5,7 +5,7 @@
 // CraftingMenu::subMenu, ControlMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIBlurManager, UIBlurManager::DecrementBlurCount, SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24); names of the callees
 // ControlMap::RestoreStoredControls, g_controlMap, g_blurManager, kModeName196f478, a_modeName, a_ptr, operator delete: GUESS(low)
-// CrashLogger calls 0x91d350 hkpRagdollConstraintData::GetMaxLinearImpulse, but it is slot 00 of CraftingMenu's table and stores that table.
+// The class of 0x91d350 comes from the run-time type information of the function table that holds its address, in slot 00.
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@
 class ControlMap
 {
 public:
-    // Switches the controls back to the stored setting, if there is one.
+    // Named for its likely purpose; the body is not reconstructed here.
     void RestoreStoredControls();  // external: 0xcefb50
 };
 
@@ -39,7 +39,7 @@ extern const char kModeName196f478[];  // constant text in the image, not copied
 
 namespace CraftingSubMenus
 {
-    // The panel for one kind of crafting; only its reference count matters here.
+    // The panel for one kind of crafting. It is reference counted, and the menu's delegate knows it as a handler.
     class CraftingSubMenu : public FxDelegateHandler
     {
     };

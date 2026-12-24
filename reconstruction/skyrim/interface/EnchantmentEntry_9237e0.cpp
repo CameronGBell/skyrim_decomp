@@ -9,7 +9,7 @@
 
 namespace CraftingSubMenus
 {
-    // Puts the row's name into the script object that the menu shows.
+    // Stores the entry's name as a member of the given script object.
     void EnchantConstructMenu::EnchantmentEntry::SetData(GFxValue* a_target)
     {
         a_target->SetMember(kNameMember18eecd4, GFxValue(GetName()));
