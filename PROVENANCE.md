@@ -73,8 +73,15 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 |---|---|---|---|
 | `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
 | `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+| `microsoft/DirectXTex` | `8fe9c87dece69b844819e336ee1cb3c7e929fc48` | MIT, Copyright (c) 2015 Microsoft Corp | `licenses/DirectXTex-8fe9c87d.txt` |
 | `open-source-parsers/jsoncpp` | `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`) | MIT, Copyright (c) 2007-2010 Baptiste Lepilleur. Upstream offers public domain or MIT; this project uses the MIT option. | `licenses/jsoncpp.txt` |
 | `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
+
+DirectXTex has two records because its licence text changed. `8fe9c87d` (March 2015) is the first revision under MIT;
+`licenses/DirectXTex-8fe9c87d.txt` is its unmodified `MIT.txt`. Compared word by word with `licenses/DirectXTex.txt`,
+the terms are the same; the title, the copyright line and the final full stop differ. Code from either revision carries
+the one DirectXTex line of `MIT_LIBRARIES`, whose copyright wording is also that of the source file headers at
+`8fe9c87d`.
 
 Three more libraries have a licence other than MIT. The same rules apply, each with its own line. What points to them,
 and to JsonCpp, in the image: zlib's version string; source paths of LibTomCrypt; class names with `LZ4Compression`, and
@@ -108,17 +115,20 @@ the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
 ### Library lookup tables
 
 Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
-that such an MIT library defines in its published source, under four conditions.
+that a library recorded here defines in its published source, whatever its permissive licence, under four conditions.
 
-1. The library is in the table above, and the file carries its `COMMUNITY` label and exact notice.
+1. The library is recorded above, and the file carries its `COMMUNITY` label and exact notice.
 2. The values are copied from that source, never from the image, and the label names the file and revision.
 3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
 4. It is defined once, in the header of the class that uses it, and other units include that header. A header that
    holds only tables does not pass the lint.
 
 The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
-in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,
-file and table; do not post the values. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
+in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). At the revisions it names, it holds
+every such table of these parts: stb's `stb_image.h`, the main folders of zlib and libpng, `lib/` of LZ4, `src/` of
+LibTomCrypt without the self-test data, DirectXMath, and the C++ files in `DirectXTex/`. Other parts (the other stb
+headers, examples, `contrib/`, shaders) are not covered. For another table, open an issue that names the library,
+revision, file and table; do not post the values. The record of a new library brings its tables along. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
 no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;

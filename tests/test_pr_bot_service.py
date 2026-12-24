@@ -2,8 +2,10 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import plistlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,8 +61,10 @@ class ServiceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, expected):
                 service.load_config(self.path)
 
-    def mock_git(self, user='maintainer'):
+    def mock_git(self, user='maintainer', identity=True):
         def run(argv, **kwargs):
+            if argv[:2] == ['git', 'var']:
+                return subprocess.CompletedProcess(argv, 0 if identity else 128)
             if argv[1:3] == ['auth', 'token']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 self.assertEqual(argv[-1], 'maintainer')
@@ -97,6 +101,26 @@ class ServiceTests(unittest.TestCase):
         (self.root / '.local/contrib/msvc/Windows Kits/10/Include').mkdir(parents=True)
         self.assertEqual(service.check(config, 'win32', runner, which), [])
         self.assertEqual(runner.call_args.args[0][-1], '/?')
+        self.assertEqual([p[:30] for p in service.check(config, 'win32', self.mock_git(identity=False), which)],
+                         ['Git has no name and email to co'[:30]])
+
+    def test_a_git_identity_of_the_checkout_alone_does_not_count(self):
+        git = shutil.which('git')
+        empty = self.root / 'empty'
+        empty.touch()
+        env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_') and key != 'EMAIL'}
+        env.update(GIT_CONFIG_GLOBAL=str(empty), GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_COUNT='1',
+                   GIT_CONFIG_KEY_0='user.useConfigOnly', GIT_CONFIG_VALUE_0='true')
+        for args in (['init', '-q'], ['config', 'user.name', 'A'], ['config', 'user.email', 'a@example.com']):
+            subprocess.run([git, '-C', str(self.root), *args], env=env, check=True)
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        os.chdir(self.root)
+        self.assertEqual(subprocess.run([git, 'var', 'GIT_AUTHOR_IDENT'], env=env, capture_output=True).returncode, 0)
+        self.assertFalse(service.has_git_identity(git, env))
+        empty.write_text('[user]\n\tname = A\n\temail = a@example.com\n')
+        self.assertTrue(service.has_git_identity(git, env))
+        os.chdir(old)
 
     def test_linux_and_mac_checks_require_wine(self):
         for platform in ('linux', 'darwin'):
@@ -120,6 +144,12 @@ class ServiceTests(unittest.TestCase):
         self.path.write_text(self.path.read_text().replace('SR_REVIEW_BACKEND = "agy"', 'SR_REVIEW_BACKEND = "bogus"'))
         bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
         self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
+
+    def test_the_bot_reads_and_writes_utf_8_on_every_system(self):
+        env = self.config().env()
+        done = subprocess.run([sys.executable, '-c', 'import sys; print(sys.flags.utf8_mode)'], env=env,
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(done.stdout.strip(), '1')
 
     def test_service_definitions_preserve_arguments_and_restart(self):
         args = ['python', 'path with a space/service.py', '--config', 'private config.toml', 'run']

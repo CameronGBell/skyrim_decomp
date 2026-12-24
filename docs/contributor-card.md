@@ -91,7 +91,7 @@ skeleton's short header (below) and fill the `Code origin:` placeholder truthful
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
 `\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
-byte arrays is a recorded lookup table of an MIT library (`PROVENANCE.md`, "Library lookup tables").
+byte arrays is a recorded lookup table of a recorded library (`PROVENANCE.md`, "Library lookup tables").
 Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
 recorded libraries and says how to add one with a permissive licence.
 
@@ -307,8 +307,8 @@ The table below is generated from `tools/verdicts.py`.
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
-The comment's own lines under "Not accepted yet" keep their wording; the table adds the verdict, the strike
-effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 
