@@ -4,7 +4,6 @@
 // CombatEquipment, CombatEquipment::CombatEquipment, CombatEquipment::items, CombatEquipment::slot: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator, ::~BSTArrayHeapAllocator, ::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Allocate, ::Reallocate, ::Deallocate, ::block, ::unk0C, a_count, a_itemSize, a_newCount, a_oldCount, a_from, a_moved: GUESS(low)
-// CombatInventoryItemFields, CombatInventoryItemFields::item, ::itemScore, ::unk1C, ::equipSlot, ::slot: STANDIN GUESS(low); only the members that the included CombatInventoryItem.h does not declare; the names follow CombatInventoryItem in CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a (MIT)
 // CombatEquipment::unk1C, unk20, unk24, unk28, kInitialItemCapacity, kMixedCategoryScore, gCombatEquipmentDefaultRange: GUESS(low)
 // GetScore, a_slotMask, a_category: GUESS(low)
 // BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, NiPointer, CombatInventoryItem: from the included headers, labelled there
@@ -17,9 +16,6 @@
 #include "../../../skyrim_shared/actors/Character_3b9a20.h"
 #include "../../../gamebryo/nimain/NiAVObject_1061340.h"
 #include "CombatInventoryItem.h"
-
-class BGSEquipSlot;
-class TESForm;
 
 // The heap block of an engine array; the bodies stay out of line.
 class BSTArrayHeapAllocator
@@ -37,19 +33,6 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
-
-// The data members that follow the base of a combat inventory item. The score reads itemScore and slot.
-class CombatInventoryItemFields : public CombatInventoryItem
-{
-public:
-    TESForm*      item;       // 10
-    float         itemScore;  // 18
-    std::uint32_t unk1C;      // 1C
-    BGSEquipSlot* equipSlot;  // 20
-    std::uint32_t slot;       // 28; bit mask of the hand slots used
-};
-static_assert(offsetof(CombatInventoryItemFields, itemScore) == 0x18, "CombatInventoryItemFields::itemScore offset");
-static_assert(offsetof(CombatInventoryItemFields, slot) == 0x28, "CombatInventoryItemFields::slot offset");
 
 extern float gCombatEquipmentDefaultRange;  // starting value of two of the set's values
 
