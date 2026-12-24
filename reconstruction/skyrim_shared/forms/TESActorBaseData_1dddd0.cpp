@@ -33,8 +33,8 @@ inline std::int8_t FindFactionRank(const TESActorBaseData& a_base, const TESFact
     return rank;
 }
 
-// Picks a callback by kind (other kinds do nothing) and calls it for each of this actor base's factions that is set, unless the
-// player's base holds that faction with rank -1.
+// Picks a callback by kind (other kinds do nothing) and calls it for each of this actor base's factions that is set, unless
+// the rank search in the player's base gives -1. A faction with the excluded flag is never found there, so it is called.
 void TESActorBaseData::Function1dddd0(std::uint32_t a_kind) const
 {
     FactionCallback callback;

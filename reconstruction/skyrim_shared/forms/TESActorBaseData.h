@@ -136,7 +136,7 @@ public:
 
 	// Function1dd650: GUESS(low); searches factions for a matching entry
 	std::int8_t Function1dd650(const TESFaction* a_faction, bool a_flag) const;
-	// Function1dddd0, a_kind: GUESS(low); calls a function chosen by a_kind for each faction, except those the player holds with rank -1
+	// Function1dddd0, a_kind: GUESS(low); calls a function chosen by a_kind for each faction, except those for which the rank search in the player's base gives -1
 	void Function1dddd0(std::uint32_t a_kind) const;  // compared: 0x1dddd0
 
 		// actorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
