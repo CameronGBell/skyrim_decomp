@@ -39,6 +39,7 @@ HURRIED_DRAIN = 3600
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported
+IDLE = 'No PR work'  # the first line of a summary with nothing in it
 WORK_EVERY = 3600  # seconds between two summaries of what the bot spent its time on
 COMMAND_KEPT = 86400  # a /update comment is deleted after this long; a running bot reads it within minutes
 SHA = re.compile(r'[0-9a-f]{40}')
@@ -137,7 +138,7 @@ class WorkMeter:
             failed = sum(not call[2] for call in calls)
             out.append(f'AI review calls ({", ".join(sorted({str(call[3]) for call in calls}))}): {len(calls)}, typically '
                        f'{minutes(times[len(times) // 2])}, longest {minutes(times[-1])}, {failed} failed')
-        return [*(out or ['No PR work']), 'Machine: ' + machine()]
+        return [*(out or [IDLE]), 'Machine: ' + machine()]
 
 
 def render(row, now):
@@ -194,6 +195,7 @@ class Board:
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
                  log=print, summary=None):
         self.summary, self.work, self.summed = summary, None, clock()
+        self.saving = threading.Lock()
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
         self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
@@ -208,6 +210,9 @@ class Board:
         if self.saved.get('issue') != issue:  # the board moved: its comment and commands are on the new issue
             self.saved = {'id': self.saved['id'], 'issue': issue}
         self.name = name if is_name(name) else f'bot-{self.saved["id"]}'
+        kept = self.saved.get('work'), self.saved.get('work_at')  # the summary the process before this one left
+        if isinstance(kept[0], list) and all(isinstance(line, str) for line in kept[0]) and isinstance(kept[1], str):
+            self.work = dict(work=kept[0], work_at=kept[1])
         self.started = clock()
         self.hurry = False  # a /update is open: the next drain is short
         self.restart = False  # the poll loop should drain and exit, since only a restart updates this bot
@@ -220,12 +225,13 @@ class Board:
     def save(self, **changes):
         """Write the state with `changes` (None removes a key). Memory changes only once the file has: a failed save
         leaves everything for the next tick."""
-        saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
-        temporary = self.path.with_suffix('.tmp')
-        temporary.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
-        temporary.replace(self.path)
-        self.saved = saved
+        with self.saving:  # a forced restart keeps its last summary while a tick may still run
+            saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
+            temporary = self.path.with_suffix('.tmp')
+            temporary.parent.mkdir(parents=True, exist_ok=True)
+            temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
+            temporary.replace(self.path)
+            self.saved = saved
 
     def due(self):
         return self.ticked is None or self.clock() - self.ticked >= TICK_EVERY
@@ -343,8 +349,24 @@ class Board:
         now = self.clock()
         if self.summary is None or now - self.summed < WORK_EVERY:
             return
+        self.sum_up(now, self.summary())
+
+    def sum_up(self, now, lines):
         self.summed = now
-        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in self.summary()], work_at=utc(now))
+        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in lines], work_at=utc(now))
+        self.save(**self.work)
+
+    def keep_work(self):
+        """Leave a last summary for the next process, which posts it at its first check-in. Never raises."""
+        try:
+            if self.summary is None:
+                return
+            now, lines = self.clock(), list(self.summary())
+            if self.work is not None and now - self.started < WORK_EVERY and lines[:1] == [IDLE]:
+                return  # a bot that restarts again before it did anything keeps the summary it was left
+            self.sum_up(now, [*lines, 'The bot stopped here; the next summary comes about an hour after it started again'])
+        except Exception as exc:  # noqa: BLE001 - the board is an extra; the restart must go on
+            self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 
     def row(self, draining):
         request = self.saved.get('request')

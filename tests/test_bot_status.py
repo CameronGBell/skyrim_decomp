@@ -119,6 +119,41 @@ class WorkTests(BoardCase):
         self.assertNotIn(str(self.work), body)
         self.assertEqual(bot_status.parse(body)['work'][0], 'Steps finished: 1')
 
+    def test_a_restart_takes_a_last_summary_and_the_next_process_shows_it(self):
+        board = self.board(watcher=Watcher())
+        board.summary = lambda: ['Running: #7, writing the result, for 103 min']
+        board.keep_work()
+        self.assertEqual(self.hub.rows, [])  # nothing is sent on the way out
+        after = self.board(watcher=Watcher())
+        after.summary = lambda: ['No PR work']
+        after.tick()
+        self.assertIn('- Running: #7, writing the result, for 103 min\n- The bot stopped here', self.status())
+        self.hub.now += bot_status.WORK_EVERY
+        after.tick()
+        self.assertNotIn('#7', self.status())
+        self.assertIn('- No PR work', self.status())
+
+    def test_a_second_restart_without_work_keeps_the_summary_of_the_first(self):
+        first = self.board(watcher=Watcher())
+        first.summary = lambda: ['Running: #7, writing the result, for 103 min']
+        first.keep_work()
+        self.hub.now += 60
+        second = self.board(watcher=Watcher())
+        second.summary = bot_status.WorkMeter({}).lines
+        second.keep_work()
+        third = self.board(watcher=Watcher())
+        third.tick()
+        self.assertIn('- Running: #7, writing the result, for 103 min', self.status())
+
+    def test_a_last_summary_that_fails_or_a_damaged_one_does_no_harm(self):
+        board = self.board(watcher=Watcher())
+        board.summary = lambda: 1 / 0
+        board.keep_work()
+        self.assertTrue(any('ZeroDivisionError' in line for line in self.logged))
+        board.save(work='x', work_at=5)
+        self.board(watcher=Watcher()).tick()
+        self.assertNotIn('The hour before', self.status())
+
     def test_a_failing_summary_does_not_stop_the_check_in(self):
         board = self.board(watcher=Watcher())
         board.summary = lambda: 1 / 0
@@ -483,6 +518,9 @@ class WatcherTests(unittest.TestCase):
 
 
 class LoopBoard:
+    def keep_work(self):
+        self.kept = True
+
     def __init__(self, hurry=False, restart=False):
         self.hurry, self.restart, self.ticks = hurry, restart, []
 
@@ -533,8 +571,12 @@ class LoopTests(PoolTests):
         return bool(forced)
 
     def test_a_drain_is_cut_short_only_after_an_update_and_never_during_a_landing(self):
-        self.assertFalse(self.drain(LoopBoard()))
-        self.assertTrue(self.drain(LoopBoard(hurry=True)))
+        board = LoopBoard()
+        self.assertFalse(self.drain(board))
+        self.assertTrue(board.kept)  # an ordinary restart too
+        board = LoopBoard(hurry=True)
+        self.assertTrue(self.drain(board))
+        self.assertTrue(board.kept)  # its last summary, before the exit
         self.assertFalse(self.drain(LoopBoard(hurry=True), landing=True))
         self.assertTrue(self.drain(LoopBoard(hurry=True), landing=True, elapsed=40001))
 

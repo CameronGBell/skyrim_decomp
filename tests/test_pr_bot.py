@@ -2040,6 +2040,21 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(failed, {0x20})
         self.assertIn(('record-build', 2, 2), shown)
 
+    def test_a_refused_record_counts_before_a_slower_one_ahead_of_it(self):
+        plain, seen = self.fake_run, []
+        self.record_ok[0x20], self.refusals = False, {0x10: 1}
+
+        def run(argv, **kw):
+            if argv[1] == '-c' and str(argv[4]).endswith('confirm-0x10') and not seen:
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                seen.append(progress.entry['done'])
+            return plain(argv, **kw)
+        (_, failed), _ = self.counted_build(run)
+        self.assertEqual((failed, seen), ({0x20}, [1]))
+
     def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
         plain, during = self.fake_run, []
         old = self.task / 'confirm-0x20'

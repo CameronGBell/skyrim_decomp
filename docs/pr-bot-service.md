@@ -177,7 +177,8 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
 and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
-history keeps the earlier hours, so a slow bot can be looked into without its log. On a PR, the bot's status comment
+history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
+stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
 goes away with the result.
 
