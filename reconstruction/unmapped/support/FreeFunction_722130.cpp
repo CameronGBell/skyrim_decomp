@@ -7,8 +7,9 @@
 // CI hash: 0x722130 ?Function722130@@YAXPEAVAIProcess@@V?$NiPointer@VNiRefObject@@@@@Z
 #include "FreeFunction_722130.h"
 
-// Stores the given pointer as the character controller of the middle-high data. Does nothing when the process has no
-// such data or already holds that pointer.
+// Stores the given pointer as the character controller of the process's middle-high data. The member is left alone when
+// the process has no such data or the member already holds that pointer. The reference that the by-value argument holds
+// is released on return in every case.
 void Function722130(AIProcess* a_process, NiPointer<NiRefObject> a_controller)
 {
     MiddleHighProcessData* data = a_process->middleHigh;
