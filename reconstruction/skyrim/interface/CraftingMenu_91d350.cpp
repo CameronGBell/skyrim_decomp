@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "CraftingMenu_91d350.h"
 
-// Restores the controls, removes the sub-menu from the delegate's handlers, then ends the menu's HUD mode and its background blur.
+// Restores the stored controls. When the menu has both a delegate and a sub-menu, removes the sub-menu from the
+// delegate's handlers. Then pops the menu's HUD mode and lowers the count of menus that blur the background by one.
 CraftingMenu::~CraftingMenu()
 {
     g_controlMap->RestoreStoredControls();
