@@ -19,7 +19,7 @@ static_assert(sizeof(Entry293060) == 0x18, "Entry293060 size");
 // A partial view of a hash table.
 struct Table293060
 {
-    // Returns the first occupied slot or the end, and writes the bound to a_last; both are null without a table.
+    // Returns the first occupied slot or the end, and writes the bound to a_last; both are null without a slot array.
     inline Entry293060* Begin(Entry293060*& a_last) const
     {
         Entry293060* entry = nullptr;

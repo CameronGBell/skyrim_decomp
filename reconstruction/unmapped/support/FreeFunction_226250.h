@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function226250, a_object, a_property, a_index, a_skipFirstPrefix, a_onlySecondPrefix, ShaderPropertyOf, a_shape, shape, node, child, i, found, kFirstPrefixLength, kSecondPrefixLength: GUESS(low)
+// strncmp, a_left, a_right, a_count: the C runtime declaration; the parameter names are GUESS(low)
 // NiRTTI, NiObject226250, Property226250, TriShape226250, Node226250, Slot00, Slot01, GetRTTI, AsNode, Slot04, Slot05, Slot06, Slot07, Slot08, AsTriShape, unk08, name, unk18, shaderProperty, unk00, children, childCount, unk120, g_rtti33d49d8, g_rtti33d4a10, gFirstPrefix226250, gSecondPrefix226250: GUESS(low) STANDIN; a partial view of the scene objects the walk reads
 #pragma once
 
@@ -24,7 +25,7 @@ extern const char gSecondPrefix226250[];  // name prefix of the objects counted 
 constexpr std::size_t kFirstPrefixLength = 5;
 constexpr std::size_t kSecondPrefixLength = 7;
 
-// The property a geometry object holds at 128.
+// The property a geometry object holds at 0x128.
 class Property226250
 {
 public:
