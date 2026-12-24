@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; compared function from the pinned image listing).
+// Source exposure: mixed (sibling source; compared function from the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
@@ -11,6 +11,7 @@
 // Adapted bodies: none
 // kHalf, kMinimumPerDegree, kMaximumPerDegree, kAngleYLimit: GUESS(low)
 // Clamp, Limit, angle, value, low, high, step, differenceX, differenceY, stepX, stepY, degrees: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_2_f2.cpp:461 resembles Clamp (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "FreeFunction_425e70.h"
 
 namespace {
