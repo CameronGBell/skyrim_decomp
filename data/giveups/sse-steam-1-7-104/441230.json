@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x441230",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "an empty out-of-line destructor",
+        "a defaulted destructor",
+        "an inline empty destructor",
+        "a novtable class"
+      ],
+      "still_differs": "the draft stores the vtable pointer once more",
+      "suspected_cause": "an unknown base class",
+      "best_similarity": 82.04,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -35,12 +35,11 @@ not count against the header budget, and it feeds the rule ranking at the top of
 **Check the sibling x64 hint first.** `./sr start` prints the closest compiled Fallout siblings (needs `./sr setup`
 once) and writes them to `sibling_x64.json` in the task folder. An `EXACT SHAPE` line means the body can be
 transplanted with `tools/sibling_transplant.py`, which writes the `SIBLING(...)` labels; only `compare` decides.
-Stuck or unsure? Ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a).
+Stuck or unsure? Open an issue ([Getting help](contributing-agent.md#getting-help)).
 
-Aim for 50 to 200 functions per PR (2000 is the per-PR cap); more is fine, and one PR per family or
-class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Fewer,
-bigger PRs help most: each PR costs a full verification and merge cycle, and large batches have
-merged cleanly in about an hour. Thank you, don't be shy.
+Aim for 50 to 200 functions per PR; the bot refuses more than 256, counting functions that are offered
+again. One PR per family or class is ideal. A single large function is also a fine PR on its own. Classes can be mixed. Within
+the cap, fewer and bigger PRs help most: each PR costs a full verification and merge cycle. Thank you, don't be shy.
 `submit <task> <task>...` (or
 `submit --all-dirty`) puts several tasks' units in one PR; `preflight` takes the same arguments.
 `./sr preflight --base <ref>` checks shared source edits in the working tree. Add `--staged` to check
@@ -91,9 +90,18 @@ Never post listings, pseudo-C, Ghidra projects, bytes, objects, raw diagnostics 
 skeleton's short header (below) and fill the `Code origin:` placeholder truthfully in each file,
 including adaptations and sources. Community headers are
 hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`), byte arrays or
-`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass.
+`\x` strings, and never edit verifier inputs, tools, flags or another unit to force a pass. The one exception for
+byte arrays is a recorded lookup table of a recorded library (`PROVENANCE.md`, "Library lookup tables").
+Source of an open-source library in the game may be used under its label and notice line; `PROVENANCE.md` lists the
+recorded libraries and says how to add one with a permissive licence.
 
-Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+FNV and Fallout 3 also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
+
+For Fallout 4 (`momusdigital/f4_decomp`, CC0-1.0) use `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and
+`Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build, so bodies are often
+close to ours, but layouts and offsets still need proof on the Skyrim target. Each function there has its own copy of the
+types it uses (`f4m_<address>` namespaces): never copy those namespaces or address names, and take nothing its
+comments attribute to an SDK.
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
 and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for
@@ -127,7 +135,7 @@ equivalent). Cheaper models are fine for drafting.
 
 **Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
 batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
+run. Split only above the 256 cap, and never open extra PRs just to trigger checks.
 
 Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
 
@@ -230,8 +238,15 @@ global of its real type in the unit (its constructor and destructor are what the
 `// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
 `compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
 functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
-hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
-spellings are admitted; any other static function stays refused.
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row.
+
+The teardown of a static inside a function is admitted too. Write the static in the function it really belongs to, not in
+one made up to produce the helper. Its decorated name holds the function's name and ends in one `@` before `YAXXZ`, so for
+`static Registry registry;` in `Registry* GetRegistry()` the line is
+`// CI hash: 0x<rva> ??__Fregistry@?1??GetRegistry@@YAPEAURegistry@@XZ@YAXXZ`. Only these spellings are admitted; any other
+static function stays refused. A unit with several teardowns of one size needs the line for each of them. If the function is
+inline (a member body in the class, a lambda), the compiler makes the teardown external, and it is compared like any
+other function.
 
 ## If you can't match it
 
@@ -240,11 +255,11 @@ A stuck function at a best score of 90% or higher goes to one [permuter run](per
 Verify any winner with `compare` and submit it through the usual flow. For a lower score or
 a run that does not recover a match, park it in the near-miss pool with a give-up record:
 `./sr release 0x<rva> --reason "<one line>" --category <control-flow|register-schedule|inline-set|layout-unknown|eh-frame|callee-missing|signature-wrong|other> --tried "<one short try>" --tried "..." --still-differs "<in words>" --suspected-cause "<one sentence>"`
-releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model and `./sr`. The file is committed by your next `submit`
+releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model (`--model <id>` if another one drafted it) and `./sr`. The file is committed by your next `submit`
 (a PR may carry it with units or notes, or alone); it is words and numbers only, and the leak scan and `tools/giveup.py check` refuse instructions, bytes and paths.
 To share your original best source, add `--draft-from <file.cpp> --best-similarity <percent> --similarity-basis "<metric>"`
 (or `--best-distance <distance>`) to `release`. Use the score measured for that exact source. You can also use
-`./sr note --rva 0x<rva>` with the same give-up and draft flags. The source lands under `drafts/<build>/<rva>.cpp`,
+`./sr note --rva 0x<rva>` with the same give-up and draft flags (`--model` too). The source lands under `drafts/<build>/<rva>.cpp`,
 with its original declaration headers in `drafts/<build>/include/<rva>/`. Keep the declarations beside the source
 or pass `--draft-declarations <dir>` for a separate snapshot directory. Each copied header needs the same
 exposure, provenance and licence labels as a unit header.
@@ -292,8 +307,8 @@ The table below is generated from `tools/verdicts.py`.
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
-The comment's own lines under "Not accepted yet" keep their wording; the table adds the verdict, the strike
-effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
+The comment says each reason, finding and verdict once. The lines under "Not accepted yet" give the reasons and
+list the functions each one applies to; the table adds the verdict, the strike effect and the next step. A PR held before any compile for an R38-R40 finding says the same for `refused_rules`.
 
 ## Recommended: CrashLogger PDB names
 

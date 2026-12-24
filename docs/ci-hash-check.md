@@ -86,7 +86,7 @@ withdrawn from the window; the plans themselves are never published. The bot log
 claimable left, claimed and the daily burn rate. An open PR may also claim a function outside the window: when its header claims an RVA that has no
 row and the private table identifies a locally supported ordinary function or compiler-generated static
 initializer or teardown at that RVA, the bot passes it to
-`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; at most 256 per run, kept
+`target_hash_offers.py --extra-rva`, which publishes the same hash-only row (no class filter; up to 2,000 per run, kept
 until recorded), and the head gets a fresh hash run against the new base. A published size stays even when the host's own
 table has another one, so an older table does not undo a correction; `--resize RVA` takes the table's size for that
 function. `NOT_A_START` in the tool lists table rows that start inside another function; they are never offered.
@@ -124,15 +124,16 @@ funclets are outside this advisory digest and remain the local comparator's job.
 A linked PE does not retain the original COFF relocations. The local extractor infers RIP-relative
 four-byte reference fields (including REL32 trailing-immediate variants), four-byte direct calls
 (including self calls) and branches outside the function. It also infers the four-byte TLS
-section offset in a local-static guard or in an access to the block obtained through the image's
-TLS index. A block access may encode the offset as a memory displacement, add it to the block
+section offset in an access to a thread's TLS block, which is whatever is read by index from the table
+at `gs:[58h]`. A block access may encode the offset as a memory displacement, add it to the block
 pointer (either operand order) or use it as the index of a `[block + offset]` operand. The block and
-offset registers are followed through conditional branches and, for non-volatile registers, through
-calls; an unconditional jump or return ends the run. MSVC reads a global table through a register
+offset registers are followed along the control flow, through conditional and unconditional jumps to
+their targets and, for non-volatile registers, through calls (`secrel_offsets`). MSVC reads a global table through a register
 loaded by a RIP-relative `lea` of the image base (address 0). While a register holds the image base,
 the positive four-byte displacement of a memory operand that uses it as base or index is inferred as
-an image-relative (`ADDR32NB`) field. The register is followed the same way, and a write to it ends
-the run. Like every inferred field, an `ADDR32NB` field is masked, so host 1 does not see which table
+an image-relative (`ADDR32NB`) field. That register is followed down the listing only: through
+conditional branches and, when non-volatile, calls; an unconditional jump, a return or a write to it
+ends the run. Like every inferred field, an `ADDR32NB` field is masked, so host 1 does not see which table
 the function reads. Other internal branches and unrelated immediates stay unmasked.
 
 On the candidate side a `jmp`/`jcc rel32` whose relocation names the function's own symbol and lands

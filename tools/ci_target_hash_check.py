@@ -32,6 +32,7 @@ from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
 import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -61,6 +62,8 @@ CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/veri
 # Files an owner PR carries beside its units (match records, inventory, generated images and index). The hash job
 # reads none of them as source: it neither compiles nor trusts them, and the scope job judges their presence.
 CARRIED_RECORD = re.compile(r'reports/[^/]+/0x(?P<rva>[0-9a-f]+)\.json')
+# The unit a match record names, as text: enough to skip parsing a record of a unit nobody asked for.
+COMPILED = re.compile(r'"compiled":\s*"([^"\\]*)"')
 CARRIED = re.compile(r'reports/[^/]+/0x[0-9a-f]+(?:\.review)?\.json|data/progress\.json|docs/progress(?:-map)?\.svg'
                      r'|reconstruction/INDEX\.md')
 
@@ -110,6 +113,10 @@ class LintFailure(ValueError):
     def __init__(self, findings):
         super().__init__('contributor source lint failed')
         self.findings = findings
+
+
+class DeletionRefused(ValueError):
+    """A deleted unit file would leave a record behind; the text names the functions and is public."""
 
 
 class PrepareRevisionError(ValueError):
@@ -226,10 +233,17 @@ def prepare(root, base, head, work):
                 return None
             shown = subprocess.run(['git', '-C', str(root), 'show', f'{head}:{path}'], capture_output=True)
             return shown.stdout.decode('utf-8-sig', 'replace') if shown.returncode == 0 else None
-        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n),
-                                       lambda n: bool(git(root, 'ls-tree', head, '--', n).strip()), head_file)
+        gone = set(deleted)
+
+        def exists(name):
+            # The records are the base's, so a unit that main gained after the branch was cut is there too.
+            return name not in gone and any(git(root, 'ls-tree', rev, '--', name).strip() for rev in (head, base))
+        # A PR that carries its own records brings the new record too, so there nothing is taken as moved.
+        moved = () if carried else set(claimed_rvas([blob.decode('utf-8-sig') for _name, blob in rows]))
+        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n), exists,
+                                       head_file, moved)
         if found:
-            raise ValueError('unit deletion would orphan an accepted function: ' + '; '.join(found))
+            raise DeletionRefused('unit deletion would orphan an accepted function: ' + '; '.join(found))
     if not rows:
         return trusted, []
     comment_only -= units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
@@ -319,15 +333,26 @@ def without_rebound(known, rebound):
     return {unit: [e for e in entries if rebound.get(e['rva'], unit) == unit] for unit, entries in known.items()}
 
 
-def bindings(root):
-    """Only public main records provide existing symbol/recipe bindings."""
-    inventory = progress_io.load(root / 'data/progress.json')
+def bindings(root, units=None):
+    """{unit: entries}: only public main records provide existing symbol/recipe bindings. `units` limits it to those.
+
+    A record names its unit only inside, so every record is still looked at. They are read in bulk: one at a time in
+    inventory order unpacked the same packs over and over, minutes per run.
+    """
+    functions = [fn for fn in progress_io.load(root / 'data/progress.json')['functions'] if fn.get('report')]
+    texts = {}
+    for path, text in record_store.read_many(root, {fn['report']: None for fn in functions}):
+        compiled = COMPILED.findall(text) if units is not None else ()
+        if not compiled or not units.isdisjoint(compiled):
+            texts[path] = text
     result = {}
-    for fn in inventory['functions']:
-        if not fn.get('report') or not record_store.is_file(root / fn['report']):
+    for fn in functions:
+        if fn['report'] not in texts:
             continue
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(texts[fn['report']])
         if not record.get('source', {}).get('compiled') or not record.get('runs'):
+            continue
+        if units is not None and record['source']['compiled'] not in units:
             continue
         report = record['runs'][0]['report']
         # Contract v3 internal selectors require more than a bare symbol; report no-target.
@@ -408,6 +433,7 @@ def include_candidates(tree, changed, graph=None):
 
 
 def requests(tree, changed, known, work=None):
+    """The functions to compile for the changed files. `known` is {unit: bindings}, or a function giving it for a set of units."""
     from check_source_digest import include_closure as cached_closure, source_digest_cache
     import revision_cache
     tree = Path(tree)
@@ -429,6 +455,8 @@ def requests(tree, changed, known, work=None):
             units = sorted(unit for unit in candidates if changed.intersection(cached_closure(tree, unit)))
         if key and revision_cache.snapshot(tree, roots=None) == snapshot:
             revision_cache.save(tree, 'affected-units', key, units)
+    if callable(known):
+        known = known(set(units))
     result = []
     for unit in sorted(units):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
@@ -454,10 +482,6 @@ def requests(tree, changed, known, work=None):
         else:
             result += [dict(unit=unit, **r) for r in entries.values()]
     return result
-
-
-# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
 
 
 def static_helper(obj, symbol):
@@ -768,8 +792,8 @@ def main(argv=None):
         trusted = base_view(ROOT, a.base, a.work)
         report.update(trusted_inputs(trusted))
         if a.command == 'prepare':
-            refs = requests(tree, changed, without_rebound(bindings(trusted), rebound_units(ROOT, a.base, a.head)),
-                            work=a.work)
+            refs = requests(tree, changed, lambda units: without_rebound(
+                bindings(trusted, units), rebound_units(ROOT, a.base, a.head)), work=a.work)
             request_file.write_text(json.dumps(dict(base=a.base, head=a.head, refs=refs)))
             report['intake'] = 'pass'
             report['requested_functions'] = len(refs)
@@ -810,7 +834,7 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         report['error'] = type(exc).__name__
-        if isinstance(exc, PrepareRevisionError):
+        if isinstance(exc, (PrepareRevisionError, DeletionRefused)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
             report['findings'] = exc.findings

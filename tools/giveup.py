@@ -316,8 +316,8 @@ def private_terms(root):
 def draft_problems(name, blob, private=()):
     from contrib_screen import screen
     from lint_reconstruction import (COMPARED_LINE, EXPOSURE, header_budget_problems, label_problems,
-                                     leading_comment, licence_problems, notice_problems, sibling_header_problems,
-                                     sibling_label_problems, spdx_problems)
+                                     leading_comment, library_notice_problems, licence_problems, notice_problems,
+                                     sibling_header_problems, sibling_label_problems, spdx_problems)
 
     if not draft_bundle.owner(name):
         return ['bad-draft-path']
@@ -346,6 +346,7 @@ def draft_problems(name, blob, private=()):
         codes.add('draft-placeholder')
     if (header_budget_problems(name, header) or label_problems(name, source, header, 'cpp' if is_unit else 'h')
             or licence_problems(name, source, header) or spdx_problems(name, header)
+            or library_notice_problems(name, source, header)
             or (not is_unit and notice_problems(name, source))
             or sibling_label_problems(name, source) or sibling_header_problems(name, header)):
         codes.add('draft-header')
@@ -646,6 +647,7 @@ def command_check(a):
 def add_draft_arguments(parser):
     parser.set_defaults(note=None)
     parser.add_argument('--category', choices=CATEGORIES, help='wall class for a give-up')
+    parser.add_argument('--model', help='model id that drafted the attempt (default: the last compare, then your setting)')
     parser.add_argument('--tried', action='append', help='one short try; repeat for each')
     parser.add_argument('--still-differs', help='in words, no instructions')
     parser.add_argument('--suspected-cause')

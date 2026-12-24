@@ -1300,7 +1300,8 @@ def area_of(name, ancestors=(), raw=None):
         return 'actors'
     a = ep.area_for(base) if base else None
     if a:
-        return a
+        # area_for names the folder a unit goes to; the table keeps its own names for the library areas.
+        return {'bshavok': 'havok', 'thirdparty/scaleform': 'scaleform'}.get(a, a)
     if 'TESForm' in anc:
         return 'forms'
     return 'other'
@@ -1877,6 +1878,8 @@ def scope_areas(rows, classes, top=30):
         cell[0] += 1
         cell[1] += size
     blocks = []
+    if set(per) - set(AREA_ORDER):
+        raise ValueError(f'areas missing from AREA_ORDER would drop out of the totals: {sorted(set(per) - set(AREA_ORDER))}')
     for area in AREA_ORDER:
         if area not in per:
             continue
@@ -1884,7 +1887,8 @@ def scope_areas(rows, classes, top=30):
         fns, byt = sum(v[0] for v in cl.values()), sum(v[1] for v in cl.values())
         named = sorted(((k, v) for k, v in cl.items() if k), key=lambda kv: (-kv[1][1], kv[0]))
         b = {'id': area, 'label': AREA_LABELS[area], 'functions': fns, 'bytes': byt, 'basis': 'measured',
-             'treatment': 'out_of_scope' if area in ('havok', 'scaleform', 'bnet', 'std') else 'in_scope',
+             # A label for the pictures only: library code is matched and counted like the game's own.
+             'treatment': 'library' if area in ('havok', 'scaleform', 'bnet', 'std') else 'game',
              'classes': [{'name': k, 'functions': v[0], 'bytes': v[1], 'basis': 'measured'} for k, v in named[:top]]}
         rest = named[top:]
         if rest:

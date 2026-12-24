@@ -149,6 +149,33 @@ def is_file(path):
 exists = is_file
 
 
+def read_many(root, paths):
+    """Yield (path, text) for each of the root-relative record `paths` that exists, shard by shard, not in input order.
+
+    The same answers as `is_file` and `read_text` one at a time. For a large part of the store that way costs
+    several file-system calls per record, and unpacks a shard again whenever the order comes back to it.
+    """
+    root = Path(root)
+    packed, loose = {}, {}
+    for path in paths:
+        parts = path.split('/')
+        found = shard_of(parts[2]) if len(parts) == 3 and parts[0] == 'reports' else None
+        if found is not None:
+            folder = root / parts[0] / parts[1]
+            if parts[1] not in loose:
+                loose[parts[1]] = {e.name for e in os.scandir(folder)} if folder.is_dir() else set()
+            if parts[2] not in loose[parts[1]]:
+                packed.setdefault((folder, *found), []).append((path, parts[2]))
+                continue
+        if is_file(root / path):
+            yield path, read_text(root / path)
+    for (folder, *_shard), members in packed.items():
+        entries = load_shard(pack_path(folder, members[0][1]))
+        for path, name in members:
+            if name in entries:
+                yield path, entries[name]
+
+
 def names(build_dir, kind=None):
     """Sorted record names of a build, loose and packed, optionally one of match/review/history/sym."""
     build_dir = Path(build_dir)
@@ -194,9 +221,17 @@ def remove(path):
         _write_pack(pack, entries)
 
 
+def loose_text(path):
+    """A loose record's text with LF line ends: git does not normalise what is inside a shard, and Python on Windows
+    writes CRLF unless told otherwise."""
+    return path.read_bytes().decode().replace('\r\n', '\n')
+
+
 def _write_pack(pack, entries):
     pack = Path(pack)
     if entries:
+        # A Windows bot stored 104 records with CRLF on 2026-12-23; a pack is put right when it is next written.
+        entries = {name: text.replace('\r\n', '\n') for name, text in entries.items()}
         pack.parent.mkdir(parents=True, exist_ok=True)
         tmp = pack.with_name(pack.name + '.tmp')
         tmp.write_bytes(encode(entries))
@@ -224,7 +259,7 @@ def pack_build(build_dir, keep_loose=False):
     for pack, files in groups.items():
         entries = dict(load_shard(pack))
         for name, entry in files.items():
-            entries[name] = entry.read_bytes().decode()
+            entries[name] = loose_text(entry)
         _write_pack(pack, entries)
     if not keep_loose:
         for entry in loose.values():
@@ -259,7 +294,7 @@ def fold(root, rel_names):
             for name in group:
                 loose = build / name
                 if loose.is_file():
-                    text = loose.read_bytes().decode()
+                    text = loose_text(loose)
                     if entries.get(name) != text:
                         entries[name] = text
                         changed = True
@@ -298,8 +333,10 @@ def verify_build(build_dir):
                 problems.append(f'{pack.name}: {name} belongs in another shard')
             elif not isinstance(text, str):
                 problems.append(f'{pack.name}: {name} is not text')
+            elif '\r' in text:
+                problems.append(f'{pack.name}: {name} has Windows line ends')
             loose = build_dir / name
-            if loose.is_file() and loose.read_bytes().decode() != text:
+            if loose.is_file() and loose_text(loose) != text:
                 problems.append(f'{name}: loose file overrides a different packed copy; run pack')
     return problems
 

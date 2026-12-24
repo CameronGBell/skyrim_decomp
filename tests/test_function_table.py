@@ -170,6 +170,9 @@ class CommunityTests(unittest.TestCase):
         self.assertEqual(bft.area_of('Character', ['Actor']), 'actors')
         self.assertEqual(bft.area_of('FireEffect', ['ActiveEffect']), 'magic')
         self.assertEqual(bft.area_of('hkpWorld'), 'havok')
+        # A namespace hides the prefix from the first tests; the folder names of area_for must not leak in.
+        self.assertEqual(bft.area_of('(anonymous)::hkpWheelAction'), 'havok')
+        self.assertEqual(bft.area_of('Outer::GFxLoader'), 'scaleform')
         self.assertEqual(bft.area_of('Native', [], '.?AV?$Native@H@BSScript@@'), 'bsengine')
         self.assertTrue(bft.meh321_placeholder('Foo::Func12'))
         self.assertTrue(bft.meh321_placeholder('Foo::sub'))
@@ -427,6 +430,10 @@ class ScopeTests(unittest.TestCase):
         (block,) = bft.scope_areas(rows, {})
         self.assertEqual((block['functions'], block['bytes']), (1, 10))
 
+    def test_an_unknown_area_is_an_error_and_not_a_smaller_total(self):
+        with self.assertRaisesRegex(ValueError, 'nowhere'):
+            bft.scope_areas([row(1, 'TESAlpha')], {'TESAlpha': {'area': 'nowhere'}})
+
     def test_areas_partition_ordinary_functions(self):
         classes = {'TESAlpha': {'area': 'forms'}, 'hkpGamma': {'area': 'havok'}}
         rows = [row(1, 'TESAlpha', size=10), row(2, 'TESAlpha', size=20), row(3, 'hkpGamma', size=5),
@@ -438,7 +445,7 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(sum(b['bytes'] for b in blocks.values()), 51)
         self.assertEqual(blocks['forms']['classes'][0], {'name': 'TESAlpha', 'functions': 2, 'bytes': 30,
                                                          'basis': 'measured'})
-        self.assertEqual(blocks['havok']['treatment'], 'out_of_scope')
+        self.assertEqual((blocks['havok']['treatment'], blocks['forms']['treatment']), ('library', 'game'))
         self.assertEqual(blocks['unattributed']['adjacent_estimate']['functions'], 1)
 
     def test_scope_map_places_every_row_and_reads_back_from_the_table(self):

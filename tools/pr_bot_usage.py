@@ -190,13 +190,19 @@ class TokenMeter:
         self.clock, self.lock = clock, threading.Lock()
         self.since = clock()
         self.window, self.total = collections.Counter(), collections.Counter()
+        self.calls = collections.deque(maxlen=2000)  # (time it ended, seconds, ok, model), for the status board
 
     def add(self, entry):
         tokens = entry.get('total_tokens')
         with self.lock:
+            self.calls.append((self.clock(), entry.get('wall_seconds') or 0, bool(entry.get('ok')), entry.get('model')))
             for tally in (self.window, self.total):
                 tally.update(calls=1, tokens=tokens or 0, cached=entry.get('cached_input_tokens') or 0,
                              uncounted=int(tokens is None))
+
+    def calls_since(self, when):
+        with self.lock:
+            return [call for call in self.calls if call[0] >= when]
 
     @staticmethod
     def words(tally):

@@ -241,6 +241,41 @@ class BindTests(unittest.TestCase):
         report, _ = self.run_bind()
         self.assertEqual(report['functions'][0]['how'], 'hint')
 
+    def image_table_read(self, base_load, addend=0):
+        """Object and image of a read of gSyntheticBase indexed from a base register; the table is at an unlisted RVA."""
+        def code(lea, disp):
+            # lea rax, [rip+lea] (or the given base load); mov eax, [rax+rcx*4+disp]; ret; padding
+            head = b'\x48\x8d\x05' + lea.to_bytes(4, 'little', signed=True) if base_load is None else base_load
+            return (head + b'\x8b\x84\x88' + disp.to_bytes(4, 'little') + b'\xc3').ljust(len(fx.CODE), b'\x90')
+
+        relocs = ((0x0A, fx.BASE, fx.ADDR32NB),)
+        if base_load is None:
+            relocs += ((0x03, '__ImageBase', fx.REL32),)
+        (self.root / 'obj').write_bytes(fx.coff_object(code=code(0, addend), relocs=relocs,
+                                                       extra=[('__ImageBase', 0, 0, 0, 2)]))
+        linked = code(-(fx.LAYOUT[fx.FUNCTION] + 7), fx.LAYOUT[fx.COUNTER] + addend)
+        (self.root / 'image').write_bytes(fx.pe_image(patch=dict(enumerate(linked))))
+        report, symbols = self.run_bind()
+        return report, symbols.get(fx.BASE, {}).get('rva')
+
+    def check_image_table(self, addend):
+        report, rva = self.image_table_read(None, addend)
+        self.assertEqual(rva, fx.LAYOUT[fx.COUNTER])
+        self.assertEqual({r['symbol']: r['how'] for r in report['references']}[fx.BASE], 'position')
+
+    def test_table_read_through_the_image_base_binds_by_position(self):
+        # The pack does not list the table; the target's own operand at that offset names it.
+        self.check_image_table(0)
+
+    def test_row_of_a_table_read_through_the_image_base_binds_the_table(self):
+        self.check_image_table(0x60)
+
+    def test_table_operand_without_the_image_base_does_not_bind(self):
+        # mov rax, [rdx+0]: the target's base register is not the image base, so its field is no address.
+        report, rva = self.image_table_read(bytes.fromhex('488b8200000000'))
+        self.assertIsNone(rva)
+        self.assertIn(fx.BASE, report['unbound_references'])
+
     def test_misaligned_position_does_not_bind_an_unknown_address(self):
         (self.root / 'image').write_bytes(fx.pe_image(link_addresses={fx.CALLEE: 0x1008}))
         report, symbols = self.run_bind()

@@ -63,6 +63,34 @@ The event-sink interface can likewise use an empty inline destructor only after 
 its default kit form is declaration-only. Declare callees without bodies so the binder resolves
 them; an arbitrary empty implementation is not a reference declaration.
 
+A constructor does not help a class without a virtual destructor, since it has no deleting destructor in a vtable. There,
+a function that only deletes its parameter makes the compiler emit the scalar deleting destructor:
+
+```cpp
+class Example {
+public:
+    ~Example();
+};
+void DeleteExample(Example* a_object)  // emission helper, not compared
+{
+    delete a_object;
+}
+```
+
+For the vector deleting destructor (`??_E`), which the compiler emits where an array of the class is deleted, the
+statement is `delete[] a_objects;`.
+
+The self-review brief accepts it only when all four conditions hold; a missing one is a blocking finding:
+
+1. Its only statement is `delete` or `delete[]` of its one parameter, a pointer to the class.
+2. The same unit compares the deleting destructor of that same class that the statement emits: the scalar one (`??_G`)
+   for `delete`, the vector one (`??_E`) for `delete[]`.
+3. The class has no virtual destructor. With one, use the empty constructor shown first.
+4. It carries a comment that says it is an emission helper or is not compared, and it has no `// 0x` line.
+
+The class and its destructor must still be plausible on their own: the helper does not excuse a stand-in class made only
+to produce the bytes. Remove the helper once the real caller is known.
+
 Inspect published headers with:
 
 ```sh

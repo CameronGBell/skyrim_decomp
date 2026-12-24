@@ -32,7 +32,7 @@ from pathlib import Path
 
 # name -> why a drafter wants it (shown by --check)
 WHOLE_DIRS = {
-    'sources': 'community headers, FNV/F3/FO4-private sibling sources and their indexes',
+    'sources': 'community headers, FNV/F3/F4/FO4-private sibling sources and their indexes',
     'f3x64': 'sibling x64 builds, listings, shape signatures and the lab results',
     'fnvx64': 'FNV x64 build listings',
     'msvclib': 'library-shape (STL instance) index data',

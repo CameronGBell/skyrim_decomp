@@ -79,8 +79,7 @@ def add_spdx(text):
     if '\r' in text:
         return None
     header = lint.leading_comment(text)
-    if ('CharmedBaryon/CommonLibSSE-NG@' not in header or 'SPDX-License-Identifier: MIT' in header
-            or lint.FULL_LICENCE.search(header)):
+    if not lint.lacks_ng_notice(header):
         return None
     lines = text.split('\n')
     if not lines or not lines[0].startswith('//'):
@@ -249,8 +248,7 @@ def drop_duplicate_functions(text, rvas):
         tail = _mask(text[end:]).lstrip()
         if tail.startswith(('{', ',', 'catch')) or re.search(r'^\s*#', _mask(text[start:end]), re.M):
             return None
-        if text[end:end + 1] == '\n':
-            end += 1
+        end += next((len(ending) for ending in ('\r\n', '\n') if text.startswith(ending, end)), 0)
         text = text[:start] + text[end:]
     text = drop_claim_comments(text, rvas)
     if all_claims(text) != remaining:

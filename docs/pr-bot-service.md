@@ -22,6 +22,24 @@ After `init`, edit the generated `service.toml` to set `login`, `target_image` a
 root of the unpacked pinned toolchain and SDK if you installed them elsewhere. The
 runner's image defaults to the configured target image. Both files stay private.
 
+`max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
+`"max_parallel_fixed": true` beside it.
+
+A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
+2 cores) to the other bots, conflicts included. It takes the PR itself when the same head is still open 24 hours
+later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
+limit, and anything that is not a number is ignored.
+
+A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -38,6 +56,9 @@ py -3.13 tools/pr_bot_service.py status
 
 The Task Scheduler task runs natively, at logon under the current interactive
 user, with no stored password. The wrapper restarts its worker after 30 seconds.
+It has no window; its output goes to `.local/pr-bot/service.log`. `stop` ends the bot and all it started.
+A service installed before this change still opens a console window, and `stop` leaves its bot running: run
+`uninstall`, end the remaining `python.exe` process whose command line names `pr_bot.py` in Task Manager, then run `install`.
 Task Scheduler also retries a failed wrapper. The commands above do not require a
 PowerShell script or any execution-policy change. [Task Scheduler schema](https://learn.microsoft.com/windows/win32/taskschd/task-scheduler-schema)
 
@@ -103,16 +124,29 @@ the service checks `origin/main`, skips commits that change only reconstruction
 content, reports, charts or inventory data since the pinned revision, and tests
 any bot/tooling/policy change in a disposable worktree before updating its
 approved revision pin.
-The default replay selects ten recently updated PRs plus open heads with a
-saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
+The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
+that size with a saved bot error, and ends once the new version did real work on three of them. Change
+`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
+of the larger ones until one does. The replay refuses
 GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
 whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
 approved revision.
 
-One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
+Each time the bot starts polling (after a deploy, and at its hourly restart), it also spends up to five
+minutes fetching any public source clone under `.local/sources` that is missing or not at the revision the running code pins (the community headers and the public decompilations). A new source or a
+moved pin therefore needs no one at the host. A failed download is logged as `sources: NOT refreshed`, does not stop
+the bot, and is tried again at a later restart. On a connection too slow for that limit, run
+`python3 tools/contrib.py setup --yes` once by hand; it has no limit. A source that `.local/verifier/config.json` reads from another folder
+is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
+`[extra_env]` to turn this off.
+
+One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
-and to the replays the running bot makes.
+and to the replays the running bot makes. The heads with a saved bot error run first.
+Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
+count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
+Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
@@ -126,8 +160,13 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
-If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single
-stage plus 900 seconds (about 12 hours with the default settings). `pr_bot.py --poll --drain-timeout SECONDS`
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
+
+If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
+no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
+longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
 sets another limit when you start the bot yourself; the service does not pass it. The hourly
 `--restart-after` restart never drains: the bot keeps taking PRs and exits only when nothing is running.
 
@@ -146,6 +185,11 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+### Your own PRs
+
+A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
+`[extra_env]` to let it take them, for example in a repository with one bot.
+
 ### Status board
 
 Every running bot keeps one comment on [the board issue](https://github.com/Mudcrab-Team/skyrim_decomp/issues/3534)
@@ -153,6 +197,13 @@ with the revision it runs, the one it approved last, what it is doing about upda
 It posts when something changes and at least every 15 minutes. Give each bot a name with `SR_BOT_NAME` in
 `[extra_env]` (letters, digits, `-` and `_`); without one it is `bot-` plus a random ID kept in
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
+
+Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
+and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
+history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
+stays up until the next one is due an hour later. On a PR, the bot's status comment
+says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
+goes away with the result.
 
 An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge

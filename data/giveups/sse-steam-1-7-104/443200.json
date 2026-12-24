@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x443200",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a for loop with the test in the condition",
+        "a break inside the loop",
+        "a do-while loop",
+        "a lookup helper"
+      ],
+      "still_differs": "the loop keeps the old index in another register",
+      "suspected_cause": "an iteration helper",
+      "best_similarity": 56.32,
+      "similarity_basis": "aligned matching bytes (unverified)",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

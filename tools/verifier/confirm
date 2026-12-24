@@ -146,7 +146,8 @@ def build_block(task, host_dirs):
 # Verifier-side inputs whose content can change a result: the comparator and parser, the host build
 # and compare scripts, and this pipeline with the record assembly and the validator it calls.
 RESULT_TOOLS = list(pipeline.TOOL_FILES) + ['tools/verifier/confirm', 'tools/verifier/pipeline.py',
-                                            'tools/verifier/match_record.py', 'tools/check.py']
+                                            'tools/verifier/match_record.py', 'tools/check.py',
+                                            'tools/check_source_digest.py']
 
 
 def source_state(task, closure):
@@ -158,9 +159,10 @@ def source_state(task, closure):
     if internal:
         comparator = check.compare_internal.comparator_source_sha256()
     else:
-        # Chosen per function after the compile (tools/compare_signed.py select).
+        # Chosen per function after the compile (tools/compare_lambda.py select).
         comparator = (f'{check.compare_runtime.comparator_source_sha256()}, or for a function with a negative ADDR32NB '
-                      f'addend {check.compare_signed.comparator_source_sha256()}')
+                      f'addend {check.compare_signed.comparator_source_sha256()}, or with a compiler lambda name in a symbol '
+                      f'{check.compare_lambda.comparator_source_sha256()}')
     return (head.stdout.strip(), pipeline.git_dirty(closure + [task['recipe'], task['symbols_repo']] + RESULT_TOOLS),
             comparator)
 

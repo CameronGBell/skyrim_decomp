@@ -282,7 +282,8 @@ class World:
         self.recorded = []
         self.wipe_maps_on_merge = False
         self.bots = []
-        self.patches = [mock.patch.object(subprocess, 'run', self.route),
+        self.patches = [mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'}),  # one login owns the bot and some PRs here
+                        mock.patch.object(subprocess, 'run', self.route),
                         mock.patch.object(pr_bot, 'run_in_group', self.run_in_group),
                         mock.patch.object(pr_bot.time, 'sleep', lambda s: None)]
         for p in self.patches:
@@ -593,6 +594,37 @@ class Replay(unittest.TestCase):
 
     def merged(self, number):
         return self.w.github.prs[number]['state'] == 'MERGED'
+
+
+class UpdateSelfTest(Replay):
+    """What pr_bot.self_test runs when an update has no open PR to try."""
+
+    def test_a_made_up_pr_goes_from_intake_to_merge(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual((len(self.w.compiled), len(self.w.recorded)), (1, 1), log)
+        self.assertTrue(self.w.reviewers.calls, log)
+
+
+class SelfTestCommandTests(unittest.TestCase):
+    """The real command, so outside Replay, whose world answers every subprocess."""
+
+    def test_the_self_test_passes_here_and_names_a_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            signing = Path(tmp) / 'gitconfig'  # as on a host whose operator signs commits
+            signing.write_text('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = no-such-program\n')
+            host = {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing), 'PYTHONSAFEPATH': '1',
+                    'GH_TOKEN': 'made-up', 'GITHUB_TOKEN': 'made-up'}
+            with mock.patch.dict('os.environ', host), \
+                    mock.patch.object(pr_bot.subprocess, 'run', wraps=subprocess.run) as run:
+                self.assertIsNone(pr_bot.self_test())
+            self.assertFalse({'SR_BOT_LOGIN', 'GH_TOKEN', 'GITHUB_TOKEN'} & set(run.call_args.kwargs['env']))
+        with mock.patch.object(pr_bot, 'SELF_TEST', 'test_pr_bot_replay.NoSuchTest'):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertIn('FAILED', pr_bot.self_test())
+            self.assertIn('NoSuchTest', err.getvalue())
 
 
 class ConcurrentPrTests(Replay):
@@ -1517,7 +1549,7 @@ class HeadCheckTests(Replay):
     def test_merge_checks_before_asking_main_watch(self):
         self.w.github.prs[7]['head'] = self.NEW
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(pr_bot.HeadMoved):
-            self.bot.merge_pr(7, self.OLD, 's', 'b')
+            self.bot.merge_pr(7, self.OLD, 's', 'b', judged=None)
         self.assertEqual(self.w.github.merges, [])
 
 
@@ -1784,6 +1816,23 @@ class IncludeRespellLaneTests(Replay):
         self.assertEqual((self.w.reviewers.calls, self.w.compiled, self.w.recorded), ([], [], []))
         self.assertTrue(self.w.main_log()[0].startswith('Respell includes in 1 reconstruction file'))
 
+    def test_the_size_cap_spares_the_lane_and_holds_other_prs_before_a_compile(self):
+        def units(include):
+            """Two units, since a PR of one may edit all it already claims; the claim line leads, or none counts."""
+            return {self.UNIT: unit(0x1000, f'#include "{include}"\n'),
+                    'reconstruction/fx/Second.cpp': unit(0x1010, f'#include "{include}"\n')}
+        self.w.move_main(units('../core/Dep.h'))
+        with mock.patch.multiple(pr_bot, PR_FUNCTIONS=0, PR_FUNCTIONS_FROM_PR=0):
+            self.w.make_pr(7, units('core/Dep.h'), author=LEGACY_LOGIN)
+            self.add_check(7)
+            log = self.w.poll(self.bot)
+            self.assertTrue(self.merged(7), log)
+            self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+            self.w.poll(self.bot)
+        self.assertFalse(self.merged(8))
+        self.assertIn('over the limit of 0 per PR', self.w.sticky(8)[0])
+        self.assertEqual(self.w.compiled, [])
+
     def test_an_include_that_reaches_another_file_is_not_in_the_lane(self):
         self.w.make_pr(7, {self.UNIT: '#include "../core/Other.h"\n' + unit(0x1000),
                            'reconstruction/core/Other.h': '// other\nstruct Other { int y; };\n'},
@@ -1938,6 +1987,9 @@ class StaleRejectionTests(Replay):
         self.assertEqual(self.w.compiled, [])
 
         new = self.w.bot(code_sha='b' * 40, max_functions=2)
+        self.w.poll(new)
+        self.assertFalse(self.merged(7))  # answered a moment ago: an update alone does not claim it again
+        self.w.state(new, 7).set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
         log = self.w.poll(new)
         self.assertTrue(self.merged(7), log)
         self.assertIsNone(self.w.state(new, 7).get('rejected'))
@@ -1993,6 +2045,13 @@ class StaleBotFailureTests(Replay):
         state.set('summary', dict(blocked=None, verdicts={'0x1000': 'fail:host2'}))
         self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40))
         self.assertFalse(pr_bot.settled(state, None, 'a' * 40))
+        for verdict, again in (('fail:host1', False), ('fail:host2', False), ('fail:precheck', False),
+                               ('fail:record', True), ('fail:missing', True)):  # an answer waits, a bot fault does not
+            state.set('summary', dict(blocked=None, verdicts={'0x1000': verdict}))
+            state.set('answered_at', time.time())
+            self.assertEqual(pr_bot.stale_bot_failure(state, 'a' * 40), again, verdict)
+            state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+            self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40), verdict)
         self.assertTrue(pr_bot.settled(state, None, None))
 
     def test_a_review_rejection_or_a_merged_head_is_never_stale(self):
@@ -2206,7 +2265,7 @@ class DryRunTests(Replay):
         self.assertEqual(failures, 1, out)
         self.assertFalse(bot.replay_ran_nothing)
 
-    def test_a_replay_whose_sample_skipped_every_pr_fails_but_an_empty_one_passes(self):
+    def test_a_replay_whose_sample_skipped_every_pr_fails_and_an_empty_one_runs_the_self_test(self):
         bot = self.w.bot(dry_run=True)
 
         def sample(skips):
@@ -2214,11 +2273,93 @@ class DryRunTests(Replay):
                 skipped.extend(skips)
                 return []
             return run
-        for skips, expected in (([7, 8], 1), ([], 0)):
-            with self.subTest(skips=skips), mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)):
+        for skips, problem, expected, runs in (([7, 8], None, 1, 0), ([], None, 0, 1), ([], 'broken', 1, 1)):
+            with self.subTest(skips=skips, problem=problem), \
+                    mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)), \
+                    mock.patch.object(pr_bot, 'self_test', return_value=problem) as self_test:
                 out, err = io.StringIO(), io.StringIO()
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
+                self.assertEqual(self_test.call_count, runs)
+                self.assertEqual(bot.replay_ran_nothing, bool(skips))  # only a skipped sample is tried again soon
+
+    def test_settled_prs_alone_do_not_approve_an_update(self):
+        settled, spend = dict(done=True), pr_bot.WouldSpend('review')
+        for outcomes, runs in (({1: settled, 2: dict(blocked='conflict')}, 1), ({1: settled, 2: spend}, 0)):
+            with self.subTest(outcomes=outcomes), mock.patch.object(pr_bot, 'self_test', return_value='broken') as self_test:
+                self.assertEqual(self.timed_replay(outcomes, 1)[0], runs)
+                self.assertEqual(self_test.call_count, runs)
+
+    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=(), large=()):
+        """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""
+        bot, clock, ran = self.w.bot(dry_run=True), [0.0], []
+        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors,
+                    large=n in large, changedFiles=1000 - n)
+               for n in outcomes]
+
+        def sample(_bot, _directory, _limit, skipped):
+            skipped.extend(unsampled)
+            return prs
+
+        def process(pr):
+            clock[0] += minutes * 60
+            ran.append(pr['number'])
+            outcome = outcomes[pr['number']]
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        bot.process = process
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(pr_bot, 'dry_run_sample', sample), \
+                mock.patch.object(pr_bot, 'mark_owner_reconstruction', lambda *_a: None), \
+                mock.patch.object(pr_bot, 'pollable', lambda rows, *_a: rows), \
+                mock.patch.object(bot, 'gh_json', lambda *_a: prs), \
+                mock.patch.object(pr_bot.time, 'monotonic', lambda: clock[0]), \
+                mock.patch.dict('os.environ', {'SR_BOT_DRY_RUN_TIMEOUT': '3600'}), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            failures = pr_bot.dry_run_open_prs(bot, sample_limit=sample_limit)
+        return failures, ran, out.getvalue()
+
+    def test_a_replay_ends_after_three_tested_prs_or_one_at_half_its_time(self):
+        spend, moved = pr_bot.WouldSpend('review'), pr_bot.HeadMoved('head changed')
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 2)
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('stopping after 3 of 10 PR(s), 3 tested, 0 failed, 0 with a saved bot error left out', out)
+        # A slow host passes on fewer, but never on none; a skipped PR says nothing.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2])
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 40)[1], [1])
+        failures, ran, _ = self.timed_replay({1: moved, 2: moved, 3: moved, 4: spend, 5: spend}, 20)
+        self.assertEqual((failures, ran), (0, [1, 2, 3, 4]))
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 2, unsampled=(8, 9))[1], [1, 2, 3])
+        # A settled or conflicting PR runs next to nothing of the candidate; a rejected or blocked one does.
+        outcomes = {1: dict(done=True, blocked='stale'), 2: dict(blocked='conflict'), 3: dict(blocked='stale'),
+                    4: pr_bot.Rejected('rule'), 5: None, 6: spend}
+        self.assertEqual(self.timed_replay(outcomes, 2)[1], [1, 2, 3, 4, 5])
+        # A failure is never cut short into a pass, and is reported before the deploy's limit drops it.
+        broken = AttributeError('broken')
+        failures, ran, _ = self.timed_replay({1: spend, 2: broken, 3: spend, 4: spend, 5: spend}, 2)
+        self.assertEqual((failures, ran), (1, [1, 2, 3]))
+        self.assertEqual(self.timed_replay({1: broken, 2: spend, 3: spend}, 40)[:2], (1, [1]))
+        # Heads on which a bot failed before come first; many of them must not bring the timeout back.
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 2, errors=(4, 6))
+        self.assertEqual((failures, ran), (0, [4, 6, 1]))
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 13)}, 7, errors=range(1, 13))
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('9 with a saved bot error left out', out)
+        # A full dry run by hand has no limit.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
+
+    def test_large_prs_run_only_when_no_small_one_tested_the_candidate(self):
+        spend, settled = pr_bot.WouldSpend('review'), dict(done=True)
+        self.assertEqual(self.timed_replay({1: spend, 5: settled, 9: settled}, 1, large=(1,))[1], [5, 9, 1])
+        # Smallest first (here the highest number), and on through settled ones until one tests the candidate.
+        self.assertEqual(self.timed_replay({1: spend, 2: spend, 9: settled}, 1, large=(1, 2))[1], [9, 2])
+        many = {1: spend, 2: spend, **{n: settled for n in range(3, 10)}}
+        self.assertEqual(self.timed_replay(many, 1, large=range(1, 9))[1], [9, 8, 7, 6, 5, 4, 3, 2])
+        self.assertEqual(self.timed_replay({1: spend, 5: spend, 9: settled}, 1, large=(1,))[1], [5, 9])
+        # A fault that only the large one shows still fails the update.
+        broken = AttributeError('broken')
+        self.assertEqual(self.timed_replay({1: broken, 9: dict(blocked='conflict')}, 1, large=(1,))[:2], (1, [9, 1]))
 
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
         real = self.w.bot(dry_run=True)
@@ -2244,6 +2385,11 @@ class DryRunTests(Replay):
             prs = pr_bot.dry_run_sample(Bot(gh_error(real, TRANSIENT_GH_STDERR['server'])), Path(tmp), 5, skipped)
         self.assertEqual([pr['number'] for pr in prs], [11])
         self.assertEqual(skipped, [10])
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual([pr['saved_error'] for pr in prs], [False])
+            (Path(tmp) / f'pr11-{"b" * 12}.json').write_text(json.dumps(dict(blocked='bot-error')))
+            prs = pr_bot.dry_run_sample(Bot(gh_error(real, TRANSIENT_GH_STDERR['server'])), Path(tmp), 5, [])
+        self.assertEqual([pr['saved_error'] for pr in prs], [True])
         self.assertIn('dry run sample pr 10: skipped (transient GhFailure', out.getvalue())
         for name, (_, stderr) in PERMANENT_GH_STDERR.items():
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
