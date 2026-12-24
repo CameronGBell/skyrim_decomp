@@ -73,6 +73,14 @@ Know the compiler's inline policy first, and record it in the project notes:
   cross-jumped call tail. Locate the sites and check retail's jumps first.
 - A missing expansion usually means the *caller's* body is incomplete, because the budget follows statement mass.
   Finish the caller before touching the callee.
+- Two decisions depend on the whole original file, not on the function (toy files, 19.16 `/O2`):
+  - **A callee's body is visible.** The caller then keeps a value in a register across a call that receives its
+    address, where an unknown callee forces a reload. The callee must stay a call and must not keep the address.
+    Define it in the unit, with the reason in a comment if it needs `noinline`; see `docs/cookbook-notes/82d530-handle-lookup-visible-body.md`.
+  - **Number of `delete` sites.** With one `delete` of the type in the file, MSVC inlines even a large scalar deleting
+    destructor; with two or more it calls it. A small one is inlined either way. A target that calls it usually
+    had more `delete` sites: look for the class's other functions that delete the type, and add them to the unit.
+  To compare unmatched functions of one class in one unit, start them together: `./sr start 0x<rva> 0x<rva> ...`.
 - Check which objects emit a COMDAT for the helper (`dumpbin /symbols`, `llvm-nm`).
 - Never land a forcing device (a member-function-pointer reference, `dllexport`, an artificial caller) to
   materialise a COMDAT.

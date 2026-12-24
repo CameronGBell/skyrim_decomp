@@ -11,10 +11,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+import local_load
 import pr_bot_deploy
 import repo_slug
 
@@ -65,6 +67,7 @@ class Config:
                    SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable, SR_BOT_DRY_RUN_LIMIT=str(self.sample_limit),
                    SR_RUNNERS_CONFIG=str(self.runners), SR_TARGET_IMAGE=str(self.image),
                    SR_FUNCTION_TABLE=str(self.table), PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8',
+                   PYTHONUTF8='1',  # Windows' default would write a tracked file as cp1252 when a tool names no encoding
                    GH_HOST='github.com')
         env.setdefault('SR_VERIFIER_STATE', str(self.root / '.local/verifier'))
         return env
@@ -112,7 +115,7 @@ def runners_template(platform):
                 machine='operator-workstation', loader='native' if windows else 'wine',
                 msvc=('.local/toolchains/msvc-19.16.27054' if platform.startswith('linux') else '.local/contrib/msvc'),
                 work='.local/verifier/hosts/local/work',
-                max_parallel=2)
+                max_parallel=local_load.compile_jobs())
     if not windows:
         host['wineprefix'] = '.local/verifier/hosts/local/wineprefix'
     if platform == 'darwin':
@@ -177,6 +180,15 @@ def pin_identity(login, env, run=subprocess.run):
     return pinned
 
 
+def has_git_identity(git, env, run=subprocess.run):
+    """True when git can commit in any repository. Asked outside one: the bot commits in clones of the checkout, which do
+    not get a name and email that are set only in the checkout."""
+    with tempfile.TemporaryDirectory() as outside:
+        env = {**env, 'GIT_CEILING_DIRECTORIES': str(Path(outside).parent)}
+        return not any(run([git, 'var', name], cwd=outside, env=env, capture_output=True, timeout=30).returncode
+                       for name in ('GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT'))
+
+
 def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which):
     problems, env = [], config.env()
     if not (config.root / '.git').exists():
@@ -191,6 +203,10 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
         problems.append('the local Ghidra export configuration is missing')
     if not which('git', path=env.get('PATH')):
         problems.append('Git is missing from the service PATH')
+    elif not has_git_identity(which('git', path=env.get('PATH')), env, run):
+        problems.append('Git has no name and email to commit with: set user.name and user.email with git config '
+                        '--global, or GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL '
+                        'under [extra_env]')
     backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
     if backend not in ('codex', 'claude', 'agy'):
         problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
@@ -316,13 +332,51 @@ def service_status(command, platform=sys.platform):
     return 'LoadState=loaded' in out, bool(re.search(r'(?m)^MainPID=[1-9][0-9]*$', out))
 
 
+def task_python(executable, platform=sys.platform):
+    """On Windows the Python without a console window, when it is there; `run_hidden` then starts the normal one."""
+    windowless = Path(executable).with_name('pythonw.exe')
+    return str(windowless) if platform == 'win32' and windowless.is_file() else executable
+
+
+def end_children_with_this_process():
+    """Windows: put this process and all it starts in a job that ends with it.
+
+    Ending a scheduled task ends only the process the task started, so `stop` left the bot itself running.
+    """
+    import ctypes
+    from ctypes import wintypes
+
+    class Limits(ctypes.Structure):  # JOBOBJECT_EXTENDED_LIMIT_INFORMATION; only `flags` is set
+        _fields_ = [('times', ctypes.c_int64 * 2), ('flags', wintypes.DWORD), ('sets', ctypes.c_size_t * 2),
+                    ('active', wintypes.DWORD), ('affinity', ctypes.c_size_t), ('classes', wintypes.DWORD * 2),
+                    ('io', ctypes.c_uint64 * 6), ('memory', ctypes.c_size_t * 4)]
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.CreateJobObjectW.restype = kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    kernel.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    kernel.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    job = kernel.CreateJobObjectW(None, None)  # never closed: Windows closes it, and ends the job, with this process
+    limits = Limits(flags=0x2000)  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not (job and kernel.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits))
+            and kernel.AssignProcessToJobObject(job, kernel.GetCurrentProcess())):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+
+def run_hidden(argv):
+    """Run this command again with a console nobody sees, which git and the compilers inherit; its exit code."""
+    end_children_with_this_process()
+    # Real output streams, so the second process never takes itself for a windowless one and starts a third.
+    quiet = dict.fromkeys(('stdin', 'stdout', 'stderr'), subprocess.DEVNULL)
+    return subprocess.run([str(Path(sys.executable).with_name('python.exe')), '-u', str(SCRIPT), *argv],
+                          creationflags=subprocess.CREATE_NO_WINDOW, **quiet).returncode
+
+
 def install(config, path, commands):
     problems = check(config)
     if problems:
         raise ValueError('\n'.join(problems))
     identity = (subprocess.check_output(['whoami.exe'], text=True, timeout=30).strip()
                 if sys.platform == 'win32' else '')
-    argv = [sys.executable, '-u', str(SCRIPT), '--config', str(config.path),
+    argv = [task_python(sys.executable), '-u', str(SCRIPT), '--config', str(config.path),
             '--service-path', config.env().get('PATH', os.defpath), 'run']
     payload = service_definition(sys.platform, config.name, argv, identity)
     private_write(path, payload)
@@ -469,6 +523,8 @@ def main(argv=None):
     parser.add_argument('--service-path', help=argparse.SUPPRESS)
     parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run'])
     args = parser.parse_intermixed_args(argv)
+    if args.command == 'run' and sys.platform == 'win32' and sys.stdout is None:  # started by pythonw.exe
+        return run_hidden(sys.argv[1:] if argv is None else argv)
     try:
         if sys.version_info < (3, 13):
             raise ValueError('the service requires Python 3.13 or newer')

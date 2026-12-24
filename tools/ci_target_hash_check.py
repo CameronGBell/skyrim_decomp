@@ -32,6 +32,7 @@ from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
 import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -53,7 +54,7 @@ NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,6
 LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
              'tools/verifier/vs2015', 'tools/verifier/pinned/',
-             'tools/target_hashes.py', 'tools/contrib.py', 'tools/contributor_standing.py',
+             'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')
 
@@ -61,6 +62,8 @@ CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/veri
 # Files an owner PR carries beside its units (match records, inventory, generated images and index). The hash job
 # reads none of them as source: it neither compiles nor trusts them, and the scope job judges their presence.
 CARRIED_RECORD = re.compile(r'reports/[^/]+/0x(?P<rva>[0-9a-f]+)\.json')
+# The unit a match record names, as text: enough to skip parsing a record of a unit nobody asked for.
+COMPILED = re.compile(r'"compiled":\s*"([^"\\]*)"')
 CARRIED = re.compile(r'reports/[^/]+/0x[0-9a-f]+(?:\.review)?\.json|data/progress\.json|docs/progress(?:-map)?\.svg'
                      r'|reconstruction/INDEX\.md')
 
@@ -330,15 +333,26 @@ def without_rebound(known, rebound):
     return {unit: [e for e in entries if rebound.get(e['rva'], unit) == unit] for unit, entries in known.items()}
 
 
-def bindings(root):
-    """Only public main records provide existing symbol/recipe bindings."""
-    inventory = progress_io.load(root / 'data/progress.json')
+def bindings(root, units=None):
+    """{unit: entries}: only public main records provide existing symbol/recipe bindings. `units` limits it to those.
+
+    A record names its unit only inside, so every record is still looked at. They are read in bulk: one at a time in
+    inventory order unpacked the same packs over and over, minutes per run.
+    """
+    functions = [fn for fn in progress_io.load(root / 'data/progress.json')['functions'] if fn.get('report')]
+    texts = {}
+    for path, text in record_store.read_many(root, {fn['report']: None for fn in functions}):
+        compiled = COMPILED.findall(text) if units is not None else ()
+        if not compiled or not units.isdisjoint(compiled):
+            texts[path] = text
     result = {}
-    for fn in inventory['functions']:
-        if not fn.get('report') or not record_store.is_file(root / fn['report']):
+    for fn in functions:
+        if fn['report'] not in texts:
             continue
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(texts[fn['report']])
         if not record.get('source', {}).get('compiled') or not record.get('runs'):
+            continue
+        if units is not None and record['source']['compiled'] not in units:
             continue
         report = record['runs'][0]['report']
         # Contract v3 internal selectors require more than a bare symbol; report no-target.
@@ -419,6 +433,7 @@ def include_candidates(tree, changed, graph=None):
 
 
 def requests(tree, changed, known, work=None):
+    """The functions to compile for the changed files. `known` is {unit: bindings}, or a function giving it for a set of units."""
     from check_source_digest import include_closure as cached_closure, source_digest_cache
     import revision_cache
     tree = Path(tree)
@@ -440,6 +455,8 @@ def requests(tree, changed, known, work=None):
             units = sorted(unit for unit in candidates if changed.intersection(cached_closure(tree, unit)))
         if key and revision_cache.snapshot(tree, roots=None) == snapshot:
             revision_cache.save(tree, 'affected-units', key, units)
+    if callable(known):
+        known = known(set(units))
     result = []
     for unit in sorted(units):
         unit_text = (tree / unit).read_text(encoding='utf-8-sig')
@@ -465,10 +482,6 @@ def requests(tree, changed, known, work=None):
         else:
             result += [dict(unit=unit, **r) for r in entries.values()]
     return result
-
-
-# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
 
 
 def static_helper(obj, symbol):
@@ -503,7 +516,7 @@ def candidate(blob, symbol, target):
     sym, section = found
     if len(section.data) != target['size']:
         return 'mismatch'
-    got = hashes.section_hash(hashes.resolve_self_branches(obj, sym, section))
+    got = hashes.section_hash(hashes.resolve_self_references(obj, sym, section, target.get('rva', 0)))
     if got['layout_sha256'] != target['layout_sha256']:
         return 'no-target'
     return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'
@@ -652,6 +665,8 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 built[key] = None
                 tail = (diagnostic_tail(out_dir / 'compile.log', tree)
                         if isinstance(exc, contrib.Stop) and exc.data.get('log') else [])
+                if isinstance(exc, contrib.Stop) and exc.data.get('object_problem'):
+                    tail = [exc.message]  # one of the fixed texts of tools/object_shape.py
                 failed[key] = '\n'.join(['compile-failed', *tail])
         if built[key] is None:
             row['result'], row['reason'] = 'mismatch', failed[key]
@@ -779,8 +794,8 @@ def main(argv=None):
         trusted = base_view(ROOT, a.base, a.work)
         report.update(trusted_inputs(trusted))
         if a.command == 'prepare':
-            refs = requests(tree, changed, without_rebound(bindings(trusted), rebound_units(ROOT, a.base, a.head)),
-                            work=a.work)
+            refs = requests(tree, changed, lambda units: without_rebound(
+                bindings(trusted, units), rebound_units(ROOT, a.base, a.head)), work=a.work)
             request_file.write_text(json.dumps(dict(base=a.base, head=a.head, refs=refs)))
             report['intake'] = 'pass'
             report['requested_functions'] = len(refs)

@@ -103,7 +103,7 @@ class RepositoryClosure(unittest.TestCase):
 
     def test_closure_files_name_outside_files_in_strings_only_as_known_lists(self):
         inside = tool_closure.closure(TOOLS, tool_closure.SITE_ROOTS)
-        outside_stems = {Path(p).stem for p in (str(q.relative_to(TOOLS)) for q in tool_closure.python_files(TOOLS))
+        outside_stems = {Path(p).stem for p in (q.relative_to(TOOLS).as_posix() for q in tool_closure.python_files(TOOLS))
                          if p not in inside}
         pattern = re.compile(r'(?:tools/)?(?:\w+/)*(\w+)\.py')
         found = {}

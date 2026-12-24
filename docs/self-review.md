@@ -51,11 +51,21 @@ the caller's compare must bind. Do not count it; a missing comment on it is advi
 body (a base-class initializer is allowed) and a comment that says it is an emission helper or is not compared, for example
 `// emission helper, not compared` (docs/declaration-kit.md), is not such a definition either, when
 the unit compares the deleting destructor of the same class: the constructor only makes the compiler emit that
-destructor. Do not count it; if it has any other body, or no compared deleting destructor needs it, it is blocking. A definition the
+destructor. Do not count it; if it has any other body, or no compared deleting destructor needs it, it is blocking.
+A delete-only function is accepted as an emission helper for a class without a virtual destructor under four conditions:
+(1) its only statement is `delete` or `delete[]` of its one parameter, a pointer to the class; (2) the unit compares the
+deleting destructor of that same class that the statement emits, the scalar one (`??_G`) for `delete` or the vector one
+(`??_E`) for `delete[]`; (3) the class has no virtual destructor (with one, use the empty constructor); (4) it carries
+a comment that says it is an emission helper or is not compared, and it has no `// 0x` line. Do not count it if all four hold;
+if one is missing, it is blocking. The class and its destructor must still be plausible on their own: the helper does not
+excuse a stand-in class made only to produce the bytes. The helper goes once the real caller is known. A definition the
 unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
 at most. A function that is a compiler-generated static initialiser or teardown (`??__E`/`??__F` on its `// CI hash:` line) has no hand-written
 body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
-global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper.
+global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper;
+a static inside a function must sit in its real function.
+A lookup table copied from a library recorded in `PROVENANCE.md` is accepted only under the four conditions of `PROVENANCE.md`, "Library lookup tables";
+the lint checks its values, you check the other conditions.
 Keep the
 unit and RVA lists as given and only replace the placeholders.
 

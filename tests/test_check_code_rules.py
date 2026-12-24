@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -530,6 +531,23 @@ class IncludeClosureTest(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertEqual(strict.returncode, 1, strict.stderr)
             self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', strict.stdout)
+
+    def test_list_prints_every_finding_and_the_default_only_the_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/a/Item.h', '#pragma once\nstruct Item { std::uint8_t pad[8]; };\n')
+            write(root, 'reconstruction/a/Use.cpp', '// 0x1000 Use::Run\n#include "Item.h"\nvoid Use::Run() { count = count; }\n')
+            env = {k: v for k, v in os.environ.items() if k != 'CI'}
+
+            def lines(*args):
+                done = subprocess.run([sys.executable, str(TOOL), '--root', str(root), *args, 'reconstruction/a/Use.cpp'],
+                                      capture_output=True, text=True, env=env)
+                return done.stdout.splitlines()
+            listed = lines('--list')
+            self.assertGreater(len(listed), 1)
+            self.assertEqual(listed, lines('--verbose'))
+            self.assertEqual(lines()[0], f'check_code_rules: {len(listed)} finding(s); match finding')
+            self.assertEqual(len(lines()), 2)
 
     def test_json_with_named_files_expands_include_closure(self):
         with tempfile.TemporaryDirectory() as tmp:

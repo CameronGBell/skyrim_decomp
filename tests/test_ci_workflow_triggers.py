@@ -54,8 +54,18 @@ class CheckWorkflowCacheCleanup(unittest.TestCase):
 
     def test_cleanup_keeps_a_few_recent_main_entries_of_each_cache_family(self):
         self.assertIn('prune scan-cache- 3', self.text)
+        self.assertIn('prune trend-history- 3', self.text)
         self.assertIn('prune git-history- 2', self.text)
         self.assertIn('--ref "$GITHUB_REF"', self.text)
+
+    def test_the_trend_history_is_restored_everywhere_and_saved_only_by_main(self):
+        import sys
+        sys.path.insert(0, str(WORKFLOWS.parents[1] / 'tools'))
+        import ci_check
+        steps = [s for s in self.text.split('\n      - ') if f'path: {ci_check.TREND_CHECKPOINT}' in s]
+        self.assertEqual(['cache/restore@' in s for s in steps], [True, False])
+        self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", steps[1])
+        self.assertIn('cache/save@', steps[1])
 
 
 if __name__ == '__main__':

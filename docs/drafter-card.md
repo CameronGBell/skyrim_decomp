@@ -66,10 +66,13 @@ reconstruction/<area>/<Class>.cpp` runs the lint on your files; do not run `tool
 also lints other Drafters' unfinished files; a Reviewer rejects the rest):
 - Plausible C++ for what the function does. Not allowed anywhere in a file, comments included:
   inline asm (`asm`, `__asm`, `__asm__`), `__emit`, `__pragma`/`_Pragma`, `##`, digit separators
-  (`1'000`), byte arrays or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
+  (`1'000`), byte arrays (except a recorded library table: `PROVENANCE.md`) or `\x` strings, `\u`/`\U` escapes, `__identifier`, the token-pasting macros of the standard headers, `#pragma` other than
   `once`/`pack`/`warning`, `__declspec(naked|code_seg|allocate|safebuffers)` or a `#define`
-  naming any of these. No dead code or odd control flow only to force bytes; justify anything
-  unusual in a comment.
+  naming any of these. The word `allocate` is accepted only as an allocator's member
+  (`T* allocate(std::size_t a_count)`), in whole-line `//` comments such as labels, and in a string with other words on a line without `/`, `\` or a character literal; no `#define`
+  may name `size_t`, `size_type`, `std` or `const` or have a `/*` comment after it on its line; no
+  control characters besides tabs and line ends. No
+  dead code or odd control flow only to force bytes; justify anything unusual in a comment.
 - `__forceinline`, `[[msvc::...]]` attributes and codegen intrinsics (`_BitScanForward`,
   `_Interlocked*`, `__assume`, `_mm_*`, ...) only with a justification comment of a few words on
   the same or the previous line, saying why a programmer would have written it
@@ -109,6 +112,7 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)` (a name or declaration taken from the
   Fallout: New Vegas decompilation, below),
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)` (the same for the Fallout 3 decompilation),
+  `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` (the same for the public Fallout 4 decompilation),
   `SIBLING(fo4-private@1b765c70, author-permission)` (anonymous permitted game-code sibling),
   `CRASHLOGGER_PDB(59818@<version>)` (a name or layout from the community CrashLogger PDB output; a known name
   source, not evidence of identity),
@@ -135,6 +139,13 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   It is an x86 VC++ 2005 SP1 build of another game, never byte evidence about Skyrim. For
   engine-shared classes and forms (Gamebryo/NetImmerse, TES forms, AI, scripting) read FO3 and FNV
   first for names, layouts, vtable order and body shape; either is fine, prefer whichever has the class.
+- **Sibling source (Fallout 4, public).** `.local/sources/f4_decomp` (momusdigital/f4_decomp at `ac7151ed`,
+  CC0-1.0) is used like the Fallout 3 one: label what you take and cite each reused body with
+  `// Sibling source: momusdigital/f4_decomp@ac7151ed <path>:<line>`. It is a 64-bit VC++ 2012 build of another
+  game, so shapes are often close, but every offset, slot and constant is checked against the Skyrim listing.
+  Its types are mostly local to each file, in `f4m_<address>` namespaces: `check_labels.py` accepts a name from
+  its `include/` headers, its build list, or a file cited by the `.h` or `.cpp` of that name (a header shared by several units cites its own). Do not copy the namespaces, address names, or
+  anything its comments attribute to an SDK.
 - **Sibling source (`fo4-private`).** Game-code folders only at `1b765c70`, with author
   permission conditional on anonymity (`docs/authorizations.md`, `LEGAL.md`). Use
   `SIBLING(fo4-private@1b765c70, author-permission)` on names/declarations and
@@ -193,7 +204,12 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   <repo>@<pin> <path>:<line> (<licence>); that file was not opened while drafting and nothing was
   adapted from it.` A sibling resemblance also needs its `// Sibling source: <repo>@<pin>
   <path>:<line> resembles <Class::method> (not opened while drafting; nothing was adapted from it;
-  <licence>)` line. The tool then prints `declares it not opened`. `trivial`
+  <licence>)` line. The tool then prints `declares it not opened`.
+  Library code that a sibling's CC0 licence does not cover (`src/third_party/`, `src/vs2008/` and `src/vs2010/` of
+  `momusdigital/f4_decomp`) never gets that line: adapt the body from the library's own source, give the function the
+  library's `COMMUNITY` label, and name the resemblance in one sentence as `// Resemblance: the origin check reports <function>
+  (<path>:<line>) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence;
+  that file was not opened while drafting and nothing was adapted from it.` `trivial`
   lines (an empty body or one `return` of a constant, a member, `this` or a comparison of those) need nothing per body. It cannot see a body renamed or moved to another class,
   so declare those yourself.
 - Before you draft, read `docs/matching-cookbook.md` once. A flag bit the target tests as a load,

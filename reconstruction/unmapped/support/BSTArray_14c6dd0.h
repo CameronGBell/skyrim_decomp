@@ -1,38 +1,19 @@
-// Source exposure: mixed (the pinned image listing; through BSFixedString.h, community headers).
-// Code origin: twin of the matched 0x49fd40 (reconstruction/unmapped/support/BSTArray_49fd40.cpp): source copied with names replaced; a near twin, differing only in what it references and in member offsets.
+// Source exposure: mixed (the pinned image listing; through BSTArray.h and NativeFunctionBase.h, community headers).
+// Code origin: adapted from the merged unit unmapped/support/BSTArray_49fd40 (0x49fd40): same body for another element type, over the shared array bases of bscore/BSTArray.h; the elements are script variables, by the callee at 0x1491a00.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ArrayElement_14c6dd0, ArrayAllocator_14c6dd0, ArrayBase_14c6dd0, BSTArray_14c6dd0, key, value, entries, capacity, size, Deallocate: GUESS(low)
+// BSTArray_14c6dd0: GUESS(low) STANDIN; an array of the shared BSTArray family whose elements need a destructor, which the shared BSTArray does not run
+// BSTArrayHeapAllocator, BSTArrayBase, BSScript::Variable: as labelled in the included headers
 #pragma once
-#include <cstddef>
+
 #include <cstdint>
 
-#include "../../bscore/BSFixedString.h"
+#include "bscore/BSTArray.h"
+#include "bsscript/NativeFunctionBase.h"
 
-struct ArrayElement_14c6dd0
+// An array of script variables.
+class BSTArray_14c6dd0 : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-    BSFixedString key;
-    std::uint64_t value;
+public:
+    ~BSTArray_14c6dd0();  // compared: 0x14c6dd0
 };
-
-struct ArrayAllocator_14c6dd0
-{
-    void Deallocate();
-    ~ArrayAllocator_14c6dd0();
-
-    ArrayElement_14c6dd0* entries;
-    std::uint64_t capacity;
-};
-
-struct ArrayBase_14c6dd0
-{
-    ~ArrayBase_14c6dd0();
-
-    std::uint32_t size;
-};
-
-struct BSTArray_14c6dd0 :
-    ArrayAllocator_14c6dd0,
-    ArrayBase_14c6dd0
-{
-    ~BSTArray_14c6dd0();
-};
+static_assert(sizeof(BSTArray_14c6dd0) == 0x18, "BSTArray_14c6dd0 size");

@@ -39,6 +39,7 @@ State of `origin/main` on 2026-11-23. "Decision" quotes the date recorded in
 |---|---|---|---|---|---|
 | FNV decompilation `momusdigital/fnv_decomp` | `2b07cb3e` (upstream main). The earlier pin `91e1b6e8` stays valid for merged units. | CC0 1.0 for the contributors' own work since upstream commit `42baf49a` (2026-11-18). Earlier revisions granted no licence. The README tags some names as from an Xbox 360 development-build PDB, Havok source or Gamebryo source. Those names are not covered by CC0. | 2026-11-12 (read and reuse). The pin move to `2b07cb3e` is recorded in the Notes block dated 2026-11-24. | Read, names, declarations, bodies, with the limits in section 5, trap 9. | `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. Old units keep `SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)`. |
 | Fallout 3 decompilation `momusdigital/f3_decomp` | `f5bac1b5` | CC0 1.0. The README says much of the code started from FNV matching functions, so treat F3 as largely derived from FNV. | 2026-11-21 | Read, names, declarations, bodies. Declare a reused body as an adapted body. | `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)` |
+| Fallout 4 decompilation `momusdigital/f4_decomp` | `ac7151ed` | CC0 1.0 for the contributors' own work. Bundled libraries keep their own licences. Many names come from Fallout 4 program databases. | 2026-12-23 | Read, names, declarations, bodies, except parts its comments attribute to an SDK. Declare a reused body as an adapted body. | `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` |
 | `fo4-private` (anonymous Fallout 4 game-code sibling) | `1b765c70` | Author permission on condition of anonymity. Not a general licence. Not dedicated to CC0. | 2026-11-14 | Read, names, declarations, bodies, inside the folder allowlist in `docs/authorizations.md`. Middleware folders and generated aggregates are excluded. | `SIBLING(fo4-private@1b765c70, author-permission)` |
 | Sibling-build symbol files (`tesv-2013-map`, `fo4-pdb`, `fnv-x360-pdb`) | SHA-256 in `docs/authorizations.md` | Maintainer decision. Files are never committed or shared. | 2026-11-21. Widened 2026-11-22 for the 2013 map and the Fallout 4 files. | Names for all. Full use (prototypes, layouts, vtables, hierarchies) only for the 2013 map and the Fallout 4 files. The three Xbox 360 files stay name-only. | `SYMBOLS(<source-id>)` |
 | CommonLibSSE-NG `CharmedBaryon/CommonLibSSE-NG` | `b93280e` | MIT. Keep the MIT notice in a file that holds adapted code (`SOURCES.md`). | Recorded in `SOURCES.md`. | Names, declarations, small cited excerpts. | `COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)` |
@@ -174,7 +175,7 @@ git grep -h  "Sibling source: <repo>" -- reconstruction | wc -l    # citation li
 git grep -l  "SIBLING(<repo>"         -- reconstruction | wc -l    # files with a name label
 ```
 
-`<repo>` is `momusdigital/fnv_decomp`, `momusdigital/f3_decomp` or `fo4-private`. Add
+`<repo>` is `momusdigital/fnv_decomp`, `momusdigital/f3_decomp`, `momusdigital/f4_decomp` or `fo4-private`. Add
 `':!reconstruction/unmapped/static'` (or `unmapped/leaves`) to separate the bulk family.
 
 | Source | Files with a body citation | Citation lines | Files with a name label | Bulk family | Files outside the bulk family |
