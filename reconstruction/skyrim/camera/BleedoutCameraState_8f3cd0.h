@@ -20,11 +20,11 @@ extern const char kVatsPlaybackName[];
 
 class InputEvent;
 class ButtonEvent;
-struct PlayerControlsData;
+class PlayerControlsData;
 class ThumbstickEvent;
 class MouseMoveEvent;
 class RefHandle;
-struct NiPoint2;
+class NiPoint2;
 class NiNode;
 class BGSSaveFormBuffer;
 
