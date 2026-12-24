@@ -3,6 +3,7 @@
 // 0x65f5e0 Function65f5e0
 // CI hash: 0x65f5e0 ?Function65f5e0@@YA_NXZ
 // Adapted bodies: none
+// a_size, a_buffer, a_root, a_path, a_mode: GUESS(low); parameter names
 // kDriveListSize, kPathSize, kOpticalDrive, drives, offset, root, path, sawOpticalDrive: GUESS(low)
 #include "FreeFunction_65f5e0.h"
 
@@ -19,7 +20,8 @@ namespace
     constexpr unsigned int  kOpticalDrive = 5;
 }
 
-// Looks on the optical drives for the launcher program; tells whether any optical drive was checked.
+// Clears gDiscDriveLetter65f5e0, then looks for the file of gDiscProgramFormat65f5e0 on the optical drives and stores the
+// letter of the first drive that has it. Tells whether any optical drive was checked.
 // BUG: original announces a longer buffer for the drive list than it provides.
 bool Function65f5e0()
 {
