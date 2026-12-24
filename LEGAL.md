@@ -80,7 +80,7 @@ and a reused body is cited in the unit header, so it can be found and removed if
 objects. The decision does not cover any other repository or revision, does not make FNV
 material evidence about the Skyrim binary, and changes no other rule here: game files, binary
 bytes and decompiler output stay private, and this project still never acquires leaked code,
-PDBs or middleware source itself.
+PDBs or proprietary middleware source itself.
 
 **CrashLogger PDBs (Nexus mod 59818): maintainer decision by awarebayes, 2026-11-20.** These
 community-generated PDBs (one `fake.obj` module each, exported from the CrashLogger author's Ghidra project

@@ -7,11 +7,13 @@ import plistlib
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import Mock, patch
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot
 import pr_bot_service as service
 
@@ -44,7 +46,7 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual(raw['hosts']['ci']['backend'], 'ci-hash')
 
     def test_a_new_host_takes_compiles_by_its_core_count(self):
-        self.assertEqual([service.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 8, 8])
+        self.assertEqual([service.local_load.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 8, 8])
         with patch.object(service.os, 'cpu_count', return_value=12):
             self.assertEqual(service.runners_template('linux')['hosts']['local']['max_parallel'], 6)
 
@@ -134,6 +136,51 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(xml.findtext('.//{*}LogonTrigger/{*}UserId'), r'DOMAIN\operator')
         self.assertEqual(xml.findtext('.//{*}RestartOnFailure/{*}Interval'), 'PT1M')
         self.assertIn('"private config.toml"', xml.findtext('.//{*}Arguments'))
+
+    def test_the_windows_task_uses_the_python_without_a_window_when_there_is_one(self):
+        python = self.root / 'python.exe'
+        self.assertEqual(service.task_python(str(python), 'win32'), str(python))
+        (self.root / 'pythonw.exe').touch()
+        self.assertEqual(service.task_python(str(python), 'win32'), str(self.root / 'pythonw.exe'))
+        self.assertEqual(service.task_python(str(python), 'linux'), str(python))
+
+    @unittest.skipUnless(sys.platform == 'win32' and Path(sys.executable).with_name('pythonw.exe').is_file(),
+                         'needs Windows and pythonw.exe')
+    def test_the_hidden_service_has_no_window_and_ends_with_all_it_started(self):
+        script, seen = self.root / 'service_stub.py', self.root / 'seen.txt'
+        script.write_text(
+            'import ctypes, pathlib, subprocess, sys, time\n'
+            f'sys.path.insert(0, {str(ROOT / "tools")!r})\n'
+            'import pr_bot_service as service\n'
+            'service.SCRIPT = pathlib.Path(__file__)\n'
+            'if sys.stdout is None:\n'
+            '    assert len(sys.argv) == 1\n'  # the second process must not start a third
+            '    raise SystemExit(service.main(["run"]))\n'
+            'child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],\n'
+            '                         creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)\n'
+            'window = ctypes.windll.kernel32.GetConsoleWindow()\n'
+            'part = pathlib.Path(__file__).with_name("part.txt")\n'
+            'part.write_text(f"{ctypes.windll.user32.IsWindowVisible(window)} {child.pid}")\n'
+            'part.replace(part.with_name("seen.txt"))\n'
+            'time.sleep(60)\n', encoding='utf-8')
+        outer = subprocess.Popen([str(Path(sys.executable).with_name('pythonw.exe')), str(script)])
+        try:
+            deadline = time.monotonic() + 30
+            while not seen.is_file() and time.monotonic() < deadline:
+                time.sleep(0.1)
+            visible, pid = seen.read_text().split()
+        finally:
+            outer.kill()  # what ending the task does: only the process the task started
+            outer.wait()
+        self.assertEqual(visible, '0')
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            listed = subprocess.run(['tasklist.exe', '/fi', f'PID eq {pid}', '/fo', 'csv', '/nh'],
+                                    capture_output=True, text=True).stdout
+            if f'"{pid}"' not in listed:
+                return
+            time.sleep(0.2)
+        self.fail('a process the service started outlived it')
 
     def test_stop_disables_windows_task_and_ends_it_using_current_config(self):
         config = self.config()
@@ -293,6 +340,31 @@ class SampleTests(unittest.TestCase):
         self.assertIn('sort=updated&direction=desc', bot.path)
         self.assertEqual(seen, list(range(115, 105, -1)) + [4, 2])
         self.assertEqual([pr['number'] for pr in prs], seen)
+
+    def test_small_prs_come_first_and_every_large_one_is_kept(self):
+        def sample(files, limit=2):
+            """(small PRs, large PRs, PRs looked up) for `files`, the changed files of each PR, newest first."""
+            looked = []
+
+            class Bot:
+                maintainers = {'maintainer'}
+
+                def gh_json(self, *args):
+                    if args[0] == 'api':
+                        return [[dict(number=n, head={'sha': f'{n:040x}'}, base={'ref': 'main'},
+                                      user={'login': 'author'}) for n in range(1, len(files) + 1)]]
+                    n = int(args[2])
+                    looked.append(n)
+                    return dict(state='OPEN', mergeable='MERGEABLE', headRefOid=f'{n:040x}', changedFiles=files[n - 1])
+            with tempfile.TemporaryDirectory() as path:
+                prs = pr_bot.dry_run_sample(Bot(), Path(path), limit)
+            return *([pr['number'] for pr in prs if bool(pr.get('large')) == big] for big in (False, True)), looked
+
+        most = pr_bot.REPLAY_MAX_FILES
+        self.assertEqual(sample([3792, most, most + 1, 2, 2]), ([2, 4], [1, 3], [1, 2, 3, 4]))
+        self.assertEqual(sample([900, 300, 500, 400]), ([], [1, 2, 3, 4], [1, 2, 3, 4]))
+        # A long list of large PRs costs a bounded number of lookups.
+        self.assertEqual(len(sample([900] * 80)[2]), pr_bot.REPLAY_LOOKS)
 
 
 if __name__ == '__main__':

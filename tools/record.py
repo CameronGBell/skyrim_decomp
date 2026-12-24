@@ -146,8 +146,10 @@ def build_match_record(root, task_dir, ci_run, out):
 
 def build_match_records(root, jobs, out):
     """`build_match_record` for each [task directory, CI row] of `jobs` in one process, which loads the tools and the
-    target manifest once. A refused one is reported and left without a record; the others go on."""
-    with memo_scope():
+    target manifest and lists each source folder once. A refused one is reported and left without a record; the others
+    go on."""
+    from check_source_digest import source_digest_cache
+    with memo_scope(), source_digest_cache():
         for task_dir, ci_run in jobs:
             try:
                 build_match_record(root, task_dir, ci_run, out)

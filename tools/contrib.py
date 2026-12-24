@@ -4924,6 +4924,16 @@ def cmd_submit(ctx, args):
     if len(body) >= batch_claims.BODY_LIMIT:
         blockers.append(f'the PR description is {len(body)} characters even without the per-function table, over the '
                         f'{batch_claims.BODY_LIMIT} allowed; fix: resolve the label and origin findings it lists')
+    from contrib_publication import PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR
+    count = over = sum(len(t_['functions']) for _d, t_ in picked)
+    if count > PR_FUNCTIONS and len({t_['compiled'] for _d, t_ in picked}) == 1:
+        # As in Bot.check_size: in a PR of one unit only functions new to that unit count.
+        shown = [ctx.run(['git', 'show', f'{base}:{name}'], cwd=ctx.repo, capture_output=True) for name in unit]
+        old = rva_headers.claimed_rvas([s.stdout.decode('utf-8', 'replace') for s in shown if s.returncode == 0])
+        over = len({int(f['rva'], 16) for _d, t_ in picked for f in t_['functions']} - old)
+    if over > PR_FUNCTIONS:
+        blockers.append(f'{over} functions, over the limit of {PR_FUNCTIONS} per PR; submit them in several PRs. A PR '
+                        f'below #{PR_FUNCTIONS_FROM_PR} keeps the old limit: update it with git push')
     title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:
@@ -4943,7 +4953,6 @@ def cmd_submit(ctx, args):
     ctx.say(data['ci_hash']['advice'])
     ctx.say('A local pass is not acceptance: the project re-runs the comparison on two of its own hosts and a '
             'Reviewer checks the source before the function is recorded as matched.')
-    count = sum(len(t_['functions']) for _d, t_ in picked)
     if count < SMALL_PR_FUNCTIONS:
         ctx.say(f'Hint: this PR has {count} function(s). Bigger is welcome: 50 to 200 per PR, one PR per family. '
                 "Don't do it all in one go: split a family into batches of 10-15 and give each to a subagent "

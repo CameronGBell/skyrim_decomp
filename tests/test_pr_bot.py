@@ -2040,6 +2040,21 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(failed, {0x20})
         self.assertIn(('record-build', 2, 2), shown)
 
+    def test_a_refused_record_counts_before_a_slower_one_ahead_of_it(self):
+        plain, seen = self.fake_run, []
+        self.record_ok[0x20], self.refusals = False, {0x10: 1}
+
+        def run(argv, **kw):
+            if argv[1] == '-c' and str(argv[4]).endswith('confirm-0x10') and not seen:
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                seen.append(progress.entry['done'])
+            return plain(argv, **kw)
+        (_, failed), _ = self.counted_build(run)
+        self.assertEqual((failed, seen), ({0x20}, [1]))
+
     def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
         plain, during = self.fake_run, []
         old = self.task / 'confirm-0x20'
@@ -2063,12 +2078,13 @@ class NewFunctionRecordTests(unittest.TestCase):
     def test_workers_follow_the_attempt_host_unless_configured(self):
         path = self.work / 'runners.json'
         hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
-                 'far': {'max_parallel': 64}}
+                 'far': {'max_parallel': 64},
+                 'setup': dict(backend='local', host_id='local-wine', machine='operator-workstation', max_parallel=2)}
         four = pr_bot.COMPARE_WORKERS
         for config, forced, cores, expected in (
                 ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
                 ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
-                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'setup'}, '', 12, 6), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
             path.write_text(json.dumps({**config, 'hosts': hosts}))
             with self.subTest(config=config, forced=forced, cores=cores), \
                     mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \
@@ -2797,6 +2813,38 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
                          (3000, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
+
+    def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
+        def text(rvas, value=1, note=''):
+            claims = ''.join(f'// {r:#x} Func{r:x}\n' for r in rvas)  # only the leading header's claims count
+            return claims + note + ''.join(f'int Func{r:x}()\n{{\n    return {value};\n}}\n' for r in rvas)
+
+        def size(units, number=pr_bot.PR_FUNCTIONS_FROM_PR):
+            """The rejection for [(head text, merge-base text or None)], or None."""
+            bot = FakeBot(self.work)
+            texts = {f'reconstruction/u{i}.cpp': ([head], [] if base is None else [base])
+                     for i, (head, base) in enumerate(units)}
+            bot.changed_unit_texts = lambda pr: texts
+            try:
+                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in texts])
+            except pr_bot.Rejected as exc:
+                return exc.text
+        cap = pr_bot.PR_FUNCTIONS
+        new = [(text([0x1000 + i]), None) for i in range(cap)]
+        self.assertIsNone(size(new))
+        self.assertIn('257 functions to verify, over the limit of 256', size([*new, (text([0x9000]), None)]))
+        self.assertIsNone(size([*new, (text([0x9000]), None)], number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+        # Functions offered again, with only a comment changed, are work all the same (#3702).
+        again = [(text([0x1000 + i], note='// again\n'), text([0x1000 + i])) for i in range(cap + 1)]
+        self.assertIn('257 functions', size(again))
+        # Functions a big file already had are not charged to a PR that adds one to it.
+        old = range(0x1000, 0x1000 + cap + 44)
+        self.assertIsNone(size([(text([*old, 0x9000]), text(old)), (text([0x9001]), None)]))
+        # The functions of one existing unit cannot be split; a new unit, or new functions in an old one, can.
+        self.assertIsNone(size([(text(old, 2), text(old))]))
+        self.assertIn('300 functions', size([(text(old), None)]))
+        self.assertIsNone(size([(text([*old, *range(0x8000, 0x8000 + cap)], 2), text(old))]))
+        self.assertIn('257 functions', size([(text([*old, *range(0x8000, 0x8001 + cap)], 2), text(old))]))
 
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)
