@@ -7,7 +7,7 @@
 #include "BSPathEventManager_1211670.h"
 
 // Records the manager as the live instance, builds the empty event source, then leaves the hash table with no
-// slots and its chain end at the shared sentinel.
+// slots and its chain end at the shared sentinel, and zeroes unk98.
 BSPathEventManager::BSPathEventManager()
 {
     table.capacity = 0;

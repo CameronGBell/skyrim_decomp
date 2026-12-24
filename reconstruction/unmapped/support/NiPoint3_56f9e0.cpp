@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the Fallout New Vegas and Fallout 3 siblings, named by the origin check only).
 // Code origin: reduced CommonLibSSE-NG NiPoint3 declarations; the body is reconstructed from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x56f9e0 NiPoint3::UnitCross

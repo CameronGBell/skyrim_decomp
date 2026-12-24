@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatEquipment, CombatEquipment::CombatEquipment, CombatEquipment::items, CombatEquipment::slot: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::BSTArrayHeapAllocator, ::~BSTArrayHeapAllocator, ::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Allocate, ::Reallocate, ::Deallocate, ::block, ::unk0C, a_count, a_itemSize, a_newCount, a_oldCount, a_from, a_moved: GUESS(low); the names are those the included array template calls and reads
+// BSTArrayHeapAllocator::Allocate, ::Reallocate, ::Deallocate, ::block, ::unk0C, a_count, a_itemSize, a_newCount, a_oldCount, a_from, a_moved: GUESS(low)
 // CombatInventoryItemFields, CombatInventoryItemFields::item, ::itemScore, ::unk1C, ::equipSlot, ::slot: STANDIN GUESS(low); only the members that the included CombatInventoryItem.h does not declare; the names follow CombatInventoryItem in CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a (MIT)
 // CombatEquipment::unk1C, unk20, unk24, unk28, kInitialItemCapacity, kMixedCategoryScore, gCombatEquipmentDefaultRange: GUESS(low)
 // GetScore, a_slotMask, a_category: GUESS(low)
@@ -38,7 +38,7 @@ public:
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
-// The data members of a combat inventory item that the score reads.
+// The data members that follow the base of a combat inventory item. The score reads itemScore and slot.
 class CombatInventoryItemFields : public CombatInventoryItem
 {
 public:

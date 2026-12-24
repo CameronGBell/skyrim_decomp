@@ -2,7 +2,8 @@
 // Code origin: constructor written from the pinned image listing; the event source comes from reconstruction/bssystem/FreeFunction_1ef160.h; the singleton store takes the form of reconstruction/bsscript/SkyrimVM_9d5760.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathEventManager: EXE_RTTI
-// BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSTSingletonSDMBase, Allocator, BSTSingletonSDM: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSTSingletonSDMBase, BSTSingletonSDM: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSDMTraits::Allocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock, BSTEventSink: from the included header, labelled there
 // BSPathEventManager::BSPathEventManager, BSPathEventManager::~BSPathEventManager, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, BSPathEvent: GUESS(low)
 // PathEventTable, PathEventTable::~PathEventTable, unk00, unk08, capacity, freeCount, freeIndex, sentinel, unk20, entries, table, unk98, gPathEventTableSentinel, gPathEventManager: GUESS(low) STANDIN
