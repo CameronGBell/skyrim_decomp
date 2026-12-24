@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Effect, MagicItem, MagicTarget, MagicTarget::CheckResistance, baseEffect, resistVariable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue, kMagicka, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, QueryActor, QueryProcessFlag1, IsHostile838670: GUESS(low)
+// Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, P2071, QueryActor, QueryProcessFlag1, IsHostile838670: GUESS(low)
 // Function838670, Obj838670, Cost838670, Obj838670::unk00, Obj838670::item, Obj838670::unk18, Obj838670::actor, Cost838670::unk00, Cost838670::actorValue: GUESS(low)
 // ActorParts838670, ActorParts838670::unk00, ActorParts838670::magicTarget, g_minimumValue1b5bdf8, a_source, a_effect, a_cost, a_scale, parts, target, result: GUESS(low)
 #pragma once
@@ -50,5 +50,5 @@ extern const float g_minimumValue1b5bdf8;
 
 bool IsHostile838670(Effect* a_effect);  // callee at 0x1489c0, declared only
 
-// Returns the scale, resisted where the effect calls for it, or zero when a check on the actor fails.
+// Returns the scale, resisted where the effect calls for it, or zero when that is positive and a check on the actor fails.
 float Function838670(Obj838670* a_source, Effect* a_effect, Cost838670* a_cost, float a_scale);  // compared: 0x838670
