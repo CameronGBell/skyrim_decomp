@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/world/TESRegionData.h for TESRegionData.
+// a_base, a_data, a_first, a_last, a_count, a_stride: GUESS(low); parameter names
 // TESRegionDataSound, TESRegionDataSound::Sound, Sound::sound, Sound::flags, Sound::chance, music: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function253160, Function2531f0, a_index, a_sound, count, data: GUESS(low); the inventory rows are placeholders and the listing shows no names
 // BSTArray, BSTArrayHeapAllocator, TESRegionDataSound::sounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

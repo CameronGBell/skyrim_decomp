@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's RTTI).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_key, a_pos, a_val, a_setting: GUESS(low); parameter names
 // GameSettingCollection, GameSettingCollection::WriteAllSettings, SettingCollectionMap, SettingCollection, Setting: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // SettingCollection::ReadSetting, SettingCollection::ReadAllSettings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GameSettingCollection::handle, settings, SettingMap, SettingMapEntry, GetFirstPos, GetNext, HashIndex, WriteSetting, unk fields: GUESS(low)

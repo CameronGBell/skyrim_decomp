@@ -4,6 +4,7 @@
 // 0x2dbd40 ReferenceEntries::Walk2dbd40
 // CI hash: 0x2dbd40 ?Walk2dbd40@ReferenceEntries@@QEBA?AW4ForEachResult@BSContainer@@AEBUFindVisitRef2db430@@@Z
 // Adapted bodies: GetOccupied, BeginImpl, EndImpl, the iterator and the walk from reconstruction/skyrim_shared/world/ForEachReferenceFunc_1abd40.h.
+// a_visit: GUESS(low); parameter names
 #include "ReferenceEntries_2dbd40.h"
 
 // Hands each reference of the set to the visitor until it asks to stop; returns its last answer, or kContinue for an empty set.

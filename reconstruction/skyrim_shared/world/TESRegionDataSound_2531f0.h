@@ -21,7 +21,7 @@ public:
     // Stands where a_rhs stands.
     SoundPosition(const SoundPosition& a_rhs) : current(a_rhs.current) {}
 
-    // Releases nothing; the match needs it declared (without it the function is 255 bytes, not 281).
+    // Does nothing, like the destructor of BSTArrayIterator in reconstruction/bsshader/ShadowSceneNode.h.
     ~SoundPosition() {}
 
     // The record at this position.

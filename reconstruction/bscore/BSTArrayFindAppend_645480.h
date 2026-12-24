@@ -11,7 +11,8 @@
 #include "BSTArray_3aa130.h"
 #include <cstdint>
 
-// The growth step of an engine array, called with the array's count.
+// The growth step of an engine array: takes the array base, the allocator, the slots allocated and the item size;
+// returns the index of the new slot.
 std::uint32_t AddUninitialized_ce0a20(BSTArrayBase* a_base, const BSTArrayBase::IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);
 
 // An engine array of pointers on the heap.

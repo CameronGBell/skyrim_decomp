@@ -6,6 +6,7 @@
 // Adapted bodies: FindFactionRank, from TESActorBaseData::Function1dd650 in reconstruction/skyrim_shared/forms/TESActorBaseData.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// a_kind: GUESS(low); parameter names
 #include "TESActorBaseData_1dddd0.h"
 
 // The bit of the faction flags that leaves a faction out of the search.
@@ -32,7 +33,7 @@ inline std::int8_t FindFactionRank(const TESActorBaseData& a_base, const TESFact
     return rank;
 }
 
-// Picks a callback by kind (other kinds do nothing) and calls it for each of this actor base's factions, unless the
+// Picks a callback by kind (other kinds do nothing) and calls it for each of this actor base's factions that is set, unless the
 // player's base holds that faction with rank -1.
 void TESActorBaseData::Function1dddd0(std::uint32_t a_kind) const
 {
