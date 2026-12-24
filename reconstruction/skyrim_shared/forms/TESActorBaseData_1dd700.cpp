@@ -5,6 +5,7 @@
 // 0x1dd700 TESActorBaseData::AddFaction
 // CI hash: 0x1dd700 ?AddFaction@TESActorBaseData@@QEAAXPEAVTESFaction@@C@Z
 // Adapted bodies: AppendFaction adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through the included header.
+// kFactionMemoryContext, kChangeFactions, kFactionRemoved, scope, found, it, base (local names): GUESS(low)
 #include "TESActorBaseData_1dd700.h"
 
 #include "../../bscore/MemoryContextScope.h"

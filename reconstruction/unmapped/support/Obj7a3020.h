@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj7a3020, Function7a3020, Reset, startAngles, lastTime, lock, angles, time, delta, WrapAngle, difference: GUESS(low)
 // kPi7a3020, kTwoPi7a3020, gPi7a3020, gMinimumTime7a3020, unk00, unk2C, unk40, unk58: GUESS(low)
+// guard: GUESS(low); local name
 #pragma once
 
 #include "bscore/BSReadWriteLock.h"

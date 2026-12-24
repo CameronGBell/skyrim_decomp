@@ -1,13 +1,14 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the Fallout 3 sibling through the quaternion conversion; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: the update follows FurnitureCameraState::Update of reconstruction/skyrim/camera/FurnitureCameraState_8f66f0.cpp; the quaternion conversion adapts NiQuaternion::ToRotation of reconstruction/gamebryo/nimain/NiQuaternion_2fbdf0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IronSightsState: EXE_RTTI
+// IronSightsState: EXE_RTTI STANDIN; a second partial view, because the minimal types of reconstruction/skyrim/controls/IronSightsState.h clash with the shared camera types included here
 // Update: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_nextState: GUESS(low)
 // ToRotation8f7700: GUESS(low); the conversion follows the sibling body named below
 // gTwo8f7700, gOne8f7700, a_rotation, a_matrix: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:173 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// tx, ty, tz, twx, twy, twz, txx, txy, txz, tyy, tyz, tzz: GUESS(low); local products of the quaternion conversion
 #pragma once
 
 #include "../camera/FurnitureCameraState_8f66f0.h"

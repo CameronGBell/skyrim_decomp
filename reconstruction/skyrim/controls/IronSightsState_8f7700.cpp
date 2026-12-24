@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8f7700 IronSightsState::Update
 // CI hash: 0x8f7700 ?Update@IronSightsState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@@@@Z
-// translation, rotation, matrix, node, localTranslation, update (local names): GUESS(low)
+// translation, rotation, matrix, node, localTranslation, update, remaining (local names): GUESS(low)
 // Adapted bodies: ToRotation8f7700 from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760 (CC0-1.0), seen in the repository unit NiQuaternion_2fbdf0; NiPointer::~NiPointer and Update from reconstruction/skyrim/camera/FurnitureCameraState_8f66f0.cpp.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:21760
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:173 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
