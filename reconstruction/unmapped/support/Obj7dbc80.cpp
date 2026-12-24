@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the sibling part of reconstruction/bscore/BSTArray_3aa130.h is not used; the pinned image listing).
+// Source exposure: mixed (community headers; the sibling part of reconstruction/bscore/BSTArray_3aa130.h is not used; the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the array base and functor come from reconstruction/bscore/BSTArray_3aa130.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7dbc80 Obj7dbc80::Obj7dbc80

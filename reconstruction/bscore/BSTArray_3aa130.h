@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only; CrashLogger PDB names).
 // Code origin: adapted from the sibling BSTArray::Add body, through the matched 0x1512410 (reconstruction/bscore/BSTArray_RE__NiPointer_RE__BSLight.cpp); checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; the functor's type information spells all of them

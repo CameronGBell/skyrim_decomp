@@ -1,4 +1,4 @@
-// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information; no sibling body named by the other included headers is used).
+// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information; no sibling body named by the other included headers is used; CrashLogger PDB names).
 // Code origin: the append adapts BSTArray::Add through reconstruction/bscore/BSTArray_3aa130.h; the declarations of reconstruction/bsscript/GameFunctions_3659e0.h are reused; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FactionList, Function1dc3e0, FactionRankArray, TESFaction, a_base: GUESS(low); declared by reconstruction/bsscript/GameFunctions_3659e0.h

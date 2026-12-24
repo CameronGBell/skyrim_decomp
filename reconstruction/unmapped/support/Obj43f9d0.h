@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and body, community headers and the public Fallout 4 sibling, all through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing).
+// Source exposure: mixed (sibling game-code names and body, community headers and the public Fallout 4 sibling, all through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Obj43f9d0, Obj43f9d0::Function43f9d0, a_arg1, Obj43f9d0::unk00, Obj43f9d0::unk01: GUESS(low) STANDIN; the owner class and the fields are not identified, only what the functions do with them

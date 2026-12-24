@@ -1,4 +1,4 @@
-// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: the growth step and storage accessors are reused from reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling); the append adapts BSTArray::Add of the same header without its room test; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x55a7d0 Function55a7d0

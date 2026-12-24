@@ -1,4 +1,4 @@
-// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: the four appends are BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h (adapted there from the sibling) written out without its room test; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj7a5390, Function7a5390, Modes7a5390, Flags7a5390, Out7a5390, unk00, modes, flags, a_out, a_state, index, AnyFlag7a5390, a_flags, a_mask, kModeOneFlag, kModeThreeFlag, kModeZeroFlag, kModeTwoFlag, kDoneFlag, kModeOne, kModeThree, kModeZero, kModeTwo: GUESS(low) STANDIN

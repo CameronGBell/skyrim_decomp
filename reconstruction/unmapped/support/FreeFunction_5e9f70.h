@@ -1,4 +1,4 @@
-// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information).
+// Source exposure: mixed (matched repo units, one adapted from a sibling; community headers; the pinned image listing and its run-time type information; CrashLogger PDB names).
 // Code origin: BSTArray::Add is adapted from the sibling, through reconstruction/bscore/BSTArray_3aa130.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function5e9f70, Object5e9f70, Listener5e9f70, Message5e9f70, Receiver5e9f70, Holder5e9f70, List5e9f70, g_receiver5e9f70, Slot00, Send, sink, value, unk00, a_holder, a_object, message, a_message, a_sender, a_sink, SendSink5e9f70, receiver, ObjectHead5e9f70, unk10: GUESS(low) STANDIN

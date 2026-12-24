@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling game-code names and body, fo4-private, through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community headers; sibling game-code names and body, fo4-private, through reconstruction/bscore/BSTArray_3aa130.h; the pinned image listing and its run-time type information; the public Fallout 4 sibling, named by the origin check only; CrashLogger PDB names).
 // Code origin: the append is AddByAssignment, a variant of the sibling BSTArray::Add, of reconstruction/bscore/BSTArray_3aa130.h; the reference types come from reconstruction/skyrim/ai/combat/CombatGroup_81f390.h; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2d1e70 Obj2d1e70::operator()
