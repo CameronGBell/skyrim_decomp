@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; community names and offsets as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESWaterForm::InitializeData: CRASHLOGGER_PDB(59818@2026.10.24); name only
@@ -10,6 +10,7 @@
 // Adapted bodies: none. The origin check reports NiPoint3::operator[] as similar to bodies cited below (sibling files, CC0-1.0) and to CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT, NiPoint3::operator[]); ours are short forms written from the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_2_o2.cpp:959 resembles NiPoint3::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

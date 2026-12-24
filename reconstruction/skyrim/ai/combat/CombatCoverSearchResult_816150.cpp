@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the FNV and Fallout 3 siblings, named by the origin check only; the contributor-owned pack).
+// Source exposure: mixed (community declarations; the executable's RTTI; through BSSpinLock.h, community headers; the FNV and Fallout 3 siblings, named by the origin check only; the contributor-owned pack; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original; the listing, the executable's RTTI and community declarations only (BSSpinLock comes from the shared bscore/BSSpinLock.h)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
