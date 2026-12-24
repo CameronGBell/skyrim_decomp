@@ -4853,6 +4853,40 @@ def submit_task_blockers(ctx, tdir, task):
     return blockers, summary
 
 
+def hand_vtable_blockers(ctx, picked, base, files):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is.
+
+    `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
+    blocks nothing: the bot runs it again."""
+    import vtable_check
+    from source_digest import include_closure
+    names, closures = {}, {}
+    try:
+        info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
+        if info is None or info['status'] != 'ok':
+            return []
+        image = vtable_check.Image(Path(info['path']).read_bytes())
+    except (OSError, ValueError, KeyError, struct.error):
+        return []
+    for tdir, task in picked:
+        try:
+            symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+            closures[tdir] = include_closure(ctx.repo, task['compiled'])
+            names[tdir] = vtable_check.hand_written(image, symbols)
+        except (OSError, ValueError, KeyError, struct.error):
+            continue  # the compare and digest blockers already say what is missing
+    if not any(names.values()):
+        return []
+    fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+    files = [(status, name) for status, name in files if name.startswith('reconstruction/')]
+    texts = {name: (ctx.repo / name).read_text(errors='replace') for status, name in files
+             if status != 'D' and (ctx.repo / name).is_file()}
+    old = {name: git_blob(ctx, fork, name) for _status, name in files}
+    old = {name: blob.decode('utf-8', 'replace') for name, blob in old.items() if blob is not None}
+    return list(dict.fromkeys(line for tdir, found in names.items()
+                              for line in vtable_check.findings(found, closures[tdir], texts, old)))
+
+
 def submit_branch(ctx, allow_default=False):
     ref = git(ctx, 'symbolic-ref', '--quiet', 'HEAD', check=False)
     default = ref.casefold() in ('refs/heads/main', 'refs/heads/master')
@@ -4922,6 +4956,7 @@ def cmd_submit(ctx, args):
     details = {}
     problems = intake_problems(ctx, base, head=None, files=files, details=details)
     blockers += problems
+    blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation

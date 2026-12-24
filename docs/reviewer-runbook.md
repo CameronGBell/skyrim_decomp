@@ -111,7 +111,12 @@ blocks; list what you find as `naming_findings` and still approve.
      and an opaque stand-in must not be used to fake field access; plausibility still applies to
      everything else (`docs/authorizations.md`, Notes);
    - nothing that cannot be what it claims: an unreachable branch or impossible type use that
-     signals a wrong binding or a wrong class.
+     signals a wrong binding or a wrong class;
+   - no vtable set-up by hand: a constructor, destructor or other function that writes the address of a class's
+     virtual table into the object as a plain store is a reject. The class is modelled as polymorphic, so that the
+     compiler writes it (maintainer decision, 2026-12-24, `docs/authorizations.md`, Notes). Only text
+     the PR adds or changes counts; units already on main are not reopened. A table of callbacks that
+     the program itself fills in, as C libraries do, is not a virtual table. A call through a hand-typed table is a note;
    - exception: a compiler-generated static initialiser or teardown (`??__E`/`??__F...@@YAXXZ`, static in the object) is an
      admitted unit and has no body to read (`docs/verification.md`, tier 1). Check that its `// CI hash:` line names the helper of
      the row's kind (the hash cannot tell an initialiser from a teardown of equal size) and that the static is a
