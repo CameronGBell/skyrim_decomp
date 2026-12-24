@@ -19,6 +19,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <intrin.h>
 
 // The number of reference counted objects alive.
