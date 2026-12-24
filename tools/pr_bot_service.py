@@ -437,6 +437,10 @@ def show_status(config, command, unit):
         print(f'Last recorded sticky edit: PR #{sticky["pr"]} at {sticky["time"]}')
     except (OSError, ValueError, KeyError):
         print('Last recorded sticky edit: unavailable')
+    left = [q for q in (config.work / 'session').glob('pr*.prompt.txt')
+            if not q.with_name(q.name.replace('.prompt.txt', '.answer.json')).exists()]
+    if left:
+        print(f'Review prompts without an answer: {len(left)}; `session` without a number lists those still wanted')
     try:
         with config.log.open('rb') as handle:
             end = handle.seek(0, os.SEEK_END)
@@ -517,11 +521,14 @@ def run_service(config, platform=sys.platform, sleep=time.sleep, run=subprocess.
 
 
 def run_session(config, number, run=subprocess.run, extra=()):
-    """Take one PR from compare to merge with this checkout's own bot code; its review is answered in the session."""
+    """Take one PR from compare to merge with this checkout's own bot code; its review is answered in the session.
+
+    Without a number, only list the reviews that a polling bot left for a session while codex is out."""
     env = {**pin_identity(config.login, config.env(), run), 'SR_REVIEW_BACKEND': 'session'}
     if not env.get('SR_REVIEW_MODEL', '').strip().startswith('claude-'):
         env.pop('SR_REVIEW_MODEL', None)  # another provider's model, which no subagent of the session can be
-    return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), 'pr', str(number), '--root', str(config.root), *extra],
+    what = ['waiting'] if number is None else ['pr', str(number)]
+    return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), *what, '--root', str(config.root), *extra],
                cwd=config.root, env=env).returncode
 
 
@@ -531,14 +538,14 @@ def main(argv=None):
                                                           or ROOT / '.local/pr-bot/service.toml'))
     parser.add_argument('--service-path', help=argparse.SUPPRESS)
     parser.add_argument('command', choices=['init', 'check', 'install', 'start', 'stop', 'uninstall', 'status', 'run', 'session'])
-    parser.add_argument('number', type=int, nargs='?', help='session: the pull request to work on')
+    parser.add_argument('number', type=int, nargs='?', help='session: the pull request to work on; without one, list the reviews waiting for a session')
     parser.add_argument('--fix', action='store_true', help='session: push the small fix made in the offered folder, then go on')
     parser.add_argument('--land', action='store_true', help='session: leave the rejected functions out and merge the rest')
     args = parser.parse_intermixed_args(argv)
     if (args.fix or args.land) and args.command != 'session' or args.fix and args.land:
         parser.error('--fix and --land belong to `session`, one of them at a time')
-    if (args.command == 'session') != (args.number is not None):
-        parser.error('`session` needs a pull request number, and only it takes one')
+    if args.command != 'session' and args.number is not None or (args.fix or args.land) and args.number is None:
+        parser.error('only `session` takes a pull request number, and --fix and --land need one')
     if args.command == 'run' and sys.platform == 'win32' and sys.stdout is None:  # started by pythonw.exe
         return run_hidden(sys.argv[1:] if argv is None else argv)
     try:

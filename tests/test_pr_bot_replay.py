@@ -23,6 +23,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot  # noqa: E402
+import prereview  # noqa: E402
 
 SHARD_TEST_CLASSES = True
 
@@ -1568,6 +1569,100 @@ class HeadCheckTests(Replay):
         self.assertEqual(self.w.github.merges, [])
 
 
+class OldBaseTests(Replay):
+    """A CI run that compiled an older main is cured by merging main into the branch, not by asking again."""
+
+    def setUp(self):
+        super().setUp()
+        self.old = self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        self.w.github.prs[7]['self_reviewed'] = self.old
+        self.w.move_main({'reconstruction/fx/Shared.h': '// Moved on.\n'})
+        patcher = mock.patch.object(pr_bot, 'branch_url', lambda owner, name: str(self.w.origin))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.lines = [f'0x1000: {advice}' for advice in prereview.OLD_BASE_ADVICE]
+        self.bot.precheck = lambda *args, **kw: {0x1000: self.lines}
+
+    def run_pr(self):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return self.bot.process(self.w.github.view(7))
+
+    def branch(self):
+        return git(self.w.origin, 'rev-parse', 'pr7')
+
+    def waits(self, decision):
+        meta = pr_bot.decision_meta(self.old, decision)
+        self.assertEqual(pr_bot.waits_on_author_meta(meta), pr_bot.decision_waits_on_author(decision))
+        return pr_bot.decision_waits_on_author(decision)
+
+    def test_the_bot_merges_main_itself_and_pays_for_no_review(self):
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'compiled an older main'):
+            self.run_pr()
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+        self.assertEqual(self.w.reviewers.calls, [])
+        self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
+        self.assertFalse(self.w.state(self.bot, 7).get('done'))
+
+    def test_a_branch_the_bot_may_not_push_to_waits_on_its_author_and_is_not_checked_again(self):
+        self.w.github.prs[7]['can_modify'] = False
+        self.run_pr()
+        self.assertEqual(self.branch(), self.old)
+        state = self.w.state(self.bot, 7)
+        self.assertEqual(state.get('decision')['verdicts'], {'4096': 'fail:precheck'})
+        self.assertTrue(self.waits(state.get('decision')))
+        self.assertIn(pr_bot.FIX_DEADLINE_NOTICE, self.w.sticky(7)[-1])
+        state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+        self.assertFalse(pr_bot.stale_bot_failure(state, 'e' * 40))
+
+    def test_what_is_not_the_authors_to_cure_starts_no_deadline(self):
+        def failing(*args, **kw):
+            raise pr_bot.Stop('push failed')
+        other = f'0x1000: {prereview.OLD_BASE_ADVICE[1]}'
+        for name, change in {
+                'the push failed': lambda: setattr(self.bot, 'merge_main_into_branch', failing),
+                'the limit is reached': lambda: self.w.state(self.bot, 7).set(
+                    'old_base_merges', [time.time()] * pr_bot.OLD_BASE_MERGES),
+                'only the own compare is old': lambda: setattr(self, 'lines', [other]),
+                'another finding as well': lambda: setattr(self, 'lines', [*self.lines, '0x1000: a finding'])}.items():
+            with self.subTest(name):
+                self.setUp()
+                change()
+                self.run_pr()
+                self.assertEqual(self.branch(), self.old)
+                decision = self.w.state(self.bot, 7).get('decision')
+                self.assertEqual(decision['verdicts'], {'4096': 'fail:precheck'})
+                self.assertFalse(self.waits(decision))
+
+    def test_merges_of_an_earlier_day_do_not_count_towards_the_limit(self):
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time() - pr_bot.RECHECK_ANSWERED] * pr_bot.OLD_BASE_MERGES)
+        with self.assertRaises(pr_bot.HeadMoved):
+            self.run_pr()
+
+    def test_a_merge_that_git_refuses_without_a_conflict_is_the_bots_failure(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'merge' in argv and '--no-commit' in argv:
+                return subprocess.CompletedProcess(argv, 128, b'', b'fatal')
+            return plain(argv, **kw)
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7)), False)
+
+    def test_a_branch_that_already_has_main_is_not_the_authors(self):
+        with self.assertRaises(pr_bot.HeadMoved):
+            self.run_pr()
+        head = self.branch()
+        git(self.w.src, 'fetch', '-q', 'origin', 'pr7')
+        git(self.w.src, 'push', '-q', '-f', 'origin', f'{head}:refs/pull/7/head')
+        pr = dict(self.w.github.view(7), headRefOid=head)
+        self.assertIs(self.bot.merge_newer_main(pr, self.w.state(self.bot, 7, head)), False)
+
+    def test_another_functions_refusal_keeps_the_whole_status_the_bots(self):
+        behind = {0x1000: self.lines, 0x2000: ['0x2000: a finding']}
+        self.assertEqual(pr_bot.old_base_only(behind), {0x1000})
+
+
 class SmallFixTests(Replay):
     """A desktop session fixes what the review rejected, once, and only the changed units are reviewed again."""
 
@@ -1585,7 +1680,8 @@ class SmallFixTests(Replay):
                 f'0x{r:x}': {'verdict': 'reject', 'ground': 'plausibility', 'why': 'The comment names another function.'}
                 if r in self.reject else {'verdict': 'approve', 'ground': 'none'} for r in rvas}}), pr_bot.CLAUDE_REVIEW_MODEL
         self.bot.run_session = answer
-        self.bot.compile_autofix_edits = lambda scratch, edits: [
+        self.real_compile = self.bot.compile_autofix_edits
+        self.bot.compile_autofix_edits = lambda scratch, edits, through=None: [
             (scratch / name).write_bytes(text.encode()) for name, (text, _) in edits.items()] and edits
         patcher = mock.patch.object(pr_bot, 'branch_url', lambda owner, name: str(self.w.origin))
         patcher.start()
@@ -1637,7 +1733,9 @@ class SmallFixTests(Replay):
         filed = json.loads((self.bot.work / 'reviews' / f'pr7-{sha[:12]}.txt').read_text())  # what the records hash
         self.assertEqual({r: row['verdict'] for r, row in filed['functions'].items()},
                          {'0x1000': 'approve', '0x2000': 'approve'})
-        body = pr_bot.squash_message(7, 'alice', 1, [0x1000], fixer=('maintainer', 2))[1]
+        self.assertEqual(self.bot.small_fixes(7)[0]['functions'], [0x2000])
+        body = pr_bot.squash_message(7, 'alice', 1, [0x1000], fixer=('maintainer', 2), fixed=[0x2000])[1]
+        self.assertIn('\n\nSmall fix by maintainer: 0x2000\n\nCo-authored-by: alice', body)
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
 
@@ -1688,6 +1786,84 @@ class SmallFixTests(Replay):
             self.assertEqual(self.bot.small_fixes(7), [])
             self.assertIn('Fixed fixture code', (folder / unit_path(0x2000)).read_text())
         self.push()
+
+    def test_the_leak_scan_reads_the_fix_before_the_push(self):
+        folder = self.offered()
+        self.fix(folder)
+        with mock.patch.object(self.bot, 'leakgrep', return_value=(True, ['hex-run'])) as scan, \
+                self.assertRaisesRegex(pr_bot.Stop, 'leak scan flags it .hex-run'):
+            self.bot.push_small_fix(self.pr())
+        self.assertEqual(scan.call_args.args[0], self.old)
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7'), self.old)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.assertIn('Fixed fixture code', (folder / unit_path(0x2000)).read_text())
+
+    def test_a_push_that_timed_out_and_never_arrived_does_not_spend_the_fix(self):
+        self.fix(self.offered())
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'push' in argv:
+                raise pr_bot.Stop('git timed out after 1s')  # what Bot.run makes of a timeout
+            return plain(argv, **kw)
+        with mock.patch.object(self.bot, 'run', run), self.assertRaisesRegex(pr_bot.Stop, 'did not finish .git timed out'):
+            self.bot.push_small_fix(self.pr())
+        self.assertEqual(len(self.bot.small_fixes(7)), 1)  # it might have arrived
+        self.assertEqual(self.bot.small_fixes(7, git(self.w.origin, 'rev-parse', 'main')), [])  # nor of any other head
+        self.offered()
+        self.push()
+
+    def test_a_fix_that_arrived_stays_spent_after_the_author_rebased_it_away(self):
+        self.fix(self.offered())
+        self.push()
+        elsewhere = git(self.w.origin, 'rev-parse', 'main')
+        self.assertEqual(len(self.bot.small_fixes(7, elsewhere)), 1)
+        self.assertIsNone(self.bot.applied_small_fix(7, elsewhere))  # nothing of it lands, so nobody is named for it
+
+    def test_an_offer_of_an_older_bot_is_still_pushed(self):
+        self.fix(self.offered())
+        state = self.w.state(self.bot, 7)
+        state.set('fix_offer', {k: v for k, v in state.get('fix_offer').items() if k not in ('editable', 'through')})
+        self.push()
+        self.assertEqual(self.bot.small_fixes(7)[0]['functions'], [0x2000])
+
+    def test_a_shared_header_is_compiled_through_the_units_that_need_it(self):
+        scratch, header, cpp = self.w.dir / 'scratch', 'reconstruction/fx/Shared.h', unit_path(0x4000)
+        (scratch / header).parent.mkdir(parents=True)
+        (scratch / header).write_text('old')
+        asked = []
+
+        def compiles(_scratch, unit_cpp, files, _out):
+            asked.append((unit_cpp, files))
+            return self.good
+        with mock.patch.object(self.bot, 'autofix_compile', compiles), contextlib.redirect_stderr(io.StringIO()):
+            for self.good, kept, text in ((True, [header], 'new'), (False, [], 'old')):
+                (scratch / header).write_text('old')
+                edits = {header: ('new', ['fix'])}
+                self.assertEqual(list(self.real_compile(scratch, edits, {header: [cpp]})), kept)
+                self.assertEqual((scratch / header).read_text(), text)
+        self.assertEqual(asked, [(cpp, [header])] * 2)
+
+    def test_a_function_rejected_through_a_shared_header_offers_that_header(self):
+        header = 'reconstruction/fx/Shared.h'
+        self.w.make_pr(8, {unit_path(0x3000): unit(0x3000), header: '// x\n'})
+        pr, units = self.w.github.view(8), {unit_path(0x3000): [0x3000], unit_path(0x4000): [0x4000]}
+        state = self.w.state(self.bot, 8)
+        state.set('scope', [{'filename': header}])
+        self.bot.fetch_main_and_pr(8)
+        for closure, files in (([unit_path(0x4000), header], [header]), ([unit_path(0x4000)], None)):
+            with self.subTest(closure=closure), contextlib.redirect_stdout(io.StringIO()), \
+                    mock.patch.object(pr_bot.check_source_digest, 'fresh_closure', return_value=closure):
+                if files:
+                    with self.assertRaises(pr_bot.SmallFixOffered):
+                        self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units, {0x4000: 'why'}, [])
+                    self.assertEqual(state.get('fix_offer')['files'], files)
+                    self.assertEqual(state.get('fix_offer')['editable'], {'16384': files})
+                    self.assertEqual(state.get('fix_offer')['through'],
+                                     {header: [unit_path(0x3000), unit_path(0x4000)]})  # the approved one too
+                else:
+                    self.assertIsNone(self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units,
+                                                               {0x4000: 'why'}, []))
 
     def test_a_stop_right_after_the_push_still_knows_the_fix(self):
         self.fix(self.offered())
@@ -1799,6 +1975,26 @@ class HashYieldAndReportsTests(Replay):
         self.assertFalse(stale.exists())
         report = self.bot.review_evidence(tag, [0x1000], {}, {}, {})[0x1000]['report']
         self.assertEqual(json.loads(report.read_text()), {'result': 'pass'})
+
+    def test_adoption_leaves_no_task_of_the_unfinished_compare(self):
+        tag, verdict = '7-cccccccc', {'4096': 'pass'}
+        left, passing = (tree / f'.local/tasks/{task}/attempts/001/0x1000/report.json' for tree, task in (
+            (self.bot.tree, f'prbot-{tag}-0-vtable'), (self.bot.for_slot(1).tree, f'prbot-{tag}-0')))
+        for path, result in ((left, 'fail'), (passing, 'pass')):
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'result': result}))
+        self.assertTrue(self.bot.adopt_reports(tag, verdict))
+        self.assertFalse(left.exists())
+
+    def test_the_reviewer_gets_the_passing_report_and_not_a_later_failed_retry(self):
+        tag = '7-cccccccc'
+        for attempt, result in (('001', 'pass'), ('002', 'fail')):
+            path = self.bot.tree / f'.local/tasks/prbot-{tag}-0/attempts/{attempt}/0x1000/report.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'result': result}))
+        for verdict, attempt in (('pass', '001'), ('fail', '002')):
+            report = self.bot.review_evidence(tag, [0x1000], {}, {0x1000: verdict}, {})[0x1000]['report']
+            self.assertIn(f'/{attempt}/', report.as_posix())
 
     def test_no_slot_holding_the_reports_means_no_adoption(self):
         self.assertFalse(self.bot.adopt_reports('7-dddddddd', {'4096': 'pass'}))

@@ -18,7 +18,7 @@ import pr_bot  # noqa: E402
 import pr_bot_service as service  # noqa: E402
 
 MODEL = 'claude-sonnet-5-6'
-PROMPT = 'Rules.\n\nFunctions under review: 0x10, 0x20\nleakgrep: clean\n'
+PROMPT = 'Rules. {"leak": "yes|no"}\n\nFunctions under review: 0x10, 0x20\nleakgrep: clean\n'
 
 
 def answer(model=MODEL, functions=('0x10', '0x20'), **extra):
@@ -116,8 +116,9 @@ class SessionBackendTests(unittest.TestCase):
     def test_unusable_answers_are_refused_with_the_reason(self):
         for text, reason in ((answer(model='claude-haiku-5-5'), 'model'), (answer(model=None), 'model'),
                              (answer(functions=('0x10',)), '0x20'), ('approved', 'JSON'), ('', 'JSON'),
-                             (json.dumps({'model': MODEL, 'functions': []}), '2 function'),
-                             (json.dumps({'model': MODEL, 'functions': {'0x10': 'approve', '0x20': {}}}), '2 function')):
+                             (json.dumps({'model': MODEL, 'leak': 'no', 'functions': []}), '2 function'),
+                             (answer(leak=None), 'leak'),
+                             (json.dumps({'model': MODEL, 'leak': 'no', 'functions': {'0x10': 'approve', '0x20': {}}}), '2 function')):
             with self.subTest(text=text):
                 self.path().write_text(text)
                 got, said = self.ask()
@@ -150,6 +151,36 @@ class SessionBackendTests(unittest.TestCase):
         self.assertIn('never with --poll', err.getvalue())
 
 
+class ShortDiffTests(unittest.TestCase):
+    LONG = '+// SPDX-License-Identifier: MIT (a declaration header with a long licence line)'
+
+    def test_a_long_repeated_line_is_written_once_and_the_diff_can_be_rebuilt(self):
+        rows = ['+++ b/reconstruction/a/' + 'x' * 60, self.LONG, '+int a;', self.LONG, '-' + self.LONG[1:], self.LONG, '']
+        diff = '\n'.join(rows)
+        short = pr_bot.short_diff(diff)
+        self.assertEqual(short.count(self.LONG), 1)
+        head, body = short.split('\n\n', 1)
+        table = dict(line.split(' = ', 1) for line in head.splitlines()[1:])
+        self.assertEqual('\n'.join(table.get(line, line) for line in body.split('\n')), diff)
+
+    def test_a_diff_without_repeats_is_left_as_it_is(self):
+        for diff in ('', self.LONG + '\n' + self.LONG, '+int a;\n' * 9):
+            self.assertEqual(pr_bot.short_diff(diff), diff)
+
+    def test_the_header_of_an_added_file_is_one_line_and_other_headers_stay(self):
+        def header(name, mode='new file mode 100644\nindex 0000000..13642b5\n--- /dev/null', at='@@ -0,0 +1,2 @@'):
+            return f'diff --git a/{name} b/{name}\n{mode}\n+++ b/{name}\n{at}\n'
+        changed = header('a/C.h', 'index 1..2 100644\n--- a/a/C.h', '@@ -1 +1,2 @@') + ' x\n+y\n'
+        self.assertEqual(pr_bot.short_diff(header('a/B.cpp') + '+int a;\n+int b;\n' + changed),
+                         'new file a/B.cpp\n+int a;\n+int b;\n' + changed)
+
+    def test_text_in_the_diff_cannot_pass_as_a_mark(self):
+        def key(diff):
+            return pr_bot.short_diff(diff).split('<', 1)[1].split(':', 1)[0]
+        diff = '\n'.join([self.LONG] * 3)
+        self.assertNotEqual(key(diff + f'\n+<{key(diff)}:1>'), key(diff))
+
+
 class SessionCommandTests(unittest.TestCase):
     def test_the_command_runs_one_pr_with_the_session_backend_whatever_the_config_says(self):
         config = mock.Mock(login='maintainer', root=Path('checkout'))
@@ -161,6 +192,18 @@ class SessionCommandTests(unittest.TestCase):
         self.assertEqual(argv[0][1:], [str(ROOT / 'tools/pr_bot.py'), 'pr', '12', '--root', 'checkout'])
         self.assertEqual({k: kw['env'][k] for k in ('SR_REVIEW_BACKEND', 'SR_BOT_LOGIN', 'KEPT')},
                          {'SR_REVIEW_BACKEND': 'session', 'SR_BOT_LOGIN': 'maintainer', 'KEPT': '1'})
+
+    def test_without_a_number_the_command_only_lists_the_waiting_reviews(self):
+        config = mock.Mock(login='maintainer', root=Path('checkout'))
+        config.env.return_value = {}
+        run = mock.Mock(return_value=subprocess.CompletedProcess([], 0))
+        with mock.patch.object(service, 'pin_identity', side_effect=lambda login, env, run: env):
+            service.run_session(config, None, run)
+        self.assertEqual(run.call_args[0][0][1:], [str(ROOT / 'tools/pr_bot.py'), 'waiting', '--root', 'checkout'])
+        with mock.patch.object(pr_bot.Bot, 'authenticate'), mock.patch.object(pr_bot.Bot, 'waiting_reviews') as listed:
+            with tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(pr_bot.main(['waiting', '--work', tmp]), 0)
+        listed.assert_called_once_with()
 
     def test_fix_and_land_reach_the_bot_and_exclude_each_other(self):
         for flags in ([], ['--fix'], ['--land']):
@@ -184,7 +227,7 @@ class SessionCommandTests(unittest.TestCase):
                 self.assertEqual(run.call_args[1]['env'].get('SR_REVIEW_MODEL'), kept)
 
     def test_the_number_belongs_to_the_session_command_only(self):
-        for argv in (['session'], ['check', '12']):
+        for argv in (['session', '--fix'], ['session', '--land'], ['check', '12']):
             with self.subTest(argv=argv), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 service.main(argv)
 

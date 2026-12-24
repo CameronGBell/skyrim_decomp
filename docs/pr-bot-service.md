@@ -214,7 +214,7 @@ have drafted or reviewed the PR before:
 
 The session that runs the command never writes or edits an answer. An answer counts only for the PR head and the exact
 prompt it is named after, must name the expected model and give a verdict for every function; otherwise the run says why and goes on
-waiting. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
+waiting. An answer without a "leak" value of "yes" or "no" is refused too. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
 answers are kept. It refuses to start while the service or another session uses the scratch tree. `session` is not a
 backend for the polling bot.
 
@@ -224,11 +224,22 @@ the files that may be edited and a folder at the PR's head. Then run the same co
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
   compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
   everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
-  names the operator as co-author.
+  names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
+  them. The leak scan reads the commit before it is pushed.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
 A PR gets one fix. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
+
+### Reviews left by a polling bot while Codex is out
+
+When Codex is paused (credits, limits, login) or runs out of time, the bot keeps the review prompt in
+`.local/pr-bot/session`, logs that the PR is waiting for a reviewer and goes on with other PRs. Nothing else is
+started. `python3 tools/pr_bot_service.py --config FILE session`, without a number, may run beside the bot: it lists the
+prompts still wanted, each with its answer file, model and a folder at the PR's head, and removes those of PRs that
+moved on. Have each answered by a fresh reviewer subagent, with the brief above. The bot uses a valid answer on its next
+pass, under the same checks as in a session run; without one it asks Codex again when the pause is over.
+`status` shows how many prompts have no answer.
 
 ### Your own PRs
 
