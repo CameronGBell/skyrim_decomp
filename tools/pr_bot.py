@@ -2392,7 +2392,8 @@ def leak_place_lines(decision):
 
 ORIGIN_CATEGORIES = {
     'unpermitted-source': 'the body resembles a source that is not an admitted sibling',
-    'unlabelled': 'the body resembles an admitted sibling but the unit header has no `Sibling source:` line for that file',
+    'unlabelled': 'the body resembles an admitted sibling but the unit header does not declare that file '
+                  '(docs/drafter-card.md, "Declare adapted bodies")',
     'invalid-label': 'the unit header cites the sibling with a malformed, unpinned or wrong-permission label',
     'excluded-source': 'the cited fo4-private path is outside the admitted game-code folders',
     'unconfirmed': 'the review reported origin similarity that the origin check could not confirm',
@@ -2404,12 +2405,14 @@ def origin_findings(hits, headers, unverified=False):
 
     A hit is informational only when its source is an admitted sibling, the unit header names that
     sibling path in a valid `Sibling source:` line, and (for fo4-private) the path is a game-code folder.
+    For library code outside a sibling's CC0 licence the lint refuses that line, so what counts there is the
+    declaration that check_origin accepted (`library_copy_declared`).
     Trivial bodies and fork duplicates carry no provenance claim, so a reviewer claim that rests only on
     them is explained, not unconfirmed. Anything else, or a check that could not run, stays blocking so a reviewer's origin claim is never waved through unverified.
     """
     import check_origin
     from fo4_private import allowed_path
-    from lint_reconstruction import SIBLING_HEADER, sibling_header_problems
+    from lint_reconstruction import SIBLING_HEADER, outside_cc0, sibling_header_problems
     problems, permitted, ignored = [], [], 0
     for hit in hits:
         if hit['trivial'] or hit.get('fork_of'):
@@ -2428,8 +2431,8 @@ def origin_findings(hits, headers, unverified=False):
             problems.append((file, 'excluded-source'))
         elif not hit.get('declared'):
             problems.append((file, 'unlabelled'))
-        elif sibling_header_problems(file, header) or not any(
-                m.group(1) == repo and m.group(3) == hit['path'] for m in SIBLING_HEADER.finditer(header)):
+        elif sibling_header_problems(file, header) or not (outside_cc0(repo, hit['path']) or any(
+                m.group(1) == repo and m.group(3) == hit['path'] for m in SIBLING_HEADER.finditer(header))):
             problems.append((file, 'invalid-label'))
         else:
             permitted.append(file)

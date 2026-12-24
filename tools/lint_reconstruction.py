@@ -740,7 +740,8 @@ def sibling_header_problems(name, header, strict_pins=False):
                 problems.append(f'{name}: fo4-private citation is outside the allowed game-code folders')
         if outside_cc0(m.group(1), m.group(3)):
             problems.append(f'{name}: {m.group(3)} is third-party library code that {m.group(1)} does not license as '
-                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes)')
+                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes) and name a '
+                            'resemblance to this copy as docs/drafter-card.md, "Declare adapted bodies", says')
         problems += sibling_problems(name, m.group(1), m.group(2), strict_pins=strict_pins)
     return problems
 
