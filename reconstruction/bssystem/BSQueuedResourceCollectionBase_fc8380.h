@@ -6,7 +6,7 @@
 // Functionfc7ef0: GUESS(low); the method of BSQueuedResourceCollectionBase_fc7ef0.h
 // a_priority, a_parent, unk0C: GUESS(low)
 // QueuedFile comes from the included header, labelled there.
-// Partial view: the array of queued resources, from 0x58 on, isn't built by this constructor and isn't declared.
+// The queue at 0x58 belongs to the class template in bsshader/QueuedHandles_fd6790.h, which derives from this class.
 #pragma once
 
 #include <cstddef>
@@ -48,4 +48,4 @@ public:
     bool unk55;                  // 55
 };
 static_assert(offsetof(BSQueuedResourceCollectionBase, pendingCount) == 0x50, "pendingCount offset");
-static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "the declared part ends where the array starts");
+static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase size");

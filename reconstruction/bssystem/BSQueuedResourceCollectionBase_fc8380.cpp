@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "BSQueuedResourceCollectionBase_fc8380.h"
 
-// Starts with nothing pending and sets the flag at 0x55.
+// Starts with nothing pending, clears the notify flag, sets the flag at 0x55 and then calls the method at 0xfc7ef0.
 BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase(std::uint8_t a_priority, void* a_parent) :
     QueuedFile(a_priority, a_parent),
     pendingCount(0),
