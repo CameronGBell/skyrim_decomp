@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included hkBool header keeps its own labels).
 // Code origin: original reconstruction from the pinned image listing.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_a_o2.cpp:269 resembles hkAlgorithm::quickSortRecursive (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_a_o2.cpp:269 resembles hkAlgorithm::quickSortRecursive (opened only after this unit had matched; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // hkAlgorithm, quickSortRecursive, T, Less, a_items, a_first, a_last, a_less, low, high, pivot, held: GUESS(low)
 // Itemab96a0, Itemab9860, Itemabc770, Itemb61fa0, Itemba4450, Item10d9990, Item10d9b50: GUESS(low) STANDIN; the sorted types are unknown, only pointers to them are used
@@ -28,7 +28,7 @@ namespace hkAlgorithm
         for (;;) {
             int high = a_last;
             int low = a_first;
-            // alignas: the pivot has a 16-byte aligned stack slot and the eight bytes behind it stay unused
+            // alignas: guess: the same template also sorts items that hold vectors, which need 16-byte alignment
             alignas(16) T pivot = a_items[(low + high) >> 1];
             do {
                 while (a_less(a_items[low], pivot)) {
