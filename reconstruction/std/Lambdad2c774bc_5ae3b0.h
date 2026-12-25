@@ -26,7 +26,7 @@ constexpr std::uint32_t kFailureFlags = 0xFFFFFFF8;
 // The result value of a request that succeeded.
 constexpr int kSuccess5ae3b0 = 0;
 
-// Sends a copy of the second captured string, as a list of one pointer, with a flag word that depends on the result.
+// guess: sends a copy of the second captured string, as a list of one pointer, with a flag word that depends on the result.
 // The string and the list are destroyed on return.
 // noexcept: the target's exception data has a terminate state over the calls.
 inline void SendText(const Capture584b00& a_capture, BSPlatform::BNetResult a_result) noexcept

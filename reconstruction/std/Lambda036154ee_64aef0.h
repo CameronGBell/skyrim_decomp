@@ -32,7 +32,8 @@ inline void ReceiveContent(const Lambda036154ee& a_lambda, BSPlatform::BNetResul
     }
 }
 
-// The boundary around the function that does the work.
+// The noexcept boundary of docs/code-rules.md, R38, around a function that may throw. guess: the source had it as a noexcept lambda
+// that calls an ordinary function; with the body written in the lambda itself, the function does not match.
 // noexcept: the target's exception data has a terminate state over the calls.
 inline void Lambda036154ee::operator()(BSPlatform::BNetResult a_result, std::uint64_t, BSPlatform::BSUserContent const& a_content) const noexcept
 {
