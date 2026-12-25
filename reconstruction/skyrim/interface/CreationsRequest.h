@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Iterator, Valid, Next, Get, step, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
+// Iterator, Index, a_array, array, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, MemoryManager, Instance, Allocate: from BSTArray_3aa130.h and MemoryManager.h, labelled there
 // CreationsRequest, kDefaultCount, kMostCount, At, a_index, all, FindByName, Create, a_unk, OnNamesFound, a_details, a_result, AskForAll, AskForMore, count, isComplete, limit, present, contents, missing, AskForContent, id, name, event, unk38: GUESS(low)
 #pragma once
@@ -35,22 +35,30 @@ public:
 
     static CreationsRequest* At(std::uint32_t a_index) { return static_cast<CreationsRequest**>(all.QBuffer())[a_index]; }
 
-    // Walks the list of all requests in steps of a given length.
-    struct Iterator
+    // Walks an array of requests. The caller compares Index with the size of the array.
+    class Iterator
     {
-        bool              Valid() const { return index < all.iSize; }
-        void              Next() { index += step; }
-        CreationsRequest* Get() const { return At(index); }
+    public:
+        explicit Iterator(BSTArray<CreationsRequest*, BSTArrayHeapAllocator>& a_array) : array(&a_array), index(0) {}
 
-        std::uint32_t index;  // 00
-        std::uint32_t step;   // 04
+        std::uint32_t     Index() const { return index; }
+        CreationsRequest* operator*() const { return static_cast<CreationsRequest**>(array->QBuffer())[index]; }
+        Iterator&         operator++()
+        {
+            ++index;
+            return *this;
+        }
+
+    private:
+        BSTArray<CreationsRequest*, BSTArrayHeapAllocator>* array;  // 00
+        std::uint32_t                                       index;  // 08
     };
 
     // Gives the first request with the number, or null.
     static CreationsRequest* FindById(std::int32_t a_id)
     {
-        for (Iterator it = { 0, 1 }; it.Valid(); it.Next()) {
-            CreationsRequest* request = it.Get();
+        for (Iterator it(all); it.Index() < all.iSize; ++it) {
+            CreationsRequest* request = *it;
             if (request->id == a_id) {
                 return request;
             }

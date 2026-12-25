@@ -58,8 +58,8 @@ bool CreationsRequest::HasName(const char* a_name) const
 // Gives the first request with the name, or null.
 CreationsRequest* CreationsRequest::FindByName(const char* a_name)
 {
-    for (std::uint32_t i = 0; i < all.iSize; ++i) {
-        CreationsRequest* request = At(i);
+    for (Iterator it(all); it.Index() < all.iSize; ++it) {
+        CreationsRequest* request = *it;
         if (request->HasName(a_name)) {
             return request;
         }
@@ -67,7 +67,7 @@ CreationsRequest* CreationsRequest::FindByName(const char* a_name)
     return nullptr;
 }
 
-// Restarts the request with the number 6 and gives it the content that the second detail carries.
+// Restarts the request with the number 6 and gives it the content of the second detail, if that has any.
 void CreationsRequest::OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
     std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result)
 {
@@ -78,7 +78,8 @@ void CreationsRequest::OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYP
     }
 }
 
-// Does the same for the request with the number 0. Also hands a number of every piece of content to Function15e3c30.
+// Does the same for the request with the number 0. After that it hands a number of every piece of content that the request
+// has by then to Function15e3c30, also when nothing new came. It goes through a copy of the request's list.
 void CreationsRequest::OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
     std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result)
 {
