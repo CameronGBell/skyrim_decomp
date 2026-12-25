@@ -53,14 +53,20 @@ struct CombatSpot_814900
 };
 static_assert(offsetof(CombatSpot_814900, unk10) == 0x10, "CombatSpot_814900::unk10 offset");
 
+// Two points that are saved and loaded together.
+struct PointPair_814900
+{
+    NiPoint3 unk00;  // 00
+    NiPoint3 unk0C;  // 0C
+};
+
 // The cover that a location stands for; the constructor copies it whole.
 struct CombatCover_814900
 {
     std::uint8_t      unk00[4]; // 00
     CombatSpot_814900 spot;     // 08
     std::uint32_t     unk20;    // 20, the reservation is looked up by it
-    NiPoint3          unk24;    // 24
-    NiPoint3          unk30;    // 30
+    PointPair_814900  unk24;    // 24
     NiPoint3          unk3C;    // 3C
     NiPoint3          unk48;    // 48
     float             unk54;    // 54

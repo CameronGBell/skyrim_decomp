@@ -25,8 +25,7 @@ void Function8134c0(CombatCover_814900* a_cover, BGSLoadGameBuffer* a_buffer)
     reader.Read(a_cover->spot.place.unk08);
     reader.Read(a_cover->spot.unk10);
     a_buffer->LoadDataEndian(&a_cover->unk20, sizeof(a_cover->unk20), sizeof(std::uint32_t));
-    // One call loads the two adjacent members unk24 and unk30.
-    a_buffer->LoadDataEndian(&a_cover->unk24, sizeof(a_cover->unk24) + sizeof(a_cover->unk30), sizeof(float));
+    a_buffer->LoadDataEndian(&a_cover->unk24, sizeof(a_cover->unk24), sizeof(float));
     a_buffer->LoadDataEndian(&a_cover->unk3C, sizeof(a_cover->unk3C), sizeof(float));
     a_buffer->LoadDataEndian(&a_cover->unk48, sizeof(a_cover->unk48), sizeof(float));
     a_buffer->LoadDataEndian(&a_cover->unk54, sizeof(a_cover->unk54), sizeof(float));
