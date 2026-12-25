@@ -31,6 +31,6 @@ CombatCoverLocation::CombatCoverLocation(const CombatCover_814900& a_cover, cons
     unk68 = a_source.unk00;
     unk84 = a_source.unk28;
     unk90 = a_cover.unk20;
-    SetFlag(kCoverFlag2, a_cover.unk00[3] != 0);
-    SetFlag(kCoverFlag1, a_cover.unk00[3] != 0 || a_cover.unk00[0] < a_source.unk10);
+    SetFlag(kCoverFlag2, a_cover.traits.unk03 != 0);
+    SetFlag(kCoverFlag1, a_cover.traits.unk03 != 0 || a_cover.traits.unk00 < a_source.unk10);
 }

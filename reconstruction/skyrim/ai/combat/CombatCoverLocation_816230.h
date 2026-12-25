@@ -5,7 +5,7 @@
 // CombatCoverLocation::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatCoverReservation, CombatCoverReservation::UnreserveCover: SYMBOLS(tesv-2013-map) GUESS(medium); the map has the name and signature, the match to this callee is inferred
 // CombatManager, CombatManager::unk30: declared and labelled in the included merged CombatManager_852b90.h
-// CombatPlace_814900, CombatSpot_814900, CombatCover_814900, place, spot, cover, g_combatManager3254a78, flags, unk*: GUESS(low) STANDIN; the global is named as in the merged unit CalmEffect_5e57c0; the merged CombatTargetLocation_85d260 calls it g_combatWorld3254a78
+// CoverTraits_814900, traits, PointPair_814900, CombatPlace_814900, CombatSpot_814900, CombatCover_814900, place, spot, cover, g_combatManager3254a78, flags, unk*: GUESS(low) STANDIN; the global is named as in the merged unit CalmEffect_5e57c0; the merged CombatTargetLocation_85d260 calls it g_combatWorld3254a78
 // CombatCoverSource814900, CombatCoverSource814900::unk00, CombatCoverSource814900::unk04, CombatCoverSource814900::unk10, CombatCoverSource814900::unk11, CombatCoverSource814900::unk28, CombatCoverLocation::CombatCoverLocation, CombatCoverLocation::SetFlag: GUESS(low)
 // kCoverFlag1, kCoverFlag2, g_pointOrigin331c458, CombatPlace_814900::CombatPlace_814900, a_cover, a_source, a_value, a_mask, a_set, a_other: GUESS(low)
 #pragma once
@@ -53,6 +53,15 @@ struct CombatSpot_814900
 };
 static_assert(offsetof(CombatSpot_814900, unk10) == 0x10, "CombatSpot_814900::unk10 offset");
 
+// Four small values about a cover; the first is a number and the last a flag.
+struct CoverTraits_814900
+{
+    std::uint8_t unk00;  // 00
+    std::uint8_t unk01;  // 01
+    std::uint8_t unk02;  // 02
+    std::uint8_t unk03;  // 03
+};
+
 // Two points that are saved and loaded together.
 struct PointPair_814900
 {
@@ -63,7 +72,7 @@ struct PointPair_814900
 // The cover that a location stands for; the constructor copies it whole.
 struct CombatCover_814900
 {
-    std::uint8_t      unk00[4]; // 00
+    CoverTraits_814900 traits;  // 00
     CombatSpot_814900 spot;     // 08
     std::uint32_t     unk20;    // 20, the reservation is looked up by it
     PointPair_814900  unk24;    // 24
