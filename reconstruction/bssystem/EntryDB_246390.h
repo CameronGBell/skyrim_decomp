@@ -14,7 +14,7 @@
 // cache, rootLocation: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // detail::BSTScatterTableSentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, freeCount, freeIndex, sentinel, entries, table, tableSize, tombstoneCount, active, hits, misses, ctrl, kFirstSize: GUESS(low)
-// BaseEntry, baseQueues, unkEnd, kArgWords, kPoolItems, kLoadQueues, DropFromOneQueue, SetReleased, a_queues, a_table, a_item, pArgs, lState, lSeen, lOld, lReleased, kUseCountMask, kStateReleased: GUESS(low) STANDIN
+// BaseEntry, baseQueues, unkEnd, LoadArgs, LoadArgsWithPointer, LoadArgsWithPointers, ArgMembers, unk10, unk18, kPoolItems, kLoadQueues, DropFromOneQueue, SetReleased, a_queues, a_table, a_item, pArgs, lState, lSeen, lOld, lReleased, kUseCountMask, kStateReleased: GUESS(low) STANDIN
 // items, freeItems, map, pool, unk00, unk08, unk20, unk30, unk34, i, a_size: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_2_o2.cpp:920 resembles EntryDBBase::EntryDBBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -156,6 +156,27 @@ namespace BSResource
         long          ctrl;            // 1C
     };
 
+    // The arguments of a load; what the members mean is unknown.
+    struct LoadArgs
+    {
+        std::uint64_t unk00;  // 00
+        std::uint64_t unk08;  // 08
+    };
+
+    // Arguments with one more pointer.
+    struct LoadArgsWithPointer : public LoadArgs
+    {
+        void* unk10;  // 10
+    };
+
+    // Arguments with three more pointers.
+    struct LoadArgsWithPointers : public LoadArgs
+    {
+        void* unk10;  // 10
+        void* unk18;  // 18
+        void* unk20;  // 20
+    };
+
     // A fixed set of items and a list of pointers to them.
     template <class T, std::uint32_t Count>
     class ItemPool
@@ -172,7 +193,8 @@ namespace BSResource
 
         // Gives an item back; a null pointer is ignored. Callees: 0x42c8e0, 0x507c50, 0x50e210, 0x513730, 0xbc7860,
         // 0x20b8d0, 0x245d60 and 0x1176010.
-        // noexcept: these merged bodies only release one member, exchange atomics and sleep; nothing in them throws.
+        // noexcept: giving an item back cannot fail, because the list has a slot for every item. The exception data of the
+        // compared destructors has no entry for this call.
         void Free(T* a_item) noexcept;  // declared only
 
         T             items[Count];      // 00
@@ -319,13 +341,11 @@ namespace BSResource
     template <class Traits, class DB>
     struct EntryDBTraits
     {
-        // What a load needs besides the file; what the words mean is unknown.
-        struct CArgs
+        // What a load needs besides the file. Each database has its own members.
+        struct CArgs : public Traits::ArgMembers
         {
-            CArgs();   // declared only
-            ~CArgs();  // declared only
-
-            std::uint64_t unk00[Traits::kArgWords];  // 00
+            CArgs();   // callee at 0x50d060 for BGSBttDB, declared only
+            ~CArgs();  // callee at 0x50d8f0 for BGSBttDB, declared only
         };
 
         using EntryType = Entry<typename Traits::Resource, CArgs>;
@@ -378,7 +398,7 @@ namespace BSResource
         // Empties every queue and destroys the members.
         ~EntryDBBase();  // defined in EntryDBBase_2451b0.cpp
 
-        // Empties a ring's next queue in turn. The arguments of each entry go back to the pool.
+        // Empties a ring's next queue. The arguments of each entry go back to the pool, and the entry is marked as released.
         template <std::uint32_t Count>
         void DropFromOneQueue(EntryQueueRing<EntryType, Count>& a_queues)
         {
@@ -434,7 +454,7 @@ namespace LipSynchAnimDB
     {
         using Resource = LipSynchAnim*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 2;
+        using ArgMembers = BSResource::LoadArgs;
         static constexpr std::uint32_t kPoolItems = 0x40;
     };
 }
@@ -457,7 +477,7 @@ namespace BSFaceGenDB
         {
             using Resource = BSTSmartPointer<TriData, BSTSmartPointerIntrusiveRefCount>;
             static constexpr std::uint32_t kReleaseQueues = 2;
-            static constexpr std::uint32_t kArgWords = 2;
+            using ArgMembers = BSResource::LoadArgs;
             static constexpr std::uint32_t kPoolItems = 0x200;
         };
     }
@@ -470,7 +490,7 @@ namespace BGSBtoDB
     {
         using Resource = BGSDistantObjectBlock*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 5;
+        using ArgMembers = BSResource::LoadArgsWithPointers;
         static constexpr std::uint32_t kPoolItems = 0x200;
     };
 }
@@ -482,7 +502,7 @@ namespace BGSBttDB
     {
         using Resource = BGSDistantTreeBlock*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 3;
+        using ArgMembers = BSResource::LoadArgsWithPointer;
         static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
@@ -494,7 +514,7 @@ namespace BGSBtrDB
     {
         using Resource = BGSTerrainChunk*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 5;
+        using ArgMembers = BSResource::LoadArgsWithPointers;
         static constexpr std::uint32_t kPoolItems = 0x200;
     };
 }
@@ -515,7 +535,7 @@ namespace BShkbHkxDB
     {
         using Resource = DBData*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 3;
+        using ArgMembers = BSResource::LoadArgsWithPointer;
         static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
@@ -527,7 +547,7 @@ namespace BSModelDB
     {
         using Resource = NiPointer<NiNode>;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 3;
+        using ArgMembers = BSResource::LoadArgsWithPointer;
         static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
@@ -548,7 +568,7 @@ namespace ScaleformFile
     {
         using Resource = FileData*;
         static constexpr std::uint32_t kReleaseQueues = 2;
-        static constexpr std::uint32_t kArgWords = 2;
+        using ArgMembers = BSResource::LoadArgs;
         static constexpr std::uint32_t kPoolItems = 0x40;
     };
 }
