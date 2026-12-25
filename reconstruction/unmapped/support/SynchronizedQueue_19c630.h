@@ -4,7 +4,7 @@
 // SynchronizedQueue, InterfacedClass: EXE_RTTI; the merged header SynchronizedQueue_19e980.h declares them for another function and has no constructor for the interface
 // ThreadSpecificInterfaceManager, ThreadSpecificInterface, LockFreeQueueInterface, LockFreeQueueNode, AllocateInterface, IncrementCount, DecrementCount, GetCount: SYMBOLS(tesv-2013-map); the map calls the queue LockFreeQueue
 // LockFreeQueueInterface::LockFreeQueueInterface, LockFreeQueueInterface::operator new, LockFreeQueueInterface::operator delete, a_queue, a_headHazard, a_nextHazard, a_size, a_ptr, a_index, context, kInterfaceMemoryContext: GUESS(low)
-// threadID, threadInterface, maxThreads, tlsIndex, interfaces, usedInterfaces, kHazardsPerThread, next, value, nextDelete, queue, headHazard, nextHazard, deletedCount, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38: GUESS(low)
+// threadID, threadInterface, maxThreads, tlsIndex, interfaces, usedInterfaces, kHazardsPerThread, queue, headHazard, nextHazard, deletedCount, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38: GUESS(low)
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -37,27 +37,14 @@ public:
     std::uint32_t usedInterfaces;         // 10
 };
 
-// A queue that threads share without a lock. Each thread announces the nodes it is reading in the hazard list, and a
-// removed node is freed only when no thread announces it.
+// A queue of T. Every thread has an interface object of its own, with two places in the hazard list.
 template <class T>
 class SynchronizedQueue : public InterfacedClass
 {
 public:
     static constexpr std::uint32_t kHazardsPerThread = 2;
 
-    class LockFreeQueueNode
-    {
-    public:
-        ~LockFreeQueueNode() { value.~T(); }
-
-        LockFreeQueueNode* next;  // 00
-        // A removed node has given up its value, and the link of the delete list takes the place of the value.
-        union
-        {
-            T value;                        // 08
-            LockFreeQueueNode* nextDelete;  // 08
-        };
-    };
+    class LockFreeQueueNode;  // only its address is used here
 
     // One thread's access to the queue.
     class LockFreeQueueInterface
@@ -88,9 +75,7 @@ public:
     LockFreeQueueNode* head;        // 08
     LockFreeQueueNode* tail;        // 10
     std::uint32_t deleteBatchSize;  // 18
-    // That this pointer itself is volatile is inferred: AllocateInterface (0x19c630) reads it anew for each of the two
-    // entries it hands out.
-    // volatile: threads share the queue without a lock; 0x19cf80 takes a node off with an interlocked compare-exchange
+    // volatile: as the merged views of the queue in SynchronizedQueue_19e980.h and SynchronizedQueue_19a310.h declare it; other threads use the queue at the same time
     LockFreeQueueNode** volatile hazardPointers;                               // 20
     ThreadSpecificInterfaceManager<LockFreeQueueInterface>* interfaceManager;  // 28
     std::uint32_t count;                                                       // 30
