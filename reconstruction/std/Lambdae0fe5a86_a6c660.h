@@ -1,5 +1,4 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; through BSStringT_10d660.h, sibling game-code names; the public Fallout 4 sibling, named by the origin check only).
-// Template from the compiler's standard headers; the source is our own instantiation.
 // Code origin: explicit instantiation of std::_Func_impl_no_alloc, in the form of merged std/Lambda22f0981d_5ae5a0
 // SPDX-License-Identifier: CC0-1.0
 // std::_Func_impl_no_alloc, _Copy: the toolchain's own <functional>
@@ -12,6 +11,7 @@
 // Wrappera6c660: GUESS(low); a short name for the instantiation
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 // Builds the standard library without exception handling. The image does not free the new wrapper when copying the
