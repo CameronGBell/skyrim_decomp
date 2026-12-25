@@ -82,6 +82,31 @@ public:
         }
     }
 
+    // Goes through the names from the first to the last.
+    struct Reader
+    {
+        explicit Reader(const FieldNameList& a_list) :
+            list(&a_list),
+            field(a_list.items)
+        {
+        }
+
+        // Tells whether there is a name here.
+        bool IsValid() const
+        {
+            if (field < list->items + list->count) {
+                return true;
+            }
+            return false;
+        }
+
+        // Goes on to the next name.
+        void Next() { ++field; }
+
+        const FieldNameList* list;   // 00
+        const FieldName*     field;  // 08
+    };
+
     std::size_t count;  // 000
 
     // Only the first `count` names exist.

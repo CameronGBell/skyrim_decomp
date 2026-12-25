@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Reply1353b50, Reply1356040, Reply1357580, Reply13598f0, Reply135b200, Reply1362720, Reply1363320, Reply13642a0, Reply1367130, Reply1368430, Reply1368ec0, Reply1369d00, Reply137f7f0, Reply139d050, Reply139f230, Reply13cd7c0, Reply14241f0, Reply143d090: GUESS(low) STANDIN; what each request asks for is not known
 // WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk0C, unk10, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
+// a_host, a_port, a_path, a_unk28, a_hasHiddenFields, a_unk38: GUESS(low); the constructor only passes them on
 // a_method, a_settings, a_priority, a_callback, a_isSecure, a_canRetry: GUESS(low); the constructor only passes them on
 #pragma once
 
@@ -16,6 +17,8 @@ class WebRequestBase
 public:
     // callee at 0x13d39a0
     WebRequestBase(std::uint32_t a_method, void* a_settings, std::uint32_t a_priority, bool a_isSecure, bool a_canRetry);
+    // callee at 0x13d3800; for a request whose address the caller describes
+    WebRequestBase(const char* a_host, std::uint16_t a_port, const wchar_t* a_path, std::uint32_t a_method, bool a_unk28, bool a_hasHiddenFields, bool a_unk38);
     virtual ~WebRequestBase();  // callee at 0x13283c0
 
     void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
@@ -59,6 +62,15 @@ class WebRequest : public WebRequestBase
 public:
     WebRequest(std::uint32_t a_method, void* a_settings, std::uint32_t a_priority, RequestCallback<Reply>&& a_callback, bool a_isSecure,
         bool a_canRetry);
+    // For a request whose address the caller describes.
+    WebRequest(const char* a_host, std::uint16_t a_port, const wchar_t* a_path, std::uint32_t a_method, bool a_unk28, bool a_hasHiddenFields, bool a_unk38,
+        RequestCallback<Reply>&& a_callback) :
+        WebRequestBase(a_host, a_port, a_path, a_method, a_unk28, a_hasHiddenFields, a_unk38),
+        callback(static_cast<RequestCallback<Reply>&&>(a_callback)),
+        unk23038(nullptr)
+    {
+        SetHeader(g_acceptHeader, g_acceptedType);
+    }
     ~WebRequest() override;
 
     void Prepare();
