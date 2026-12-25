@@ -3,13 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkConstraintChain_10ecdf0: STANDIN EXE_RTTI; the merged bhkConstraintChain has no base class
 // bhkConstraintChain_10ecdf0::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
-// ConstraintChainInstance_10ecdf0, instance, chainedEntities, unk08, unk00, a_object: GUESS(low) STANDIN; the Havok object of the chain
+// ConstraintChainInstance_10ecdf0, GetInstance, chainedEntities, unk00, a_object: GUESS(low) STANDIN; the Havok object of the chain
 #pragma once
 
 #include "bshavok/bhkConstraint_10917a0.h"
 #include "bshavok/hkArray.h"
-
-class hkpEntity;
 
 struct ConstraintChainInstance_10ecdf0
 {
@@ -23,7 +21,9 @@ class bhkConstraintChain_10ecdf0 : public bhkConstraint
 public:
     bool IsEqual(NiObject* a_object) override;  // 1C, compared: 0x10ecdf0
 
-    std::uint64_t                    unk08;     // 08
-    ConstraintChainInstance_10ecdf0* instance;  // 10
+    // Gives the Havok object of the chain, which the base keeps as a plain constraint.
+    const ConstraintChainInstance_10ecdf0* GetInstance() const
+    {
+        return reinterpret_cast<const ConstraintChainInstance_10ecdf0*>(constraint);
+    }
 };
-static_assert(offsetof(bhkConstraintChain_10ecdf0, instance) == 0x10, "bhkConstraintChain_10ecdf0::instance offset");
