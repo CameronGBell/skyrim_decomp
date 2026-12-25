@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39139a09f86be35e80300a1a77edc96263d5f877c7a9968109d114e6267bfe30.json",
+  "versions": [
+    {
+      "sha256": "39139a09f86be35e80300a1a77edc96263d5f877c7a9968109d114e6267bfe30",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DisableAllActors@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?g_219e570@@3PEAVProcessLists@@EA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function345830@@YAXPEAVTESObjectREFR@@_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

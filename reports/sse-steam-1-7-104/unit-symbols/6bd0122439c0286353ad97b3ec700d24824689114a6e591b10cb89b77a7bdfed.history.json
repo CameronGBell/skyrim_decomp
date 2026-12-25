@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6bd0122439c0286353ad97b3ec700d24824689114a6e591b10cb89b77a7bdfed.json",
+  "versions": [
+    {
+      "sha256": "6bd0122439c0286353ad97b3ec700d24824689114a6e591b10cb89b77a7bdfed",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Setpda@$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@?$shared_ptr@$$CBU_SECURITY_FUNCTION_TABLE_A@@@std@@AEAAX$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$_Ref_count_resource_alloc@$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@std@@6B@",
+        "?deallocate@?$_Normal_allocator_traits@V?$StdAllocator12dba20@V?$_Ref_count_resource_alloc@$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@std@@@@@std@@SAXAEAV?$StdAllocator12dba20@V?$_Ref_count_resource_alloc@$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@std@@@@PEAV?$_Ref_count_resource_alloc@$$TU?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@V?$StdAllocator12dba20@U_SECURITY_FUNCTION_TABLE_A@@@@@2@_K@Z",
+        "_CxxThrowException",
+        "??R?$MemoryDeleter@$$CBU_SECURITY_FUNCTION_TABLE_A@@@impl@bnet@@QEBAXPEBU_SECURITY_FUNCTION_TABLE_A@@@Z"
+      ]
+    }
+  ]
+}

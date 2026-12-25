@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9a7acd8d5c91d4b8aa83a2b26db6f4859433473ee2ad2e29ebbcbb6d03d35b1.json",
+  "versions": [
+    {
+      "sha256": "b9a7acd8d5c91d4b8aa83a2b26db6f4859433473ee2ad2e29ebbcbb6d03d35b1",
+      "base": null,
+      "added": [
+        "?DoTryPush@?$BSTCommonStaticMessageQueue@USuspendedStack@Internal@BSScript@@$0IA@@@UEAA_NAEBUSuspendedStack@Internal@BSScript@@@Z"
+      ]
+    }
+  ]
+}

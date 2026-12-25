@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/332608451083ef6b533643775db75d8d476395daff01305938b85f1708194ec8.json",
+  "versions": [
+    {
+      "sha256": "332608451083ef6b533643775db75d8d476395daff01305938b85f1708194ec8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_G?$Callback@V?$UniquePtr@V?$FixedVector@VDocumentResult@Legal@bnet@@$04$00$00V?$StdAllocator@VDocumentResult@Legal@bnet@@@impl@3@@impl@bnet@@@bnet@@VAcceptDocumentsStatus@Legal@2@@bnet@@UEAAPEAXI@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$allocate_shared@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@$$V@std@@YA?AV?$shared_ptr@UObject1307a70@@@0@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z": {
+      "rva": 19954288,
+      "size": 218
+    },
+    "?gAlloc_1307a70@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??$construct@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@SAXPEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z": {
+      "rva": 19952848,
+      "size": null
+    },
+    "?deallocate@?$_Normal_allocator_traits@U?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@@std@@SAXAEAU?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@2@_K@Z": {
+      "rva": 19961024,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$allocate_shared@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@$$V@std@@YA?AV?$shared_ptr@UObject1307a70@@@0@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z",
+        "rva": "0x1307a70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAlloc_1307a70@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$construct@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@SAXPEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z",
+        "rva": "0x13074d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$_Normal_allocator_traits@U?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@@std@@SAXAEAU?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@2@_K@Z",
+        "rva": "0x13094c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

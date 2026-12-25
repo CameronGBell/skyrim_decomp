@@ -260,8 +260,10 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
 def service_definition(platform, name, argv, identity=''):
     """The platform service definition. Arguments are kept out of a shell."""
     if platform == 'darwin':
+        # launchd throttles the CPU and disk use of a job that names no type, and its children inherit that: on a busy
+        # machine the compiles then get almost no time at all.
         return plistlib.dumps(dict(Label=name, ProgramArguments=argv, RunAtLoad=True,
-                                   KeepAlive=True, ThrottleInterval=DELAY))
+                                   KeepAlive=True, ThrottleInterval=DELAY, ProcessType='Interactive'))
     if platform.startswith('linux'):
         args = ' '.join(json.dumps(arg, ensure_ascii=False).replace('%', '%%').replace('$', '$$') for arg in argv)
         return (

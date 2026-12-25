@@ -71,7 +71,7 @@ class Config(unittest.TestCase):
             made = host(**{'host_id': 'local-wine', 'machine': 'operator-workstation', **over})
             with mock.patch.object(runners.local_load.os, 'cpu_count', return_value=cores):
                 return runners.validate(config(hosts={'mac': made, 'winpc': ssh_host()}), root='/repo')['hosts']['mac']['max_parallel']
-        self.assertEqual([limit(), limit(2), limit(64), limit(host_id='local-native')], [6, 2, 8, 6])
+        self.assertEqual([limit(), limit(2), limit(64), limit(host_id='local-native')], [6, 2, 16, 6])
         for kept in (dict(max_parallel_fixed=True), dict(machine='other'), dict(host_id='mac-wine')):
             self.assertEqual(limit(**kept), 2)
         self.assertEqual([limit(max_parallel=n) for n in (1, 3, 5)], [1, 3, 5])  # any other number was chosen

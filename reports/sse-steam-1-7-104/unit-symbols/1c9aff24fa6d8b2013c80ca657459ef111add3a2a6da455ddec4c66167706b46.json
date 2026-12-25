@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessFlaggedNodes_2e6250@@YA_NPEAVNiNode@@@Z": {
+      "rva": 3039824,
+      "size": 164
+    },
+    "?ReadStaticcca610@StaticDataReaders@@SA_KXZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?Functioncccaf0@@YAX_KPEAVNiNode@@MH@Z": {
+      "rva": 13421296,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessFlaggedNodes_2e6250@@YA_NPEAVNiNode@@@Z",
+        "rva": "0x2e6250",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadStaticcca610@StaticDataReaders@@SA_KXZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncccaf0@@YAX_KPEAVNiNode@@MH@Z",
+        "rva": "0xcccaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

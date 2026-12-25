@@ -35,7 +35,7 @@ import giveup  # noqa: E402
 import progress_io  # noqa: E402
 from claims import ClaimIntervals  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memo_scope  # noqa: E402
+from scoped_memo import memo_scope, memoized  # noqa: E402
 from check_source_digest import source_digest_cache  # noqa: E402
 import symbol_map  # noqa: E402
 from check import _json_or_none  # noqa: E402
@@ -126,18 +126,20 @@ def build_match_record(root, task_dir, ci_run, out):
     ci = ci_confirmation.pr_check_evidence(root, ci_run['run'], ci_run['report'], ci_run['row'],
                                            ci_run['map_status'], unit['first_host'])
     record = assemble_record(root, task, unit, fn, json.loads(Path(reports[fn['rva']]).read_text()), build, ci)
-    inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
-    if fn['rva'] not in inventory:
+    # The batch writes only reports. Keep its inventory read-only, including when validating a new claim.
+    inventory = memoized(('record_inventory', root, task['build_id']), lambda: {
+        f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']})
+    entry = inventory.get(fn['rva'])
+    if entry is None:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory))
-        ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
-        inventory[fn['rva']] = fresh
+        entry = claimable.resolve(root, task['build_id'], fn['rva'], inventory)
+        ci_confirmation.require(entry is not None, 'function is in neither the inventory nor the published target list')
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
     scratch = root / 'reports' / task['build_id'] / f'.pr-{fn["rva"]:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
         scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
-        validate_match(dict(inventory[fn['rva']], report=scratch.relative_to(root).as_posix()), target, root)
+        validate_match(dict(entry, report=scratch.relative_to(root).as_posix()), target, root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
     finally:
@@ -205,9 +207,17 @@ def _patch_index(root, fns):
     if not path.is_file():
         return False
     lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
-    for fn in fns:
-        key = f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |'
-        hits = [i for i, line in enumerate(lines) if key in line]
+    entries = [(fn, f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |') for fn in fns]
+    # Index the requested cells once. Keep every line number so duplicate rows still refuse the patch.
+    positions = {key: set() for _, key in entries}
+    for i, line in enumerate(lines):
+        start = 0
+        while cell := build_index.ROW_KEY.search(line, start):
+            if cell[0] in positions:
+                positions[cell[0]].add(i)
+            start = cell.end() - 1  # adjacent cells share the separator
+    for fn, key in entries:
+        hits = [i for i in positions[key] if key in lines[i]]
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))

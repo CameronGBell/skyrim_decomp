@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a9cfadd04adb848548952134c483571d25e62aa4031d1489d96286cdd3558588.json",
+  "versions": [
+    {
+      "sha256": "a9cfadd04adb848548952134c483571d25e62aa4031d1489d96286cdd3558588",
+      "base": null,
+      "added": [
+        "?Function7eec00@Hazard_7eec00@@QEAAXXZ",
+        "?Stop@SoundHandle7eec00@@QEAA_NXZ",
+        "?GetSingleton@FixedStrings7eec00@@SAPEAV1@XZ",
+        "?g_hazardEndTime20ab9d8@@3MA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44f765b7b82c2e9d0d2aa7eaeff53559e24d0268cf970f800ebbb4eabd8be41e.json",
+  "versions": [
+    {
+      "sha256": "44f765b7b82c2e9d0d2aa7eaeff53559e24d0268cf970f800ebbb4eabd8be41e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSModsManager_129b5b0@@QEAA@PEAVBSBethesdaPlatform_129b5b0@@@Z",
+        "??0BSTArrayAllocator@@QEAA@XZ",
+        "??0BSTArraySize@@QEAA@XZ",
+        "??1BSTArrayAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

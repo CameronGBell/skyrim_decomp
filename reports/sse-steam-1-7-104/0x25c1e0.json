@@ -1,0 +1,231 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "06868dbd20806ef8893155498bbaa493bade0bb09c0639449b584ffd3d95ca4e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.cpp",
+          "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.h",
+          "reconstruction/skyrim_shared/forms/ConcreteFormFactory.h",
+          "reconstruction/skyrim_shared/forms/IFormFactory.h",
+          "reconstruction/skyrim_shared/forms/TESObjectMISC_2866c0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "16894831b573e47275534014cf716c15da272dee",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "cd9c16228a5ba347d0dc7a9265ac3de2e26cc8e1",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "c55429ba18e9b1aa5d22e1d3a157d05a523e0082dfa4f9ea139441487d6edaf0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "dae55bbb7a533a079479f1851cd65c97e116706c29f3328969b6f6c128a6dae3",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51478449048,
+    "rva": "0x25c1e0",
+    "schema": 2,
+    "source_sha256": "8aa293ec1b56e593835fa90e025fd311af262864bc14bb2bc174bbffcef0241e",
+    "status": "pass",
+    "symbols": [
+      "?CreateImpl@?$ConcreteFormFactory@VBGSApparatus@@$0CB@@@UEAAPEAVTESForm@@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "c55429ba18e9b1aa5d22e1d3a157d05a523e0082dfa4f9ea139441487d6edaf0",
+      "normalized_sha256": "dae55bbb7a533a079479f1851cd65c97e116706c29f3328969b6f6c128a6dae3",
+      "rva": 2474464,
+      "size": 335
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x25c1e0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c7a1cd98867148256642e54d69c3174f393a3c261ab6775e4c377a9cda7d01cf",
+          "code_sections": 5,
+          "object_sha256": "06868dbd20806ef8893155498bbaa493bade0bb09c0639449b584ffd3d95ca4e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 88,
+          "code_bytes_exact": 247,
+          "code_bytes_total": 335,
+          "eh": {
+            "bytes": 152,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 16,
+            "ref_fields": 16,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 4
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 63,
+          "funclet_bytes_total": 79,
+          "funclet_end_evidence": {
+            "int3-padding": 3,
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23313376,
+              29
+            ],
+            [
+              23313408,
+              12
+            ],
+            [
+              23313424,
+              19
+            ],
+            [
+              23313456,
+              19
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 25,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2474464,
+          "size": 335,
+          "symbol": "?CreateImpl@?$ConcreteFormFactory@VBGSApparatus@@$0CB@@@UEAAPEAVTESForm@@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.cpp",
+          "source_revision": "8aa293ec1b56e593835fa90e025fd311af262864bc14bb2bc174bbffcef0241e"
+        },
+        "symbol_map_sha256": "9ddaff3e8db81b7268eb45f5e8200144211f04c6919b7cbf03f1afb5c88ac105",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x25c1e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.cpp",
+    "digest": "8aa293ec1b56e593835fa90e025fd311af262864bc14bb2bc174bbffcef0241e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.cpp",
+      "reconstruction/skyrim_shared/forms/BGSApparatus_25c1e0.h",
+      "reconstruction/skyrim_shared/forms/ConcreteFormFactory.h",
+      "reconstruction/skyrim_shared/forms/IFormFactory.h",
+      "reconstruction/skyrim_shared/forms/TESObjectMISC_2866c0.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/9ddaff3e8db81b7268eb45f5e8200144211f04c6919b7cbf03f1afb5c88ac105.json",
+    "sha256": "9ddaff3e8db81b7268eb45f5e8200144211f04c6919b7cbf03f1afb5c88ac105"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

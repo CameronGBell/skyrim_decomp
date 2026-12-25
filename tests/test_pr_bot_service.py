@@ -48,7 +48,7 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual(raw['hosts']['ci']['backend'], 'ci-hash')
 
     def test_a_new_host_takes_compiles_by_its_core_count(self):
-        self.assertEqual([service.local_load.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 8, 8])
+        self.assertEqual([service.local_load.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 12, 16])
         with patch.object(service.os, 'cpu_count', return_value=12):
             self.assertEqual(service.runners_template('linux')['hosts']['local']['max_parallel'], 6)
 
@@ -165,6 +165,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(mac['ProgramArguments'], args)
         self.assertTrue(mac['KeepAlive'])
         self.assertEqual(mac['ThrottleInterval'], 30)
+        self.assertEqual(mac['ProcessType'], 'Interactive', 'any other type is throttled, with every compile under it')
         linux = service.service_definition('linux', 'fake-service', args + ['%i/$TEST']).decode()
         self.assertIn('"path with a space/service.py"', linux)
         self.assertIn('"%%i/$$TEST"', linux)

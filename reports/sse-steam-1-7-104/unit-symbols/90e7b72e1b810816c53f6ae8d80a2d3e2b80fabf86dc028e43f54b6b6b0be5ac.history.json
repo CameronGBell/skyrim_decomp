@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90e7b72e1b810816c53f6ae8d80a2d3e2b80fabf86dc028e43f54b6b6b0be5ac.json",
+  "versions": [
+    {
+      "sha256": "90e7b72e1b810816c53f6ae8d80a2d3e2b80fabf86dc028e43f54b6b6b0be5ac",
+      "base": null,
+      "added": [
+        "?concat@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?join@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?pop@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?reverse@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?shift@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?toString@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?unshift@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?valueOf@GASArrayProto@@SAXAEBVGASFnCall@@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2caa4@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?NewObject_d2c5e0@GASEnvironment@@QEAAPEAVGASObject@@PEAV2@AEBVASConstString@@HH@Z",
+        "??0GASValue@@QEAA@PEAVGASObject@@@Z",
+        "?Append_d6ba50@GASArrayObject@@QEAAXPEAVGASEnvironment@@AEBVGASValue@@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASObject@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "??0StringBuffer@@QEAA@PEAVGMemoryHeap@@@Z",
+        "?Text_17fca00@@3QBDB",
+        "?Join_d6c910@GASArrayObject@@QEAAXPEAVGASEnvironment@@PEAVStringBuffer@@PEBD@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??_C@_00CNPNBAHC@@",
+        "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "??1StringBuffer@@QEAA@XZ",
+        "??4GASValue@@QEAAXAEBV0@@Z",
+        "?Resize_d6d6a0@GASArrayObject@@QEAAXH@Z",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?SetVectorSize_d6d620@@YAXPEAPEAPEAVGASValue@@_K@Z",
+        "?Text_1a2ca80@@3QBDB",
+        "?LogScriptError_d0a640@ScriptLog@@QEAAXPEBDZZ",
+        "?InsertEmpty_d6c840@GASArrayObject@@QEAAXHH@Z",
+        "?SetElement_d6d860@GASArrayObject@@QEAAXHAEBVGASValue@@@Z"
+      ]
+    }
+  ]
+}

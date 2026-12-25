@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b31b32df0e193306c4049650b0b0129bd0255e3a722e4f52f0246d94758b94f4.json",
+  "versions": [
+    {
+      "sha256": "b31b32df0e193306c4049650b0b0129bd0255e3a722e4f52f0246d94758b94f4",
+      "base": null,
+      "added": [
+        "?GetExtractedMotionDeltaReferenceFrame@hkaAnimation@@UEBAXMMHAEAUhkQsTransform@@MM@Z"
+      ]
+    }
+  ]
+}

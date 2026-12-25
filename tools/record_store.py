@@ -23,6 +23,7 @@ record adds only itself. Every reader goes through `read_bytes`, `read_text`,
 import argparse
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import lzma
 import os
@@ -30,6 +31,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
+import zlib
 
 PACKS = 'packs'
 MATCH = re.compile(r'0x([0-9a-f]+)\.json')
@@ -165,11 +168,69 @@ def is_file(path):
 exists = is_file
 
 
-def read_many(root, paths):
+def _unit_text(text):
+    """Keep the whole source (including the include closure) and the exporter's first-run bindings.
+
+    A change to what is kept needs a new version in the folder name `_unit_shard` uses: the cached shards are checked
+    against the records they were made from, not against this function.
+    """
+    try:
+        record = json.loads(text)
+        run = (record.get('runs') or [{}])[0].get('report', {})
+        report = {'source': run.get('source'), 'function': {'symbol': run.get('function', {}).get('symbol')}}
+        return json.dumps({'source': record.get('source'), 'runs': [{'report': report}],
+                           'symbol_map': record.get('symbol_map', {})}, separators=(',', ':'))
+    except (ValueError, AttributeError, TypeError, LookupError, RecursionError):
+        # The bot skips invalid JSON, while export reports the error. Leave this to the caller,
+        # and don't fail on an unrequested entry (including one hidden by a loose override).
+        return text
+
+
+def _unit_shard(root, pack):
+    """Disposable index of one complete shard, independent of the inventory and loose overrides.
+
+    The filename only bounds disk use. Bind the cached bytes to the exact compressed input we
+    would decode, even after a checkout that preserves file stamps or a concurrent replacement.
+    """
+    try:
+        raw = pack.read_bytes()
+    except FileNotFoundError:
+        return {}
+    key = hashlib.sha256(raw).digest()
+    path = root / '.local' / 'record-units-v1' / pack.name
+    try:
+        cached = path.read_bytes()
+        body = cached[32:]
+        if hashlib.sha256(key + body).digest() == cached[:32]:
+            return json.loads(zlib.decompress(body))
+    except (OSError, ValueError, zlib.error):
+        pass
+
+    entries = json.loads(lzma.decompress(raw).decode())
+    if not isinstance(entries, dict):
+        return entries  # Leave a malformed shard to the same membership and lookup checks as read_many.
+    units = {name: _unit_text(text) for name, text in entries.items()}
+    try:
+        body = zlib.compress(json.dumps(units).encode(), level=1)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent)
+        try:
+            with os.fdopen(fd, 'wb') as f:
+                f.write(hashlib.sha256(key + body).digest() + body)
+            os.replace(tmp, path)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+    except OSError:
+        pass  # A full or read-only disk only costs another decode next time.
+    return units
+
+
+def read_many(root, paths, *, unit_fields=False):
     """Yield (path, text) for each of the root-relative record `paths` that exists, shard by shard, not in input order.
 
     The same answers as `is_file` and `read_text` one at a time. For a large part of the store that way costs
     several file-system calls per record, and unpacks a shard again whenever the order comes back to it.
+    With unit_fields, packed matches may be reduced to source, first-run source and symbol, and symbol_map.
     """
     root = Path(root)
     packed, loose = {}, {}
@@ -189,10 +250,16 @@ def read_many(root, paths):
     with ThreadPoolExecutor(WORKERS) as pool:
         for start in range(0, len(shards), WORKERS):  # a few at a time: the unpacked store is large
             some = shards[start:start + WORKERS]
-            texts = {pack: pool.submit(_unpack, pack) for pack, _ in some if pack not in _cache_of(pack)[0]}
+            if unit_fields:
+                texts = {pack: pool.submit(_unit_shard, root, pack) for pack, _ in some}
+            else:
+                texts = {pack: pool.submit(_unpack, pack) for pack, _ in some if pack not in _cache_of(pack)[0]}
             for pack, members in some:
                 ahead = texts.get(pack)
-                entries = load_shard(pack, (lambda _, ahead=ahead: ahead.result()) if ahead else _unpack)
+                if unit_fields:
+                    entries = ahead.result()
+                else:
+                    entries = load_shard(pack, (lambda _, ahead=ahead: ahead.result()) if ahead else _unpack)
                 for path, name in members:
                     if name in entries:
                         yield path, entries[name]

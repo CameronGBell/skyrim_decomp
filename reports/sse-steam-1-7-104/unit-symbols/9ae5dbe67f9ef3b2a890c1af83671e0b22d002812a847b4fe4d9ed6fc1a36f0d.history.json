@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ae5dbe67f9ef3b2a890c1af83671e0b22d002812a847b4fe4d9ed6fc1a36f0d.json",
+  "versions": [
+    {
+      "sha256": "9ae5dbe67f9ef3b2a890c1af83671e0b22d002812a847b4fe4d9ed6fc1a36f0d",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?stepMultithreaded@hkbWorld@@QEAAXMPEAVhkJobQueue@@PEAVhkJobThreadPool@@@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerStepMultithreaded19c10f0@@3QBDB",
+        "?g_timerStepBegin19c0d60@@3QBDB",
+        "?Functionad9dc0@@YAXPEAVhkbWorld@@M@Z",
+        "?g_timerStepJobs19c1110@@3QBDB",
+        "?Functionad9e20@@YA_NPEAVhkbWorld@@PEAVhkJobQueue@@@Z",
+        "?g_timerStepSecond19c1120@@3QBDB",
+        "?g_timerStepThird19c1130@@3QBDB",
+        "?Calleebf9330@@YAXPEAVhkJobQueue@@@Z",
+        "?g_timerEnd@@3QBDB"
+      ]
+    }
+  ]
+}

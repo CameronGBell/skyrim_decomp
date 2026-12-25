@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7390f7959390a33b3d5dacfe78006a51ef89ec0d8d66f318dd15b11ef38450e.json",
+  "versions": [
+    {
+      "sha256": "c7390f7959390a33b3d5dacfe78006a51ef89ec0d8d66f318dd15b11ef38450e",
+      "base": null,
+      "added": [
+        "?ResumeImpl@CacheDrive@BSResource@@QEAAXXZ",
+        "?Functionedb1d0@@YAXPEAUCacheDriveImpl@@@Z"
+      ]
+    }
+  ]
+}

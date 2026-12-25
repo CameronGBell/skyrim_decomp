@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9cdda1f8755c3afa9f4caa9aa2d00b51a1b2080d287f6cb499263b54b8c05231.json",
+  "versions": [
+    {
+      "sha256": "9cdda1f8755c3afa9f4caa9aa2d00b51a1b2080d287f6cb499263b54b8c05231",
+      "base": null,
+      "added": [
+        "??1bhkBipedOrientationController@@UEAA@XZ",
+        "??_7bhkBipedOrientationController@@6B@",
+        "?sInstance@?$SingletonBase10a0790@VbhkBipedOrientationController@@@@2PEAVbhkBipedOrientationController@@EA",
+        "??1OrientationControllerBase10a0790@@UEAA@XZ"
+      ]
+    }
+  ]
+}

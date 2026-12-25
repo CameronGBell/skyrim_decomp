@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RestoreGeometry@BSParticleShader_157a5a0@@QEAAXPEAUBSRenderPass157a5a0@@I@Z": {
+      "rva": 22521248,
+      "size": 236
+    },
+    "?g_state157a5a0@@3URendererShadowState157a5a0@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?g_particleTechnique@@3IA": {
+      "rva": 57248776,
+      "size": null
+    },
+    "?g_unk20d69d8@@3IA": {
+      "rva": 34433496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RestoreGeometry@BSParticleShader_157a5a0@@QEAAXPEAUBSRenderPass157a5a0@@I@Z",
+        "rva": "0x157a5a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_state157a5a0@@3URendererShadowState157a5a0@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_particleTechnique@@3IA",
+        "rva": "0x3698c08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20d69d8@@3IA",
+        "rva": "0x20d69d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

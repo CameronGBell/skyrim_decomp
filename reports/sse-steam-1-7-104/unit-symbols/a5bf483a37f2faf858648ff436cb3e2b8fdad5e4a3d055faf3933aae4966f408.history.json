@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a5bf483a37f2faf858648ff436cb3e2b8fdad5e4a3d055faf3933aae4966f408.json",
+  "versions": [
+    {
+      "sha256": "a5bf483a37f2faf858648ff436cb3e2b8fdad5e4a3d055faf3933aae4966f408",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?Function643b50@@YAXPEAUOwner_643b50@@PEAUVisitor_643b50@@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

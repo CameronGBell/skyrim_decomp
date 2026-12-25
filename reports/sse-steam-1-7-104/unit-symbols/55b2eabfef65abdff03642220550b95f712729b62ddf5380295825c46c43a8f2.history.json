@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55b2eabfef65abdff03642220550b95f712729b62ddf5380295825c46c43a8f2.json",
+  "versions": [
+    {
+      "sha256": "55b2eabfef65abdff03642220550b95f712729b62ddf5380295825c46c43a8f2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1Queue107a4e0@@QEAA@XZ",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "??1PageAllocator107a4e0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc44c37b2468bb4240c5caee2e268520bd07bb4676ecd34e2f503f22c06e05bd.json",
+  "versions": [
+    {
+      "sha256": "bc44c37b2468bb4240c5caee2e268520bd07bb4676ecd34e2f503f22c06e05bd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PlayerCreatePotion@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function36cb20@EffectArray@@QEAAHPEAVEffectSetting@@MI@Z",
+        "?g_createdObjectManager219e588@@3PEAVBGSCreatedObjectManager@@EA",
+        "?AddPotion@BGSCreatedObjectManager@@QEAAXAEAPEAVAlchemyItem@@AEAVEffectArray@@@Z",
+        "?Function63f540@BGSCreatedObjectManager@@QEAAXPEAVAlchemyItem@@@Z",
+        "?IsCreated@TESForm@@QEAA_NXZ",
+        "?Function63f650@BGSCreatedObjectManager@@QEAAXPEAVAlchemyItem@@@Z",
+        "??1Effect@@QEAA@XZ",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1EffectArray@@QEAA@XZ",
+        "??1CreatedPotion@@QEAA@XZ"
+      ]
+    }
+  ]
+}

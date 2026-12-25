@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/165c1c54e9b0a4603d8e332156fecd8d0a584121937dc30873a51358b059e4ad.json",
+  "versions": [
+    {
+      "sha256": "165c1c54e9b0a4603d8e332156fecd8d0a584121937dc30873a51358b059e4ad",
+      "base": null,
+      "added": [
+        "?GetAnchor@Owner_807fd0@@QEBA?AUPoint_807fd0@@XZ",
+        "?g_unsetPoint_807fd0@@3UPoint_807fd0@@B",
+        "?GetPosition@Source_807fd0@@QEBA?AUPoint_807fd0@@XZ",
+        "?g_player_807fd0@@3PEAUPlayer_807fd0@@EA",
+        "?Get3D_807fd0@@YAPEAUNode_807fd0@@PEAURef_807fd0@@@Z"
+      ]
+    }
+  ]
+}

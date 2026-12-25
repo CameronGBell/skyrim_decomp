@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1417d0@@YAPEAUIter_1417d0@@PEAUVec_1417d0@@PEAU1@U1@PEBUElem_1417d0@@@Z": {
+      "rva": 1316816,
+      "size": 230
+    },
+    "??0Elem_1417d0@@QEAA@AEBU0@@Z": {
+      "rva": 1172656,
+      "size": null
+    },
+    "??4Elem_1417d0@@QEAAAEAU0@AEBU0@@Z": {
+      "rva": 22794400,
+      "size": null
+    },
+    "??1Elem_1417d0@@QEAA@XZ": {
+      "rva": 22797184,
+      "size": null
+    },
+    "?ReallocInsert_1417d0@@YAPEAUElem_1417d0@@PEAUVec_1417d0@@PEAU1@PEBU1@@Z": {
+      "rva": 1170992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1417d0@@YAPEAUIter_1417d0@@PEAUVec_1417d0@@PEAU1@U1@PEBUElem_1417d0@@@Z",
+        "rva": "0x1417d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Elem_1417d0@@QEAA@AEBU0@@Z",
+        "rva": "0x11e4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4Elem_1417d0@@QEAAAEAU0@AEBU0@@Z",
+        "rva": "0x15bd0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Elem_1417d0@@QEAA@XZ",
+        "rva": "0x15bdb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReallocInsert_1417d0@@YAPEAUElem_1417d0@@PEAUVec_1417d0@@PEAU1@PEBU1@@Z",
+        "rva": "0x11de30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

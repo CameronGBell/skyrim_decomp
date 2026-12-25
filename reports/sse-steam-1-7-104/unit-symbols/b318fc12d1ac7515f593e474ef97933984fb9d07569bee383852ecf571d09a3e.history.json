@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b318fc12d1ac7515f593e474ef97933984fb9d07569bee383852ecf571d09a3e.json",
+  "versions": [
+    {
+      "sha256": "b318fc12d1ac7515f593e474ef97933984fb9d07569bee383852ecf571d09a3e",
+      "base": null,
+      "added": [
+        "?Equal@NiEulerRotKey_f6e310@@SA_NAEBUNiAnimationKey_f6e310@@0@Z",
+        "?g_table_331e3a0@@3PAP6A_NAEBUNiAnimationKey_f6e310@@0@ZA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45fd76f5d16d7609a600564381fa31621ea7f22b0ab2c8ef5f501e2b75e33ce7.json",
+  "versions": [
+    {
+      "sha256": "45fd76f5d16d7609a600564381fa31621ea7f22b0ab2c8ef5f501e2b75e33ce7",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?RequestObstacleSet@MovementPlannerAgentNavmeshBounds_122de40@@QEAADPEBUPath11b6ae0@@M@Z",
+        "?Function11b6ae0@Unlock11b6ae0@@SAPEAUPath11b6ae0@@PEAU2@PEBU2@@Z",
+        "?g_number20d4990@@3MA",
+        "??1SmallArrayHolder1247d70@@QEAA@XZ",
+        "?Free@?$BSTSmallArrayHeapAllocator@$0CKA@@@QEAAXXZ",
+        "?g_pointer32309e8@@3PEAXEA",
+        "?Function1212790@@YADPEAX0@Z"
+      ]
+    }
+  ]
+}
