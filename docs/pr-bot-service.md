@@ -139,7 +139,7 @@ Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
 in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex` or `agy`) and
-`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
+`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` or `gemini-helium-high` with `agy`; any model used
 for live acceptance must still be admitted in [verification.md](verification.md)).
 The bot refuses `SR_REVIEW_BACKEND = "claude"` and never falls back to the Claude CLI: a few such reviews used up a
 large part of a plan's usage limit. To review with Claude, take
