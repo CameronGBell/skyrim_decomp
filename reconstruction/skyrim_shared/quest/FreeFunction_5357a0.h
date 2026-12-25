@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the classes come from the included unit header.
 // SPDX-License-Identifier: CC0-1.0
 // BranchRemoveChild: GUESS(low); the name is the one the unit of 0x536120 declares for its call
-// a_parent, a_child, a_relink, kNoChild: GUESS(low)
+// a_parent, a_child, a_relink, kNoChild, position: GUESS(low)
 #pragma once
 
 #include <cstdint>

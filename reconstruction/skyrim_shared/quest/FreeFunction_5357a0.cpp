@@ -44,8 +44,9 @@ inline void RemoveChildAt(BSTArray<BGSStoryManagerNodeBase*>& a_children, std::u
 bool BranchRemoveChild(BGSStoryManagerBranchNode* a_parent, BGSStoryManagerNodeBase* a_child, bool a_relink)
 {
     const std::uint32_t index = FindChild(a_parent->children, a_child);
-    if (static_cast<std::int32_t>(index) != static_cast<std::int32_t>(kNoChild)) {
-        if (a_relink && static_cast<std::int32_t>(index) < static_cast<std::int32_t>(a_parent->children.size - 1)) {
+    const std::int32_t position = index;  // the same place as a signed number, -1 when there is none
+    if (position != -1) {
+        if (a_relink && position < static_cast<std::int32_t>(a_parent->children.size - 1)) {
             BGSStoryManagerNodeBase* const next = a_parent->children.data[index + 1];
             if (index == 0) {
                 next->previousSibling = nullptr;

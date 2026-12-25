@@ -26,7 +26,7 @@ Obj43f9d0::Obj43f9d0() :
 {
     AutoMemContext context(kContext43e330);
     unk03 = g_setting20b0a08;
-    unk78 = 0.030000001f;
+    unk78 = 0.030000001f;  // the float after the one nearest to 0.03
     g_sceneNode20d68b0->unk304 = 3.0f;
     unk01 = g_setting20b09d8;
     unk02 = g_setting20b09f0;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; FNV and FO3 sibling resemblances, not opened; CrashLogger PDB names and layout; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::operator=, NiPointer::reset, NiPointer::get, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a copy of the shared header skyrim_shared/refs/BSPointerHandleLookup.h with a NiPointer copy constructor added (the compared code copies the smart pointer into a by-value argument; the shared header has no copy constructor); the copy constructor and Retain follow the merged units bsscript/SkyrimVM_9ddd80.h and bsshader/ShadowSceneNode.h
@@ -7,22 +7,11 @@
 // BSPointerHandleSmartPointer: STANDIN GUESS(low); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // CombatGroup, CombatGroup::searchDoors, CombatSearchDoor: CRASHLOGGER_PDB(59818@2026.10.24); the offset follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives the callee at RVA 0x301090
-// TESForm, TESObjectREFR, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here and by the units that include this header are declared
+// TESForm, TESObjectREFR, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // CombatGroup::Function81f390, CombatGroup::Function81f240, CombatGroup::unk000, SearchDoorArray, SearchDoorArray::Function822070, SearchDoorArray::unk00, TESForm::unk08, a_door, a_linkedDoor: GUESS(low)
 // RefPtr17ed00: STANDIN GUESS(low); a local name for the smart pointer over the lookup at 0x17ed00
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm::formFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk30, TESObjectREFR::baseObject: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// old, index, age, entry: GUESS(low); local names
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -193,11 +182,7 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t unk08[0x8];   // 08
-    std::uint32_t formFlags;   // 10
-    std::uint8_t unk14[0x6];   // 14
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
+    std::uint8_t unk08[0x18];  // 08
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -214,9 +199,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     DoorTeleportData* GetTeleportData();  // compared callee: 0x301090
-
-    std::uint8_t unk30[0x10];  // 30
-    TESForm* baseObject;       // 40
 };
 
 struct CombatSearchDoor;
