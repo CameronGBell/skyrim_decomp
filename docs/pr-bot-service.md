@@ -51,14 +51,15 @@ refused function of them are reviewed again with the earlier answers shown. A re
 own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
 Only plausibility and hygiene refusals of units with one function are settled this way.
 
-A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
+A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
+place to the next PR and is looked at again every one to five minutes. Two PRs may wait like this besides the three in
+work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens one issue that names the PR and the reason.
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
-A PR that waits for its author holds nothing up. One that waits for an outside job, such as the hash run, or whose review
-timed out, holds the next one up for at most an hour. To take more at once, set `SR_PRS_AT_ONCE` to `"2"` or `"3"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
+A PR that waits for its author holds nothing up. To work on fewer at once, set `SR_PRS_AT_ONCE` to `"1"` or `"2"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
@@ -218,7 +219,7 @@ When Codex reports an account or capacity failure (out of credits, rate limit, e
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
 10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
 the PR back until a new push or a deploy. A timeout makes only
-that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
+that PR wait, while other PRs go on. The `agy` backend has no pause.
 
 ### One PR from a desktop session
 
