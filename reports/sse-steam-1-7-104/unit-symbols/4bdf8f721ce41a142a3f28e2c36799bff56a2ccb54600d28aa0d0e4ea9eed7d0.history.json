@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4bdf8f721ce41a142a3f28e2c36799bff56a2ccb54600d28aa0d0e4ea9eed7d0.json",
+  "versions": [
+    {
+      "sha256": "4bdf8f721ce41a142a3f28e2c36799bff56a2ccb54600d28aa0d0e4ea9eed7d0",
+      "base": null,
+      "added": [
+        "?Function585fb0@@YA_NI@Z",
+        "?g_slot_585fb0@@3_KA",
+        "__imp_GetSlot585fb0",
+        "?GetParam585fb0@@YAIXZ",
+        "?g_curVal_585fb0@@3_KA",
+        "?g_savedVal_585fb0@@3_KA",
+        "?g_flag_585fb0@@3_NA",
+        "?g_dispatcher_585fb0@@3PEAXEA",
+        "?CallbackFn585fb0@@YAXXZ",
+        "?Dispatch585fb0@@YA_JPEAXIUCallback585fb0@@0@Z",
+        "?g_ctx_585fb0@@3PEAXEA",
+        "?OnError585fb0@@YAXPEAXI@Z"
+      ]
+    }
+  ]
+}

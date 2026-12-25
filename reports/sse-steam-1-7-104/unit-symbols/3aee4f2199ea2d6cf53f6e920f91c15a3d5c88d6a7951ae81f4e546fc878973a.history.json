@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3aee4f2199ea2d6cf53f6e920f91c15a3d5c88d6a7951ae81f4e546fc878973a.json",
+  "versions": [
+    {
+      "sha256": "3aee4f2199ea2d6cf53f6e920f91c15a3d5c88d6a7951ae81f4e546fc878973a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatAreaReference@@QEAA@PEAXPEAVTESObjectREFR@@M@Z",
+        "?GetAreaLocation@TESObjectREFR@@QEBA?AUAreaLocation@@XZ",
+        "??_7NiRefObject@@6B@",
+        "niRefObjectTotalCount",
+        "??_7CombatAreaRadius@@6B@",
+        "??_7CombatAreaReference@@6B@",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AURefHandle2f60c0@@XZ",
+        "?g_aiTime324430c@@3MA",
+        "??1CombatAreaRadius@@UEAA@XZ"
+      ]
+    }
+  ]
+}

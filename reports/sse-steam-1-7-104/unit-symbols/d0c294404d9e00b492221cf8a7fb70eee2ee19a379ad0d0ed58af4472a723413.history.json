@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0c294404d9e00b492221cf8a7fb70eee2ee19a379ad0d0ed58af4472a723413.json",
+  "versions": [
+    {
+      "sha256": "d0c294404d9e00b492221cf8a7fb70eee2ee19a379ad0d0ed58af4472a723413",
+      "base": null,
+      "added": [
+        "?Function62a210@Owner62a210@@QEAAXXZ",
+        "__imp_SetEvent"
+      ]
+    }
+  ]
+}

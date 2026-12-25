@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_labels  # noqa: E402
 import lint_reconstruction  # noqa: E402
 from lint_reconstruction import lint_file  # noqa: E402
+from repo_fixture import CAN_SYMLINK  # noqa: E402
 
 HEAD = '// Thing, build b. Source exposure: black-box. Names: GUESS.\n'
 PIN = '2b07cb3e'
@@ -158,6 +159,15 @@ class LintSiblingTests(unittest.TestCase):
         header = '// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/vs2010/a.cpp:3\n'
         self.assertFalse(any('does not license' in p for p in self.lint(header + HEAD + 'struct Thing {};\n')))
 
+    def test_f4_library_copy_is_named_as_a_resemblance(self):
+        # The header check_origin accepts for such a copy (tests/test_check_origin.py) passes here too.
+        header = ('// Resemblance: the origin check reports Get (src/vs2010/a.c:3) as similar to momusdigital/f4_decomp@ac7151ed, '
+                  'which holds the same library under its own licence; that file was not opened while drafting and nothing was '
+                  'adapted from it.\n')
+        self.assertEqual(self.lint(header + HEAD + 'struct Thing {};\n'), [])
+        refused = self.lint('// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3\n' + HEAD + 'struct Thing {};\n')
+        self.assertTrue(any('"Declare adapted bodies"' in p for p in refused), refused)
+
     def test_sibling_label_reported_once_in_a_v2_file(self):
         head = HEAD + '// Labels: v2\n// Thing: GUESS\n'
         problems = self.lint(head + 'struct Thing {\n    // Get: SIBLING(momusdigital/fnv_decomp@abcdef12, no-licence)\n'
@@ -189,7 +199,8 @@ class LabelCheckPathTests(unittest.TestCase):
         (fnv / 'build').mkdir()
         (fnv / 'build/units.json').write_text(json.dumps({'units': []}))
         (base / 'outside.txt').write_text('private\n' * 50)
-        (fnv / 'src/link.txt').symlink_to(base / 'outside.txt')
+        if CAN_SYMLINK:
+            (fnv / 'src/link.txt').symlink_to(base / 'outside.txt')
         git(fnv, 'init', '-q')
         git(fnv, 'add', '.')
         git(fnv, 'commit', '-qm', 'fixture')
@@ -205,7 +216,7 @@ class LabelCheckPathTests(unittest.TestCase):
         self.assertEqual(self.run_on('src/w.cpp:1'), [])
 
     def test_path_leading_outside_the_clone_is_not_read(self):
-        for path in ('src/../../outside.txt:3', 'src/link.txt:3'):
+        for path in ('src/../../outside.txt:3', *(['src/link.txt:3'] if CAN_SYMLINK else [])):
             with self.subTest(path=path):
                 findings = self.run_on(path)
                 self.assertTrue(any('leads outside' in f for f in findings), findings)

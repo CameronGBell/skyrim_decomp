@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names; sibling member names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (community declarations through the included shared header; CrashLogger PDB names; the Fallout: New Vegas sibling; the pinned image listing).
+// Code origin: adapted from the sibling body named below and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf97740 NiBSplineInterpolator::IsEqual
 // CI hash: 0xf97740 ?IsEqual@NiBSplineInterpolator@@UEAA_NPEAVNiObject@@@Z
 // IsSharedDataEqual, a_data, a_other: GUESS(low)
-// Adapted bodies: none
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplineinterpolator.cpp:142
+// Adapted bodies: NiBSplineInterpolator::IsEqual from the sibling source named above
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 #include "NiBSplineInterpolator_f97740.h"
 
@@ -29,12 +30,12 @@ bool NiBSplineInterpolator::IsEqual(NiObject* a_object)
         return true;
     }
 
-    if (!IsSharedDataEqual(splineData, other->splineData)) {
+    if (!IsSharedDataEqual(m_spData, other->m_spData)) {
         return false;
     }
-    if (!IsSharedDataEqual(basisData, other->basisData)) {
+    // NOTE: original compares the basis data and then returns false either way; the sibling body does the same
+    if (!IsSharedDataEqual(m_spBasisData, other->m_spBasisData)) {
         return false;
     }
-    // NOTE: original returns false here even when both data objects compare equal
     return false;
 }

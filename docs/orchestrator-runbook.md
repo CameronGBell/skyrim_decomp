@@ -76,7 +76,7 @@ your harness does:
 | any other (two terminals) | open a second terminal in this repository, start the named model's CLI there (Claude Code, Codex) with the model and effort given, and paste the prompt line. Wait for its return table. |
 
 **Reviewer model.** The acceptance rule (`docs/verification.md`, "Admitted Reviewer classes")
-admits Opus by default and `gpt-6.1-terra` under `claude-low`; `claude-sonnet-5-5` is admitted for any review
+admits Opus by default and `gpt-6.1-terra` under `claude-low`; `claude-sonnet-5-5` and `claude-sonnet-5-6` are admitted for any review
 and the strong duties under every profile, without calibration. Under `claude-low`, Sol is admitted for any review and Terra
 is the default first Reviewer; exactly `gpt-6.1-sol` is the strong Reviewer
 for sampling second passes, confirmation of non-Opus escalations and reviews of comparator,
@@ -100,7 +100,8 @@ Contributor claims are closed separately: the PR bot runs `claims.sweep` at most
 `python3 tools/claims.py sweep [--dry-run]` does the same by hand. Any open `claim:` issue whose
 functions are all `matched` on `origin/main` gets one closing comment; so does any claim with unmatched
 functions that has seen no activity (its own update, comments, linked pull requests) for 24 hours,
-the claims policy's lapse window. Claims with recent activity stay open. `close-done` closes only the
+the claims policy's lapse window. Claims with recent activity stay open, and so does a claim that an open
+pull request of its owner links. `close-done` closes only the
 fully matched ones.
 
 ## The loop

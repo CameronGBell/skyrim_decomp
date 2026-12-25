@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fecccf13cea10d3ed77f007675f9c27876f921784617683a87eb37b98b18d86a.json",
+  "versions": [
+    {
+      "sha256": "fecccf13cea10d3ed77f007675f9c27876f921784617683a87eb37b98b18d86a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function14eb110@@YAXXZ",
+        "?g_enabled_14eb110@@3_NA",
+        "?Fallback_14eb110@@YAXXZ",
+        "?Prepare_14eb110@@YAXXZ",
+        "?g_manager_14eb110@@3PEAVManager_14eb110@@EA",
+        "??1Manager_14eb110@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_sceneNodes_14eb110@@3PAPEAUSceneNode_14eb110@@A",
+        "?Function1511f00@SceneNode_14eb110@@QEAAXXZ",
+        "?g_heapState_14eb110@@3HA",
+        "?g_heap_14eb110@@3UHeap_14eb110@@A",
+        "?InitHeap_14eb110@@YAXPEAUHeap_14eb110@@PEAH@Z",
+        "?Allocate@Heap_14eb110@@QEAAPEAX_KI_N@Z",
+        "??0Manager_14eb110@@QEAA@XZ"
+      ]
+    }
+  ]
+}

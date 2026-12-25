@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d58b4eaa813379fa9e058ecd150421bcd325494ed13e12754926041a3536011.json",
+  "versions": [
+    {
+      "sha256": "9d58b4eaa813379fa9e058ecd150421bcd325494ed13e12754926041a3536011",
+      "base": null,
+      "added": [
+        "?FreeFunction_aa8220@@YAXPEAUhkQsTransform@@PEBUFrame@TransformData@@@Z",
+        "?Functionaa4730@@YAXPEAUhkVector4@@PEBUBasis@TransformData@@@Z",
+        "?g_vector19ba680@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

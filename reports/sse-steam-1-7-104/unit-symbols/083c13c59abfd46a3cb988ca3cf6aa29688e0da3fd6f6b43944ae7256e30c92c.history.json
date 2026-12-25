@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/083c13c59abfd46a3cb988ca3cf6aa29688e0da3fd6f6b43944ae7256e30c92c.json",
+  "versions": [
+    {
+      "sha256": "083c13c59abfd46a3cb988ca3cf6aa29688e0da3fd6f6b43944ae7256e30c92c",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?Function5ab950@@YAXXZ",
+        "__imp_GetDiskFreeSpaceExW",
+        "??$_Emplace_reallocate@AEB_J@?$vector@_JV?$allocator@_J@std@@@std@@QEAAPEA_JQEA_JAEB_J@Z",
+        "?ReportMetrics5ab950@@YAXIAEBV?$vector@_JV?$allocator@_J@std@@@std@@_K@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$vector@_JV?$allocator@_J@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

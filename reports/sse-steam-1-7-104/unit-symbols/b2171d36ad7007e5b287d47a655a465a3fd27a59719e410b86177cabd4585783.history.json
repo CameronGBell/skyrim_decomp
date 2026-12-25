@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2171d36ad7007e5b287d47a655a465a3fd27a59719e410b86177cabd4585783.json",
+  "versions": [
+    {
+      "sha256": "b2171d36ad7007e5b287d47a655a465a3fd27a59719e410b86177cabd4585783",
+      "base": null,
+      "added": [
+        "?ReloadAllShaders@ImageSpaceManager_14edb70@@QEAAXXZ"
+      ]
+    }
+  ]
+}

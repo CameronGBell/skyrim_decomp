@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function8524d0@@YAXPEAVCombatManager@@PEAVObject_8524d0@@PEAX@Z": {
+      "rva": 8725712,
+      "size": 126
+    },
+    "?Function7c1530@@YAXPEAUTarget_8524d0@@PEAX@Z": {
+      "rva": 8131888,
+      "size": null
+    },
+    "?sub_853180@CombatManager@@QEAAXPEAX@Z": {
+      "rva": 8728960,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function8524d0@@YAXPEAVCombatManager@@PEAVObject_8524d0@@PEAX@Z",
+        "rva": "0x8524d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function7c1530@@YAXPEAUTarget_8524d0@@PEAX@Z",
+        "rva": "0x7c1530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_853180@CombatManager@@QEAAXPEAX@Z",
+        "rva": "0x853180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

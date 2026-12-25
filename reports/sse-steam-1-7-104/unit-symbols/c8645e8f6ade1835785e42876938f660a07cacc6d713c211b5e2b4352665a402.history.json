@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8645e8f6ade1835785e42876938f660a07cacc6d713c211b5e2b4352665a402.json",
+  "versions": [
+    {
+      "sha256": "c8645e8f6ade1835785e42876938f660a07cacc6d713c211b5e2b4352665a402",
+      "base": null,
+      "added": [
+        "??0CodeTasklet@Internal@BSScript@@QEAA@PEAVStack@2@PEAVVirtualMachine@12@PEAX@Z",
+        "??_7CodeTasklet@Internal@BSScript@@6B@"
+      ]
+    }
+  ]
+}

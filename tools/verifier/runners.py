@@ -133,6 +133,19 @@ def _local_path(value, root):
     return path if path.is_absolute() else Path(root) / path
 
 
+def job_limit(host):
+    """How many compiles a host from the config takes at once; None when it does not say.
+
+    `pr_bot_service.py init` once wrote 2 for every machine, so that 2 on the host it made means the machine's own
+    number (local_load.compile_jobs). `"max_parallel_fixed": true` keeps a 2 that is meant.
+    """
+    limit = host.get('max_parallel')
+    if (type(limit) is int and limit == 2 and host.get('backend') == 'local' and host.get('machine') == 'operator-workstation'
+            and host.get('host_id') in ('local-wine', 'local-native') and host.get('max_parallel_fixed') is not True):
+        return local_load.compile_jobs()
+    return limit
+
+
 def validate(raw, root=None):
     """The parsed config with defaults applied; raises RunnerError naming the first problem."""
     root = Path(root) if root else main_root()
@@ -174,7 +187,7 @@ def validate(raw, root=None):
         for key in ('msvc', 'work'):
             if not isinstance(h.get(key), str) or not h[key]:
                 raise RunnerError(f'{where}.{key} is required')
-        limit = h.get('max_parallel', 1)
+        limit = job_limit(dict(max_parallel=1) | h)
         if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 64:
             raise RunnerError(f'{where}.max_parallel must be an integer from 1 to 64')
         host['max_parallel'] = limit
@@ -424,6 +437,7 @@ class LocalTransport:
             wine = shutil.which('wine64', path=env.get('PATH')) or shutil.which('wine', path=env.get('PATH'))
             if wine:
                 wine_env.ensure_prefix(wine, self.host['wineprefix'], env)
+                wine_env.keep_server(wine, env)
 
     def put(self, paths, remote_dir):
         for path in paths:
@@ -974,7 +988,7 @@ def for_toolset(config, host, toolset, probe_fn=None):
     for name, other in config['hosts'].items():
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
-    raise RunnerError(f'no configured runner host has a toolchain for compiler {toolset} '
+    raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
                       f'(runners.json "toolchains" on a local or ssh host; tools/verifier/setup_toolchain_u2.sh)')
 
 

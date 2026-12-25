@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/88f970619f1edf6eef199a36d31bc90c988622f31e64a0118a8cc2ba994e2e99.json",
+  "versions": [
+    {
+      "sha256": "88f970619f1edf6eef199a36d31bc90c988622f31e64a0118a8cc2ba994e2e99",
+      "base": null,
+      "added": [
+        "?Function659be0@@YAXXZ",
+        "?GuardGlobal_323042c@@3IA",
+        "?g_number20b5e90@@3MA",
+        "?g_number20b5ea8@@3MA",
+        "?g_number20d6630@@3MA",
+        "?g_number20b5ec0@@3MA",
+        "?g_number20d6638@@3MA",
+        "?g_number20d6634@@3MA",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
+        "?GetParentForData@TESWorldSpace@@QEBAPEAV1@I@Z",
+        "?g_number20b5ed8@@3MA",
+        "?g_number20b5ef0@@3MA",
+        "?g_number20b5f08@@3MA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_number20b5f20@@3MA",
+        "?g_number20b5f38@@3MA",
+        "?g_number20b5f50@@3MA"
+      ]
+    }
+  ]
+}

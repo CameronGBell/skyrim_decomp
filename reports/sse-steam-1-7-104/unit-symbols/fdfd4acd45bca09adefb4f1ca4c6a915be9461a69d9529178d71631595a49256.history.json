@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdfd4acd45bca09adefb4f1ca4c6a915be9461a69d9529178d71631595a49256.json",
+  "versions": [
+    {
+      "sha256": "fdfd4acd45bca09adefb4f1ca4c6a915be9461a69d9529178d71631595a49256",
+      "base": null,
+      "added": [
+        "?Function14d92b0@@YAXPEAURecordScope_14d92b0@@@Z",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "??1Objeb1100@@QEAA@XZ"
+      ]
+    }
+  ]
+}

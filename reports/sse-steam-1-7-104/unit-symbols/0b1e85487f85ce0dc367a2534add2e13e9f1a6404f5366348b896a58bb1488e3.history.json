@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0b1e85487f85ce0dc367a2534add2e13e9f1a6404f5366348b896a58bb1488e3.json",
+  "versions": [
+    {
+      "sha256": "0b1e85487f85ce0dc367a2534add2e13e9f1a6404f5366348b896a58bb1488e3",
+      "base": null,
+      "added": [
+        "?GetChildShape@hkpFastMeshShape@@UEBAPEBVhkpShape@@IAEAUhkpShapeBuffer@@@Z",
+        "??_7hkpTriangleShape@@6B@"
+      ]
+    }
+  ]
+}

@@ -89,7 +89,9 @@ def add_spdx(text):
     while at < len(lines) and lines[at].startswith('//') and compact_headers.wraps_into(lines[at - 1], lines[at]):
         at += 1
     lines.insert(at, '// ' + lint.SPDX_MIT)
-    return '\n'.join(lines)
+    new = '\n'.join(lines)
+    # A comment line ending in a backslash hides the next line; a notice between them would make it code.
+    return new if digest_v2.same_code(text.encode(), new.encode(), 'unit.cpp') else None
 
 
 def _mask(text):
@@ -248,8 +250,7 @@ def drop_duplicate_functions(text, rvas):
         tail = _mask(text[end:]).lstrip()
         if tail.startswith(('{', ',', 'catch')) or re.search(r'^\s*#', _mask(text[start:end]), re.M):
             return None
-        if text[end:end + 1] == '\n':
-            end += 1
+        end += next((len(ending) for ending in ('\r\n', '\n') if text.startswith(ending, end)), 0)
         text = text[:start] + text[end:]
     text = drop_claim_comments(text, rvas)
     if all_claims(text) != remaining:

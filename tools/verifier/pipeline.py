@@ -33,7 +33,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
-from source_digest import include_closure, recipe_flag_problem  # noqa: E402
+from check_source_digest import fresh_closure as include_closure  # noqa: E402
+from source_digest import recipe_flag_problem  # noqa: E402
 import boatctl  # noqa: E402
 import toolsets  # noqa: E402
 import disasm  # noqa: E402

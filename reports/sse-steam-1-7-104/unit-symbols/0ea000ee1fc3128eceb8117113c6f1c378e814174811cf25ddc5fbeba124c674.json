@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functioneacc40@@YAPEAXPEAX_K1@Z": {
+      "rva": 15387712,
+      "size": 226
+    },
+    "?g_allocHolder_eacc40@@3PEAUAllocHolder_eacc40@@EA": {
+      "rva": 52957992,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functioneacc40@@YAPEAXPEAX_K1@Z",
+        "rva": "0xeacc40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocHolder_eacc40@@3PEAUAllocHolder_eacc40@@EA",
+        "rva": "0x3281328",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04bdd2be45118c749f3cea1ec33f2ef29f3d4c52d3c90f125acc01257249a80e.json",
+  "versions": [
+    {
+      "sha256": "04bdd2be45118c749f3cea1ec33f2ef29f3d4c52d3c90f125acc01257249a80e",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functione75140@@YAXPEBUColor_e75140@@PEAD@Z",
+        "__security_cookie",
+        "?InitFmt_e75140@@YAXPEAUFmt_e75140@@PEBUBufDesc_e75140@@@Z",
+        "?g_fmt_e75140@@3QBDB",
+        "?SetFmt_e75140@@YAXPEAUFmt_e75140@@PEBD@Z",
+        "?PushVal_e75140@@YAXPEAUFmt_e75140@@PEBI@Z",
+        "?Finish_e75140@@YAXPEAUFmt_e75140@@@Z",
+        "?DestroyFmt_e75140@@YAXPEAUFmt_e75140@@@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

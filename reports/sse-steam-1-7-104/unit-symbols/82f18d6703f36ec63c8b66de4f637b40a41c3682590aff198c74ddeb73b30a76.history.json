@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82f18d6703f36ec63c8b66de4f637b40a41c3682590aff198c74ddeb73b30a76.json",
+  "versions": [
+    {
+      "sha256": "82f18d6703f36ec63c8b66de4f637b40a41c3682590aff198c74ddeb73b30a76",
+      "base": null,
+      "added": [
+        "?Functiondd5140@@YA_NPEAUSelf_dd5140@@@Z",
+        "?g_varName_dd5140@@3QBDB",
+        "?ReleaseManaged_dd5140@@YAXPEAXPEAUValue_dd5140@@0@Z",
+        "?Lookup_dd5140@@YAPEAXPEAUMovie_dd5140@@I@Z",
+        "?g_expected_dd5140@@3NB"
+      ]
+    }
+  ]
+}

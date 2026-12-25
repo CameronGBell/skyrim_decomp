@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpCompressedMeshShape_10e6e20@@QEAA@UFinishFlag10e6e20@@@Z": {
+      "rva": 17722912,
+      "size": 128
+    },
+    "??_7hkpShape_10e6e20@@6B@": {
+      "rva": 25325160,
+      "size": null
+    },
+    "??_7hkpShapeCollection_10e6e20@@6BhkpShape_10e6e20@@@": {
+      "rva": 27176424,
+      "size": null
+    },
+    "??_7hkpShapeCollection_10e6e20@@6BhkpShapeContainer_10e6e20@@@": {
+      "rva": 27176536,
+      "size": null
+    },
+    "??_7hkpCompressedMeshShape_10e6e20@@6BhkpShape_10e6e20@@@": {
+      "rva": 27881504,
+      "size": null
+    },
+    "??_7hkpCompressedMeshShape_10e6e20@@6BhkpShapeContainer_10e6e20@@@": {
+      "rva": 27881616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpCompressedMeshShape_10e6e20@@QEAA@UFinishFlag10e6e20@@@Z",
+        "rva": "0x10e6e20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpShape_10e6e20@@6B@",
+        "rva": "0x1826e68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpShapeCollection_10e6e20@@6BhkpShape_10e6e20@@@",
+        "rva": "0x19eade8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpShapeCollection_10e6e20@@6BhkpShapeContainer_10e6e20@@@",
+        "rva": "0x19eae58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpCompressedMeshShape_10e6e20@@6BhkpShape_10e6e20@@@",
+        "rva": "0x1a97020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpCompressedMeshShape_10e6e20@@6BhkpShapeContainer_10e6e20@@@",
+        "rva": "0x1a97090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

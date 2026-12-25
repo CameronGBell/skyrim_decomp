@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b63cdd6511621a1654481af505f7809def0ee09ff0213d018fcf66792e09025a.json",
+  "versions": [
+    {
+      "sha256": "b63cdd6511621a1654481af505f7809def0ee09ff0213d018fcf66792e09025a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SendSessionRequest_13892f0@@YA?AVRequestHandle@@V?$shared_ptr@VSession@@@std@@AEAVRequestHandler@@@Z",
+        "?GetText1308c10@Session@@QEAAPEADXZ",
+        "gAllocFn_3356368",
+        "Construct_1413ff0",
+        "ConditionalCallAt12ede90",
+        "?ReadStatic12fc5f0@StaticDataReaders@@SA_KXZ",
+        "?Submit13485b0@RequestQueue@@QEAA?AVRequestHandle@@$$QEAV?$UniquePtr@UConditionalVirtualCall@@@bnet@@@Z",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1?$UniquePtr@VRequestHandler@@@bnet@@QEAA@XZ",
+        "??1?$UniquePtr@UConditionalVirtualCall@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

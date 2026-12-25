@@ -157,7 +157,7 @@ def finish_unit(base, task, closure, hosts, outcome, out, tree_state):
 
 
 # Files whose content can change what a runner confirm writes, beyond the unit's own inputs.
-RUNNER_TOOLS = ('tools/sparse_checkouts.py', 'tools/verifier/confirm', 'tools/verifier/pipeline.py', 'tools/verifier/match_record.py',
+RUNNER_TOOLS = ('tools/sparse_checkouts.py', 'tools/check_source_digest.py', 'tools/verifier/confirm', 'tools/verifier/pipeline.py', 'tools/verifier/match_record.py',
                 'tools/check.py', 'tools/verifier/confirm_runners.py', 'tools/verifier/confirm_session.py',
                 'tools/verifier/runners.py', 'tools/verifier/host_agent.py')
 
@@ -345,8 +345,8 @@ def run(base, task_dirs, replace=False, out=None, log=print, hosts=None, resume=
     for task, _, _ in prepared:
         lacking = [h['host_id'] for h in hosts if not runners.supports(h, task.get('toolset', toolsets.DEFAULT))]
         if lacking:
-            raise PipelineError(f'{task["task_id"]}: confirm host(s) {", ".join(lacking)} have no toolchain for compiler '
-                                f'{task["toolset"]} (runners.json "toolchains")')
+            raise PipelineError(f'{task["task_id"]}: {toolsets.ToolsetMissing(task["toolset"])} on confirm host(s) '
+                                f'{", ".join(lacking)}: no toolchain for that compiler (runners.json "toolchains")')
     log, handle, log_path = open_log(log)
     try:
         return _run(base, prepared, hosts, replace, out, log, log_path, resume, probe_fn, started)

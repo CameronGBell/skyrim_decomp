@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/201ea0d6093b294380cf9f55743c8b3d23fa6b6da8ac2d576442f62178fb28a8.json",
+  "versions": [
+    {
+      "sha256": "201ea0d6093b294380cf9f55743c8b3d23fa6b6da8ac2d576442f62178fb28a8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CopyTexturesOffline@Renderer_100f980@@QEAAXPEAUTexture_100f980@@IPEAPEAU2@PEBH2@Z",
+        "?CaptureTexture_1029fd0@@YAJPEAVID3D11Device_100f980@@PEAUID3D11DeviceContext_100f980@@PEAVID3D11Resource_100f980@@AEAUScratchImage_100f980@@@Z",
+        "?GetImage@ScratchImage_100f980@@QEBAPEBUImage_100f980@@_K00@Z",
+        "?CopyRectangle_1028de0@@YAJAEBUImage_100f980@@AEBURect_100f980@@0K_K2@Z",
+        "?Release@ScratchImage_100f980@@QEAAXXZ",
+        "?CreateTexture_10299f0@@YAJPEAVID3D11Device_100f980@@PEBUImage_100f980@@_KAEBUTexMetadata_100f980@@PEAPEAVID3D11Resource_100f980@@@Z",
+        "?g_sink_3330190@@3PEAUGlobalSink_100f5c0@@EA",
+        "??1ScratchImage_100f980@@QEAA@XZ"
+      ]
+    }
+  ]
+}

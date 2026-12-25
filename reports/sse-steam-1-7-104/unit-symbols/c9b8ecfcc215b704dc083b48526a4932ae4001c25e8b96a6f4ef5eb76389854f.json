@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?getMeshMaterial@hkpCompressedMeshShapeShared@@QEBAPEBXI@Z": {
+      "rva": 17719520,
+      "size": 241
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?getMeshMaterial@hkpCompressedMeshShapeShared@@QEBAPEBXI@Z",
+        "rva": "0x10e60e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
