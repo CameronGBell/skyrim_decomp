@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1610262866ce84cd9468c9d93d170a22ea92ea1d527f5552c17eeb2b0edc4e42.json",
+  "versions": [
+    {
+      "sha256": "1610262866ce84cd9468c9d93d170a22ea92ea1d527f5552c17eeb2b0edc4e42",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "__imp_memmove",
+        "?LZ4_decompress_fast@@YAHPEBDPEADH@Z",
+        "?LZ4_decompress_fast_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADH@Z",
+        "?LZ4_decompress_fast_usingDict@@YAHPEBDPEADH0H@Z",
+        "?LZ4_decompress_fast_withPrefix64k@@YAHPEBDPEADH@Z",
+        "?LZ4_decompress_safe@@YAHPEBDPEADHH@Z",
+        "?LZ4_decompress_safe_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADHH@Z",
+        "?LZ4_decompress_safe_forceExtDict@@YAHPEBDPEADHH0H@Z",
+        "?LZ4_decompress_safe_partial@@YAHPEBDPEADHHH@Z",
+        "?LZ4_decompress_safe_usingDict@@YAHPEBDPEADHH0H@Z",
+        "?LZ4_decompress_safe_withPrefix64k@@YAHPEBDPEADHH@Z",
+        "__security_cookie",
+        "memcpy",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

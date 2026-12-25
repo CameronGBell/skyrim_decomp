@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8f2d4c8e63e5acfe10acb05f273e2d9865ece166775e01fa3f00341c75e12a26.json",
+  "versions": [
+    {
+      "sha256": "8f2d4c8e63e5acfe10acb05f273e2d9865ece166775e01fa3f00341c75e12a26",
+      "base": null,
+      "added": [
+        "?GetTextures@BSLightingShaderMaterialParallax@@QEAAIPEAPEAVNiSourceTexture@@@Z"
+      ]
+    }
+  ]
+}

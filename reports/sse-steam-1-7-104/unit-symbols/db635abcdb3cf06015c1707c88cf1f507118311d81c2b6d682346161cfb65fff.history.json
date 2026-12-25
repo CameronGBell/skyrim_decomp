@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db635abcdb3cf06015c1707c88cf1f507118311d81c2b6d682346161cfb65fff.json",
+  "versions": [
+    {
+      "sha256": "db635abcdb3cf06015c1707c88cf1f507118311d81c2b6d682346161cfb65fff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?IsAnimPlaying@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_animGroups209a6c0@@3QBUAnimGroup209a6c0@@B",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?GetSequenceByName@NiControllerManager@@QEAAPEAVNiControllerSequence@@AEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_format183dff8@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}

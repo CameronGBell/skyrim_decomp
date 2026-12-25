@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b259b167e9df3f597a0c867c329cb9986a19980343cbf180b6c1f7304b689db.json",
+  "versions": [
+    {
+      "sha256": "6b259b167e9df3f597a0c867c329cb9986a19980343cbf180b6c1f7304b689db",
+      "base": null,
+      "added": [
+        "?AddBroadPhaseHandle@hkpWorldLinearCaster@@UEAAMPEBVhkpBroadPhaseHandle@@H@Z"
+      ]
+    }
+  ]
+}

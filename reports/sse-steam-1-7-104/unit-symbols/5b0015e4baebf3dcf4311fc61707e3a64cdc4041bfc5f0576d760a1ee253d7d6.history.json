@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b0015e4baebf3dcf4311fc61707e3a64cdc4041bfc5f0576d760a1ee253d7d6.json",
+  "versions": [
+    {
+      "sha256": "5b0015e4baebf3dcf4311fc61707e3a64cdc4041bfc5f0576d760a1ee253d7d6",
+      "base": null,
+      "added": [
+        "?Function14e9c00@@YA?AW4VisitResult_14e9c00@@PEAVSceneObject_14e9c00@@AEBUAttachmentVisitor_14e9c00@@@Z"
+      ]
+    }
+  ]
+}

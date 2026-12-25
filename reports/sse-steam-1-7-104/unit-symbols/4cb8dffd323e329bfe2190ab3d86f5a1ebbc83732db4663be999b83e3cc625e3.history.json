@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4cb8dffd323e329bfe2190ab3d86f5a1ebbc83732db4663be999b83e3cc625e3.json",
+  "versions": [
+    {
+      "sha256": "4cb8dffd323e329bfe2190ab3d86f5a1ebbc83732db4663be999b83e3cc625e3",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "__CxxFrameHandler3",
+        "?RefreshINI@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_settingFile20b57a8@@3PEBDEB",
+        "?g_settingFolder332e070@@3QBDB",
+        "?CreateINISettingCollection@@YAPEAVINISettingCollection@@XZ",
+        "?g_settingFile20b57b0@@3PEBDEB",
+        "?g_settingFile20b57b8@@3PEBDEB",
+        "?CreateINIPrefSettingCollection@@YAPEAVINISettingCollection@@XZ",
+        "?g_string1841590@@3QBDB",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

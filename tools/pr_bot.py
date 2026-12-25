@@ -332,6 +332,13 @@ a codegen-only noinline with no own body at its own RVA is still steering.
 Sibling labels in the documented form (FNV CC0, or no-licence on the retired 91e1b6e8 pin, F3 CC0, the public Fallout 4 `momusdigital/f4_decomp` CC0, the separate anonymous FO4 sibling, CRASHLOGGER_PDB, SYMBOLS) are approved project policy (AGENTS.md, docs/authorizations.md): never reject or report a leak because of one.
 The siblings' own reconstructions in their Havok and Gamebryo folders (for example FNV `src/gamebryo2.2/`, F3 `bshavok/` and `gamebryo/`) are the decomp contributors' work and are transplanted like any other sibling code under the same `SIBLING(...)` label; only original Havok/Gamebryo SDK source and material the sibling itself tags as taken from it stay excluded (docs/authorizations.md, Notes): a declared body from a sibling Havok or Gamebryo folder is not excluded material.
 Names, prototypes and types derived from SYMBOLS sources may be committed; only their addresses, raw listings or excerpts are a hygiene ground.
+A string literal in a unit is an exception (docs/authorizations.md, #4950). Allowed: the empty string; text of an
+accepted open-source library under its recorded notice (`// literal: LIBRARY`); short functional text (keys,
+identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code itself uses
+(`// literal: OBSERVED; <reason>`). Reject (hygiene, leak copied-text) an added literal that is dialogue, book, quest,
+UI or other prose, script or shader source, part of a string table or bulk list, a placeholder, or spelled in
+character or integer constants, `\\x` escapes or split strings. Reject (hygiene) one the code uses only by address:
+that is an `extern const char`.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -1415,6 +1422,8 @@ def is_write(argv):
 
 MAIN_CHECK_WORKFLOW = 'check.yml'  # "Infrastructure checks"
 MAIN_RED_TTL = 120  # seconds one lookup of main's newest finished run is reused
+# Commits that a newer one overtook are listed as finished too (cancelled), so a failure can be well down the list.
+MAIN_CHECK_RUNS = 100
 
 
 class MainWatch:
@@ -5119,7 +5128,7 @@ class Bot:
 
     def fetch_main_red(self):
         out = self.run(['gh', 'api', f'repos/{REPOSITORY}/actions/workflows/{MAIN_CHECK_WORKFLOW}/runs'
-                        '?branch=main&event=push&status=completed&per_page=5']).stdout
+                        f'?branch=main&event=push&status=completed&per_page={MAIN_CHECK_RUNS}']).stdout
         return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
 
     def refuse_unreviewed(self, number, head, judged, main=None):
@@ -5582,6 +5591,11 @@ class Bot:
         shown = {name: self.run(['git', 'show', f'{ref}:{name}'], check=False) for name in names}
         return {name: done.stdout if done.returncode == 0 else None for name, done in shown.items()}
 
+    def blob_texts(self, ref, names):
+        """Read a revision's unit texts in one Git process, keeping absent and empty files distinct."""
+        return {name: data.decode('utf-8', 'replace') if data is not None else None
+                for name, data in self.blobs(ref, names).items()}
+
     def head_blobs(self, head, names):
         """`head_blob` for many files."""
         found = self.blobs(head, names)
@@ -5701,7 +5715,7 @@ class Bot:
         Best effort: a range git cannot read here yields none, and the CI `scope` job still holds the rule.
         """
         try:
-            return header_check.check(self.root, base, head)
+            return header_check.check(self.root, base, head, read_texts=self.blob_texts)
         except subprocess.CalledProcessError:
             return []
 
@@ -6152,8 +6166,8 @@ class Bot:
         return [(fn, found[fn['report']]) for fn in rows if fn['report'] in found]
 
     @check_source_digest.source_digest_cache()
-    def companions(self, units, files, functions):
-        """{unit: [rva]} of accepted functions the PR does not name whose acceptance the PR makes stale.
+    def affected_accepted(self, units, files, functions):
+        """Return unnamed stale companions by unit and all stale RVAs, including those the PR names.
 
         A matched function's record binds the digest of its unit's include closure, so any change to
         that closure leaves the record stale, whether or not the PR lists the function. The unit is
@@ -6165,17 +6179,19 @@ class Bot:
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
         inventory = self.progress_inventory(tree)
-        named, current, out = set(functions), {}, {}
+        named, current, out, stale = set(functions), {}, {}, set()
         for fn, source in self.accepted_sources(
-                tree, inventory, target, named,
+                tree, inventory, target, set(),
                 lambda source: source['compiled'] in units or changed & set(source.get('translation_unit') or ())):
             unit = source['compiled']
             key = (unit, source.get('digest_method'))
             if key not in current:
                 current[key] = tu_digest(tree, include_closure(tree, unit), key[1]) if (tree / unit).is_file() else None
             if current[key] is not None and current[key] != source.get('digest'):
-                out.setdefault(unit, []).append(fn['rva'])
-        return {u: sorted(rs) for u, rs in out.items()}
+                stale.add(fn['rva'])
+                if fn['rva'] not in named:
+                    out.setdefault(unit, []).append(fn['rva'])
+        return {u: sorted(rs) for u, rs in out.items()}, sorted(stale)
 
     def removed_accepted(self, units, files, named):
         """RVAs of accepted functions whose unit the PR changes but whose RVA no unit of the PR names any more.
@@ -6280,10 +6296,6 @@ class Bot:
                 if before is not None and before == after:
                     out.add(rva)
         return out
-
-    def stale_accepted(self, units, files):
-        """RVAs of every accepted function of a changed unit whose record the change outdates, named or not."""
-        return sorted({r for rs in self.companions(units, files, []).values() for r in rs})
 
     def targets_at(self, ref=None):
         """RVAs with a usable published target hash at `ref` (a revision of the bot's clone), or in the tree when None."""
@@ -7157,7 +7169,8 @@ class Bot:
                 return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
-        if symbols.startswith('reports/') and record_store.is_file(self.tree / symbols):
+        if symbols.startswith('reports/') and (record_store.is_file(self.tree / symbols) or
+                                               self.put_back_unit_map(task, symbols)):
             return info
         # The record must point at a public symbol map; bind freezes this unit's names into an
         # immutable one without touching the shared map.
@@ -7173,7 +7186,28 @@ class Bot:
             bound = self.rebind_without_stale_hints(task, info, wanted, bind, bound)
         info = json.loads((task / 'task.json').read_text())
         (task / 'task.json').write_text(json.dumps(dict(info, functions=full), indent=2) + '\n')
-        return None if bound.returncode else dict(info, functions=full)
+        if bound.returncode:
+            return None
+        try:
+            shutil.copyfile(self.tree / str(info['symbols']), task / 'unit-map.json')
+        except (OSError, KeyError):  # only a speed-up; without the copy the map is bound again
+            (task / 'unit-map.json').unlink(missing_ok=True)
+        return dict(info, functions=full)
+
+    def put_back_unit_map(self, task, name):
+        """Write the unit map `name` again from the copy kept in its task; False if the copy is not that map.
+
+        A tree is cleaned before a merge, and binding the maps of a large PR again takes a process per unit. The name
+        of a map is the hash of its content, so the copy is checked against it.
+        """
+        try:
+            smap = json.loads((task / 'unit-map.json').read_text(encoding='utf-8'))
+            if hashlib.sha256(symbol_map.serialize(smap)).hexdigest() != Path(name).stem:
+                return False
+            symbol_map.create(self.tree, name, smap)
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+        return True
 
     def bind_unit_maps(self, units):
         """`bind_unit_map` of each (task, info, wanted), several at a time, in the order given."""
@@ -7260,9 +7294,8 @@ class Bot:
         return reused
 
     def confirm_all(self, dests, checked=None):
-        """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
-        by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
-        restarted record build carries on where it stopped. A run that never completes stops the build.
+        """Confirm every one-function directory, sharing a compile for siblings that all pass.
+        A restarted build skips current results. A run that never completes stops the build.
         Each directory is added to the set `checked` once the ordinary host is through with it."""
         reused = self.reuse_confirms(dests)
         if checked is not None:
@@ -7287,8 +7320,29 @@ class Bot:
                         checked.add(dest)
                     return
             raise Stop('record build did not complete')
+
+        def together(group):
+            try:
+                done = self.run([sys.executable, 'tools/verifier/wine_confirm.py', '--unit'], cwd=self.tree,
+                                input=json.dumps(list(map(str, group))).encode(), check=False,
+                                timeout=self.config['compare_timeout'])
+            except (Stop, subprocess.TimeoutExpired, OSError):
+                return False
+            return done.returncode == 0
+
+        # Leave existing verdicts (including failures and prefetch results) to the ordinary key check.
+        groups = collections.defaultdict(list)
+        for dest in dests:
+            groups[dest if (dest / '.confirm-done.json').is_file() else dest.parent].append(dest)
         with ThreadPoolExecutor(max_workers=self.record_workers(dests)) as pool:
-            for future in [pool.submit(confirm, dest) for dest in dests]:
+            grouped = [(pool.submit(together, group), group) for group in groups.values() if len(group) > 1]
+            singles = [pool.submit(confirm, group[0]) for group in groups.values() if len(group) == 1]
+            for run, group in grouped:
+                if not run.result():
+                    singles.extend(pool.submit(confirm, dest) for dest in group)
+                elif checked is not None:
+                    checked.update(group)
+            for future in singles:
                 future.result()
 
     def companion_symbol_changes(self, records_dir, companions):
@@ -7888,10 +7942,12 @@ class Bot:
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
         progress.begin('accepted', 1)
-        extra_units = state.once('companions', lambda: self.companions(units, files, functions))
+        # Keep both checkpoints for retries, but read the records only once when both answers are missing.
+        affected = functools.cache(lambda: self.affected_accepted(units, files, functions))
+        extra_units = state.once('companions', lambda: affected()[0])
         extra = sorted({r for rs in extra_units.values() for r in rs})
         # Named functions go stale too; the companion list leaves them out because they are reviewed as the PR's own.
-        stale = state.once('stale', lambda: self.stale_accepted(units, files))
+        stale = state.once('stale', lambda: affected()[1])
         check_units = {u: sorted(set(units.get(u, [])) | set(extra_units.get(u, []))) for u in {*units, *extra_units}}
         everything = functions + extra
         sfx = '-c' if extra else ''
@@ -8238,15 +8294,16 @@ class Bot:
         shutil.rmtree(scratch, ignore_errors=True)
         flags = set()
         try:
-            for pair in origin_pairs(units):
+            pairs = list(origin_pairs(units))
+            before = self.blobs(base, (name for pair in pairs for name in pair))
+            for pair in pairs:
                 files = []
                 for name in pair:
-                    shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
-                    if shown.returncode:
+                    if before[name] is None:
                         continue
                     path = scratch / name
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(shown.stdout)
+                    path.write_bytes(before[name])
                     files.append(path)
                 for hit in check_origin.check_unit(files, clones, root=scratch) if files else ():
                     if hit.get('trivial') or hit.get('fork_of'):
@@ -9884,17 +9941,14 @@ class Bot:
         """{path: (new text, [kinds])} for the PR's changed unit files that a mechanical repair applies to."""
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         edits = {}
-        for item in files:
-            name = item['filename']
-            if item.get('status') == 'removed' or not name.startswith(SCOPE_PREFIX) or not name.endswith(('.h', '.cpp')):
-                continue
+        names = [item['filename'] for item in files if item.get('status') != 'removed'
+                 and item['filename'].startswith(SCOPE_PREFIX) and item['filename'].endswith(('.h', '.cpp'))]
+        for name, main_text in self.blob_texts('origin/main', names).items():
             path = self.tree / name
             try:
                 text = path.read_bytes().decode('utf-8')
             except (OSError, UnicodeDecodeError):
                 continue
-            there = self.run(['git', 'show', f'origin/main:{name}'], check=False)
-            main_text = there.stdout.decode('utf-8', 'replace') if there.returncode == 0 else None
             new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted, only_with_new=True)
             if new == text:
                 continue
@@ -11448,9 +11502,11 @@ def force_restart_exit():
 DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
 # A restart leaves slots empty until the last running PR is done, so a busy bot groups the updates of this many seconds
-# after its start into one. An idle bot, one that was sent /update, and one that does not pin origin/main itself (its
-# operator set the pin, perhaps to go back) restarts at once.
+# after its start into one, or UPDATES_AT_MOST of them if that many come sooner. An idle bot,
+# one that was sent /update, and one that does not pin origin/main itself (its operator set the pin, perhaps to go back)
+# restarts at once.
 UPDATE_EVERY = 3 * 3600
+UPDATES_AT_MOST = 5
 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
@@ -11464,7 +11520,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file: once its text differs from what it held at start, and no PR is running, the
-    bot has run for UPDATE_EVERY, there is no `watcher` or `board` was sent an /update, the loop stops
+    bot has run for UPDATE_EVERY, the text has changed UPDATES_AT_MOST times, there is no `watcher` or
+    `board` was sent an /update, the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
     revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
@@ -11571,6 +11628,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     draining = False
     timer_draining = False
     pin_noted = False  # whether the log says that a new pin waits
+    pin_seen, updates = marker_at_start, 0  # the pin at the last look, and how many new ones came since the start
     drain_started = None
     watch_job, watched = None, None
     board_job = None
@@ -11639,13 +11697,18 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
-            pinned = restart_on and not draining and marker_text(restart_on) != marker_at_start
+            pin_now = marker_text(restart_on) if restart_on else None
+            if pin_now is not None and pin_now != pin_seen:  # None: the file could not be read at this look
+                pin_seen, updates = pin_now, updates + 1
+            pinned = restart_on and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
-            if pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY:
+            if (pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY
+                    and updates < UPDATES_AT_MOST):
                 if not pin_noted:
                     pin_noted = True
                     print(f'{stamp()} poll: a new revision is pinned; restarting onto it when no PR is running; if some '
-                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, no new PR starts from then on', flush=True)
+                          f'still run in {round((UPDATE_EVERY - tick_now + started) / 60)} min, or once {UPDATES_AT_MOST} updates '
+                          'have come, no new PR starts from then on', flush=True)
             elif pinned:
                 draining = True
                 drain_started = tick_now
@@ -12246,7 +12309,7 @@ def main(argv=None):
     p.add_argument('--interval', type=int, default=60)
     p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
-                   'at once or, with a watch on main and PRs running, within three hours of the start, take no new work, let the running PRs finish, then exit for the supervisor to restart')
+                   'at once or, with a watch on main and PRs running, within three hours of the start or five new texts, take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')

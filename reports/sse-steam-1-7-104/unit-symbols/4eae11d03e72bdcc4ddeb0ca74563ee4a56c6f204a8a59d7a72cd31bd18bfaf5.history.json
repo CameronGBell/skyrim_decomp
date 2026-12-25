@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4eae11d03e72bdcc4ddeb0ca74563ee4a56c6f204a8a59d7a72cd31bd18bfaf5.json",
+  "versions": [
+    {
+      "sha256": "4eae11d03e72bdcc4ddeb0ca74563ee4a56c6f204a8a59d7a72cd31bd18bfaf5",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13aaae0@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UHandler13aaae0@bnet@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13aaae0@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13aaae0@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z",
+        "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z",
+        "??RHandler13aaae0@bnet@@QEBAXU?$CallbackParams@V?$UniquePtr@VResponse13aaae0@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@1@@Z"
+      ]
+    }
+  ]
+}

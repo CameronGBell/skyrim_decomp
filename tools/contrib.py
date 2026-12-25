@@ -39,6 +39,7 @@ import argparse
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
+import functools
 import hashlib
 import json
 import ntpath
@@ -4494,21 +4495,30 @@ def git_blob(ctx, ref, name):
     return proc.stdout if proc.returncode == 0 else None
 
 
+def fork_point(ctx, base, head='HEAD'):
+    """Where the branch left `base`, as the bot reads it: what main changed since is not the branch's."""
+    # `head` may be an index tree, which has no merge base; its commit is HEAD.
+    for tip in (head, 'HEAD'):
+        fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
+        if fork:
+            return fork
+    return base
+
+
 def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=False):
     """Shared deterministic submission checks; acceptance remains the project's separate gate."""
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
 
+    @functools.cache
+    def fork():
+        # Asked for only once a file passed the name checks: refusing a private file needs no Git.
+        return fork_point(ctx, base, head)
+
     def base_text(name):
-        # Where the branch left `base`, as the bot reads it: a comment removed from main since is not the branch's.
-        # `head` may be an index tree, which has no merge base; its commit is HEAD.
-        for tip in (head, 'HEAD'):
-            fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
-            if fork:
-                break
-        blob = git_blob(ctx, fork or base, name)
+        blob = git_blob(ctx, fork(), name)
         return None if blob is None else blob.decode('utf-8', 'replace')
-    problems = validate(ctx, rows, head, details, base_text)
+    problems = validate(ctx, rows, head, details, base_text, fork)
     if not problems:
         problems += publication_problems(ctx, base, rows, head, scope=scope)
     return problems
@@ -4641,7 +4651,7 @@ def cmd_preflight(ctx, args):
     details = {}
     with memo_scope():
         problems = intake_problems(ctx, base, head=head, files=files, details=details, scope=True)
-        reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
+        reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files], fork)
         warnings = details.get('warnings', [])
         dependents = check_dependents(ctx, changes, head, problems, warnings)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -4995,6 +5005,14 @@ def stale_tools(ctx, up=None):
 
 
 def cmd_submit(ctx, args):
+    from scoped_memo import memo_scope
+    # The accepted records are the project's and do not change while a submission is checked, so its two
+    # source checks and the confirmation list share one load of them.
+    with memo_scope():
+        return submit(ctx, args)
+
+
+def submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
         return submit_notes(ctx, args, branch)
@@ -5034,7 +5052,7 @@ def cmd_submit(ctx, args):
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation
-    reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
+    reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files], fork_point(ctx, base))
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
     claim_numbers = set()

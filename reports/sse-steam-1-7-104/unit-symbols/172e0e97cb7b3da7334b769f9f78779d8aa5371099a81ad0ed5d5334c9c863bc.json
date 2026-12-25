@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function81e780@@YA_NPEAUObject_81e780@@@Z": {
+      "rva": 8513408,
+      "size": 200
+    },
+    "?Function81dac0@@YAXPEAUObject_81e780@@@Z": {
+      "rva": 8510144,
+      "size": null
+    },
+    "?Function81e070@@YAXPEAUObject_81e780@@@Z": {
+      "rva": 8511600,
+      "size": null
+    },
+    "?g_number1820e34@@3MA": {
+      "rva": 25300532,
+      "size": null
+    },
+    "?GetDistanceSquared@BGSWorldLocation@@QEBAMAEBV1@@Z": {
+      "rva": 2756336,
+      "size": null
+    },
+    "?g_number17ff7dc@@3MA": {
+      "rva": 25163740,
+      "size": null
+    },
+    "?Function81e850@@YAXPEAUObject_81e780@@@Z": {
+      "rva": 8513616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function81e780@@YA_NPEAUObject_81e780@@@Z",
+        "rva": "0x81e780",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function81dac0@@YAXPEAUObject_81e780@@@Z",
+        "rva": "0x81dac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function81e070@@YAXPEAUObject_81e780@@@Z",
+        "rva": "0x81e070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_number1820e34@@3MA",
+        "rva": "0x1820e34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDistanceSquared@BGSWorldLocation@@QEBAMAEBV1@@Z",
+        "rva": "0x2a0ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_number17ff7dc@@3MA",
+        "rva": "0x17ff7dc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function81e850@@YAXPEAUObject_81e780@@@Z",
+        "rva": "0x81e850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

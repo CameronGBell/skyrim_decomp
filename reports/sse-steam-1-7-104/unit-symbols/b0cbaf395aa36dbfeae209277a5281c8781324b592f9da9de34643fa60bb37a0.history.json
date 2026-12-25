@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0cbaf395aa36dbfeae209277a5281c8781324b592f9da9de34643fa60bb37a0.json",
+  "versions": [
+    {
+      "sha256": "b0cbaf395aa36dbfeae209277a5281c8781324b592f9da9de34643fa60bb37a0",
+      "base": null,
+      "added": [
+        "__real@43340000",
+        "?IsPointInBounds@BSNavmeshBounds_11ec320@@QEBA_NAEBUNiPoint3_11ec320@@@Z",
+        "?Function11fa5f0@@YA_NAEBUNiPoint3_11ec320@@000AEAMMM@Z"
+      ]
+    }
+  ]
+}

@@ -39,6 +39,14 @@ as an advisory finding). Check the PR head before and after reading the diff and
 State your exact model ID honestly. You must not claim to be independent or the project's reviewer.
 If you cannot identify your model, say so instead of inventing an ID.
 
+A string literal is an exception (docs/authorizations.md, #4950); `extern const char` stays the default. Allowed:
+the empty string; an accepted open-source library's own text (`// literal: LIBRARY`); short functional text (keys,
+identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code itself uses, after
+the `extern` form was tried and did not match (`// literal: OBSERVED; <reason>`). Under String literals count as
+blocking any added literal that is prose (dialogue, book, quest, UI or other), script or shader source, part of a
+table or bulk list, used only by address, a placeholder or spelled another way, and any whose comment's reason the
+function does not show.
+
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes
 justified solely by a byte match (e.g. noinline or forced inlining), missing or conflicting
