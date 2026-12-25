@@ -19,6 +19,7 @@ struct MonthAndDay
 
 struct CalendarDate
 {
+    // Puts a year to a month and a day.
     CalendarDate(MonthAndDay a_monthAndDay, std::uint16_t a_year) :
         month(a_monthAndDay.month), day(a_monthAndDay.day), year(a_year)
     {}

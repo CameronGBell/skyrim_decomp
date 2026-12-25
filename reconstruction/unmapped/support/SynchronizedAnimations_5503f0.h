@@ -1,13 +1,14 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SynchronizedAnimations, HasRecord, SyncedReference5503f0, GetData, GetHandle, InstanceIterator5503f0, InstanceArray5503f0, a_current, a_reference, a_rhs, begin, capacity, current, data, end, found, guard, handle, instances, it, lock, size, unk00, unk0C, unk14: GUESS(low)
-// BGSSynchronizedAnimationInstance, BSReadWriteLock, BSReadLockGuard: from the included headers, labelled there
+// SynchronizedAnimations, HasRecord, SyncedReference5503f0, GetHandle, InstanceArray5503f0, a_reference, found, guard, handle, instances, it, lock, unk00: GUESS(low)
+// BSTArray, BSTArrayHeapAllocator, BGSSynchronizedAnimationInstance, BSReadWriteLock, BSReadLockGuard: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/BSTArray_ce0a20.h"
 #include "BGSSynchronizedAnimationInstance_54d4c0.h"
 
 struct SyncedReference5503f0
@@ -18,57 +19,8 @@ struct SyncedReference5503f0
     std::uint32_t handle;  // 00
 };
 
-// Walks the instances.
-class InstanceIterator5503f0
-{
-public:
-    // Stands on an instance.
-    InstanceIterator5503f0(BGSSynchronizedAnimationInstance** a_current) : current(a_current) {}
-    // Written out, as the merged SyncRecordIterator54d4c0 does.
-    ~InstanceIterator5503f0() {}
-
-    // The instance the iterator stands on.
-    BGSSynchronizedAnimationInstance* operator*() const { return *current; }
-    // Steps to the next instance.
-    InstanceIterator5503f0& operator++()
-    {
-        ++current;
-        return *this;
-    }
-    // Reports whether the two stand on different instances.
-    bool operator!=(const InstanceIterator5503f0& a_rhs) const { return current != a_rhs.current; }
-
-    BGSSynchronizedAnimationInstance** current;  // 00
-};
-
-struct InstanceArray5503f0
-{
-    // Gives the first place of the array.
-    BGSSynchronizedAnimationInstance** GetData() { return data; }
-
-    // The first instance, or nothing when there is none.
-    InstanceIterator5503f0 begin()
-    {
-        if (!size) {
-            return InstanceIterator5503f0(nullptr);
-        }
-        return InstanceIterator5503f0(GetData());
-    }
-    // One past the last instance, or nothing when there is none.
-    InstanceIterator5503f0 end()
-    {
-        if (!size) {
-            return InstanceIterator5503f0(nullptr);
-        }
-        return InstanceIterator5503f0(GetData() + size);
-    }
-
-    BGSSynchronizedAnimationInstance** data;      // 00
-    std::uint32_t                      capacity;  // 08
-    std::uint32_t                      unk0C;     // 0C
-    std::uint32_t                      size;      // 10
-    std::uint32_t                      unk14;     // 14
-};
+// The instances of a list.
+using InstanceArray5503f0 = BSTArray<BGSSynchronizedAnimationInstance*, BSTArrayHeapAllocator>;
 
 // A list of synchronized animations with a lock.
 class SynchronizedAnimations

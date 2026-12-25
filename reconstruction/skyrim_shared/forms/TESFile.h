@@ -84,7 +84,7 @@ public:
     std::uint32_t GetCurrentSubRecordType();
     TESFile* Duplicate(std::uint32_t a_cacheSize = 0x4000);
     void Function1cdf30(std::uint32_t a_arg);
-    // The part of the file that has been read, from zero to one.
+    // The part of the file that has been read, from zero to one. The size of an open file is not tested for zero.
     float GetReadPart();  // compared: 0x1ce670
 
 private:

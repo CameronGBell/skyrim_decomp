@@ -7,6 +7,7 @@
 #include "DayOfYear_222df0.h"
 
 // Finds the month of a day. A number above the days of the year becomes that of the last day.
+// BUG: original: the number that equals the days of the year is one too high as well, but it stays as it is.
 inline MonthAndDay FindMonth(std::uint16_t a_day)
 {
     std::uint16_t month = 1;

@@ -14,6 +14,7 @@
 constexpr float kTiny = 1.0e-8f;
 
 // Sets a number to zero when it is almost zero.
+// Leaves a number alone that is zero already.
 inline void ClearTinyNumber(float& a_number)
 {
     if (std::fabs(a_number) <= kTiny && a_number != 0.0f) {

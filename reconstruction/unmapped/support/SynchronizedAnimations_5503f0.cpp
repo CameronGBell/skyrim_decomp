@@ -11,7 +11,7 @@ bool SynchronizedAnimations::HasRecord(const SyncedReference5503f0& a_reference)
 {
     BSReadLockGuard guard(lock);
     bool            found = false;
-    for (InstanceIterator5503f0 it = instances.begin(); it != instances.end() && !found; ++it) {
+    for (InstanceArray5503f0::Iterator it = instances.Begin(); it != instances.End() && !found; ++it) {
         found = (*it)->HasRecord(a_reference.GetHandle());
     }
     return found;
