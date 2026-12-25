@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_15c17a0.h"
 
+// Gives the host the event with the identifier of every piece of content, if the host has set a callback.
 void SendHostEvent(std::uint32_t a_event, std::vector<CreationInfo*> a_contents)
 {
     std::vector<HostValue> values;

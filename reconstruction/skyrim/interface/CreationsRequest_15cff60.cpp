@@ -8,6 +8,7 @@
 
 #include <cstdlib>
 
+// Starts at a random number and takes the next one that no request has.
 std::int32_t CreationsRequest::MakeId()
 {
     std::int32_t id = rand() % kMadeIds;

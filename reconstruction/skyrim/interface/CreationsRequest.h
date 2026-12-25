@@ -24,7 +24,8 @@ public:
     static constexpr std::uint32_t kDefaultCount = 10;
     static constexpr std::uint32_t kMostCount = 150;
 
-    // Numbers of the requests that two of the callbacks look for. MakeId gives the numbers below kMadeIds.
+    // Numbers of the requests that two of the callbacks look for. MakeId starts at a random number below kMadeIds
+    // and counts up from there while the number is taken, so what it gives can be higher.
     static constexpr std::int32_t kId_0 = 0;
     static constexpr std::int32_t kId_6 = 6;
     static constexpr std::int32_t kMadeIds = 0x1000;
@@ -34,7 +35,7 @@ public:
 
     static CreationsRequest* At(std::uint32_t a_index) { return static_cast<CreationsRequest**>(all.QBuffer())[a_index]; }
 
-    // Walks the list of all requests.
+    // Walks the list of all requests. The list pointer always is the address of that list, so the count is read from it directly.
     struct Iterator
     {
         bool              Valid() const { return index < all.iSize; }
@@ -58,6 +59,7 @@ public:
     }
 
     static CreationsRequest* FindByName(const char* a_name);          // compared: 0x15cfa00
+    // Makes a request with a number from MakeId for one of two events and adds it to the list of all requests.
     static CreationsRequest* Create(const char* a_name, bool a_unk);  // compared: 0x15cfca0
     // Makes a request and adds it to the list of all requests.
     static CreationsRequest* Create(const char* a_name, std::int32_t a_id, std::int32_t a_event, bool a_localize);  // compared: 0x15cfbb0

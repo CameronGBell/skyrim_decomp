@@ -31,7 +31,7 @@ CreationsRequest* CreationsRequest::Create(const char* a_name, std::int32_t a_id
     return request;
 }
 
-// Makes a request with a number of its own for one of two events.
+// Makes a request with a number of its own for one of two events and adds it to the list of all requests.
 CreationsRequest* CreationsRequest::Create(const char* a_name, bool a_unk)
 {
     CreationsRequest* request;
@@ -44,6 +44,7 @@ CreationsRequest* CreationsRequest::Create(const char* a_name, bool a_unk)
     return request;
 }
 
+// Compares the two names letter by letter in lower case. A null name matches no request.
 bool CreationsRequest::HasName(const char* a_name) const
 {
     if (a_name) {
@@ -66,6 +67,7 @@ CreationsRequest* CreationsRequest::FindByName(const char* a_name)
     return nullptr;
 }
 
+// Restarts the request with the number 6 and gives it the content that the second detail carries.
 void CreationsRequest::OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
     std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result)
 {
@@ -76,7 +78,7 @@ void CreationsRequest::OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYP
     }
 }
 
-// Also hands a number of every piece of content to Function15e3c30.
+// Does the same for the request with the number 0. Also hands a number of every piece of content to Function15e3c30.
 void CreationsRequest::OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
     std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result)
 {
@@ -85,7 +87,7 @@ void CreationsRequest::OnContents15cf290(MarketplaceEvent::MARKETPLACE_EVENT_TYP
     if (request && a_details[1].contents) {
         request->TakeContents(a_details[1].contents, 0, true);
     }
-    const std::vector<CreationInfo*> contents = request->contents;
+    const std::vector<CreationInfo*> contents = request->contents;  // BUG: original; not tested for null here either
     for (std::size_t i = 0; i < contents.size(); ++i) {
         const CreationInfo* info = contents[i];
         if (info->unk108 != CreationInfo::kNotSet) {

@@ -14,5 +14,5 @@
 constexpr std::int32_t kNewEvent_3B = 0x3B;
 constexpr std::int32_t kNewEvent_3C = 0x3C;
 
-// Takes one of the two numbers at the end of a piece of content; what it does with it is not known here.
+// Takes CreationInfo::unk108 of a piece of content, or unk100 if that one is not set; what it does with it is not known here.
 void Function15e3c30(std::uint64_t a_id);  // callee at 0x15e3c30, declared only
