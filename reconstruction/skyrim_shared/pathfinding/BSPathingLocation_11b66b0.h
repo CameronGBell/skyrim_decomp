@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; community headers; the FNV and Fallout 3 siblings, named by the origin check only).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB layout; community headers; the FNV and Fallout 3 siblings, named by the origin check only; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: declarations follow BSPathingLocation_11b6900 and the CrashLogger layout; bodies are original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,7 +6,7 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator=, NiPoint3::operator*, NiPoint3::operator+, NiPoint3::operator+=, BSPathingCell::IncRef, BSPathingCell::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingCell::refCount, BSTSmartPointer::ptr: GUESS(low)
 // BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingLocation::Function11b6cf0, BSPathingLocation::Function11b83e0, BSPathingLocation::Flag, BSPathingLocation::kHasNavMeshInfo, BSPathingLocation::kNoTriangle: GUESS(low)
-// BSNavmeshInfo::unk00, BSNavmeshInfoArray::data, BSNavmeshInfoArray::capacity, BSNavmeshInfoArray::size, PathingCellInfoMap, PathingCellInfoMap::Unk_00, PathingCellInfoMap::Lookup, g_pathingCellInfoMap, NavMeshTrianglePoint11b66b0, NavMeshTrianglePoint11b66b0::navMesh, NavMeshTrianglePoint11b66b0::triangle, NavMeshTrianglePoint11b66b0::unk0A, NavMeshTrianglePoint11b66b0::point, NavMeshTrianglePoint11b6760, NavMeshTrianglePoint11b6760::navMesh, NavMeshTrianglePoint11b6760::triangle, NavMeshTrianglePoint11b6760::unk0A, NavMeshTrianglePoint11b6760::point: GUESS(low)
+// BSNavmeshInfo::unk00, BSNavmeshInfoArray::data, BSNavmeshInfoArray::capacity, BSNavmeshInfoArray::size, PathingCellInfoMap, PathingCellInfoMap::Unk_00, PathingCellInfoMap::Lookup, g_pathingCellInfoMap, NavMeshTrianglePoint11b66b0, NavMeshTrianglePoint11b66b0::navMesh, NavMeshTrianglePoint11b66b0::triangle, NavMeshTrianglePoint11b66b0::unk0A, NavMeshTrianglePoint11b66b0::point, NavMeshTrianglePoint11b6760, NavMeshTrianglePoint11b6760::navMesh, NavMeshTrianglePoint11b6760::triangle, NavMeshTrianglePoint11b6760::unk10, NavMeshTrianglePoint11b6760::point: GUESS(low)
 // Adapted bodies: none known. The origin check reports NiPoint3::operator=, NiPoint3::operator*, NiPoint3::operator+ and NiPoint3::operator+= as similar to
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28, :43 and :58 (MIT), momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0);
 // those files were not opened while drafting and nothing was adapted from them.
@@ -17,6 +17,13 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:105 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:103 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 resembles NiPoint3::operator+= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:908 resembles BSPathingCell::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// a_x, a_y, a_z, a_rhs, a_scale, a_cell, a_source, a_other, a_location, next, previous: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -170,11 +177,13 @@ struct NavMeshTrianglePoint11b66b0
 // A triangle of a navmesh and a point, with the point at 0x18.
 struct NavMeshTrianglePoint11b6760
 {
-    BSNavmesh* navMesh;      // 00
-    std::uint16_t triangle;  // 08
-    std::uint16_t unk0A[7];  // 0A
-    NiPoint3 point;          // 18
+    BSNavmesh* navMesh;               // 00
+    std::uint16_t triangle;           // 08
+    alignas(8) std::uint32_t unk10;   // 10
+    alignas(8) NiPoint3 point;  // 18
 };
+static_assert(offsetof(NavMeshTrianglePoint11b6760, unk10) == 0x10, "NavMeshTrianglePoint11b6760::unk10 offset");
+static_assert(offsetof(NavMeshTrianglePoint11b6760, point) == 0x18, "NavMeshTrianglePoint11b6760::point offset");
 
 class BSPathingLocation
 {
@@ -188,6 +197,8 @@ public:
 
     BSPathingLocation(const NavMeshTrianglePoint11b66b0& a_source);                               // compared: 0x11b66b0
     BSPathingLocation(const NavMeshTrianglePoint11b6760& a_source);                               // compared: 0x11b6760
+    BSPathingLocation(const BSPathingLocation& a_other);  // callee at 0x11b6600, declared only
+    ~BSPathingLocation();                                 // callee at 0x11b6ab0, declared only
     void Function11b6cf0(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell);  // compared: 0x11b6cf0
     void Function11b83e0(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell);  // compared: 0x11b83e0
 

@@ -4,7 +4,7 @@
 // Adapted bodies: BSReadLockGuard follows CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), through the included header; no other
 // BSReadWriteLock, BSReadLockGuard, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the included headers
 // MovementPathManagerArbiter_11d4470, IMovementQueryPathingState_11d4470: EXE_RTTI STANDIN
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot0B, HasRequestInState0, HasRequestInState3, HasRequestInState2, HasRequestInState1: GUESS(low)
+// GetRequest, a_request, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot0B, HasRequestInState0, HasRequestInState3, HasRequestInState2, HasRequestInState1: GUESS(low)
 // unk28, unk30, unk38, unk40, pathingState, unk4C, request, unk58, unk60, lock, unk70, unk78: GUESS(low)
 #pragma once
 
@@ -21,7 +21,8 @@
 class IMovementQueryPathingState_11d4470 : public IMovementInterface
 {
 public:
-    virtual void Slot01() = 0;              // 01
+    // Hands out the current request; true when there is one.
+    virtual bool GetRequest(BSTSmartPointer<CountedObject>& a_request) = 0;  // 01
     virtual void Slot02() = 0;              // 02
     virtual void Slot03() = 0;              // 03
     virtual void Slot04() = 0;              // 04
@@ -46,7 +47,7 @@ public:
     MovementPathManagerArbiter_11d4470();
     ~MovementPathManagerArbiter_11d4470() override;
 
-    void Slot01() override;
+    bool GetRequest(BSTSmartPointer<CountedObject>& a_request) override;  // compared: 0x11d3f30
     void Slot02() override;
     void Slot03() override;
     void Slot04() override;
