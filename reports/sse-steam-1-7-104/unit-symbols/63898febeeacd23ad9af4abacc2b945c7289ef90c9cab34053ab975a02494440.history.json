@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63898febeeacd23ad9af4abacc2b945c7289ef90c9cab34053ab975a02494440.json",
+  "versions": [
+    {
+      "sha256": "63898febeeacd23ad9af4abacc2b945c7289ef90c9cab34053ab975a02494440",
+      "base": null,
+      "added": [
+        "?ProcessMouseMove@LockpickingMenu@@UEAA_NPEAVMouseMoveEvent@@@Z",
+        "?g_lockpickEventA3258008@@3VBSFixedString@@A",
+        "?g_mouseSensitivity20baf98@@3MA",
+        "?g_frameTime327560c@@3MA",
+        "?RotatePick94fad0@LockpickingMenu@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

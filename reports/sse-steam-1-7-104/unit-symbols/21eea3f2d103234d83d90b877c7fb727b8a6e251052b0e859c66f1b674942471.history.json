@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21eea3f2d103234d83d90b877c7fb727b8a6e251052b0e859c66f1b674942471.json",
+  "versions": [
+    {
+      "sha256": "21eea3f2d103234d83d90b877c7fb727b8a6e251052b0e859c66f1b674942471",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function42b140@@YAXPEAV?$vector@UElem_42b140@@V?$allocator@UElem_42b140@@@std@@@std@@@Z",
+        "??1Sub_42b140@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

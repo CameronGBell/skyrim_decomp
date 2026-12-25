@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1bfd1c7ba47cf7784f2948561804ecac47999cc6bf80f5e80075ab406225914.json",
+  "versions": [
+    {
+      "sha256": "f1bfd1c7ba47cf7784f2948561804ecac47999cc6bf80f5e80075ab406225914",
+      "base": null,
+      "added": [
+        "?OnGameOverlayActivated@BSWin32SystemUtility@@QEAAXPEAUGameOverlayActivated_t@@@Z"
+      ]
+    }
+  ]
+}

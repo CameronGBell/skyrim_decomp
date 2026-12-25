@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f3086b71b83bac52a889417ef5bf7c559bb2302ff43ceb11dc117cd8dd790a9.json",
+  "versions": [
+    {
+      "sha256": "1f3086b71b83bac52a889417ef5bf7c559bb2302ff43ceb11dc117cd8dd790a9",
+      "base": null,
+      "added": [
+        "?FreeFunction_aa2ad0@@YAIXZ",
+        "?g_lockState@@3PEAULockState@@EA"
+      ]
+    }
+  ]
+}

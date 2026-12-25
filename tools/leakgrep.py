@@ -19,7 +19,7 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
                               'random', 'istream', 'ostream', 'sstream', 'fstream',
-                              'DirectXMath.h', 'corecrt_stdio_config.h'))
+                              'DirectXMath.h', 'DirectXPackedVector.h', 'corecrt_stdio_config.h'))
 MNEMONICS = ('mov movzx movsx movaps movups movss movsd lea push pop call jmp je jne jz jnz ja jae jb jbe jg jge '
              'jl jle cmp test xor and or add sub adc sbb imul mul idiv div inc dec shl shr sar sal rol ror neg not '
              'fld fstp fild fistp fadd fmul fsub fdiv fxch xchg cmov\\w+ set\\w+ rep\\s+movs\\w ret retn').split()
@@ -135,20 +135,36 @@ def censor_line(line, private=(), passes=8):
     return line if not hits else '<withheld: %s>' % ', '.join(sorted(set(hits)))
 
 
+HUNK = re.compile(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@')
+
+
 def added_lines(diff):
-    """Yield (file, new line number, text) for each added line of a zero-context unified diff."""
-    name, number = None, 0
-    for raw in diff.splitlines():
-        if raw.startswith('+++ '):
-            name = raw[4:].removeprefix('b/')
-        elif raw.startswith('@@'):
-            m = re.search(r'\+(\d+)', raw)
-            number = int(m.group(1)) if m else 0
+    """Yield (file, new line number, text) for each added line of a unified diff.
+
+    An added line `++ x` reads `+++ x` in the diff. It must not pass for a file header, which would rename or hide
+    the rest of the file. A header stands outside a hunk, by the counts of its `@@` line, and right after a `--- `
+    line; only the first one may stand alone. Callers that give one file's lines under a smaller count stay correct,
+    since they hold no `--- ` line. A form feed or another odd line break does not end a diff line: a line that
+    holds one is given in its parts and whole, since a rule may be met by either.
+    """
+    name, number, old, new, previous = None, 0, 0, 0, ''
+    for raw in diff.split('\n'):
+        outside = old <= 0 and new <= 0
+        if raw.startswith('+++ ') and outside and (name is None or previous.startswith('--- ')):
+            name = raw[4:].rstrip('\r').removeprefix('b/')
+        elif m := HUNK.match(raw):
+            old, new = (int(m[i]) if m[i] else 1 for i in (1, 3))
+            number = int(m[2])
         elif raw.startswith('+') and name and name != '/dev/null':
-            yield name, number, raw[1:]
-            number += 1
-        elif raw.startswith(' '):
-            number += 1
+            parts = raw[1:].splitlines() or ['']
+            for text in parts if len(parts) == 1 else [*parts, raw[1:]]:
+                yield name, number, text
+            number, new = number + 1, new - 1
+        elif raw.startswith('-'):
+            old -= 1
+        elif raw.startswith(' ') or raw in ('', '\r'):  # git can write an empty context line without its space
+            number, old, new = number + 1, old - 1, new - 1
+        previous = raw if outside else ''
 
 
 def scan_diff(diff, private=()):
@@ -189,7 +205,7 @@ def main(argv=None):
     p.add_argument('--private-list', type=Path, default=PRIVATE_LIST)
     a = p.parse_args(argv)
     if a.diff:
-        diff = sys.stdin.read() if str(a.diff) == '-' else a.diff.read_text(errors='replace')
+        diff = (sys.stdin.buffer.read() if str(a.diff) == '-' else a.diff.read_bytes()).decode('utf-8', 'replace')
     elif a.base and a.head:
         diff = subprocess.run(['git', 'diff', '--no-renames', '--no-color', '-U0', '--diff-algorithm=minimal',
                                a.base + '...' + a.head, '--'], cwd=a.repo, capture_output=True, check=True

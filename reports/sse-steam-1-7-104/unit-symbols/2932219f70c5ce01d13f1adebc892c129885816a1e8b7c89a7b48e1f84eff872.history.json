@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2932219f70c5ce01d13f1adebc892c129885816a1e8b7c89a7b48e1f84eff872.json",
+  "versions": [
+    {
+      "sha256": "2932219f70c5ce01d13f1adebc892c129885816a1e8b7c89a7b48e1f84eff872",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12f6510@@YA?AUOut_12f6510@@PEAX00PEAVProvider_12f6510@@@Z",
+        "?g_alloc_12f6510@@3P6APEAX_K@ZEA",
+        "??0Req_12f6510@@QEAA@PEAX00$$QEAUDeleterPair_12f6510@@@Z",
+        "?Deleter_12ede90@@YAXPEAX@Z",
+        "?GetSingleton_12fc5f0@@YAPEAUSingleton_12f6510@@XZ",
+        "?Submit_13485b0@Manager_12f6510@@QEAA?AUOut_12f6510@@AEBUHandle_12f6510@@@Z",
+        "??1DeleterPair_12f6510@@QEAA@XZ",
+        "??1Handle_12f6510@@QEAA@XZ"
+      ]
+    }
+  ]
+}

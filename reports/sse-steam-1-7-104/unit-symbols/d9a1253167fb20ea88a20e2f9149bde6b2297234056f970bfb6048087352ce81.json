@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function18c770@@YAXPEAUSelf_18c770@@PEAUStream_18c770@@@Z": {
+      "rva": 1623920,
+      "size": 215
+    },
+    "?WriteBytes_18c770@@YAXPEAUStream_18c770@@PEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    },
+    "?WriteVal_18c770@@YAXPEAUStream_18c770@@PEBII@Z": {
+      "rva": 1551744,
+      "size": null
+    },
+    "?WritePtr_18c770@@YAXPEAUStream_18c770@@PEBXI@Z": {
+      "rva": 6527888,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function18c770@@YAXPEAUSelf_18c770@@PEAUStream_18c770@@@Z",
+        "rva": "0x18c770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteBytes_18c770@@YAXPEAUStream_18c770@@PEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteVal_18c770@@YAXPEAUStream_18c770@@PEBII@Z",
+        "rva": "0x17ad80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WritePtr_18c770@@YAXPEAUStream_18c770@@PEBXI@Z",
+        "rva": "0x639b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

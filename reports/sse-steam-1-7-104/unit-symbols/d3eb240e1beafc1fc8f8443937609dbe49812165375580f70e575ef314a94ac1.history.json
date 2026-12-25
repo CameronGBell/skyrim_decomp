@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d3eb240e1beafc1fc8f8443937609dbe49812165375580f70e575ef314a94ac1.json",
+  "versions": [
+    {
+      "sha256": "d3eb240e1beafc1fc8f8443937609dbe49812165375580f70e575ef314a94ac1",
+      "base": null,
+      "added": [
+        "?Visit@WornHasKeywordVisitor@InventoryUtils@@UEAA?AW4VisitResult@IItemChangeVisitor@InventoryChanges@@PEAVInventoryEntryData@@@Z",
+        "?IsWorn@ExtraDataList@@QEAA_N_N0@Z",
+        "?Function1d8a50@@YAPEAVBGSKeywordForm@@PEAVTESBoundObject@@@Z"
+      ]
+    }
+  ]
+}

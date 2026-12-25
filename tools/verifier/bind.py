@@ -57,7 +57,8 @@ the game encodes; in order:
    image, when that RVA is one of the pack's listed references of this function (so a
    misaligned candidate cannot bind a wrong address: the decoded value must be a known target).
    A table read through the image base (`[base + index + table]`) is not in the pack's list; there the
-   target's own code must have such an operand at that offset (`image_base_fields`);
+   target's own code must have such an operand at that offset (`image_base_fields`; a range that cannot be
+   decoded to its end is read up to the function's first switch table);
 4. the one pack reference whose community name equals the symbol's qualified name, or failing
    that its member name.
 
@@ -136,6 +137,7 @@ import shutil
 import struct
 import subprocess
 import sys
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -604,21 +606,67 @@ def image_base_fields(image, rva, size):
     """{field offset: target RVA} of the function's image-base-relative operands (`[base + index + table]`).
 
     The analysis lists no reference for such an operand, so a pack does not name a table read this way. The
-    image's own code does: the operand's base register holds the image base. Empty when it cannot be decoded.
+    image's own code does: the operand's base register holds the image base. A range that cannot be decoded to
+    its end is read up to the function's first switch table. Empty when there is none, when decoding does not end
+    exactly there, or when an operand names a place in what was read as code.
     """
     if image is None or not size:
         return {}
+    imagemodel, x64 = decoder()
+    end = rva + size
+    try:
+        code = image.read(rva, size, 'bind')[1]
+        rows = imagemodel.field_records(code, rva, size, image.image_base, end)[0]
+    except Reject:
+        return {}
+    except x64.DecodeError:
+        table = switch_table_offset(code, rva, image.image_base)
+        if table is None:
+            return {}
+        rows, _insns, _flags, stop = imagemodel.field_records(code, rva, size, image.image_base, end, table_start=table)
+        if stop != table or any(kind == 'ADDR32NB' and rva <= target < rva + table
+                                for _offset, _width, kind, _tail, target in rows):
+            return {}
+    return {offset: target for offset, _width, kind, _tail, target in rows if kind == 'ADDR32NB'}
+
+
+def decoder():
+    """The instruction decoder of tools/analysis (imagemodel, x64), imported only when code must be read."""
     analysis = str(REPO / 'tools/analysis')
     if analysis not in sys.path:
         sys.path.append(analysis)
     import imagemodel
     import x64
+    return imagemodel, x64
+
+
+def switch_table_offset(code, rva, image_base):
+    """Offset of the first switch table in the function's own range, or None.
+
+    MSVC puts the tables after the code, and the recorded range can hold them. A table is what an
+    image-base-relative operand of an instruction before it names, inside the range and no later than the
+    first bytes that are no instruction, when it starts with a run of addresses in the range
+    (`export_pack.tables_in_range`).
+    """
+    imagemodel, x64 = decoder()
+    import export_pack
+    stopped = 0
     try:
-        code = image.read(rva, size, 'bind')[1]
-        rows = imagemodel.field_records(code, rva, size, image.image_base, rva + size)[0]
-    except (Reject, x64.DecodeError):
-        return {}
-    return {offset: target for offset, _width, kind, _tail, target in rows if kind == 'ADDR32NB'}
+        while stopped < len(code):
+            stopped += x64.decode(code, stopped, stopped, len(code)).length
+    except x64.DecodeError:
+        pass
+    end = rva + len(code)
+    own = SimpleNamespace(read=lambda at, count: code[at - rva:at - rva + count])
+    fields = imagemodel.field_records(code, rva, len(code), image_base, end, table_start=stopped)[0]
+    first = None
+    for offset, _width, kind, _tail, target in fields:
+        if first is not None and offset >= first:
+            break  # table data that happened to decode
+        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
+                and export_pack.tables_in_range(own, rva, end, {target})):
+            first = min(target - rva, first if first is not None else target - rva)
+    return first
 
 
 pool_constant_bytes = literal_content.pool_constant
@@ -1666,7 +1714,9 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                        'that defines a constructor or otherwise references the vftable')
         report['ignored_hints'].append({'hint': h, 'rva': hex(r), 'reason': reason})
     compared = {fn['symbol']: fn for fn in task['functions'] if fn['symbol'] in defined}
-    starts = function_starts(repo)
+    # Most attempts never need the private function table. Its cache lasts only for
+    # this process, so wait for an unlisted unwind call before parsing the whole file.
+    starts = None
     own = set(compared)
     defined_sections = set(defined.values())
     pdata = None  # the image's sorted .pdata, read once when a funclet's address must come from the image
@@ -1783,13 +1833,15 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                         label = 'object lifetime position' if shown in life_known and shown not in known else 'position'
                         if not contradicts(target, pos - addend, label):
                             how, value = label, pos - addend
-                    elif (pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL
-                          and starts is not None and pos in starts):
+                    elif pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL:
                         # The compiler's own destructor of a local is a function of the image the pack
                         # need not list; the relocated target being a known function start is the evidence.
                         # Not for a catch handler (a tuple state): the Drafter writes its calls, so only a
                         # target the pack lists is evidence for those.
-                        how, value = 'unwind funclet position', pos
+                        if starts is None:
+                            starts = function_starts(repo) or set()
+                        if pos in starts:
+                            how, value = 'unwind funclet position', pos
                     contradicted = value is None and pos is not None and pos not in accept and pos - addend not in accept
                 want = pool_constant_bytes(ref) or (string_literal_bytes(ref) or (None,))[0]
                 if value is None and want is not None and image is not None:

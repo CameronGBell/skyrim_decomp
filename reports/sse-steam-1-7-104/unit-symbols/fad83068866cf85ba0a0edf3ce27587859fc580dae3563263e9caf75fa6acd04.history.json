@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fad83068866cf85ba0a0edf3ce27587859fc580dae3563263e9caf75fa6acd04.json",
+  "versions": [
+    {
+      "sha256": "fad83068866cf85ba0a0edf3ce27587859fc580dae3563263e9caf75fa6acd04",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateObject@NiKeyframeManager@@SAPEAVNiObject@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiTimeController@@QEAA@XZ",
+        "??_7NiKeyframeManager@@6B@",
+        "??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBDV?$NiPointer@VNiSequence@@@@@@6B@",
+        "?Functioneac790@@YAPEAX_K@Z",
+        "memset",
+        "??_7?$NiTStringPointerMap@V?$NiPointer@VNiSequence@@@@@@6B@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NiTimeController@@UEAA@XZ"
+      ]
+    }
+  ]
+}

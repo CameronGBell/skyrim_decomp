@@ -124,6 +124,23 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaises(pr_bot.Stop):
             bot.run_model('prompt', self.out)
 
+    def test_the_status_page_shows_the_errors_of_failed_reviews(self):
+        bot = self.make_bot(review_backend='agy')
+        work = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        error = json.dumps({'event': 'result', 'result': {'status': 'ERROR', 'error': 'quota exceeded at /srv/example/x'}})
+
+        def slow(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, kw['timeout'])
+        failing = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, error.encode(), b'')
+        with unittest.mock.patch.object(pr_bot, 'WORK', work):
+            for run in (slow, failing, failing):
+                bot.run = run
+                with self.assertRaises(Exception):
+                    bot.run_model('prompt', self.out)
+            lines = pr_bot.work_summary(bot)
+        self.assertEqual(lines[1:3], ['Failed review, 2x: agy failed (quota exceeded at <path>)',
+                                      'Failed review, 1x: agy reviewer timed out'])
+
     def test_agy_missing_binary_stops(self):
         bot = self.make_bot(review_backend='agy')
 
@@ -134,20 +151,17 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'agy binary missing'):
             bot.run_model('prompt', self.out)
 
-    def test_claude_backend_skips_codex_and_unknown_backend_raises(self):
-        bot = self.make_bot(review_backend='claude', review_model='claude-opus-5-5')
-        seen = []
+    def test_agy_timeout_is_a_wait_and_not_a_bot_error(self):
+        bot = self.make_bot(review_backend='agy')
 
-        def fake_run(argv, **kw):
-            seen.append([str(a) for a in argv])
-            return subprocess.CompletedProcess(argv, 0, VERDICT.encode(), b'')
+        def slow(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, kw['timeout'])
 
-        bot.run = fake_run
-        self.assertEqual(bot.run_model('prompt', self.out), VERDICT)
-        self.assertEqual(len(seen), 1)
-        self.assertEqual(Path(seen[0][0]).name, Path(pr_bot.CLAUDE_BIN).name)
-        self.assertEqual(seen[0][seen[0].index('--model') + 1], 'claude-opus-5-5')
-        self.assertEqual(bot.used.reviewer, 'claude-opus-5-5')
+        bot.run = slow
+        with self.assertRaisesRegex(pr_bot.ReviewTimeout, 'agy reviewer timed out'):
+            bot.run_model('prompt', self.out)
+
+    def test_an_unknown_backend_raises(self):
         with self.assertRaises(ValueError):
             pr_bot.review_backend_name('unknown-cli')
 
@@ -182,6 +196,7 @@ class AgyBackendTests(unittest.TestCase):
         bot.record(pr, state, [0x10])
         self.assertEqual(len(recorded_argv), 1)
         self.assertNotIn('--credits', recorded_argv[0])
+        self.assertNotIn('--untouched', recorded_argv[0])
         self.assertEqual(recorded_argv[0][recorded_argv[0].index('--model') + 1], 'gemini-4-neon-high')
         state = FakeState({'records': str(self.dir / 'recs'), 'comment_only_pr': True, 'units': {'reconstruction/A.cpp': [0x10]}})
         with mock.patch.object(pr_bot.original_authors, 'find', return_value={0x10: ['writer']}) as find:

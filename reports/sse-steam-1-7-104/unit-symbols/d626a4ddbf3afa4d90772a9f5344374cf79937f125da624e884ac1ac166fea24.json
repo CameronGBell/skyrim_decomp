@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function5c94a0@AttachBestLightVisitor_5c94a0@@UEAAIPEAVActiveEffect@@@Z": {
+      "rva": 6067360,
+      "size": 176
+    },
+    "?GetBaseObject@ActiveEffect@@QEBAPEBUEffectSetting@@XZ": {
+      "rva": 6008976,
+      "size": null
+    },
+    "??_R0?AVLightEffect@@@8": {
+      "rva": 34619160,
+      "size": null
+    },
+    "??_R0?AVActiveEffect@@@8": {
+      "rva": 34617088,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?GetMagnitude@EffectView_5c94a0@@QEBAMXZ": {
+      "rva": 6008992,
+      "size": null
+    },
+    "?AddLightToWorld@LightEffect@@QEAAXXZ": {
+      "rva": 6068048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function5c94a0@AttachBestLightVisitor_5c94a0@@UEAAIPEAVActiveEffect@@@Z",
+        "rva": "0x5c94a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBaseObject@ActiveEffect@@QEBAPEBUEffectSetting@@XZ",
+        "rva": "0x5bb090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVLightEffect@@@8",
+        "rva": "0x2103f18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVActiveEffect@@@8",
+        "rva": "0x2103700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMagnitude@EffectView_5c94a0@@QEBAMXZ",
+        "rva": "0x5bb0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddLightToWorld@LightEffect@@QEAAXXZ",
+        "rva": "0x5c9750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

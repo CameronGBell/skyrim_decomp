@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9920282365e00bc600bcc9d3ebea3f4447fd68e2ab5d1c56d950c927d1ccafe.json",
+  "versions": [
+    {
+      "sha256": "f9920282365e00bc600bcc9d3ebea3f4447fd68e2ab5d1c56d950c927d1ccafe",
+      "base": null,
+      "added": [
+        "?Deactivate@BSAnimGroupSequence@@QEAA_NM_N@Z",
+        "?Function3b1d50@AnimGroup220bd0@@QEBAIXZ",
+        "?g_boneLODControllerRTTI332e2b8@@3VNiRTTI@@B",
+        "?GetController@NiAVObject@@QEBAPEAVNiTimeController@@PEBVNiRTTI@@@Z",
+        "?g_multiTargetControllerRTTI331ddb8@@3VNiRTTI@@B",
+        "?Function221830@NiTimeController@@QEAAXM_N@Z",
+        "?Functionf57ed0@NiControllerSequence_220bd0@@QEAA_NM_N@Z"
+      ]
+    }
+  ]
+}

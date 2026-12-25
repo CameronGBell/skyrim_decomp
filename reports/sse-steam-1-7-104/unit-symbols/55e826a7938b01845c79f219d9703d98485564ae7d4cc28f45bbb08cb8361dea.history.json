@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55e826a7938b01845c79f219d9703d98485564ae7d4cc28f45bbb08cb8361dea.json",
+  "versions": [
+    {
+      "sha256": "55e826a7938b01845c79f219d9703d98485564ae7d4cc28f45bbb08cb8361dea",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Function11b4780@BSMusicManager@@QEAAXXZ",
+        "?g_musicLock33508e0@@3VBSSpinLock@@A",
+        "?Release@MusicTypeArray@@QEAAXXZ",
+        "?g_defaultMusicType20d3cb0@@3PAEA",
+        "?Push@MusicTypeArray@@QEAAXAEBQEAVBSIMusicType@@@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66a84c5baa0d867d23f16a773e2f057b757a0b713b2e7209a1be1b3462a91414.json",
+  "versions": [
+    {
+      "sha256": "66a84c5baa0d867d23f16a773e2f057b757a0b713b2e7209a1be1b3462a91414",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14aaed0@@YAPEAUObj_14aaed0@@PEAUHolder_14aaed0@@@Z",
+        "?g_memInit_14aaed0@@3IA",
+        "?g_memMgr_14aaed0@@3UMemMgr_14aaed0@@A",
+        "?Init@MemMgr_14aaed0@@QEAAXPEAI@Z",
+        "?GetHeap@MemMgr_14aaed0@@QEAAPEAUHeap_14aaed0@@I@Z",
+        "?Alloc@Heap_14aaed0@@QEAAPEAX_K0@Z",
+        "??0Sub_14aaed0@@QEAA@XZ",
+        "??1Obj_14aaed0@@QEAA@XZ",
+        "?Free@Heap_14aaed0@@QEAAXPEAX@Z",
+        "??3Obj_14aaed0@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

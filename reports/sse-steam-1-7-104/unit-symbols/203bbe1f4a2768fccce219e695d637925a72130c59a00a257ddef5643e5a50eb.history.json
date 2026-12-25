@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/203bbe1f4a2768fccce219e695d637925a72130c59a00a257ddef5643e5a50eb.json",
+  "versions": [
+    {
+      "sha256": "203bbe1f4a2768fccce219e695d637925a72130c59a00a257ddef5643e5a50eb",
+      "base": null,
+      "added": [
+        "?SetField10@Owner159b430_159b440@@QEAAX_N@Z",
+        "?GetProcessUtility@BSWin32SystemUtility@@SAPEAV1@XZ",
+        "?Function1599440@BSWin32SystemUtility_159b440@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

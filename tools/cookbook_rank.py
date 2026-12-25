@@ -22,6 +22,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 import progress_io
@@ -150,11 +151,28 @@ def attempt_hits(path):
     return found
 
 
+def files_with_hits(root):
+    """The source files that may hold a `Cookbook:` line; without Git's answer, every source file."""
+    folder = Path(root) / 'reconstruction'
+    # Git's stored copies are searched, not the files on disk, which takes seconds for this many small ones. A file
+    # that differs from its stored copy, or has none, is listed too, and the caller reads what is on disk.
+    stored = subprocess.run(['git', 'grep', '--cached', '-l', '-z', '-F', 'Cookbook:', '--', 'reconstruction'],
+                            cwd=root, capture_output=True)
+    # `ls-files --modified` would name them all at once but takes ten times as long as these two together.
+    changed = subprocess.run(['git', 'diff-files', '-z', '--name-only', '--relative', '--', 'reconstruction'],
+                             cwd=root, capture_output=True)
+    added = subprocess.run(['git', 'ls-files', '-z', '--others', '--', 'reconstruction'], cwd=root, capture_output=True)
+    if stored.returncode not in (0, 1) or changed.returncode or added.returncode:  # 1: no file has one
+        return sorted(folder.rglob('*'))
+    names = (stored.stdout + changed.stdout + added.stdout).decode(errors='surrogateescape').split('\0')
+    return sorted({Path(root) / name for name in names if name})
+
+
 def header_hits(root):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from lint_reconstruction import leading_comment
     found = {}
-    for path in sorted((Path(root) / 'reconstruction').rglob('*')):
+    for path in files_with_hits(root):
         if path.suffix not in ('.h', '.cpp') or not path.is_file():
             continue
         for line in leading_comment(path.read_text(encoding='utf-8', errors='replace')).split('\n'):

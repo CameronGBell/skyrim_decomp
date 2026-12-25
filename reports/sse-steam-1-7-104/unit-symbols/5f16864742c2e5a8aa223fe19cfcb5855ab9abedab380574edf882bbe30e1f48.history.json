@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f16864742c2e5a8aa223fe19cfcb5855ab9abedab380574edf882bbe30e1f48.json",
+  "versions": [
+    {
+      "sha256": "5f16864742c2e5a8aa223fe19cfcb5855ab9abedab380574edf882bbe30e1f48",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function222b20@@YAPEAUSingleton222b20@@_N@Z",
+        "?g_singleton_222b20@@3PEAUSingleton222b20@@EA",
+        "?g_memInit_222b20@@3IA",
+        "?g_memMgr_222b20@@3UMemMgr222b20@@A",
+        "?Init@MemMgr222b20@@QEAAXPEAI@Z",
+        "?Allocate@MemMgr222b20@@QEAAPEAX_KI_N@Z",
+        "??1ListNode222b20@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}
