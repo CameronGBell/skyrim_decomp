@@ -8,7 +8,7 @@
 // CI hash: 0x1377020 ??0?$DescribedRequest1376c50@UReply1377020@@@@QEAA@AEBURequestDescription1376c50@@$$QEAU?$RequestCallback@UReply1377020@@@@@Z
 #include "DescribedRequest1376c50.h"
 
-// Makes the request for the address and method of the description, then takes over its headers and its four lists of field names.
+// Makes the request for the address and method of the description, then adds its headers and the names in its four lists.
 template <class Reply>
 DescribedRequest1376c50<Reply>::DescribedRequest1376c50(const RequestDescription1376c50& a_description, RequestCallback<Reply>&& a_callback) :
     WebRequest<Reply>(a_description.host, a_description.port, a_description.path, a_description.method, false,

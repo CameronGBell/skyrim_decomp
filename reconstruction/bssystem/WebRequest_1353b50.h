@@ -3,13 +3,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Reply1353b50, Reply1356040, Reply1357580, Reply13598f0, Reply135b200, Reply1362720, Reply1363320, Reply13642a0, Reply1367130, Reply1368430, Reply1368ec0, Reply1369d00, Reply137f7f0, Reply139d050, Reply139f230, Reply13cd7c0, Reply14241f0, Reply143d090: GUESS(low) STANDIN; what each request asks for is not known
 // WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk0C, unk10, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
-// AddHeaders, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList, a_headers, a_field: GUESS(low)
+// AddHeaders, a_headers, unk21F98: GUESS(low)
+// ServiceRequestBase_13d41d0: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there
 // RequestHeader1376c50, FixedVector1281c90: declared only; labelled where they are defined
 // a_host, a_port, a_path, a_unk28, a_hasHiddenFields, a_unk38: GUESS(low); the constructor only passes them on
 // a_method, a_settings, a_priority, a_callback, a_isSecure, a_canRetry: GUESS(low); the constructor only passes them on
 #pragma once
 
 #include <cstdint>
+
+#include "../unmapped/support/ServiceRequestBase_13d41d0.h"
 
 extern const wchar_t g_acceptHeader[];  // external: 0x1af2028, the name of the header
 extern const wchar_t g_acceptedType[];  // external: 0x1b0d650, the content type the request accepts
@@ -19,7 +22,8 @@ struct RequestHeader1376c50;
 template <class T, std::size_t Count>
 class FixedVector1281c90;
 
-class WebRequestBase
+// The part of a request that all kinds have. Its own base holds the lists of field names that the log leaves out.
+class WebRequestBase : public ServiceRequestBase_13d41d0
 {
 public:
     // callee at 0x13d39a0
@@ -29,15 +33,9 @@ public:
     virtual ~WebRequestBase();  // callee at 0x13283c0
 
     void AddHeaders(const FixedVector1281c90<RequestHeader1376c50, 16>& a_headers);  // callee at 0x13d3d60, declared only
-    void HideRequestValue(const char* a_field);               // callee at 0x13d4330, declared only
-    void HideRequestList(const char* a_field);                // callee at 0x13d41d0, declared only
-    void HideResponseValue(const char* a_field);              // callee at 0x13d45f0, declared only
-    void HideResponseList(const char* a_field);               // callee at 0x13d4490, declared only
     void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
 
-    std::uint32_t unk08;                 // 08
-    bool          unk0C;                 // 0C
-    std::uint64_t unk10[0x21FA8 / 8];  // 10
+    std::uint64_t unk21F98[4];  // 21F98
 };
 static_assert(sizeof(WebRequestBase) == 0x21FB8, "the result follows the base");
 

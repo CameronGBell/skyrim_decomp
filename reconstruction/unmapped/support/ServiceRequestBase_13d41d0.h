@@ -93,13 +93,13 @@ public:
         {
         }
 
-        // Tells whether there is a name here. With the comparison returned directly, 0x1376c50 does not match.
+        // Tells whether there is a name here. There is none once the reader has gone past the last one.
         bool IsValid() const
         {
-            if (field < list->items + list->count) {
-                return true;
+            if (field >= list->items + list->count) {
+                return false;
             }
-            return false;
+            return true;
         }
 
         // Goes on to the next name.

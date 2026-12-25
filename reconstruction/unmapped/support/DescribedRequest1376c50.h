@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the request classes, the texts and the containers are those of the included headers.
+// Code origin: original reconstruction from the pinned image listing; the base classes, the texts and the containers are those of the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // RequestHeader1376c50, RequestDescription1376c50, DescribedRequest1376c50: GUESS(low) STANDIN
 // Reply1376c50, Reply1377020: GUESS(low) STANDIN; what each request asks for is not known
-// AddHeaders, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: from WebRequest_1353b50.h, labelled there
+// AddHeaders, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: from the included headers, labelled there
 // HasHiddenFields, method, host, port, path, headers, name, value, field: GUESS(low)
 // hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, a_description, a_callback: GUESS(low)
 // RequestHeaders1376c50: GUESS(low) STANDIN
@@ -59,7 +59,7 @@ class DescribedRequest1376c50 : public WebRequest<Reply>
 {
 public:
     DescribedRequest1376c50(const RequestDescription1376c50& a_description, RequestCallback<Reply>&& a_callback);
-    ~DescribedRequest1376c50() override;
+    ~DescribedRequest1376c50() override;  // declared only
 };
 
 struct Reply1376c50;
