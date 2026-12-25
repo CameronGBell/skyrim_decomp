@@ -9,7 +9,7 @@
 
 constexpr std::uint32_t kMemoryContext = 0x58;
 
-// Does nothing when the object is in the scene already.
+// The flag keeps the object from being attached twice.
 void SceneBlock505710::Attach()
 {
     AutoMemContext context(kMemoryContext);

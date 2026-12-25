@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiTMap2dca60: GUESS(low); the RTTI calls it NiTMap of a NiAVObject pointer and an unnamed QUEUED_ATTACH
-// QueuedAttach2dca60, DeleteItem, Item, a_item, first, flag, key, next, second, third, value: GUESS(low); the PDB calls the function free_value
+// QueuedAttach2dca60, DeleteItem, Item, a_item, first, flag, key, next, second, third, value, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05: GUESS(low)
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name only
 // NiPointer, NiRefObject: from the included header, labelled there
 #pragma once
@@ -14,7 +14,7 @@
 
 class NiAVObject;
 
-// What is attached later. Its destructor is at 0x2dc4a0.
+// The value of an item; its type is named after an attachment. The destructor is at 0x2dc4a0.
 struct QueuedAttach2dca60
 {
     // Starts without objects.
@@ -38,6 +38,12 @@ public:
     };
     static_assert(sizeof(Item) == 0x30, "NiTMap2dca60::Item size");
 
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
     // Empties an item and frees it.
-    virtual void DeleteItem(Item* a_item);  // compared: 0x2dca60, slot 6 of the table
+    virtual void DeleteItem(Item* a_item);  // 06, compared: 0x2dca60
 };

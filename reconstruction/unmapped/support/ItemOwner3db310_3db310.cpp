@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "ItemOwner3db310_3db310.h"
 
-// The second step starts only after every item had the first one. Nothing is done while the state is busy.
+// The first pass looks at the busy state before each used item, the second pass only once before it starts.
 void UpdateItems3db310(ItemOwner3db310* a_owner)
 {
     if (a_owner) {
@@ -14,14 +14,14 @@ void UpdateItems3db310(ItemOwner3db310* a_owner)
             if (a_item && a_item->isUsed && !g_state219e5c0->IsBusy()) {
                 a_item->Function3a76b0();
             }
-            return true;
+            return ForEachResult::kContinue;
         });
         if (!g_state219e5c0->IsBusy()) {
             ArrayWalk3db310::ForEachItem(a_owner->items, [](Item3db310* a_item) {
                 if (a_item && a_item->isUsed) {
                     a_item->Function3a7970();
                 }
-                return true;
+                return ForEachResult::kContinue;
             });
         }
     }

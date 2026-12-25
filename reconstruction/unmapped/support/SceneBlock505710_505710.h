@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SceneBlock505710, BlockSource505710, BlockSettings505710, SceneNode505710, SceneObject505710, UpdateData505710, Attach, AttachChild, Function505970, Function518fa0, GetLevel, UpdateObject, a_data, context, a_firstFree, a_object, data, flags, g_sceneNode3203540, isAttached, kMemoryContext, kLevelShift, block, level, object, settings, source, time, unk00, unk08, unk10, unk40, unk43, topLevel: GUESS(low)
+// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0a, Slot0b, Slot0c, Slot0d, Slot0e, Slot0f, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1a, Slot1b, Slot1c, Slot1d, Slot1e, Slot1f, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2a, Slot2b, Slot2c, Slot2d, Slot2e, Slot2f, Slot30, Slot31, Slot32, Slot33, Slot34: GUESS(low); placeholders for the functions before AttachChild
 // AutoMemContext: from the included header, labelled there
 #pragma once
 
@@ -107,7 +108,7 @@ public:
     std::uint32_t        unk43 : 1;    // 40
 };
 
-// A part of the scene that is attached when it is first needed.
+// An object that is attached to the scene once.
 class SceneBlock505710
 {
 public:

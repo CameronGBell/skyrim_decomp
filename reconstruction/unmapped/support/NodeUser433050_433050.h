@@ -46,6 +46,6 @@ struct NodeList433050
 class NodeUser433050
 {
 public:
-    // Applies each item of a list to a scene node.
+    // Passes each item of a list to the service, together with the node.
     void AddToNode(NodeList433050* a_list, Node433050* a_node, Target433050* a_target);  // compared: 0x433050
 };

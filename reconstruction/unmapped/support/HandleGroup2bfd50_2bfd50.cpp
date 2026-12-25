@@ -10,16 +10,9 @@
 void HandleOwner2bfd50::ForEachReference(ReferenceVisitor2bfd50& a_visitor)
 {
     if (group) {
-        const auto& handles = group->handles;
-        for (auto it = handles.Begin(), last = handles.End(); it != last; ++it) {
-            VisitResult result;
-            {
-                const RefPtr17ed00 reference(*it);
-                result = a_visitor.Visit(reference.get());
-            }
-            if (result != VisitResult::kContinue) {
-                break;
-            }
-        }
+        ArrayWalk3db310::ForEachItem(group->handles, [&](const ObjectRefHandle& a_handle) {
+            const RefPtr17ed00 reference(a_handle);
+            return a_visitor.Visit(reference.get());
+        });
     }
 }

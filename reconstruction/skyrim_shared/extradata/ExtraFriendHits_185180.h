@@ -28,7 +28,7 @@ struct AITimeStamp
     float timeStamp;  // 00
 };
 
-// The recent hits a friend has forgiven so far.
+// The times of recent hits.
 class ExtraFriendHits : public BSExtraData
 {
 public:

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HandleOwner2bfd50, HandleGroup2bfd50, ReferenceVisitor2bfd50, ForEachReference, Visit, VisitResult, kStop, kContinue, a_reference, a_visitor, group, handles, it, last, reference, result, unk000, unk08: GUESS(low)
-// TESObjectREFR, ObjectRefHandle, RefPtr17ed00: STANDIN GUESS(low); as in the merged BSAnimNoteReceiver_2212d0.h
-// BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSTArray: from the included headers, labelled there
+// HandleOwner2bfd50, HandleGroup2bfd50, ReferenceVisitor2bfd50, ForEachReference, Visit, a_handle, a_reference, a_visitor, group, handles, reference, unk000, unk08: GUESS(low)
+// TESForm, TESObjectREFR, ObjectRefHandle, RefPtr17ed00: STANDIN GUESS(low); as in the merged BSAnimNoteReceiver_2212d0.h
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSTArray, ArrayWalk3db310, ForEachResult: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -11,6 +11,7 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "ItemOwner3db310_3db310.h"
 
 class TESForm
 {
@@ -28,18 +29,12 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-enum class VisitResult : std::uint32_t
-{
-    kStop = 0,
-    kContinue = 1
-};
-
 // Work that is done for each reference.
 class ReferenceVisitor2bfd50
 {
 public:
     virtual ~ReferenceVisitor2bfd50();                             // 00
-    virtual VisitResult Visit(TESObjectREFR* a_reference) = 0;  // 01
+    virtual ForEachResult Visit(TESObjectREFR* a_reference) = 0;  // 01
 };
 
 struct HandleGroup2bfd50

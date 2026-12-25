@@ -38,10 +38,9 @@ class CallbackOwner648d70;
 
 extern CallbackOwner648d70* g_callbackOwner3220820;  // pointer at 0x3220820
 
-// Forgets the only object of the class when it ends.
+// Guess: a base that keeps a global pointer to the object while it lives.
 struct CallbackOwnerSingleton648d70
 {
-    // Guess: the pointer names this object.
     ~CallbackOwnerSingleton648d70() { g_callbackOwner3220820 = nullptr; }
 
     std::uint64_t unk00;  // 00

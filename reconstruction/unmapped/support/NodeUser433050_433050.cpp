@@ -19,7 +19,7 @@ void NodeUser433050::AddToNode(NodeList433050* a_list, Node433050* a_node, Targe
             if (a_item) {
                 g_service219e5e0->Function433120(a_node, a_item, a_target);
             }
-            return true;
+            return ForEachResult::kContinue;
         });
         UpdateData433050 data;
         a_node->UpdateObject(data);
