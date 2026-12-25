@@ -10,8 +10,9 @@
 
 // Removes the entry the iterator stands on, if it stands on a used one, and returns an iterator on the next used
 // entry. An entry that ends its chain is unlinked from the entry before it, if there is one, and its slot is freed; any
-// other takes over the key, value and link of its successor, whose slot is freed instead. When that
-// slot lies behind this one, the iterator stays here and gives the moved entry next. A null iterator is returned unchanged.
+// other takes over the key, value and link of its successor, whose slot is freed instead. The
+// iterator then moves on only when the freed slot is at a lower address than this one. When it is at a higher one, the
+// iterator stays, because the entry moved here was not visited yet. A null iterator is returned unchanged.
 ExteriorCellScatterTable::Iterator ExteriorCellScatterTable::RemoveAtImpl(const Iterator& a_it)
 {
     ExteriorCellEntry* entry = a_it.cur;
