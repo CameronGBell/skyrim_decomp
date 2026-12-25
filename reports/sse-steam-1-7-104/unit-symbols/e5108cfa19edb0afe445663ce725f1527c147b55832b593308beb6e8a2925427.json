@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function13ce10@RecordVector13ce10@@QEAAXPEBUVectorRecord13ce10@@0PEAU2@@Z": {
+      "rva": 1297936,
+      "size": 232
+    },
+    "?Function13d4f0@RecordVector13ce10@@QEAAXPEBUVectorRecord13ce10@@0PEAU2@@Z": {
+      "rva": 1299696,
+      "size": 232
+    },
+    "??$_Uninitialized_move_unchecked@PEAUVectorRecord13ce10@@PEAU1@@std@@YAPEAUVectorRecord13ce10@@QEAU1@00@Z": {
+      "rva": 1301808,
+      "size": 266
+    },
+    "?Function13e0f0@@YAPEAUVectorRecord13ce10@@PEBU1@0PEAU1@AEAV?$allocator@UVectorRecord13ce10@@@std@@@Z": {
+      "rva": 1302768,
+      "size": 236
+    },
+    "??$_Uninitialized_move_unchecked1@PEAUVectorRecord13ce10@@PEAU1@@std@@YAPEAUVectorRecord13ce10@@PEAU1@QEAU1@1U_General_ptr_iterator_tag@0@@Z": {
+      "rva": 1304096,
+      "size": 252
+    },
+    "?Function13e8e0@@YAPEAUVectorRecord13ce10@@PEBU1@0PEAU1@AEAV?$allocator@UVectorRecord13ce10@@@std@@@Z": {
+      "rva": 1304800,
+      "size": 236
+    },
+    "??0?$vector@PEAXV?$allocator@PEAX@std@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 1306064,
+      "size": null
+    },
+    "??$_Destroy_range@PEAUVectorRecord13ce10@@@std@@YAXPEAUVectorRecord13ce10@@0@Z": {
+      "rva": 1296096,
+      "size": null
+    },
+    "??1Backout13ce10@@QEAA@XZ": {
+      "rva": 1305088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13ce10@RecordVector13ce10@@QEAAXPEBUVectorRecord13ce10@@0PEAU2@@Z",
+        "rva": "0x13ce10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13d4f0@RecordVector13ce10@@QEAAXPEBUVectorRecord13ce10@@0PEAU2@@Z",
+        "rva": "0x13d4f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_move_unchecked@PEAUVectorRecord13ce10@@PEAU1@@std@@YAPEAUVectorRecord13ce10@@QEAU1@00@Z",
+        "rva": "0x13dd30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13e0f0@@YAPEAUVectorRecord13ce10@@PEBU1@0PEAU1@AEAV?$allocator@UVectorRecord13ce10@@@std@@@Z",
+        "rva": "0x13e0f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_move_unchecked1@PEAUVectorRecord13ce10@@PEAU1@@std@@YAPEAUVectorRecord13ce10@@PEAU1@QEAU1@1U_General_ptr_iterator_tag@0@@Z",
+        "rva": "0x13e620",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13e8e0@@YAPEAUVectorRecord13ce10@@PEBU1@0PEAU1@AEAV?$allocator@UVectorRecord13ce10@@@std@@@Z",
+        "rva": "0x13e8e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAXV?$allocator@PEAX@std@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x13edd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@PEAUVectorRecord13ce10@@@std@@YAXPEAUVectorRecord13ce10@@0@Z",
+        "rva": "0x13c6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Backout13ce10@@QEAA@XZ",
+        "rva": "0x13ea00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

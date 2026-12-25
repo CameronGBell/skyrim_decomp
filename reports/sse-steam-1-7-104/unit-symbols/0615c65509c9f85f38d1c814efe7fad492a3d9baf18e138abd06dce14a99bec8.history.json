@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0615c65509c9f85f38d1c814efe7fad492a3d9baf18e138abd06dce14a99bec8.json",
+  "versions": [
+    {
+      "sha256": "0615c65509c9f85f38d1c814efe7fad492a3d9baf18e138abd06dce14a99bec8",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "__imp_calloc",
+        "__imp_memmove",
+        "?LZ4_compress_destSize@@YAHPEBDPEADPEAHH@Z",
+        "?LZ4_compress_destSize_extState@@YAHPEAXPEBDPEADPEAHH@Z",
+        "?LZ4_compress_destSize_generic@@YAHQEAXQEBDQEADQEAHHW4tableType_t@@@Z",
+        "?LZ4_compress_fast@@YAHPEBDPEADHHH@Z",
+        "?LZ4_compress_fast_continue@@YAHPEAULZ4_stream_t@@PEBDPEADHHH@Z",
+        "?LZ4_compress_fast_extState@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4_compress_fast_force@@YAHPEBDPEADHHH@Z",
+        "?LZ4_compress_forceExtDict@@YAHPEAULZ4_stream_t@@PEBDPEADH@Z",
+        "?LZ4_create@@YAPEAXPEAD@Z",
+        "?LZ4_createStreamDecode@@YAPEAULZ4_streamDecode_t@@XZ",
+        "?LZ4_loadDict@@YAHPEAULZ4_stream_t@@PEBDH@Z",
+        "?LZ4_renormDictT@@YAXPEAULZ4_stream_t_internal@@PEBE@Z",
+        "?LZ4_resetStreamState@@YAHPEAXPEAD@Z",
+        "?LZ4_saveDict@@YAHPEAULZ4_stream_t@@PEADH@Z",
+        "?LZ4_setStreamDecode@@YAHPEAULZ4_streamDecode_t@@PEBDH@Z",
+        "?LZ4_slideInputBuffer@@YAPEADPEAX@Z",
+        "__chkstk",
+        "__security_cookie",
+        "__security_check_cookie",
+        "memset",
+        "?LZ4_putPosition@@YAXPEBEPEAXW4tableType_t@@0@Z",
+        "memcpy",
+        "?LZ4_count@@YAIPEBE00@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function773200@@YAXPEAUPairInterval773200@@UValuePair773200@@1MM@Z": {
+      "rva": 7811584,
+      "size": 50
+    },
+    "g_ticks7731c0": {
+      "rva": 52909584,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function773200@@YAXPEAUPairInterval773200@@UValuePair773200@@1MM@Z",
+        "rva": "0x773200",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_ticks7731c0",
+        "rva": "0x3275610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

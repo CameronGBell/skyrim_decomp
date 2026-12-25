@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c5bae09d4bc0d1c08f24361e97e2031dbf0e31953d08e672487a37f174851ba.json",
+  "versions": [
+    {
+      "sha256": "4c5bae09d4bc0d1c08f24361e97e2031dbf0e31953d08e672487a37f174851ba",
+      "base": null,
+      "added": [
+        "__real@3a83126f",
+        "?DoFinish@BGSMusicSingleTrack@@UEAAX_NM@Z",
+        "?GetPlaybackPosition@BSSoundHandle@@QEAAIXZ",
+        "?SecondsToMilliseconds@BSAudioUtil@@YAIM@Z",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "?BuildSoundDataFromFile@BSAudioManager@@QEAA_NAEAUBSSoundHandle@@AEBUResourceID@@IIPEAX@Z",
+        "?GetDefaultObject@@YAPEAVSoundCategoryForm@@I@Z",
+        "?SetSoundCategory@BSSoundHandle@@QEAAXPEAVBSISoundCategory@@I@Z",
+        "?ClampFadeTimeSeconds@BSAudioUtil@@YAGM@Z",
+        "?FadeOutAndRelease@BSSoundHandle@@QEAA_NG@Z"
+      ]
+    }
+  ]
+}

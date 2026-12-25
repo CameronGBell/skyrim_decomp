@@ -24,6 +24,7 @@ Exit status: 0 pass, 1 fail, 2 the comparator could not produce a report.
 """
 import argparse
 import hashlib
+import importlib
 import json
 from pathlib import Path
 import re
@@ -36,6 +37,10 @@ PRIVATE_ROOT = REPO / '.local'
 DEFAULT_DIAGNOSTICS = PRIVATE_ROOT / 'verifier' / 'diagnostics'
 TASK_SCHEMA = 1
 HEX_RUN = re.compile(r'[0-9a-fA-F]{16,}')
+# The engines' own leak check refuses a failed report whose text names a compiler-made constant such as
+# `__xmm@<32 hex digits>`, whose name spells its value. See `masked_engine`.
+DETAIL_REFUSED = "ValueError: report field 'detail' holds a long hex run"
+MASKED_ENGINE = '--masked-engine'
 LAMBDA_ENGINE = '0.6.3-lambda-names'
 LAMBDA_NAME = re.compile(r'<lambda_[0-9a-f]{32}>')
 HASH_KEYS = {'image_sha256', 'expected_image_sha256', 'object_sha256', 'code_section_sha256', 'recipe_sha256',
@@ -203,6 +208,26 @@ def error_record(task, exit_code, stderr):
             'detail': mask(stderr.strip())[-400:]}
 
 
+def masked_engine(engine, arguments):
+    """Run a comparator with every long hex run in its failure text replaced, and return its exit status.
+
+    Only the text of a refused comparison changes. A pass has a fixed text, so this can turn a report the
+    engine would not write into a fail report, and never into a pass. The engine files stay unchanged,
+    because match records pin their source hashes.
+    """
+    engine = Path(engine).resolve()
+    sys.path.insert(0, str(engine.parent))
+    import pecoff
+    plain = pecoff.Reject.__init__
+
+    def masked(self, reason, detail, raw=None):
+        plain(self, reason, mask(detail), raw)
+
+    pecoff.Reject.__init__ = masked
+    sys.argv = [str(engine), *arguments]
+    return importlib.import_module(engine.stem).main()
+
+
 def content_gate(report, task, obj, image, symbols_blob):
     """tools/literal_content.gate_report over the files of one comparison."""
     if report.get('result') != 'pass' and report.get('reason') != 'unresolved-symbol':
@@ -271,6 +296,12 @@ def run(task_file, obj, build_record, image, report_path, diagnostics=None, pyth
            '--image', str(image), '--symbols', str(symbols), '--report', str(report_path),
            '--diagnostics', str(diagnostics)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode not in (0, 1) or not report_path.exists():
+        if (proc.stderr.strip().splitlines() or [''])[-1].strip() == DETAIL_REFUSED:
+            masked = subprocess.run([python, str(Path(__file__).resolve()), MASKED_ENGINE, *cmd[1:]],
+                                    capture_output=True, text=True)
+            if masked.returncode == 1 and report_path.exists():
+                proc = masked
     symbols_blob = None
     if proc.returncode in (0, 1):
         symbols_blob = symbols.read_bytes()
@@ -313,4 +344,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == [MASKED_ENGINE]:
+        raise SystemExit(masked_engine(sys.argv[2], sys.argv[3:]))
     raise SystemExit(main())

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d86942eb4ff96ce2029c0a1e39962ef97848d18dc2fdd3235924eedea6c32b38.json",
+  "versions": [
+    {
+      "sha256": "d86942eb4ff96ce2029c0a1e39962ef97848d18dc2fdd3235924eedea6c32b38",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "__imp_calloc",
+        "__imp_free",
+        "?LZ4F_compressBlock@@YA_KPEAXPEBX_KP6AH0PEBDPEADHHH@Z0H@Z",
+        "?LZ4F_compressBound@@YA_K_KPEBULZ4F_preferences_t@@@Z",
+        "?LZ4F_compressEnd@@YA_KPEAULZ4F_cctx_s@@PEAX_KPEBULZ4F_compressOptions_t@@@Z",
+        "?LZ4F_compressFrameBound@@YA_K_KPEBULZ4F_preferences_t@@@Z",
+        "?LZ4F_compressUpdate@@YA_KPEAULZ4F_cctx_s@@PEAX_KPEBX2PEBULZ4F_compressOptions_t@@@Z",
+        "?LZ4F_createCompressionContext@@YA_KPEAPEAULZ4F_cctx_s@@I@Z",
+        "?LZ4F_createDecompressionContext@@YA_KPEAPEAULZ4F_dctx_s@@I@Z",
+        "?LZ4F_decodeHeader@@YA_KPEAULZ4F_dctx_s@@PEBX_K@Z",
+        "?LZ4F_flush@@YA_KPEAULZ4F_cctx_s@@PEAX_KPEBULZ4F_compressOptions_t@@@Z",
+        "?LZ4F_freeDecompressionContext@@YA_KPEAULZ4F_dctx_s@@@Z",
+        "?LZ4F_updateDict@@YAXPEAULZ4F_dctx_s@@PEBE_K1I@Z",
+        "memcpy",
+        "__security_cookie",
+        "?blockSizes@?1??LZ4F_getBlockSize@@YA_KI@Z@4QB_KB",
+        "__security_check_cookie",
+        "?XXH32_digest@@YAIPEBUXXH32_state_t@@@Z",
+        "?LZ4F_localLZ4_compress_limitedOutput_continue@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4F_localLZ4_compress_limitedOutput_withState@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4F_localLZ4_compressHC_limitedOutput_continue@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4_compress_HC_extStateHC@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4_saveDict@@YAHPEAULZ4_stream_t@@PEADH@Z",
+        "?LZ4_saveDictHC@@YAHPEAULZ4_streamHC_t@@PEADH@Z",
+        "?XXH32_update@@YA?AW4XXH_errorcode@@PEAUXXH32_state_t@@PEBX_K@Z",
+        "?XXH32@@YAIPEBX_KI@Z",
+        "?Function15b89e0@Obj15b89e0@@QEAAII@Z"
+      ]
+    }
+  ]
+}

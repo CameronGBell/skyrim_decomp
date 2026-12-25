@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a621006ed848e37367080558aa72adfc8d532802e81fa6b91c6557b06d67cf1.json",
+  "versions": [
+    {
+      "sha256": "5a621006ed848e37367080558aa72adfc8d532802e81fa6b91c6557b06d67cf1",
+      "base": null,
+      "added": [
+        "?ClearDataStream@NiAdditionalGeometryData@@QEAA_NI@Z",
+        "?Functionf1c5e0@NiAdditionalGeometryData@@QEAA_NII@Z",
+        "?Functionf1c620@NiAdditionalGeometryData@@QEBA_NIAEAI@Z",
+        "??0NiAGDDataStream@@QEAA@XZ"
+      ]
+    }
+  ]
+}

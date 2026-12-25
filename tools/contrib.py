@@ -932,6 +932,9 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
                                                                        else Path('/nonexistent-toolchain'))
     if outside and ctx.platform == 'darwin':
         outside = fold_case_includes(outside, root, closure, repo_files)
+        if roots:
+            folded, outside = unit_build.fold_case_toolchain(outside, root, Path(roots[0]))
+            tool_count += folded
     if outside:
         raise Stop(UNIT, f'{len(outside)} included file(s) outside the repository and the toolchain: '
                    + ', '.join(outside[:3]), 'include only reconstruction/ headers and the toolchain\'s own',

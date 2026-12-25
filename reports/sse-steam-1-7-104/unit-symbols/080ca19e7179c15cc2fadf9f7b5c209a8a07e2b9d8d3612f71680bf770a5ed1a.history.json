@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/080ca19e7179c15cc2fadf9f7b5c209a8a07e2b9d8d3612f71680bf770a5ed1a.json",
+  "versions": [
+    {
+      "sha256": "080ca19e7179c15cc2fadf9f7b5c209a8a07e2b9d8d3612f71680bf770a5ed1a",
+      "base": null,
+      "added": [
+        "?Activate@TESObjectCONT@@UEAA_NPEAVTESObjectREFR@@0EPEAVTESBoundObject@@H@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?GetLock@TESObjectREFR@@QEBAPEAUREFR_LOCK@@XZ",
+        "?HasObjects@Actor@@QEBA_NPEAVTESKey@@W4PACKAGE_OBJECT_TYPE@@HIAEAW43@@Z",
+        "?g_activated31a5600@@3PEAVTESObjectREFR@@EA",
+        "?GetLockData@TESObjectREFR@@QEBAPEAUExtraLock@@XZ",
+        "?SetLocked@REFR_LOCK@@QEAAX_N@Z",
+        "?OnUnlocked2df840@TESObjectREFR@@QEAAXXZ",
+        "?g_unlockedFormat20ac1b8@@3PEBDEB",
+        "?FormatString118990@@YAHPEAD_KPEBDZZ",
+        "?kUnlockSound1817908@@3QBDB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "?Activate@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z",
+        "?TryBeginLockPicking@TESObjectREFR@@QEAAXXZ",
+        "?Function282480@OpenSoundC0@@QEAAXPEAVTESObjectREFR@@PEAVTESObjectCONT@@@Z",
+        "?GetOpenState@BGSOpenCloseForm@@SA?AW4OPEN_STATE@1@PEBVTESObjectREFR@@@Z",
+        "?Function1d9590@BGSOpenCloseForm@@SAXPEAVTESObjectREFR@@0@Z",
+        "?Function681de0@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@HHPEAX_N@Z"
+      ]
+    }
+  ]
+}

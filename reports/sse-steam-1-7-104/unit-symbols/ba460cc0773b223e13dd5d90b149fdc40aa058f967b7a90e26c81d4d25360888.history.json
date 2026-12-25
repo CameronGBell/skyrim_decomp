@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ba460cc0773b223e13dd5d90b149fdc40aa058f967b7a90e26c81d4d25360888.json",
+  "versions": [
+    {
+      "sha256": "ba460cc0773b223e13dd5d90b149fdc40aa058f967b7a90e26c81d4d25360888",
+      "base": null,
+      "added": [
+        "?Function10c7c20@bhkCharacterStateClimbing_10c7c20@@UEAAXPEAUbhkCharacterController_10c7c20@@@Z",
+        "?sub_140DC08E0@@YAXPEAVbhkCharacterController@@@Z"
+      ]
+    }
+  ]
+}

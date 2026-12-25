@@ -332,6 +332,13 @@ a codegen-only noinline with no own body at its own RVA is still steering.
 Sibling labels in the documented form (FNV CC0, or no-licence on the retired 91e1b6e8 pin, F3 CC0, the public Fallout 4 `momusdigital/f4_decomp` CC0, the separate anonymous FO4 sibling, CRASHLOGGER_PDB, SYMBOLS) are approved project policy (AGENTS.md, docs/authorizations.md): never reject or report a leak because of one.
 The siblings' own reconstructions in their Havok and Gamebryo folders (for example FNV `src/gamebryo2.2/`, F3 `bshavok/` and `gamebryo/`) are the decomp contributors' work and are transplanted like any other sibling code under the same `SIBLING(...)` label; only original Havok/Gamebryo SDK source and material the sibling itself tags as taken from it stay excluded (docs/authorizations.md, Notes): a declared body from a sibling Havok or Gamebryo folder is not excluded material.
 Names, prototypes and types derived from SYMBOLS sources may be committed; only their addresses, raw listings or excerpts are a hygiene ground.
+A string literal in a unit is an exception (docs/authorizations.md, #4950). Allowed: the empty string; text of an
+accepted open-source library under its recorded notice (`// literal: LIBRARY`); short functional text (keys,
+identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code itself uses
+(`// literal: OBSERVED; <reason>`). Reject (hygiene, leak copied-text) an added literal that is dialogue, book, quest,
+UI or other prose, script or shader source, part of a string table or bulk list, a placeholder, or spelled in
+character or integer constants, `\\x` escapes or split strings. Reject (hygiene) one the code uses only by address:
+that is an `extern const char`.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -480,6 +487,17 @@ def compile_timed_out(task, code):
         return False
     try:
         return json.loads((last_attempt(task) / 'error.json').read_text())['status'] == 'compile-timeout'
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def refused_header(task):
+    """True when the attempt compiled the unit, then took a header the compiler opened for a stranger's.
+
+    The scope check admits only repository and toolchain headers, so this is the host's own include check at fault.
+    """
+    try:
+        return json.loads((last_attempt(task) / 'error.json').read_text())['status'] == 'include-outside'
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -2240,6 +2258,8 @@ UNBOUND_FIX = ('the compiled object had no symbol the compare could bind to that
 INCLUDE_FIX = ('the unit includes a repository header its recipe cannot resolve (nothing was compared); name a '
                '`-root-includes` recipe in the unit (`reconstruction/recipes/<name>.json`) or include the header '
                'relative to the including file')
+HOST_INCLUDE_FIX = ('the compare host compiled the unit but did not recognise a header the compiler opened as its own '
+                    '(nothing was compared); this is a tooling gap, not your source')
 COMPILE_FIX = ('the unit did not compile on the compare host, by an error or a timeout (nothing was compared); '
                'compile it locally with the unit\'s recipe to see the error')
 REFERENCE_FIX = ('a reference in the function resolves to a different address than the game encodes (the other '
@@ -2257,6 +2277,7 @@ LAYOUT_OR_SOURCE_FIX = ('the CI hash check bound the function but its relocation
                         'the target extraction lacks this shape; compare the unit locally with its recipe, and if '
                         'it matches there, file a tooling issue naming the function')
 CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
+                'host-include': HOST_INCLUDE_FIX,
                 'reference': REFERENCE_FIX, 'layout': LAYOUT_FIX, 'layout-or-source': LAYOUT_OR_SOURCE_FIX}
 # ci_target_hash_check.LAYOUT_DIFFERS: the CI row's reason for a bound function whose layout differs.
 LAYOUT_DIFFERS = 'target-layout-differs'
@@ -2341,7 +2362,10 @@ def family_lines(decision):
 def lesson_lines(decision):
     """Lines about lesson notes: an ask when a function mismatched on a host and the PR has no note, a thank-you
     when a note came along and the PR merged, and a family-note ask for generator or bulk PRs. Advisory only."""
-    mismatched = any(v in ('fail:host1', 'fail:host2') for v in decision.get('verdicts', {}).values())
+    # A host that did not recognise a header compared nothing, so there is no near miss to explain.
+    mismatched = any(v in ('fail:host1', 'fail:host2')
+                     and verdicts.host_category(decision, r, v[len('fail:'):]) != 'host-include'
+                     for r, v in decision.get('verdicts', {}).items())
     if decision.get('lesson_note'):
         return [LESSON_THANKS] if decision.get('merge') and not decision.get('blocked') else []
     return ([LESSON_ASK] if mismatched else []) + family_lines(decision)
@@ -3014,6 +3038,12 @@ def stamp():
     return time.strftime('%Y-%m-%dT%H:%M:%S%z')
 
 
+def say_stamped(line):
+    """Print one line with its time, in a single write: with several PRs at once, two `print` calls can share a line."""
+    sys.stdout.write(f'{stamp()} {line}\n')
+    sys.stdout.flush()
+
+
 def functions_of(texts):
     """RVAs named by `RVA 0x..` header lines in the unit sources."""
     return rva_headers.claimed_rvas(texts)
@@ -3294,7 +3324,7 @@ class Progress:
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
         self.clock, self.interval, self.every = clock, interval, every
-        self.say = say if say is not None else (lambda line: print(line, flush=True))
+        self.say = say if say is not None else say_stamped
         self.lock = threading.Lock()
         self.entry = None
         self.last_write = 0.0
@@ -6655,10 +6685,12 @@ class Bot:
             info = json.loads((task / 'task.json').read_text())
             if code in (REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
                 # Include and compile failures are findings about the unit and have no comparator report.
+                category = ('compile' if code == COMPILE_FAILED_EXIT
+                            else 'host-include' if refused_header(task) else 'include')
                 for fn in info['functions']:
                     rva = int(str(fn['rva']), 0)
                     out[rva] = 'fail'
-                    why[rva] = 'include' if code == REFUSED_INCLUDE_EXIT else 'compile'
+                    why[rva] = category
                 continue
             attempts = sorted((task / 'attempts').glob('[0-9]*'))
             for fn in info['functions']:
@@ -11693,7 +11725,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             pin_now = marker_text(restart_on) if restart_on else None
             if pin_now is not None and pin_now != pin_seen:  # None: the file could not be read at this look
                 pin_seen, updates = pin_now, updates + 1
-            pinned = restart_on and not draining and pin_now != marker_at_start
+            pinned = pin_now is not None and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
             if (pinned and inflight and not urgent and tick_now - started < UPDATE_EVERY
                     and updates < UPDATES_AT_MOST):

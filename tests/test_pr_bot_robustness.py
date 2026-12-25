@@ -1549,6 +1549,15 @@ class PoolTests(WorkDir):
                                          watch_every=10 ** 9, clock=lambda: 0.0), 0)
         self.assertEqual(drained_at[0], 5)
 
+    def test_a_pin_that_cannot_be_read_for_a_moment_is_no_new_revision(self):
+        looks = iter(['old'])  # the start reads it, every later look fails
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        with contextlib.redirect_stdout(io.StringIO()) as out, \
+                mock.patch.object(pr_bot, 'marker_text', lambda path: next(looks, None)):
+            pr_bot.poll(bot, 0, workers=1, sleep=lambda seconds: None, restart_on=Path('pin'), rounds=3)
+        self.assertNotIn('a new revision is pinned', out.getvalue())
+
     def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
         self.assertEqual(self.pinned_while_busy(watcher=None), [1])
 

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fbe921e9c367e58ffb330381cdbff049509f8709690025a132aee531cd340490.json",
+  "versions": [
+    {
+      "sha256": "fbe921e9c367e58ffb330381cdbff049509f8709690025a132aee531cd340490",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@30c90fdb",
+        "__xmm@80000000800000008000000080000000",
+        "__xmm@3f800000000000000000000000000000",
+        "__real@3c23d70a",
+        "?PlaySplashEffects@BGSWaterCollisionManager@@SAXMAEBUNiPoint3@@@Z",
+        "?g_splashLargeSize_20a9458@@3MA",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "??_C@_0M@KKCILIMH@CWaterLarge@",
+        "?GetSoundHandleByName@BSAudioManager@@QEAAXPEAVBSSoundHandle@@PEBDI@Z",
+        "?g_splashLargeScale_20a9500@@3MA",
+        "?g_splashMediumSize_20a9470@@3MA",
+        "??_C@_0N@PLEGJFIC@CWaterMedium@",
+        "?g_splashMediumScale_20a9518@@3MA",
+        "?g_splashSmallSize_20a9488@@3MA",
+        "??_C@_0M@CGDEJFB@CWaterSmall@",
+        "?g_splashSmallScale_20a9530@@3MA",
+        "?IsValid@BSSoundHandle@@QEAA_NXZ",
+        "?SetPosition@BSSoundHandle@@QEAA_NMMM@Z",
+        "?Play@BSSoundHandle@@QEAA_NXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetWaterType_2bf3e0@TESObjectCELL@@QEAAPEAVTESWaterForm@@XZ",
+        "?GetRandomGenerator_1ea850@@YAAEAVBSRandom@@XZ",
+        "?GetNumber_ce44e0@BSRandom@@QEAAII@Z",
+        "?Function15a8050@@YA?AT__m128@@M@Z",
+        "?g_splashModel_20a94e8@@3PEBDEB",
+        "?SpawnParticle_4aeaf0@@YAXPEAVTESObjectCELL@@MPEBDAEBUNiMatrix3@@AEBUNiPoint3@@MIPEAVNiAVObject@@@Z",
+        "?IsTaskPoolRequired_6e49e0@@YA_NXZ",
+        "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA",
+        "?AddRipple@TESWaterSystem@@QEAAXAEBUNiPoint3@@M@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueAddRipple@TaskQueueInterface@@QEAAXMAEBUNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

@@ -355,9 +355,9 @@ contributor before you offer their functions.
 An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
 the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
-The service logs to `.local/pr-bot/service.log`. The `status` command reports
-whether the service is loaded and running, the most recently recorded sticky
-edit and the last log line.
+The service logs to `.local/pr-bot/service.log`. Each step of a PR is a `progress pr<number>` line with its time.
+The `status` command reports whether the service is loaded and running, the most recently recorded sticky edit and the
+last log line.
 
 For a handover, finish the current work or stop the service before releasing
 your claims as described in [the watcher runbook](watcher.md#running-the-bot-as-any-maintainer).

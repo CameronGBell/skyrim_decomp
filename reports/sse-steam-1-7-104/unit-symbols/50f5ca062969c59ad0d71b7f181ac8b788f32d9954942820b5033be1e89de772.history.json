@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50f5ca062969c59ad0d71b7f181ac8b788f32d9954942820b5033be1e89de772.json",
+  "versions": [
+    {
+      "sha256": "50f5ca062969c59ad0d71b7f181ac8b788f32d9954942820b5033be1e89de772",
+      "base": null,
+      "added": [
+        "?GetModalClip_d48680@@YAPEAUGFxASCharacter@@PEBUGFxFocusGroupDescr@@PEAVGFxMovieRoot@@@Z",
+        "?ResolveCharacter@GFxCharacterHandle@@QEAAPEAUGFxASCharacter@@PEAVGFxMovieRoot@@@Z",
+        "?Release@GFxASCharacter@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ca2a8b3f5b60d12095bf76b1cd8234a1dae9ca77a3122cce6032a8e37e25c6c.json",
+  "versions": [
+    {
+      "sha256": "7ca2a8b3f5b60d12095bf76b1cd8234a1dae9ca77a3122cce6032a8e37e25c6c",
+      "base": null,
+      "added": [
+        "?stbi__compute_huffman_codes@StbImageC@@YAHPEAUstbi__zbuf@@@Z",
+        "?stbi__parse_zlib@StbImageC@@YAHPEAUstbi__zbuf@@H@Z",
+        "?length_dezigzag@@3PAEA",
+        "?stbi__zbuild_huffman@StbImageC@@YAHPEAUstbi__zhuffman@@PEAEH@Z",
+        "?DecodeSlow@Owner57b270@@QEAAHAEBUCodeTable57b270@@@Z",
+        "memset",
+        "?stbi__text_bad_codelengths@StbImageC@@3QBDB",
+        "?stbi__g_failure_reason@StbImageC@@3PEBDEB",
+        "?stbi__text_bad_zlib_header@StbImageC@@3QBDB",
+        "?stbi__text_no_preset_dict@StbImageC@@3QBDB",
+        "?stbi__text_bad_compression@StbImageC@@3QBDB",
+        "?stbi__zdefault_length@StbImageC@@3PAEA",
+        "?stbi__parse_uncompressed_block@StbImageC@@YAHPEAUstbi__zbuf@@@Z",
+        "?stbi__zdefault_distance@StbImageC@@3PAEA",
+        "?stbi__parse_huffman_block@StbImageC@@YAHPEAUstbi__zbuf@@@Z"
+      ]
+    }
+  ]
+}

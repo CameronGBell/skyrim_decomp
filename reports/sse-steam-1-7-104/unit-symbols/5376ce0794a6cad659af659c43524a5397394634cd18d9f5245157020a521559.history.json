@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5376ce0794a6cad659af659c43524a5397394634cd18d9f5245157020a521559.json",
+  "versions": [
+    {
+      "sha256": "5376ce0794a6cad659af659c43524a5397394634cd18d9f5245157020a521559",
+      "base": null,
+      "added": [
+        "?Function502330@@YAXPEBQEAUPathData_502330@@@Z",
+        "?g_pointOrigin331c458@@3UNiPoint3@@B"
+      ]
+    }
+  ]
+}

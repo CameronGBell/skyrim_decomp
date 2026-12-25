@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc97fa812dd67c3ff3442c6a4816401cf385f8b2de06bd9bfd7b2d5ddad18ca6.json",
+  "versions": [
+    {
+      "sha256": "dc97fa812dd67c3ff3442c6a4816401cf385f8b2de06bd9bfd7b2d5ddad18ca6",
+      "base": null,
+      "added": [
+        "?GetVector@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z",
+        "?GetQuaternion@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z",
+        "?GetFloat@hkbVariableValueSet@@QEBAMH@Z",
+        "?SetVector@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z",
+        "?SetQuaternion@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z",
+        "?SetFloat@hkbVariableValueSet@@QEAAXHM@Z",
+        "?SetBool@hkbVariableValueSet@@QEAAXH_N@Z"
+      ]
+    }
+  ]
+}

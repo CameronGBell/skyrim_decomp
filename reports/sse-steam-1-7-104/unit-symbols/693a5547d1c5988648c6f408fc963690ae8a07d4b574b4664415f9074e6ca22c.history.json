@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/693a5547d1c5988648c6f408fc963690ae8a07d4b574b4664415f9074e6ca22c.json",
+  "versions": [
+    {
+      "sha256": "693a5547d1c5988648c6f408fc963690ae8a07d4b574b4664415f9074e6ca22c",
+      "base": null,
+      "added": [
+        "?Functiond85800@Ownerd85800@@QEAAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "??0ScriptObjectd85800@@QEAA@PEAVGASEnvironment@@@Z",
+        "??_7MovieClipLoaderd85800@@6BGASRefCountBase@@@",
+        "??_7MovieClipLoaderd85800@@6BGASObjectInterface@@@",
+        "?Calleed27de0@@YAPEAVGASObject@@PEAVGASGlobalContext@@H@Z",
+        "?Calleedb95c0@@YAXPEAVGASStringContext@@PEAVGASObjectInterface@@@Z"
+      ]
+    }
+  ]
+}

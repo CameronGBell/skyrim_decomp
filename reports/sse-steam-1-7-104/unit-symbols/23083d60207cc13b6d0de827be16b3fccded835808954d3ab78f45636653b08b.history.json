@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23083d60207cc13b6d0de827be16b3fccded835808954d3ab78f45636653b08b.json",
+  "versions": [
+    {
+      "sha256": "23083d60207cc13b6d0de827be16b3fccded835808954d3ab78f45636653b08b",
+      "base": null,
+      "added": [
+        "?FindAction@ScriptLocals@@QEBAPEAUACTION_OBJECT@@PEAVTESForm@@_N@Z"
+      ]
+    }
+  ]
+}

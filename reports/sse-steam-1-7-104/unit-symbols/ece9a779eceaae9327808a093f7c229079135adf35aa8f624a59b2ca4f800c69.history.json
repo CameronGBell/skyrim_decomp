@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ece9a779eceaae9327808a093f7c229079135adf35aa8f624a59b2ca4f800c69.json",
+  "versions": [
+    {
+      "sha256": "ece9a779eceaae9327808a093f7c229079135adf35aa8f624a59b2ca4f800c69",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?GetCircumCenter@BSNavmesh_11e2480@@QEBA?AUNiPoint3_11e2480@@G@Z"
+      ]
+    }
+  ]
+}

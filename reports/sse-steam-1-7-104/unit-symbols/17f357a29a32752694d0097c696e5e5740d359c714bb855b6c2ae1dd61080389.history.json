@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17f357a29a32752694d0097c696e5e5740d359c714bb855b6c2ae1dd61080389.json",
+  "versions": [
+    {
+      "sha256": "17f357a29a32752694d0097c696e5e5740d359c714bb855b6c2ae1dd61080389",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_create_struct_2@@YAPEAXHP6APEAXPEAUpng_struct_def@@_K@ZPEAX@Z",
+        "__security_cookie",
+        "memset",
+        "__security_check_cookie",
+        "malloc"
+      ]
+    }
+  ]
+}

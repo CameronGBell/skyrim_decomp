@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ece565afca9c016c4bf3a73c940a1dca006ccec7aa57430aea8a96dbac0420b.json",
+  "versions": [
+    {
+      "sha256": "3ece565afca9c016c4bf3a73c940a1dca006ccec7aa57430aea8a96dbac0420b",
+      "base": null,
+      "added": [
+        "??0hkpRotationalConstraintData@@QEAA@XZ",
+        "??0hkpHingeLimitsData@@QEAA@XZ",
+        "??_7hkpRotationalConstraintData@@6B@",
+        "??_7hkpHingeLimitsData@@6B@"
+      ]
+    }
+  ]
+}

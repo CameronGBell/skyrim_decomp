@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?update@hkbAttachmentManager_afc330@@QEAAXMAEAUhkbSceneCharacters_afc330@@_N@Z": {
+      "rva": 11518768,
+      "size": 207
+    },
+    "?updateSetWorldFromModel@hkbAttachmentManager_afc330@@AEAAXMPEAUhkbAttachmentInstance_afc330@@AEAUhkbSceneCharacters_afc330@@_N@Z": {
+      "rva": 11519760,
+      "size": null
+    },
+    "?updateKeyframeRigidBody@hkbAttachmentManager_afc330@@AEAAXMPEAUhkbAttachmentInstance_afc330@@AEAUhkbSceneCharacters_afc330@@@Z": {
+      "rva": 11519280,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?update@hkbAttachmentManager_afc330@@QEAAXMAEAUhkbSceneCharacters_afc330@@_N@Z",
+        "rva": "0xafc330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?updateSetWorldFromModel@hkbAttachmentManager_afc330@@AEAAXMPEAUhkbAttachmentInstance_afc330@@AEAUhkbSceneCharacters_afc330@@_N@Z",
+        "rva": "0xafc710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?updateKeyframeRigidBody@hkbAttachmentManager_afc330@@AEAAXMPEAUhkbAttachmentInstance_afc330@@AEAUhkbSceneCharacters_afc330@@@Z",
+        "rva": "0xafc530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

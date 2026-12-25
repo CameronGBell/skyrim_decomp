@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62cb4d43195a1e4106fa545cc0b4c702c6379f188bd97b591dc6db1e84673611.json",
+  "versions": [
+    {
+      "sha256": "62cb4d43195a1e4106fa545cc0b4c702c6379f188bd97b591dc6db1e84673611",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?EnableImpl@@YA_NPEAVTESObjectREFR@@_N1PEAVVM@@I@Z",
+        "?kText19ab210@@3QBDB",
+        "?GetEnableParent302ec0@@YAAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEBVTESObjectREFR@@PEAV1@@Z",
+        "?kText19ab230@@3QBDB",
+        "?GetFadeStatea56c80@@YA?AW4FadeState@@I@Z",
+        "?RemoveFadeStatea5d9f0@@YAXI@Z",
+        "?StartFadeIn2754b0@@YAXPEAVTESObjectREFR@@@Z",
+        "?GetFadeKind1aa120@@YAEPEBVTESBoundObject@@@Z",
+        "?MemoryAllocDynamic@@YAPEAX_K@Z",
+        "??_7EnableFunctor@SkyrimScript@@6B@",
+        "?g_milliseconds3275610@@3IA",
+        "?SetFadeStatea5df70@@YAXIW4FadeState@@@Z",
+        "?g_skyrimVM21a36e0@@3PEAVSkyrimVM@@EA",
+        "?QueuePostRenderCall@SkyrimVM@@QEAA_NAEBV?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@@Z",
+        "?kText19ab268@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@QEAA@XZ",
+        "??1DelayFunctor@SkyrimScript@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VVM@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

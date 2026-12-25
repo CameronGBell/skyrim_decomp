@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc771bd48ec4477645f4a8fbdd590ccfb02030afe8ca29a42447e6fe5dee6006.json",
+  "versions": [
+    {
+      "sha256": "cc771bd48ec4477645f4a8fbdd590ccfb02030afe8ca29a42447e6fe5dee6006",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$NativeFunction@VTESObjectREFR@@PEAVBGSLocation@@$$V@BSScript@@QEAA@PEBD0P6APEAVBGSLocation@@PEAVScriptMachine@1@IPEAVTESObjectREFR@@@ZPEAPEAV31@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0NativeFunctionBase@BSScript@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction@VTESObjectREFR@@PEAVBGSLocation@@$$V@BSScript@@6B@",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NativeFunctionBase@BSScript@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1ObjectTypePtr@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

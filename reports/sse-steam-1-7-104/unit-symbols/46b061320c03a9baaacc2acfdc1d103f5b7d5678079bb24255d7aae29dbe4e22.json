@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "local-kodu4obg-v4ezoeis-fvzbgwq2-x7ebfam6-32aop7de-irjtrw4r-dspa": {
+      "rva": 24835968,
+      "size": 55
+    },
+    "??_7?$ConcreteDelayFunctorFactory@VForceAddRemoveRagdollFunctor@SkyrimScript@@$0BA@@SkyrimScript@@6B@": {
+      "rva": 26903560,
+      "size": null
+    },
+    "local-ccykd4je-bgckqzkg-ikkv2yf5-tbrfejgg-nvt7l5gi-pql2j34v-5uta": {
+      "rva": 34327680,
+      "size": null
+    },
+    "?UnregisterFactory@DelayFunctorFactory@SkyrimScript@@SAXH@Z": {
+      "rva": 10168784,
+      "size": null
+    },
+    "??1DelayFunctorFactory@SkyrimScript@@UEAA@XZ": {
+      "rva": 10168560,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-kodu4obg-v4ezoeis-fvzbgwq2-x7ebfam6-32aop7de-irjtrw4r-dspa",
+        "rva": "0x17af780",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$ConcreteDelayFunctorFactory@VForceAddRemoveRagdollFunctor@SkyrimScript@@$0BA@@SkyrimScript@@6B@",
+        "rva": "0x19a8408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-ccykd4je-bgckqzkg-ikkv2yf5-tbrfejgg-nvt7l5gi-pql2j34v-5uta",
+        "rva": "0x20bcc80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnregisterFactory@DelayFunctorFactory@SkyrimScript@@SAXH@Z",
+        "rva": "0x9b29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DelayFunctorFactory@SkyrimScript@@UEAA@XZ",
+        "rva": "0x9b28f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

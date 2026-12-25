@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a0c8a40c3904d4c7ed2367e9c688c11d30b2329c0ba3464a1377d7ebdf2444e.json",
+  "versions": [
+    {
+      "sha256": "7a0c8a40c3904d4c7ed2367e9c688c11d30b2329c0ba3464a1377d7ebdf2444e",
+      "base": null,
+      "added": [
+        "?GetTextureName@BGSTextureSet@@QEBAPEBDH@Z"
+      ]
+    }
+  ]
+}

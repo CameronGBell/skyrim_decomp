@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function4d14c0@@YA_JIPEBX@Z": {
+      "rva": 5051584,
+      "size": 86
+    },
+    "?g_manager31df208@@3PEAVManager31df208@@EA": {
+      "rva": 52294152,
+      "size": null
+    },
+    "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z": {
+      "rva": 5093328,
+      "size": null
+    },
+    "?g_obstacleManager21a05a8@@3PEAVNavMeshObstacleManager@@EA": {
+      "rva": 35259816,
+      "size": null
+    },
+    "?Function4c9730@@YAXPEAVNavMeshObstacleManager@@PEAVTESForm@@@Z": {
+      "rva": 5019440,
+      "size": null
+    },
+    "?QueueObstacleUpdate@NavMeshObstacleManager@@QEAAXPEAX@Z": {
+      "rva": 5019296,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function4d14c0@@YA_JIPEBX@Z",
+        "rva": "0x4d14c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_manager31df208@@3PEAVManager31df208@@EA",
+        "rva": "0x31df208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z",
+        "rva": "0x4db7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obstacleManager21a05a8@@3PEAVNavMeshObstacleManager@@EA",
+        "rva": "0x21a05a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4c9730@@YAXPEAVNavMeshObstacleManager@@PEAVTESForm@@@Z",
+        "rva": "0x4c9730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueObstacleUpdate@NavMeshObstacleManager@@QEAAXPEAX@Z",
+        "rva": "0x4c96a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
