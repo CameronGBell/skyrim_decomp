@@ -5,7 +5,6 @@
 #pragma once
 
 #include "SynchronizedQueue_19c630.h"
-#include "SynchronizedQueue_19e980.h"
 
 namespace TextureCreator
 {
