@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers; array method names from the 2013 symbol map).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers; array method names from the 2013 symbol map; a sibling append body through the included IPathingNodeGenerator_12418c0.h).
 // Code origin: original reconstruction from the pinned image listing; type names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // WaterPathPathingNodeGenerator: EXE_RTTI
-// WaterPathPathingNodeGenerator::AddNode, WaterPathPathingNodeGenerator::PlaceLastNode, startPos, endPos, unk10: GUESS(low)
+// WaterPathPathingNodeGenerator::WaterPathPathingNodeGenerator: CRASHLOGGER_PDB(59818@2026.10.24)
+// WaterPathPathingNodeGenerator::AddNode, WaterPathPathingNodeGenerator::PlaceLastNode, startPos, endPos, unk10, unk18, unk1C, Source1241d30, valueC0, valueC4, a_source, a_unk10, a_startPos, a_endPos, a_nodes: GUESS(low)
 // WaterPathSegment, WaterPathSegment::PlaceOnWater, start, end, a_start, a_end, a_node, a_point, a_tangent, segment: GUESS(low)
 // IPathingNodeGenerator, BSPathingNode, BSScrapArray: declared and labelled in the included header
 #pragma once
@@ -17,7 +18,7 @@ struct WaterPathSegment
     {
     }
 
-    // Looks up a height for the node between the two ends. Returns false when there is none; callee at 0x1243a40, declared only.
+    // Tries to place the node; false when that fails. Callee at 0x1243a40, declared only.
     bool PlaceOnWater(BSPathingNode& a_node) const;
 
     const NiPoint3* start;  // 00
@@ -25,10 +26,20 @@ struct WaterPathSegment
 };
 static_assert(sizeof(WaterPathSegment) == 0x10, "WaterPathSegment size");
 
-// Adds the nodes of a path through water between two points. A partial view: the constructor is in
-// reconstruction/skyrim_shared/pathfinding/WaterPathPathingNodeGenerator_1241d30.h.
+// What the water generator copies its two settings from; only those are read.
+struct Source1241d30
+{
+    std::uint8_t  unk00[0xC0];  // 00
+    std::uint32_t valueC0;      // C0
+    std::uint32_t valueC4;      // C4
+};
+static_assert(offsetof(Source1241d30, valueC0) == 0xC0, "valueC0 offset");
+
+// Adds the nodes of a path through water between two points.
 struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator
 {
+    WaterPathPathingNodeGenerator(const Source1241d30* a_source, void* a_unk10, const NiPoint3& a_startPos, const NiPoint3& a_endPos, BSScrapArray<BSPathingNode>* a_nodes);  // compared: 0x1241d30
+
     // Adds a node only where it can be placed on the water; compared: 0x1241da0.
     bool AddNode(const NavMeshTrianglePoint11b6760& a_point, const NiPoint3& a_tangent) override;  // 01
 
@@ -39,7 +50,9 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator
         return segment.PlaceOnWater((*nodes)[nodes->QSize() - 1]);
     }
 
-    std::uint8_t unk10[0x10];  // 10
+    void* unk10;          // 10
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
     NiPoint3 startPos;         // 20
     NiPoint3 endPos;           // 2C
 };

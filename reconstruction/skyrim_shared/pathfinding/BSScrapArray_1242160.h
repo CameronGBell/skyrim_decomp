@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers; a sibling append body through reconstruction/bscore/BSTArray_3aa130.h; array method names from the 2013 symbol map).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers; a sibling append body through reconstruction/bscore/BSTArray_4e9760.h; array method names from the 2013 symbol map).
 // Code origin: Add adapts BSTArray::Add of reconstruction/bscore/BSTArray_4e9760.h to two arguments; the node construction is original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScrapArray, BSPathingNode: declared and labelled in the included header

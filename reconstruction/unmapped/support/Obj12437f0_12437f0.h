@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community headers; array method names from the 2013 symbol map; a sibling append body through the included IPathingNodeGenerator_12418c0.h).
 // Code origin: original reconstruction from the pinned image listing; type names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj12437f0, Obj12437f0::AddBeside, Obj12437f0::nodes: GUESS(low)
-// PathDirection12437f0, PathMover12437f0, x, y, unk00, radius, kSideLength12437f0, g_defaultZ_331c460, a_dir, a_side, a_mover, a_point, point, side, tangent: GUESS(low)
+// Obj12437f0, Obj12437f0::AddBeside, Obj12437f0::nodes: GUESS(low) STANDIN
+// PathDirection12437f0, PathMover12437f0, x, y, unk00, radius, kSideLength12437f0, g_defaultZ_331c460, a_dir, a_side, a_mover, a_point, point, side, tangent: GUESS(low) STANDIN
 // BSScrapArray, BSPathingNode: declared and labelled in the included header
 #pragma once
 
@@ -26,7 +26,7 @@ struct PathMover12437f0
 };
 static_assert(offsetof(PathMover12437f0, radius) == 0x10, "PathMover12437f0::radius offset");
 
-constexpr float kSideLength12437f0 = 3.0f;  // tangent length, in radii
+constexpr float kSideLength12437f0 = 3.0f;  // scales the tangent together with the radius
 extern float g_defaultZ_331c460;            // 0x331c460: height given to the side direction
 
 // Adds nodes of a path to an array; only the first member is used here.

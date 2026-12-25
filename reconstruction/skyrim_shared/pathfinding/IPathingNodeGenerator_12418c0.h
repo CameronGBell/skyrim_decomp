@@ -7,7 +7,9 @@
 // BSPathingNode, BSPathingNode::location, BSPathingNode::actionAtNode, BSPathingNode::tangent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; its storage and count bases come from the included bscore headers
 // BSScrapArray::RemoveLast, BSScrapArray::DestructItems, BSScrapArray::QSize, BSScrapArray::QBuffer: SYMBOLS(tesv-2013-map)
-// BSScrapArray::Add, IPathingNodeGenerator::AddNode, nodes, unk44, a_location, a_tangent, a_point, index, count, item, i, T: GUESS(low)
+// BSScrapArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared here, defined in BSScrapArray_1242160.h
+// IPathingNodeGenerator::Slot02, IPathingNodeGenerator::Slot03: GUESS(low); neutral names, their parameters are not established
+// IPathingNodeGenerator::AddNode, a_nodes, nodes, unk44, a_location, a_tangent, a_point, index, count, item, i, T: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_1_f4.cpp:360 resembles BSScrapArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -73,10 +75,15 @@ static_assert(sizeof(BSScrapArray<BSPathingNode>) == 0x20, "BSScrapArray size");
 // Adds the nodes of a path to an array, one after another.
 struct IPathingNodeGenerator
 {
+    // Remembers the array the nodes go to.
+    IPathingNodeGenerator(BSScrapArray<BSPathingNode>* a_nodes);  // compared: 0x1241920
+
     virtual ~IPathingNodeGenerator();  // 00
 
     // Adds a node at a point of a navmesh triangle; compared: 0x12418c0.
     virtual bool AddNode(const NavMeshTrianglePoint11b6760& a_point, const NiPoint3& a_tangent);  // 01
+    virtual void Slot02() = 0;                                                                    // 02
+    virtual void Slot03() = 0;                                                                    // 03
 
     BSScrapArray<BSPathingNode>* nodes;  // 08
 };
