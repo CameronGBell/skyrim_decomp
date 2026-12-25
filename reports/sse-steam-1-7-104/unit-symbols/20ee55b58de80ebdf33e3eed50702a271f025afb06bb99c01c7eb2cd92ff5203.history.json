@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20ee55b58de80ebdf33e3eed50702a271f025afb06bb99c01c7eb2cd92ff5203.json",
+  "versions": [
+    {
+      "sha256": "20ee55b58de80ebdf33e3eed50702a271f025afb06bb99c01c7eb2cd92ff5203",
+      "base": null,
+      "added": [
+        "?Function2205d0@NiControllerSequence@@QEAA_NPEAVNiAVObject@@I@Z",
+        "?ResolveTransformInterpolators@NiControllerSequence@@QEAA_NPEAVNiAVObject@@PEAVNiDefaultAVObjectPalette@@I@Z"
+      ]
+    }
+  ]
+}

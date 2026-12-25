@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f39062ea0626229e773ed7cde3bcb7014819b22a639cd4abb1273ee00b98dffa.json",
+  "versions": [
+    {
+      "sha256": "f39062ea0626229e773ed7cde3bcb7014819b22a639cd4abb1273ee00b98dffa",
+      "base": null,
+      "added": [
+        "?FinishLoadedObject@hkpGroupCollisionFilter@@SAXPEAXH@Z",
+        "??_7hkpGroupCollisionFilter@@6BhkReferencedObject@@@",
+        "??_7hkpGroupCollisionFilter@@6BhkpCollidableCollidableFilter@@@",
+        "??_7hkpGroupCollisionFilter@@6BhkpShapeCollectionFilter@@@",
+        "??_7hkpGroupCollisionFilter@@6BhkpRayShapeCollectionFilter@@@",
+        "??_7hkpGroupCollisionFilter@@6BhkpRayCollidableFilter@@@"
+      ]
+    }
+  ]
+}

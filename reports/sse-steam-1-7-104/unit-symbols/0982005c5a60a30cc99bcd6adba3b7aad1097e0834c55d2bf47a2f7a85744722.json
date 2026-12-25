@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Functionc469e0@@YAXPEAX0000@Z": {
+      "rva": 12872160,
+      "size": 208
+    },
+    "?Calleec45f30@@YAXPEAX00@Z": {
+      "rva": 12869424,
+      "size": null
+    },
+    "?Calleec46390@@YAXPEAX0@Z": {
+      "rva": 12870544,
+      "size": null
+    },
+    "?Calleec461a0@@YAPEAUValuec469e0@@PEAXPEAU1@0@Z": {
+      "rva": 12870048,
+      "size": null
+    },
+    "?Calleec460d0@@YAXPEAUListc469e0@@PEAUValuec469e0@@PEAX@Z": {
+      "rva": 12869840,
+      "size": null
+    },
+    "?Calleec46090@@YAXPEAXPEAUListc469e0@@@Z": {
+      "rva": 12869776,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionc469e0@@YAXPEAX0000@Z",
+        "rva": "0xc469e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleec45f30@@YAXPEAX00@Z",
+        "rva": "0xc45f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleec46390@@YAXPEAX0@Z",
+        "rva": "0xc46390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleec461a0@@YAPEAUValuec469e0@@PEAXPEAU1@0@Z",
+        "rva": "0xc461a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleec460d0@@YAXPEAUListc469e0@@PEAUValuec469e0@@PEAX@Z",
+        "rva": "0xc460d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleec46090@@YAXPEAXPEAUListc469e0@@@Z",
+        "rva": "0xc46090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionab5180@@YAXPEAVObject_ab5180@@PEAT__m128@@@Z": {
+      "rva": 11227520,
+      "size": 106
+    },
+    "?TransformPoint_aa71c0@VectorTransforms@@SAXPEAT__m128@@PEBUFrame@TransformData@@PEBT2@@Z": {
+      "rva": 11170240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionab5180@@YAXPEAVObject_ab5180@@PEAT__m128@@@Z",
+        "rva": "0xab5180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformPoint_aa71c0@VectorTransforms@@SAXPEAT__m128@@PEBUFrame@TransformData@@PEBT2@@Z",
+        "rva": "0xaa71c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

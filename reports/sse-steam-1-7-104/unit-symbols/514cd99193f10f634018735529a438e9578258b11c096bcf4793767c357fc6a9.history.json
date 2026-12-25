@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/514cd99193f10f634018735529a438e9578258b11c096bcf4793767c357fc6a9.json",
+  "versions": [
+    {
+      "sha256": "514cd99193f10f634018735529a438e9578258b11c096bcf4793767c357fc6a9",
+      "base": null,
+      "added": [
+        "__real@c0490fdb",
+        "__real@40c90fdb",
+        "__real@3f000000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?Function858be0@CombatTargetLocation858be0@@QEBA_NAEBUNiPoint3@@0M@Z",
+        "?Functionedbdc0@@YAMPEAUNiPoint3@@@Z",
+        "?g_1b5be64@@3MA"
+      ]
+    }
+  ]
+}

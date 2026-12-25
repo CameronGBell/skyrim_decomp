@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14ad03ad53b23213748273a6457d1f582914191d35a8f4c82975eaa1376e6593.json",
+  "versions": [
+    {
+      "sha256": "14ad03ad53b23213748273a6457d1f582914191d35a8f4c82975eaa1376e6593",
+      "base": null,
+      "added": [
+        "?addListener@GASAsBroadcaster@@SAXAEBVGASFnCall@@@Z",
+        "?removeListener@GASAsBroadcaster@@SAXAEBVGASFnCall@@@Z",
+        "?initialize@GASAsBroadcaster@@SAXAEBVGASFnCall@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToObjectInterface_d0e5f0@GASValue@@QEBAPEAVGASObjectInterface@@PEAVGASEnvironment@@@Z",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "?SetAsObjectInterface_d0d810@GASValue@@QEAAXPEAVGASObjectInterface@@@Z",
+        "?Push_d6cd40@GASArrayObject@@QEAAXAEBVGASValue@@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?Remove_d6d290@GASArrayObject@@QEAAXHH@Z",
+        "?g_broadcasterFunctions@@3QBUGASNameFunction@@B",
+        "?SetFunctionMembers_d1d920@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUGASNameFunction@@E@Z",
+        "??0GASArrayObject@@QEAA@PEAVGASStringContext@@@Z",
+        "??0GASValue@@QEAA@PEAVGASObject@@@Z"
+      ]
+    }
+  ]
+}

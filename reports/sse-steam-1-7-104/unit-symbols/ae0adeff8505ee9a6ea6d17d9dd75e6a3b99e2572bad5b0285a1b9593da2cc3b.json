@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?ComputeMSE@DirectX@@YAHAEBUImage@1@0AEAMPEAM@Z": {
+      "rva": 16945584,
+      "size": 624
+    },
+    "?Decompress@DirectX@@YAHAEBUImage@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z": {
+      "rva": 16941456,
+      "size": null
+    },
+    "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z": {
+      "rva": 16914736,
+      "size": null
+    },
+    "?_ComputeMSE@DirectX@@YAHAEBUImage@1@0AEAMPEAM@Z": {
+      "rva": 16946288,
+      "size": null
+    },
+    "?Release@ScratchImage@DirectX@@QEAAXXZ": {
+      "rva": 16914528,
+      "size": null
+    },
+    "??1ScratchImage@DirectX@@QEAA@XZ": {
+      "rva": 16861568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeMSE@DirectX@@YAHAEBUImage@1@0AEAMPEAM@Z",
+        "rva": "0x10291b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Decompress@DirectX@@YAHAEBUImage@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z",
+        "rva": "0x1028190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "rva": "0x1021930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ComputeMSE@DirectX@@YAHAEBUImage@1@0AEAMPEAM@Z",
+        "rva": "0x1029470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "rva": "0x1021860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScratchImage@DirectX@@QEAA@XZ",
+        "rva": "0x1014980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

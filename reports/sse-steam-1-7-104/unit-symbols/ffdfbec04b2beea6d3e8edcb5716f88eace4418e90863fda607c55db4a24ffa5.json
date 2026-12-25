@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?SaveGame@TESObjectREFR@@UEAAXPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 3017488,
+      "size": 335
+    },
+    "?WriteForm1e5700@TESObjectREFR@@QEAAXPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 1988352,
+      "size": null
+    },
+    "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z": {
+      "rva": 6527744,
+      "size": null
+    },
+    "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    },
+    "?SaveExtra1749e0@ExtraDataList@@QEAAXPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 1526240,
+      "size": null
+    },
+    "?GetContainerChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?MakeInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ": {
+      "rva": 2274016,
+      "size": null
+    },
+    "?SaveInventory23ea40@InventoryChanges@@QEAAXPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 2353728,
+      "size": null
+    },
+    "?GetSavedAnimation16fe90@ExtraDataList@@QEAAAEAVBGSLoadGameSubBuffer@@XZ": {
+      "rva": 1506960,
+      "size": null
+    },
+    "?StartVariableSizedValue@BGSSaveGameBuffer@@QEAAIXZ": {
+      "rva": 6528112,
+      "size": null
+    },
+    "?SaveAnimation@TESObjectREFR@@QEAA_NPEAVBGSSaveFormBuffer@@@Z": {
+      "rva": 3130336,
+      "size": null
+    },
+    "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXII@Z": {
+      "rva": 6528480,
+      "size": null
+    },
+    "?SaveGame@BGSLoadGameSubBuffer@@QEAAXPEAVBGSSaveGameBuffer@@@Z": {
+      "rva": 6522240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveGame@TESObjectREFR@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x2e0b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteForm1e5700@TESObjectREFR@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x1e5700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
+        "rva": "0x639b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveExtra1749e0@ExtraDataList@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x1749e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContainerChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveInventory23ea40@InventoryChanges@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x23ea40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSavedAnimation16fe90@ExtraDataList@@QEAAAEAVBGSLoadGameSubBuffer@@XZ",
+        "rva": "0x16fe90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartVariableSizedValue@BGSSaveGameBuffer@@QEAAIXZ",
+        "rva": "0x639c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveAnimation@TESObjectREFR@@QEAA_NPEAVBGSSaveFormBuffer@@@Z",
+        "rva": "0x2fc3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXII@Z",
+        "rva": "0x639de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveGame@BGSLoadGameSubBuffer@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "rva": "0x638580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7707b1648dc06f47c4af8fef0a6cdeda22d458829feeddde351cfd1b13bac146.json",
+  "versions": [
+    {
+      "sha256": "7707b1648dc06f47c4af8fef0a6cdeda22d458829feeddde351cfd1b13bac146",
+      "base": null,
+      "added": [
+        "?Functionb2abf0@PhysicsSystem_b2abf0@@QEAAXPEAX000@Z",
+        "?g_arrayHeap@@3VArrayHeap@@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?Functionb2ace0@@YAXPEAV?$PointerArray@UPhysicsSystem_b2abf0@@@@PEAX111@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/746c6a47d036180b58503aa0560390458e383c0a6645f7f981c6e56e0be413d1.json",
+  "versions": [
+    {
+      "sha256": "746c6a47d036180b58503aa0560390458e383c0a6645f7f981c6e56e0be413d1",
+      "base": null,
+      "added": [
+        "?SetRendererMatrix@GFxDrawTextImpl@@QEAAXPEBMI@Z",
+        "??0String@Scaleform@@QEAA@XZ",
+        "?SetPtr@RendererParamsPtr@@QEAAXPEAURendererParams@@@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

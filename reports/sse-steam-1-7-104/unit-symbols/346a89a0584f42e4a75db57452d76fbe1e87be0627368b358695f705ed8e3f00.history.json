@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/346a89a0584f42e4a75db57452d76fbe1e87be0627368b358695f705ed8e3f00.json",
+  "versions": [
+    {
+      "sha256": "346a89a0584f42e4a75db57452d76fbe1e87be0627368b358695f705ed8e3f00",
+      "base": null,
+      "added": [
+        "local-h5x6ranr-uakrbgy3-ht6iuh3z-ayztvogc-jqlxcp3w-vsjmyxkb-ntjq",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?MemberArray@BGSChangeLocationEvent@@1V?$BSTArray@VBGSStoryEventMember@@@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?kId_18e5f80@@3QBDB",
+        "?kActorName_18410ac@@3QBDB",
+        "??0BGSStoryEventMember@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
+        "?kId_18e5f90@@3QBDB",
+        "?kOldLocationName_18e61b0@@3QBDB",
+        "?kId_18e61c0@@3QBDB",
+        "?kNewLocationName_18e61c8@@3QBDB",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?kEventId_18e6400@@3QBDB",
+        "?kEventName_18e6408@@3QBDB",
+        "?RegisterEvent_5330a0@@YAIPEAVBGSStoryEventManager@@PEBD1PEAV?$BSTArray@VBGSStoryEventMember@@@@_N@Z",
+        "?uiIndex@BGSChangeLocationEvent@@1IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

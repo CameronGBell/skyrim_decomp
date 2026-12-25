@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6549781518c3b16127acd7a5445163412bc0fb41c292cc4fedc94e6a8aeb21a8.json",
+  "versions": [
+    {
+      "sha256": "6549781518c3b16127acd7a5445163412bc0fb41c292cc4fedc94e6a8aeb21a8",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "??0DECAL_CREATION_DATA@@QEAA@XZ",
+        "?kZeroPoint_331c458@@3VNiPoint3@@B",
+        "?kNullHandle_219e55c@@3IB",
+        "?kIdentity_20ced98@@3UNiMatrix3@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/baf3f91bd74b8eb847bda92432cf25f8eeb754ebdf4f7a971b78848aaae8b300.json",
+  "versions": [
+    {
+      "sha256": "baf3f91bd74b8eb847bda92432cf25f8eeb754ebdf4f7a971b78848aaae8b300",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?GetNextID@TESDataHandler@@QEAAIXZ",
+        "?gGetNextIDLock_21a36c0@@3VBSSpinLock@@A",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?LookupByID_1e5860@TESForm@@SAPEAV1@I@Z",
+        "?gSaveLoadGame_3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?IsFormIDInUse_618130@BGSSaveLoadGame@@QEBA_NI@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PlayImpactEffect@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@PEAVBGSImpactDataSet@@AEBVScriptString@@MMMM_N4@Z": {
+      "rva": 10778560,
+      "size": 249
+    },
+    "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ": {
+      "rva": 2877872,
+      "size": null
+    },
+    "?g_impactManager31dfd70@@3PEAVBGSImpactManager@@EA": {
+      "rva": 52297072,
+      "size": null
+    },
+    "?PlayImpactEffect642960@BGSImpactManager@@QEAA_NPEAVTESObjectREFR@@PEAVBGSImpactDataSet@@PEBDPEBUNiPoint3@@M_N4@Z": {
+      "rva": 6564192,
+      "size": null
+    },
+    "?kText19ab6e8@@3QBDB": {
+      "rva": 26916584,
+      "size": null
+    },
+    "?kText19ab710@@3QBDB": {
+      "rva": 26916624,
+      "size": null
+    },
+    "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z": {
+      "rva": 10286816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PlayImpactEffect@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@PEAVBGSImpactDataSet@@AEBVScriptString@@MMMM_N4@Z",
+        "rva": "0xa477c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "rva": "0x2be9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_impactManager31dfd70@@3PEAVBGSImpactManager@@EA",
+        "rva": "0x31dfd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlayImpactEffect642960@BGSImpactManager@@QEAA_NPEAVTESObjectREFR@@PEAVBGSImpactDataSet@@PEBDPEBUNiPoint3@@M_N4@Z",
+        "rva": "0x642960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText19ab6e8@@3QBDB",
+        "rva": "0x19ab6e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText19ab710@@3QBDB",
+        "rva": "0x19ab710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "rva": "0x9cf6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

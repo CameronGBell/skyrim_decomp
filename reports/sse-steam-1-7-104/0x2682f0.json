@@ -1,0 +1,219 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "8cd384ed7d82611012801db1873b3a0c890beb51b864f87031d92f60573a2a1c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/unmapped/support/ActorLockData_2682f0.cpp",
+          "reconstruction/unmapped/support/ActorLockData_2682f0.h",
+          "reconstruction/unmapped/support/FreeFunction_10c240.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3b23d3669b88aba6063167b9ea76621aaa059dcc",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f1e96e32c8bcb565619a86ddfeee12447b57f6f6",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1342e801683706f4f98812e63da17503aa73129028e93ca1826fe9e1f4d45ab9",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1a97a0fa477af3e8b44b5f9ed0343028e89241a5760161deed2f151e5ba1fe44",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51835646847,
+    "rva": "0x2682f0",
+    "schema": 2,
+    "source_sha256": "47fc3d775f78d2561fe030e4bc0ee5ca3e56f1302a7049111a0ab733fd8efc7b",
+    "status": "pass",
+    "symbols": [
+      "??4ActorLockData_2682f0@@QEAAAEAV0@AEBV0@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1342e801683706f4f98812e63da17503aa73129028e93ca1826fe9e1f4d45ab9",
+      "normalized_sha256": "1a97a0fa477af3e8b44b5f9ed0343028e89241a5760161deed2f151e5ba1fe44",
+      "rva": 2523888,
+      "size": 284
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/ActorLockData_2682f0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-sonnet-5-5",
+  "function_id": "sse-steam-1-7-104-0x2682f0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "6462bb64ec0cea3ec91e8959111b94ab77c49e384d34bdcddf40b89b21f78c6c",
+          "code_sections": 1,
+          "object_sha256": "8cd384ed7d82611012801db1873b3a0c890beb51b864f87031d92f60573a2a1c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 232,
+          "code_bytes_total": 284,
+          "eh": {
+            "bytes": 88,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 11,
+            "REL32_1": 2
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2523888,
+          "size": 284,
+          "symbol": "??4ActorLockData_2682f0@@QEAAAEAV0@AEBV0@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/ActorLockData_2682f0.cpp",
+          "source_revision": "47fc3d775f78d2561fe030e4bc0ee5ca3e56f1302a7049111a0ab733fd8efc7b"
+        },
+        "symbol_map_sha256": "9e9adba4971fe46b469fe97ebc01e584390933d78e42e2d7083a29e67b548d37",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x2682f0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/ActorLockData_2682f0.cpp",
+    "digest": "47fc3d775f78d2561fe030e4bc0ee5ca3e56f1302a7049111a0ab733fd8efc7b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/unmapped/support/ActorLockData_2682f0.cpp",
+      "reconstruction/unmapped/support/ActorLockData_2682f0.h",
+      "reconstruction/unmapped/support/FreeFunction_10c240.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/9e9adba4971fe46b469fe97ebc01e584390933d78e42e2d7083a29e67b548d37.json",
+    "sha256": "9e9adba4971fe46b469fe97ebc01e584390933d78e42e2d7083a29e67b548d37"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

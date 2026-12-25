@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd0b38a67342efe0a41c911a68d348704df9aa05bbf1bd51770c4ca18967f9a3.json",
+  "versions": [
+    {
+      "sha256": "fd0b38a67342efe0a41c911a68d348704df9aa05bbf1bd51770c4ca18967f9a3",
+      "base": null,
+      "added": [
+        "__real@41400000",
+        "__real@42700000",
+        "__real@41880000",
+        "__ImageBase",
+        "__real@3f800000",
+        "__imp_strcat_s",
+        "?GetTimeDateString@Calendar@@QEBAXPEADI_N@Z",
+        "?gPmText@@3PEBDEB",
+        "?gAmText@@3PEBDEB",
+        "?gMonthNames@@3PAPEAUTextSetting646170@@A",
+        "?gOtherSuffix@@3PEBDEB",
+        "?gThirdSuffix@@3PEBDEB",
+        "?gSecondSuffix@@3PEBDEB",
+        "?gFirstSuffix@@3PEBDEB",
+        "?gDayNames@@3PAPEAUTextSetting646170@@A",
+        "?gUnknownDayName@@3QBDB",
+        "?gDateSeparator@@3PEBDEB",
+        "?gDateTimeFormat@@3QBDB",
+        "sprintf_s",
+        "?gYearFormat@@3QBDB"
+      ]
+    }
+  ]
+}

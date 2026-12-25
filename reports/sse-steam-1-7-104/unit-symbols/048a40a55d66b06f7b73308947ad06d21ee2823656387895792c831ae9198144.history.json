@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/048a40a55d66b06f7b73308947ad06d21ee2823656387895792c831ae9198144.json",
+  "versions": [
+    {
+      "sha256": "048a40a55d66b06f7b73308947ad06d21ee2823656387895792c831ae9198144",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0NiPSysEmitterCtlr@@QEAA@PEBD@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??0NiPSysModifierCtlr@@QEAA@AEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7NiPSysEmitterCtlr@@6B@",
+        "??1NiPSysModifierCtlr@@UEAA@XZ",
+        "??1?$NiPointer@VNiInterpolator@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

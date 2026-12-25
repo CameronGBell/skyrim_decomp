@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f94082967cb941656f247398f5f415000efcbc4796dc8b8efe3c31e1cb3729c6.json",
+  "versions": [
+    {
+      "sha256": "f94082967cb941656f247398f5f415000efcbc4796dc8b8efe3c31e1cb3729c6",
+      "base": null,
+      "added": [
+        "__xmm@3f800000000000000000000000000000",
+        "??0BSTweenerModifier@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7BSTweenerModifier@@6B@"
+      ]
+    }
+  ]
+}

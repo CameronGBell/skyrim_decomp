@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be0151683dfc8240a046e12cebfd0e3de24bf5cf4c97a4d22b415a78316190ba.json",
+  "versions": [
+    {
+      "sha256": "be0151683dfc8240a046e12cebfd0e3de24bf5cf4c97a4d22b415a78316190ba",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PlayTerrainEffect@ObjectReference@papyrus@@SAXPEAVVM@@IPEAVTESObjectREFR@@AEBVBSFixedString@@2@Z",
+        "?g_memoryManagerState369ac98@@3IA",
+        "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAXII_N@Z",
+        "??0BSTerrainEffect@@QEAA@XZ",
+        "?GetCollisionFilterInfo690be0@@YAPEAUCollisionFilter@@PEAVActor@@PEAU1@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV2@@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?SetFollowNode4b7590@BSTerrainEffect@@QEAAXPEAVNiAVObject@@@Z",
+        "?g_tempEffectManager219e570@@3PEAVBSTempEffectManager@@EA",
+        "?AddEffect@BSTempEffectManager@@QEAAXPEAVBSTerrainEffect@@@Z",
+        "?kText19ab868@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

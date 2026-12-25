@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RestartTimer@BSSystemMonitor_1594970@@SAXH@Z": {
+      "rva": 22628432,
+      "size": 73
+    },
+    "?StartTimer@BSSystemMonitor_1594970@@SAXH@Z": {
+      "rva": 22628720,
+      "size": 57
+    },
+    "?g_monitorTimers@@3PAUMonitorTimer@@A": {
+      "rva": 57250416,
+      "size": null
+    },
+    "?QueryPerformanceCounterTicks@@YA_JXZ": {
+      "rva": 13517776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RestartTimer@BSSystemMonitor_1594970@@SAXH@Z",
+        "rva": "0x1594850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartTimer@BSSystemMonitor_1594970@@SAXH@Z",
+        "rva": "0x1594970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_monitorTimers@@3PAUMonitorTimer@@A",
+        "rva": "0x3699270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueryPerformanceCounterTicks@@YA_JXZ",
+        "rva": "0xce43d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

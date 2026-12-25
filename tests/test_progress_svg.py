@@ -475,6 +475,17 @@ class UnitReadOrderTests(unittest.TestCase):
         (first, second), reads = self.count_decompressions(twice)
         self.assertEqual((first, reads), (second, 3))
 
+    def test_a_later_run_reads_only_the_shard_that_changed(self):
+        units = lambda: gen.units_of(self.fns, self.root)  # noqa: E731
+        before, reads = self.count_decompressions(units)
+        self.assertEqual((reads, self.count_decompressions(units)), (3, (before, 0)))
+        moved = Path(self.fns[0]['report'])
+        pack = self.root / 'reports/b1/packs' / f'{"-".join(record_store.shard_of(moved.name))}.xz'
+        entries = record_store.expand_payload(f'reports/b1/packs/{pack.name}', pack.read_bytes())
+        pack.write_bytes(record_store.encode({Path(name).name: text for name, text in entries} | {
+            moved.name: '{"source": {"compiled": "reconstruction/Gamma/New.cpp"}}'}))
+        self.assertEqual(self.count_decompressions(units), ([('Gamma', 'New')] + before[1:], 1))
+
     def test_a_function_without_a_usable_record_has_no_known_unit(self):
         (self.root / 'reports/b1/0x900000.json').write_text('[]')
         fns = [dict(report=r) for r in (None, 'reports/b1/0x800000.json', 'reports/b1/0x900000.json')] + [{}]

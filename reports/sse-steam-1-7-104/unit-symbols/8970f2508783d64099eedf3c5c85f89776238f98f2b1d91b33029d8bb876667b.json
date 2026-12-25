@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ebirxli6-3ioccnkt-rrzsf2um-mg2tdzx7-dmpsafau-byzinxhr-ckqa": {
+      "rva": 938768,
+      "size": 34
+    },
+    "?g_unk331d820@Obj17b1ef0@@2VBSFixedString@@A": {
+      "rva": 53598240,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "local-o26mpkmj-pjh3xazv-nvtwcoh2-sw3v6qdn-4wbrwt44-ffql2xn2-gjya": {
+      "rva": 24846064,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ebirxli6-3ioccnkt-rrzsf2um-mg2tdzx7-dmpsafau-byzinxhr-ckqa",
+        "rva": "0xe5310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk331d820@Obj17b1ef0@@2VBSFixedString@@A",
+        "rva": "0x331d820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-o26mpkmj-pjh3xazv-nvtwcoh2-sw3v6qdn-4wbrwt44-ffql2xn2-gjya",
+        "rva": "0x17b1ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

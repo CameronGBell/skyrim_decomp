@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0CharactersIterator@@QEAA@PEAVParagraph@@@Z": {
+      "rva": 14921440,
+      "size": 43
+    },
+    "??0RunIteratore3b000@@QEAA@PEAUFormatRunse3aee0@@PEAUTextBuffer@Paragraph@@@Z": {
+      "rva": 14921728,
+      "size": 41
+    },
+    "?Functione46780@Paragraph@@QEAAX_K@Z": {
+      "rva": 14968704,
+      "size": 25
+    },
+    "?RemoveRangee444c0@Paragraph@@QEAAX_K0@Z": {
+      "rva": 14959808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0CharactersIterator@@QEAA@PEAVParagraph@@@Z",
+        "rva": "0xe3aee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0RunIteratore3b000@@QEAA@PEAUFormatRunse3aee0@@PEAUTextBuffer@Paragraph@@@Z",
+        "rva": "0xe3b000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione46780@Paragraph@@QEAAX_K@Z",
+        "rva": "0xe46780",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRangee444c0@Paragraph@@QEAAX_K0@Z",
+        "rva": "0xe444c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

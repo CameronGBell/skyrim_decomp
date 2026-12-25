@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a95722d8b31cea2dab713dcb41c12f972452fa4fb5cf2805e9a087422329c5c8.json",
+  "versions": [
+    {
+      "sha256": "a95722d8b31cea2dab713dcb41c12f972452fa4fb5cf2805e9a087422329c5c8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetIDs@ResourceIDTable@@SAPEBUID@BSResource@@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetIDs@ResourceIDTable@@SAPEBUID@BSResource@@XZ@4HA",
+        "?table@?1??GetIDs@ResourceIDTable@@SAPEBUID@BSResource@@XZ@4V2@A",
+        "_Init_thread_header",
+        "?g_resourcePath17f7018@@3QBDB",
+        "??0ID@BSResource@@QEAA@PEBD@Z",
+        "?g_resourcePath1a6b038@@3QBDB",
+        "?g_resourcePath1a6b040@@3QBDB",
+        "?g_resourcePath1b58020@@3QBDB",
+        "??__Ftable@?1??GetIDs@ResourceIDTable@@SAPEBUID@BSResource@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8f8ef56afcce35dd6cb6d39267cdc6ed86eecc1db89f229684eff3b6afb509b8.json",
+  "versions": [
+    {
+      "sha256": "8f8ef56afcce35dd6cb6d39267cdc6ed86eecc1db89f229684eff3b6afb509b8",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?DumpAliasData@Debug@papyrus@@SAXPEAVVM@@IPEAXPEAVTESQuest@@@Z",
+        "?g_aliasDumpLogLock3259e28@@3VBSSpinLock@@A",
+        "?g_aliasDumpLog3259e30@@3PEAVBSLog@@EA",
+        "?g_memoryManagerState369ac98@@3IA",
+        "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAXII_N@Z",
+        "?kText199d8c0@@3QBDB",
+        "?kText199d8d8@@3QBDB",
+        "??0BSLog@@QEAA@PEBD0_NII@Z",
+        "?kText199d8e8@@3QBDB",
+        "sprintf_s",
+        "?WriteEntry@BSLog@@QEAAXPEBD_N@Z",
+        "?ForEach@AliasArray@@QEBA?AW4ForEachResult@BSContainer@@AEAUAliasDumpFunctor@@@Z",
+        "?kText199d900@@3QBDB",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

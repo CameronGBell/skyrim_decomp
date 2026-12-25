@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09b5a7821ee4633b7c1b96e874050dddd69723d591396a2aa4a8729add943fdb.json",
+  "versions": [
+    {
+      "sha256": "09b5a7821ee4633b7c1b96e874050dddd69723d591396a2aa4a8729add943fdb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$allocate_shared@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@$$V@std@@YA?AV?$shared_ptr@UObject1307a70@@@0@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z",
+        "?gAlloc_1307a70@@3P6APEAX_K@ZEA",
+        "??$construct@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@SAXPEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@AEBU?$Allocator1307a70@UObject1307a70@@@@@Z",
+        "?deallocate@?$_Normal_allocator_traits@U?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@@std@@SAXAEAU?$Allocator1307a70@V?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@UObject1307a70@@U?$Allocator1307a70@UObject1307a70@@@@@2@_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cefa944f179572b733170a20213a4a0d45f6a5f3a1ca65ff9dcde647714d5298.json",
+  "versions": [
+    {
+      "sha256": "cefa944f179572b733170a20213a4a0d45f6a5f3a1ca65ff9dcde647714d5298",
+      "base": null,
+      "added": [
+        "?_Umove_if_noexcept@?$vector@URecord1404140@@V?$HookAllocator1382db0@URecord1404140@@@@@std@@AEAAXPEAURecord1404140@@00@Z"
+      ]
+    }
+  ]
+}

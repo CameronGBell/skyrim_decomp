@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5de743451e820ea8af4d61a4aa7fa4f0ce74c4159701a25602cd390746e09710.json",
+  "versions": [
+    {
+      "sha256": "5de743451e820ea8af4d61a4aa7fa4f0ce74c4159701a25602cd390746e09710",
+      "base": null,
+      "added": [
+        "__real@437f0000",
+        "__real@42c80000",
+        "__real@41a00000",
+        "?gotoAndPlay@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?gotoAndStop@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?duplicateMovieClip@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?swapDepths@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?getInstanceAtDepth@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?beginFill@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?moveTo@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?lineTo@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?curveTo@GASMovieClipProto@@SAXAEBVGASFnCall@@@Z",
+        "?GetTarget_d606c0@GFxSprite@@SAPEAV1@AEBVGASFnCall@@@Z",
+        "?GetCharacterHandle_d31c90@GFxASCharacter@@QEAAPEAUCharacterHandle@@XZ",
+        "?Text_1a2b280@@3QBDB",
+        "?LogScriptError_d36170@CharacterLog@@QEAAXPEBDZZ",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToUInt32_d0eff0@GASValue@@QEBAIPEAVGASEnvironment@@@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ToObjectInterface_d0e5f0@GASValue@@QEBAPEAVGASObjectInterface@@PEAVGASEnvironment@@@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?Duplicate_d314a0@GFxASCharacter@@QEAAPEAV1@AEBVASConstString@@HPEAVGASObjectInterface@@@Z",
+        "?GetVersion_d35710@GFxASCharacter@@QEBAIXZ",
+        "?SetAsCharacter_d0d5c0@GASValue@@QEAAXPEAVGFxASCharacter@@@Z",
+        "?Release_cf3270@RefCountBase@@QEAAXXZ",
+        "?SetTarget_d2e4f0@GASEnvironment@@QEAAXPEAVGFxASCharacter@@@Z",
+        "?FindTargetByValue_d24e70@GASEnvironment@@QEAAPEAVGFxASCharacter@@AEBVGASValue@@@Z",
+        "?SwapDepths_d3b870@DisplayList@@QEAA_NHHH@Z",
+        "?FindIndex_d3ada0@DisplayList@@QEBA_KH@Z",
+        "?PrepareDrawing_d5b600@GFxSprite@@QEAAX_N@Z",
+        "?BeginFill_e07370@ShapeDrawing@@QEAAXI@Z",
+        "?BeginEmptyFill_e074e0@ShapeDrawing@@QEAAXXZ",
+        "?MoveTo_e070a0@ShapeDrawing@@QEAAXMM@Z",
+        "?MarkChangedByScript_d35d50@GFxASCharacter@@QEAAXXZ",
+        "??0ShapeDrawing@@QEAA@XZ",
+        "?LineTo_e07070@ShapeDrawing@@QEAAXMM@Z",
+        "?CurveTo_e06e80@ShapeDrawing@@QEAAXMMMM@Z"
+      ]
+    }
+  ]
+}

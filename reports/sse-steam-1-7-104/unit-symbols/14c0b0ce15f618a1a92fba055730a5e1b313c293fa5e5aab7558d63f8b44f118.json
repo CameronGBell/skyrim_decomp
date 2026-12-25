@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EnableGroups@hkpGroupCollisionFilter@@QEAAXII@Z": {
+      "rva": 12214304,
+      "size": 59
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EnableGroups@hkpGroupCollisionFilter@@QEAAXII@Z",
+        "rva": "0xba6020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5334d98a89448b4d9f785d61e62732855b28a7d8de9902d0362e6018027126da.json",
+  "versions": [
+    {
+      "sha256": "5334d98a89448b4d9f785d61e62732855b28a7d8de9902d0362e6018027126da",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MoveToHeap_12aa960@@YAPEAV?$MovableCallback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@$$QEAV12@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$MovableCallbackImpl@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@6B@",
+        "??4?$UniquePtr@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@@Z@detail@bnet_std@@@bnet@@QEAAAEAV01@$$QEAV01@@Z",
+        "??0AuthenticationStatus@Account@bnet@@QEAA@$$QEAV012@@Z",
+        "??_7?$MovableCallback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e7447fd2758c5cdc434aa24d7ffe048e6e0c9e369436582ea2820e8b54337eec.json",
+  "versions": [
+    {
+      "sha256": "e7447fd2758c5cdc434aa24d7ffe048e6e0c9e369436582ea2820e8b54337eec",
+      "base": null,
+      "added": [
+        "?Function154bfe0@Owner154bfe0@@QEAAXAEBVLight154bfe0@@@Z",
+        "?g_shader20cff50@@3PEAVShader154bfe0@@EA"
+      ]
+    }
+  ]
+}

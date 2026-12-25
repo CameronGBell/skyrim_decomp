@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5963fe2cd5716181170502468f31817ea2a5c457563593bb4ae27195a7fbedcb.json",
+  "versions": [
+    {
+      "sha256": "5963fe2cd5716181170502468f31817ea2a5c457563593bb4ae27195a7fbedcb",
+      "base": null,
+      "added": [
+        "?DestructItems@?$BSTArray@V?$BSTSmartPointer@VObject@BSScript@@@@VBSScrapArrayAllocator@@@@QEAAXII@Z",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function15d3370@@YAXXZ": {
+      "rva": 22885232,
+      "size": 221
+    },
+    "g_mode15d3310": {
+      "rva": 57257136,
+      "size": null
+    },
+    "g_context15d3310": {
+      "rva": 57257440,
+      "size": null
+    },
+    "ResetContext15d3310": {
+      "rva": 18357168,
+      "size": null
+    },
+    "g_handler15d3310": {
+      "rva": 57257496,
+      "size": null
+    },
+    "?g_styleIndex369acb4@@3HA": {
+      "rva": 57257140,
+      "size": null
+    },
+    "?g_styles20db6f0@@3QBULocal15e0e00@@B": {
+      "rva": 34453232,
+      "size": null
+    },
+    "?Callee1180d70@@YAXPEAXPEBULocal15e0e00@@@Z": {
+      "rva": 18353520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function15d3370@@YAXXZ",
+        "rva": "0x15d3370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_mode15d3310",
+        "rva": "0x369acb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_context15d3310",
+        "rva": "0x369ade0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "ResetContext15d3310",
+        "rva": "0x1181bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_handler15d3310",
+        "rva": "0x369ae18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_styleIndex369acb4@@3HA",
+        "rva": "0x369acb4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_styles20db6f0@@3QBULocal15e0e00@@B",
+        "rva": "0x20db6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee1180d70@@YAXPEAXPEBULocal15e0e00@@@Z",
+        "rva": "0x1180d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

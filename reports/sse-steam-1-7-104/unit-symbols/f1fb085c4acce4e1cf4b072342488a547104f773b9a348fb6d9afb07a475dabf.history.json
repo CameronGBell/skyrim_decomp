@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1fb085c4acce4e1cf4b072342488a547104f773b9a348fb6d9afb07a475dabf.json",
+  "versions": [
+    {
+      "sha256": "f1fb085c4acce4e1cf4b072342488a547104f773b9a348fb6d9afb07a475dabf",
+      "base": null,
+      "added": [
+        "??1hkbFootIkDriver@@UEAA@XZ",
+        "??1hkMemoryResourceContainer@@UEAA@XZ",
+        "??1hkaFootstepAnalysisInfoContainer@@UEAA@XZ",
+        "??1Partc56d20@hkpExtendedMeshShape@@QEAA@XZ",
+        "??1hkbBehaviorClient@@UEAA@XZ",
+        "??_7hkbFootIkDriver@@6B@",
+        "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "??_7hkBaseObject@@6B@",
+        "??_7hkMemoryResourceContainer@@6B@",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ",
+        "??1Partaa77d0@@QEAA@XZ",
+        "??_7hkaFootstepAnalysisInfoContainer@@6B@",
+        "??_7hkbBehaviorClient@@6BhkReferencedObject@@@",
+        "??_7hkbBehaviorClient@@6BhkRemoteObjectClientSideListener@@@",
+        "?Functionab55b0@@YAPEAXPEBUBufferab55b0@@@Z",
+        "??_7hkRemoteObjectClientSideListener@@6B@"
+      ]
+    }
+  ]
+}

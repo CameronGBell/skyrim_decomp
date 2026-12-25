@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e8dde712ed43235aa8b625fe6c24fe28d0eeec300fc256ebc4d34a0a09e20bd.json",
+  "versions": [
+    {
+      "sha256": "0e8dde712ed43235aa8b625fe6c24fe28d0eeec300fc256ebc4d34a0a09e20bd",
+      "base": null,
+      "added": [
+        "??1GFxDisplayContext@@QEAA@XZ",
+        "?Release@GRefCountImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

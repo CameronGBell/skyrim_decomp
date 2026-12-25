@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85044358f79438ec51b5a053f0a4cc4ad111a86058f7cde6c850ea766200ba51.json",
+  "versions": [
+    {
+      "sha256": "85044358f79438ec51b5a053f0a4cc4ad111a86058f7cde6c850ea766200ba51",
+      "base": null,
+      "added": [
+        "?Slot0C@BGSProcedureActivate@@UEAAXAEAUActivateProcessContext@@@Z",
+        "?GetOwnerState@@YAHPEAX@Z",
+        "?ProcessFar@BGSProcedureActivateExecState@@QEAAXAEAUBGSProcessContext@@@Z",
+        "?ProcessNear@BGSProcedureActivateExecState@@QEAAXAEAUBGSProcessContext@@@Z",
+        "?AbortProcess@@YAXAEAUBGSProcessContext@@@Z"
+      ]
+    }
+  ]
+}

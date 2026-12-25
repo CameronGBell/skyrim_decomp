@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61683572e12013fd04e986d488e77e059bdc695a1f66eba5b8313a531965000c.json",
+  "versions": [
+    {
+      "sha256": "61683572e12013fd04e986d488e77e059bdc695a1f66eba5b8313a531965000c",
+      "base": null,
+      "added": [
+        "?CastSpellImmediate@NonActorMagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z",
+        "?gNullHandle_219e55c@@3IB",
+        "?CreateRefHandleId@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z",
+        "?CastSpellImmediate@MagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z",
+        "?PrepareCastingSounds@MagicCaster@@QEAAXPEAVMagicItem@@@Z",
+        "?Function5ceea0@MagicCaster@@QEAAXPEAVMagicItem@@@Z",
+        "?g_nonActorMagicCasterManager_3211910@@3PEAVManager@NonActorMagicCaster@@EA",
+        "?Add@Manager@NonActorMagicCaster@@QEAAXPEAVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed104c25cd3ef331585f40a73c0871f645a4696f07cd6f6360e7db5356aeb063.json",
+  "versions": [
+    {
+      "sha256": "ed104c25cd3ef331585f40a73c0871f645a4696f07cd6f6360e7db5356aeb063",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1ed110@TESModelTextureSwap_1ed110@@QEAAXPEBVTESForm@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function1e5ae0@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?Function1e6d00@@YAXAEAIPEAVTESFile@@@Z",
+        "?Function1e5860@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVBGSTextureSet@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

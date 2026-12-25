@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0101946e4e380c8abe16207f1918a4ec4d2b6367731b4122e9663b87973a045a.json",
+  "versions": [
+    {
+      "sha256": "0101946e4e380c8abe16207f1918a4ec4d2b6367731b4122e9663b87973a045a",
+      "base": null,
+      "added": [
+        "?Functiond48370@GFxPlaceObject3@@QEBAGXZ",
+        "?GetPlaceFlags@GFxPlaceObject3@@UEAAAEAW4GFxPlaceFlags@@AEAW42@@Z"
+      ]
+    }
+  ]
+}

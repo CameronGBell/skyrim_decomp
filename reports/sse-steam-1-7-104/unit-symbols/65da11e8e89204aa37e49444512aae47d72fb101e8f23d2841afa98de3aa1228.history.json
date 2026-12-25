@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/65da11e8e89204aa37e49444512aae47d72fb101e8f23d2841afa98de3aa1228.json",
+  "versions": [
+    {
+      "sha256": "65da11e8e89204aa37e49444512aae47d72fb101e8f23d2841afa98de3aa1228",
+      "base": null,
+      "added": [
+        "?Function305f40@WaterShaderData@@QEAAXXZ"
+      ]
+    }
+  ]
+}

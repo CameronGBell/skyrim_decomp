@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f66723e880ff6481d20707000f1bb5b937123ea822b20cc4f4391a63fc838448.json",
+  "versions": [
+    {
+      "sha256": "f66723e880ff6481d20707000f1bb5b937123ea822b20cc4f4391a63fc838448",
+      "base": null,
+      "added": [
+        "?Function1607730@@YAPEAVUI_element@@PEBVUI_Dialog_1607f20@@@Z"
+      ]
+    }
+  ]
+}

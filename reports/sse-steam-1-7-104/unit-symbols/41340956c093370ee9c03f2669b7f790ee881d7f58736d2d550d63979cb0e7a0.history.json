@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41340956c093370ee9c03f2669b7f790ee881d7f58736d2d550d63979cb0e7a0.json",
+  "versions": [
+    {
+      "sha256": "41340956c093370ee9c03f2669b7f790ee881d7f58736d2d550d63979cb0e7a0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9a6ac0@@YAXPEAUSelf_9a6ac0@@@Z",
+        "?AddRefVal_9a6ac0@@YAXPEAXPEAUGFxVal_9a6ac0@@_K@Z",
+        "?g_inputMgr_9a6ac0@@3PEAXEA",
+        "?IsGamepad_9a6ac0@@YA_NPEAX@Z",
+        "?GetDefaultObject_9a6ac0@@YAPEAXI@Z",
+        "?SendPayload_9a6ac0@@YAXPEAXPEAUPayload_9a6ac0@@@Z",
+        "?ReleaseVal_9a6ac0@@YAXPEAXPEAUGFxVal_9a6ac0@@_K@Z",
+        "??1GFxVal_9a6ac0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

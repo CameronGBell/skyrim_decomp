@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "1588a5ff759c568db62995b64a44d294e356ed0de8b6a5a0b299c62d616265a6",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.cpp",
+          "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "fc464385aee81204a2d4ffa85bf834e244082500",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "a7936801e20da3da8e4a7b987c220313ee53fb1a",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6893d82aedc5b8427f28e4d585b318166538d65f090a7d3e0890c1b00d0e9427",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "07f7e5b4dcc457cd004e4fae32c17854c19ad46724e1bc35453d423bf7da2627",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51631927675,
+    "rva": "0x1585f10",
+    "schema": 2,
+    "source_sha256": "b98a4da42e06da4d2481c2a5784c0a7b9a9ef5c39c4e1aeccb97fb7b4d025dae",
+    "status": "pass",
+    "symbols": [
+      "?Function1585f10@ImageSpaceEffectNoise_1585f10@@QEBAMMMMIII_N00@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6893d82aedc5b8427f28e4d585b318166538d65f090a7d3e0890c1b00d0e9427",
+      "normalized_sha256": "07f7e5b4dcc457cd004e4fae32c17854c19ad46724e1bc35453d423bf7da2627",
+      "rva": 22568720,
+      "size": 1344
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x1585f10",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "75f3b146ba81b754661af7722e7c8976b29a545bf3eba2fb5fa922b8df6a25b8",
+          "code_sections": 1,
+          "object_sha256": "1588a5ff759c568db62995b64a44d294e356ed0de8b6a5a0b299c62d616265a6"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 1320,
+          "code_bytes_total": 1344,
+          "eh": {
+            "bytes": 68,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 68,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22568720,
+          "size": 1344,
+          "symbol": "?Function1585f10@ImageSpaceEffectNoise_1585f10@@QEBAMMMMIII_N00@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.cpp",
+          "source_revision": "b98a4da42e06da4d2481c2a5784c0a7b9a9ef5c39c4e1aeccb97fb7b4d025dae"
+        },
+        "symbol_map_sha256": "28a3659fea0c38bbd33642a7991cf897b46bfc3c384df06cb9b0aaa61e3938ec",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1585f10"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.cpp",
+    "digest": "b98a4da42e06da4d2481c2a5784c0a7b9a9ef5c39c4e1aeccb97fb7b4d025dae",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.cpp",
+      "reconstruction/unmapped/support/ImageSpaceEffectNoise_1585f10.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/28a3659fea0c38bbd33642a7991cf897b46bfc3c384df06cb9b0aaa61e3938ec.json",
+    "sha256": "28a3659fea0c38bbd33642a7991cf897b46bfc3c384df06cb9b0aaa61e3938ec"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94c5f8a7976f4f49124d4c97a071b2c19f7829ff596ee17e9bec89357f6d70ff.json",
+  "versions": [
+    {
+      "sha256": "94c5f8a7976f4f49124d4c97a071b2c19f7829ff596ee17e9bec89357f6d70ff",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function6e9220@AIProcess_6e9220@@QEAAMPEAVActor@@@Z",
+        "?kDefaultRadius1820e34@@3MB",
+        "?GetRunOncePackage@AIProcess@@QEBAPEAVTESPackage@@XZ",
+        "?GetRunOnceProcedureIndex@AIProcess@@QEBAHXZ",
+        "?g_packageProcedures20b7dc0@@3PAPEBHA",
+        "?Function49e290@TESPackage_6e9220@@QEAAMPEAVActor@@_N@Z",
+        "?Function49e410@TESPackage_6e9220@@QEAAMPEAVActor@@_N@Z"
+      ]
+    }
+  ]
+}

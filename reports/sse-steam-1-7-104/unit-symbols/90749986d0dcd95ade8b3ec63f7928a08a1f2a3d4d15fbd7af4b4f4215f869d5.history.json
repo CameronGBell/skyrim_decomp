@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90749986d0dcd95ade8b3ec63f7928a08a1f2a3d4d15fbd7af4b4f4215f869d5.json",
+  "versions": [
+    {
+      "sha256": "90749986d0dcd95ade8b3ec63f7928a08a1f2a3d4d15fbd7af4b4f4215f869d5",
+      "base": null,
+      "added": [
+        "?_Tidy_init@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAXXZ"
+      ]
+    }
+  ]
+}

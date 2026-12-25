@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7614975196b22b4e8ed0071b487f94aadcd6156ea39579a4646a61947d84a9b2.json",
+  "versions": [
+    {
+      "sha256": "7614975196b22b4e8ed0071b487f94aadcd6156ea39579a4646a61947d84a9b2",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-chlizmtu-4s24m5v5-l4flzprp-tz2wr4ly-xgyacnx5-6d7lwycb-l7la",
+        "??_7?$ConcreteDelayFunctorFactory@VApplyHavokImpulseFunctor@SkyrimScript@@$0BB@@SkyrimScript@@6B@",
+        "local-sjnkwsq5-zqutlpex-bkigds56-xadfemj6-jia7dltw-igqzdv66-a4aq",
+        "?UnregisterFactory@DelayFunctorFactory@SkyrimScript@@SAXH@Z",
+        "??1DelayFunctorFactory@SkyrimScript@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

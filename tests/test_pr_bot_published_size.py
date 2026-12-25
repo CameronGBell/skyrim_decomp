@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/verifier'), str(ROOT / 'tests')]
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/verifier'), str(ROOT / 'tools/ghidra'), str(ROOT / 'tests')]
 import pr_bot  # noqa: E402
 import runners  # noqa: E402
 import static_helper_task  # noqa: E402
@@ -135,6 +135,18 @@ class ImageReferenceTest(unittest.TestCase):
         self.assertEqual(pr_bot.add_image_references(self.tree, self.task(LEAF), {0x1000}, self.image), [])
         self.assertEqual(pack.read_text(), before)
 
+    def test_funclet_targets_are_added_beside_the_export_references(self):
+        def funclets(_blob, _rva, refs, _names, _img):
+            refs.update({t: {'target_rva': t, 'in_funclet': True} for t in (0x1008, 0x1010)})
+
+        pack = write_pack(self.tree, LEAF, [{'target_rva': 0x1008, 'community_names': []}])
+        image = mock.Mock(blob=self.image)
+        with mock.patch('contrib.add_funclet_references', funclets):
+            self.assertEqual(pr_bot.add_funclet_targets(self.tree, self.task(LEAF), {LEAF}, image), [LEAF])
+            got = json.loads(pack.read_text())['references']
+            self.assertEqual([r['target_rva'] for r in got], [0x1008, 0x1010])
+            self.assertEqual(pr_bot.add_funclet_targets(self.tree, self.task(LEAF), {LEAF}, image), [])
+
     def test_the_binding_image_comes_from_the_verifier_config(self):
         local_runner(self)
         self.assertIsNone(pr_bot.binding_image_bytes(self.tree))
@@ -221,10 +233,31 @@ class CompareOnHostTest(replay.Replay):
         self.assertEqual(results, {LEAF: 'pass'})
         self.assertEqual(seen, {'size': len(fx.CODE), 'references': LEAF_REFERENCES})
 
+    def test_missing_leaf_and_funclet_pass_share_the_same_image_tables(self):
+        import export_pack
+        with mock.patch.object(export_pack, 'ImageFacts', wraps=export_pack.ImageFacts) as facts:
+            _results, seen = self.compare()
+        self.assertEqual(facts.call_count, 1)
+        self.assertEqual(seen['references'], LEAF_REFERENCES)
+
+    def test_a_failure_reading_the_image_tables_still_allows_the_body_decode(self):
+        with mock.patch('export_pack.ImageFacts', side_effect=ValueError('unreadable image tables')):
+            _results, seen = self.compare()
+        self.assertEqual(seen['references'], LEAF_REFERENCES)
+
     def test_a_host_whose_runners_config_alone_names_the_image_lists_the_references(self):
         results, seen = self.compare(with_image=False, runner_image=True)
         self.assertEqual(results, {LEAF: 'pass'})
         self.assertEqual(seen, {'size': len(fx.CODE), 'references': LEAF_REFERENCES})
+
+    def test_the_attempt_sees_the_funclet_targets(self):
+        def funclets(_blob, _rva, refs, _names, img=None):
+            if img is not None and not refs:  # only the separate funclet pass starts with no body references
+                refs[0x1ff0] = {'target_rva': 0x1ff0, 'in_funclet': True}
+
+        with mock.patch('contrib.add_funclet_references', funclets):
+            _results, seen = self.compare()
+        self.assertEqual(seen['references'], LEAF_REFERENCES | {0x1ff0})
 
     def test_without_a_binding_image_the_size_is_still_filled(self):
         results, seen = self.compare(with_image=False)

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadBinary@bhkPositionConstraintMotor_10cfd30@@QEAAXAEAVNiStream@@@Z": {
+      "rva": 17628464,
+      "size": 236
+    },
+    "?LoadBinary@bhkVelocityConstraintMotor@@QEAAXAEAVNiStream@@@Z": {
+      "rva": 17629552,
+      "size": 189
+    },
+    "?SaveBinary@bhkSpringDamperConstraintMotor@@QEAAXAEAVNiStream@@@Z": {
+      "rva": 17630672,
+      "size": 142
+    },
+    "?LoadLimitedForceMotor@@YAXAEAVNiStream@@PEAVhkpLimitedForceConstraintMotor@@@Z": {
+      "rva": 17842256,
+      "size": null
+    },
+    "?SaveLimitedForceMotor@@YAXAEAVNiStream@@PEBVhkpLimitedForceConstraintMotor@@@Z": {
+      "rva": 17842400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadBinary@bhkPositionConstraintMotor_10cfd30@@QEAAXAEAVNiStream@@@Z",
+        "rva": "0x10cfd30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadBinary@bhkVelocityConstraintMotor@@QEAAXAEAVNiStream@@@Z",
+        "rva": "0x10d0170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveBinary@bhkSpringDamperConstraintMotor@@QEAAXAEAVNiStream@@@Z",
+        "rva": "0x10d05d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadLimitedForceMotor@@YAXAEAVNiStream@@PEAVhkpLimitedForceConstraintMotor@@@Z",
+        "rva": "0x1104050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveLimitedForceMotor@@YAXAEAVNiStream@@PEBVhkpLimitedForceConstraintMotor@@@Z",
+        "rva": "0x11040e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c6a161e": {
+      "rva": 25157212,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25116080,
+      "size": null
+    },
+    "__xmm@3a83126f3a83126f3a83126f3a83126f": {
+      "rva": 25117264,
+      "size": null
+    },
+    "?ApplyVectorToCollisionTree@NiAVObject@@SA_NPEAV1@AEBVNiPoint3@@_N2@Z": {
+      "rva": 17092496,
+      "size": 230
+    },
+    "?g_zeroVector@@3UhkVector4@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?GetBSXFlags@NiAVObject@@QEAAPEAVBSXFlags@@XZ": {
+      "rva": 16592784,
+      "size": null
+    },
+    "?g_vectorCommandCallback@@3P6AXPEAVbhkWorldObject@@PEAUCollisionVisitorData@@@ZEA": {
+      "rva": 34412296,
+      "size": null
+    },
+    "?VisitCollisionObjectTree@NiAVObject@@SAXPEAV1@PEAUCollisionVisitorData@@P6AXPEAVbhkWorldObject@@1@Z@Z": {
+      "rva": 17094432,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c6a161e",
+        "rva": "0x17fde5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17f3db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "rva": "0x17f4250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyVectorToCollisionTree@NiAVObject@@SA_NPEAV1@AEBVNiPoint3@@_N2@Z",
+        "rva": "0x104cf90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroVector@@3UhkVector4@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBSXFlags@NiAVObject@@QEAAPEAVBSXFlags@@XZ",
+        "rva": "0xfd2f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vectorCommandCallback@@3P6AXPEAVbhkWorldObject@@PEAUCollisionVisitorData@@@ZEA",
+        "rva": "0x20d1708",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitCollisionObjectTree@NiAVObject@@SAXPEAV1@PEAUCollisionVisitorData@@P6AXPEAVbhkWorldObject@@1@Z@Z",
+        "rva": "0x104d720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

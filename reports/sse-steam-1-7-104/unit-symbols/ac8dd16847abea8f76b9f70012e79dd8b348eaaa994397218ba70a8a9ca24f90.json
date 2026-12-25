@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function147bc10@@YAHPEAVSocketHolder147bc10@@@Z": {
+      "rva": 21478416,
+      "size": 219
+    },
+    "__imp_connect": {
+      "rva": 24939368,
+      "size": null
+    },
+    "__imp_WSAGetLastError": {
+      "rva": 24939488,
+      "size": null
+    },
+    "__imp_closesocket": {
+      "rva": 24939304,
+      "size": null
+    },
+    "__imp_shutdown": {
+      "rva": 24939544,
+      "size": null
+    },
+    "?CloseSocket147a550@@YAXPEAVSocketHolder147bc10@@@Z": {
+      "rva": 21472592,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function147bc10@@YAHPEAVSocketHolder147bc10@@@Z",
+        "rva": "0x147bc10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_connect",
+        "rva": "0x17c8b68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_WSAGetLastError",
+        "rva": "0x17c8be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_closesocket",
+        "rva": "0x17c8b28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_shutdown",
+        "rva": "0x17c8c18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloseSocket147a550@@YAXPEAVSocketHolder147bc10@@@Z",
+        "rva": "0x147a550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

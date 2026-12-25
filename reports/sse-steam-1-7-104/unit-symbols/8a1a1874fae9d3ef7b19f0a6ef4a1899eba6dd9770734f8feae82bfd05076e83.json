@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?Functione70760@@YAXPEAUSelfE70760@@PEBUDescE70760@@@Z": {
+      "rva": 15140704,
+      "size": 224
+    },
+    "?InitSubE70760@@YAXPEAXIIIIIII@Z": {
+      "rva": 15331808,
+      "size": null
+    },
+    "?MathFnE70760@@YAMM@Z": {
+      "rva": 22714690,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione70760@@YAXPEAUSelfE70760@@PEBUDescE70760@@@Z",
+        "rva": "0xe70760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitSubE70760@@YAXPEAXIIIIIII@Z",
+        "rva": "0xe9f1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MathFnE70760@@YAMM@Z",
+        "rva": "0x15a9942",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
