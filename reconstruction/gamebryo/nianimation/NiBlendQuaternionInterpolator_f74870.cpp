@@ -7,37 +7,14 @@
 // Adapted bodies: none
 #include "NiBlendQuaternionInterpolator_f74870.h"
 
-// Writes the rotation at a time to the result and returns whether there is one.
-// With one active source it asks that source, at the cached time when kUseCachedTimef74870 is set and at the given time
-// otherwise. The source's answer is stored in the value member and copied to the result. When that time is invalid or
-// the source returns false, the default goes to both the result and the value member, and the function returns false.
-// With several sources it computes the normalized weights and returns what the blend of the values gives. With none it
-// returns false and leaves the result and the value member alone. The given time is stored as the last time in every case.
+// With one active source it asks that source, and with several it computes the normalized weights and blends the values.
+// Without any it returns false and leaves the result alone. The given time is stored as the last time in every case.
 bool NiBlendQuaternionInterpolator::Update4(float time, NiObjectNET* target, NiQuaternion& result)
 {
     bool updated = false;
     const std::uint8_t count = interpCount;
     if (count == 1) {
-        float updateTime = time;
-        if ((flags & kUseCachedTimef74870) != 0) {
-            updateTime = cachedTime;
-        }
-        if (updateTime == gInvalidTime) {
-            const NiQuaternion invalid = gDefaultValue;
-            result = invalid;
-            value = invalid;
-            updated = false;
-        } else {
-            updated = source->UpdateRotation(updateTime, target, value);
-            if (!updated) {
-                const NiQuaternion invalid = gDefaultValue;
-                result = invalid;
-                value = invalid;
-            } else {
-                result = value;
-                updated = true;
-            }
-        }
+        updated = UpdateFromSource(time, target, result);
     } else if (count != 0) {
         ComputeNormalizedWeights();
         updated = BlendValues(time, target, result);

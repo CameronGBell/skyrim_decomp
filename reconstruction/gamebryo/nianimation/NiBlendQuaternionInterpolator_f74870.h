@@ -4,7 +4,7 @@
 // NiBlendQuaternionInterpolator: EXE_RTTI; the merged header NiBlendQuaternionInterpolator_f74700.h declares it for other functions, without Update4
 // NiBlendQuaternionInterpolator::Update4: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBlendInterpolator, NiQuaternion, NiObjectNET: from the included header, labelled there
-// value, ComputeNormalizedWeights, BlendValues, gDefaultValue, gInvalidTime, kUseCachedTimef74870, time, target, result, updated, count, updateTime, invalid: GUESS(low)
+// value, UpdateFromSource, ComputeNormalizedWeights, BlendValues, gDefaultValue, gInvalidTime, kUseCachedTimef74870, time, target, result, updated, count, updateTime, invalid: GUESS(low)
 #pragma once
 
 #include "NiBlendInterpolator_f72bc0.h"
@@ -24,5 +24,30 @@ public:
     bool BlendValues(float time, NiObjectNET* target, NiQuaternion& result);  // declared only
 
 private:
+    // Asks the single source for the rotation, at the cached time when kUseCachedTimef74870 is set and at the given time
+    // otherwise. Without a valid time, or when the source has no rotation, the default goes to the result and to the
+    // value member, and the function returns false.
+    bool UpdateFromSource(float time, NiObjectNET* target, NiQuaternion& result)
+    {
+        float updateTime = time;
+        if ((flags & kUseCachedTimef74870) != 0) {
+            updateTime = cachedTime;
+        }
+        if (updateTime == gInvalidTime) {
+            const NiQuaternion invalid = gDefaultValue;
+            result = invalid;
+            value = invalid;
+            return false;
+        }
+        if (!source->UpdateRotation(updateTime, target, value)) {
+            const NiQuaternion invalid = gDefaultValue;
+            result = invalid;
+            value = invalid;
+            return false;
+        }
+        result = value;
+        return true;
+    }
+
     NiQuaternion value;
 };
