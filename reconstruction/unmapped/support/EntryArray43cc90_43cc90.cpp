@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "EntryArray43cc90_43cc90.h"
 
+// Copies each entry into a new one and adds that to the target.
 void EntryArray43cc90::AddCopiesTo(EntryArray43cc90& a_target)
 {
     for (std::uint32_t i = 0; i < iSize; ++i) {

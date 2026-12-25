@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; through NiFormArray.h, sibling names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TESIdleManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// IdleFileEntry, IdleEntryTable, IdleEntryMap, NoPreviousValue: GUESS(low) STANDIN; the table's insertion is the merged ScatterTable_3ba5f0, its lookup the merged UIntMap1f5830
+// IdleFileEntry, IdleEntryTable, IdleEntryMap, NoPreviousValue: GUESS(low) STANDIN; the table's insertion is the merged ScatterTable_3ba5f0, its lookup at 0x3bb040 is merged in UIntMap1f5830.h, which treats the name's address as a 64-bit number
 // AddEntry, FindEntry, Find, SetAt, SetAtImpl, a_name, a_key, a_value, a_previous, a_size, name, entry, previous, idles, looseIdles, map, table, unk00, g_nextActionIndex31e0170: GUESS(low)
 // BSFixedString, MemoryManager, NiFormArray: from the included headers, labelled there
 #pragma once
@@ -24,7 +24,7 @@ public:
     IdleFileEntry(const BSFixedString& a_name) : name(a_name)
     {
         idles.Reallot(g_nextActionIndex31e0170);
-        idles.step = 1;
+        idles.step = 1;  // the constructor of the array sets the same; the original stores it again
         looseIdles.Reallot(1);
         looseIdles.step = 1;
     }
@@ -37,7 +37,7 @@ public:
 };
 static_assert(sizeof(IdleFileEntry) == 0x48, "IdleFileEntry size");
 
-// Told about a value that an insertion replaces; this one ignores it.
+// The last argument of the insertion, without data. What the insertion does with it is not known here.
 struct NoPreviousValue
 {
 };

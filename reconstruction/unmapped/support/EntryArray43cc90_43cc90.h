@@ -1,4 +1,3 @@
-// draft
 // Source exposure: mixed (the pinned image listing; through the included headers, sibling game-code names and body, community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0

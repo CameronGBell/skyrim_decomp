@@ -38,7 +38,9 @@ public:
         return index;
     }
 
-    // Puts a child behind another one, or in front of all when there is none, and links it with its neighbours.
+    // Puts a child behind a_after, or in front of all when a_after is null, and links it with its neighbours.
+    // NOTE: if a_after is not in the list, or there is no list yet, the child goes one place past the used ones. The place
+    // before it stays empty, so the child has no previous one. The original does it too.
     void InsertChild(TESIdleForm* a_after, TESIdleForm* a_child);  // compared: 0x3b7cd0
 
     std::uint8_t unknown20[0x10];  // 20
