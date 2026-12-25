@@ -25,7 +25,8 @@
 
 namespace BSResource
 {
-    // Opens a file from the first location that has it.
+    // Opens a file through the first location that can open it. When none can, returns the last error, or kNotExist without
+    // locations.
     ErrorCode GlobalLocations::DoCreateStream(const char* a_path, BSTSmartPointer<Stream>& a_stream, Location*& a_location, bool a_readOnly)
     {
         BSSpinLockGuard guard(lock);
@@ -38,7 +39,8 @@ namespace BSResource
         return result;
     }
 
-    // Opens a file for asynchronous reading from the first location that has it.
+    // Opens an asynchronous stream through the first location that can open it. When none can, returns the last error, or
+    // kNotExist without locations.
     ErrorCode GlobalLocations::DoCreateAsyncStream(const char* a_path, BSTSmartPointer<AsyncStream>& a_out, Location*& a_location, bool a_readOnly)
     {
         BSSpinLockGuard guard(lock);
@@ -51,7 +53,8 @@ namespace BSResource
         return result;
     }
 
-    // Deletes a file from the first location that can.
+    // Deletes a file through the first location that can. When none can, returns the last error, or kNotExist without
+    // locations.
     ErrorCode GlobalLocations::DoDelete(const char* a_path)
     {
         BSSpinLockGuard guard(lock);
@@ -64,7 +67,8 @@ namespace BSResource
         return result;
     }
 
-    // Gets the details of a file from the first location that has it.
+    // Gets the details of a file from the first location that can give them. When none can, returns the last error, or
+    // kNotExist without locations.
     ErrorCode GlobalLocations::DoGetInfo2(const char* a_path, Info& a_info)
     {
         BSSpinLockGuard guard(lock);
@@ -77,7 +81,8 @@ namespace BSResource
         return result;
     }
 
-    // Gets the details of a file and the location that has it.
+    // Gets the details of a file, and its location, from the first location that can give them. When none can, returns the
+    // last error, or kNotExist without locations.
     ErrorCode GlobalLocations::DoGetInfo1(const char* a_path, Info& a_info, Location*& a_location)
     {
         BSSpinLockGuard guard(lock);
@@ -90,7 +95,8 @@ namespace BSResource
         return result;
     }
 
-    // Walks the files under a path in the first location that has it.
+    // Walks the files under a path in the first location that can. When none can, returns the last error, or kNotExist
+    // without locations.
     ErrorCode GlobalLocations::DoTraversePrefix(const char* a_path, LocationTraverser& a_traverser)
     {
         BSSpinLockGuard guard(lock);
@@ -103,7 +109,7 @@ namespace BSResource
         return result;
     }
 
-    // Unmounts every location that is mounted.
+    // Calls Unmount on every location of the list.
     void GlobalLocations::DoUnmount()
     {
         BSSpinLockGuard guard(lock);
@@ -113,6 +119,7 @@ namespace BSResource
     }
 
     // Mounts every location that isn't mounted yet. An entry whose location can't be mounted goes to the free list.
+    // Returns kFileError when no entry is left.
     ErrorCode GlobalLocations::DoMount()
     {
         Entry** link = &head;

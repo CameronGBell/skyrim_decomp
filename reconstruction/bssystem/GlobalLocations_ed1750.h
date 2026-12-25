@@ -29,10 +29,14 @@ namespace BSResource
         class Iterator
         {
         public:
+            // Starts at the given entry.
             explicit Iterator(Entry* a_first) : entry(a_first) {}
 
+            // Whether there is an entry at this position.
             bool IsValid() const { return entry != nullptr; }
+            // The location of the current entry.
             Location* GetLocation() const { return entry->location; }
+            // Goes on to the next entry.
             void Next() { entry = entry->next; }
 
         private:
