@@ -11,7 +11,7 @@
 
 #include "../../bssystem/EntryDB_246390.h"
 
-// The answer of the location query.
+// The answer of the location query: a location, or none.
 class LocationHandle
 {
 public:
