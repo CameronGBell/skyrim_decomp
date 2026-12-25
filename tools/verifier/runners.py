@@ -437,6 +437,7 @@ class LocalTransport:
             wine = shutil.which('wine64', path=env.get('PATH')) or shutil.which('wine', path=env.get('PATH'))
             if wine:
                 wine_env.ensure_prefix(wine, self.host['wineprefix'], env)
+                wine_env.keep_server(wine, env)
 
     def put(self, paths, remote_dir):
         for path in paths:
@@ -595,6 +596,7 @@ class AgentHost:
         self.waited = 0.0
         self.facts = None
         self._run = None
+        self.last_spec = None
         # When set and the host names an llvm-objdump, the run also aligns the failing functions there
         # (tools/verifier/host_agent.py), so the caller reads the summaries instead of computing them.
         self.align = False
@@ -610,6 +612,8 @@ class AgentHost:
         spec = pipeline.unit_spec(self.task, files, self.label)
         if self.fresh_prep:
             spec['fresh_prep'] = True
+        # Bind a name-only recompare to the actual snapshot sent to this host.
+        self.last_spec = spec
         return make_bundle(stage, name, {f'repo/{rel}': src for rel, src in files.items()},
                            {'repo/.unit/spec.json': json.dumps(spec, sort_keys=True).encode()})
 
@@ -987,7 +991,7 @@ def for_toolset(config, host, toolset, probe_fn=None):
     for name, other in config['hosts'].items():
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
-    raise RunnerError(f'no configured runner host has a toolchain for compiler {toolset} '
+    raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
                       f'(runners.json "toolchains" on a local or ssh host; tools/verifier/setup_toolchain_u2.sh)')
 
 

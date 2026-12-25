@@ -372,6 +372,29 @@ saying why, for example `// noexcept: the target's exception data has a terminat
 name is labelled `GUESS(low)`. The rule text is `docs/code-rules.md`, R38. Codegen-only `noinline` (#1886) is not
 covered and stays steering. The match floor is unchanged.
 
+### String literals in units (#4950, 2026-12-25)
+
+Maintainer decision by Staff-Member, 2026-12-25, given in chat and recorded here by an agent: the maintainer adopted
+the recommendation of an AI model (an Anthropic Opus model, asked independently) as the answer to
+[#4950](https://github.com/Mudcrab-Team/skyrim_decomp/issues/4950). It is a project rule, not legal advice; another
+maintainer may amend or revoke it.
+
+- A string literal in a unit is a narrow, labelled, tool-checked exception. `extern const char` stays the default
+  wherever the code only uses the address.
+- Allowed: the empty string; text from an accepted open-source library under its recorded notice; short functional
+  text (keys, identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code
+  itself uses.
+- Refused: dialogue, book, quest, UI or other prose; script or shader source; string tables and bulk lists; text used
+  only by address; placeholders; disguised spellings (character or integer constants, `\x` escapes, split strings).
+- Limits for game text: 32 characters each, 8 distinct per function, 128 characters in total. Anything above goes to a
+  maintainer.
+- Each literal carries a fixed comment (`// literal: OBSERVED; length folded`, `; compared inline` and the other forms
+  in the contributor playbook). The author states that the `extern` form was tried and did not match; the reviewer
+  judges the kind of text. `tools/literal_policy.py` checks the comment, the limits and the spellings it can see, on
+  added lines only, in `unitgate.py` and in PR CI.
+- Literals merged earlier are not rewritten in bulk and the history is not purged. An address-only one is converted
+  when its unit is next touched. None of them is precedent.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as
@@ -454,7 +477,27 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - Context: Skyrim's Havok code was built with Visual Studio 2015 Update 2, and the per-unit `Recipe:` lines of the `msvc-19.00.23918` recipes (PR #1284) use it. Setup is `./sr setup --toolchain havok --accept-vs2015-license`; the compiler is fetched from Microsoft's official image by `tools/verifier/vs2015_u2.py` and never redistributed. A person still passes the licence flag themselves; this note records that the project accepts the licence, it does not accept it on anyone's behalf.
 - No exposure scope changes: nothing game-derived is published.
 
+**Visual Studio 2015 Update 1 for recorded libraries (maintainer decision by Staff-Member, 2026-12-24, given in issue [#4395](https://github.com/Mudcrab-Team/skyrim_decomp/issues/4395) and recorded here by an agent).**
+- Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, through the `msvc-19.00.23506-o2-gs` and `msvc-19.00.23506-o2-gs-c` recipes. It is the same product as the Update 2 above, and the same terms hold: setup is `./sr setup --toolchain vs2015u1 --accept-vs2015-license`, a person passes the licence flag themselves, and the compiler is fetched from Microsoft's official image by `tools/verifier/vs2015_u2.py` and never redistributed.
+- Reason: the Rich header counts 74 C++ and 18 C objects of build 23506 (`findings/compiler-candidates.md`). Which library they belong to is an inference, not something the header says: it has no names. The C objects are read as libpng (15) and LZ4 (3). What supports that: some units written after the published source of libpng 1.2.18 and LZ4 r131 come out equal with this build, while the other admitted builds, as far as tried, leave them open: 0x11995c0, 0x11a15b0, 0x11a7b60 and 0x11ad650 of libpng and 0x15ad620 of LZ4 (a contributor's own compile-and-compare on one machine).
+- No exposure scope changes: nothing game-derived is published.
+- CI may install it and pass the licence flag (`--accept-license`): maintainer Staff-Member, 2026-12-24, asked in an agent session whether CI should accept Microsoft's VS 2015 Update 1 licence for the project, answered "ci can install it". Recorded here by an agent.
+
 **Google Gemini 4 Reviewer decision (maintainer decision by awarebayes, 2026-12-07, given to maintainer aivv73 when onboarding as a PR-bot reviewer; verbatim):** Q: "can i use google models?" A: "ofc". Scope: through the operator's Antigravity CLI (`agy`) account, under every profile (reading reconstructed source, sanitized reports and local function packs under the operator's own account and service terms):
 - **Gemini 4 Neon** (`gemini-4-neon-xhigh`, `gemini-4-neon-high`, `gemini-4-neon-medium`): admitted for any review (ordinary, delta and full) and for the strong duties (confirmation of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule changes).
 - **Gemini 4 Hydrogen** (`gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`): admitted for ordinary, delta and full reviews (strong duties remain with Gemini 4 Neon, Sonnet, Sol or Opus).
+- **Gemini Helium** (`gemini-helium-xhigh`, `gemini-helium-high`, `gemini-helium-medium`): takes Hydrogen's role with the same scope and limits (maintainer decision by Staff-Member, 2026-12-24, given in an agent session and recorded here by an agent; verbatim: "route hydrogen to helium, it's the replacement model, faster and cheaper"). Hydrogen stays admitted for reviews already made and for operators still set to it.
 Admitted by maintainer decision WITHOUT a calibration, as Sol and Sonnet were; no calibration pass or parity claim is made. Limits: Reviewer independence is per run; nothing game-derived is published; and the deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.
+
+### gameswf and FaceGenBaseLibrary as sources (#4386, 2026-12-24)
+
+Decided 2026-12-24 by maintainer Staff-Member in
+[#4386](https://github.com/Mudcrab-Team/skyrim_decomp/issues/4386). The source of gameswf (public domain, Subversion
+r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may be read and adapted from. Both are an
+**exception to "in the target"** (the section on permissive libraries): neither library is shown to be in the image.
+
+- gameswf is related on its author's word only (his page calls Scaleform GFx a commercial fork), FaceGenBaseLibrary
+  only as a probable later rewrite. Neither is evidence about the target; only a byte match is acceptance.
+- For gameswf only files covered by the author's public domain dedication; a file with another notice or from someone
+  else is left out.
+- Scaleform's own SDK source stays forbidden, as does any other proprietary or leaked code.

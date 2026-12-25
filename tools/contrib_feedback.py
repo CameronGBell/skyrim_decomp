@@ -4,8 +4,10 @@ import json
 import re
 import subprocess
 
+import gh_reads
 import pr_claims
 import repo_slug
+import rest_fallback
 
 
 class Unavailable(Exception):
@@ -50,13 +52,28 @@ class Reader:
         self.gh = github.gh()
         if not self.gh:
             raise Unavailable('Feedback unavailable: install GitHub CLI (gh) and run gh auth login.')
+        self.rest = github.rest  # shared: one object knows which quota is used up
+        self.reads = github.reads
 
-    def read(self, path, *fields):
+    def run_gh(self, argv):
         try:
-            proc = self.ctx.run([self.gh, 'api', path, *fields], capture_output=True, text=True,
-                                encoding='utf-8', timeout=20)
+            return self.ctx.run([self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=20)
         except (OSError, subprocess.SubprocessError):
             raise Unavailable('Feedback unavailable: GitHub could not be reached; check the network and gh auth status.') from None
+
+    def read(self, path, *fields):
+        argv = ['api', path, *fields]
+        try:
+            if path == 'graphql':
+                proc = self.rest.ask(argv)
+            else:
+                proc = None if self.rest.spent else gh_reads.read(
+                    [self.gh, *argv], lambda words: self.run_gh(words[1:]), self.reads)
+                if proc is None or proc.returncode and rest_fallback.limited(proc.stderr):
+                    self.rest.spent = True
+                    return self.rest.read(path)
+        except rest_fallback.Unavailable as exc:
+            raise Unavailable(f'Feedback unavailable: {exc}.') from exc
         if proc.returncode:
             raise Unavailable('Feedback unavailable: GitHub request failed; check the network, gh auth status and repository access.')
         try:
@@ -68,6 +85,9 @@ class Reader:
         return value
 
     def pages(self, path, key=None):
+        return rest_fallback.again(lambda: self.all_pages(path, key))
+
+    def all_pages(self, path, key):
         rows = []
         for page in range(1, 101):
             value = self.read(path + ('&' if '?' in path else '?') + f'per_page=100&page={page}')
@@ -130,6 +150,20 @@ def updated(row):
     return row.get('updated_at') or row.get('updatedAt') or row.get('submitted_at') or row.get('created_at') or row.get('createdAt')
 
 
+def superseded(check, checks):
+    """Whether a cancelled run was replaced: a newer run of the same check exists for this head.
+
+    Real failures are never dropped, because two workflows may use the same job name."""
+    def started(row):
+        return stamp(row.get('started_at') or row.get('completed_at'))
+
+    def key(row):
+        return (row.get('app') or {}).get('id'), row['name']
+
+    return check['conclusion'] == 'cancelled' and any(
+        key(other) == key(check) and started(other) > started(check) for other in checks)
+
+
 def summarize(pr, me, head, committed, threads, reviews, comments, checks, statuses):
     """Unresolved threads and active change requests stay actionable after a reply or push."""
     replies = [updated(c) for c in comments + reviews + [c for t in threads for c in t['comments']]
@@ -178,7 +212,7 @@ def summarize(pr, me, head, committed, threads, reviews, comments, checks, statu
         issue_comments.append(dict(item, intake_bot=bot, needs_action=action))
     failures = []
     for check in checks:
-        if check.get('conclusion') in FAILED_CHECKS:
+        if check.get('conclusion') in FAILED_CHECKS and not superseded(check, checks):
             when = check.get('completed_at') or check.get('started_at')
             failures.append(dict(name=check['name'], state=check['conclusion'], url=check.get('html_url'),
                                  needs_action=True, **flags(when)))

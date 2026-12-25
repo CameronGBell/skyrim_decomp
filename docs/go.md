@@ -21,11 +21,13 @@ review each) and lands far less. After your first function, every claim is a bat
 Skip this if you are already inside a clone. You need git and Python 3.11 or newer.
 
 ```sh
-git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
+git clone --filter=blob:none https://github.com/Mudcrab-Team/skyrim_decomp.git
 cd skyrim_decomp
 ```
 
-If cloning stalls, use `git -c http.version=HTTP/1.1 clone` with the same address.
+Keep `--filter=blob:none`: it skips old versions of files, which are most of the roughly 3 GB history, and git
+fetches one by itself when a command needs it. If cloning stalls, use
+`git clone -c http.version=HTTP/1.1 --filter=blob:none` with the same address.
 
 On Windows use `.\sr.cmd` wherever this page says `./sr`. Run `./sr --json doctor` to see what is
 already present.
@@ -99,7 +101,8 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
    generator with the shape it emits. You run it in step 7, on the claimed members only.
 2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
-   instructions as a matched one (planning only; `stamp` comes in step 7). One batch of 105 strict
+   instructions as a matched one (planning only; `stamp` comes in step 7). It leaves out what other
+   people hold in live claims and open pull requests. One batch of 105 strict
    twins that passed `compare` merged in December 2026 with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).
@@ -148,8 +151,7 @@ claim is what stops someone else spending those hours on the same function. So t
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
-  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
-  example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
+  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
 - Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
   refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
@@ -158,14 +160,15 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
+A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
+(`Claim: #<issue>`) is open, however long the review takes. Once `submit` has opened the PR, the PR itself also
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
 and you have 24 hours from that line to do what the status asks. Waiting on you means:
 - a review finding, or a rejected check;
 - a missing self-review or claim link;
-- a conflict with main.
+- a conflict with main, or a branch behind main that the bot cannot update itself.
 
 The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
 act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours

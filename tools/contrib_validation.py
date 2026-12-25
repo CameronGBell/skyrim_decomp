@@ -3,8 +3,10 @@
 Only trusted tooling runs. A submitted revision is materialized as data for closure/lint checks.
 """
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import tempfile
 
 import check_code_rules
@@ -17,7 +19,7 @@ import lint_reconstruction
 import prereview
 import progress_io
 import unit_paths
-from source_digest import include_closure, _repo_file
+from check_source_digest import fresh_closure as include_closure, source_digest_cache, _repo_file
 from digest_v2 import tu_digest
 from local_paths import local_path, no_sibling_names
 
@@ -131,6 +133,7 @@ def leakgrep_diagnostics(blob, name):
     return out
 
 
+@source_digest_cache()  # one tree for all files: each source folder is listed once
 def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEADERS, guard=None,
                     companions=(), base_text=None):
     """Screen exactly the changed files and their complete compiler input closures.
@@ -177,16 +180,16 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
                 problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'))]
             except (UnicodeError, ValueError) as exc:
                 problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
-    # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
+    # R38-R41 of docs/code-rules.md apply to the files this change touches, not to the include closure:
     # headers a unit merely includes may carry older debt that is not this contributor's to fix. The same
     # holds for a comment a changed file already had at the base.
     for name in sorted(set(names)):
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():
             text = path.read_text(encoding='utf-8', errors='replace')
-            refused = check_code_rules.refusals(name, text)
+            refused = check_code_rules.refusals(name, text, root=root)
             if refused and base_text:  # the base is read only when there is something to compare
-                refused = check_code_rules.refusals(name, text, base_text(name))
+                refused = check_code_rules.refusals(name, text, base_text(name), root=root)
             problems += refused
     return sorted(set(problems))
 
@@ -244,8 +247,11 @@ def note_problems(ctx, name, head):
             for _ in [0] if codes]
 
 
-def intake_problems(ctx, rows, head=None, details=None, base_text=None):
-    """Same intake scope, publication, source lint, readiness and screen for Git or local input."""
+def intake_problems(ctx, rows, head=None, details=None, base_text=None, fork=None):
+    """Same intake scope, publication, source lint, readiness and screen for Git or local input.
+
+    `fork()` gives the commit the rows are changes from; with it, new files alone read no accepted record.
+    """
     problems = []
     names = []
     for status, name in rows:
@@ -269,8 +275,7 @@ def intake_problems(ctx, rows, head=None, details=None, base_text=None):
     if not names:
         return problems
     target = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
-    companions = {source['compiled'] for _fn, source in accepted_sources(ctx.repo)
-                  if set(names).intersection(source['translation_unit'])}
+    companions = {source['compiled'] for _fn, source in accepted_users(ctx.repo, names, fork and fork())}
     import check
     # Reuse the publication guards; no acceptance records are evaluated or edited here.
     terms, private = check.anonymity_terms(ctx.repo), check.private_workflow_terms(ctx.repo)
@@ -316,7 +321,11 @@ def intake_problems(ctx, rows, head=None, details=None, base_text=None):
 
 
 def accepted_records(root):
-    """Load the matched inventory and its records together, in report-shard order."""
+    """Load the matched inventory and its records together, in report-shard order.
+
+    Of a record only `source` and the first run's symbol are kept (see `_slim`): with everything else, a
+    hundred thousand records take about 3 GB, ten times as much.
+    """
     from scoped_memo import memoized
     return memoized(('accepted_records', Path(root)), lambda: list(_accepted_records(Path(root))))
 
@@ -332,22 +341,48 @@ def _accepted_records(root):
     for fn, (_name, record) in zip(functions, reports(root, [fn['report'] for fn in functions])):
         if record is None:
             raise ValueError('accepted companion report is missing')
-        yield fn, record
+        yield fn, _slim(record)
 
 
-def accepted_sources(root):
-    """Use the same accepted-unit include closures intake collects for companion regressions."""
+def _slim(record):
+    """The parts the companion checks and the dependent recheck (contrib_dependents.py) read."""
+    runs = [dict(report={key: run['report'][key] for key in ('contract_version', 'function') if key in run['report']})
+            for run in (record.get('runs') or [])[:1]]
+    return dict(source=record['source'], runs=runs)
+
+
+NAMES_PER_CALL = 100  # Windows refuses a command line over 32,767 characters; a large PR names over 500 files
+
+
+def accepted_users(root, names, base=None):
+    """(function, source) of every accepted function whose translation unit holds one of `names`.
+
+    A record of main lists only files main has. So when none of `names` exists in `base`, the commit the branch
+    left main at, there is no user and the records are not read: loading them all takes minutes.
+    """
+    root, names = Path(root), set(names)
+    if base is not None and names:
+        asked, held = sorted(names), set()
+        for start in range(0, len(asked), NAMES_PER_CALL):
+            listed = subprocess.run(['git', '--literal-pathspecs', 'ls-tree', '-r', '-z', '--name-only', base, '--',
+                                     *asked[start:start + NAMES_PER_CALL]], cwd=root, capture_output=True)
+            if listed.returncode:
+                break
+            held.update(os.fsdecode(listed.stdout).split('\0'))
+        else:
+            names &= held
+    if not names:
+        return
     for fn, record in accepted_records(root):
-        yield fn, record['source']
+        if names.intersection(record['source']['translation_unit']):
+            yield fn, record['source']
 
 
-def project_reconfirmation(root, changed):
+def project_reconfirmation(root, changed, base=None):
     """Accepted companions affected by this source edit are the project's work, never acceptance."""
-    root, changed = Path(root), set(changed)
+    root = Path(root)
     result = []
-    for fn, source in accepted_sources(root):
-        if not changed.intersection(source['translation_unit']):
-            continue
+    for fn, source in accepted_users(root, changed, base):
         try:
             stale = tu_digest(root, include_closure(root, source['compiled']), source.get('digest_method')) != source['digest']
         except (OSError, ValueError):

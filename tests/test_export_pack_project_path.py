@@ -53,6 +53,27 @@ class ProjectLocatorTests(unittest.TestCase):
             ep.run_ghidra(cfg, '@all', out, 'refs', self.root / 'ghidra.log')
         self.assertNotIn('.local', seen[0])
 
+    def failure_of(self, text):
+        def call(cmd, stdout, **kw):
+            stdout.write(text)
+            return 1
+        cfg = {'java_home': 'synthetic', 'analyze_headless': 'synthetic', 'project_dir': str(self.root),
+               'project_name': 'skyrim', 'program': 'SkyrimSE.exe'}
+        with patch.object(ep.subprocess, 'call', side_effect=call), self.assertRaises(SystemExit) as raised:
+            ep.run_ghidra(cfg, '@all', self.root / 'out', 'refs', self.root / 'ghidra.log')
+        return str(raised.exception)
+
+    def test_failed_run_names_a_known_fault_in_our_words(self):
+        said = self.failure_of('INFO  starting\nERROR Project is owned by zzsynthetic\nINFO  done\n')
+        self.assertIn('(exit 1): the project belongs to another account; see ', said)
+        self.assertNotIn('zzsynthetic', said)
+
+    def test_failed_run_never_quotes_the_log(self):
+        for text in ('ERROR synthetic fault of zzsynthetic\n', 'zzsynthetic last line\n', ''):
+            said = self.failure_of(text)
+            self.assertIn('(exit 1): no known cause, read the log; see ', said)
+            self.assertNotIn('zzsynthetic', said)
+
 
 if __name__ == '__main__':
     unittest.main()
