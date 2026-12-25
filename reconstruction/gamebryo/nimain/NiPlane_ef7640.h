@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; code and names from sibling sources; PDB facts; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: reconstruction from the pinned image listing and the sibling bodies cited below; the form follows the matched 0xf10eb0 (reconstruction/gamebryo/nimain/NiFloatExtraData_f10eb0.cpp).
-// Adapted bodies: NiPlane::LoadBinary, NiPlane::SaveBinary (the form of the sibling NiSphere bodies), treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0); NiPoint3::Length has the form of CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT)
+// Adapted bodies: NiPlane::LoadBinary, NiPlane::SaveBinary (the form of the sibling NiSphere bodies), treated as adapted: the sibling bodies cited below were read before writing (CC0-1.0); NiPoint3::Length and NiPoint3::Unitize have the form of CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niplane.cpp:34
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niplane.cpp:44
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -13,7 +13,7 @@
 // a_x, a_y, a_z, a_other, length, inverse: GUESS(low)
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_stream: GUESS(low)
-// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// Partial declarations: other units of these classes still keep their own (open R1 work).
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_5_f2.cpp:248 resembles NiPoint3::Unitize (not opened while drafting; nothing was adapted from it; CC0-1.0)
