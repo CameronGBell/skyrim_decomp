@@ -174,7 +174,8 @@ three times backs that head off; read the bot's log before re-triggering.
 - Mechanical autofixes restore an accepted definition only when its surrounding base code is still
   present. Before committing, the bot compiles each repaired unit at the contributor's head with the
   pinned recipe. If the compile gate fails, the bot drops the unit's repairs and proceeds with the
-  repairs that pass.
+  repairs that pass. A header trim or licence line keeps the author's self-review valid; a restored
+  function changes code and needs a new one ([self-review](self-review.md)).
 - Fix the bot, not the PR: if a verdict is wrong, land a tooling PR; do not patch around it.
 - Post the author's self-review as its own comment. Use the bot's single sticky for intake status.
 - Never `--admin` merge a PR that touches `reconstruction/**`; only the bot merges those, because the

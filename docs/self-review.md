@@ -25,7 +25,9 @@ every subsequent commit did one of these:
 - merged `main` without changing any of the PR's own files (each reviewed file in the merge equals one parent);
 - only deleted whole units (the `.cpp` and its `.h`, or a file under `drafts/`) that this PR added, so every
   remaining file is the one reviewed. Editing a remaining file in the same commit, deleting half a unit or a
-  header that has no `.cpp`, or deleting a file the branch took from `main` needs a new result.
+  header that has no `.cpp`, or deleting a file the branch took from `main` needs a new result;
+- is the PR bot's own `Fix mechanical unit problems` commit that only trims a header or adds the licence line
+  (the bot repeats the repair and compares the bytes). One that restores an accepted function needs a new result.
 
 ## Brief
 
