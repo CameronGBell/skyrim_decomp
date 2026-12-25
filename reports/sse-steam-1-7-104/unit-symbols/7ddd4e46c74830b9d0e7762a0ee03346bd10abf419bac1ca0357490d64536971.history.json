@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ddd4e46c74830b9d0e7762a0ee03346bd10abf419bac1ca0357490d64536971.json",
+  "versions": [
+    {
+      "sha256": "7ddd4e46c74830b9d0e7762a0ee03346bd10abf419bac1ca0357490d64536971",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?GetHeapStats@Store_ce5a50@@QEAAXPEAUHeapStats@@_N@Z",
+        "?g_table_1a222a0@@3QBDB"
+      ]
+    }
+  ]
+}

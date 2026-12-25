@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e50a199d3a1c486e2fa78f6f169bc8ddf139e5bf808fcdac0f0a5f9438dda1ae.json",
+  "versions": [
+    {
+      "sha256": "e50a199d3a1c486e2fa78f6f169bc8ddf139e5bf808fcdac0f0a5f9438dda1ae",
+      "base": null,
+      "added": [
+        "?Function15f5960@Owner15f5960@@QEAA?AUPointer15f5960@@XZ"
+      ]
+    }
+  ]
+}

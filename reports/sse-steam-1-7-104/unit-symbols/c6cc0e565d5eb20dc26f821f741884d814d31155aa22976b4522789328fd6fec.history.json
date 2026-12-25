@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6cc0e565d5eb20dc26f821f741884d814d31155aa22976b4522789328fd6fec.json",
+  "versions": [
+    {
+      "sha256": "c6cc0e565d5eb20dc26f821f741884d814d31155aa22976b4522789328fd6fec",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1428690@@YAPEAUSelf_1428690@@PEAU1@0@Z",
+        "?Clear@Self_1428690@@QEAAXXZ",
+        "?Tidy@Vec_1428690@@QEAAXXZ"
+      ]
+    }
+  ]
+}

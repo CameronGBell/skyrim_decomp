@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b27226fd9f3437b2e515f340ab6543fb7595804099c8db8165ea888e4e1135ba.json",
+  "versions": [
+    {
+      "sha256": "b27226fd9f3437b2e515f340ab6543fb7595804099c8db8165ea888e4e1135ba",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__real@42c80000",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Function12b2d40@@YAM_K@Z",
+        "?g_state_12b2d40@@3PEAUState_12b2d40@@EA",
+        "?g_manager_12b2d40@@3UManager_12b2d40@@A",
+        "??1LockGuard_12b2d40@@QEAA@XZ"
+      ]
+    }
+  ]
+}

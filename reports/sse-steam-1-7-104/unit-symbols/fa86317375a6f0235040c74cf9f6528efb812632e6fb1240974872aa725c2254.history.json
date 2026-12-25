@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa86317375a6f0235040c74cf9f6528efb812632e6fb1240974872aa725c2254.json",
+  "versions": [
+    {
+      "sha256": "fa86317375a6f0235040c74cf9f6528efb812632e6fb1240974872aa725c2254",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionb87010@@YAXPEAVContactMgr_b872a0@@PEAX1AEAVhkpConstraintOwner@@MM@Z",
+        "?Functionb87360@@YAXPEAVContactMgr_b872a0@@AEAVhkpConstraintOwner@@@Z",
+        "?Functionb87470@@YAXPEAVhkpConstraintInstance@@AEAVhkpConstraintOwner@@@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerName19f6490@@3QBDB",
+        "?Functionb83270@hkpConstraintInstance@@QEAAPEAUhkpModifierConstraintAtom@@W4AtomType@hkpConstraintAtom@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?Functionb82f10@hkpConstraintInstance@@QEAAXAEAVhkpConstraintOwner@@PEAUhkpModifierConstraintAtom@@@Z",
+        "?g_timerEnd@@3QBDB",
+        "?g_timerName19f64c8@@3QBDB",
+        "?g_timerName19f64d8@@3QBDB"
+      ]
+    }
+  ]
+}

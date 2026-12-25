@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?MoveToHeap_13a7980@@YAPEAV?$MovableCallback@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@$$QEAV12@@Z": {
+      "rva": 20609408,
+      "size": 351
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??_7?$MovableCallbackImpl@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@6B@": {
+      "rva": 28324712,
+      "size": null
+    },
+    "??4?$UniquePtr@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@@bnet@@QEAAAEAV01@$$QEAV01@@Z": {
+      "rva": 20613696,
+      "size": null
+    },
+    "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z": {
+      "rva": 19851888,
+      "size": null
+    },
+    "??_7?$MovableCallback@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@6B@": {
+      "rva": 28324736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveToHeap_13a7980@@YAPEAV?$MovableCallback@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@$$QEAV12@@Z",
+        "rva": "0x13a7980",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovableCallbackImpl@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@6B@",
+        "rva": "0x1b03368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$UniquePtr@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@@bnet@@QEAAAEAV01@$$QEAV01@@Z",
+        "rva": "0x13a8a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z",
+        "rva": "0x12eea70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovableCallback@V?$UniquePtr@VResponse13a7980@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@6B@",
+        "rva": "0x1b03380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9a1253167fb20ea88a20e2f9149bde6b2297234056f970bfb6048087352ce81.json",
+  "versions": [
+    {
+      "sha256": "d9a1253167fb20ea88a20e2f9149bde6b2297234056f970bfb6048087352ce81",
+      "base": null,
+      "added": [
+        "?Function18c770@@YAXPEAUSelf_18c770@@PEAUStream_18c770@@@Z",
+        "?WriteBytes_18c770@@YAXPEAUStream_18c770@@PEBXIII@Z",
+        "?WriteVal_18c770@@YAXPEAUStream_18c770@@PEBII@Z",
+        "?WritePtr_18c770@@YAXPEAUStream_18c770@@PEBXI@Z"
+      ]
+    }
+  ]
+}

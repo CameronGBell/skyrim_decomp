@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dae359540ede76e6fb227fa401941e66c58ba8dba7c4c8736b8190171f3653e.json",
+  "versions": [
+    {
+      "sha256": "9dae359540ede76e6fb227fa401941e66c58ba8dba7c4c8736b8190171f3653e",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__xmm@000000003f8000003f8000003f800000",
+        "__xmm@00000000000000003f80000000000000",
+        "__xmm@3f800000000000000000000000000000",
+        "__xmm@3f8000003f800000000000003f800000",
+        "?Functionff22e0@@YAPEAUBSTriShape_ff22e0@@AEBUNiPoint3_ff22e0@@0MMMMPEBUNiColorA_ff22e0@@1@Z",
+        "MemMgrGuard_369ac98",
+        "MemMgrInst_369a810",
+        "MemMgrEnsure_cde810",
+        "MemMgrAlloc_cde250",
+        "?g_table_1a6fbb0@@3QBGB",
+        "?g_geometryRenderer331d7c0@@3PEAVGeometryRenderer331d7c0@@EA"
+      ]
+    }
+  ]
+}

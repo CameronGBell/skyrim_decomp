@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/54ae21024d1e67a48d1bf8496fd2a845924134ab82e4c22edf4e8317e03a41a6.json",
+  "versions": [
+    {
+      "sha256": "54ae21024d1e67a48d1bf8496fd2a845924134ab82e4c22edf4e8317e03a41a6",
+      "base": null,
+      "added": [
+        "?GetExplosionFactory_7e3550@@YAPEAVIExplosionFactory@@E@Z",
+        "?g_explosionFactoriesInitialized@@3_NA",
+        "?g_explosionFactories@@3PAPEAVIExplosionFactory@@A"
+      ]
+    }
+  ]
+}

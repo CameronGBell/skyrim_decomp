@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3459781f70d8170c81b6e3ceb9dc3fa09702909b121eddd769a0bebcec0e7da.json",
+  "versions": [
+    {
+      "sha256": "b3459781f70d8170c81b6e3ceb9dc3fa09702909b121eddd769a0bebcec0e7da",
+      "base": null,
+      "added": [
+        "??0hkpBoxBoxManifold@@QEAA@XZ"
+      ]
+    }
+  ]
+}

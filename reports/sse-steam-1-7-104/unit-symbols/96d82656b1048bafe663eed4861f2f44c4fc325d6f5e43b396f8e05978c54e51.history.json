@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96d82656b1048bafe663eed4861f2f44c4fc325d6f5e43b396f8e05978c54e51.json",
+  "versions": [
+    {
+      "sha256": "96d82656b1048bafe663eed4861f2f44c4fc325d6f5e43b396f8e05978c54e51",
+      "base": null,
+      "added": [
+        "?SetPoint60@NiPSysAirFieldModifier@@QEAAXAEBVNiPoint3@@@Z",
+        "?UnitizePoint@@YAXPEAVNiPoint3@@@Z",
+        "?g_niPointZero@@3VNiPoint3@@B",
+        "?g_defaultDirection@@3VNiPoint3@@B"
+      ]
+    }
+  ]
+}

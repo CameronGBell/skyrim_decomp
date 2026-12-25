@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc8d7f5036ae91796c00930232c1e41b775f5a42dac3c75c1934e27cdc8834e7.json",
+  "versions": [
+    {
+      "sha256": "fc8d7f5036ae91796c00930232c1e41b775f5a42dac3c75c1934e27cdc8834e7",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?contains@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?containsPoint@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?equals@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?inflate@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?inflatePoint@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?setEmpty@GASRectangleProto@@SAXAEBVGASFnCall@@@Z",
+        "?GetValues_da8f10@GASRectangleObject@@QEAAXPEAVGASStringContext@@PEAVGASValue@@@Z",
+        "?SetNumbers_da9780@GASRectangleObject@@QEAAXPEAVGASEnvironment@@AEBURectNumbers@@@Z",
+        "?SetValues_da9970@GASRectangleObject@@QEAAXPEAVGASStringContext@@PEBVGASValue@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?AssignFrom_d0b700@GASValue@@QEAAXAEBV1@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d4e8@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?GetNumbers_da8cf0@GASRectangleObject@@QEAAXPEAVGASEnvironment@@PEAURectNumbers@@@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "?GetPointValues_daf0a0@@YAXPEAVGASEnvironment@@PEAVGASObject@@PEAVGASValue@@@Z",
+        "?GetNumbers_daf2a0@GASPointObject@@QEAAXPEAVGASEnvironment@@PEAUPointNumbers@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "??4GASValue@@QEAAXAEBV0@@Z",
+        "?g_defaultRectangle@@3QBVGASValue@@B",
+        "?GetPointNumbers_daefc0@@YAXPEAVGASEnvironment@@PEAVGASObject@@PEAUPointNumbers@@@Z",
+        "?Text_1a28fc0@@3QBDB",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?Text_1a28fc4@@3QBDB",
+        "?Text_18448e8@@3QBDB",
+        "?Text_1844928@@3QBDB"
+      ]
+    }
+  ]
+}

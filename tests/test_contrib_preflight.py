@@ -66,6 +66,16 @@ class Preflight(fixtures.SubmitTests):
             self.assertEqual(code, contrib.FAILED)
             self.assertTrue(any('private decompiler output/project' in p for p in result['blockers']))
 
+    def test_name_advisories_are_printed_and_block_nothing(self):
+        plain_code, plain = self.preflight()
+        (self.tdir / 'runs/001').mkdir(parents=True)
+        (self.tdir / 'runs/001/candidate.obj').write_bytes(b'not read: the check is replaced')
+        line = 'name advisory (no verdict change): synthetic'
+        with patch.object(contrib, 'helper_name_advisories', return_value=[line]):
+            code, result = self.preflight()
+        self.assertEqual((code, result['blockers']), (plain_code, plain['blockers']))
+        self.assertEqual((plain['name_advisories'], result['name_advisories']), ([], [line]))
+
     def test_missing_origin_is_found_before_submission_like_59(self):
         cpp = self.repo / self.unit[1]
         cpp.write_text('\n'.join(line for line in cpp.read_text().splitlines() if 'Code origin:' not in line) + '\n')
@@ -177,6 +187,11 @@ class Preflight(fixtures.SubmitTests):
         (self.repo / 'data').mkdir()
         (self.repo / 'data/progress.json').write_text(json.dumps({'functions': [{
             'rva': 0x2000, 'status': 'matched', 'report': report}]}))
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        cpp = self.repo / self.unit[1]
+        cpp.write_text(cpp.read_text() + '\n// an edit of the accepted unit\n')
+        self.refresh_digest()
         code, result = self.submit()
         self.assertEqual((code, result['blockers']), (contrib.OK, []))
         self.assertEqual(result['project_reconfirmation'][0]['rva'], '0x2000')
@@ -185,6 +200,28 @@ class Preflight(fixtures.SubmitTests):
         self.assertEqual(self.preflight()[1]['project_reconfirmation'], result['project_reconfirmation'])
         # The record was only identified; neither it nor the inventory was repaired by submission.
         self.assertEqual(json.loads((self.repo / report).read_text())['source']['digest'], '0' * 64)
+
+    def test_new_files_alone_read_no_accepted_record(self):
+        with patch('contrib_validation.accepted_records', side_effect=AssertionError('records read')):
+            code, result = self.submit()
+            self.assertEqual((code, result['blockers'], result['project_reconfirmation']), (contrib.OK, [], []))
+            self.assertEqual(self.preflight()[1]['project_reconfirmation'], [])
+
+    def test_one_submission_loads_the_accepted_records_once_and_keeps_only_what_is_used(self):
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        cpp = self.repo / self.unit[1]
+        cpp.write_text(cpp.read_text() + '\n// an edit of the accepted unit\n')
+        self.refresh_digest()
+        report = dict(contract_version=2, function={'symbol': 'f'}, detail='x' * 1000)
+        record = dict(source={'compiled': self.unit[1], 'translation_unit': self.unit, 'digest': '0' * 64},
+                      notes='x', runs=[{'report': report}, {'report': report}])
+        kept = [({'rva': 0x2000}, contrib_validation._slim(record))]
+        self.assertEqual(kept[0][1], dict(source=record['source'], runs=[
+            {'report': dict(contract_version=2, function={'symbol': 'f'})}]))
+        with patch('contrib_validation._accepted_records', return_value=kept) as loaded:
+            self.submit()
+        self.assertEqual(loaded.call_count, 1)
 
     def test_origin_placeholder_cannot_pass_readiness(self):
         cpp = self.repo / self.unit[1]

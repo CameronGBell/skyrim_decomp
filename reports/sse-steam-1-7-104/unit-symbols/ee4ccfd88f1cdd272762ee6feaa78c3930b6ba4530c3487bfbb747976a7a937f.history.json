@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee4ccfd88f1cdd272762ee6feaa78c3930b6ba4530c3487bfbb747976a7a937f.json",
+  "versions": [
+    {
+      "sha256": "ee4ccfd88f1cdd272762ee6feaa78c3930b6ba4530c3487bfbb747976a7a937f",
+      "base": null,
+      "added": [
+        "?Function12c2400@@YAXPEAUState_12c2400@@I_KPEBUPayload_12c2400@@@Z",
+        "?CopyPayload_12c2400@@YAXPEAUPayload_12c2400@@PEBU1@@Z",
+        "?_Xbad_function_call@std@@YAXXZ"
+      ]
+    }
+  ]
+}

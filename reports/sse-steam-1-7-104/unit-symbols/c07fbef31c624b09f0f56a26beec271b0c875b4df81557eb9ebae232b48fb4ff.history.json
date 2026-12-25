@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c07fbef31c624b09f0f56a26beec271b0c875b4df81557eb9ebae232b48fb4ff.json",
+  "versions": [
+    {
+      "sha256": "c07fbef31c624b09f0f56a26beec271b0c875b4df81557eb9ebae232b48fb4ff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0PlayerRegionState@@QEAA@PEAVBGSActorCellEventSource@@@Z",
+        "??_7?$BSTEventSink@UBGSActorCellEvent@@@@6B@",
+        "?g_instance21a36f0@@3PEAVPlayerRegionState@@EA",
+        "??_7PlayerRegionState@@6B@",
+        "??0ArrayHeap779270@@QEAA@XZ",
+        "??0ArraySize779270@@QEAA@XZ",
+        "?AddSink@BGSActorCellEventSource@@QEAAXPEAV?$BSTEventSink@UBGSActorCellEvent@@@@@Z",
+        "??1?$BSTEventSink@UBGSActorCellEvent@@@@UEAA@XZ",
+        "??1SingletonSlot21a36f0@@QEAA@XZ",
+        "??1FirstArray779270@@QEAA@XZ",
+        "??1SecondArray779270@@QEAA@XZ",
+        "??1ArrayHeap779270@@QEAA@XZ"
+      ]
+    }
+  ]
+}

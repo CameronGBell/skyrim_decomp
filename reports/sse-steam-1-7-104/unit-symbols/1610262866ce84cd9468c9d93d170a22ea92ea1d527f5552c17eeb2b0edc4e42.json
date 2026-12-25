@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "__imp_memmove": {
+      "rva": 24939056,
+      "size": null
+    },
+    "?LZ4_decompress_fast@@YAHPEBDPEADH@Z": {
+      "rva": 22751808,
+      "size": 649
+    },
+    "?LZ4_decompress_fast_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADH@Z": {
+      "rva": 22752464,
+      "size": 1826
+    },
+    "?LZ4_decompress_fast_usingDict@@YAHPEBDPEADH0H@Z": {
+      "rva": 22754304,
+      "size": 2364
+    },
+    "?LZ4_decompress_fast_withPrefix64k@@YAHPEBDPEADH@Z": {
+      "rva": 22756672,
+      "size": 649
+    },
+    "?LZ4_decompress_safe@@YAHPEBDPEADHH@Z": {
+      "rva": 22757328,
+      "size": 768
+    },
+    "?LZ4_decompress_safe_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADHH@Z": {
+      "rva": 22758096,
+      "size": 2024
+    },
+    "?LZ4_decompress_safe_forceExtDict@@YAHPEBDPEADHH0H@Z": {
+      "rva": 22760128,
+      "size": 1069
+    },
+    "?LZ4_decompress_safe_partial@@YAHPEBDPEADHHH@Z": {
+      "rva": 22761200,
+      "size": 795
+    },
+    "?LZ4_decompress_safe_usingDict@@YAHPEBDPEADHH0H@Z": {
+      "rva": 22762000,
+      "size": 2723
+    },
+    "?LZ4_decompress_safe_withPrefix64k@@YAHPEBDPEADHH@Z": {
+      "rva": 22764736,
+      "size": 768
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_memmove",
+        "rva": "0x17c8a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_fast@@YAHPEBDPEADH@Z",
+        "rva": "0x15b2a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_fast_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADH@Z",
+        "rva": "0x15b2cd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_fast_usingDict@@YAHPEBDPEADH0H@Z",
+        "rva": "0x15b3400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_fast_withPrefix64k@@YAHPEBDPEADH@Z",
+        "rva": "0x15b3d40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe@@YAHPEBDPEADHH@Z",
+        "rva": "0x15b3fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe_continue@@YAHPEAULZ4_streamDecode_t@@PEBDPEADHH@Z",
+        "rva": "0x15b42d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe_forceExtDict@@YAHPEBDPEADHH0H@Z",
+        "rva": "0x15b4ac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe_partial@@YAHPEBDPEADHHH@Z",
+        "rva": "0x15b4ef0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe_usingDict@@YAHPEBDPEADHH0H@Z",
+        "rva": "0x15b5210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LZ4_decompress_safe_withPrefix64k@@YAHPEBDPEADHH@Z",
+        "rva": "0x15b5cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

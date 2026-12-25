@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function4f3a10@@YAIPEAUSelf_4f3a10@@AEBUVal_4f3a10@@@Z": {
+      "rva": 5192208,
+      "size": 213
+    },
+    "??0Val_4f3a10@@QEAA@AEBU0@@Z": {
+      "rva": 18572800,
+      "size": null
+    },
+    "??_7DerivedStore_4f3a10@@6B@": {
+      "rva": 26079160,
+      "size": null
+    },
+    "?Grow_4f3a10@@YAIPEAIPEAUBaseStore_4f3a10@@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "??_7BaseStore_4f3a10@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "?PlaceElem_4f3a10@@YAXPEAUElem_4f3a10@@PEBUVal_4f3a10@@@Z": {
+      "rva": 18888464,
+      "size": null
+    },
+    "??1Val_4f3a10@@QEAA@XZ": {
+      "rva": 18574000,
+      "size": null
+    },
+    "??1DerivedStore_4f3a10@@UEAA@XZ": {
+      "rva": 5191520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4f3a10@@YAIPEAUSelf_4f3a10@@AEBUVal_4f3a10@@@Z",
+        "rva": "0x4f3a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Val_4f3a10@@QEAA@AEBU0@@Z",
+        "rva": "0x11b6600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7DerivedStore_4f3a10@@6B@",
+        "rva": "0x18defb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Grow_4f3a10@@YAIPEAIPEAUBaseStore_4f3a10@@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BaseStore_4f3a10@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaceElem_4f3a10@@YAXPEAUElem_4f3a10@@PEBUVal_4f3a10@@@Z",
+        "rva": "0x1203710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Val_4f3a10@@QEAA@XZ",
+        "rva": "0x11b6ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DerivedStore_4f3a10@@UEAA@XZ",
+        "rva": "0x4f3760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

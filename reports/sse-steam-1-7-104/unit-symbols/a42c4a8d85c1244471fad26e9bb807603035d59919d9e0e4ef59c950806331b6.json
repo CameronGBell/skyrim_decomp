@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function6384a0@@YAXPEAUSaveList6384a0@@PEAVForm6384a0@@@Z": {
+      "rva": 6522016,
+      "size": 218
+    },
+    "??0SaveFormBuffer6384a0@@QEAA@XZ": {
+      "rva": 6526352,
+      "size": null
+    },
+    "?g_saveLoadManager_6384a0@@3PEAUSaveLoadManager6384a0@@EA": {
+      "rva": 52575840,
+      "size": null
+    },
+    "?GetSaveFlag@SaveLoadManager6384a0@@QEAA_NXZ": {
+      "rva": 6435936,
+      "size": null
+    },
+    "?Init@SaveFormBuffer6384a0@@QEAAXIII_N@Z": {
+      "rva": 6526944,
+      "size": null
+    },
+    "?SaveToBuffer@AnimData6384a0@@QEAAXPEAUSaveFormBuffer6384a0@@@Z": {
+      "rva": 3020816,
+      "size": null
+    },
+    "?AppendBuffer@SaveList6384a0@@QEAAXPEAUSaveFormBuffer6384a0@@@Z": {
+      "rva": 6522880,
+      "size": null
+    },
+    "??1SaveGameBuffer6384a0@@QEAA@XZ": {
+      "rva": 6527264,
+      "size": null
+    },
+    "?g_missingAnimLogFormat_6384a0@@3QBDB": {
+      "rva": 26264272,
+      "size": null
+    },
+    "?LogSaveError_6384a0@@YAXPEBD0I@Z": {
+      "rva": 6373632,
+      "size": null
+    },
+    "??1SaveFormBuffer6384a0@@QEAA@XZ": {
+      "rva": 6402448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6384a0@@YAXPEAUSaveList6384a0@@PEAVForm6384a0@@@Z",
+        "rva": "0x6384a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SaveFormBuffer6384a0@@QEAA@XZ",
+        "rva": "0x639590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoadManager_6384a0@@3PEAUSaveLoadManager6384a0@@EA",
+        "rva": "0x3223e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSaveFlag@SaveLoadManager6384a0@@QEAA_NXZ",
+        "rva": "0x623460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@SaveFormBuffer6384a0@@QEAAXIII_N@Z",
+        "rva": "0x6397e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveToBuffer@AnimData6384a0@@QEAAXPEAUSaveFormBuffer6384a0@@@Z",
+        "rva": "0x2e1810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendBuffer@SaveList6384a0@@QEAAXPEAUSaveFormBuffer6384a0@@@Z",
+        "rva": "0x638800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SaveGameBuffer6384a0@@QEAA@XZ",
+        "rva": "0x639920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_missingAnimLogFormat_6384a0@@3QBDB",
+        "rva": "0x190c2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogSaveError_6384a0@@YAXPEBD0I@Z",
+        "rva": "0x614100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SaveFormBuffer6384a0@@QEAA@XZ",
+        "rva": "0x61b190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

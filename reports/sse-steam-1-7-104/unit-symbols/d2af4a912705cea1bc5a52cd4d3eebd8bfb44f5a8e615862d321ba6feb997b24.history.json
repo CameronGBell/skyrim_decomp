@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d2af4a912705cea1bc5a52cd4d3eebd8bfb44f5a8e615862d321ba6feb997b24.json",
+  "versions": [
+    {
+      "sha256": "d2af4a912705cea1bc5a52cd4d3eebd8bfb44f5a8e615862d321ba6feb997b24",
+      "base": null,
+      "added": [
+        "?Function1495590@@YAHPEBUNode_1495590@@PEAUCursor_1495590@@H@Z"
+      ]
+    }
+  ]
+}

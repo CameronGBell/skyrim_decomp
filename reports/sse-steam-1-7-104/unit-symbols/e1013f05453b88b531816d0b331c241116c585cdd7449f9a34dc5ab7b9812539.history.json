@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1013f05453b88b531816d0b331c241116c585cdd7449f9a34dc5ab7b9812539.json",
+  "versions": [
+    {
+      "sha256": "e1013f05453b88b531816d0b331c241116c585cdd7449f9a34dc5ab7b9812539",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?ReadResponse@PublishCollectionRequest@@UEAA?AV?$UniquePtr@VServiceResponse@@@bnet@@PEAVHttpResponse@3@@Z",
+        "__security_cookie",
+        "?CopyStatus_134ee40@CollectionRequestBase@@QEAAXPEBVHttpResponse@bnet@@@Z",
+        "?GetServiceError_133fbb0@@YA_KHH_K@Z",
+        "?Function13e0e90@Obj13e0e90@@QEBA_NXZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "memset",
+        "??0Collection_134e120@@QEAA@XZ",
+        "??0EntryTexts_134ddb0@@QEAA@XZ",
+        "?DeleteCollection_134d780@@YAXPEAVCollection@Mods@bnet@@@Z",
+        "?HttpResponse_GetData@@YAPEAXPEAUHttpResponse13e05f0@@@Z",
+        "?kPlatformResponse_1af2d60@@3QBDB",
+        "JsonLookup_13e6bd0",
+        "?kNodeNotFound_1af2d78@@3QBDB",
+        "gLogChannel_20d5040",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?kMissingResponse_1af7880@@3QBDB",
+        "LogConsole_12d7c70",
+        "LogSinkEn_128c1a0",
+        "LogSink_12d7cb0",
+        "?ParseCollection_1401190@@YAXPEAXPEAVCollection@Mods@bnet@@PEA_KPEAVText1331110@@@Z",
+        "?DeleteServiceResponse_1309e30@@YAXPEAVServiceResponse@@@Z",
+        "__security_check_cookie",
+        "??1?$UniquePtr@VCollection@Mods@bnet@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

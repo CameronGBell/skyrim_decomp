@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bdce79a37007a56a45bec2fecc05cfd38612462bd1e6536e39f283ac56e08f17.json",
+  "versions": [
+    {
+      "sha256": "bdce79a37007a56a45bec2fecc05cfd38612462bd1e6536e39f283ac56e08f17",
+      "base": null,
+      "added": [
+        "?SetMatrices@BSParticleShader_157a750@@QEAAXPEBUBSRenderPass157a750@@IAEAUConstantBuffer154be50@@AEBUTransform_15170c0@@@Z",
+        "?Function15170c0@@YAXPEAUMatrix4_15170c0@@PEBUTransform_15170c0@@@Z",
+        "?g_currentVertexShader@@3PEAUVertexShader@BSGraphics@@EA",
+        "?g_viewProjection157a750@@3UMatrix157a750@@A",
+        "D3DXMatrixMultiplyTranspose",
+        "?g_projection157a750@@3UMatrix157a750@@A",
+        "D3DXMatrixTranspose"
+      ]
+    }
+  ]
+}
