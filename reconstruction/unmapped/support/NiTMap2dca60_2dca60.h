@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTMap2dca60: GUESS(low); the RTTI calls it NiTMap of a NiAVObject pointer and an unnamed QUEUED_ATTACH
 // QueuedAttach2dca60, DeleteItem, Item, a_item, first, flag, key, next, second, third, value, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05: GUESS(low)
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name only
