@@ -263,7 +263,7 @@ class ScratchTests(unittest.TestCase):
         self.git('-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x')
         self.sha = self.git('rev-parse', 'HEAD').strip()
         self.enterContext(patch.object(tempfile, 'tempdir', str(self.temp)))
-        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.out = self.enterContext(contextlib.redirect_stdout(io.StringIO()))
         self.err = self.enterContext(contextlib.redirect_stderr(io.StringIO()))
 
     def git(self, *args, cwd=None):
@@ -277,6 +277,21 @@ class ScratchTests(unittest.TestCase):
         self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
         self.assertEqual(list(self.temp.iterdir()), [])
         self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 1)
+
+    def test_the_checkout_is_announced_and_has_its_own_time_limit(self):
+        real, seen = pr_bot_deploy.bounded_run.run, []
+
+        def run(argv, **kwargs):
+            if 'add' in argv:
+                seen.append((kwargs['timeout'], 'checkout.workers=8' in argv, self.out.getvalue()))
+                raise subprocess.TimeoutExpired(argv, kwargs['timeout'])
+            return real(argv, **kwargs)
+        with patch.object(pr_bot_deploy.bounded_run, 'run', run), self.assertRaises(subprocess.TimeoutExpired):
+            self.deploy()
+        ((limit, workers, said),) = seen
+        self.assertEqual((limit, workers), (pr_bot_deploy.CHECKOUT_TIMEOUT, True))
+        self.assertIn(f'auto-deploy: checking out {self.sha[:10]}', said)
+        self.assertFalse(self.pin.exists())
 
     def test_an_error_while_deleting_does_not_undo_the_update(self):
         real = subprocess.Popen

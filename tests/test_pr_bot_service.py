@@ -345,7 +345,7 @@ class ServiceTests(unittest.TestCase):
 
         with patch.object(subprocess, 'run', side_effect=run):
             service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'})
-        self.assertEqual(seen_timeouts, [7500])
+        self.assertEqual(seen_timeouts, [7200 + service.pr_bot_deploy.CHECKOUT_TIMEOUT + 300])
         self.assertEqual(config.pin.read_text().strip(), newer)
 
 

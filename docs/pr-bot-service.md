@@ -172,6 +172,9 @@ the bot, and is tried again at a later restart. On a connection too slow for tha
 is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
 `[extra_env]` to turn this off.
 
+Before a replay the bot writes the whole candidate to a temporary folder and says so
+(`auto-deploy: checking out ...`). That step may take 600 seconds.
+
 One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
 and to the replays the running bot makes. The heads with a saved bot error run first.

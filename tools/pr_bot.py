@@ -910,7 +910,7 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
     """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
 
     `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only `class`/`struct` keyword
-    changes and plain return type corrections (`_is_allowed_symbol_change`) are permitted, and each
+    changes, plain return type corrections and added trailing parameters (`_is_allowed_symbol_change`) are permitted, and each
     re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
     or new symbol).
     """
@@ -1927,6 +1927,191 @@ def function_text(blobs, name, own=False):
     return '\n'.join(found) if found else None
 
 
+MEMBER_SYMBOL = re.compile(r'\?(\w+)@(?:\?\$)?(\w+)@')
+FREE_SYMBOL = re.compile(r'\?\w+@(?:\w+@)*@[YZ]')
+DIRECTIVE = re.compile(r'^[ \t]*#(?:.*\\\r?\n)*.*$', re.M)
+INCLUDE = re.compile(r'# ?include\b')
+LITERAL = re.compile(r'(?<![0-9A-Za-z_])(?:u8|[uUL])?(?:(R)"|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')')
+# What may stand between a member's parameter list and its body; a bracket after one of these belongs to it.
+MEMBER_TAIL = re.compile(r'\s*(?:(?:const|volatile|noexcept|override|final|throw)\b|&&?|->[\w\s:*&<>,]*)\s*')
+
+
+@functools.lru_cache(maxsize=512)
+def scan_text(blob, fname):
+    """(code, mask, directives) of a source file without its comments.
+
+    In `mask` literals and preprocessor lines are blanked. It has the length of `code`, so a place found in one is the
+    same place in the other. `directives` lists each preprocessor line as (place, text). ValueError for a raw string.
+    """
+    from digest_v2 import strip_comments
+    code = strip_comments(blob, fname, False)
+
+    def blank(m):
+        if m[1]:
+            raise ValueError('raw string literal')
+        return '_' * len(m[0])
+    mask = LITERAL.sub(blank, DIRECTIVE.sub(lambda m: ' ' * len(m[0]), code))
+    return code, mask, tuple((m.start(), ' '.join(m[0].split())) for m in DIRECTIVE.finditer(code))
+
+
+def closing(mask, at):
+    """Index of the bracket that closes the one at `at`; ValueError when none does."""
+    opened, closed = mask[at], {'(': ')', '{': '}'}[mask[at]]
+    depth = 0
+    for i in range(at, len(mask)):
+        depth += (mask[i] == opened) - (mask[i] == closed)
+        if not depth:
+            return i
+    raise ValueError('unbalanced brackets')
+
+
+def statement_start(mask, at, low=0):
+    """Where the statement or definition that holds `at` begins, past blanks and preprocessor lines."""
+    start = max(low, max(mask.rfind(c, 0, at) for c in ';{}') + 1)
+    return start + len(mask[start:at]) - len(mask[start:at].lstrip())
+
+
+def bare(text):
+    """`text` without bracketed parts, attributes, template arguments and a leading access label."""
+    for pattern in (r'\([^()]*\)', r'\[\[[^\[\]]*\]\]', r'<[^<>]*>'):
+        count = 1
+        while count:
+            text, count = re.subn(pattern, ' ', text)
+    return re.sub(r'^\s*(?:(?:public|protected|private)\s*:(?!:)\s*)+', '', text)
+
+
+def member_definition(code, mask, m, low=0):
+    """The definition whose parameter list the match `m` opens, or None for a declaration or a call.
+
+    ValueError when it cannot be told which of these it is.
+    """
+    start = statement_start(mask, m.start(), low)
+    i = closing(mask, m.end() - 1) + 1
+    while tail := MEMBER_TAIL.match(mask, i):
+        i = tail.end()
+        if mask[i:i + 1] == '(':
+            i = closing(mask, i) + 1
+    stop = re.compile(r'[{;]').search(mask, i)
+    before = mask[start:m.start()]
+    if not stop or stop[0] == ';' or before.count('(') > before.count(')'):
+        return None
+    if mask[i:stop.start()].strip():
+        raise ValueError('neither a definition nor a call')
+    text = ' '.join(code[start:closing(mask, stop.start()) + 1].split())
+    return re.sub(r'^(?:(?:public|protected|private) ?: ?)+', '', text)  # the label above it is not its own
+
+
+def class_bodies(mask, cls):
+    """(start, brace) of every definition of a class named `cls`; ValueError for one that cannot be read."""
+    out, seen = [], set()
+    for m in re.finditer(rf'\b{cls}\b', mask):
+        stop = re.compile(r'[{;]').search(mask, m.end())
+        if not stop or stop[0] == ';' or stop.start() in seen:
+            continue
+        seen.add(stop.start())
+        start = statement_start(mask, m.start())
+        head = bare(mask[start:stop.start()])
+        if not re.search(r'\b(?:class|struct|union)\b', head):
+            continue
+        named = re.split(r'(?<!:):(?!:)', head)[0]
+        if not re.search(r'[<>]', head) and not re.search(rf'\b{cls}\b', named):
+            continue  # only a base class
+        if not re.fullmatch(rf'\s*(?:template\s+)*(?:class|struct|union)\s+(?:\w+\s+)*?{cls}\s*(?:final\s*)?'
+                            r'(?::(?!:)[^<>]*)?', head):
+            raise ValueError('class head not understood')
+        out.append((start, stop.start()))
+    return out
+
+
+def member_text(blobs, symbol):
+    """The definitions of the member function that a decorated symbol names, or None.
+
+    `function_text` needs `Class::Name(` in the source, which a member of a class template defined in the class
+    does not have. This reads the class and function name from the symbol and takes every definition with that name
+    from every class of that name (the template and its specialisations, each with its head), and those outside
+    a class. The files' preprocessor lines other than includes are part of the text, and each definition carries how
+    many of them stand above it, so a changed macro or a move into another `#if` branch shows.
+    Constructors, destructors, operators and free functions are left out (None), and so is everything when a class
+    head or a definition of that name cannot be read with certainty: a missed specialisation would hide a change.
+    """
+    found = MEMBER_SYMBOL.match(symbol or '')
+    if not found or FREE_SYMBOL.match(symbol):
+        return None
+    name, cls = found.groups()
+    member = re.compile(rf'(?<![\w~:.])(?<!->){name}\s*\(')
+    outside = re.compile(rf'::\s*(?:template\s+)?{name}\s*\(')
+    makes_code = re.compile(rf'# ?define\b.*(?:\b(?:class|struct|union|template|{cls}|{name})\b|::)')
+    texts, out, classes = [], [], 0
+    try:
+        for fname, blob in blobs:
+            code, mask, directives = scan_text(blob, fname)
+            kept = [(at, text) for at, text in directives
+                    if not INCLUDE.match(text) and not re.fullmatch(r'# ?pragma once', text)]
+            if any(makes_code.match(text) for _, text in kept):
+                return None
+            texts += [f'{fname} {text}' for _, text in kept]
+
+            def above(at):
+                return f'{fname} {sum(place < at for place, _ in kept)} '
+            for start, brace in class_bodies(mask, cls):
+                classes += 1
+                for m in member.finditer(mask, brace + 1, closing(mask, brace)):
+                    if mask.count('{', brace + 1, m.start()) != mask.count('}', brace + 1, m.start()):
+                        continue  # a call in a body, or a nested class
+                    if text := member_definition(code, mask, m, brace + 1):
+                        out.append(above(m.start()) + ' '.join(code[start:brace].split()) + ' | ' + text)
+            for m in outside.finditer(mask):
+                before = mask[statement_start(mask, m.start()):m.start()]
+                if not re.search(rf'\b{cls}\b', before):
+                    continue
+                owner = bare(before)
+                if re.search(rf'\b{cls}\s*$', owner):
+                    if text := member_definition(code, mask, m):
+                        out.append(above(m.start()) + text)
+                elif re.search(r'[<>]', owner) and member_definition(code, mask, m):
+                    return None
+    except ValueError:
+        return None
+    return '\n'.join(texts + out) if out and classes else None
+
+
+def same_member(then, now, symbol):
+    """Whether the member function `symbol` names has the same definitions in both versions of a unit's files.
+
+    `then` holds only the files the new version still includes, so a dropped include counts as a change: it may
+    have brought a specialisation. It must not hold a file the old version did not reach (`reached`), or an
+    added include of a specialisation would not show.
+    """
+    before = member_text(then, symbol)
+    if before is None or before != member_text(now, symbol):
+        return False
+    old, new = ({(n, text) for n, blob in blobs for _, text in scan_text(blob, n)[2] if INCLUDE.match(text)}
+                for blobs in (then, now))
+    return old <= new
+
+
+def reached(blobs, unit):
+    """Those of `blobs` ((name, bytes) pairs) that `unit` includes among them, or [] when an include has no file."""
+    from check_source_digest import fresh_closure
+    with tempfile.TemporaryDirectory(prefix='pr-bot-then-') as folder:
+        for name, blob in blobs:
+            path = Path(folder, name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(blob)
+        try:
+            names = set(fresh_closure(Path(folder).resolve(), unit))
+        except ValueError:
+            return []
+    return [(name, blob) for name, blob in blobs if name in names]
+
+
+def unit_symbol(blobs, unit, rva):
+    """The decorated symbol on the unit's `// CI hash:` line for `rva`, or None."""
+    return next((m[2] for n, blob in blobs if n == unit
+                 for m in CI_HASH_LINE.finditer(blob.decode('utf-8', 'replace').replace('\r\n', '\n'))
+                 if int(m[1], 16) == rva), None)
+
+
 def credit_unchanged(then, now, unit, rva, name):
     """Whether a function kept its own code, judged only for who gets the credit, never for what skips a review.
 
@@ -2557,8 +2742,8 @@ def outcome_body(sha, decision, leak_codes=()):
             else:
                 lines.append(f'- 0x{rva:x}: symbol re-record not named in the PR description '
                              f'({item["old_symbol"]} -> {item["new_symbol"]})')
-        lines.append('For accepted symbols only a `class`/`struct` keyword change or a plain return type '
-                     'correction (such as `void` to `bool`) is allowed, '
+        lines.append('For accepted symbols only a `class`/`struct` keyword change, a plain return type '
+                     'correction (such as `void` to `bool`) or added trailing parameters are allowed, '
                      'and each re-recorded function must be explicitly named in the PR description. '
                      'If you only need to add names to the description, edit the PR description and push '
                      'a new commit (or ask a maintainer to re-run); otherwise revert the symbol change.')
@@ -5865,6 +6050,8 @@ class Bot:
         comment-free definition is identical, and which an admitted review already accepted, is not
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
+        A function its recorded name does not find is looked up by the symbol on its `// CI hash:` line, as a
+        member of a class template is.
 
         With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
         finds unchanged. That list only decides who gets the credit, never what may skip a review.
@@ -5892,12 +6079,20 @@ class Bot:
                 old = self.run(['git', 'show', f'{base}:{n}'], check=False)
                 if old.returncode == 0:
                     then.append((n, old.stdout))
+            before_pr = None
             for rva in wanted:
                 if credit_beyond is not None:
                     if credit_unchanged(then, now, unit, rva, names[rva]):
                         out.add(rva)
                     continue
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
+                if before is None and after is None:
+                    symbol = unit_symbol(now, unit, rva)
+                    if symbol and symbol == unit_symbol(then, unit, rva):
+                        if before_pr is None:
+                            before_pr = reached(then, unit)
+                        if same_member(before_pr, now, symbol):
+                            out.add(rva)
                 if before is not None and before == after:
                     out.add(rva)
         return out
@@ -6338,6 +6533,9 @@ class Bot:
                     if report.get('result') != 'pass':
                         # The helper's own reason replaces the external boundary's, which says nothing about it.
                         why[rva] = host_category(report.get('reason') or 'differs')
+                        # The folder goes and the status names only the category, so the log keeps the reason.
+                        print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
+                              f'{report.get("reason") or "no report"}', flush=True)
                         shutil.rmtree(retry, ignore_errors=True)
                         continue
                     # The isolated task owns this function's evidence for review and record building.

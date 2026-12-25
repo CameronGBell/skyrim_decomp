@@ -256,6 +256,27 @@ class DependentChecks(unittest.TestCase):
         ]:
             self.assertFalse(dependents._is_return_type_only_variant(old, new), f'{old} -> {new}')
 
+    def test_added_parameters_variant_detection(self):
+        # Issue #4699: a constructor whose accepted declaration lacks two trailing, unread parameters.
+        four = '??0?$StoryEventArguments@VEmpty@?A0xd7d22f7b@SkyrimScript@@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD222@Z'
+        six = four.replace('222@Z', '22222@Z')
+        for old, new in [(four, six), ('?f@@YAXXZ', '?f@@YAXH@Z'), ('?f@@YAXH@Z', '?f@@YAXHPEBD_N@Z')]:
+            self.assertTrue(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+            self.assertTrue(dependents._is_allowed_symbol_change(old, new), f'{old} -> {new}')
+        for old, new in [
+                (six, four),
+                (four, four),
+                (four, six.replace('PEBD', 'PEAD')),  # an existing parameter changed
+                ('?f@@YAXH@Z', '?f@@YAXMH@Z'),
+                ('?f@@YAXH@Z', '?g@@YAXHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAHHH@Z'),
+                ('?f@@YAXH@Z', '?f@@YAXHUS@@@Z'),  # class by value
+                ('?f@@YAXUS@@@Z', '?f@@YAXUS@@0@Z'),  # the same by back-reference
+                ('?f@@YAXH@Z', '?f@@YAXHZZ'),  # variadic
+                ('?f@@YAXP6AXUS@@@Z@Z', '?f@@YAXP6AXUS@@@Z0@Z'),  # class by value, numbered inside a function pointer
+        ]:
+            self.assertFalse(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
+
     def test_moved_symbol_match_edge_cases(self):
         from types import SimpleNamespace
         from pecoff import Reject
@@ -297,8 +318,19 @@ class DependentChecks(unittest.TestCase):
             SimpleNamespace(name=new, section=1, storage=2),
             SimpleNamespace(name=new, section=1, storage=2),
         ])
-        with patch('pecoff.CoffObject', return_value=ambig):
+        with patch('pecoff.CoffObject', return_value=ambig), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
             self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
+        # A symbol another accepted function of the unit records is not a candidate.
+        with patch('pecoff.CoffObject', return_value=obj), \
+                patch.object(hashes, 'candidate', return_value='hash-match'):
+            self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes, {new}))
+        # A corrected return type beside a longer overload: the one that hash-matches is taken.
+        pair = make_obj([SimpleNamespace(name=name, section=1, storage=2) for name in ('?f@@YAXHH@Z', '?f@@YA_NH@Z')])
+        with patch('pecoff.CoffObject', return_value=pair), \
+                patch.object(hashes, 'candidate', side_effect=lambda _blob, name, _target:
+                             'hash-match' if name == '?f@@YA_NH@Z' else 'mismatch'):
+            self.assertEqual(dependents._moved_symbol_match(b'obj', '?f@@YAXH@Z', {}, hashes), '?f@@YA_NH@Z')
         # Out-of-range section raising Reject inside section() is caught cleanly.
         bad_sec_obj = SimpleNamespace(
             symbols={0: SimpleNamespace(name=new, section=1, storage=2)},
@@ -328,6 +360,7 @@ class DependentChecks(unittest.TestCase):
                 patch.object(dependents, '_moved_symbol_match', return_value=new) as kw:
             rows = dependents.compare_units(self.ctx, self.repo, self.repo, units, manifest)
         kw.assert_called_once()
+        self.assertEqual(kw.call_args.args[4], {old})  # the unit's recorded symbols are passed on
         self.assertEqual(rows[0]['result'], 'hash-match')
         self.assertTrue(rows[0]['re_recorded'])
         self.assertEqual(rows[0]['old_symbol'], old)

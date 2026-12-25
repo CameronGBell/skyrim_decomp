@@ -204,7 +204,7 @@ def screen_tree(root, compiled, *, headers=STANDARD_HEADERS, changed=None):
     """Screen the whole compiler input closure, not just files changed by the PR.
 
     `changed` names the files the change touches; without it every file counts as changed."""
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     closure = include_closure(root, compiled)
     problems = []
     for name in closure:

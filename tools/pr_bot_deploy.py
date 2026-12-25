@@ -14,6 +14,8 @@ import bounded_run
 
 
 DRY_RUN_TIMEOUT = 300  # seconds; override with SR_BOT_DRY_RUN_TIMEOUT
+CHECKOUT_TIMEOUT = 600  # seconds to write the candidate's files; 177,000 took over 120 on Windows without workers
+CHECKOUT_WORKERS = 8  # git writes files one by one unless told otherwise
 PIPE_DRAIN = 10  # seconds to read what is left after the replay exits; a surviving grandchild can hold a pipe open
 NOTHING_RAN_EXIT = 75  # the dry run's exit status when every sampled PR was skipped for a temporary reason
 REPLAY_RETRY_AFTER = 600  # seconds before a skipped revision is replayed again
@@ -104,9 +106,9 @@ def drop_worktree(source, code):
 
 def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None,
            dry_run_timeout=DRY_RUN_TIMEOUT):
-    def git(*args, check=True, quiet=False):
+    def git(*args, check=True, quiet=False, timeout=120):
         return bounded_run.run(['git', '-C', str(source), *map(str, args)], check=check,
-                               capture_output=quiet, text=True, timeout=120)
+                               capture_output=quiet, text=True, timeout=timeout)
 
     if git('fetch', '-q', 'origin', revision, check=False, quiet=True).returncode:
         git('fetch', '-q', 'origin', check=False, quiet=True)
@@ -122,7 +124,10 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         with tempfile.TemporaryDirectory(prefix='pr-bot-deploy-', ignore_cleanup_errors=True) as tmp:
             scratch = Path(tmp).resolve()  # git keeps the resolved path
             code = scratch / 'code'
-            git('worktree', 'add', '-q', '--detach', code, sha)
+            # Said first: this step prints nothing itself, and a silent start looks like a bot that does nothing.
+            print(f'auto-deploy: checking out {sha[:10]} to test it; this can take a few minutes', flush=True)
+            git('-c', f'checkout.workers={CHECKOUT_WORKERS}', 'worktree', 'add', '-q', '--detach', code, sha,
+                timeout=CHECKOUT_TIMEOUT)
             argv = [str(python), '-u', str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
                     '--work', str(scratch / 'work'), '--sample-limit', str(sample_limit)]
             seed = root / '.local/pr-bot/state'

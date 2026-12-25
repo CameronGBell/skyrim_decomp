@@ -87,10 +87,13 @@ until the bot merges, and is not a contributor check. Keep the edit additive: a 
 existing member or alters a matched function's code fails the compare and blocks the PR. The header
 ships in the same PR as the units that use it.
 
-The recorded symbol of a matched function may change in two ways only, and the PR description has to
-name each such function (RVA or name): the `class`/`struct` keyword of a type, and a wrong return type
-corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`. The
-function must still byte-match. A name, parameter, pointer or class return change stays blocked.
+The recorded symbol of a matched function may change in three ways only, and the PR description has to
+name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type
+corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`; and
+missing trailing parameters added after the existing ones (plain types, pointers or references), which
+do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
+function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
+stay blocked.
 If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
 function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
 restores accepted definitions in such a file to main's copy.

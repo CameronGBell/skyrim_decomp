@@ -17,7 +17,7 @@ import lint_reconstruction
 import prereview
 import progress_io
 import unit_paths
-from source_digest import include_closure, _repo_file
+from check_source_digest import fresh_closure as include_closure, source_digest_cache, _repo_file
 from digest_v2 import tu_digest
 from local_paths import local_path, no_sibling_names
 
@@ -131,6 +131,7 @@ def leakgrep_diagnostics(blob, name):
     return out
 
 
+@source_digest_cache()  # one tree for all files: each source folder is listed once
 def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEADERS, guard=None,
                     companions=(), base_text=None):
     """Screen exactly the changed files and their complete compiler input closures.
