@@ -10,7 +10,7 @@
 #include "CombatInventoryItemMagic.h"
 #include <cstdint>
 // GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function82f150, form, StaffForm82f150, unk20, value: GUESS(low); names invented, offsets read from the listing.
+// Function82f150, form, StaffForm82f150, unk20, value: GUESS(low) STANDIN; names invented, offsets read from the listing.
 class CombatInventoryItemStaff : public CombatInventoryItemMagic
 {
 public:
