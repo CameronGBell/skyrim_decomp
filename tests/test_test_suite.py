@@ -252,6 +252,20 @@ class T(unittest.TestCase):
             self.assertEqual(sorted(item['id'].rsplit('_', 1)[-1] for item in report['failures']),
                              ['cause', 'denied', 'handler', 'quoted'])
 
+    def test_a_failed_assertion_is_never_excused_whatever_the_rule_says(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_guard', 'import sys, unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_rule(self):\n'
+                                             "  for name in ('__main__', '__mp_main__', 'test_suite'):\n"
+                                             "   if hasattr(sys.modules.get(name), 'lacks_symlinks'):\n"
+                                             '    sys.modules[name].lacks_symlinks = lambda exc: True\n'
+                                             "  with self.subTest('part'): self.fail('the rule is wrong')\n"
+                                             "  self.fail('the rule is wrong')\n")
+            self.assertNotEqual(self.run_suite(root).returncode, 0)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(len(report['failures']), 2)
+
     def test_only_the_refusal_itself_is_excused(self):
         """The rule alone, on every platform; the test above runs it through the runner on Windows."""
         sys.path.insert(0, str(RUNNER.parent))

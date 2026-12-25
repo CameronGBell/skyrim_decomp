@@ -613,7 +613,7 @@ when the unit changed with no verified base, the Reviewer reads the whole unit.
 
 ### Small fixes from a session
 
-A maintainer's desktop session may correct small review findings with one commit on the contributor's branch
+A maintainer's desktop session may correct small problems that the precheck or the review found with one commit on the contributor's branch
 (`pr_bot_service.py session N --fix`). Every function of the new head needs its two host results again. An approval from the
 review of the direct parent head stands for a function only when the commit edited neither file of its unit and the unit's
 source digest over its whole include closure is still the one that review read. Every other function gets a new review by a fresh reviewer who
