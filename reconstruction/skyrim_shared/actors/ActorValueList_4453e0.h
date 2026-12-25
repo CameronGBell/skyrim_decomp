@@ -30,7 +30,7 @@ public:
     static float ClampValue(std::int32_t a_index, float a_value);  // compared: 0x4453e0
 
     std::uint64_t   unk00;     // 00
-    ActorValueInfo* infos[1];  // 08, one for each actor value
+    ActorValueInfo* infos[1];  // 08, the first of one for each actor value
 };
 
 extern ActorValueList* g_list219dec8;  // data at 0x219dec8

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "DoorLocation_12037e0.h"
 
-// The kind depends on whether the location can be reached.
+// Copies the location and makes the message. The kind depends on whether the location can be reached.
 DoorLocation::DoorLocation(const PathingLocation12037e0& a_location, const BSTSmartPointer<MovementDoorData>& a_data) :
     PathingLocation12037e0(a_location), message(new MovementMessageActivateDoor(a_data))
 {

@@ -13,7 +13,7 @@ inline float Clamp(float a_value, float a_lowest, float a_highest)
     return value > a_lowest ? value : a_lowest;
 }
 
-// The flag for 0 to 100 comes before the one for the small ranges.
+// Gives the nearest number in the range that the flags name. The flag for 0 to 100 comes before the one for the small ranges.
 float ActorValueList::ClampValue(std::int32_t a_index, float a_value)
 {
     const ActorValueInfo* info = g_list219dec8->infos[a_index];

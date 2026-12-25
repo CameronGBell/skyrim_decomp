@@ -89,7 +89,7 @@ public:
     }
 };
 
-// The queries of one frame, by key.
+// Queries by key.
 class QueryTable
 {
 public:

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CombatTarget, IsLost, kTargetKnown, kTargetLost, flags: GUESS(low); as in CombatGroup_821330.h
+// CombatTarget, Flags, IsLost, kTargetKnown, kTargetLost, flags: GUESS(low); as in CombatGroup_821330.h
 // SetLost, a_lost, g_time324430c, lostTime, unk00, unk98: GUESS(low)
 #pragma once
 

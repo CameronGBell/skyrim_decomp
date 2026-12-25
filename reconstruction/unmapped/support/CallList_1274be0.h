@@ -25,7 +25,7 @@ public:
 
     std::uint64_t unk00;          // 00
     void*         type;           // 08
-    std::uint8_t  storage[0x50];  // 10
+    std::uint8_t  storage[0x50];  // 10, a first byte of zero marks it as empty
 };
 static_assert(sizeof(Call1274be0) == 0x60, "Call1274be0 size");
 

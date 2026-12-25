@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// DoorLocation, PathingLocation12037e0, IsReachable, a_data, a_location, a_message, a_other, kind, kBlockedDoor, kDoor, message, newKind, ptr, unk00, unk2C: GUESS(low)
+// DoorLocation, DoorMessagePointer12037e0, PathingLocation12037e0, IsReachable, a_data, a_location, a_message, a_other, kind, kBlockedDoor, kDoor, message, newKind, ptr, unk00, unk2C: GUESS(low)
 // MovementMessageActivateDoor, MovementDoorData, BSTSmartPointer: from MovementMessageActivateDoor_1217470.h, labelled there
 // MemoryManager: from MemoryManager.h, labelled there
 #pragma once

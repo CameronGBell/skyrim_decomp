@@ -12,7 +12,7 @@ inline bool HasBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return (a_flags >> a_bit) & 1;
 }
 
-// A change also starts or stops the actor's part, if it has one. Without an actor nothing happens.
+// Stores the flag in unk139. A change also starts or stops the actor's part, if it has one. Without an actor nothing happens.
 void ActorProcess::UpdateState139(Actor6eaa30* a_actor, const Package6eaa30* a_package)
 {
     if (a_actor) {

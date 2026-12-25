@@ -43,7 +43,7 @@ class GroupList
 public:
     void Changed();  // callee at 0xa6eb30
 
-    // Removes the groups that have a name.
+    // Removes the groups that hold a certain name.
     void RemoveName(const char* a_name);  // compared: 0xa6cf60
 
     std::uint8_t unk000[0x118];  // 000

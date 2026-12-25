@@ -16,7 +16,7 @@ struct Version611ac0
     Version611ac0(const Version611ac0& a_other);  // callee at 0xce7ac0
     ~Version611ac0();                              // callee at 0xce7b10
 
-    // Compares the numbers only.
+    // Tells whether the first version is lower.
     static bool IsLess(const Version611ac0& a_left, const Version611ac0& a_right);  // callee at 0xce8230
 
     // Tells whether a version is lower than the one kept for a record. Without an entry for the record it is not.

@@ -8,8 +8,8 @@
 
 #include <cfloat>
 
-// Does nothing without a change. A target that is lost is no longer known, and the time is kept; otherwise the time is the
-// lowest float.
+// Does nothing without a change. Otherwise it changes the flag and the time: a lost target gets the current time and is no
+// longer known, any other target gets the lowest float.
 void CombatTarget::SetLost(bool a_lost)
 {
     if (IsLost() != a_lost) {
