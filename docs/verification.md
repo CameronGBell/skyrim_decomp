@@ -617,7 +617,8 @@ A maintainer's desktop session may correct small review findings with one commit
 (`pr_bot_service.py session N --fix`). Every function of the new head needs its two host results again. An approval from the
 review of the direct parent head stands for a function only when the commit edited neither file of its unit and the unit's
 source digest over its whole include closure is still the one that review read. Every other function gets a new review by a fresh reviewer who
-did not make the fix; no tool can check that, so the operator answers for it. The author's self-review of the parent head still counts for that one commit; any later push makes
+did not make the fix; no tool can check that, so the operator answers for it. The same digest rule carries the approvals of a session
+review over the bot's own merge of main into the branch. The author's self-review of the parent head still counts for that one commit; any later push makes
 it stale as usual.
 
 ### Temporary holds

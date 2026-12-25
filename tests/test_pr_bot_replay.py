@@ -961,6 +961,27 @@ class ChunkedReviewTests(Replay):
         self.assertEqual(merged['functions'][f'0x{target:x}']['verdict'], 'reject')
         self.assertEqual(len(merged['functions']), 150)
 
+    def test_opposite_answers_on_the_same_text_are_settled_by_one_more_review(self):
+        self.big_pr()
+        early, late = self.RVAS[0], self.RVAS[-1]
+        prompts = []
+
+        def text(prompt):
+            rvas = self.listed(prompt)
+            again = 'SAME TEXT, OPPOSITE ANSWERS' in prompt
+            prompts.append((again, rvas))
+            refused = [] if again else [late]
+            return json.dumps({'leak': 'no', 'functions': {f'0x{r:x}': {
+                'verdict': 'reject' if r in refused else 'approve',
+                'ground': 'plausibility' if r in refused else 'none', 'why': 'odd cast'} for r in rvas}})
+        self.w.reviewers.text = text
+        with mock.patch.object(pr_bot, 'twin_text', lambda text: 'same'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(len(prompts), 5)
+        self.assertEqual([rvas for again, rvas in prompts if again], [[early, late]])
+        self.assertEqual(set(self.w.state(self.bot, 7).get('decision')['verdicts'].values()), {'matched'})
+
     def test_merge_takes_the_worst_leak_reading_and_an_unreadable_chunk_rejects_its_functions(self):
         good = json.dumps({'leak': 'no', 'functions': {'0x10': {'verdict': 'approve'}}})
         junk = 'no json here'
@@ -1596,13 +1617,34 @@ class OldBaseTests(Replay):
         return pr_bot.decision_waits_on_author(decision)
 
     def test_the_bot_merges_main_itself_and_pays_for_no_review(self):
-        with self.assertRaisesRegex(pr_bot.HeadMoved, 'compiled an older main'):
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
             self.run_pr()
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
         self.assertEqual(self.w.reviewers.calls, [])
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
+
+    def ci_leaves_no_result(self):
+        """CI refuses the head before it compiles, and again when the bot asks for a fresh run."""
+        self.w.ci.runs.clear()
+        self.w.ci.add(self.old, None)
+        self.w.ci.policy[self.old] = lambda: self.w.ci.add(self.old, None, started=FUTURE)
+
+    def test_a_ci_run_without_a_result_on_an_older_main_is_cured_by_merging_main(self):
+        self.ci_leaves_no_result()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+        self.assertEqual(len(self.w.state(self.bot, 7, self.branch()).get('old_base_merges')), 1)
+
+    def test_a_ci_run_without_a_result_after_such_a_merge_is_a_stop(self):
+        self.ci_leaves_no_result()
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time()])
+        with self.assertRaisesRegex(pr_bot.Stop, 'left no result'):
+            self.run_pr()
+        self.assertEqual(self.branch(), self.old)
 
     def test_a_branch_the_bot_may_not_push_to_waits_on_its_author_and_is_not_checked_again(self):
         self.w.github.prs[7]['can_modify'] = False
@@ -1711,9 +1753,9 @@ class SmallFixTests(Replay):
         path = folder / name
         path.write_text(path.read_text().replace('Original fixture code', 'Fixed fixture code'))
 
-    def push(self):
+    def push(self, step=None):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            sha = self.bot.push_small_fix(self.pr())
+            sha = (step or self.bot.push_small_fix)(self.pr())
         git(self.w.src, 'fetch', '-q', 'origin', 'pr7')
         git(self.w.src, 'push', '-q', '-f', 'origin', f'{sha}:refs/pull/7/head')
         self.w.github.prs[7]['head'] = sha
@@ -1738,6 +1780,56 @@ class SmallFixTests(Replay):
         self.assertIn('\n\nSmall fix by maintainer: 0x2000\n\nCo-authored-by: alice', body)
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
+
+    def test_a_merge_of_main_by_the_bot_keeps_the_approvals_of_unchanged_units(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        first = self.push(self.bot.merge_main_into_branch)
+        self.w.move_main({'docs/other.md': 'Moved on again.\n'})
+        second = self.push(self.bot.merge_main_into_branch)  # merged again before anything was reviewed
+        self.assertEqual(len({self.old, first, second}), 3)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_a_merge_of_main_that_changes_what_a_unit_compiles_brings_it_back_to_the_reviewer(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        sha = self.push(self.bot.merge_main_into_branch)
+        state, units = self.w.state(self.bot, 7, sha), {unit_path(0x1000): [0x1000]}
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value='changed'):
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {})
+        read = state.get('carried_review')['units'][unit_path(0x1000)]
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value=read):
+            self.assertEqual(list(self.bot.kept_approvals(state, [0x1000], units)), [0x1000])
+            # A unit the first review never read has no digest to compare with.
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], {unit_path(0x3000): [0x1000]}), {})
+            given = state.get('carried_review')
+            leaked = json.dumps(dict(json.loads(given['review']), leak='yes', leak_evidence=['host-path']))
+            for change in (dict(functions=[0x2000]),  # approved in passing, never under review
+                           dict(review=leaked), dict(reviewer='another model')):
+                state.set('carried_review', dict(given, **change))
+                self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {}, change)
+
+    def test_a_merge_of_main_passes_on_who_reviewed_and_what(self):
+        self.offered()
+        self.w.state(self.bot, 7).set('reviewer', 'the first model')
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        given = self.w.state(self.bot, 7, self.push(self.bot.merge_main_into_branch)).get('carried_review')
+        self.assertEqual((given['reviewer'], given['functions']), ('the first model', [0x1000, 0x2000]))
+
+    def test_a_merge_of_main_over_an_unreviewed_small_fix_passes_its_approvals_on(self):
+        self.fix(self.offered())
+        self.push()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        self.push(self.bot.merge_main_into_branch)
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
 
     def test_land_leaves_the_rejected_function_out_without_another_review(self):
         self.offered()
@@ -1797,6 +1889,36 @@ class SmallFixTests(Replay):
         self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7'), self.old)
         self.assertEqual(self.bot.small_fixes(7), [])
         self.assertIn('Fixed fixture code', (folder / unit_path(0x2000)).read_text())
+
+    def test_a_fix_that_breaks_a_header_rule_is_not_pushed(self):
+        folder = self.offered()
+        self.fix(folder)
+        with mock.patch.object(self.bot, 'header_problems', return_value=['U2000.h: bad header']), \
+                self.assertRaisesRegex(pr_bot.Stop, 'not pushed: U2000.h: bad header'):
+            self.bot.push_small_fix(self.pr())
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7'), self.old)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.push()
+
+    def test_our_fix_that_broke_a_header_rule_is_corrected_once(self):
+        self.fix(self.offered())
+        sha = self.push()  # pushed before the fix step checked the header rules
+        broken = mock.patch.object(self.bot, 'header_problems',
+                                   side_effect=lambda base, head: ['bad header'] if head == sha else [])
+        with broken:
+            with self.assertRaisesRegex(pr_bot.Stop, 'broke a header rule: bad header'):
+                self.bot.push_small_fix(self.pr())
+            path = self.bot.work / 'fix' / f'pr7-{sha[:12]}' / unit_path(0x2000)
+            path.write_text(path.read_text().replace('Fixed fixture code', 'Corrected fixture code'))
+            corrected = self.push()
+        self.assertTrue(self.bot.is_small_fix(7, sha, corrected))
+        with mock.patch.object(self.bot, 'header_problems', return_value=['bad header']), \
+                self.assertRaisesRegex(pr_bot.Stop, 'no small fix was offered'):
+            self.bot.push_small_fix(self.pr())  # a correction is not corrected again
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
 
     def test_a_push_that_timed_out_and_never_arrived_does_not_spend_the_fix(self):
         self.fix(self.offered())

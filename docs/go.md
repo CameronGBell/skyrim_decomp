@@ -99,7 +99,8 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
    generator with the shape it emits. You run it in step 7, on the claimed members only.
 2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
-   instructions as a matched one (planning only; `stamp` comes in step 7). One batch of 105 strict
+   instructions as a matched one (planning only; `stamp` comes in step 7). It leaves out what other
+   people hold in live claims and open pull requests. One batch of 105 strict
    twins that passed `compare` merged in December 2026 with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).

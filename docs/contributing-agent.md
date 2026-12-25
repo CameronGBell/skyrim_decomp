@@ -85,7 +85,17 @@ you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks th
 `tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
 until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
 existing member or alters a matched function's code fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it. A unit header whose class is defined in that shared
+ships in the same PR as the units that use it.
+
+The recorded symbol of a matched function may change in two ways only, and the PR description has to
+name each such function (RVA or name): the `class`/`struct` keyword of a type, and a wrong return type
+corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`. The
+function must still byte-match. A name, parameter, pointer or class return change stays blocked.
+If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
+function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
+restores accepted definitions in such a file to main's copy.
+
+A unit header whose class is defined in that shared
 header names it by including the header; it does not repeat the class, even in a comment.
 
 ## Skills
@@ -169,9 +179,8 @@ recipe file and manifest entry.
 Visual Studio 2015 Update 1 (`cl` 19.00.23506) is admitted for units of the libraries recorded in `PROVENANCE.md`, and
 for no other code (`docs/authorizations.md`; that the target's Update 1 objects are library code is an inference).
 Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothing tries them automatically. The steps
-below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file, except that the
-PR check and the CI confirm workflow do not install this compiler yet: until they do, a PR holding such a unit fails its
-hash job and cannot merge, so draft it and keep it out of your PRs.
+below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
+and the CI confirm workflow install it when a unit's recipe names it.
 
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)

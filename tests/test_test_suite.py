@@ -73,9 +73,20 @@ class T(unittest.TestCase):
             empty = self.run_suite(root, '--only', '')
             self.assertEqual(empty.returncode, 2)
             self.assertIn('--only prefix must not be empty', empty.stderr)
-            sharded = self.run_suite(root, '--only', 'test_a', '--shard-count', '2')
-            self.assertEqual(sharded.returncode, 2)
-            self.assertIn('--only cannot be combined with sharding', sharded.stderr)
+
+    def test_shards_split_what_only_selects_and_run_each_module_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('test_a_one', 'test_a_two', 'test_a_three', 'test_b'):
+                self.fixture(root, name, 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n')
+            listed = [json.loads(self.run_suite(root, '--list', '--only', 'test_a', '--shard-index', str(i),
+                                                '--shard-count', '2').stdout) for i in range(2)]
+            self.assertTrue(all(listed))
+            self.assertEqual(sorted(name for shard in listed for name in shard),
+                             ['test_a_one', 'test_a_three', 'test_a_two'])
+            ran = self.run_suite(root, '--only', 'test_a', '--shard-index', '1', '--shard-count', '2')
+            self.assertEqual(ran.returncode, 0, ran.stdout)
+            self.assertTrue((root / '.local/test-suite-results-only-1-of-2.json').is_file())
 
     def test_only_matches_class_sharded_modules_by_module_prefix(self):
         with tempfile.TemporaryDirectory() as tmp:

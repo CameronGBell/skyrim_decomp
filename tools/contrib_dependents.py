@@ -172,6 +172,7 @@ class _MsvcNameScanner:
         self.n = len(s)
         self.pos = 0
         self.tags = set()
+        self.returns = None  # (start, end) of the return type
 
     def _peek(self):
         return self.s[self.pos] if self.pos < self.n else ''
@@ -343,8 +344,11 @@ class _MsvcNameScanner:
         if not self._parse_func_props():
             return None
         # Constructors/destructors omit the return type and start params after '@'.
-        if not self._eat('@') and not self._parse_type():
-            return None
+        if not self._eat('@'):
+            start = self.pos
+            if not self._parse_type():
+                return None
+            self.returns = (start, self.pos)
         if not self._parse_params():
             return None
         return self.tags if self.pos == self.n else None
@@ -368,8 +372,35 @@ def _is_keyword_only_variant(old_symbol, new_symbol):
     return all(i in tags for i in diffs)
 
 
-def _keyword_only_match(blob, symbol, target, hashes):
-    """The unique code-section symbol differing only by `class`/`struct` mangling that still hash-matches, else None."""
+_PLAIN_TYPES = _MsvcNameScanner._SIMPLE_PRIMS | {'_J', '_K', '_N', '_W'}  # void, bool, integers, floats
+
+
+def _is_return_type_only_variant(old_symbol, new_symbol):
+    """True when two MSVC decorated names differ only in the return type, plain on both sides (#4487).
+
+    Pointers, references and class types are not plain: they stay a blocked symbol change.
+    A conversion operator (`??B`) is excluded: its return type is its name.
+    """
+    if old_symbol.startswith('??B') or new_symbol.startswith('??B'):
+        return False
+    parts = []
+    for symbol in (old_symbol, new_symbol):
+        scanner = _MsvcNameScanner(symbol)
+        if scanner.parse_function() is None or scanner.returns is None:
+            return False
+        start, end = scanner.returns
+        parts.append((symbol[:start], symbol[start:end], symbol[end:]))
+    (head, old, tail), (new_head, new, new_tail) = parts
+    return head == new_head and tail == new_tail and old != new and {old, new} <= _PLAIN_TYPES
+
+
+def _is_allowed_symbol_change(old_symbol, new_symbol):
+    """A recorded symbol of an accepted function may move this way, if the bytes still match."""
+    return _is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+
+
+def _moved_symbol_match(blob, symbol, target, hashes):
+    """The unique code-section symbol that is an allowed change of `symbol` and still hash-matches, else None."""
     from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
     try:
         obj = CoffObject(blob)
@@ -379,7 +410,7 @@ def _keyword_only_match(blob, symbol, target, hashes):
                 continue
             if not (obj.section(sym.section).flags & SCN_CNT_CODE):
                 continue
-            if _is_keyword_only_variant(symbol, sym.name):
+            if _is_allowed_symbol_change(symbol, sym.name):
                 matches.append(sym.name)
     except (ValueError, Reject):
         return None
@@ -453,12 +484,12 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject) as exc:
-                        alt = (_keyword_only_match(blob, symbol, target, hashes)
+                        alt = (_moved_symbol_match(blob, symbol, target, hashes)
                                if isinstance(exc, Reject) and exc.reason == 'function-symbol-missing'
                                else None)
                         if alt is not None:
                             row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
-                                       reason='symbol keyword changed (mangling only); bytes match')
+                                       reason='symbol changed (class/struct keyword or return type); bytes match')
                         else:
                             row['reason'] = 'accepted symbol or object layout changed'
                     else:

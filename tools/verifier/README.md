@@ -47,8 +47,7 @@ recipes `msvc-19.00.23918-o2*`; Update 1, `19.00.23506`, for units of recorded l
 `msvc-19.00.23506-o2-gs*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
 (`--toolchain ID=DIR`, repeated; exit 44 `toolchain-missing` when the host has none, never a verdict), `unit_build`
 checks the binaries against that pin file, `attempt` and `compare_batch` send the unit to a host that has it, and
-`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918 itself, and does not have
-19.00.23506 yet). `runners.py status` shows each extra toolchain.
+`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918 and 19.00.23506 itself). `runners.py status` shows each extra toolchain.
 
 A machine that only orchestrates sets a top-level `"local_max_heavy": N` in the same file (default: no
 cap, so contributors and CI are unaffected). Every heavy local job of every checkout sharing that
@@ -173,7 +172,7 @@ objects, validates records before publication, and refuses to overwrite records 
   Microsoft's Visual Studio 2015 Community licence terms, so it needs the flag. The same image link, table and
   pins serve the PR check and CI confirm workflows, which install it only when a unit's recipe names it.
   With `--toolset 19.00.23506` both install Update 1 instead, from `vs2015.1.com_enu.iso` (6.2 GB), its own table
-  (`vs2015-u1-packages.json`) and `pinned/19.00.23506.sha256`; the two workflows do not do that yet.
+  (`vs2015-u1-packages.json`) and `pinned/19.00.23506.sha256`; the two workflows do that the same way.
 - `build_pilot.sh <msvc-dir> <new-output-dir>`: compiles `synthetic/pilot.cpp` and
   `synthetic/pilot_variant.cpp` and links `pilot.dll` with a map file. Run it twice.
 - `pilot_compare.py determinism A B`: attributes every differing byte between two builds to a

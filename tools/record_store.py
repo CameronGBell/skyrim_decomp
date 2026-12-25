@@ -17,6 +17,7 @@ fixture tree in a test needs no pack at all. Every reader goes through `read_byt
 """
 import argparse
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 import json
 import lzma
 import os
@@ -36,6 +37,8 @@ CACHE_SHARDS = 64
 # entries land in unrelated shards: they get a cache that holds every one of the 256 (about 130 MB
 # of text) instead of unpacking one per entry.
 SYMBOL_CACHE_SHARDS = 256
+# Compression lets other threads run, so shards are packed and unpacked side by side. Each packer needs about 100 MB.
+WORKERS = min(8, os.cpu_count() or 1)
 _cache = OrderedDict()
 _symbol_cache = OrderedDict()
 
@@ -95,8 +98,12 @@ def encode(entries):
     return lzma.compress(text.encode(), format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC32, preset=6)
 
 
-def load_shard(path):
-    """Entries of one shard, cached while the file is unchanged."""
+def _unpack(pack):
+    return lzma.decompress(Path(pack).read_bytes())
+
+
+def load_shard(path, unpack=_unpack):
+    """Entries of one shard, cached while the file is unchanged. `unpack` gives the text of a shard not in the cache."""
     path = Path(path)
     try:
         st = path.stat()
@@ -108,7 +115,7 @@ def load_shard(path):
     if hit is not None and hit[0] == stamp:
         cache.move_to_end(path)
         return hit[1]
-    entries = json.loads(lzma.decompress(path.read_bytes()).decode())
+    entries = json.loads(unpack(path).decode())
     cache[path] = (stamp, entries)
     while len(cache) > limit:
         cache.popitem(last=False)
@@ -169,11 +176,17 @@ def read_many(root, paths):
                 continue
         if is_file(root / path):
             yield path, read_text(root / path)
-    for (folder, *_shard), members in packed.items():
-        entries = load_shard(pack_path(folder, members[0][1]))
-        for path, name in members:
-            if name in entries:
-                yield path, entries[name]
+    shards = [(pack_path(folder, members[0][1]), members) for (folder, *_shard), members in packed.items()]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for start in range(0, len(shards), WORKERS):  # a few at a time: the unpacked store is large
+            some = shards[start:start + WORKERS]
+            texts = {pack: pool.submit(_unpack, pack) for pack, _ in some if pack not in _cache_of(pack)[0]}
+            for pack, members in some:
+                ahead = texts.get(pack)
+                entries = load_shard(pack, (lambda _, ahead=ahead: ahead.result()) if ahead else _unpack)
+                for path, name in members:
+                    if name in entries:
+                        yield path, entries[name]
 
 
 def names(build_dir, kind=None):
@@ -227,8 +240,7 @@ def loose_text(path):
     return path.read_bytes().decode().replace('\r\n', '\n')
 
 
-def _write_pack(pack, entries):
-    pack = Path(pack)
+def _write_file(pack, entries):
     if entries:
         # A Windows bot stored 104 records with CRLF on 2026-12-23; a pack is put right when it is next written.
         entries = {name: text.replace('\r\n', '\n') for name, text in entries.items()}
@@ -238,6 +250,11 @@ def _write_pack(pack, entries):
         os.replace(tmp, pack)
     else:
         pack.unlink(missing_ok=True)
+
+
+def _write_pack(pack, entries):
+    pack = Path(pack)
+    _write_file(pack, entries)
     _cache_of(pack)[0].pop(pack, None)
 
 
@@ -269,6 +286,24 @@ def pack_build(build_dir, keep_loose=False):
     return len(loose), len(groups)
 
 
+def _fold_pack(build, pack, group):
+    """Fold the loose files of one shard. Runs beside the other shards of `fold`, so it leaves the shared cache alone."""
+    entries = json.loads(_unpack(pack).decode()) if pack.is_file() else {}
+    changed, done = False, []
+    for name in dict.fromkeys(group):
+        loose = build / name
+        if loose.is_file():
+            text = loose_text(loose)
+            if entries.get(name) != text:
+                entries[name] = text
+                changed = True
+            done.append(loose)
+    if changed:
+        _write_file(pack, entries)
+    for loose in done:  # only once the shard holds them
+        loose.unlink()
+
+
 def fold(root, rel_names):
     """Fold the loose files among repo-relative `rel_names` into their shards.
 
@@ -288,20 +323,13 @@ def fold(root, rel_names):
         by_pack = {}
         for name in names_:
             by_pack.setdefault(pack_path(build, name), []).append(name)
-        for pack, group in by_pack.items():
-            entries = dict(load_shard(pack))
-            changed = False
-            for name in group:
-                loose = build / name
-                if loose.is_file():
-                    text = loose_text(loose)
-                    if entries.get(name) != text:
-                        entries[name] = text
-                        changed = True
-                    loose.unlink()
-            if changed:
-                _write_pack(pack, entries)
+        with ThreadPoolExecutor(WORKERS) as pool:
+            jobs = [pool.submit(_fold_pack, build, pack, group) for pack, group in by_pack.items()]
+        for pack in by_pack:
+            _cache_of(pack)[0].pop(pack, None)
             out.append(pack.relative_to(root).as_posix())
+        for job in jobs:
+            job.result()  # raises what went wrong
     return list(dict.fromkeys(out))
 
 

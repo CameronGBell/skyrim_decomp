@@ -22,7 +22,8 @@ from unittest import mock
 # Whole-tree fixtures, mutation sweeps and bot replays take more time per test than
 # the usual small synthetic cases. Keep their observed costs spread across runners.
 SHARD_WEIGHTS = {
-    'test_pr_bot_replay.ChunkedReviewTests': 185,
+    'test_pr_bot_replay.ChunkedReviewTests': 60,
+    'test_pr_bot_replay.SmallFixTests': 100,
     'test_contrib.IntakeTests': 55,
     'test_match_gate.IntegratedRecordFirst': 160,
     'test_match_gate.IntegratedRecordSecond': 160,
@@ -273,7 +274,8 @@ def shard_modules(modules, index, count):
 def select_modules(modules, prefixes):
     """The test groups whose module name starts with one of `prefixes`; every group when there are none.
 
-    For a local run of one area (`--only test_pr_bot`). CI passes no prefix and runs the whole inventory.
+    For a run of one area (`--only test_pr_bot`), locally or in the Windows job. The Linux job passes no prefix and
+    runs the whole inventory.
     """
     if not prefixes:
         return modules
@@ -325,7 +327,8 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
     failed |= total != expected
     seconds = time.monotonic()-started
     # A filtered run never overwrites the full run's report.
-    report = root / ('.local/test-suite-results-only.json' if only else
+    report = root / (f'.local/test-suite-results-only-{shard_index}-of-{shard_count}.json' if only and shard_count > 1 else
+                     '.local/test-suite-results-only.json' if only else
                      '.local/test-suite-results.json' if shard_count == 1 else
                      f'.local/test-suite-results-{shard_index}-of-{shard_count}.json')
     report.parent.mkdir(parents=True, exist_ok=True)
@@ -356,7 +359,7 @@ def main():
     p.add_argument('--shard-index', type=int, default=0, help='zero-based CI shard (whole modules)')
     p.add_argument('--shard-count', type=int, default=1)
     p.add_argument('--only', action='append', default=[], metavar='PREFIX',
-                   help='local runs: only test modules whose name starts with PREFIX (repeatable)')
+                   help='only test modules whose name starts with PREFIX (repeatable); shards split what is left')
     p.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     p.add_argument('--result', type=Path, help=argparse.SUPPRESS)
     a = p.parse_args()
@@ -368,8 +371,6 @@ def main():
         p.error('--jobs must be positive')
     if a.shard_count < 1 or not 0 <= a.shard_index < a.shard_count:
         p.error('require --shard-count > 0 and 0 <= --shard-index < --shard-count')
-    if a.only and a.shard_count != 1:
-        p.error('--only cannot be combined with sharding')
     root = a.root.resolve()
     os.chdir(root)
     sys.path.insert(0, str(root / 'tests'))

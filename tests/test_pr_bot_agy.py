@@ -134,6 +134,16 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'agy binary missing'):
             bot.run_model('prompt', self.out)
 
+    def test_agy_timeout_is_a_wait_and_not_a_bot_error(self):
+        bot = self.make_bot(review_backend='agy')
+
+        def slow(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, kw['timeout'])
+
+        bot.run = slow
+        with self.assertRaisesRegex(pr_bot.ReviewTimeout, 'agy reviewer timed out'):
+            bot.run_model('prompt', self.out)
+
     def test_an_unknown_backend_raises(self):
         with self.assertRaises(ValueError):
             pr_bot.review_backend_name('unknown-cli')
@@ -169,6 +179,7 @@ class AgyBackendTests(unittest.TestCase):
         bot.record(pr, state, [0x10])
         self.assertEqual(len(recorded_argv), 1)
         self.assertNotIn('--credits', recorded_argv[0])
+        self.assertNotIn('--untouched', recorded_argv[0])
         self.assertEqual(recorded_argv[0][recorded_argv[0].index('--model') + 1], 'gemini-4-neon-high')
         state = FakeState({'records': str(self.dir / 'recs'), 'comment_only_pr': True, 'units': {'reconstruction/A.cpp': [0x10]}})
         with mock.patch.object(pr_bot.original_authors, 'find', return_value={0x10: ['writer']}) as find:

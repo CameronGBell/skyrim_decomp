@@ -397,6 +397,12 @@ class Board:
             self.save(comment=comment)
         self.posted, self.posted_key = now, row
 
+    def say_stalled(self, part, since):
+        """The public line of the stall watchdog (bot_stall.py), from its thread: it needs no poll loop and no tick."""
+        body = (f'**{self.name}**: {part} has made no progress since {utc(since)}. A stack snapshot is in the bot\'s '
+                'log; its operator should save it before a restart.')
+        self.api('POST', f'issues/{self.issue}/comments', {'body': body})
+
     def find_comment(self):
         """This bot's comment when only the state file's comment number was lost."""
         for row in board_comments(self.api, self.issue):

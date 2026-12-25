@@ -233,6 +233,16 @@ def claimed(index, address, me=None):
             (not me or me not in (it.get('assignees') or [it.get('author')]))]
 
 
+def held_by_others(index, me=None):
+    """The addresses in live claims and open pull requests that are not `me`'s, as one ClaimIntervals.
+
+    The one answer to "may I plan this function?": a planner that asks per address reads every claim's dates again."""
+    now = datetime.now(timezone.utc)
+    return ClaimIntervals(entry for it in index.records
+                          if not me or me not in (it.get('assignees') or [it.get('author')])
+                          for entry in live_entries(it, now))
+
+
 def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
     if item.get('pull_request'):

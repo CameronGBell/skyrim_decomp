@@ -351,6 +351,31 @@ class DropLandedTests(unittest.TestCase):
             bot.overlay(head, files)
             self.assertFalse((bot.tree / 'reconstruction/gone.cpp').exists())
 
+    def test_the_files_of_a_head_are_read_by_one_git_process_and_a_dropped_head_is_fetched_again(self):
+        bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))
+        held, calls = {}, []
+
+        def run(argv, **kw):
+            calls.append(argv[1])
+            if argv[1] == 'fetch':
+                held.update({'h:a': b'1\n', 'h:b': b'x missing\n'})
+            if argv[:3] == ['git', 'cat-file', '--batch']:
+                out = b''.join(b'%s missing\n' % spec if (blob := held.get(spec.decode())) is None else
+                               b'0123 blob %d\n%s\n' % (len(blob), blob) for spec in kw['input'].split())
+                return subprocess.CompletedProcess(argv, 0, out, b'')
+            if argv[1] == 'show':
+                return subprocess.CompletedProcess(argv, 0, b'odd', b'')
+            return subprocess.CompletedProcess(argv, 0 if held else 1, b'', b'')
+        bot.run = run
+        self.assertEqual(bot.head_blobs('h', ['a', 'b', 'gone']), {'a': b'1\n', 'b': b'x missing\n', 'gone': None})
+        self.assertEqual(calls, ['cat-file', 'cat-file', 'fetch', 'cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a', 'b', 'a']), {'a': b'1\n', 'b': b'x missing\n'})
+        self.assertEqual(calls, ['cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a\nb']), {'a\nb': b'odd'})  # a name the batch cannot carry
+        self.assertEqual(calls, ['show'])
+
 
 class RemovedAcceptedTests(unittest.TestCase):
     def test_only_accepted_functions_a_changed_unit_no_longer_names_are_removed(self):
@@ -462,8 +487,8 @@ class FakeBot(pr_bot.Bot):
     def companion_symbol_changes(self, records_dir, companions):
         return [], {}
 
-    def unchanged_accepted(self, base, files, units):
-        return set(self.unchanged)
+    def unchanged_accepted(self, base, files, units, credit_beyond=None):
+        return set(self.unchanged) - set(credit_beyond or ())
 
     def removed_accepted(self, units, files, named):
         return list(self.removed)
@@ -2873,7 +2898,7 @@ class StickyCommentTests(unittest.TestCase):
         bot = FakeBot(self.work)
         self.assertEqual(bot.config['max_functions'], 2000)
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
-                         (3000, 5400, 1800))
+                         (600, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
 
     def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
@@ -3001,12 +3026,89 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual(bot.header_sizes({'reconstruction/a/B.cpp': [0x10, 0x20]}), {0x10: 40, 0x20: 8})
 
 
+class SplitVerdictTests(unittest.TestCase):
+    ROWS = {0x10: ('approve', 'none'), 0x20: ('approve', 'none'), 0x30: ('reject', 'plausibility'),
+            0x40: ('reject', 'provenance'), 0x50: ('reject', 'plausibility')}
+
+    @staticmethod
+    def answer(rows, leak='no', **more):
+        return json.dumps(dict(leak=leak, functions={
+            f'0x{r:x}': dict(verdict=v, ground=g, why='because') for r, (v, g) in rows.items()}, **more))
+
+    def verdicts(self, text):
+        return {r for r, v in pr_bot.parse_review(text, list(self.ROWS))[1].items() if v == 'approve'}
+
+    def setUp(self):
+        self.text = self.answer(self.ROWS)
+        self.split = pr_bot.split_verdicts(pr_bot.review_rows(self.text), [list(self.ROWS)], 40)
+
+    def test_only_addresses_in_comments_and_name_endings_are_masked(self):
+        a = '// RVA 0x1f95e0, 40 bytes, A::f\nint Get_1f95e0() { return x_[0x10000]; }\n'
+        self.assertEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace('1f95e0', '1f6230')))
+        for other in ('40 bytes', '0x10000', 'A::f'):
+            self.assertNotEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace(other, '0x20000')))
+        for one, two in (('Get_added()', 'Get_faded()'), ('Log("//", 0x12345);', 'Log("//", 0x54321);')):
+            self.assertNotEqual(pr_bot.twin_text(one), pr_bot.twin_text(two))
+
+    def test_a_group_is_split_only_by_a_refusal_the_text_decides(self):
+        self.assertEqual(self.split, [([0x10, 0x20], [0x30, 0x50])])
+        rows = pr_bot.review_rows(self.text)
+        self.assertEqual(pr_bot.split_verdicts(rows, [[0x10, 0x20], [0x30, 0x50], [0x10, 0x40]], 40), [])
+        self.assertEqual(len(pr_bot.split_verdicts(rows, [[0x10, 0x30], [0x20, 0x50]], 3)), 1)
+        self.assertEqual(pr_bot.split_verdicts(rows, [list(self.ROWS)], 2), [([0x10, 0x20], [0x30])])
+
+    def test_a_refusal_is_lifted_only_by_that_functions_own_second_answer(self):
+        yes = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, yes)), {0x10, 0x20, 0x30})
+        mixed = self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'hygiene'), 0x50: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, mixed)), {0x10, 0x20, 0x50})
+
+    def test_the_second_look_shows_the_reason_of_every_refusal(self):
+        rows = pr_bot.review_rows(self.text)
+        rows[0x50]['why'] = 'names the wrong function'
+        note = pr_bot.split_note(rows, self.split)
+        self.assertIn('0x30 was refused: "because"', note)
+        self.assertIn('0x50 was refused: "names the wrong function"', note)
+
+    def test_only_units_with_one_function_are_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = pr_bot.Bot(root=ROOT, work=Path(tmp))
+            units = {f'reconstruction/U{n}.cpp': rvas for n, rvas in enumerate(([0x10], [0x20], [0x30, 0x40]))}
+            for name in units:
+                (bot.tree / name).parent.mkdir(parents=True, exist_ok=True)
+                (bot.tree / name).write_text('int f();\n')
+            self.assertEqual(bot.same_text(units, [0x10, 0x20, 0x30, 0x40]), [[0x10, 0x20]])
+
+    def test_a_new_refusal_of_the_approved_one_holds_for_the_others_like_it(self):
+        no = self.answer({0x10: ('reject', 'plausibility'), 0x30: ('reject', 'plausibility')})
+        settled = pr_bot.settle_split(self.text, self.split, no)
+        self.assertEqual(self.verdicts(settled), set())
+        self.assertIn('decided on 0x10', pr_bot.review_rows(settled)[0x20]['why'])
+
+    def test_an_answer_that_settles_nothing_changes_no_verdict(self):
+        for answer in ('no json', self.answer({0x10: ('approve', 'none')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('reject', 'provenance'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='maybe')):
+            settled = pr_bot.settle_split(self.text, self.split, answer)
+            self.assertEqual(self.verdicts(settled), {0x10, 0x20}, answer)
+            self.assertEqual(pr_bot.parse_review(settled, [])[0], 'no')
+
+    def test_a_leak_found_by_the_second_look_blocks_the_pr(self):
+        found = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, found), [])[0], 'yes')
+        odd = self.answer({0x10: ('approve', 'none')}, leak='Yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, odd), [])[0], 'unreadable')
+
+
 class NewFunctionsTest(unittest.TestCase):
     def test_functions_already_on_base_do_not_count(self):
         bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))
         shown = {'base:reconstruction/a/B.h': b'// RVA 0x10, 4 bytes: B::f\n', 'base:reconstruction/a/B.cpp': b''}
 
         def run(argv, **kw):
+            if argv[1] == 'cat-file':
+                return subprocess.CompletedProcess(argv, 128, b'', b'')
             out = shown.get(argv[-1])
             return subprocess.CompletedProcess(argv, 0 if out is not None else 128, out or b'')
         bot.run = run

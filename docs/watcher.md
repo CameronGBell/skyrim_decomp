@@ -17,9 +17,11 @@ account. The bot loads the repository's maintain and admin collaborators at star
 collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
-For manual work, self-assign in GitHub before writing to the PR.
+For manual work, self-assign in GitHub before writing to the PR. After 6 hours without activity from you on the PR, that
+assignment is removed too; a comment keeps it.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
+The bot takes one PR at a time ([service setup](pr-bot-service.md)). Separately, an operator holds at most 10 open
+claims, those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:
@@ -56,7 +58,9 @@ gets the status it waited on back in its sticky and starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
-The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
+An hourly GitHub job removes an assignment after 6 hours without activity from its holder, by hand or by a bot, so a bot
+that was switched off holds no PR (`tools/pr_claims.py remove-idle`). If that job does not run, the assignment still
+lapses after 24 hours and another bot may take it over. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
 A takeover after lapse leaves a note in the single bot sticky.

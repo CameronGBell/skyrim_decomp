@@ -62,6 +62,15 @@ class LintTests(unittest.TestCase):
         found = self.problems()
         self.assertTrue(any(needle in p for p in found), f'{needle!r} not in {found}')
 
+    def test_several_processes_give_the_same_findings_in_the_same_order(self):
+        for number in range(5):
+            (self.root / f'reconstruction/misc/Bad{number}.cpp').write_text(f'int bad{number};\n')
+        self.write(header=HEADER.replace('// Widget', '// SPDX-License-Identifier: GPL-3.0-only\n// Widget'))
+        alone = lint.lint_tree(self.root)
+        self.assertGreater(len(alone), 4)
+        with mock.patch.object(lint, 'LINT_CHUNK', 2):
+            self.assertEqual(lint.lint_tree(self.root, jobs=2), alone)
+
     def test_good_unit_passes(self):
         self.assertEqual(self.problems(), [])
 

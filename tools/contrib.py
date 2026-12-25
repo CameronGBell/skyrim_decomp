@@ -59,6 +59,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import rest_fallback
 import rva_headers
 import agent_advice
 import agent_identity
@@ -1183,13 +1184,20 @@ class GitHub:
         self.repo = ctx.env.get('SR_UPSTREAM') or UPSTREAM
         self._gh = None
         self._gh_lock = threading.Lock()
+        self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
+
+    def run_gh(self, argv):
+        try:
+            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
+                                timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
     def gh(self):
         with self._gh_lock:
             if self._gh is None:
                 exe = self.ctx.which('gh')
-                ok = bool(exe) and self.ctx.run([exe, 'auth', 'status'], capture_output=True, text=True,
-                                                timeout=20).returncode == 0
+                ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
                 if not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
@@ -1200,13 +1208,17 @@ class GitHub:
             raise Offline('offline mode (SR_CONTRIB_OFFLINE)')
         gh = self.gh()
         if gh:
-            proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
-            if proc.returncode != 0:
-                detail = proc.stderr.strip()[:200]
-                if 'rate limit' in detail.lower():
-                    raise Offline('GitHub rate-limit exhausted; run gh auth login or retry after the quota resets')
-                raise Offline(detail)
-            return json.loads(proc.stdout)
+            if not self.rest.spent:
+                proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
+                if proc.returncode == 0:
+                    return json.loads(proc.stdout)
+                if not rest_fallback.limited(proc.stderr):
+                    raise Offline(proc.stderr.strip()[:200])
+                self.rest.spent = True
+            try:
+                return self.rest.read(path)
+            except rest_fallback.Unavailable as exc:
+                raise Offline(str(exc)) from exc
         req = urllib.request.Request(f'https://api.github.com/{path}', headers={
             'Accept': 'application/vnd.github+json', 'User-Agent': 'skyrim-research-contrib'})
         try:
@@ -1231,6 +1243,16 @@ class GitHub:
     TIMELINE_REUSE_SECONDS = 3600
     TIMELINE_FIELDS = ('updated_at', 'claim_takeovers', 'claim_base_updated_at', 'claim_renewals')
 
+    def open_rows(self):
+        """Every open issue and pull request, as GitHub lists them."""
+        rows = []
+        for page in range(1, self.MAX_PAGES + 1):
+            batch = self.api(f'repos/{self.repo}/issues?state=open&per_page=100&page={page}')
+            rows += batch
+            if len(batch) < 100:
+                return rows
+        raise Offline(f'more than {100 * self.MAX_PAGES} open items; claims cannot all be checked')
+
     def open_items(self, refresh=False, *, build=None, entries=None):
         """Open issues and pull requests naming RVAs, optionally scoped to a pending claim."""
         wanted = batch_claims.ClaimIntervals(entries) if entries is not None else None
@@ -1252,23 +1274,18 @@ class GitHub:
                     return self._items
             except (KeyError, TypeError):
                 pass
+        rows = rest_fallback.again(self.open_rows)
         reusable = saved.get('timelines') if wanted is None and isinstance(saved.get('timelines'), dict) else {}
         now = time.time()
         pending = []
-        for page in range(1, self.MAX_PAGES + 1):
-            batch = self.api(f'repos/{self.repo}/issues?state=open&per_page=100&page={page}')
-            if page == self.MAX_PAGES and len(batch) == 100:
-                raise Offline(f'more than {100 * self.MAX_PAGES} open items; claims cannot all be checked')
-            for it in batch:
-                parsed = batch_claims.parse_issue(it)
-                if not parsed['entries']:
-                    continue
-                if wanted is not None and (parsed['build_id'] not in (None, build)
-                                           or not any(wanted.overlaps(a, b) for a, b in parsed['entries'])):
-                    continue
-                pending.append(it)
-            if len(batch) < 100:
-                break
+        for it in rows:
+            parsed = batch_claims.parse_issue(it)
+            if not parsed['entries']:
+                continue
+            if wanted is not None and (parsed['build_id'] not in (None, build)
+                                       or not any(wanted.overlaps(a, b) for a, b in parsed['entries'])):
+                continue
+            pending.append(it)
         listed = {str(it['number']): it.get('updated_at') for it in pending}
         todo = []
         for it in pending:
@@ -1282,7 +1299,7 @@ class GitHub:
 
         def timeline(it):
             had = set(it)
-            it['updated_at'] = batch_claims.activity(self.api, self.repo, it)
+            it['updated_at'] = rest_fallback.again(lambda: batch_claims.activity(self.api, self.repo, it))
             return {k: it[k] for k in self.TIMELINE_FIELDS if k == 'updated_at' or (k in it and k not in had)}
 
         if len(todo) > 1:
@@ -1324,15 +1341,17 @@ class GitHub:
         if saved is not None:
             self._pr_files = saved
             return saved
-        gh = self.gh()
-        if not gh:
+        if not self.gh():
             raise Offline('gh is not signed in')
         owner, name = self.repo.split('/', 1)
         prs, after = [], None
         for _ in range(self.MAX_PAGES):
-            argv = [gh, 'api', 'graphql', '-f', f'query={unit_overlap.QUERY}', '-f', f'owner={owner}',
+            argv = ['api', 'graphql', '-f', f'query={unit_overlap.QUERY}', '-f', f'owner={owner}',
                     '-f', f'name={name}'] + (['-f', f'after={after}'] if after else [])
-            proc = self.ctx.run(argv, capture_output=True, text=True)
+            try:
+                proc = self.rest.ask(argv)
+            except rest_fallback.Unavailable as exc:
+                raise Offline(str(exc)) from exc
             if proc.returncode != 0:
                 raise Offline(proc.stderr.strip()[:200] or 'GitHub did not answer')
             rows, after = unit_overlap.parse_listing(json.loads(proc.stdout))
@@ -1353,10 +1372,10 @@ class GitHub:
         if len(partial) > 1:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(partial))) as pool:
-                list(pool.map(complete, partial))
+                list(pool.map(lambda pr: rest_fallback.again(lambda: complete(pr)), partial))
         else:
             for pr in partial:
-                complete(pr)
+                rest_fallback.again(lambda: complete(pr))
         self._pr_files = prs
         unit_overlap.save_cache(cache, self.repo, prs)
         return prs
@@ -1372,17 +1391,18 @@ class GitHub:
                 return known['login']
         except (OSError, ValueError, KeyError, TypeError):
             pass
-        gh = self.gh()
-        if gh:
-            proc = self.ctx.run([gh, 'api', 'user', '-q', '.login'], capture_output=True, text=True)
-            if proc.returncode == 0 and proc.stdout.strip():
-                try:
-                    saved.parent.mkdir(parents=True, exist_ok=True)
-                    saved.write_text(json.dumps({'login': proc.stdout.strip(), 'at': time.time()}))
-                except OSError:
-                    pass
-                return proc.stdout.strip()
-        return None
+        if not self.gh():
+            return None
+        try:
+            login = self.api('user')['login']
+        except Offline:
+            return None
+        try:
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            saved.write_text(json.dumps({'login': login, 'at': time.time()}))
+        except OSError:
+            pass
+        return login
 
     def feedback(self):
         import contrib_feedback
@@ -2700,7 +2720,7 @@ def claim_trim(ctx, args):
     # nothing another fresh claim or open pull request names.
     if keep:
         try:
-            batch_claims.activity(gh.api, gh.repo, raw)
+            rest_fallback.again(lambda: batch_claims.activity(gh.api, gh.repo, raw))
             index = gh.open_items(refresh=True)
         except (Offline, RuntimeError) as exc:
             raise Stop(NETWORK, f'cannot check the claims on #{number} ({exc})',
@@ -4984,7 +5004,7 @@ def cmd_submit(ctx, args):
             if stale:
                 blockers.append(stale)
         except Offline as exc:
-            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            hint = '' if re.search('gh auth login|quota|rate limit', str(exc)) else ' (gh auth login gives more API quota than anonymous access)'
             blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
     unmatched_fns = []
     if not internal:
@@ -5042,7 +5062,7 @@ def cmd_submit(ctx, args):
         else:
             # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
             # unreviewed. Refuse rather than open it.
-            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            hint = '' if re.search('gh auth login|quota|rate limit', str(exc)) else ' (gh auth login gives more API quota than anonymous access)'
             blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
                             f'cannot be written without that check; restore GitHub access{hint} and run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
@@ -5452,6 +5472,26 @@ def _local_unit_texts(root, head, base, units, wanted, run=subprocess.run):
     return texts
 
 
+def merge_base(reader, base, head, root, run):
+    """The PR's merge base from GitHub, or from this clone when GitHub cannot say: GraphQL has no such field."""
+    from contrib_feedback import Unavailable
+    try:
+        return reader.read(f'repos/{reader.repo}/compare/{base}...{head}')['merge_base_commit']['sha']
+    except Unavailable:
+        if not reader.rest.spent or root is None:
+            raise
+    def git(*argv):
+        return run(['git', *argv], cwd=root, capture_output=True, text=True, timeout=30)
+    # A shallow clone can hide the newest common commit and answer with an older one.
+    shallow = git('rev-parse', '--is-shallow-repository')
+    proc = git('merge-base', base, head)
+    if shallow.returncode or shallow.stdout.strip() != 'false' or proc.returncode:
+        raise Unavailable('the GitHub REST quota is used up and this clone is shallow or lacks the PR commits: git '
+                          f'fetch https://github.com/{reader.repo} main (add --unshallow for a shallow clone), check '
+                          'out the PR branch, then run this again')
+    return proc.stdout.strip()
+
+
 def self_review_expected(reader, number, pull, head, root=None, run=subprocess.run):
     """{unit: {rva: claimed on base}} for the PR's changed units, read locally when possible or from GitHub."""
     import self_review
@@ -5459,7 +5499,7 @@ def self_review_expected(reader, number, pull, head, root=None, run=subprocess.r
     units = self_review.changed_units(reader.pages(f'repos/{reader.repo}/pulls/{number}/files'))
     if not units:
         return {}
-    base = reader.read(f'repos/{reader.repo}/compare/{pull["base"]["sha"]}...{head}')['merge_base_commit']['sha']
+    base = merge_base(reader, pull['base']['sha'], head, root, run)
     if not re.fullmatch(r'[0-9a-f]{40}', base):
         raise ValueError('invalid merge base')
     wanted = [(unit, ref, unit[:-4] + suffix) for unit in units for ref in (head, base)
@@ -5519,13 +5559,16 @@ def cmd_self_review(ctx, args):
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
             # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting
-            # OAuth apps refuses whatever the token's scopes (#2161).
+            # OAuth apps refuses whatever the token's scopes (#2161). GraphQL is only for a used-up REST quota.
             posted = ctx.run([reader.gh, 'api', '-X', 'POST', f'repos/{reader.repo}/issues/{args.pr}/comments',
                               '--input', '-', '--jq', '.html_url'], input=json.dumps({'body': body}),
                              capture_output=True, text=True, encoding='utf-8', timeout=20)
+            if posted.returncode and rest_fallback.limited(posted.stderr):
+                posted = ctx.run([reader.gh, 'pr', 'comment', str(args.pr), '--repo', reader.repo, '--body-file', '-'],
+                                 input=body, capture_output=True, text=True, encoding='utf-8', timeout=20)
             if posted.returncode:
                 said = next((line.strip() for line in (posted.stderr or '').splitlines() if line.strip()), '')
-                raise Stop(NETWORK, 'could not post the self-review through the GitHub REST API'
+                raise Stop(NETWORK, 'could not post the self-review to GitHub'
                            + (f' ({said[:200]})' if said else ''))
     except Unavailable as exc:
         raise Stop(NETWORK, str(exc)) from None

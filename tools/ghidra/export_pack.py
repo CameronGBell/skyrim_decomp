@@ -2675,9 +2675,9 @@ def open_claim_rvas():
               file=sys.stderr)
         return set()
     import claims
-    me = ctx.github().user()
+    held = claims.held_by_others(items, ctx.github().user())
     addresses = set(items) | {fn['rva'] for fn in contrib.inventory(ctx.repo)['functions']}
-    return {rva for rva in addresses if claims.claimed(items, rva, me)}
+    return {rva for rva in addresses if rva in held}
 
 
 def cmd_plan(args):
