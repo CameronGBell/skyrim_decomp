@@ -5,7 +5,7 @@
 // ActorValue, kMagicka, kStamina: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, Actor::Function679a00, Character, Character::IsWieldingMeleeOrUnarmed, P2071, QueryActor, QueryProcessFlag1, IsHostile838670: GUESS(low)
 // Function838670, Obj838670, Cost838670, Obj838670::unk00, Obj838670::item, Obj838670::unk18, Obj838670::actor, Cost838670::unk00, Cost838670::actorValue: GUESS(low)
-// ActorParts838670, ActorParts838670::unk00, ActorParts838670::magicTarget, g_minimumValue1b5bdf8, a_source, a_effect, a_cost, a_scale, parts, target, result: GUESS(low)
+// ActorParts838670, ActorHead838670, ActorHead838670::unk08, g_minimumValue1b5bdf8, a_source, a_effect, a_cost, a_scale, parts, result: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -39,11 +39,18 @@ struct Cost838670
     std::int32_t  actorValue;  // 04
 };
 
-// A view of the actor: only the place of its magic target part is named.
-struct ActorParts838670
+// The part of an actor before its magic target base.
+struct ActorHead838670
 {
-    std::uint8_t unk00[0xA0];       // 00
-    std::uint8_t magicTarget[0x18];  // A0
+    virtual ~ActorHead838670();  // 00
+
+    std::uint8_t unk08[0x98];  // 08
+};
+static_assert(sizeof(ActorHead838670) == 0xA0, "ActorHead838670 size");
+
+// A view of the actor that has the magic target as its second base, at 0xA0.
+struct ActorParts838670 : public ActorHead838670, public MagicTarget
+{
 };
 
 extern const float g_minimumValue1b5bdf8;

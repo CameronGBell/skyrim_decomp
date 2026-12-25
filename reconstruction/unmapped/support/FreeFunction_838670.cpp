@@ -16,8 +16,7 @@ float Function838670(Obj838670* a_source, Effect* a_effect, Cost838670* a_cost, 
     if (IsHostile838670(a_effect) && a_source->actor && a_effect->baseEffect->resistVariable != -1) {
         // The shared Actor view does not declare the actor's magic target base.
         ActorParts838670* const parts = reinterpret_cast<ActorParts838670*>(a_source->actor);
-        MagicTarget* const target = reinterpret_cast<MagicTarget*>(parts->magicTarget);
-        result *= target->CheckResistance(a_source->item, a_effect, nullptr);
+        result *= parts->CheckResistance(a_source->item, a_effect, nullptr);
     }
     if (result > 0.0f) {
         if (!a_source->actor || !(a_source->actor->Function679a00(a_cost->actorValue) > g_minimumValue1b5bdf8)) {
