@@ -1650,6 +1650,15 @@ class OldBaseTests(Replay):
             self.run_pr()
         self.bot.probe_hash_run.assert_not_called()
 
+    def test_a_failed_ci_run_under_current_rules_is_repeated(self):
+        self.w.ci.runs.clear()
+        self.w.ci.add(self.old, None, conclusion='failure')
+        self.bot.probe_hash_run = mock.Mock(return_value=False)
+        with self.assertRaisesRegex(pr_bot.Waiting, 'hash run not requested'):
+            self.run_pr()
+        self.bot.probe_hash_run.assert_called_once()
+        self.assertEqual(self.branch(), self.old)
+
     def test_a_ci_run_without_a_result_after_such_a_merge_is_a_stop(self):
         self.ci_leaves_no_result()
         self.w.state(self.bot, 7).set('old_base_merges', [time.time()])
@@ -1717,7 +1726,7 @@ class OldBaseTests(Replay):
 
 
 class SmallFixTests(Replay):
-    """A desktop session fixes what the review rejected, once, and only the changed units are reviewed again."""
+    """A desktop session fixes what the precheck or the review rejected, once, and only the changed units are reviewed again."""
 
     def setUp(self):
         super().setUp()
@@ -1733,6 +1742,9 @@ class SmallFixTests(Replay):
                 f'0x{r:x}': {'verdict': 'reject', 'ground': 'plausibility', 'why': 'The comment names another function.'}
                 if r in self.reject else {'verdict': 'approve', 'ground': 'none'} for r in rvas}}), pr_bot.CLAUDE_REVIEW_MODEL
         self.bot.run_session = answer
+        waits = mock.patch.object(pr_bot, 'FIX_HEAD_WAITS', (0, 0, 0))  # the scripted GitHub learns the head afterwards
+        waits.start()
+        self.addCleanup(waits.stop)
         self.real_compile = self.bot.compile_autofix_edits
         self.bot.compile_autofix_edits = lambda scratch, edits, through=None: [
             (scratch / name).write_bytes(text.encode()) for name, (text, _) in edits.items()] and edits
@@ -1792,6 +1804,63 @@ class SmallFixTests(Replay):
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
 
+    def refuse_until_fixed(self):
+        # The precheck refuses 0x2000 until its file says that it was fixed.
+        self.reject = set()
+
+        def precheck(tag, files, units, everything, *rest, **more):
+            fixed = 'Fixed fixture code' in (self.bot.tree / unit_path(0x2000)).read_text()
+            return {} if fixed else {0x2000: ['the header names no source']}
+        self.bot.precheck = precheck
+
+    def test_what_the_precheck_refused_is_fixed_before_the_one_review(self):
+        self.refuse_until_fixed()
+        result, said = self.run_pr()
+        self.assertIsInstance(result, pr_bot.SmallFixOffered, said)
+        self.assertIn('the header names no source', said)
+        self.assertEqual(self.asked, [])
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}')
+        self.push()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_land_after_a_precheck_refusal_reviews_and_lands_the_rest(self):
+        self.refuse_until_fixed()
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual(self.asked, [])
+        self.bot.decline_small_fix(7, self.old)
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+        verdicts = self.w.state(self.bot, 7).get('decision')['verdicts']
+        self.assertEqual({int(r): v for r, v in verdicts.items()}, {0x1000: 'matched', 0x2000: 'fail:precheck'})
+
+    def test_a_review_rejection_is_offered_after_land_for_a_precheck_refusal(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertFalse(self.merged(7))
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_offer')['rejected'], [0x1000, 0x2000])
+        self.bot.decline_small_fix(7, self.old)
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_declined'), [0x1000, 0x2000])
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual(len(self.asked), 1)
+
+    def test_land_before_any_offer_declines_every_rejection(self):
+        self.bot.decline_small_fix(7, self.old)
+        self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertTrue(self.merged(7))
+
+    def test_carried_approvals_are_used_before_a_precheck_fix_is_offered(self):
+        self.refuse_until_fixed()
+        pr_bot.State(self.bot.work / 'state', 7, self.old).set('carried_review', {'review': None})
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000]])
+
     def test_a_fix_on_a_branch_with_older_ci_rules_brings_main_along(self):
         self.fix(self.offered())
         fixed = self.push()
@@ -1804,6 +1873,16 @@ class SmallFixTests(Replay):
         result, said = self.run_pr()
         self.assertTrue(self.merged(7), (result, said))
         self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+
+    def test_the_run_waits_until_github_names_the_merge_of_main(self):
+        self.fix(self.offered())
+        fixed = self.push()
+        self.w.move_main({'tools/check_origin.py': '# Newer rules.\n'})
+        real, asked = self.bot.shows_head, []
+        with mock.patch.object(self.bot, 'shows_head', lambda number, head: asked.append(head) or (
+                real(number, head) if head == fixed else False)):
+            merged = self.push(self.bot.merge_main_after_fix)
+        self.assertEqual(asked, [fixed, merged])
 
     def test_a_fix_goes_on_alone_when_main_cannot_be_merged(self):
         self.fix(self.offered())
@@ -1868,7 +1947,7 @@ class SmallFixTests(Replay):
 
     def test_land_leaves_the_rejected_function_out_without_another_review(self):
         self.offered()
-        self.w.state(self.bot, 7).set('fix_declined', True)
+        self.bot.decline_small_fix(7, self.old)
         self.run_pr()
         self.assertTrue(self.merged(7))
         self.assertEqual(len(self.asked), 1)

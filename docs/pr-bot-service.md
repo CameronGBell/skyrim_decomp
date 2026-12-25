@@ -242,18 +242,21 @@ answers are kept. It refuses to start while the service or another session uses 
 that failed on a fault it also refuses any other PR until that one gets past it, closes or gets a new head. `session` is not a
 backend for the polling bot.
 
-When the review or the precheck rejects functions, the run stops before the merge and prints `FIX OR LAND` with each reason,
+When the precheck rejects functions, the run stops before the review, so that one review also covers what is fixed. If approvals
+of an earlier head still carry over, that review comes first. A leak that only the review would find is therefore found
+after such a fix; the leak scan itself runs before it. When the review rejects functions, the run stops before the merge. Both print `FIX OR LAND` with each reason,
 the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
 
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
   compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
-  everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
+  everything again, and a fresh reviewer judges every function that has no approval yet. The contributor stays the author; the squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
   them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
-  started, main is merged into it right after the fix, so CI does not judge the fix by older rules.
-- `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
+  started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
+  a hash run that failed without a result under older rules is not repeated, by the polling bot either: main is merged first.
+- `--land`, to leave the listed functions out and go on. If the review then rejects others, the run stops and offers again. Real rework belongs to the author.
 
-A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+A PR gets one fix, before or after the review. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
 header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
 
