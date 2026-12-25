@@ -13,6 +13,7 @@
 // The two ends of a path through water.
 struct WaterPathSegment
 {
+    // Remembers where the two ends are.
     WaterPathSegment(const NiPoint3* a_start, const NiPoint3* a_end) :
         start(a_start), end(a_end)
     {
@@ -26,7 +27,7 @@ struct WaterPathSegment
 };
 static_assert(sizeof(WaterPathSegment) == 0x10, "WaterPathSegment size");
 
-// What the water generator copies its two settings from; only those are read.
+// What the constructor of the water generator takes its two settings from; the rest is unknown.
 struct Source1241d30
 {
     std::uint8_t  unk00[0xC0];  // 00

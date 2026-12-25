@@ -9,7 +9,7 @@
 // BSScrapArray::RemoveLast, BSScrapArray::DestructItems, BSScrapArray::QSize, BSScrapArray::QBuffer: SYMBOLS(tesv-2013-map)
 // BSScrapArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared here, defined in BSScrapArray_1242160.h
 // IPathingNodeGenerator::Slot02, IPathingNodeGenerator::Slot03: GUESS(low); neutral names, their parameters are not established
-// IPathingNodeGenerator::AddNode, a_nodes, nodes, unk44, a_location, a_tangent, a_point, index, count, item, i, T: GUESS(low)
+// BSScrapArray::ConstructItem, a_first, a_second, A1, A2, IPathingNodeGenerator::AddNode, a_nodes, nodes, unk44, a_location, a_tangent, a_point, index, count, item, i, T: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_1_f4.cpp:360 resembles BSScrapArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -41,8 +41,10 @@ template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:
-    // Adds an element made from a location and a direction; callee at 0x1242160 for path nodes, declared only.
-    std::uint32_t Add(BSPathingLocation a_location, NiPoint3 a_tangent);
+    // Appends an element constructed from two arguments; returns its index, or 0xFFFFFFFF when there is no room. Callee at
+    // 0x1242160 for path nodes; defined in BSScrapArray_1242160.h.
+    template <class A1, class A2>
+    std::uint32_t Add(A1 a_first, A2 a_second);
 
     // The elements.
     void* QBuffer() noexcept { return _data; }
@@ -50,6 +52,7 @@ public:
     // The element count.
     std::uint32_t QSize() const noexcept { return iSize; }
 
+    // The element at an index, which is not checked.
     T& operator[](std::uint32_t index) noexcept { return static_cast<T*>(QBuffer())[index]; }
 
     // Destroys the last element and takes it off the count.
@@ -60,6 +63,10 @@ public:
     }
 
 private:
+    // Constructs an element in the given storage.
+    template <class A1, class A2>
+    void ConstructItem(T* item, A1 a_first, A2 a_second);
+
     // Destroys count elements, starting at index.
     void DestructItems(std::uint32_t index, std::uint32_t count)
     {
@@ -88,3 +95,4 @@ struct IPathingNodeGenerator
     BSScrapArray<BSPathingNode>* nodes;  // 08
 };
 static_assert(offsetof(IPathingNodeGenerator, nodes) == 0x08, "nodes offset");
+static_assert(sizeof(IPathingNodeGenerator) == 0x10, "IPathingNodeGenerator size");
