@@ -36,8 +36,7 @@ public:
 
     // A new manager of the given kind.
     explicit hkpContactMgr(Kind a_kind) : type(a_kind) {}
-    // Has nothing to give back.
-    ~hkpContactMgr() override {}
+    ~hkpContactMgr() override;  // 00, not reconstructed here
 
     Kind type;  // 10
 };
@@ -49,8 +48,7 @@ class hkpDynamicsContactMgr : public hkpContactMgr
 public:
     // A new manager of the given kind.
     explicit hkpDynamicsContactMgr(Kind a_kind) : hkpContactMgr(a_kind) {}
-    // Has nothing to give back.
-    ~hkpDynamicsContactMgr() override {}
+    ~hkpDynamicsContactMgr() override;  // 00, not reconstructed here
 
     hkpWorld* world;  // 18
 };

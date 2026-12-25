@@ -16,11 +16,10 @@ std::int32_t CountSetBitsbec900(const std::uint32_t* a_words, std::int32_t a_bit
     // The last word comes first, without the bits past the end.
     // NOTE: original reads a word in front of the array when a_bitCount is zero or less; the loop then does not count it.
     std::uint32_t word = a_words[wordCount - 1] & LowBitsbec900(((a_bitCount - 1) & (kWordBitsbec900 - 1)) + 1);
-    // Each pass counts the word held so far and takes the next one from the front. The one taken by the last pass is the
-    // last word again, and it is not counted a second time.
-    for (std::int32_t i = 0; i < wordCount; ++i) {
+    // The walk holds one word, and its step fetches the next one from the front.
+    // NOTE: original also fetches after the last pass: that is the last word again, and it is not counted a second time.
+    for (std::int32_t i = 0; i < wordCount; word = a_words[i++]) {
         total += CountBitsOfWordbec900(word);
-        word = a_words[i];
     }
     return total;
 }

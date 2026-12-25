@@ -6,7 +6,7 @@
 // StdAllocator_1342f80: GUESS(low) EXE_RTTI STANDIN; partial view of bnet::impl::StdAllocator (unmapped/support/StdAllocator.h), a class the image's type information names; that class declares no allocate, which this view adds, and this view writes the test of the two hooks out in deallocate
 // HooksAreSet1342f80, StdAllocator_1342f80::rebind, ::other, ::allocate, ::deallocate, a_count, a_block, T, U: GUESS(low)
 // WideBlock1342f80: GUESS(low); a short name for the instance
-// std::vector, std::vector::_Reallocate_exactly: OBSERVED; from the standard header <vector>
+// std::vector, std::vector::_Reallocate_exactly: the standard library's own names
 // std::size_t: the standard library's own names
 #pragma once
 

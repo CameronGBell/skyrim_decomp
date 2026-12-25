@@ -5,7 +5,7 @@
 // bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
 // Element1452340, unk00: GUESS(low) STANDIN; what the elements are is not known
 // Elements1452340: GUESS(low); a short name for the instance
-// std::vector, std::vector::emplace_back, std::vector::_Emplace_reallocate: OBSERVED; from the standard header <vector>
+// std::vector, std::vector::emplace_back, std::vector::_Emplace_reallocate: the standard library's own names
 #pragma once
 
 #include <vector>
@@ -23,5 +23,5 @@ static_assert(sizeof(Element1452340) == 0x70, "the distance between two elements
 using Elements1452340 = std::vector<Element1452340, bnet::impl::StdAllocator<Element1452340>>;
 
 // Not reconstructed here: the library's step that adds an element when the block is full. callee: 0x1450700
-// The function calls the instance at 0x1450700 and does not contain it, so it is only declared here.
+// noinline: the target calls this instance out of line, as its own body at 0x1450700 (0x1452340 jumps to it).
 extern template Element1452340* Elements1452340::_Emplace_reallocate<>(Element1452340* const);
