@@ -5,18 +5,6 @@
 // CI hash: 0x5c90a0 ?Start@InvisibilityEffect@@UEAAXXZ
 #include "InvisibilityEffect_5c90a0.h"
 
-// The larger of the two values.
-inline float Max(float a_left, float a_right)
-{
-    return a_left > a_right ? a_left : a_right;
-}
-
-// The smaller of the two values.
-inline float Min(float a_left, float a_right)
-{
-    return a_left < a_right ? a_left : a_right;
-}
-
 // Starts the effect, makes the target opaque and sets the refraction that its invisibility value asks for.
 void InvisibilityEffect::Start()
 {
