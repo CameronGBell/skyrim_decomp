@@ -14,6 +14,7 @@
 // cache, rootLocation, unk8170: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // detail::BSTScatterTableSentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, freeCount, freeIndex, sentinel, entries, table, tableSize, tombstoneCount, active, hits, misses, ctrl, kFirstSize: GUESS(low)
+// BaseEntry, baseQueues, unk10: GUESS(low) STANDIN
 // items, freeItems, kItems, map, pool, unk00, unk08, unk20, unk30, unk34, i, a_size: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_2_o2.cpp:920 resembles EntryDBBase::EntryDBBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -74,13 +75,14 @@ namespace BSResource
         extern const unsigned char BSTScatterTableSentinel[];
     }
 
-    // The memory of the hash tables, from the game heap.
+    // Gives the memory of an entry table; its unit has another view of it.
     void* AllocateTable(std::uint32_t a_size);  // callee at 0xecf950, declared only
 
     // The hash map at the front of a database. A partial view: only its empty state is known.
     class EntryMap
     {
     public:
+        // Starts empty, without storage.
         EntryMap() :
             capacity(0),
             freeCount(0),
@@ -90,7 +92,7 @@ namespace BSResource
         {
         }
 
-        ~EntryMap();
+        ~EntryMap();  // declared only
 
         std::uint64_t unk00;      // 00
         std::uint32_t unk08;      // 08
@@ -108,6 +110,7 @@ namespace BSResource
     public:
         static constexpr std::uint32_t kFirstSize = 0x40;
 
+        // Allocates the first table and clears it.
         EntryCache() :
             table(static_cast<void**>(AllocateTable(kFirstSize * sizeof(void*)))),
             tableSize(kFirstSize),
@@ -120,7 +123,7 @@ namespace BSResource
             std::memset(table, 0, kFirstSize * sizeof(void*));
         }
 
-        ~EntryCache();
+        ~EntryCache();  // declared only
 
         void**        table;           // 00
         std::uint32_t tableSize;       // 08
@@ -131,22 +134,25 @@ namespace BSResource
         long          ctrl;            // 1C
     };
 
-    // A slot of the pool a database hands out.
+    // An item of a database's pool. Its use is unknown; the constructor fills all three words with one marker value.
     class PoolItem
     {
     public:
-        PoolItem();
-        ~PoolItem();
+        PoolItem();   // callee at 0x50d060, declared only
+        ~PoolItem();  // callee at 0x50d8f0, declared only
 
-        std::uint8_t unk00[0x18];  // 00
+        std::uint64_t unk00;  // 00
+        std::uint64_t unk08;  // 08
+        std::uint64_t unk10;  // 10
     };
 
-    // A fixed pool with a list of its free slots.
+    // A fixed set of items and a list of pointers to them.
     class ItemPool
     {
     public:
         static constexpr std::uint32_t kItems = 0x400;
 
+        // Lists every item as free.
         ItemPool() :
             freeCount(kItems)
         {
@@ -165,7 +171,7 @@ namespace BSResource
     struct EntryQueue
     {
         EntryQueue();   // callee at 0x50d040, declared only
-        ~EntryQueue();  // declared only
+        ~EntryQueue();  // callee at 0x50d890, declared only
 
         // Takes the first entry; false when the queue is empty.
         bool PopFront(E*& a_entry)
@@ -265,6 +271,7 @@ namespace BSResource
     template <class E, std::uint32_t Count>
     struct EntryQueueRing
     {
+        // Starts at the first queue.
         EntryQueueRing() :
             uiTurn(0)
         {
@@ -303,6 +310,7 @@ namespace BSResource
         using EntryType = Entry<typename Traits::Resource, CArgs>;
         using DBTraits = Traits;
 
+        // Starts with an empty map.
         EntryDBTraits() :
             unk30(0)
         {
@@ -336,6 +344,7 @@ namespace BSResource
             }
         }
 
+        // Starts empty, without a root location.
         EntryDBBase() :
             rootLocation(nullptr),
             unk8170(nullptr)
@@ -350,6 +359,8 @@ namespace BSResource
         void*                                                       unk8170;        // 8170
     };
 
+    class BaseEntry;
+
     // The interface of all databases. A partial view: only the destructor slot is declared.
     class IEntryDB
     {
@@ -357,7 +368,7 @@ namespace BSResource
         IEntryDB();  // callee at 0xecd450, declared only; its unit has its own view of the class
         virtual ~IEntryDB();
 
-        std::uint8_t unk08[0xc8];  // 08
+        EntryQueueRing<BaseEntry, 8> baseQueues;  // 08, what the queues hold is unknown
     };
 
     // A database of one kind of resource.
