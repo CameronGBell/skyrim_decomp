@@ -8,24 +8,24 @@
 // CI hash: 0x1377020 ??0?$DescribedRequest1376c50@UReply1377020@@@@QEAA@AEBURequestDescription1376c50@@$$QEAU?$RequestCallback@UReply1377020@@@@@Z
 #include "DescribedRequest1376c50.h"
 
-// Starts the request from the description, then takes over its headers and hidden fields.
+// Makes the request for the address and method of the description, then takes over its headers and its four lists of field names.
 template <class Reply>
 DescribedRequest1376c50<Reply>::DescribedRequest1376c50(const RequestDescription1376c50& a_description, RequestCallback<Reply>&& a_callback) :
     WebRequest<Reply>(a_description.host, a_description.port, a_description.path, a_description.method, false,
         a_description.HasHiddenFields(), true, static_cast<RequestCallback<Reply>&&>(a_callback))
 {
-    AddHeaders(a_description.headers);
+    this->AddHeaders(a_description.headers);
     for (FieldNameList<10>::Reader reader(a_description.hiddenRequestValues); reader.IsValid(); reader.Next()) {
-        HideRequestValue(reader.field->text);
+        this->HideRequestValue(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenRequestLists); reader.IsValid(); reader.Next()) {
-        HideRequestList(reader.field->text);
+        this->HideRequestList(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenResponseValues); reader.IsValid(); reader.Next()) {
-        HideResponseValue(reader.field->text);
+        this->HideResponseValue(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenResponseLists); reader.IsValid(); reader.Next()) {
-        HideResponseList(reader.field->text);
+        this->HideResponseList(reader.field->text);
     }
 }
 
