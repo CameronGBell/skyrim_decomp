@@ -314,6 +314,7 @@ namespace BGSTerrainVisibilityDataDB
     struct DBTraits
     {
         using Resource = BGSTerrainVisibilityData*;
+        static constexpr std::uint32_t kReleaseQueues = 16;
     };
 }
 
@@ -343,6 +344,7 @@ namespace BSTextureDB
     struct DBTraits
     {
         using Resource = NiPointer<NiTexture>;
+        static constexpr std::uint32_t kReleaseQueues = 32;
     };
 }
 
