@@ -6,12 +6,15 @@ the squash, the record commit, the merge of main into a branch and the tree clea
 stages that inspect source content (lints, leak scan, origin check) are stubbed. Every fixture is invented: unit names,
 hashes and RVAs are synthetic and no game byte appears anywhere.
 """
+import atexit
 import contextlib
+import functools
 import io
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -50,6 +53,34 @@ def unit(rva, extra=''):
 
 def unit_path(rva):
     return f'reconstruction/fx/U{rva:x}.cpp'
+
+
+def git_path(path):
+    return path.as_posix()
+
+
+@functools.cache
+def world_template():
+    """The repositories every World starts from, built once per process: copying them takes far less than git does."""
+    made = tempfile.TemporaryDirectory()
+    atexit.register(made.cleanup)
+    top = Path(made.name)
+    src = top / 'src'
+    git(top, 'init', '-q', '--bare', '-b', 'main', git_path(top / 'origin.git'))
+    git(top, 'clone', '-q', git_path(top / 'origin.git'), 'src')
+    for name, text in {
+            'builds/target.json': json.dumps({'build_id': BUILD}),
+            'data/progress.json': json.dumps({'functions': []}),
+            'docs/reviewer-runbook.md': '## Checklist (per function)\n- check it\nFor a change to the comparator\n',
+            f'reports/{BUILD}/.keep': '', 'reconstruction/fx/.keep': ''}.items():
+        path = src / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    git(src, 'add', '-A')
+    git(src, 'commit', '-q', '-m', 'base')
+    git(src, 'push', '-q', 'origin', 'HEAD:main')
+    git(top, 'clone', '-q', git_path(top / 'origin.git'), 'root')
+    return top
 
 
 class FakeCI:
@@ -255,23 +286,15 @@ class World:
         tmp = tempfile.TemporaryDirectory()
         test.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name)
-        self.origin = self.dir / 'origin.git'
-        git(self.dir, 'init', '-q', '--bare', '-b', 'main', str(self.origin))
-        self.src = self.dir / 'src'
-        git(self.dir, 'clone', '-q', str(self.origin), str(self.src))
-        for name, text in {
-                'builds/target.json': json.dumps({'build_id': BUILD}),
-                'data/progress.json': json.dumps({'functions': []}),
-                'docs/reviewer-runbook.md': '## Checklist (per function)\n- check it\nFor a change to the comparator\n',
-                f'reports/{BUILD}/.keep': '', 'reconstruction/fx/.keep': ''}.items():
-            path = self.src / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
-        git(self.src, 'add', '-A')
-        git(self.src, 'commit', '-q', '-m', 'base')
-        git(self.src, 'push', '-q', 'origin', 'HEAD:main')
-        self.root = self.dir / 'root'
-        git(self.dir, 'clone', '-q', str(self.origin), str(self.root))
+        self.origin, self.src, self.root = (self.dir / name for name in ('origin.git', 'src', 'root'))
+        template = world_template()
+        shutil.copytree(template, self.dir, dirs_exist_ok=True)
+        for clone in (self.src, self.root):  # the clones name their origin by its full path
+            config = clone / '.git/config'
+            text = config.read_text(encoding='utf-8')
+            line = f'\turl = {git_path(template)}/origin.git\n'
+            assert text.count(line) == 1, text
+            config.write_text(text.replace(line, f'\turl = {git_path(self.dir)}/origin.git\n'), encoding='utf-8')
         (self.root / '.local').mkdir()
         self.github, self.ci, self.reviewers = FakeGitHub(self), FakeCI(), Reviewers()
         self.on_compile = None
@@ -1849,6 +1872,17 @@ class SmallFixTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7).get('fix_declined'), [0x1000, 0x2000])
         self.assertNotIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
         self.assertEqual(len(self.asked), 1)
+
+    def test_the_comment_counts_only_the_functions_the_fix_touched(self):
+        self.refuse_until_fixed()
+        self.reject = {0x1000}
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)
+        self.bot.decline_small_fix(7, self.old)
+        self.assertIsInstance(self.run_pr()[0], pr_bot.SmallFixOffered)  # now both are offered
+        self.fix(self.bot.work / 'fix' / f'pr7-{self.old[:12]}', unit_path(0x1000))
+        with mock.patch.object(self.bot, 'say') as say:
+            self.push()
+        self.assertIn('kept 1 function(s) out', say.call_args[0][1])
 
     def test_land_before_any_offer_declines_every_rejection(self):
         self.bot.decline_small_fix(7, self.old)
