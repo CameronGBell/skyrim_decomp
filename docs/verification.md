@@ -155,13 +155,15 @@ A function is accepted only when ALL of these hold:
    decision WITHOUT a calibration (`docs/authorizations.md`, Notes). The Gemini 4 Hydrogen class
    as a Reviewer is admitted as `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, and
    `gemini-4-hydrogen-medium`, under every profile, for ordinary, delta and full reviews (not
-   strong duties).
+   strong duties). The Gemini Helium class replaces Hydrogen in that role, with the same limits, as
+   `gemini-helium-xhigh`, `gemini-helium-high`, and `gemini-helium-medium`; Hydrogen stays admitted
+   for reviews already made and for operators still set to it.
 
    The Sol class as the strong Reviewer is admitted only as `gpt-6.1-sol` under `claude-low`
    for any review. Terra is the default Reviewer. For the strong duties (confirmation of a
    non-Opus `escalate` before the maintainer, and reviews of comparator, validator, verifier or
    acceptance-rule changes) the tools admit Gemini 4 Neon, Sonnet, Sol or Opus, never Terra or
-   Gemini 4 Hydrogen. Unlike Terra,
+   Gemini Hydrogen or Helium. Unlike Terra,
    Sol was admitted by maintainer decision WITHOUT a calibration:
    "sol is goood enough dont waste time" (`docs/authorizations.md`, Notes). Sol may give a fresh
    function review when confirming an escalation. Outside `claude-low`, Gemini 4 Neon, Sonnet or

@@ -39,6 +39,7 @@ import argparse
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
+import functools
 import hashlib
 import json
 import ntpath
@@ -59,6 +60,7 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import gh_reads
 import rest_fallback
 import rva_headers
 import agent_advice
@@ -375,6 +377,20 @@ def git(ctx, *args, check=True, cwd=None):
     if check and proc.returncode != 0:
         raise Stop(USAGE, f'git {" ".join(args)} failed: {proc.stderr.strip()[:300]}')
     return proc.stdout.strip()
+
+
+def git_push(ctx, remote, refspec):
+    """git push that first asks the server which commits it has.
+
+    A push otherwise compares only branch tips. Once main has moved past the last fetch no tip is known here,
+    and git uploads the whole history, hundreds of megabytes, for a change of a few files.
+    """
+    count = int(ctx.env.get('GIT_CONFIG_COUNT') or 0)
+    env = {**ctx.env, 'GIT_CONFIG_COUNT': str(count + 1), f'GIT_CONFIG_KEY_{count}': 'push.negotiate',
+           f'GIT_CONFIG_VALUE_{count}': 'true'}
+    proc = ctx.run(['git', 'push', remote, refspec], cwd=ctx.repo, env=env, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise Stop(USAGE, f'git push {remote} {refspec} failed: {proc.stderr.strip()[:300]}')
 
 
 PATHS_PER_CALL = 100  # keeps one command line well under the 32,767 characters Windows allows (#3313)
@@ -836,7 +852,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
     from object_shape import object_problem
-    from source_digest import include_closure, recipe_flag_problem
+    from check_source_digest import fresh_closure as include_closure
+    from source_digest import recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
     # The compiler reports opened files from the real working directory, so compare against that.
@@ -915,6 +932,9 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
                                                                        else Path('/nonexistent-toolchain'))
     if outside and ctx.platform == 'darwin':
         outside = fold_case_includes(outside, root, closure, repo_files)
+        if roots:
+            folded, outside = unit_build.fold_case_toolchain(outside, root, Path(roots[0]))
+            tool_count += folded
     if outside:
         raise Stop(UNIT, f'{len(outside)} included file(s) outside the repository and the toolchain: '
                    + ', '.join(outside[:3]), 'include only reconstruction/ headers and the toolchain\'s own',
@@ -1018,13 +1038,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def build_pack(image_bytes, rva, size, identity, names):
-    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
-    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+def decode_pack(image, rva, size, names, *, facts=None):
+    """The code, instructions, references and decode note shared by local packs and the bot's missing functions."""
     from bind import switch_table_offset
-    from pecoff import PeImage
     import x64
-    image = PeImage(image_bytes)
     _sec, code = image.read(rva, size, 'function')
     rows, refs, note = [], {}, None
     try:
@@ -1053,10 +1070,19 @@ def build_pack(image_bytes, rva, size, identity, names):
             r = refs.setdefault(target, {'target_rva': target, 'kind': kind, 'at': [],
                                          'community_names': [{'name': n, 'kind': 'name'} for n in names.get(target, [])]})
             r['at'].append(off + field[0])
-    note = add_funclet_references(image_bytes, rva, refs, names) or note
+    note = add_funclet_references(image.blob, rva, refs, names, facts) or note
+    return code, rows, list(refs.values()), note
+
+
+def build_pack(image_bytes, rva, size, identity, names):
+    """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
+    calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from pecoff import PeImage
+    image = PeImage(image_bytes)
+    code, rows, refs, note = decode_pack(image, rva, size, names)
     pdata = [e for e in image.runtime_functions() if rva <= e[0] < rva + size]
     pack = {'pack_schema': 1, 'source': 'local-exe', 'identity': dict(identity, name_how=None),
-            'bytes_hex': code.hex(), 'instructions': rows, 'references': list(refs.values()),
+            'bytes_hex': code.hex(), 'instructions': rows, 'references': refs,
             'unwind_entries': len(pdata), 'note': note}
     life = object_lifetimes(image_bytes, rva)
     if life:
@@ -1138,7 +1164,7 @@ def find_objdump(ctx):
     return None
 
 
-def write_pack(ctx, exe, fn, names):
+def write_pack(ctx, exe, fn, names, decompile=True):
     rva, size = fn['rva'], fn['size']
     dest = ctx.private / 'packs' / fn['build_id'] / f'0x{rva:x}'
     dest.mkdir(parents=True, exist_ok=True)
@@ -1156,7 +1182,7 @@ def write_pack(ctx, exe, fn, names):
             (dest / 'listing.txt').write_text(''.join(f'  +0x{r[0]:03x}  {r[2].upper()}\n' for r in rows))
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
-    if load_config(ctx).get('decompiler'):
+    if decompile and load_config(ctx).get('decompiler'):
         import contrib_decompiler
         contrib_decompiler.decompile(ctx, rva, dest, required=False)
     return dest, pack
@@ -1185,6 +1211,7 @@ class GitHub:
         self._gh = None
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
+        self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
 
     def run_gh(self, argv):
         try:
@@ -1209,7 +1236,8 @@ class GitHub:
         gh = self.gh()
         if gh:
             if not self.rest.spent:
-                proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
+                proc = gh_reads.read([gh, 'api', path], lambda argv: self.ctx.run(
+                    argv, capture_output=True, text=True, encoding='utf-8'), self.reads)
                 if proc.returncode == 0:
                     return json.loads(proc.stdout)
                 if not rest_fallback.limited(proc.stderr):
@@ -1575,11 +1603,16 @@ def task_unit_claims(ctx, task, rva):
     return rva in rva_headers.claimed_rvas(texts)
 
 
-def load_task(ctx, ident=None, pick_current=False):
+def load_tasks(ctx):
+    """[(dir, task)] of every contributor task. The store is shared by all checkouts and can hold thousands."""
+    return [(p.parent, json.loads(p.read_text())) for p in task_files(ctx)]
+
+
+def load_task(ctx, ident=None, pick_current=False, loaded=None):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
-    `pick_current`, the current one when several exist)."""
-    tasks = task_files(ctx)
-    loaded = [(p.parent, json.loads(p.read_text())) for p in tasks]
+    `pick_current`, the current one when several exist). A caller that looks up several names passes
+    `load_tasks(ctx)` as `loaded`, so the store is read once."""
+    loaded = load_tasks(ctx) if loaded is None else loaded
     if ident:
         try:
             rva = parse_rva(ident) if re.fullmatch(r'(0x)?[0-9a-fA-F]+', ident) else None
@@ -3401,8 +3434,13 @@ def start(ctx, args, quiet=False):
 
     data = inventory(ctx.repo)
     target = target_manifest(ctx.repo)
+    # A written unit that only needs its task for `compare` has no use for the drafting hints, which take most of
+    # the time: the decompiler, the PDB and sibling lookups, and the open claims and PRs. It drafts nothing, so
+    # another person's claim does not stop it (`submit` still checks the claims), and it stays on this branch.
+    hints = not getattr(args, 'compare_only', False)
     # The GitHub lookups for the overlap advice do not depend on the unit, so they start now.
-    prefetch = background(prefetch_overlap_inputs, ctx) if not args.practice and not quiet else (lambda: None)
+    advise = hints and not args.practice and not quiet
+    prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
         fn = resolve_function(ctx, data, parse_rva(text))
@@ -3432,7 +3470,7 @@ def start(ctx, args, quiet=False):
     member_names = [PLAIN_NAME.fullmatch(fn.get('name') or '') for fn in fns]
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
-    if not args.practice and not quiet and not getattr(args, 'force', False):
+    if advise and not getattr(args, 'force', False):
         fresh = start_claim_conflicts(ctx, fns, target['build_id'])
         if fresh:
             first = min(fresh)
@@ -3449,7 +3487,7 @@ def start(ctx, args, quiet=False):
             owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
             raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
                        'start needs --class with the plain class name',
-                       f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
+                       f'{ctx.cli} start {" ".join(format(fn["rva"], "#x") for fn in fns)} --class {owner}')
         if not free and not all(member_names):
             raise Stop(USAGE, 'start takes one plain free-function name or plain Class::Method names from one class',
                        f'{ctx.cli} next')
@@ -3469,7 +3507,7 @@ def start(ctx, args, quiet=False):
     # The open-PR lookup is network latency with no dependency on the rest of start: overlap it with the
     # local work and report it once that is done.
     overlap_job = None
-    if cpp and not args.practice and not quiet:
+    if cpp and advise:
         overlap_job = background(lambda: (prefetch(), overlap_items(ctx, [cpp]))[1])
     if cpp:
         header = Path(cpp).with_suffix('.h').as_posix()
@@ -3479,6 +3517,9 @@ def start(ctx, args, quiet=False):
     if area is None:
         raise Stop(USAGE, f'no area rule for class {cls} (reconstruction/README.md, "Layout")',
                    f'{ctx.cli} start {" ".join(args.rva)} --area <area>  (ask in your claim issue which area)')
+    if not hints and not (ctx.repo / cpp).is_file():
+        raise Stop(USAGE, f'--compare-only needs a written unit; {cpp} does not exist',
+                   f'{ctx.cli} start {" ".join(args.rva)}')
     tid = task_id_for(Path(cpp).stem, args.practice)
     tdir = task_dir(ctx, tid)
     old = attempt_progress.read_json(tdir / 'task.json')
@@ -3492,7 +3533,7 @@ def start(ctx, args, quiet=False):
     by_rva = {e['rva']: n for n, e in smap.items() if isinstance(e, dict) and isinstance(e.get('rva'), int)}
     functions = {parse_rva(f['rva']): f for f in old.get('functions', [])}
     for fn in fns:
-        dest, _pack = write_pack(ctx, exe, fn, names)
+        dest, _pack = write_pack(ctx, exe, fn, names, decompile=hints)
         entry = functions.setdefault(fn['rva'], {
             'rva': f'0x{fn["rva"]:x}', 'size': fn['size'],
             'symbol': by_rva.get(fn['rva']) or f'unbound:{fn["name"]}',
@@ -3511,12 +3552,13 @@ def start(ctx, args, quiet=False):
                        '(VS2015 Update 2) and `vs2015u1` (Update 1)')
     recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
-    sibling = sibling_section(ctx, cls, sorted(functions)) if cls else []
+    sibling = sibling_section(ctx, cls, sorted(functions)) if cls and hints else []
     if sibling:
         (tdir / 'sibling.md').write_text(f'# {cls}: pointers into the FNV decompilation (private)\n'
                                          + '\n'.join(sibling) + '\n')
     from header_index import advice as header_advice
-    declaration_advice = [hint for match in member_names if match for hint in header_advice(ctx.repo, *match.groups())]
+    declaration_advice = [hint for match in member_names if match and hints
+                          for hint in header_advice(ctx.repo, *match.groups())]
     created = []
     existing = (ctx.repo / cpp).is_file()
     extending_skeleton = existing and BODY_MARKER in (ctx.repo / cpp).read_text(encoding='utf-8-sig')
@@ -3547,7 +3589,7 @@ def start(ctx, args, quiet=False):
         write_source(ctx.repo / cpp, cpp_text)
         created.append(cpp)
         save_config(ctx, drafted_by=drafted)
-    if not args.practice and (created or extending_skeleton):
+    if hints and not args.practice and (created or extending_skeleton):
         drafted = args.drafted_by or load_config(ctx).get('drafted_by') or 'unknown'
         text = (ctx.repo / cpp).read_text()
         claimed = rva_headers.claimed_rvas([text, (ctx.repo / header).read_text() if (ctx.repo / header).is_file() else ''])
@@ -3578,7 +3620,7 @@ def start(ctx, args, quiet=False):
             'drafter_model': getattr(args, 'model', None) or load_config(ctx).get('model') or load_config(ctx).get('drafted_by'),
             'contrib': {'practice': bool(args.practice), 'unit': [header, cpp], 'profile': prof['name']}}
     branch = None
-    if not args.no_branch and not args.practice:
+    if hints and not args.no_branch and not args.practice:  # another branch could hold an older copy of the unit
         branch = f'contrib/{tdir.name[len("contrib-"):]}'
         exists = ctx.run(['git', 'rev-parse', '--verify', '--quiet', branch], cwd=ctx.repo,
                          capture_output=True).returncode == 0
@@ -3588,16 +3630,18 @@ def start(ctx, args, quiet=False):
     (tdir / 'task.json').write_text(json.dumps(task, indent=2) + '\n')
     refresh_symbols(ctx, tdir, target['build_id'])
     packs = [f['pack'] for f in task['functions']]
-    pdb, suggestions = pdb_names(ctx), {}
+    pdb, suggestions = pdb_names(ctx) if hints else None, {}
     for fn in fns:
         found = pdb.suggest(fn['rva']) if pdb else None
         if found:
             suggestions[f'0x{fn["rva"]:x}'] = {'name': found.name, 'label': found.label, 'source': found.source}
-    import x64_lookup
-    x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
-                                             ctx.local / 'sources', find_objdump(ctx), exe, fns)
-    x64_lookup.write_record(tdir, x64_record)
-    fact_lines = pdb_fact_lines(ctx, fns)
+    x64_lines, fact_lines = [], []
+    if hints:
+        import x64_lookup
+        x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
+                                                 ctx.local / 'sources', find_objdump(ctx), exe, fns)
+        x64_lookup.write_record(tdir, x64_record)
+        fact_lines = pdb_fact_lines(ctx, fns)
     if overlap_job:
         import unit_overlap
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
@@ -3615,9 +3659,9 @@ def start(ctx, args, quiet=False):
                     + (' and decomp.c (untrusted hint)' if (Path(p) / 'decomp.c').is_file() else ''))
         if sibling:
             ctx.say(f'sibling source pointers (FNV; shape and names only, never evidence): {tdir / "sibling.md"}')
-        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
+        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns) if hints else []:
             ctx.say(line)
-        if cls:
+        if cls and hints:
             for line in symbol_name_hints(ctx.repo, cls, fns):
                 ctx.say(line)
         for line in fact_lines:
@@ -3628,8 +3672,8 @@ def start(ctx, args, quiet=False):
                 + f' Hard cap: {prof["contrib_max_tries"]} compare runs. {prof["cost"]}')
     return OK, {'task': tdir.name, 'unit': [header, cpp], 'created': created, 'packs': packs, 'branch': branch,
                 'practice': bool(args.practice), 'declarations': declaration_advice,
-                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json'),
-                 'pdb': pdb_hints(ctx.repo, fns),
+                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json') if hints else None,
+                 'pdb': pdb_hints(ctx.repo, fns) if hints else [],
                 'pdb_facts': fact_lines,
                 'profile': prof['name'], 'read': prof['contrib_docs'], 'max_tries': prof['contrib_max_tries'],
                 'cost': prof['cost'], **({'pdb_names': suggestions} if suggestions else {})}, \
@@ -4454,21 +4498,30 @@ def git_blob(ctx, ref, name):
     return proc.stdout if proc.returncode == 0 else None
 
 
+def fork_point(ctx, base, head='HEAD'):
+    """Where the branch left `base`, as the bot reads it: what main changed since is not the branch's."""
+    # `head` may be an index tree, which has no merge base; its commit is HEAD.
+    for tip in (head, 'HEAD'):
+        fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
+        if fork:
+            return fork
+    return base
+
+
 def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=False):
     """Shared deterministic submission checks; acceptance remains the project's separate gate."""
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
 
+    @functools.cache
+    def fork():
+        # Asked for only once a file passed the name checks: refusing a private file needs no Git.
+        return fork_point(ctx, base, head)
+
     def base_text(name):
-        # Where the branch left `base`, as the bot reads it: a comment removed from main since is not the branch's.
-        # `head` may be an index tree, which has no merge base; its commit is HEAD.
-        for tip in (head, 'HEAD'):
-            fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
-            if fork:
-                break
-        blob = git_blob(ctx, fork or base, name)
+        blob = git_blob(ctx, fork(), name)
         return None if blob is None else blob.decode('utf-8', 'replace')
-    problems = validate(ctx, rows, head, details, base_text)
+    problems = validate(ctx, rows, head, details, base_text, fork)
     if not problems:
         problems += publication_problems(ctx, base, rows, head, scope=scope)
     return problems
@@ -4498,7 +4551,7 @@ def prune_unused_headers(ctx, tdir, task):
     """Remove untouched starter lines for plain members with no source definition."""
     from bind import load_hints, unit_hints
     from permute import find_bodies, lex
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
 
     compiled = task['compiled']
     placeholders = {}
@@ -4601,7 +4654,7 @@ def cmd_preflight(ctx, args):
     details = {}
     with memo_scope():
         problems = intake_problems(ctx, base, head=head, files=files, details=details, scope=True)
-        reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
+        reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files], fork)
         warnings = details.get('warnings', [])
         dependents = check_dependents(ctx, changes, head, problems, warnings)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -4845,9 +4898,9 @@ def select_tasks(ctx, args):
         return picked
     if not names:
         return [load_task(ctx, None)]
-    picked = []
+    picked, loaded = [], load_tasks(ctx)
     for name in names:
-        item = load_task(ctx, name)
+        item = load_task(ctx, name, loaded=loaded)
         if all(item[0] != d for d, _t in picked):
             picked.append(item)
     return picked
@@ -4860,7 +4913,7 @@ def submit_task_blockers(ctx, tdir, task):
         summary = json.loads((tdir / 'last-compare.json').read_text())
     except (OSError, ValueError):
         raise Stop(USAGE, 'no comparison yet', f'{ctx.cli} compare {tdir.name}')
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     from digest_v2 import tu_digest
     try:
         digest = tu_digest(ctx.repo, include_closure(ctx.repo, task['compiled']))
@@ -4893,7 +4946,7 @@ def hand_vtable_blockers(ctx, picked, base, files):
     `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
     blocks nothing: the bot runs it again."""
     import vtable_check
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     names, closures = {}, {}
     try:
         info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
@@ -4955,6 +5008,14 @@ def stale_tools(ctx, up=None):
 
 
 def cmd_submit(ctx, args):
+    from scoped_memo import memo_scope
+    # The accepted records are the project's and do not change while a submission is checked, so its two
+    # source checks and the confirmation list share one load of them.
+    with memo_scope():
+        return submit(ctx, args)
+
+
+def submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
         return submit_notes(ctx, args, branch)
@@ -4994,7 +5055,7 @@ def cmd_submit(ctx, args):
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation
-    reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
+    reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files], fork_point(ctx, base))
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
     claim_numbers = set()
@@ -5343,7 +5404,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     if (submit_branch(ctx, allow_default=not internal) != branch
             or git(ctx, 'rev-parse', pushed + '^{tree}') != index_tree):
         raise Stop(USAGE, 'branch or committed tree changed after preflight; inspect the commit before retrying')
-    git(ctx, 'push', push, f'{pushed}:refs/heads/{branch}')
+    git_push(ctx, push, f'{pushed}:refs/heads/{branch}')
     for tdir_i, task_i in picked:
         task_i['contrib']['submitted'] = branch
         (tdir_i / 'task.json').write_text(json.dumps(task_i, indent=2) + '\n')
@@ -5837,6 +5898,8 @@ def parser():
     s.add_argument('--profile', choices=CONTRIB_PROFILES,
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
+    s.add_argument('--compare-only', action='store_true',
+                   help='the unit is written: prepare its compare task on this branch, without the drafting hints (much faster)')
     s.add_argument('--force', action='store_true', help=argparse.SUPPRESS)
     s = sub.add_parser('compare')
     s.add_argument('task', nargs='?')

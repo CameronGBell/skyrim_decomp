@@ -356,7 +356,7 @@ class GhTests(unittest.TestCase):
         runner = self.run_gh
 
         def moved(argv, **kw):
-            if argv[1:] == ['api', 'repos/example/project/pulls/1']:
+            if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
                 value = pr()
                 value['head']['sha'] = OLD
                 return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
