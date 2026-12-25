@@ -4,14 +4,15 @@
 // bhkConstraint, bhkConstraint::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name bhkConstraint::IsEqual_140DE9C70
 // NiObject, NiObject::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkEntity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpEntity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
-// GetEntityA, GetEntityB, SetEntityA, SetEntityB, a_entity: GUESS(low)
+// hkpConstraintInstance, hkpEntity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named here
+// GetEntityA, GetEntityB, SetEntityA, SetEntityB, a_entity, constraint, unk08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 class bhkEntity;
+class hkpConstraintInstance;
 class hkpEntity;
 
 class NiObject
@@ -67,6 +68,8 @@ public:
     virtual void Slot2F();                     // 2F
     virtual void Slot30();                     // 30
     virtual void Slot31();                     // 31
+
+    std::uint64_t unk08;  // 08
 };
 
 class bhkConstraint : public NiObject
@@ -77,4 +80,7 @@ public:
     virtual void SetEntityB(hkpEntity* a_entity);       // 33
     virtual bhkEntity* GetEntityA();                    // 34 (+0x1A0)
     virtual bhkEntity* GetEntityB();                    // 35 (+0x1A8)
+
+    hkpConstraintInstance* constraint;  // 10
 };
+static_assert(offsetof(bhkConstraint, constraint) == 0x10, "bhkConstraint::constraint offset");
