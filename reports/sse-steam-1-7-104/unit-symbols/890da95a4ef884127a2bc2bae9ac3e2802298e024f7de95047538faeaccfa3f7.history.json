@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/890da95a4ef884127a2bc2bae9ac3e2802298e024f7de95047538faeaccfa3f7.json",
+  "versions": [
+    {
+      "sha256": "890da95a4ef884127a2bc2bae9ac3e2802298e024f7de95047538faeaccfa3f7",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f8000003f8000003f800000",
+        "?getExtractedMotionDeltaReferenceFrameInternal@hkaAnimationControl_bfd850@@QEBAXMAEAUhkQsTransformf_bfd850@@MM@Z",
+        "?Functionbfd790@Objbfd790@@QEBA_NXZ",
+        "?g_default19ba510@@3UVectorb06c90@@B"
+      ]
+    }
+  ]
+}

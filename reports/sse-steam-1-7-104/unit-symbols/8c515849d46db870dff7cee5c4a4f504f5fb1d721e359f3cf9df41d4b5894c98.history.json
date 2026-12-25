@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c515849d46db870dff7cee5c4a4f504f5fb1d721e359f3cf9df41d4b5894c98.json",
+  "versions": [
+    {
+      "sha256": "8c515849d46db870dff7cee5c4a4f504f5fb1d721e359f3cf9df41d4b5894c98",
+      "base": null,
+      "added": [
+        "__real@c0490fdb",
+        "__real@40c90fdb",
+        "__real@40490fdb",
+        "__real@c0c90fdb",
+        "?Functionbbe990@@YAMPEBUVec_bbe990@@0@Z",
+        "atan2f"
+      ]
+    }
+  ]
+}

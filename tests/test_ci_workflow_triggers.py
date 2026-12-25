@@ -1,11 +1,16 @@
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 
-WORKFLOWS = Path(__file__).resolve().parents[1] / '.github/workflows'
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import pr_bot  # noqa: E402
+
+WORKFLOWS = ROOT / '.github/workflows'
 
 
 class PrCheckWorkflow(unittest.TestCase):
@@ -138,6 +143,23 @@ class CheckWorkflowCacheCleanup(unittest.TestCase):
         self.assertEqual(['cache/restore@' in s for s in steps], [True, False])
         self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", steps[1])
         self.assertIn('cache/save@', steps[1])
+
+
+class MainRuns(unittest.TestCase):
+    text = (WORKFLOWS / 'check.yml').read_text()
+
+    def test_main_finishes_a_started_run_and_keeps_only_the_newest_waiting_commit(self):
+        concurrency = self.text.split('\nconcurrency:\n', 1)[1].split('\npermissions:', 1)[0]
+        self.assertIn('github.event.pull_request.number || github.ref }}', concurrency)
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", concurrency)
+
+    def test_only_the_squash_commit_that_a_record_commit_follows_is_not_checked(self):
+        changes = self.text.split('\n  changes:\n', 1)[1].split('\n  check:\n', 1)[0]
+        prefix = re.search(r"if: github\.event_name != 'push' \|\| "
+                           r"!startsWith\(github\.event\.head_commit\.message, '([^']+)'\)", changes)[1]
+        self.assertTrue(pr_bot.squash_message(1, 'someone', 1, [0x1000])[0].startswith(prefix))
+        for job in ('check', 'tests'):  # a job that does not need `changes` would run on that commit all the same
+            self.assertIn('needs: changes\n', self.text.split(f'\n  {job}:\n', 1)[1].split('steps:', 1)[0])
 
 
 class PublishWorkflow(unittest.TestCase):

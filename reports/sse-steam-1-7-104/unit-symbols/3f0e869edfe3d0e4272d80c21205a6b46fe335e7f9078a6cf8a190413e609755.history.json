@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f0e869edfe3d0e4272d80c21205a6b46fe335e7f9078a6cf8a190413e609755.json",
+  "versions": [
+    {
+      "sha256": "3f0e869edfe3d0e4272d80c21205a6b46fe335e7f9078a6cf8a190413e609755",
+      "base": null,
+      "added": [
+        "?SetLevel@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_31df300@@3PEAVTESObjectREFR@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function78e1a0@PlayerSkills@@QEAAXH@Z",
+        "?Function1dd430@TESActorBaseData@@QEAAXG@Z",
+        "?SetActorBaseFlag@TESActorBaseData@@QEAAXI_N0@Z",
+        "?Function1dd450@TESActorBaseData@@QEAAXG@Z",
+        "?Function1dd470@TESActorBaseData@@QEAAXG@Z",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "?Function237be0@InventoryChanges@@QEAAXXZ",
+        "?Function23c830@InventoryChanges@@QEAAXXZ",
+        "?InitLeveledItems@InventoryChanges@@QEAAXXZ",
+        "??_R0?AVTESNPC@@@8",
+        "??_R0?AVTESActorBase@@@8",
+        "?Function3c4440@TESNPC@@QEAAXPEAVActor@@_N111@Z"
+      ]
+    }
+  ]
+}

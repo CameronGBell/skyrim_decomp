@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/430899f069ef4784cb94cb833a71749389f696de757d4c9ec1c8ff13400e6461.json",
+  "versions": [
+    {
+      "sha256": "430899f069ef4784cb94cb833a71749389f696de757d4c9ec1c8ff13400e6461",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Functionfc9dd0@@YAXAEAUModelHandle_fc9dd0@@AEBUModelArgs_fc9dd0@@@Z"
+      ]
+    }
+  ]
+}

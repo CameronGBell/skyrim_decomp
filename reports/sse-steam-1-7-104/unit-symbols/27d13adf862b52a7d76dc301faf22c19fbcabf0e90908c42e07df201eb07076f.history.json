@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27d13adf862b52a7d76dc301faf22c19fbcabf0e90908c42e07df201eb07076f.json",
+  "versions": [
+    {
+      "sha256": "27d13adf862b52a7d76dc301faf22c19fbcabf0e90908c42e07df201eb07076f",
+      "base": null,
+      "added": [
+        "__imp_strcat_s",
+        "?Makepath@NiFilename_eb0170@@QEBA_NPEAD_K@Z",
+        "?g_text18245e0@@3QBDB",
+        "?g_text17f5da0@@3QBDB"
+      ]
+    }
+  ]
+}

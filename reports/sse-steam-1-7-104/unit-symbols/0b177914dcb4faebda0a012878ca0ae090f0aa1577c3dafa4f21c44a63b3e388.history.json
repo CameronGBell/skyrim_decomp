@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0b177914dcb4faebda0a012878ca0ae090f0aa1577c3dafa4f21c44a63b3e388.json",
+  "versions": [
+    {
+      "sha256": "0b177914dcb4faebda0a012878ca0ae090f0aa1577c3dafa4f21c44a63b3e388",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?StartConversation@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??0PackageLocation@@QEAA@XZ",
+        "?SetLocReference@PackageLocation@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function6a15c0@Actor@@QEAAPEAVTESPackage@@XZ",
+        "?Activate@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z",
+        "??1PackageLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

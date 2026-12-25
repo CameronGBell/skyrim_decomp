@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetFullLOSData@BGSLOSData_53e3f0@@QEBAXIPEAEII@Z": {
+      "rva": 5497840,
+      "size": 313
+    },
+    "?TestBit_53e9e0@ValueChecks@@SA_NPEBEI@Z": {
+      "rva": 5499360,
+      "size": null
+    },
+    "?SetBit_53e9b0@ValueChecks@@SAXPEAEI_N@Z": {
+      "rva": 5499312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetFullLOSData@BGSLOSData_53e3f0@@QEBAXIPEAEII@Z",
+        "rva": "0x53e3f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestBit_53e9e0@ValueChecks@@SA_NPEBEI@Z",
+        "rva": "0x53e9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBit_53e9b0@ValueChecks@@SAXPEAEI_N@Z",
+        "rva": "0x53e9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

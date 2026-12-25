@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce6e62280c88b819458434d599b584fb3c5089f0da6b9f8404d1d148fb8ddca1.json",
+  "versions": [
+    {
+      "sha256": "ce6e62280c88b819458434d599b584fb3c5089f0da6b9f8404d1d148fb8ddca1",
+      "base": null,
+      "added": [
+        "??0hkaFootPlacementIkSolver@@QEAA@AEBUSetup@0@@Z",
+        "??_7hkaFootPlacementIkSolver@@6B@",
+        "?g_vector19ba670@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

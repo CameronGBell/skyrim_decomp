@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8eb2e0ab74308a083265af04113ada13043a2f7f6b7cb1450a8e904bed39bf29.json",
+  "versions": [
+    {
+      "sha256": "8eb2e0ab74308a083265af04113ada13043a2f7f6b7cb1450a8e904bed39bf29",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z@detail@bnet_std@@UHandler1468a80@bnet@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z",
+        "??0ErrorText1468920@bnet@@QEAA@$$QEAV01@@Z",
+        "?OnResponse_146a1e0@Request146a1e0@bnet@@QEAAXAEBU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@2@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

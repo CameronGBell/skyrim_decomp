@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce4e7ba190c199725a0b9e9cb995567ca79d695c4402dfb470f073d43909842b.json",
+  "versions": [
+    {
+      "sha256": "ce4e7ba190c199725a0b9e9cb995567ca79d695c4402dfb470f073d43909842b",
+      "base": null,
+      "added": [
+        "?SetRotKeys@NiTransformData_f70db0@@QEAAXPEAXIW4KeyType@@@Z",
+        "?g_keySizeTable@@3PAY05EA"
+      ]
+    }
+  ]
+}

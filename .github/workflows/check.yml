@@ -1,20 +1,24 @@
 name: Infrastructure checks
 on:
   push:
-    # Branch changes are covered by the PR run. Every main revision keeps its full checks.
+    # Branch changes are covered by the PR run. The newest main revision always gets its full checks.
     branches: [main]
   pull_request:
     # Reconstruction-only PRs are covered by pr-check (scope + hash); nothing here reads them.
     paths-ignore: ['reconstruction/**']
-# A newer push to the same branch or PR supersedes an older run. Main keeps one run per
-# commit so every main SHA still gets its own result.
+# A newer push to a PR supersedes its older run. On main a started run finishes, so a steady stream of
+# merges still gets results, and only the newest waiting commit is kept: it holds all the ones before it.
+# The commits in between show as cancelled, which says nothing about main (pr_bot.red_run).
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
   changes:
+    # The bot's squash commit (pr_bot.squash_message) can have stale or missing records until its record
+    # commit follows, so its check could fail for that alone and hold every merge. The next commit is checked.
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Reconstruct ')
     uses: ./.github/workflows/pr-paths.yml
   check:
     needs: changes

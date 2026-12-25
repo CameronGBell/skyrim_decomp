@@ -1424,9 +1424,11 @@ class PoolTests(WorkDir):
         bot = self.pool_bot(lambda *a: self.prs(*range(1, 8)), arrived)
 
         def sleep(seconds):
-            time.sleep(0.2)
-            if len(started) >= 5:
-                release.set()
+            for _ in range(500):  # a loaded machine may take seconds to start five threads
+                if len(started) >= 5:
+                    break
+                time.sleep(0.02)
+            release.set()
         with mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers):
             running = []
             real = release.set
@@ -1518,6 +1520,34 @@ class PoolTests(WorkDir):
 
     def test_a_busy_bot_that_ran_long_enough_restarts_onto_a_new_pin(self):
         self.assertEqual(self.pinned_while_busy(step=3600.0), [1])
+
+    def test_a_busy_bot_restarts_early_once_enough_updates_have_come(self):
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('0')
+        release = threading.Event()
+        self.addCleanup(release.set)
+        bot = self.pool_bot(lambda *a: self.prs(1), lambda pr, tree: release.wait(10))
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks, drained_at, looks, read = [], [], [], pr_bot.marker_text
+
+        def sometimes_unreadable(path):
+            looks.append(1)
+            return None if len(looks) % 3 == 0 else read(path)
+
+        def sleep(seconds):
+            ticks.append(1)
+            if 'taking no new work' in out.getvalue():
+                drained_at.append(int(marker.read_text()))
+                release.set()
+            elif len(ticks) % 2:  # a look without a new pin in between must not count
+                marker.write_text(str(int(marker.read_text()) + 1))
+            self.assertLess(len(ticks), 500)
+            time.sleep(0.02)
+        with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600), \
+                mock.patch.object(pr_bot, 'marker_text', sometimes_unreadable):
+            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, watcher=object(),
+                                         watch_every=10 ** 9, clock=lambda: 0.0), 0)
+        self.assertEqual(drained_at[0], 5)
 
     def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
         self.assertEqual(self.pinned_while_busy(watcher=None), [1])

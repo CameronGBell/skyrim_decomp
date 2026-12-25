@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48ac722955d93863cf66cd0b6f7ca5ca6f12f55363832bf31ebddace5da556a7.json",
+  "versions": [
+    {
+      "sha256": "48ac722955d93863cf66cd0b6f7ca5ca6f12f55363832bf31ebddace5da556a7",
+      "base": null,
+      "added": [
+        "?Function519530@@YAXPEAVBGSTerrainNode@@@Z",
+        "?g_level3203584@@3IA",
+        "?SetTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ",
+        "?Detach@TerrainChunk_519350@@QEAAXXZ",
+        "?ClearTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ",
+        "?g_level3203588@@3IA",
+        "?Detach@DistantBlock_519350@@QEAAXXZ"
+      ]
+    }
+  ]
+}
