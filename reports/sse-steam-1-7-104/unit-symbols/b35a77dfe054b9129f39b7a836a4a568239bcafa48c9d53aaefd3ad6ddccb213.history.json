@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b35a77dfe054b9129f39b7a836a4a568239bcafa48c9d53aaefd3ad6ddccb213.json",
+  "versions": [
+    {
+      "sha256": "b35a77dfe054b9129f39b7a836a4a568239bcafa48c9d53aaefd3ad6ddccb213",
+      "base": null,
+      "added": [
+        "?Functione70050@@YAXPEAUHolderE70050@@PEAUTargetE70050@@I@Z",
+        "__imp_EnterCsE70050",
+        "?OnResetE70050@@YAXPEAX@Z",
+        "__imp_LeaveCsE70050"
+      ]
+    }
+  ]
+}

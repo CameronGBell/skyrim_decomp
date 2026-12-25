@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/07724266c09847547e42e482a5d921b3a4b40fc910d51e03d08093d8e8933437.json",
+  "versions": [
+    {
+      "sha256": "07724266c09847547e42e482a5d921b3a4b40fc910d51e03d08093d8e8933437",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1458b60@@YAPEAUSelf_1458b60@@PEAU1@PEBU1@@Z",
+        "??1Self_1458b60@@QEAA@XZ",
+        "?AssignVec_1458b60@@YAXPEAUSelf_1458b60@@PEAX1UEmptyTag_1458b60@@@Z",
+        "?AssignStr_1458b60@@YAXPEAUSmallStr_1458b60@@PEBD_K@Z",
+        "??1SmallStr_1458b60@@QEAA@XZ",
+        "??1?$vector@DV?$allocator@D@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

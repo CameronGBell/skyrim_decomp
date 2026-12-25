@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ba8e94d1b5fa653d1d1f46b29c181fd495ee180612eefb1f4b89bbae13e22be.json",
+  "versions": [
+    {
+      "sha256": "0ba8e94d1b5fa653d1d1f46b29c181fd495ee180612eefb1f4b89bbae13e22be",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Functionfd7950@@YAPEAUEntry_fd7950@@PEAUCache_fd7950@@PEBUKey_fd7950@@@Z",
+        "?g_sentinel_fd7950@@3UEntry_fd7950@@A",
+        "?LookupSlot_fd7950@@YAPEAPEAUEntry_fd7950@@PEAUCache_fd7950@@PEBUKey_fd7950@@PEAU1@@Z"
+      ]
+    }
+  ]
+}

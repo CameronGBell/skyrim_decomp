@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/69bf471e3f31d840f278b892c9a5df993da62817cebe879b30322fbdb7f7a0f7.json",
+  "versions": [
+    {
+      "sha256": "69bf471e3f31d840f278b892c9a5df993da62817cebe879b30322fbdb7f7a0f7",
+      "base": null,
+      "added": [
+        "??1?$CCallbackImpl@$00@@QEAA@XZ",
+        "??1?$CCallbackImpl@$07@@QEAA@XZ",
+        "??_7?$CCallbackImpl@$00@@6B@",
+        "__imp_SteamAPI_UnregisterCallback",
+        "??_7?$CCallbackImpl@$07@@6B@"
+      ]
+    }
+  ]
+}

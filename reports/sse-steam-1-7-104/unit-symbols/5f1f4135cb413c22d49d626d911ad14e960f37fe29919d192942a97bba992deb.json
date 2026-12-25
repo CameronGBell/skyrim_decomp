@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function12fc220@@YAXPEAUOwner_12fc220@@@Z": {
+      "rva": 19907104,
+      "size": 213
+    },
+    "?LockAcquire_12fc220@@YAXPEAULockObj_12fc220@@@Z": {
+      "rva": 20455920,
+      "size": null
+    },
+    "?PrepareOwner_12fc220@@YAXPEAUOwner_12fc220@@@Z": {
+      "rva": 20458816,
+      "size": null
+    },
+    "?LockRelease_12fc220@@YAXPEAULockObj_12fc220@@@Z": {
+      "rva": 20456016,
+      "size": null
+    },
+    "GetSlotsEnd_12fc220": {
+      "rva": 19907488,
+      "size": null
+    },
+    "??1LockGuard_12fc220@@QEAA@XZ": {
+      "rva": 19897104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12fc220@@YAXPEAUOwner_12fc220@@@Z",
+        "rva": "0x12fc220",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockAcquire_12fc220@@YAXPEAULockObj_12fc220@@@Z",
+        "rva": "0x13821f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareOwner_12fc220@@YAXPEAUOwner_12fc220@@@Z",
+        "rva": "0x1382d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockRelease_12fc220@@YAXPEAULockObj_12fc220@@@Z",
+        "rva": "0x1382250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "GetSlotsEnd_12fc220",
+        "rva": "0x12fc3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockGuard_12fc220@@QEAA@XZ",
+        "rva": "0x12f9b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

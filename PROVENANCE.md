@@ -97,6 +97,22 @@ the frame number and hash primes of LZ4 and xxHash (#4243); `Json::` texts and c
   `// SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)`
   Licence text from `LICENSE` at `bbc52b9e1bf4b22ac4616e667b06d217c6ab004e` (`1.17`), a public domain dedication.
 
+gameswf and FaceGenBaseLibrary are recorded by exception (maintainer decision in `docs/authorizations.md`, issue
+#4386). **Neither library is shown to be in the image.** gameswf is related on its author's word only (his page calls
+Scaleform GFx a commercial fork of it); FaceGenBaseLibrary is only a probable later rewrite of the FaceGen code.
+Neither is evidence about the target: only a byte match is acceptance. No lookup table of either is recorded.
+
+- gameswf: label `COMMUNITY(tu-testbed/gameswf@r1714, public-domain)`, line
+  `// SPDX-License-Identifier: LicenseRef-public-domain (gameswf, Thatcher Ulrich; full text: licenses/gameswf-r1714.txt)`
+  Subversion revision r1714 of https://sourceforge.net/p/tu-testbed/code/, folder `trunk/tu-testbed/gameswf`. Each
+  file carries its own dedication. Covered are only the files that `licenses/gameswf-r1714.txt` lists as covered;
+  the files with another contributor's notice, and the one without a notice, are named there as left out.
+- FaceGenBaseLibrary: label `COMMUNITY(singularinversions/FaceGenBaseLibrary@b114073e, MIT)`, line
+  `// SPDX-License-Identifier: MIT (FaceGenBaseLibrary, Copyright (c) 2015 Singular Inversions Inc; full text: licenses/FaceGenBaseLibrary.txt)`
+  Commit `b114073e8d7b90a49198f27049035f966625fea6` of https://github.com/SingularInversions/FaceGenBaseLibrary;
+  licence text from `source/LibFgBase/LICENSE.txt`. Only `source/LibFgBase` is covered, without its five
+  `src/portable_binary_*` files, which carry Robert Ramey's Boost notice.
+
 ### Any other open-source library
 
 No decision is needed to use the source of an open-source library that is in the target, when its licence is

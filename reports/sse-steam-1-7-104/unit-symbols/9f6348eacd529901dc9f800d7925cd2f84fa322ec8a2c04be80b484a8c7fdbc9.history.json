@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f6348eacd529901dc9f800d7925cd2f84fa322ec8a2c04be80b484a8c7fdbc9.json",
+  "versions": [
+    {
+      "sha256": "9f6348eacd529901dc9f800d7925cd2f84fa322ec8a2c04be80b484a8c7fdbc9",
+      "base": null,
+      "added": [
+        "?HasSpecialCombatFaction@TESActorBaseData_1dd8e0@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

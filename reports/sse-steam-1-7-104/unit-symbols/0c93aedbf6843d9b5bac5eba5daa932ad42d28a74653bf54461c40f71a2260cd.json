@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function267b10@@YA_NPEAUSelf_267b10@@PEAUObj_267b10@@PEAUCtx_267b10@@PEA_N@Z": {
+      "rva": 2521872,
+      "size": 214
+    },
+    "?CheckA_267b10@@YA_NPEAUSelf_267b10@@PEAUObj_267b10@@_N2@Z": {
+      "rva": 2521536,
+      "size": null
+    },
+    "?CheckB_267b10@@YA_NPEAUObj_267b10@@PEAURef_267b10@@IIIPEAI@Z": {
+      "rva": 6864512,
+      "size": null
+    },
+    "?GetMode_267b10@@YAHPEAUSelf_267b10@@PEAUCtx_267b10@@@Z": {
+      "rva": 1575952,
+      "size": null
+    },
+    "?g_ref_267b10@@3PEAURef_267b10@@EA": {
+      "rva": 52294320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function267b10@@YA_NPEAUSelf_267b10@@PEAUObj_267b10@@PEAUCtx_267b10@@PEA_N@Z",
+        "rva": "0x267b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckA_267b10@@YA_NPEAUSelf_267b10@@PEAUObj_267b10@@_N2@Z",
+        "rva": "0x2679c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckB_267b10@@YA_NPEAUObj_267b10@@PEAURef_267b10@@IIIPEAI@Z",
+        "rva": "0x68be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMode_267b10@@YAHPEAUSelf_267b10@@PEAUCtx_267b10@@@Z",
+        "rva": "0x180c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ref_267b10@@3PEAURef_267b10@@EA",
+        "rva": "0x31df2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

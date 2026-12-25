@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d8215c9b853ecd811edb481ac2dc4881d185410213331d2200615d124903a19.json",
+  "versions": [
+    {
+      "sha256": "9d8215c9b853ecd811edb481ac2dc4881d185410213331d2200615d124903a19",
+      "base": null,
+      "added": [
+        "?clear@GASSharedObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?flush@GASSharedObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?GetSize@GASSharedObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d658@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?NewObject_d2c5e0@GASEnvironment@@QEAAPEAVGASObject@@PEAV2@AEBVASConstString@@HH@Z",
+        "?SetData_dce310@GASSharedObject@@QEAAXPEAVGASEnvironment@@PEAVGASObject@@@Z",
+        "?GetMovieRoot_d27d70@GASEnvironment@@QEBAPEAVGFxMovieRoot@@XZ",
+        "?Release_cf3250@GFxState@@QEAAXXZ",
+        "?WriteFile_dcd7e0@GASSharedObject@@QEAAXPEAVGASEnvironment@@PEAVSharedObjectWriter@@@Z",
+        "?Release_cf3270@RefCountBase@@QEAAXXZ",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?Text_1905a90@@3QBDB",
+        "?CreateConstNode_d09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "?GetMember_d12890@GASObjectInterface@@QEAA_NPEAVGASEnvironment@@AEBVASConstString@@PEAVGASValue@@@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "??_7SizeVisitor@@6B@",
+        "??_7MemberVisitor@@6B@",
+        "??1GASValue@@QEAA@XZ",
+        "?DropRefs@GASValue@@QEAAXXZ"
+      ]
+    }
+  ]
+}

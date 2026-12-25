@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac8dd16847abea8f76b9f70012e79dd8b348eaaa994397218ba70a8a9ca24f90.json",
+  "versions": [
+    {
+      "sha256": "ac8dd16847abea8f76b9f70012e79dd8b348eaaa994397218ba70a8a9ca24f90",
+      "base": null,
+      "added": [
+        "?Function147bc10@@YAHPEAVSocketHolder147bc10@@@Z",
+        "__imp_connect",
+        "__imp_WSAGetLastError",
+        "__imp_closesocket",
+        "__imp_shutdown",
+        "?CloseSocket147a550@@YAXPEAVSocketHolder147bc10@@@Z"
+      ]
+    }
+  ]
+}

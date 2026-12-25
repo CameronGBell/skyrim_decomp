@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function14eb110@@YAXXZ": {
+      "rva": 21934352,
+      "size": 231
+    },
+    "?g_enabled_14eb110@@3_NA": {
+      "rva": 54344976,
+      "size": null
+    },
+    "?Fallback_14eb110@@YAXXZ": {
+      "rva": 21930704,
+      "size": null
+    },
+    "?Prepare_14eb110@@YAXXZ": {
+      "rva": 22415024,
+      "size": null
+    },
+    "?g_manager_14eb110@@3PEAVManager_14eb110@@EA": {
+      "rva": 54345888,
+      "size": null
+    },
+    "??1Manager_14eb110@@QEAA@XZ": {
+      "rva": 21943424,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?g_sceneNodes_14eb110@@3PAPEAUSceneNode_14eb110@@A": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?Function1511f00@SceneNode_14eb110@@QEAAXXZ": {
+      "rva": 22093568,
+      "size": null
+    },
+    "?g_heapState_14eb110@@3HA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_heap_14eb110@@3UHeap_14eb110@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?InitHeap_14eb110@@YAXPEAUHeap_14eb110@@PEAH@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@Heap_14eb110@@QEAAPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0Manager_14eb110@@QEAA@XZ": {
+      "rva": 21943152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function14eb110@@YAXXZ",
+        "rva": "0x14eb110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_enabled_14eb110@@3_NA",
+        "rva": "0x33d3d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Fallback_14eb110@@YAXXZ",
+        "rva": "0x14ea2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Prepare_14eb110@@YAXXZ",
+        "rva": "0x15606b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_manager_14eb110@@3PEAVManager_14eb110@@EA",
+        "rva": "0x33d40a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Manager_14eb110@@QEAA@XZ",
+        "rva": "0x14ed480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sceneNodes_14eb110@@3PAPEAUSceneNode_14eb110@@A",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1511f00@SceneNode_14eb110@@QEAAXXZ",
+        "rva": "0x1511f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapState_14eb110@@3HA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_14eb110@@3UHeap_14eb110@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitHeap_14eb110@@YAXPEAUHeap_14eb110@@PEAH@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@Heap_14eb110@@QEAAPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Manager_14eb110@@QEAA@XZ",
+        "rva": "0x14ed370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1310d6ce8d6cc792ee30c19d4c38a4ace396dbd1254203902814b30e70560c54.json",
+  "versions": [
+    {
+      "sha256": "1310d6ce8d6cc792ee30c19d4c38a4ace396dbd1254203902814b30e70560c54",
+      "base": null,
+      "added": [
+        "?LoadGame@CombatMagicCasterReanimate@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadGame@CombatMagicCaster@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadObject@BGSLoadFormBuffer@@QEAAPEAVCombatObject@@XZ",
+        "?ReadFormID@BGSLoadFormBuffer@@QEAA_NAEAI@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?kNullHandle@@3IA",
+        "?CreateRefHandle@@YAXAEAIPEAVActor@@@Z"
+      ]
+    }
+  ]
+}

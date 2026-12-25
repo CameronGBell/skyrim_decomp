@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf59b2b237cfc854ffea5a45176bbeca6e779a3be36be258d9d6ee1007a8b5bb.json",
+  "versions": [
+    {
+      "sha256": "cf59b2b237cfc854ffea5a45176bbeca6e779a3be36be258d9d6ee1007a8b5bb",
+      "base": null,
+      "added": [
+        "?Function5d3e90@@YAXHPEAX00@Z",
+        "__ImageBase",
+        "?g_first3211470@@3PAPEAXA",
+        "?g_second32115f0@@3PAPEAXA",
+        "?g_third3211770@@3PAPEAXA"
+      ]
+    }
+  ]
+}

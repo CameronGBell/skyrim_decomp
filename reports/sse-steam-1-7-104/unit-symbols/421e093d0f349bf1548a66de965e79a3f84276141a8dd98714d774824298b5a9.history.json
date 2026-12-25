@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/421e093d0f349bf1548a66de965e79a3f84276141a8dd98714d774824298b5a9.json",
+  "versions": [
+    {
+      "sha256": "421e093d0f349bf1548a66de965e79a3f84276141a8dd98714d774824298b5a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1ImageSpaceEffectRefraction@@UEAA@XZ",
+        "??_7ImageSpaceEffectRefraction@@6B@",
+        "?Function15550a0@OwnedBuffer@@QEAAPEAXXZ",
+        "?Function15550d0@OwnedBuffer@@QEAAXXZ",
+        "??1OwnedBuffer@@QEAA@XZ",
+        "??1ImageSpaceEffect@@UEAA@XZ"
+      ]
+    }
+  ]
+}
