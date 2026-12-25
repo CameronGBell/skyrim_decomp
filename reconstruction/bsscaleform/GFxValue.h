@@ -1,10 +1,16 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; public Fallout 4 sibling, named by the origin check only).
 // Code origin: original; the release follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectRelease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::kManagedBit: GUESS(low); the index of the bit that the community header gives as a mask
 // GFxValue::unk0C, GFxValue::IsManaged, GFxValue::~GFxValue, GFxValue::GFxValue, GFxValue::number: GUESS(low)
 // GFxValue::kNumber: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxValue::SetMember, GFxValue::IsDisplayObject, GFxValue::ObjectInterface::SetMember: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names, the bodies follow the pinned image listing
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:824 resembles GFxValue::SetMember (MIT; not opened while drafting)
+// kText, kDisplayObject, kTypeMask, text, a_value, a_object, a_name, a_text, a_isDisplayObject: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:126 resembles GFxValue::~GFxValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141260000_7_f4.cpp:61 resembles GFxValue::IsDisplayObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GFxValue::objectInterface, GFxValue::type, GFxValue::value: GUESS(low)
 #pragma once
 
@@ -18,15 +24,26 @@ public:
     {
     public:
         void ObjectRelease(GFxValue* a_value, void* a_object);  // callee at 0xcf6890
+        bool SetMember(void* a_object, const char* a_name, const GFxValue& a_value, bool a_isDisplayObject);  // callee at 0xcf8350
     };
 
     static constexpr std::uint32_t kManagedBit = 6;
     static constexpr std::uint32_t kNumber = 3;  // the type of a number
+    static constexpr std::uint32_t kText = 4;    // the type of a text
+    static constexpr std::uint32_t kDisplayObject = 8;
+    static constexpr std::uint32_t kTypeMask = 0x8F;
 
     // Starts as the undefined value.
     GFxValue() :
         objectInterface(nullptr),
         type(0)
+    {}
+
+    // Holds a text; it does not copy the text.
+    explicit GFxValue(const char* a_text) :
+        objectInterface(nullptr),
+        type(kText),
+        text(a_text)
     {}
 
     ~GFxValue()
@@ -35,6 +52,13 @@ public:
             objectInterface->ObjectRelease(this, value);
             objectInterface = nullptr;
         }
+    }
+
+    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    // Gives the object a member. Only a value that holds an object has an object interface.
+    bool SetMember(const char* a_name, const GFxValue& a_value)
+    {
+        return objectInterface->SetMember(value, a_name, a_value, IsDisplayObject());
     }
 
     bool IsManaged() const { return ((type >> kManagedBit) & 1) != 0; }
@@ -46,6 +70,7 @@ public:
     {
         void* value;    // 10
         double number;  // 10
+        const char* text;  // 10
     };
 };
 static_assert(sizeof(GFxValue) == 0x18, "GFxValue size");
