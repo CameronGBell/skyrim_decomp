@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling names; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling names; community declarations; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleSystemManager: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -7,6 +7,7 @@
 // BSParticleSystemManager::UpdateChildAt: GUESS(low); CrashLogger calls it GetMasterParticleSystemAtUnlocked, but it updates or removes a child and returns nothing
 // Children, RefCount, kUnusedRefCount, nullElement, a_index, a_element, a_data, old: GUESS(low)
 // NiNode, BSMasterParticleSystem and NiUpdateData come from the included header, labelled there.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141010000_1_f4.cpp:154 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

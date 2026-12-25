@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling, for one resemblance the origin check found; community declarations; CrashLogger community PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling, for one resemblance the origin check found; community declarations; CrashLogger community PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: declarations written by hand from the community headers and the pinned image listing; the body is in the matching .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiNode.h for NiNode.
@@ -12,6 +12,8 @@
 // BSMasterParticleSystem::GetTotalParticleCount: GUESS(low); as in BSMasterParticleSystem_ff0b10.h
 // BSMasterParticleSystem::unk167, MemoryContextScope, MemoryContextScope::previous, memoryContext_tls_0x768, kParticleMemoryContext: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_nood_variant.cpp:52 (CC0-1.0; MemoryContextScope::~MemoryContextScope resemblance, not opened while drafting, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18 resembles MemoryContextScope::MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400828f0.cpp:1005 resembles MemoryContextScope::~MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
