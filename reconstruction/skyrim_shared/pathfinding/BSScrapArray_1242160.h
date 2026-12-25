@@ -12,7 +12,8 @@
 
 #include "IPathingNodeGenerator_12418c0.h"
 
-// Builds a node in the given storage from its own copies of the location and the direction.
+// Builds a node in the given storage. Takes its own copies of the location and the direction, like Add: the compared
+// function makes a second copy of each before it calls the constructor.
 inline void ConstructNode(BSPathingNode* a_item, BSPathingLocation a_location, NiPoint3 a_tangent)
 {
     new (a_item) BSPathingNode(a_location, a_tangent);

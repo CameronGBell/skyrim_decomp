@@ -38,12 +38,15 @@ static_assert(offsetof(Source1241d30, valueC0) == 0xC0, "valueC0 offset");
 // Adds the nodes of a path through water between two points.
 struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator
 {
-    WaterPathPathingNodeGenerator(const Source1241d30* a_source, void* a_unk10, const NiPoint3& a_startPos, const NiPoint3& a_endPos, BSScrapArray<BSPathingNode>* a_nodes);  // compared: 0x1241d30
+    WaterPathPathingNodeGenerator(const Source1241d30* a_source, void* a_unk10, const NiPoint3& a_startPos, const NiPoint3& a_endPos, BSScrapArray<BSPathingNode>* a_nodes);  // callee at 0x1241d30, declared only; its older unit has its own view of the class
 
     // Adds a node only where it can be placed on the water; compared: 0x1241da0.
     bool AddNode(const NavMeshTrianglePoint11b6760& a_point, const NiPoint3& a_tangent) override;  // 01
+    void Slot02() override;  // 02, declared only
+    void Slot03() override;  // 03, declared only
 
-    // Places the last node of the array on the water between the two ends of the path.
+    // Tries to place the last node of the array on the water between the two ends of the path; false when that fails. The
+    // array must not be empty.
     bool PlaceLastNode() const
     {
         const WaterPathSegment segment(&startPos, &endPos);

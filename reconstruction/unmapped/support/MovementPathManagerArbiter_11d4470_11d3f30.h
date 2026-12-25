@@ -5,5 +5,3 @@
 #pragma once
 
 #include "MovementPathManagerArbiter_11d4470.h"
-
-class MovementPathManagerArbiter_11d4470;

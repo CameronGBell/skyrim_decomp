@@ -177,7 +177,7 @@ struct NavMeshTrianglePoint11b66b0
 // One triangle of a navmesh.
 struct NavMeshTriangle11b6760
 {
-    // Copies the navmesh and the triangle number.
+    // Copies the navmesh and the triangle number, one after the other; 0x12437f0 copies them the same way.
     NavMeshTriangle11b6760(const NavMeshTriangle11b6760& a_rhs) :
         navMesh(a_rhs.navMesh),
         triangle(a_rhs.triangle)
