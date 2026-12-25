@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Iterator, Valid, Next, Get, list, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
+// Iterator, Valid, Next, Get, step, index, FindById, a_id, a_event, a_localize, HasName, a_name, MakeId, kId_0, kId_6, kMadeIds, Restart, TakeContents, a_contents, a_unk1, a_unk2, OnContents15cf220, OnContents15cf290, it, request, a_size: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, MemoryManager, Instance, Allocate: from BSTArray_3aa130.h and MemoryManager.h, labelled there
 // CreationsRequest, kDefaultCount, kMostCount, At, a_index, all, FindByName, Create, a_unk, OnNamesFound, a_details, a_result, AskForAll, AskForMore, count, isComplete, limit, present, contents, missing, AskForContent, id, name, event, unk38: GUESS(low)
 #pragma once
@@ -35,21 +35,21 @@ public:
 
     static CreationsRequest* At(std::uint32_t a_index) { return static_cast<CreationsRequest**>(all.QBuffer())[a_index]; }
 
-    // Walks the list of all requests. The list pointer always is the address of that list, so the count is read from it directly.
+    // Walks the list of all requests in steps of a given length.
     struct Iterator
     {
         bool              Valid() const { return index < all.iSize; }
-        void              Next() { ++index; }
-        CreationsRequest* Get() const { return static_cast<CreationsRequest**>(list->QBuffer())[index]; }
+        void              Next() { index += step; }
+        CreationsRequest* Get() const { return At(index); }
 
-        BSTArray<CreationsRequest*, BSTArrayHeapAllocator>* list;   // 00
-        std::uint32_t                                       index;  // 08
+        std::uint32_t index;  // 00
+        std::uint32_t step;   // 04
     };
 
     // Gives the first request with the number, or null.
     static CreationsRequest* FindById(std::int32_t a_id)
     {
-        for (Iterator it = { &all, 0 }; it.Valid(); it.Next()) {
+        for (Iterator it = { 0, 1 }; it.Valid(); it.Next()) {
             CreationsRequest* request = it.Get();
             if (request->id == a_id) {
                 return request;
