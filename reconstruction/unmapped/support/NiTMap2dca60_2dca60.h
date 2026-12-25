@@ -14,7 +14,7 @@
 
 class NiAVObject;
 
-// The value of an item; its type is named after an attachment. The destructor is at 0x2dc4a0.
+// The value of an item; its type is named after an attachment.
 struct QueuedAttach2dca60
 {
     // Starts without objects.

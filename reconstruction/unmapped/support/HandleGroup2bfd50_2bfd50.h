@@ -47,7 +47,7 @@ static_assert(offsetof(HandleGroup2bfd50, handles) == 0x130, "HandleGroup2bfd50:
 class HandleOwner2bfd50
 {
 public:
-    // Shows each reference of the group to a visitor.
+    // Shows the references of the group to a visitor until it stops the walk.
     void ForEachReference(ReferenceVisitor2bfd50& a_visitor);  // compared: 0x2bfd50
 
     std::uint8_t       unk000[0x130];  // 000

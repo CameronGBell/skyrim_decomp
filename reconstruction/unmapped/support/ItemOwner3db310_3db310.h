@@ -65,5 +65,5 @@ static_assert(offsetof(State219e5c0, busyCount) == 0x160, "State219e5c0::busyCou
 
 extern State219e5c0* g_state219e5c0;  // pointer at 0x219e5c0
 
-// Runs two passes over the used items of an owner, unless the state is busy.
+// Runs two passes over the used items of an owner; the busy state can hold back both kinds of step.
 void UpdateItems3db310(ItemOwner3db310* a_owner);
