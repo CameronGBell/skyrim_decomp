@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code body; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (sibling game-code body; the pinned image listing; the public Fallout 4 sibling, named by the origin check only; the New Vegas sibling, named by the origin check only; the Fallout 3 sibling, named by the origin check only).
 // Code origin: adapted from the sibling body listed in the header; names and prototypes as labelled there
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
