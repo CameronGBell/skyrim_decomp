@@ -75,7 +75,7 @@ namespace BSResource
         extern const unsigned char BSTScatterTableSentinel[];
     }
 
-    // Gives the memory of an entry table; its unit has another view of it.
+    // Gives the memory of an entry table.
     void* AllocateTable(std::uint32_t a_size);  // callee at 0xecf950, declared only
 
     // The hash map at the front of a database. A partial view: only its empty state is known.
@@ -134,7 +134,7 @@ namespace BSResource
         long          ctrl;            // 1C
     };
 
-    // An item of a database's pool. Its use is unknown; the constructor fills all three words with one marker value.
+    // An item of a database's pool; its use is unknown.
     class PoolItem
     {
     public:
@@ -310,7 +310,7 @@ namespace BSResource
         using EntryType = Entry<typename Traits::Resource, CArgs>;
         using DBTraits = Traits;
 
-        // Starts with an empty map.
+        // Starts with an empty map and the value after it at zero.
         EntryDBTraits() :
             unk30(0)
         {
@@ -365,7 +365,7 @@ namespace BSResource
     class IEntryDB
     {
     public:
-        IEntryDB();  // callee at 0xecd450, declared only; its unit has its own view of the class
+        IEntryDB();  // callee at 0xecd450, declared only
         virtual ~IEntryDB();
 
         EntryQueueRing<BaseEntry, 8> baseQueues;  // 08, what the queues hold is unknown
