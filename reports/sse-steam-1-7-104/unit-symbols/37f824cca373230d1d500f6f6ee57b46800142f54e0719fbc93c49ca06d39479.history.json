@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37f824cca373230d1d500f6f6ee57b46800142f54e0719fbc93c49ca06d39479.json",
+  "versions": [
+    {
+      "sha256": "37f824cca373230d1d500f6f6ee57b46800142f54e0719fbc93c49ca06d39479",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSDebris_25eb70@@UEAA@XZ",
+        "??_7BGSDebris_25eb70@@6BTESForm@@@",
+        "??_7BGSDebris_25eb70@@6BBGSPreloadable@@@",
+        "?g_debrisMemInitState@@3IA",
+        "?g_debrisMemManager@@3UDebrisMemManager@@A",
+        "?Initialize@DebrisMemManager@@QEAAXPEAI@Z",
+        "?ReleaseBlock@DebrisMemManager@@QEAAXPEAX_N@Z",
+        "?ReleaseBuffer@DebrisArrayAlloc@@QEAAXXZ",
+        "??1DebrisArraySize@@QEAA@XZ",
+        "??1DebrisArrayAlloc@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1DebrisModelList25eb70@@QEAA@XZ",
+        "??_7BaseFormComponent@@6B@",
+        "??1TESForm@@UEAA@XZ"
+      ]
+    }
+  ]
+}

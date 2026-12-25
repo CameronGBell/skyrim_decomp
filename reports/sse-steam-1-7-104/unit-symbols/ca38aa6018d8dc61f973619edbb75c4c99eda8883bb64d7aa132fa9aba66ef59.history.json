@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca38aa6018d8dc61f973619edbb75c4c99eda8883bb64d7aa132fa9aba66ef59.json",
+  "versions": [
+    {
+      "sha256": "ca38aa6018d8dc61f973619edbb75c4c99eda8883bb64d7aa132fa9aba66ef59",
+      "base": null,
+      "added": [
+        "?ModifyOnStart@ValueModifierEffect@@UEAAXXZ",
+        "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b8e0925ac0146e49d4a4c11bc88953678fdb3f1675b69695e3148b6a4546b621.json",
+  "versions": [
+    {
+      "sha256": "b8e0925ac0146e49d4a4c11bc88953678fdb3f1675b69695e3148b6a4546b621",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__imp_SetEvent",
+        "__imp_ReleaseSemaphore",
+        "?ResumeThreads@IOManager@@QEAA_NXZ",
+        "?SendEvent@?$BSTEventSource@W4BSTaskManagerWaitAction@@@@QEAAXPEBW4BSTaskManagerWaitAction@@@Z"
+      ]
+    }
+  ]
+}

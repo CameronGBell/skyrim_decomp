@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffaea7c6388491c18cd823fd87b7edf85b08f9d86ec603e5dc9f4c7dd546ab92.json",
+  "versions": [
+    {
+      "sha256": "ffaea7c6388491c18cd823fd87b7edf85b08f9d86ec603e5dc9f4c7dd546ab92",
+      "base": null,
+      "added": [
+        "??0DeviceConnectEvent@@QEAA@XZ",
+        "?Functioncfb140@DeviceConnectEvent@@QEAAXH_N@Z",
+        "??_7DeviceConnectEvent@@6B@"
+      ]
+    }
+  ]
+}

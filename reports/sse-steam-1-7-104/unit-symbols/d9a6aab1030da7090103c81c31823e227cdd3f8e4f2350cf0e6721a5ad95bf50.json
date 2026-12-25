@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0TESRegionDataWeather_253b30@@QEAA@PEBVUnk24fe90@@@Z": {
+      "rva": 2439984,
+      "size": 125
+    },
+    "??0Unk24fe90@@QEAA@AEBV0@@Z": {
+      "rva": 2424464,
+      "size": null
+    },
+    "??_7TESRegionDataWeather_253b30@@6B@": {
+      "rva": 25206432,
+      "size": null
+    },
+    "??0WeatherEntryList@@QEAA@XZ": {
+      "rva": 3187024,
+      "size": null
+    },
+    "?CopyFrom@WeatherEntryList@@QEAAXPEBU1@_N@Z": {
+      "rva": 3187136,
+      "size": null
+    },
+    "??1Unk24fe90@@UEAA@XZ": {
+      "rva": 2424512,
+      "size": null
+    },
+    "??1WeatherEntryList@@QEAA@XZ": {
+      "rva": 3187088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TESRegionDataWeather_253b30@@QEAA@PEBVUnk24fe90@@@Z",
+        "rva": "0x253b30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Unk24fe90@@QEAA@AEBV0@@Z",
+        "rva": "0x24fe90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TESRegionDataWeather_253b30@@6B@",
+        "rva": "0x1809ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0WeatherEntryList@@QEAA@XZ",
+        "rva": "0x30a150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyFrom@WeatherEntryList@@QEAAXPEBU1@_N@Z",
+        "rva": "0x30a1c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Unk24fe90@@UEAA@XZ",
+        "rva": "0x24fec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WeatherEntryList@@QEAA@XZ",
+        "rva": "0x30a190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

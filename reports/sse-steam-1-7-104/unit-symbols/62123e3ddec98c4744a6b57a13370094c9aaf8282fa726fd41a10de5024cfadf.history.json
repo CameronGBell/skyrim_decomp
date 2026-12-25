@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62123e3ddec98c4744a6b57a13370094c9aaf8282fa726fd41a10de5024cfadf.json",
+  "versions": [
+    {
+      "sha256": "62123e3ddec98c4744a6b57a13370094c9aaf8282fa726fd41a10de5024cfadf",
+      "base": null,
+      "added": [
+        "?RestartTimer@BSSystemMonitor_1594970@@SAXH@Z",
+        "?StartTimer@BSSystemMonitor_1594970@@SAXH@Z",
+        "?g_monitorTimers@@3PAUMonitorTimer@@A",
+        "?QueryPerformanceCounterTicks@@YA_JXZ"
+      ]
+    }
+  ]
+}

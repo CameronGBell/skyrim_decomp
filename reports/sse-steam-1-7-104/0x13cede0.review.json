@@ -1,0 +1,21 @@
+{
+  "build_id": "sse-steam-1-7-104",
+  "code_section_sha256": "6dfd88971fa34471477241f7988d652c4652c99b2a29ce093a4ff4300883f8db",
+  "escalation_category": "none",
+  "function_id": "sse-steam-1-7-104-0x13cede0",
+  "naming_findings": [],
+  "previous_code_section_sha256": null,
+  "previous_review_sha256": null,
+  "previous_source_digest": null,
+  "review_date": "2026-12-25",
+  "review_kind": "full",
+  "review_record_schema": 3,
+  "review_sha256": "d9d07d1824fda3677dd03052e935bbb7055179fd09eaa92ac2063a7a1f3b1bf9",
+  "review_task_id": "pr-bot-4267-cd9c1622",
+  "reviewer_model": "gemini-helium-high",
+  "rva": 20770272,
+  "size": 527,
+  "source_digest": "82752be930968b9a378c41f2514f10a04dadea9cb8987660f842c2c257b32b5b",
+  "source_digest_method": "tu-sha256-v2",
+  "verdict": "approve"
+}

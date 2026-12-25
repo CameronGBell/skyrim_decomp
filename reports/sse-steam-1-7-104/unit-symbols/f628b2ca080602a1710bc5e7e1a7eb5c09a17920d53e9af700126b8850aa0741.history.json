@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f628b2ca080602a1710bc5e7e1a7eb5c09a17920d53e9af700126b8850aa0741.json",
+  "versions": [
+    {
+      "sha256": "f628b2ca080602a1710bc5e7e1a7eb5c09a17920d53e9af700126b8850aa0741",
+      "base": null,
+      "added": [
+        "?Functionb8db40@@YAHPEBVhkpMoppCode@@PEBX11@Z",
+        "?Functionb95510@Machineb95510@@QEAA?AUhkBool@@PEBVhkpMoppCode@@PEBX11@Z"
+      ]
+    }
+  ]
+}

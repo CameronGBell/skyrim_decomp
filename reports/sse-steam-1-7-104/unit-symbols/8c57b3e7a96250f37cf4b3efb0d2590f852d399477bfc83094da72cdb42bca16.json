@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?CopyMembers@bhkConvexVerticesShape_10ae400@@UEAAXPEAVbhkShape@@AEAVNiCloningProcess@@@Z": {
+      "rva": 17490944,
+      "size": 89
+    },
+    "?ApplyScale@ConvexVerticesCinfo10ae400@@QEAAXM@Z": {
+      "rva": 17490384,
+      "size": null
+    },
+    "?CopyMembers@bhkShape@@UEAAXPEAV1@AEAVNiCloningProcess@@@Z": {
+      "rva": 17313392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyMembers@bhkConvexVerticesShape_10ae400@@UEAAXPEAVbhkShape@@AEAVNiCloningProcess@@@Z",
+        "rva": "0x10ae400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyScale@ConvexVerticesCinfo10ae400@@QEAAXM@Z",
+        "rva": "0x10ae1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyMembers@bhkShape@@UEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "rva": "0x1082e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

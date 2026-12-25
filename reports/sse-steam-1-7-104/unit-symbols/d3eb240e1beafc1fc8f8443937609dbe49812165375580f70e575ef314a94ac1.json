@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Visit@WornHasKeywordVisitor@InventoryUtils@@UEAA?AW4VisitResult@IItemChangeVisitor@InventoryChanges@@PEAVInventoryEntryData@@@Z": {
+      "rva": 2368640,
+      "size": 119
+    },
+    "?IsWorn@ExtraDataList@@QEAA_N_N0@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?Function1d8a50@@YAPEAVBGSKeywordForm@@PEAVTESBoundObject@@@Z": {
+      "rva": 1935952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Visit@WornHasKeywordVisitor@InventoryUtils@@UEAA?AW4VisitResult@IItemChangeVisitor@InventoryChanges@@PEAVInventoryEntryData@@@Z",
+        "rva": "0x242480",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn@ExtraDataList@@QEAA_N_N0@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1d8a50@@YAPEAVBGSKeywordForm@@PEAVTESBoundObject@@@Z",
+        "rva": "0x1d8a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0190824503c7fe78c5de6a0357df862979b3a6cda8acad33f8de0bc161484b5b.json",
+  "versions": [
+    {
+      "sha256": "0190824503c7fe78c5de6a0357df862979b3a6cda8acad33f8de0bc161484b5b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?QueueResponse12f1770@@YA?AVOperation12f11d0@@_K$$QEAV?$ResponseHolder12f11d0@VResponse12f1770@@@@@Z",
+        "??0Operation12f11d0@@QEAA@_K@Z",
+        "?GetResponseQueues_133f250@@YA?AVQueuesHandle12f11d0@@XZ",
+        "?Enter_12ed490@QueueLock12f11d0@@QEAAXXZ",
+        "??$_Emplace_reallocate@V?$ResponseHolder12f11d0@VQueuedResponse12f11d0@@@@@?$vector@V?$ResponseHolder12f11d0@VQueuedResponse12f11d0@@@@V?$StdAllocator12dba20@V?$ResponseHolder12f11d0@VQueuedResponse12f11d0@@@@@@@std@@QEAAPEAV?$ResponseHolder12f11d0@VQueuedResponse12f11d0@@@@QEAV2@$$QEAV2@@Z",
+        "?Leave_12ed4a0@QueueLock12f11d0@@QEAAXXZ",
+        "??1Operation12f11d0@@UEAA@XZ",
+        "??1?$ResponseHolder12f11d0@VQueuedResponse12f11d0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

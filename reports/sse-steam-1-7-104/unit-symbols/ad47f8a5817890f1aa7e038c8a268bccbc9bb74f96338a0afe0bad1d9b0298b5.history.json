@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad47f8a5817890f1aa7e038c8a268bccbc9bb74f96338a0afe0bad1d9b0298b5.json",
+  "versions": [
+    {
+      "sha256": "ad47f8a5817890f1aa7e038c8a268bccbc9bb74f96338a0afe0bad1d9b0298b5",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?GetTotalFootprint@GMemoryHeapPT@@UEAA_KXZ",
+        "?GetTotalUsedSpace@GMemoryHeapPT@@UEAA_KXZ",
+        "?VisitRootSegments@GMemoryHeapPT@@QEAAXPEAX@Z",
+        "?CheckIntegrityInternal@GMemoryHeapPT@@UEAAXXZ",
+        "?GetUserDebugStats@GMemoryHeapPT@@UEAAXPEAUGHeapUserStats@@@Z",
+        "?ReleaseCachedMem@GMemoryHeapPT@@UEAAXXZ",
+        "?GHeapEngineGetFootprint@@YA_KPEAUGHeapEngine@@@Z",
+        "?GHeapEngineGetUsedSpace@@YA_KPEAUGHeapEngine@@@Z",
+        "?g_heapRoot@@3PEAUGHeapRoot@@EA",
+        "?GHeapVisitSegments168@@YAXPEAX0@Z",
+        "?GHeapVisitSegments230@@YAXPEAX0@Z",
+        "?GHeapCheckEngine@@YAXPEAX0@Z",
+        "?GHeapReleaseEngineCachedMem@@YAXPEAUGHeapEngine@@@Z"
+      ]
+    }
+  ]
+}

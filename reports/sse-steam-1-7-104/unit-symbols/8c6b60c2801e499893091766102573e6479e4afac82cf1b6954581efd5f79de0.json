@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function24c1e0@@YAXPEAUSelf_24c1e0@@PEAUForm_24c1e0@@@Z": {
+      "rva": 2408928,
+      "size": 225
+    },
+    "?g_zeroPoint_24c1e0@@3UPoint3_24c1e0@@A": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?SetEulerAngles@Matrix3_24c1e0@@QEAAXMMM@Z": {
+      "rva": 15590016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function24c1e0@@YAXPEAUSelf_24c1e0@@PEAUForm_24c1e0@@@Z",
+        "rva": "0x24c1e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint_24c1e0@@3UPoint3_24c1e0@@A",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEulerAngles@Matrix3_24c1e0@@QEAAXMMM@Z",
+        "rva": "0xede280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

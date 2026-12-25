@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ce9ac7f7286df76dea6064f1c6260a725842e2b54f8f26c188aa0fbe815bc6a.json",
+  "versions": [
+    {
+      "sha256": "6ce9ac7f7286df76dea6064f1c6260a725842e2b54f8f26c188aa0fbe815bc6a",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?GetLineOfSight@GameFunctions@@SA_NPEAVTESObjectREFR@@0PEAXAEAN@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetLineOfSightImplementation@PlayerCharacter@@QEAA_NPEAVTESObjectREFR@@AEA_N@Z",
+        "?GetLineOfSightImplementation@Actor@@QEAAEPEAXH@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ",
+        "?g_text1836f48@@3QBDB",
+        "?g_text1836f58@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}

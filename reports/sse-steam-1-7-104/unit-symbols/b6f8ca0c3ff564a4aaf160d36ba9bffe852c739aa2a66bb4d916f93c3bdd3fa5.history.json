@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b6f8ca0c3ff564a4aaf160d36ba9bffe852c739aa2a66bb4d916f93c3bdd3fa5.json",
+  "versions": [
+    {
+      "sha256": "b6f8ca0c3ff564a4aaf160d36ba9bffe852c739aa2a66bb4d916f93c3bdd3fa5",
+      "base": null,
+      "added": [
+        "?SendEvent@CommandSender1104880@@QEAAX_KAEBH@Z",
+        "??_7hkbRaiseEventCommand_1104880@@6B@",
+        "?Send@CommandSink1104880@@QEAAXPEAVhkReferencedObject_1104880@@@Z"
+      ]
+    }
+  ]
+}

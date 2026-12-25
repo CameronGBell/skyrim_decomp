@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23c07bd062056becf4da1e4f297dd14bae1cc41eccd6b14dec8162d8ae3d7365.json",
+  "versions": [
+    {
+      "sha256": "23c07bd062056becf4da1e4f297dd14bae1cc41eccd6b14dec8162d8ae3d7365",
+      "base": null,
+      "added": [
+        "?UpdateWorldData@NiBSPNode@@UEAAXPEAVNiUpdateData@@@Z",
+        "?UpdateWorldData@NiAVObject@@UEAAXPEAVNiUpdateData@@@Z"
+      ]
+    }
+  ]
+}

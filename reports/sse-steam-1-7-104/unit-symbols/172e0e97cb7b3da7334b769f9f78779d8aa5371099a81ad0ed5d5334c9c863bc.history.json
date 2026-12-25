@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/172e0e97cb7b3da7334b769f9f78779d8aa5371099a81ad0ed5d5334c9c863bc.json",
+  "versions": [
+    {
+      "sha256": "172e0e97cb7b3da7334b769f9f78779d8aa5371099a81ad0ed5d5334c9c863bc",
+      "base": null,
+      "added": [
+        "?Function81e780@@YA_NPEAUObject_81e780@@@Z",
+        "?Function81dac0@@YAXPEAUObject_81e780@@@Z",
+        "?Function81e070@@YAXPEAUObject_81e780@@@Z",
+        "?g_number1820e34@@3MA",
+        "?GetDistanceSquared@BGSWorldLocation@@QEBAMAEBV1@@Z",
+        "?g_number17ff7dc@@3MA",
+        "?Function81e850@@YAXPEAUObject_81e780@@@Z"
+      ]
+    }
+  ]
+}

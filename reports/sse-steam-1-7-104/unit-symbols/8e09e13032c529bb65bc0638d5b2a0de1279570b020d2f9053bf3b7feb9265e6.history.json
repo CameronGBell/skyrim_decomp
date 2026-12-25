@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e09e13032c529bb65bc0638d5b2a0de1279570b020d2f9053bf3b7feb9265e6.json",
+  "versions": [
+    {
+      "sha256": "8e09e13032c529bb65bc0638d5b2a0de1279570b020d2f9053bf3b7feb9265e6",
+      "base": null,
+      "added": [
+        "?Function11ec200@@YAXPEAUSelf11ec200@@@Z",
+        "?g_memInitState_11ec200@@3IA",
+        "?g_memMgr_11ec200@@3UMemMgr11ec200@@A",
+        "?InitMemMgr11ec200@@YAXPEAUMemMgr11ec200@@PEAI@Z",
+        "?GetHeap11ec200@@YAPEAUHeap11ec200@@PEAUMemMgr11ec200@@PEAX@Z",
+        "?Free@Heap11ec200@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

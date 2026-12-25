@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f56bdb0375aa1c580e122e98b48922e29c142cae070b00d74ffa729dc40c5a4.json",
+  "versions": [
+    {
+      "sha256": "9f56bdb0375aa1c580e122e98b48922e29c142cae070b00d74ffa729dc40c5a4",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@bf800000",
+        "__real@40490fdb",
+        "__xmm@80000000800000008000000080000000",
+        "__real@42652ee0",
+        "__real@43b40000",
+        "?GetPathingCurrentSpeedAngle@GameFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?Function6af250@Actor@@QEAAHXZ",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format18393f8@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?Function702fb0@AIProcess@@QEAAPEBUNiPoint3@@XZ",
+        "?GetPolarAngle@NiPoint3@@QEBAMXZ",
+        "acosf",
+        "fmodf",
+        "?g_format1839428@@3QBDB",
+        "?g_format1839458@@3QBDB",
+        "?g_format1839498@@3QBDB",
+        "?g_format18394d0@@3QBDB"
+      ]
+    }
+  ]
+}

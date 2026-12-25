@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c3cb6b95a824c1bf62c5e095cb330c9e88522fefb060bd61e6c7177dc75ead10.json",
+  "versions": [
+    {
+      "sha256": "c3cb6b95a824c1bf62c5e095cb330c9e88522fefb060bd61e6c7177dc75ead10",
+      "base": null,
+      "added": [
+        "?Function49e620@TESPackage@@QEAAMPEBX_N@Z",
+        "?Function49a4b0@TESPackage@@QEBAIPEBX@Z",
+        "?Function4a4c30@PackageLocation@@QEAAPEAVTESObjectREFR@@PEBX@Z",
+        "?Function2ffa40@TESObjectREFR@@QEBA_NXZ",
+        "?Function2eeba0@TESObjectREFR@@QEAAMXZ",
+        "?g_defaultDistance20a0280@@3MB"
+      ]
+    }
+  ]
+}

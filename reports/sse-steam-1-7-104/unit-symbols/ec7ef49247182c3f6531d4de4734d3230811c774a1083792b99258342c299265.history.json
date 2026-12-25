@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec7ef49247182c3f6531d4de4734d3230811c774a1083792b99258342c299265.json",
+  "versions": [
+    {
+      "sha256": "ec7ef49247182c3f6531d4de4734d3230811c774a1083792b99258342c299265",
+      "base": null,
+      "added": [
+        "?LoadBinary@bhkPositionConstraintMotor_10cfd30@@QEAAXAEAVNiStream@@@Z",
+        "?LoadBinary@bhkVelocityConstraintMotor@@QEAAXAEAVNiStream@@@Z",
+        "?SaveBinary@bhkSpringDamperConstraintMotor@@QEAAXAEAVNiStream@@@Z",
+        "?LoadLimitedForceMotor@@YAXAEAVNiStream@@PEAVhkpLimitedForceConstraintMotor@@@Z",
+        "?SaveLimitedForceMotor@@YAXAEAVNiStream@@PEBVhkpLimitedForceConstraintMotor@@@Z"
+      ]
+    }
+  ]
+}

@@ -64,6 +64,8 @@ Finding families:
 - `next --class REGEX --count 200` lists a class's open functions; template classes match by prefix.
 - `./sr facts 0x<rva>` and `start` print CrashLogger names, prototypes and layouts. Same-named
   functions across classes (`X::Create`, `X::~X`, `X::GetType`) are often one shape.
+- `./sr callers 0x<rva>` lists the functions that call or jump to a function directly, read from your own image.
+  Calls through a vtable or another pointer are not found.
 - Group your candidates by the callee they call and by outline. A family whose callees differ by
   member is still one family if your template varies the callee.
 - Before claiming, check which classes have a plain own header (`reconstruction/**/X.h`). A family
@@ -237,15 +239,34 @@ explaining it away in a comment.
   terminate state in the target's exception data.
 - A constructor or helper that exists only to change code generation (one taking its owner to reach
   a member). Try defaulted special members (`= default`) first.
-- A loop that null-tests its own iterator, or a one-element byte array indexed by a variable. Use
-  the class's own placement new, or type the storage by element.
+- A loop that null-tests its own iterator (R41, refused at intake), or a one-element byte array
+  indexed by a variable. Use the class's own placement new or an inline helper that destroys one
+  element, or type the storage by element.
 
 **Values**
 
 - Float constants stored into integer fields as raw bits (1.0 written as its integer bit pattern).
   Type the field `float` and write the literal.
 - String literals copied from the game, or placeholder text. Declare an `extern const char` for the
-  referent instead.
+  referent instead; that is the default wherever the code only uses the address. The narrow exception
+  (`docs/authorizations.md`, #4950; `tools/literal_policy.py` checks the added lines):
+  - Allowed: the empty string; an accepted open-source library's own text under its recorded notice; short
+    functional text (keys, identifiers, extensions, path parts, format specifiers) whose characters or length
+    the compiled code itself uses, when the `extern` form was tried and did not match. Say so in the PR text.
+  - Refused: dialogue, book, quest, UI or other prose; script or shader source; string tables and bulk lists;
+    text used only by address; placeholders; disguised spellings (character or integer constants, `\x` escapes,
+    split strings). Building a string character by character is refused even for allowed text: a unit that needs
+    it needs a maintainer.
+  - The submit screen still refuses path text with a backslash pair, a leading `/` or a drive letter: declare
+    such text `extern`.
+  - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
+    maintainer. Library text has no limit.
+  - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
+    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
+    `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in
+    `tools/lint_reconstruction.py`; a names-only source such as CommonLibSSE does not count).
+  - Literals merged before the rule are not precedent; turn an address-only one into an `extern` when you next
+    touch the unit.
 
 **Labels and provenance**
 

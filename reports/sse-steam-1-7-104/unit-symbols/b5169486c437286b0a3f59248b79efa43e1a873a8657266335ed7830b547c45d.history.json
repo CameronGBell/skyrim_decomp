@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5169486c437286b0a3f59248b79efa43e1a873a8657266335ed7830b547c45d.json",
+  "versions": [
+    {
+      "sha256": "b5169486c437286b0a3f59248b79efa43e1a873a8657266335ed7830b547c45d",
+      "base": null,
+      "added": [
+        "?Functiond2d260@@YAXPEAUActionBufferd2d260@@PEAUStreamReaderd2d260@@I@Z",
+        "?gMemoryHeap_d2d260@@3PEAUMemoryHeapd2d260@@EA",
+        "?ReadBytes@StreamReaderd2d260@@QEAAXPEAEI@Z",
+        "?IsVerboseAction@StreamReaderd2d260@@QEAA_NXZ",
+        "?kLogFormatA_d2d260@@3QBDB",
+        "?LogActionOffset@StreamReaderd2d260@@QEAAXPEBDI@Z",
+        "?GetLog@StreamReaderd2d260@@QEAAPEAXXZ",
+        "?kLogFormatB_d2d260@@3QBDB",
+        "?Log@LogTargetd2d260@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

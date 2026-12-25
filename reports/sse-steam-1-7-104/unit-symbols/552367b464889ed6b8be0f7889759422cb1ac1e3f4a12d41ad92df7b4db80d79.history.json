@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/552367b464889ed6b8be0f7889759422cb1ac1e3f4a12d41ad92df7b4db80d79.json",
+  "versions": [
+    {
+      "sha256": "552367b464889ed6b8be0f7889759422cb1ac1e3f4a12d41ad92df7b4db80d79",
+      "base": null,
+      "added": [
+        "?isPropertyEnumerable@GASObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?isPrototypeOf@GASObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?watch@GASObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?unwatch@GASObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?toString@GASObjectProto@@SAXAEBVGASFnCall@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToObjectInterface_d0e5f0@GASValue@@QEBAPEAVGASObjectInterface@@PEAVGASEnvironment@@@Z",
+        "?ToFunction_d0df40@GASValue@@QEBA?AVBoundFunction@@PEAVGASEnvironment@@@Z",
+        "??4GASValue@@QEAAXAEBV0@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "??0GASValue@@QEAA@PEAVGFxASCharacter@@@Z",
+        "?ToStringOfCharacter_d0cf70@GASValue@@QEBAAEBVASConstString@@PEAVGASEnvironment@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98e0335e5de4f5cc019b408c4f51c6f3cadadcaa091a4d71c1fc3b4462df2c38.json",
+  "versions": [
+    {
+      "sha256": "98e0335e5de4f5cc019b408c4f51c6f3cadadcaa091a4d71c1fc3b4462df2c38",
+      "base": null,
+      "added": [
+        "__imp_free",
+        "__imp_calloc",
+        "__GSHandlerCheck",
+        "__ImageBase",
+        "?LZ4F_compressBegin@@YA_KPEAULZ4F_cctx_s@@PEAX_KPEBULZ4F_preferences_t@@@Z",
+        "?LZ4F_decompress@@YA_KPEAULZ4F_dctx_s@@PEAXPEA_KPEBX2PEBULZ4F_decompressOptions_t@@@Z",
+        "__security_cookie",
+        "?Function15b29f0@Obj15b29f0@@QEAA_KXZ",
+        "?Function15b8430@Obj15b8430@@QEAAXXZ",
+        "?blockSizes@?1??LZ4F_getBlockSize@@YA_KI@Z@4QB_KB",
+        "?Function15b89e0@Obj15b89e0@@QEAAII@Z",
+        "?Function15b6200@Obj15b6200@@QEAAXXZ",
+        "?Function15b85a0@@YAXPEAUTinyLeafObj15b85a0@@I@Z",
+        "?XXH32@@YAIPEBX_KI@Z",
+        "__security_check_cookie",
+        "?LZ4_decompress_safe_usingDict@@YAHPEBDPEADHH0H@Z",
+        "?LZ4F_decodeHeader@@YA_KPEAULZ4F_dctx_s@@PEBX_K@Z",
+        "memcpy",
+        "?XXH32_update@@YA?AW4XXH_errorcode@@PEAUXXH32_state_t@@PEBX_K@Z",
+        "?LZ4F_updateDict@@YAXPEAULZ4F_dctx_s@@PEBE_K1I@Z",
+        "?Forward@LeafForward15ae920@@QEAAPEAXXZ",
+        "?XXH32_digest@@YAIPEBUXXH32_state_t@@@Z"
+      ]
+    }
+  ]
+}
