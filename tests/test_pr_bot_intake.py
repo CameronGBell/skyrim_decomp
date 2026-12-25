@@ -242,6 +242,8 @@ if root.joinpath('refuse').exists():
 (root / 'reports').mkdir(exist_ok=True)
 if '--drafter' in args:
     (root / 'drafter').write_text(args[args.index('--drafter') + 1])
+if '--untouched' in args:
+    (root / 'untouched').write_text(Path(args[args.index('--untouched') + 1]).read_text())
 if '--credits' in args:
     (root / 'credits').write_text(Path(args[args.index('--credits') + 1]).read_text())
 for r in rvas:
@@ -513,11 +515,25 @@ class LandWithRecordsTests(WorkDir):
         self.state.set('comment_only_pr', True)
         self.assertTrue(self.land())
         self.assertEqual(json.loads((self.tree / 'credits').read_text()), {'0x1000': ['writer']})
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
 
-    def test_a_pr_that_changes_code_credits_only_its_author(self):
+    def test_functions_whose_code_the_pr_left_alone_are_listed_for_the_record(self):
+        for key in ('unchanged', 'unchanged-c', 'credit-unchanged', 'credit-unchanged-c'):
+            with self.subTest(key):
+                self.state.set(key, [0x1000, 0x2000])
+                args = self.bot.credit_args(self.pr, self.state, [0x1000, 0x3000])
+                self.assertEqual(args[0], '--untouched')
+                self.assertEqual(json.loads(Path(args[1]).read_text()), ['0x1000'])
+                self.state.drop(key)
+        self.state.set('unchanged-c', [0x1000])
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'untouched').read_text()), ['0x1000'])
+
+    def test_a_pr_that_changes_code_lists_nothing_as_untouched(self):
         self.accept_on_main()
         self.assertTrue(self.land())
         self.assertFalse((self.tree / 'credits').exists())
+        self.assertFalse((self.tree / 'untouched').exists())
 
     def test_a_failed_look_at_the_authors_does_not_hold_up_the_record(self):
         self.state.set('comment_only_pr', True)

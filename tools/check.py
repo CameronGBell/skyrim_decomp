@@ -1031,9 +1031,9 @@ def validate(data, target, root=None, stale_ok=False, *, staged=False):
     return data
 
 
-def lint(root, names=None, skeleton_ok=()):
+def lint(root, names=None, skeleton_ok=(), jobs=1):
     """The mechanical source rules of tools/lint_reconstruction.py, as a validation failure."""
-    problems = lint_tree(root, names, skeleton_ok)
+    problems = lint_tree(root, names, skeleton_ok, jobs=jobs)
     require(not problems, 'Reconstruction lint: ' + '; '.join(problems[:5])
             + (f' (and {len(problems) - 5} more)' if len(problems) > 5 else ''))
 
@@ -1189,7 +1189,12 @@ def _load_uncached(staged=False):
         # does not track the file, so --staged, a CI checkout and acceptance still refuse it.
         untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z',
                                              '--', 'reconstruction'], cwd=ROOT).decode('utf-8').split('\0')
-        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
+        # Without fork the lint of the whole tree outlasts the validation pool, so a third of the processors go to
+        # it; a small or capped machine keeps it in one process.
+        lint_jobs = 1
+        if _start_method() == 'spawn' and local_load.limit() is None and len(names) >= _SPAWN_MIN:
+            lint_jobs = max(1, min(8, int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1) // 3))
+        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''}, lint_jobs)
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))], spawn=len(names) >= _SPAWN_MIN):
             data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),

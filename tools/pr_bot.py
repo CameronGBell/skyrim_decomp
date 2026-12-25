@@ -1877,12 +1877,13 @@ CARRY_NOTE_TEXT = ('Carried to new source: the function\'s own definition is unc
                    'new text passes, so the earlier second-host result is kept.')
 
 
-def function_text(blobs, name):
+def function_text(blobs, name, own=False):
     """The comment-free definitions of `name` (a qualified function name) across the unit's files, or None.
 
     Only a definition counts: a declaration ends in `;` before any body. Text is whitespace-normalised
     so reflowing a body is not a change. None when no definition is found or a file cannot be scanned,
-    which leaves the carry refused rather than guessed.
+    which leaves the carry refused rather than guessed. `own` leaves out preprocessor lines above the definition,
+    which otherwise count as part of the first one in a file.
     """
     from digest_v2 import strip_comments
     found = []
@@ -1902,6 +1903,8 @@ def function_text(blobs, name):
             if i >= len(text) or text[i] == ';':
                 continue
             start = max(text.rfind(c, 0, m.start()) for c in ';{}') + 1
+            if own:
+                start += max((line.end() for line in re.finditer(r'^[ \t]*#.*$', text[start:m.start()], re.M)), default=0)
             depth, quote = 0, None
             for j in range(i, len(text)):
                 c = text[j]
@@ -1919,6 +1922,53 @@ def function_text(blobs, name):
             else:
                 return None
     return '\n'.join(found) if found else None
+
+
+def credit_unchanged(then, now, unit, rva, name):
+    """Whether a function kept its own code, judged only for who gets the credit, never for what skips a review.
+
+    Many records name a function otherwise than its source does, so after the recorded name this tries the one on
+    the unit's own `// 0x<rva> Name` line, without the namespaces the source may open around it and without
+    template arguments. If neither side can be compared that way, the function is unchanged when its .cpp has the
+    same code as before and no header that differs could hold its body: one that names its RVA, or any if the .cpp
+    has no body at all, as an explicit instantiation has not. The brace of a namespace, type or initialiser is not a body.
+    A body's brace follows a parameter list.
+    """
+    from digest_v2 import same_code, strip_comments
+    import rva_headers
+
+    def claimed(blobs):
+        for _, blob in blobs:
+            for at, declaration in rva_headers.compact_claims(blob.decode('utf-8', 'replace')):
+                if at != rva:
+                    continue
+                plain = declaration
+                while (shorter := re.sub(r'<[^<>]*>', '', plain)) != plain:
+                    plain = shorter
+                words = plain.partition('(')[0].split()
+                if words:
+                    parts = words[-1].split('::')
+                    # A template is often a free function in a namespace, so only its bare name is in the source.
+                    keep = 1 if plain != declaration else 2
+                    names = ['::'.join(parts[i:]) for i in range(max(1, len(parts) - keep + 1))]
+                    return next((text for n in names if (text := function_text(blobs, n, own=True)) is not None), None)
+        return None
+    for locate in (lambda blobs: function_text(blobs, name, own=True) if name else None, claimed):
+        before, after = locate(then), locate(now)
+        if before is not None and after is not None:
+            return before == after
+    then, now = dict(then), dict(now)
+    if unit not in then or unit not in now or not same_code(then[unit], now[unit], unit):
+        return False
+    changed = [n for n in then.keys() | now.keys()
+               if n != unit and (n not in then or n not in now or not same_code(then[n], now[n], n))]
+    code = strip_comments(now[unit], unit, False)
+    if not re.search(r'\)[^;{}=]*\{', code):
+        return not changed
+    named = re.compile(rb'0x0*%x(?![0-9a-f])' % rva, re.I)
+    return not any(named.search(side.get(n, b'')) for n in changed for side in (then, now))
+
+
 # Nothing was compared when no symbol bound, so this must not read as a byte difference.
 UNBOUND_FIX = ('the compiled object had no symbol the compare could bind to that RVA (nothing was compared); check '
                'that the function name and signature match the mangled symbol, or add a '
@@ -5769,7 +5819,7 @@ class Bot:
                 out[r] = row
         return out
 
-    def unchanged_accepted(self, base, files, units):
+    def unchanged_accepted(self, base, files, units, credit_beyond=None):
         """RVAs of accepted functions whose own definition is the same at base and in the PR's tree.
 
         A PR that touches a unit file makes every accepted function of that unit stale, so each is compared
@@ -5777,6 +5827,9 @@ class Bot:
         comment-free definition is identical, and which an admitted review already accepted, is not
         re-reviewed and is not refused for a finding about some other function of the file. A definition that
         cannot be located on either side, or an unknown name, leaves the function out (it is judged as before).
+
+        With `credit_beyond`, the RVAs already found this way, it lists the others whose code `credit_unchanged`
+        finds unchanged. That list only decides who gets the credit, never what may skip a review.
         """
         from check_source_digest import fresh_closure as include_closure
         tree = self.tree
@@ -5787,7 +5840,7 @@ class Bot:
                  if fn['build_id'] == target and fn['status'] == 'matched' and fn.get('report') and fn.get('name')}
         out = set()
         for unit, rvas in sorted(units.items()):
-            wanted = [r for r in rvas if r in names]
+            wanted = [r for r in rvas if r in names and r not in (credit_beyond or ())]
             if not wanted:
                 continue
             closure = sorted(include_closure(tree, unit))
@@ -5802,6 +5855,10 @@ class Bot:
                 if old.returncode == 0:
                     then.append((n, old.stdout))
             for rva in wanted:
+                if credit_beyond is not None:
+                    if credit_unchanged(then, now, unit, rva, names[rva]):
+                        out.add(rva)
+                    continue
                 before, after = function_text(then, names[rva]), function_text(now, names[rva])
                 if before is not None and before == after:
                     out.add(rva)
@@ -7348,6 +7405,11 @@ class Bot:
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
             unchanged = set()
         unchanged = {int(r) for r in unchanged} & set(everything)
+        try:
+            state.once('credit-unchanged' + sfx, lambda: sorted(
+                self.unchanged_accepted(base, files, check_units, credit_beyond=unchanged)))
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+            print(f'{stamp()} pr {number}: credit falls back to the review comparison: {exc}', file=sys.stderr, flush=True)
         # Mechanical findings refuse a function before the review is paid for; a regression is blocked anyway.
         refused = {}
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
@@ -9525,26 +9587,41 @@ class Bot:
         return ['--drafter', claim] if claim else []
 
     def credit_args(self, pr, state, rvas):
-        """`--credits FILE` for tools/record.py when a comment-only PR offers functions someone else wrote.
+        """The arguments that tell tools/record.py who else wrote the functions this PR records.
 
-        The record would otherwise name only the PR's author, who changed no code. Credit must never hold up the
-        record, so a failure here is logged and the record names the PR's author alone.
+        `--untouched FILE` lists those whose own code the PR left alone: an accepted one, recorded again because a
+        shared header changed, keeps the credit it has. Without the list record.py credits both. `--credits FILE`
+        names the first authors when a comment-only PR offers functions that have no record. Credit must never hold
+        up the record, so a failure here is logged and the record is written without it.
         """
+        stem = f'pr{pr["number"]}-{pr["headRefOid"][:12]}'
+        out = []
+        try:
+            untouched = (set(rvas) if state.get('comment_only_pr') else
+                         {int(r) for key in ('unchanged', 'unchanged-c', 'credit-unchanged', 'credit-unchanged-c')
+                          for r in state.get(key) or ()} & set(rvas))
+            if untouched:
+                path = self.work / 'credits' / f'{stem}-untouched.json'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps([hex(rva) for rva in sorted(untouched)]), encoding='utf-8')
+                out = ['--untouched', path]
+        except (OSError, ValueError, TypeError) as exc:
+            print(f'{stamp()} pr {pr["number"]}: untouched functions not listed: {exc}', file=sys.stderr, flush=True)
         if not state.get('comment_only_pr'):
-            return []
+            return out
         try:
             files = {int(r): name for name, rs in (state.get('units') or {}).items() for r in rs}
             found = original_authors.find(lambda argv: self.run(argv, cwd=self.tree).stdout.decode('utf-8', 'replace'),
                                           'origin/main', {rva: files.get(rva) for rva in rvas})
             if not found:
-                return []
-            path = self.work / 'credits' / f'pr{pr["number"]}-{pr["headRefOid"][:12]}.json'
+                return out
+            path = self.work / 'credits' / f'{stem}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({hex(rva): names for rva, names in sorted(found.items())}), encoding='utf-8')
-            return ['--credits', path]
+            return [*out, '--credits', path]
         except (Stop, OSError, ValueError, subprocess.SubprocessError) as exc:
             print(f'{stamp()} pr {pr["number"]}: original authors not credited: {exc}', file=sys.stderr, flush=True)
-            return []
+            return out
 
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.

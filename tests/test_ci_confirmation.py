@@ -94,6 +94,28 @@ class Evidence(GateFixture,unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not an ancestor'):
             c.validate(self.root, self.record, self.fn, self.target)
 
+    def test_one_git_process_answers_the_ancestor_check_for_every_base(self):
+        first = self.record['ci_confirmation']['base_sha']
+        self.write('later.txt', 'x'); self.git('add', 'later.txt'); self.git('commit', '-qm', 'later')
+        second = self.git('rev-parse', 'HEAD')
+        real, calls = subprocess.run, []
+
+        def run(args, *rest, **kwargs):
+            calls.append(args)
+            return real(args, *rest, **kwargs)
+        with check.source_digest_cache(), patch.object(c.subprocess, 'run', run):
+            for base in (first, second, first):
+                c._require_ancestor(self.root, base)
+            with self.assertRaisesRegex(ValueError, 'not an ancestor'):
+                c._require_ancestor(self.root, 'f' * 40)
+        self.assertEqual(len(calls), 1)
+
+    def test_ancestor_check_refuses_when_git_fails(self):
+        failed = subprocess.CompletedProcess([], 128, stdout=b'', stderr=b'fatal')
+        with patch.object(c.subprocess, 'run', return_value=failed):
+            with self.assertRaises(ValueError):
+                c._require_ancestor(self.root, self.record['ci_confirmation']['base_sha'])
+
     def native_first(self):
         host = 'winpc-native'
         self.record['runs'][0].update(compiled_on=host, compared_on=host)

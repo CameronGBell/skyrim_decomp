@@ -327,6 +327,9 @@ look there first. If nothing happens, the author of the functions offers them ag
 The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
 contributor before you offer their functions.
 
+An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
+the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
+
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky
 edit and the last log line.

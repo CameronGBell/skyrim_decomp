@@ -487,8 +487,8 @@ class FakeBot(pr_bot.Bot):
     def companion_symbol_changes(self, records_dir, companions):
         return [], {}
 
-    def unchanged_accepted(self, base, files, units):
-        return set(self.unchanged)
+    def unchanged_accepted(self, base, files, units, credit_beyond=None):
+        return set(self.unchanged) - set(credit_beyond or ())
 
     def removed_accepted(self, units, files, named):
         return list(self.removed)

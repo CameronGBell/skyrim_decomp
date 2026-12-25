@@ -221,13 +221,46 @@ def _patch_index(root, fns):
     return True
 
 
+def credit_rows(record):
+    """The matchers a record credits: its list, or its submitter as the only one, or none."""
+    from build_leaderboard import handle
+    name = handle(record.get('submitter'))
+    return list(record.get('matchers') or ([{'handle': name}] if name else []))
+
+
+def keep_credit(record, held, untouched):
+    """Carry the credit of `held`, the record on main of an accepted function, into the record that replaces it.
+
+    A change to a shared header outdates the records of functions its author never edited, and each is written
+    again. Whoever was credited stays credited; the new author joins them only if the function's own code changed.
+    """
+    from build_leaderboard import handle
+    if untouched and held:  # a record that cannot be read says nothing about credit
+        for key in ('submitter', 'matchers', 'drafter_model'):
+            record.pop(key, None)
+            if key in held:
+                record[key] = held[key]
+        return
+    rows, seen = [], set()
+    for row in credit_rows(record) + credit_rows(held):
+        name = handle(row.get('handle')) or json.dumps(row, sort_keys=True)
+        if name not in seen:
+            seen.add(name)
+            rows.append(row)
+    if len(rows) > 1 or (rows and not record.get('submitter')):
+        record['matchers'] = rows
+    if not record.get('submitter') and held.get('submitter'):
+        record['submitter'] = held['submitter']
+
+
 @source_digest_cache()  # one tree for all functions: the target hashes and the source folders are read once
 def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, records=None, when=None, drafter=None,
-          credits=None):
+          credits=None, untouched=()):
     """Record what the validator accepts. Returns {'recorded': [rva], 'refused': {rva: reason}, 'files': [...]}.
 
     `credits` maps an RVA to the handles that wrote the function before `author` offered it again; the record then
-    lists all of them as matchers, and each gets the credit (tools/build_leaderboard.py)."""
+    lists all of them as matchers, and each gets the credit (tools/build_leaderboard.py). An accepted function that is
+    recorded again keeps the credit it has; `author` gets none for those in `untouched`, whose code the PR left alone."""
     root = Path(root)
     when = when or datetime.now(timezone.utc).replace(microsecond=0)
     data = _load(root, PROGRESS)
@@ -278,6 +311,8 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # attribution chart never has to go back to the PR; an existing field is not overwritten.
             if drafter and not record.get('drafter_model'):
                 record['drafter_model'] = drafter
+            if fn['status'] == 'matched' and (records is not None or author):
+                keep_credit(record, _json_or_none(root / report) or {}, rva in untouched)
             # A stacked PR re-confirms functions of a unit that grew; only the identical source is a repeat.
             previous = _json_or_none(review_path) if fn['status'] == 'matched' else None
             if previous and review_binds(previous.get('source_digest_method'), previous.get('source_digest'), record['source']):
@@ -412,6 +447,8 @@ def main(argv=None):
     p.add_argument('--author')
     p.add_argument('--drafter', help="the PR summary's drafter claim, stored in each record")
     p.add_argument('--credits', type=Path, help='JSON file {rva: [handle]}: who wrote a function --author offers again')
+    p.add_argument('--untouched', type=Path,
+                   help='JSON list of RVAs whose own code --author did not change; an accepted one keeps its credit as it is')
     p.add_argument('--records', type=Path)
     p.add_argument('--root', type=Path, default=ROOT)
     p.add_argument('--message')
@@ -419,7 +456,9 @@ def main(argv=None):
     a = p.parse_args(argv)
     kwargs = dict(model=a.model, task_id=a.task_id, author=a.author, records=a.records,
                   drafter=a.drafter, credits=a.credits and {
-                      int(rva, 16): names for rva, names in json.loads(a.credits.read_text(encoding='utf-8')).items()})
+                      int(rva, 16): names for rva, names in json.loads(a.credits.read_text(encoding='utf-8')).items()},
+                  untouched={int(rva, 16) for rva in json.loads(a.untouched.read_text(encoding='utf-8'))}
+                  if a.untouched else ())
     blob = a.review.read_bytes()
     if a.push:
         message = a.message or ('Record ' + ', '.join(f'0x{r:x}' for r in a.rva) +
