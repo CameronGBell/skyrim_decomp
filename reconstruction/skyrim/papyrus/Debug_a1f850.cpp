@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Debug_a1f850.h"
 
-// Script native: ends the profiling of the named script. Without a profiler it reports a warning.
+// Script native: passes the name of the script to the profiler. Without a profiler it reports a warning.
 void papyrus::Debug::StopScriptProfiling(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, void* a_tag, const BSFixedString<char>& a_scriptName)
 {
     Profiler* const profiler = g_skyrimVM21a36e0->GetProfiler();

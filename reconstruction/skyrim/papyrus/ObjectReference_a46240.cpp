@@ -11,7 +11,7 @@
 // activator is in dialogue when it is the current speaker.
 bool papyrus::ObjectReference::IsInDialogueWithPlayer(void* a_vm, std::uint32_t a_stackId, TESObjectREFR* a_self)
 {
-    TESObjectREFR* const actor = a_self->formType == FormType::ActorCharacter ? a_self : nullptr;
+    TESObjectREFR* const actor = AsActor(a_self);
     if (actor) {
         return Function672e00(actor);
     }
