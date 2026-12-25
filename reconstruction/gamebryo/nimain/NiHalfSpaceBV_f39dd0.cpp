@@ -8,8 +8,8 @@
 // Adapted bodies: none
 #include "NiHalfSpaceBV_f39dd0.h"
 
-// Stores the given plane with its normal scaled to unit length and its constant divided by the old length. The length is not
-// tested before the division.
+// Stores the given plane, normally with its normal scaled to unit length and its constant divided by the old length.
+// BUG: original; a normal too short to scale becomes zero and its length counts as zero, so the constant is divided by zero.
 void NiHalfSpaceBV::SetPlane(const NiPlane& a_plane) noexcept
 {
     NiPlane scaled = a_plane;

@@ -37,7 +37,7 @@ public:
     // Blocks come from the engine heap, which is set up on first use.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    // Starts from a default plane and the origin, then takes the given plane, with its normal at unit length, and the point.
+    // Starts from a default plane and the origin, then takes the given plane through SetPlane, and the point.
     NiHalfSpaceBV(const NiPlane& a_plane, const NiPoint3& a_point) :
         point(0.0f, 0.0f, 0.0f)
     {
@@ -47,8 +47,8 @@ public:
 
     NiHalfSpaceBV* Clone() const override;  // 07, compared: 0xf39f50
 
-    // Stores the plane with its normal at unit length; compared: 0xf39dd0.
-    // noexcept: the body, in NiHalfSpaceBV_f39dd0.cpp, only does arithmetic on floats and calls nothing.
+    // Stores the plane with its normal scaled to unit length, or zero when it is too short; compared: 0xf39dd0.
+    // noexcept: the body, in NiHalfSpaceBV_f39dd0.cpp, only does arithmetic on floats, through inline helpers.
     void SetPlane(const NiPlane& a_plane) noexcept;
 
     NiPlane  plane;  // 08

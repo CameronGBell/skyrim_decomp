@@ -5,5 +5,3 @@
 #pragma once
 
 #include "NiHalfSpaceBV_f39f50.h"
-
-class NiHalfSpaceBV;
