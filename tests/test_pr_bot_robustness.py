@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -97,6 +98,11 @@ class PrecheckTests(WorkDir):
     def test_a_lint_finding_in_the_units_closure_refuses_its_functions(self):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.h', 'reconstruction/a/B.h: missing origin statement')])
         self.assertEqual(found, {0x10: ['reconstruction/a/B.h: missing origin statement']})
+
+    def test_a_hand_written_virtual_table_refuses_its_functions(self):
+        self.bot.vtable_image = lambda: 'image'
+        self.bot.hand_vtables = lambda image, closure, reports, sides: [f'B.cpp: {image} {len(reports)} {sorted(sides()[0])}']
+        self.assertEqual(self.run_precheck(self.evidence()), {0x10: ["B.cpp: image 1 ['reconstruction/a/B.cpp']"]})
 
     def test_an_undeclared_adapted_body_refuses_its_functions(self):
         hit = {'function': 'B::f', 'file': 'reconstruction/a/B.cpp', 'repo': 'x/ng', 'path': 'src/B.cpp',
@@ -219,6 +225,17 @@ class PrecheckTests(WorkDir):
         self.assertIn('fix:', published)
         self.assertNotIn('fo4-private', published)
         self.assertNotIn('src/Secret', published)
+
+    def test_a_long_origin_finding_is_shown_in_full(self):
+        name = 'BGSGamebryoSequenceGenerator'
+        hit = {'function': f'{name}::{name}', 'file': f'reconstruction/gamebryo/nianimation/{name}_baf300.cpp',
+               'repo': 'momusdigital/f4_decomp', 'path': 'src/f4staging/f4blk_141710000_8_o2.cpp', 'trivial': False,
+               'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{hit["file"]}: {text}'
+        self.assertGreater(len(line), 300)
+        self.assertEqual(pr_bot.publishable_finding(line), line)
+        self.assertNotIn('0x90', pr_bot.publishable_finding(line + ' ' + ' '.join(['0x90'] * 8)))
 
     def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
         hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
@@ -401,12 +418,31 @@ class ToolErrorTests(unittest.TestCase):
         self.assertIn('<hex>', text)
         self.assertNotIn('`', text)
 
+    def test_a_path_with_a_space_and_an_account_name_are_hidden_whole(self):
+        home = Path('C:/Users/Alice Smith') if sys.platform == 'win32' else Path('/home/Alice Smith')
+        work = home / 'My Bots' / 'work'
+        lines = [f"git: Unable to create '{work.as_posix()}/index.lock': File exists.",
+                 f'OSError: no space left: {work}{os.sep}a.obj', f'OSError: {str(work)!r}',
+                 f'OSError: cannot open {home.as_posix()}/x.txt',
+                 "git: cannot open '/srv/Alice Smith/My Bots/x'",
+                 "git: unable to auto-detect email address (got 'alice@ALICE-PC.(none)')", 'git: alice@smith.example.com']
+        if sys.platform == 'win32':
+            lines.append('git: cannot open /c/Users/Alice Smith/My Bots/work/x')
+        with mock.patch.object(pr_bot.Path, 'home', return_value=home):
+            for line in lines:
+                with self.subTest(line):
+                    text = pr_bot.tool_error_text(line, folders=(work,))
+                    self.assertNotRegex(text, r'(?i)alice|smith|my bots')
+                    self.assertIn(line.split(':')[0], text)
+            label = 'lint: missing SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)'
+            self.assertIn('fnv_decomp@2b07cb3e', pr_bot.tool_error_text(label))
+
     def test_publishable_error_censors_flagged_spans_and_keeps_the_rest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / '.local').mkdir()
             (root / '.local/leakgrep-private.txt').write_text('zorblax\n')
-            bot = mock.Mock(tree=root / 'tree', root=root)
+            bot = mock.Mock(tree=root / 'tree', root=root, work=root / 'work')
             err = b'attempt: task t-0 names FUN_00aabbcc from Zorblax\nNext: rebuild the task\n'
             text = pr_bot.Bot.publishable_error(bot, err)
             self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
@@ -535,6 +571,21 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
 
+    def test_a_review_that_always_times_out_is_said_on_the_pr_and_stops(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        now = 1000.0
+        for run in range(1, pr_bot.HOST_BREAKER_THRESHOLD):
+            with self.assertRaises(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=now)
+            self.assertEqual(len(bot.comments), int(run >= pr_bot.FAILURE_THRESHOLD))
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIn('The review of this head ran out of time several times', bot.comments[0]['body'])
+        self.assertIn('Next try', bot.comments[0]['body'])
+        self.assertIsNone(bot.attempt(PR, now=now))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertNotIn('verifier host', bot.comments[0]['body'])
+        self.assertTrue(bot.bot_error_blocked(PR))
+
     def bot_whose_release_fails_with(self, exc):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
         tries = []
@@ -631,11 +682,58 @@ class AttemptTests(WorkDir):
 
     def test_other_infrastructure_failures_back_off_without_a_comment(self):
         bot = self.bot_failing_with(pr_bot.Waiting('hash check has not finished'))
-        for _ in range(3):
+        for now in (5.0, 65.0, 185.0):
             with self.assertRaises(pr_bot.Stop):
-                bot.attempt(PR, now=5.0)
-        self.assertIsNone(bot.attempt(PR, now=5.0))
+                bot.attempt(PR, now=now)
+            self.assertIsNone(bot.attempt(PR, now=now))
         self.assertEqual((bot.runs, bot.comments), (3, []))
+
+    def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        for now in (5.0, 4001.0, 4002.0, 4003.0):  # no doubling delay however often it repeats
+            with self.assertRaises(pr_bot.ReviewerPaused):
+                bot.attempt(PR, now=now)
+            self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 4000.0)
+        self.assertIsNone(bot.attempt(PR, now=3999.0))
+        self.assertEqual((bot.runs, bot.comments), (4, []))
+
+    def test_a_session_answer_ends_the_wait_for_a_paused_reviewer_once(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertIsNone(bot.attempt(PR, now=6.0))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        answer = folder / f'{name}.answer.json'
+        answer.write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        later = time.time() + 60
+        os.utime(answer, (later, later))
+        with self.assertRaises(pr_bot.ReviewerPaused):  # tried again before 4000
+            bot.attempt(PR, now=6.0)
+        self.assertEqual(bot.woken_until, 4000.0)
+        os.utime(answer, (1, 1))  # older than that try, which did not get through with it
+        self.assertIsNone(bot.attempt(PR, now=7.0))
+        self.assertEqual(bot.runs, 2)
+
+    def test_an_answer_reopens_a_head_that_was_blocked_after_too_many_timeouts(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        for i in range(pr_bot.HOST_BREAKER_THRESHOLD):
+            with contextlib.suppress(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=1e6 * (i + 1))
+        self.assertTrue(bot.bot_error_blocked(PR))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        (folder / f'{name}.answer.json').write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        os.utime(folder / f'{name}.answer.json', (time.time() + 60,) * 2)
+        self.assertFalse(bot.bot_error_blocked(PR))
+
+    def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 5.0 + pr_bot.FAILURE_BACKOFF_CAP)
 
     def test_a_new_head_has_its_own_ledger_and_success_clears_it(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('x'))
@@ -940,6 +1038,297 @@ class PoolTests(WorkDir):
         self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=lambda s: None, rounds=1), 0)
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
+
+    def taken_by_poll(self, prs, state=None, at_once=1, rounds=1, attempt=None):
+        """The PRs a poll with `at_once` runs, in order; `state` ({number: {key: value}}) is saved first."""
+        taken = []
+        bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
+        if attempt:
+            bot.attempt = lambda pr, now=None: (taken.append(pr['number']), attempt(pr))[1]
+        for pr in prs:
+            saved = pr_bot.State(bot.work / 'state', pr['number'], pr['headRefOid'])
+            for key, value in (state or {}).get(pr['number'], {}).items():
+                saved.set(key, value)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=lambda s: time.sleep(0.2), rounds=rounds)
+        return taken, err.getvalue()
+
+    def test_one_pr_at_a_time_also_across_the_conflict_lane(self):
+        prs = self.prs(1, 2)
+        prs[1]['mergeable'] = 'CONFLICTING'
+        self.assertEqual(self.taken_by_poll(prs)[0], [1])
+        self.assertEqual(sorted(self.taken_by_poll(prs, at_once=2)[0]), [1, 2])
+
+    def test_a_pr_that_ends_unfinished_lets_the_next_one_go_first(self):
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), rounds=2)[0], [1, 2])
+
+    def test_a_fault_is_retried_before_any_other_pr_starts(self):
+        fault = dict(signature='HostFailure: x', count=1, next=0, posted=False)
+        taken, err = self.taken_by_poll(self.prs(1, 2, 3), {2: {'failure': fault}}, at_once=2)
+        self.assertEqual(taken, [2])
+        self.assertIn('PR #2 failed: HostFailure: x; no other PR starts', err)
+
+    def test_a_fault_that_is_backing_off_or_blocked_starts_nothing(self):
+        later = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': later}})[0], [])
+        block = dict(bot_error=dict(signature='KeyError: x', count=3, code='unknown'), blocked='bot-error')
+        with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
+            self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: block})[0], [])
+
+    def test_what_is_not_this_bots_open_fault_holds_nothing(self):
+        fault = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
+        for name, saved in (('author', dict(failure=fault, summary=dict(blocked='self-review'))),
+                            ('done', dict(failure=fault, done=True, merged=True))):
+            with self.subTest(name):
+                self.assertEqual(self.taken_by_poll(self.prs(1, 2), {1: saved})[0], [2])
+        prs = self.prs(1, 2)
+        prs[0]['assignees'] = [{'login': 'other-maintainer'}]
+        with mock.patch.object(self.PoolBot, 'maintainers', frozenset({'other-maintainer'}), create=True):
+            bot = self.pool_bot(lambda *a: prs, None)
+            bot.maintainers = {'other-maintainer'}
+            pr_bot.State(bot.work / 'state', 1, prs[0]['headRefOid']).set('failure', fault)
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time()), ({}, set(), set()))
+        self.assertIsNone(pr_bot.on_fault({'bot_error': {'signature': 'peer'}}))
+
+    def test_a_review_that_timed_out_until_the_block_holds_nothing(self):
+        state = dict(blocked='bot-error', bot_error=dict(signature='ReviewTimeout: slow', count=7),
+                     failure=dict(signature='ReviewTimeout: slow', count=7, waiting=True, since=0))
+        self.assertIsNone(pr_bot.on_fault(state))
+        self.assertFalse(pr_bot.in_hand(state, 60))
+
+    def real_attempt(self, exc, saved=None, number=1):
+        """The state after one real `attempt` that ends in `exc`."""
+        bot = FakeBot(self.work)
+        pr = dict(PR, number=number)
+        state = pr_bot.State(self.work / 'state', number, pr['headRefOid'])
+        for key, value in (saved or {}).items():
+            state.set(key, value)
+
+        def process(pr, base=None):
+            raise exc
+        bot.process = process
+        with contextlib.suppress(Exception), contextlib.redirect_stderr(io.StringIO()):
+            bot.attempt(pr, now=1000.0)
+        return pr_bot.State(self.work / 'state', number, pr['headRefOid'])
+
+    def test_what_a_real_attempt_leaves_behind_is_read_as_a_fault_or_a_wait(self):
+        old_wait = dict(failure=dict(signature='Waiting: hash run', count=2, next=0, posted=False, waiting=True, since=5))
+        for number, (exc, saved, fault, held) in enumerate((
+                (pr_bot.HostFailure('x'), None, True, False), (KeyError('x'), None, True, False),
+                (KeyError('x'), old_wait, True, False), (pr_bot.Waiting('hash run'), None, False, True),
+                (pr_bot.ReviewTimeout('slow'), None, False, True)), 1):
+            with self.subTest(exc=exc, saved=saved):
+                state = self.real_attempt(exc, saved, number)
+                self.assertEqual(bool(pr_bot.on_fault(state)), fault)
+                self.assertEqual(pr_bot.in_hand(state, 1060), held)
+        self.assertEqual(self.real_attempt(pr_bot.Waiting('hash run'), old_wait, 9).get('failure')['since'], 5)
+        old_wait['failure']['count'] = 9
+        state = self.real_attempt(KeyError('x'), old_wait, 10)
+        self.assertEqual((state.get('failure'), state.get('bot_error')['count']), (None, 1))  # the wait's 9 is gone
+
+    def test_the_head_the_bot_pushed_itself_keeps_the_place_of_the_old_one(self):
+        prs = self.prs(1, 2)
+        bot = self.pool_bot(lambda *a: prs, None)
+        wait = dict(signature='Waiting: hash run', count=1, next=0, posted=False, waiting=True, since=time.time())
+        pr_bot.State(bot.work / 'state', 2, 'f' * 40).set('failure', wait)
+        for heads, waiting in ((None, set()), ({2: 'f' * 40}, {2})):
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), heads),
+                             ({}, waiting, set()))
+
+    def test_the_head_of_a_finished_push_is_next_but_holds_nothing(self):
+        prs = self.prs(1, 2)
+        bot = self.pool_bot(lambda *a: prs, None)
+        for key in ('main_merged', 'autofix'):
+            pr_bot.State(bot.work / 'state', 2, 'f' * 40).set('summary', {key: 'e' * 40})
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), {2: 'f' * 40}),
+                             ({}, set(), {2}))
+
+    def test_no_second_pr_starts_while_a_fault_is_being_retried(self):
+        prs, started, release = self.prs(1, 2), [], threading.Event()
+
+        def work(pr, tree):
+            started.append(pr['number'])
+            release.wait(30)
+        bot = self.pool_bot(lambda *a: prs, work)
+        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
+            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(list(started))
+            if len(ticks) >= 3:
+                release.set()
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=sleep, rounds=3)
+        self.assertNotIn(1, ticks[1])
+
+    def test_a_wait_older_than_an_hour_still_goes_ahead_of_new_prs(self):
+        wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': wait}})[0], [2])
+
+    def announced(self, saved, listed=(), prs=None, rounds=3, fail=False):
+        """(issue create commands, stderr) of polls while PR 2 has the state `saved`."""
+        prs = prs or self.prs(1, 2, 3)
+        bot = self.pool_bot(lambda *a: prs, lambda pr, tree: None)
+        listing, run, made = bot.gh_json, bot.run, []
+        bot.gh_json = lambda *a: list(listed) if a[:2] == ('issue', 'list') else listing(*a)
+
+        def create(argv, **kw):
+            if argv[:3] == ['gh', 'issue', 'create']:
+                made.append(argv)
+                if fail:
+                    raise pr_bot.GhFailure('HTTP 503', 'server')
+                return subprocess.CompletedProcess(argv, 0, b'https://example.test/issues/9\n', b'')
+            return run(argv, **kw)
+        bot.run = create
+        pr_bot.State(bot.work / 'state', 2, prs[-2]['headRefOid'] if len(prs) > 2 else prs[-1]['headRefOid']).set(
+            'failure', saved)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=lambda s: None, rounds=rounds)
+        return made, err.getvalue()
+
+    def test_a_fault_that_holds_other_prs_up_is_filed_as_one_issue(self):
+        stuck = dict(signature='HostFailure: no space in C:\\Users\\someone\\x', count=pr_bot.FAILURE_THRESHOLD,
+                     next=2 ** 40, posted=True)
+        made, _ = self.announced(stuck)
+        self.assertEqual(len(made), 1)
+        title, body = made[0][made[0].index('--title') + 1], made[0][made[0].index('--body') + 1]
+        self.assertEqual(title, 'PR bot stuck on PR 2: no other PR starts')
+        self.assertIn('HostFailure: no space', body)
+        self.assertNotIn('someone', body)
+        self.assertIn('2 PR(s) (#1, #3)', body)
+        self.assertEqual(self.announced(stuck)[0], [])  # the saved state remembers it over a restart
+
+    def test_no_issue_for_an_early_fault_a_known_one_or_when_nothing_waits(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        title = 'PR bot stuck on PR 2: no other PR starts'
+        for name, saved, kw in (('early', dict(stuck, count=pr_bot.FAILURE_THRESHOLD - 1), {}),
+                                ('known', stuck, dict(listed=[dict(title=title, url='u')])),
+                                ('alone', stuck, dict(prs=self.prs(2)))):
+            with self.subTest(name):
+                shutil.rmtree(self.work, ignore_errors=True)
+                self.assertEqual(self.announced(saved, **kw)[0], [])
+
+    def test_errors_that_take_turns_are_counted_too(self):
+        record = None
+        for n in range(pr_bot.HOST_BREAKER_THRESHOLD):
+            record = pr_bot.failure_record(record, f'Stop: {n % 2}', 0)
+            self.assertEqual(record['next'] > 0, n + 1 == pr_bot.HOST_BREAKER_THRESHOLD)
+        self.assertEqual(record['count'], pr_bot.HOST_BREAKER_THRESHOLD)
+        waited = pr_bot.failure_record(record, 'Waiting: x', 0, waiting=True)
+        self.assertEqual(pr_bot.failure_record(dict(waited, waiting=True), 'Stop: 1', 0)['count'], 1)
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(2)[0]
+        bot.say = lambda *a, **k: None
+        state = pr_bot.State(self.work / 'state', 2, pr['headRefOid'])
+        with contextlib.redirect_stderr(io.StringIO()):
+            opened = [bot.count_error(pr, state, pr_bot.Stop('ab'[n % 2])) for n in range(pr_bot.HOST_BREAKER_THRESHOLD)]
+        self.assertEqual(opened, [False] * (pr_bot.HOST_BREAKER_THRESHOLD - 1) + [True])
+
+    def test_the_fault_named_is_the_one_that_repeats(self):
+        state = pr_bot.State(self.work / 'state', 2, 'a' * 40)
+        state.set('bot_error', dict(signature='Stop: old', count=1, code='x'))
+        state.set('failure', dict(signature='HostFailure: new', count=3, next=0))
+        self.assertEqual(pr_bot.on_fault(state), 'HostFailure: new')
+
+    def test_a_home_folder_with_a_digit_or_at_the_cut_never_shows_the_name(self):
+        for home, text in (('C:/Users/John Smith2', 'cannot lock C:/Users/John Smith2/x/y'),
+                           ('C:/Users/Alice Smith', 'e' * 145 + ' C:/Users/Alice Smith/x')):
+            with self.subTest(home), mock.patch.object(Path, 'home', return_value=Path(home)):
+                shown = pr_bot.tool_error_text(pr_bot.error_signature(pr_bot.Stop(text)).encode())
+                self.assertNotIn('Smi', shown)
+
+    def test_an_issue_that_cannot_be_filed_does_not_stop_the_poll_or_repeat_every_tick(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        made, err = self.announced(stuck, fail=True)
+        self.assertEqual(len(made), 1)
+        self.assertIn('no issue filed about the fault', err)
+
+    def test_prs_that_wait_for_an_outside_job_leave_room_for_others_up_to_a_limit(self):
+        full = pr_bot.WAITING_PRS + 1  # with one PR worked on at a time
+        for waiting, age, starts in ((1, 60, True), (full - 1, 60, True), (full, 60, False),
+                                     (full, pr_bot.AT_ONCE_WAIT + 60, True)):
+            wait = dict(signature='Waiting: hash run', count=9, next=2 ** 40, posted=False, waiting=True,
+                        since=time.time() - age)
+            with self.subTest(waiting=waiting, age=age):
+                shutil.rmtree(self.work, ignore_errors=True)
+                prs = self.prs(*range(1, waiting + 2))
+                taken = self.taken_by_poll(prs, {n: {'failure': wait} for n in range(1, waiting + 1)})[0]
+                self.assertEqual(taken, [waiting + 1] if starts else [])
+
+    def test_a_pr_without_a_place_asks_the_waiting_ones_for_theirs(self):
+        asked, release = [], threading.Event()
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: release.wait(30))
+
+        def sleep(seconds):
+            asked.append(bot.demand[0])
+            release.set()
+        with contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=sleep, rounds=1)
+        self.assertEqual(asked, [1])
+
+    def test_a_pr_that_cannot_be_claimed_asks_nobody_for_a_place(self):
+        for cap, wanted in ((1, 0), (2, 1)):
+            with self.subTest(cap=cap):
+                shutil.rmtree(self.work / 'state', ignore_errors=True)
+                asked, release = [], threading.Event()
+                prs = self.prs(1, 2)
+                prs[0]['assignees'] = [{'login': 'operator'}]
+                bot = self.pool_bot(lambda *a: prs, lambda pr, tree: release.wait(30))
+                bot.login = 'operator'
+                bot.pr_claims = mock.Mock(cap=cap)
+
+                def sleep(seconds):
+                    asked.append(bot.demand[0])
+                    release.set()
+                with contextlib.redirect_stdout(io.StringIO()):
+                    pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=sleep, rounds=1)
+                self.assertEqual(asked, [wanted])
+
+    def test_a_reviewed_pr_merges_while_every_place_is_taken(self):
+        both = threading.Barrier(2, timeout=30)  # passes only when the two run side by side
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: both.wait())
+        with mock.patch.object(pr_bot, 'merge_ready', lambda state, pr, maintainers: pr['number'] == 2), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=lambda s: None, rounds=1)
+        self.assertFalse(both.broken)
+
+    def test_a_reviewed_pr_merges_while_the_most_prs_wait(self):
+        wait = dict(signature='Waiting: hash run', count=9, next=2 ** 40, posted=False, waiting=True, since=time.time())
+        full = pr_bot.WAITING_PRS + 1
+        with mock.patch.object(pr_bot, 'merge_ready', lambda state, pr, maintainers: pr['number'] == full + 1):
+            taken = self.taken_by_poll(self.prs(*range(1, full + 2)), {n: {'failure': wait} for n in range(1, full + 1)})[0]
+        self.assertEqual(taken, [full + 1])
+
+    def test_a_waiting_pr_is_looked_at_again_within_minutes_for_the_first_hour(self):
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(1)[0]
+        bot.process = mock.Mock(side_effect=pr_bot.Waiting('hash check has not finished'))
+        path = self.work / 'state'
+        delays = []
+        for at in (1000, 1100, 1300, 1700, 1000 + pr_bot.AT_ONCE_WAIT):
+            with self.assertRaises(pr_bot.Waiting), contextlib.redirect_stderr(io.StringIO()):
+                bot.attempt(pr, now=at)
+            delays.append(pr_bot.State(path, 1, pr['headRefOid']).get('failure')['next'] - at)
+        self.assertEqual(delays[:4], [60, 120, 240, 300])
+        self.assertGreater(delays[4], 300)
+
+    def test_a_timed_out_review_is_not_started_again_within_minutes(self):
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(1)[0]
+        bot.say, delays = mock.Mock(), {}  # repeated timeouts are said on the PR
+        for kind in (pr_bot.Waiting, pr_bot.ReviewTimeout):
+            shutil.rmtree(self.work / 'state', ignore_errors=True)
+            bot.process = mock.Mock(side_effect=kind('no answer yet'))
+            for at in (1000, 1700, 2400, 3100):
+                with self.assertRaises(kind), contextlib.redirect_stderr(io.StringIO()):
+                    bot.attempt(pr, now=at)
+            delays[kind] = pr_bot.State(self.work / 'state', 1, pr['headRefOid']).get('failure')['next'] - 3100
+        self.assertEqual(delays[pr_bot.Waiting], 300)
+        self.assertGreater(delays[pr_bot.ReviewTimeout], 300)
+
+    def test_prs_at_once_defaults_to_and_stops_at_the_pool_size(self):
+        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '99')]
+        self.assertEqual(got, [pr_bot.POOL_SIZE, pr_bot.POOL_SIZE, 1, 2, pr_bot.POOL_SIZE])
 
     def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
         prs = self.prs(1, 2)
@@ -1359,6 +1748,26 @@ class PoolTests(WorkDir):
         self.assertFalse(pr_bot.slot_free(3, 3, load=0, cores=8))
         self.assertFalse(pr_bot.slot_free(2, 2, load=0, cores=8))
 
+    def test_without_a_load_average_the_third_slot_goes_by_the_cores_in_use(self):
+        with mock.patch.object(os, 'getloadavg', side_effect=OSError, create=True):
+            for share, free in ((0.0, True), (0.9, True), (0.95, False), (None, False)):
+                with self.subTest(share=share):
+                    self.assertEqual(pr_bot.slot_free(2, 3, cpu_share=lambda: share), free)
+            self.assertFalse(pr_bot.slot_free(2, 3, cpu_share=mock.Mock(side_effect=OSError)))
+
+    def test_the_cpu_share_covers_the_time_between_two_looks(self):
+        looks = iter([(100, 1000), (140, 1100), (141, 1200), (900, 9000), (950, 9100)])  # idle, total
+        now = iter([0, 2, 60, 62, 120, 1000, 1060])
+        share = pr_bot.CpuShare(read=lambda: next(looks), clock=lambda: next(now))
+        seen = [share() for _ in range(7)]
+        self.assertEqual([None if value is None else round(value, 2) for value in seen],
+                         [None, None, 0.6, 0.6, 0.99, None, 0.5])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows only')
+    def test_windows_reports_its_processor_times(self):
+        idle, total = pr_bot.windows_cpu_times()
+        self.assertTrue(0 < idle < total)
+
     @mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'})
     def test_an_owner_pr_with_a_matched_merge_decision_lands_without_a_compile_slot(self):
         release, calls = threading.Event(), []
@@ -1420,6 +1829,7 @@ class PoolTests(WorkDir):
             with self.assertRaises(pr_bot.Waiting) as caught:
                 pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
         self.assertIn('slot released', str(caught.exception))
+        self.assertEqual(bot.demand, [0])  # the next PR that waits for CI keeps its place
 
     def test_a_gh_outage_lists_nothing_and_waits_out_the_shared_backoff(self):
         now, naps, listed = [0.0], [], []
@@ -1489,6 +1899,35 @@ class PoolTests(WorkDir):
         self.assertEqual(held, [True])
         self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_the_wait_for_a_turn_at_main_and_what_held_it_are_timed_apart(self):
+        bot, head = FakeBot(self.work), 'a' * 40
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
+        bot.progress_by_tag = {f'7-{head[:8]}': progress}
+        bot.step(7, head, 'land-wait')
+        self.assertIsNone(progress.entry)  # a PR that showed no step so far gets none
+        progress.begin('finish', 1)
+        stages = []
+
+        def land():
+            with bot.landing(7, head):
+                stages.append(progress.entry['stage'])
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            with bot.holding('hold-rows'):
+                thread = threading.Thread(target=land)
+                thread.start()
+                deadline = time.monotonic() + 10
+                while progress.entry['stage'] != 'land-wait' and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual((progress.entry['stage'], stages), ('land-wait', []))
+            thread.join(timeout=5)
+        self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
+        self.assertEqual({step for _, step, _ in meter.steps}, {'finish', 'hold-rows', 'land-wait', 'land-merge'})
+        with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
+            raise ValueError
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual(meter.steps[-1][1], 'hold-retry')
 
     def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
         bot = FakeBot(self.work)

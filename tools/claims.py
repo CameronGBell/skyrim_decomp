@@ -233,6 +233,16 @@ def claimed(index, address, me=None):
             (not me or me not in (it.get('assignees') or [it.get('author')]))]
 
 
+def held_by_others(index, me=None):
+    """The addresses in live claims and open pull requests that are not `me`'s, as one ClaimIntervals.
+
+    The one answer to "may I plan this function?": a planner that asks per address reads every claim's dates again."""
+    now = datetime.now(timezone.utc)
+    return ClaimIntervals(entry for it in index.records
+                          if not me or me not in (it.get('assignees') or [it.get('author')])
+                          for entry in live_entries(it, now))
+
+
 def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
     if item.get('pull_request'):
@@ -264,8 +274,20 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def holds_claim(pull, raw):
+    """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    login = ((pull.get('user') or {}).get('login') or '').casefold()
+    return ('pull_request' in pull and pull.get('state') == 'open' and bool(login)
+            and login in {(owner.get('login') or '').casefold() for owner in owners}
+            and raw.get('number') in linked_claims(pull.get('body')))
+
+
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim."""
+    """Comments and linked PR activity also renew the containing claim.
+
+    A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
+    and nothing else holds the functions of a PR without a claim block."""
     updated = raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
@@ -298,6 +320,8 @@ def activity(api, repo, raw):
             dates = [event.get('updated_at'), event.get('created_at')]
             if 'pull_request' in linked:
                 dates.append(linked.get('updated_at'))
+                if holds_claim(linked, raw):
+                    dates.append(datetime.now(timezone.utc).isoformat())
             ordinary.extend(filter(None, dates))
             for value in filter(None, dates):
                 if not updated or stamp(value) > stamp(updated):

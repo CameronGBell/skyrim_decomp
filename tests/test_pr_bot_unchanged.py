@@ -170,6 +170,62 @@ class UnchangedAcceptedTests(unittest.TestCase):
         got = self.unchanged('int A::f() { return 1; }\nint A::g() { return 2; }\nint A::h() { return 3; }\n')
         self.assertEqual(got, set())
 
+    def header_change(self, cpp, before, after, base_cpp=None):
+        self.base = {'reconstruction/a/A.cpp': base_cpp or cpp, 'reconstruction/a/A.h': before}
+        self.write('reconstruction/a/A.cpp', cpp)
+        self.write('reconstruction/a/A.h', after)
+        files = [{'filename': n, 'status': 'modified'} for n in ('reconstruction/a/A.h', *(
+            ['reconstruction/a/A.cpp'] if base_cpp else []))]
+        units = {'reconstruction/a/A.cpp': [0x10, 0x20]}
+        return [self.bot.unchanged_accepted(BASE, files, units, credit_beyond=c) for c in (None, {0x20})]
+
+    def test_for_credit_a_function_under_another_name_is_unchanged_when_only_a_header_changed(self):
+        cpp = '#include "A.h"\nint Other() { return 1; }\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'struct A;\n', 'struct A;\nstruct B;\n'), [{0x20}, {0x10}])
+
+    def test_for_credit_a_header_that_names_the_function_or_a_changed_cpp_cannot_tell(self):
+        cpp = '#include "A.h"\nint Other() { return 1; }\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, '// 0x10 body\n', '// 0x10 body\nstruct B;\n'), [{0x20}, set()])
+        self.assertEqual(self.header_change(cpp, 'struct A;\n', 'struct A;\nstruct B;\n', cpp.replace('1', '7')),
+                         [{0x20}, set()])
+
+    def test_for_credit_a_body_that_changed_in_the_header_is_a_change(self):
+        cpp = '#include "A.h"\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'inline int A::f() { return 1; }\n', 'inline int A::f() { return 3; }\n'),
+                         [{0x20}, set()])
+
+    def test_for_credit_the_name_on_the_units_own_line_locates_the_function(self):
+        cpp = '// 0x10 int Other()\n#include "A.h"\nint A::g() { return 2; }\n'
+        self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n', 'inline int Other() { return 3; }\n'),
+                         [{0x20}, set()])
+        self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n',
+                                            'struct B;\ninline int Other() { return 1; }\n'), [{0x20}, {0x10}])
+
+    def test_for_credit_a_template_body_that_changed_in_a_shared_header_is_a_change(self):
+        cpp = '// 0x10 n::Unpack<A>\n#include "A.h"\ntemplate A *n::Unpack<A>(int);\n'
+        body = 'namespace n {\ntemplate <class T> T *Unpack(int v) { return f(v); }\n}\n'
+        for name in ('n::Unpack<A>', 'n::Other<A>'):  # located, and not located in a .cpp that has no body
+            with self.subTest(name):
+                unit = cpp.replace('// 0x10 n::Unpack<A>', f'// 0x10 {name}')
+                self.assertEqual(self.header_change(unit, body, body.replace('f(v)', 'g(v)'))[1], set())
+        self.assertEqual(self.header_change(cpp, body, 'struct B;\n' + body)[1], {0x10})
+        for opened in ('namespace n {', 'namespace a::b\n{', 'namespace {', 'extern "C" {', 'struct S {',
+                       'int v[] = {1};\nnamespace n {'):  # its brace is no body
+            with self.subTest(opened):
+                unit = f'// 0x10 n::Other<A>\n#include "A.h"\n{opened}\ntemplate A *Unpack<A>(int);\n}}\n'
+                self.assertEqual(self.header_change(unit, body, body.replace('f(v)', 'g(v)'))[1], set())
+
+    def test_for_credit_includes_and_a_function_added_above_do_not_change_the_first_one(self):
+        old = '#include "A.h"\nint A::f() { return 1; }\nint A::g() { return 2; }\n'
+        new = old.replace('int A::f', 'int A::e() { return 0; }\nint A::f').replace('"A.h"\n', '"A.h"\n#include <x>\n')
+        self.assertEqual(self.header_change(new, '', '', old), [{0x20}, {0x10}])
+
+    def test_for_credit_a_function_inside_a_namespace_is_located(self):
+        cpp = '// 0x10 n::B::Add\n#include "A.h"\nnamespace n {\nvoid B::Add() { x(); }\n}\nint A::g() { return 2; }\n'
+        more = cpp.replace('x(); }\n', 'x(); }\nvoid B::Remove() { y(); }\n')
+        self.assertEqual(self.header_change(more, '', 'struct B;\n', cpp), [{0x20}, {0x10}])
+        self.assertEqual(self.header_change(cpp.replace('x()', 'z()'), '', 'struct B;\n', cpp), [{0x20}, set()])
+
 
 class CommentSizeTests(unittest.TestCase):
     def decision(self, lines):

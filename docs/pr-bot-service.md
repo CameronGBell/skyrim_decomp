@@ -22,6 +22,52 @@ After `init`, edit the generated `service.toml` to set `login`, `target_image` a
 root of the unpacked pinned toolchain and SDK if you installed them elsewhere. The
 runner's image defaults to the configured target image. Both files stay private.
 
+Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19.00.23918`, `havok`) or Update 1
+(`19.00.23506`, `vs2015u1`). `init` lists neither. For each one, after a person has read and accepted Microsoft's
+[licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/):
+
+1. Install it, unless `.local/toolchains/msvc-<id>` is already there:
+   `python3.13 tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license --exe "$TARGET_IMAGE"` (on
+   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2). `--exe` names your local executable.
+2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
+   `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
+
+`max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
+`"max_parallel_fixed": true` beside it.
+
+A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
+2 cores) to the other bots, conflicts included. It takes the PR itself when the same head is still open 24 hours
+later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
+limit, and anything that is not a number is ignored.
+
+A large PR is reviewed in batches, one model call each: 40 functions with `codex` or `agy`, where larger
+batches have not been measured, and up to 120 in a desktop session.
+Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
+judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+When a batched review gives opposite answers on units with the same text apart from addresses, one approved and every
+refused function of them are reviewed again with the earlier answers shown. A refusal is lifted only by that function's
+own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
+Only plausibility and hygiene refusals of units with one function are settled this way.
+
+A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
+place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
+tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides the three in
+work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
+machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
+ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
+and if other PRs are waiting it opens one issue that names the PR and the reason.
+An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
+A PR that waits for its author holds nothing up. To work on fewer at once, set `SR_PRS_AT_ONCE` to `"1"` or `"2"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -38,6 +84,9 @@ py -3.13 tools/pr_bot_service.py status
 
 The Task Scheduler task runs natively, at logon under the current interactive
 user, with no stored password. The wrapper restarts its worker after 30 seconds.
+It has no window; its output goes to `.local/pr-bot/service.log`. `stop` ends the bot and all it started.
+A service installed before this change still opens a console window, and `stop` leaves its bot running: run
+`uninstall`, end the remaining `python.exe` process whose command line names `pr_bot.py` in Task Manager, then run `install`.
 Task Scheduler also retries a failed wrapper. The commands above do not require a
 PowerShell script or any execution-policy change. [Task Scheduler schema](https://learn.microsoft.com/windows/win32/taskschd/task-scheduler-schema)
 
@@ -90,9 +139,12 @@ GitHub reports Maintain as `permission: write` with `role_name: maintain`, so
 Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
-in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex`, `claude`, or `agy`) and
-`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
+in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex` or `agy`) and
+`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` or `gemini-helium-high` with `agy`; any model used
 for live acceptance must still be admitted in [verification.md](verification.md)).
+The bot refuses `SR_REVIEW_BACKEND = "claude"` and never falls back to the Claude CLI: a few such reviews used up a
+large part of a plan's usage limit. To review with Claude, take
+[one PR from a desktop session](#one-pr-from-a-desktop-session).
 An optional `low_disk_hook` runs before startup as a command and argument list.
 
 To enable automatic deployment, use a clean separate source checkout and set
@@ -103,8 +155,10 @@ the service checks `origin/main`, skips commits that change only reconstruction
 content, reports, charts or inventory data since the pinned revision, and tests
 any bot/tooling/policy change in a disposable worktree before updating its
 approved revision pin.
-The default replay selects ten recently updated PRs plus open heads with a
-saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
+The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
+that size with a saved bot error, and ends once the new version did real work on three of them. Change
+`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
+of the larger ones until one does. The replay refuses
 GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
 whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
@@ -118,12 +172,12 @@ the bot, and is tried again at a later restart. On a connection too slow for tha
 is left alone, and so is the anonymous sibling, which stays a manual step. Set `SR_BOT_FETCH_SOURCES=0` in
 `[extra_env]` to turn this off.
 
-One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
+One replay may take 300 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
 and to the replays the running bot makes. The heads with a saved bot error run first.
-Once half of the limit is gone, the replay starts no further PR if none failed and the new version did real work on at
-least three PRs; it then passes. Heads with a saved bot error still run until three quarters of the limit. Skipped, conflicting and already settled PRs do not count. If a PR
-failed, it stops then and reports the failure. A replay that reaches the limit is stopped and counts as failed.
+Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
+count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
+Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
@@ -136,6 +190,10 @@ the 30-second restart delay and startup), not at the next hourly restart. A head
 replayed again until `origin/main` moves, except that a head whose replay skipped every PR is replayed again
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
+
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
 
 If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
 no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
@@ -158,6 +216,62 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
+its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
+10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
+the PR back until a new push or a deploy. A timeout makes only
+that PR wait, while other PRs go on. The `agy` backend has no pause.
+
+### One PR from a desktop session
+
+`python3 tools/pr_bot_service.py --config FILE session NUMBER` takes one function PR through the same steps as the
+bot: both hosts, the review, the records and the merge. It needs the config and an operator with Maintain access, but no
+installed service, and it calls no model program. The code is that of the checkout you start it from, so use
+a clean, current `origin/main`; the state stays in the checkout the config names.
+
+When a review is due it prints `REVIEW NEEDED` with a prompt file, an answer file, a working directory and a
+model ID, and waits up to 50 minutes, so run it in the background. Give these to one fresh-context reviewer subagent of that model, which must not
+have drafted or reviewed the PR before:
+
+> Read the whole prompt file and follow it, with the working directory it needs being the one given. Write the JSON
+> object it asks for to the answer file, with one more top-level key `"model"` holding your own exact model ID. Write
+> nothing else.
+
+The session that runs the command never writes or edits an answer. An answer counts only for the PR head and the exact
+prompt it is named after, must name the expected model and give a verdict for every function; otherwise the run says why and goes on
+waiting. An answer without a "leak" value of "yes" or "no" is refused too. The acceptance rule is unchanged. After an interruption, run the same command again: finished steps and usable
+answers are kept. It refuses to start while the service or another session uses the scratch tree. After a run
+that failed on a fault it also refuses any other PR until that one gets past it, closes or gets a new head. `session` is not a
+backend for the polling bot.
+
+When the precheck rejects functions, the run stops before the review, so that one review also covers what is fixed. If approvals
+of an earlier head still carry over, that review comes first. A leak that only the review would find is therefore found
+after such a fix; the leak scan itself runs before it. When the review rejects functions, the run stops before the merge. Both print `FIX OR LAND` with each reason,
+the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
+
+- `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
+  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
+  everything again, and a fresh reviewer judges every function that has no approval yet. The contributor stays the author; the squash commit
+  names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
+  them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
+  started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
+  a hash run that failed without a result under older rules is not repeated, by the polling bot either: main is merged first.
+- `--land`, to leave the listed functions out and go on. If the review then rejects others, the run stops and offers again. Real rework belongs to the author.
+
+A PR gets one fix, before or after the review. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
+[verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
+
+### Reviews left by a polling bot while Codex is out
+
+When Codex is paused (credits, limits, login) or runs out of time, the bot keeps the review prompt in
+`.local/pr-bot/session`, logs that the PR is waiting for a reviewer and goes on with other PRs. Nothing else is
+started. `python3 tools/pr_bot_service.py --config FILE session`, without a number, may run beside the bot: it lists the
+prompts still wanted, each with its answer file, model and a folder at the PR's head, and removes those of PRs that
+moved on. Have each answered by a fresh reviewer subagent, with the brief above. The bot uses a valid answer on its next
+pass, under the same checks as in a session run; without one it asks Codex again when the pause is over.
+`status` shows how many prompts have no answer.
+
 ### Your own PRs
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
@@ -172,8 +286,12 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
-and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
-history keeps the earlier hours, so a slow bot can be looked into without its log. On a PR, the bot's status comment
+and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
+result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
+pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
+merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
+history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
+stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
 goes away with the result.
 
@@ -190,6 +308,12 @@ host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/w
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+
+When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
+loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
+posts one line on the board issue; it stops and restarts nothing.
+The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
+watchdog only logs how long it slept, and only on macOS and Linux hosts.
 
 ### Merged functions without a record
 
@@ -208,6 +332,9 @@ look there first. If nothing happens, the author of the functions offers them ag
 
 The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
 contributor before you offer their functions.
+
+An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
+the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky

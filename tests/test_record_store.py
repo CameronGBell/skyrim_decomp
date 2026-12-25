@@ -30,6 +30,24 @@ class RecordStoreTests(unittest.TestCase):
             path.write_text(text, newline='\n')
         (self.build / 'symbol-map.json').write_text('{}\n', newline='\n')
 
+    def test_a_record_written_with_windows_line_ends_is_stored_with_lf(self):
+        for store in (lambda: rs.pack_build(self.build), lambda: rs.fold(self.root, ['reports/b1/0x1000.json'])):
+            (self.build / '0x1000.json').write_bytes(b'{\r\n"a": 1}\r\n')
+            store()
+            self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{\n"a": 1}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
+    def test_windows_line_ends_inside_a_shard_are_reported(self):
+        rs.pack_build(self.build)
+        pack = rs.pack_path(self.build, '0x1000.json')
+        pack.write_bytes(rs.encode({'0x1000.json': '{}\r\n', '0x1004.json': '{}\n'}))
+        rs._cache.clear()
+        self.assertIn('0x1000.json has Windows line ends', ' '.join(rs.verify_build(self.build)))
+        (self.build / '0x1004.json').write_bytes(b'{"new": 1}\n')
+        rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
+        self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
     def test_symbol_shards_have_their_own_larger_cache(self):
         names = [f'unit-symbols/{prefix}{"0" * 62}.json' for prefix in ('a0', 'a1', 'a2')]
         names += ['0x1000.json', '0x20000.json', '0x30000.json']
@@ -71,6 +89,31 @@ class RecordStoreTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(dict(rs.read_many(self.root, paths)), expected)
 
+    def test_folding_many_shards_equals_packing_them_one_by_one(self):
+        for n in range(40):
+            (self.build / f'0x{n << 16 | 0x30:x}.json').write_text(f'{{"n": {n}}}\n', newline='\n')
+        names = [f'reports/b1/{name}' for name in rs.names(self.build)]
+        texts = {name: rs.read_text(self.root / name) for name in names}
+        expected = {}
+        for name, text in texts.items():
+            expected.setdefault(rs.pack_path(self.build, name[len('reports/b1/'):]), {})[name[len('reports/b1/'):]] = text
+        packs = rs.fold(self.root, names)
+        self.assertEqual({self.root / p for p in packs}, set(expected))
+        for pack, entries in expected.items():
+            self.assertEqual(pack.read_bytes(), rs.encode(entries))
+        self.assertEqual({name: rs.read_text(self.root / name) for name in names}, texts)
+
+    def test_a_shard_that_cannot_be_written_raises_and_keeps_its_loose_files(self):
+        real = rs._write_file
+        def write(pack, entries):
+            if pack.name == 'match-002.xz':
+                raise OSError('disk full')
+            real(pack, entries)
+        with mock.patch.object(rs, '_write_file', write), self.assertRaisesRegex(OSError, 'disk full'):
+            rs.fold(self.root, ['reports/b1/0x1000.json', 'reports/b1/0x20000.json'])
+        self.assertTrue((self.build / '0x20000.json').is_file())
+        self.assertEqual(rs.read_text(self.build / '0x1000.json'), self.files['0x1000.json'])
+
     def test_rewriting_a_pack_drops_it_from_either_cache(self):
         rs.pack_build(self.build)
         for name in ('0x1000.json', f'unit-symbols/{DIGEST}.json'):
@@ -102,7 +145,7 @@ class RecordStoreTests(unittest.TestCase):
         rs.pack_build(self.build)
         (self.build / '0x1000.json').write_text('{"a": 2}\n', newline='\n')
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
-        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json'])
+        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json', 'reports/b1/0x1000.json'])
         self.assertEqual(sorted(out), ['data/progress.json', 'reports/b1/packs/match-000.xz'])
         self.assertFalse((self.build / '0x1000.json').exists())
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})

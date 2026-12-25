@@ -64,6 +64,8 @@ Finding families:
 - `next --class REGEX --count 200` lists a class's open functions; template classes match by prefix.
 - `./sr facts 0x<rva>` and `start` print CrashLogger names, prototypes and layouts. Same-named
   functions across classes (`X::Create`, `X::~X`, `X::GetType`) are often one shape.
+- `./sr callers 0x<rva>` lists the functions that call or jump to a function directly, read from your own image.
+  Calls through a vtable or another pointer are not found.
 - Group your candidates by the callee they call and by outline. A family whose callees differ by
   member is still one family if your template varies the callee.
 - Before claiming, check which classes have a plain own header (`reconstruction/**/X.h`). A family
@@ -237,8 +239,9 @@ explaining it away in a comment.
   terminate state in the target's exception data.
 - A constructor or helper that exists only to change code generation (one taking its owner to reach
   a member). Try defaulted special members (`= default`) first.
-- A loop that null-tests its own iterator, or a one-element byte array indexed by a variable. Use
-  the class's own placement new, or type the storage by element.
+- A loop that null-tests its own iterator (R41, refused at intake), or a one-element byte array
+  indexed by a variable. Use the class's own placement new or an inline helper that destroys one
+  element, or type the storage by element.
 
 **Values**
 
@@ -328,4 +331,4 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 | `git rm --cached <dir>` then deleting "untracked" files | 925 source files deleted from disk | delete by an explicit file list |
 | Hours of hand-tuning one near-miss | a whole session for a handful of functions | stop rule, then the next family |
 | Editing shared headers without measuring | a recheck that hung for 30 minutes | estimate the dependents first, or leave them out |
-| Inventing PR size caps | needless extra PR cycles | only the 2000 limit |
+| Inventing PR size caps | needless extra PR cycles | only the 256 limit |

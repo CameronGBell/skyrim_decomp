@@ -177,16 +177,16 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
                 problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'))]
             except (UnicodeError, ValueError) as exc:
                 problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
-    # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
+    # R38-R41 of docs/code-rules.md apply to the files this change touches, not to the include closure:
     # headers a unit merely includes may carry older debt that is not this contributor's to fix. The same
     # holds for a comment a changed file already had at the base.
     for name in sorted(set(names)):
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():
             text = path.read_text(encoding='utf-8', errors='replace')
-            refused = check_code_rules.refusals(name, text)
+            refused = check_code_rules.refusals(name, text, root=root)
             if refused and base_text:  # the base is read only when there is something to compare
-                refused = check_code_rules.refusals(name, text, base_text(name))
+                refused = check_code_rules.refusals(name, text, base_text(name), root=root)
             problems += refused
     return sorted(set(problems))
 
