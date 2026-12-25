@@ -101,7 +101,7 @@ extern const NiPoint3 g_pointOrigin331c458;
 class CombatCoverLocation : public CombatObject
 {
 public:
-    CombatCoverLocation(const CombatCover_814900& a_cover, const CombatCoverSource814900& a_source, float a_value);  // compared: 0x814900
+    CombatCoverLocation(const CombatCover_814900& a_cover, const CombatCoverSource814900& a_source, float a_value);  // constructor at 0x814900, declared only
     ~CombatCoverLocation() override;  // compared: 0x816230, its deleting destructor
 
     // Sets or clears the given flag bits.
