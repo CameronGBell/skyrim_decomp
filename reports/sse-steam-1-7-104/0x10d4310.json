@@ -26,9 +26,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2a3fc59db77471a05af5827bbe46b3b5af0442aa5c390b6c8e0ceb72330d2a00",
+        "object_sha256": "b94816e4556ef34e12b7d5bc2fc1ea51d17bc41d5301f00829ac217669f3c42f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkpContinuousSimulation_10d4310.cpp",
           "reconstruction/bshavok/hkpContinuousSimulation_10d4310.h",
           "reconstruction/bshavok/hkpWorld_b5a190.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6af10003337fcc292e27d98b7edd9cf9cb20cd8b",
+    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0f4d413c6d5aa6c67ce97981836e171923007016",
+    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51837346078,
+    "run_id": 51853128558,
     "rva": "0x10d4310",
     "schema": 2,
-    "source_sha256": "d1c2800a796b968372f25ccc660a8732a188fb4e0033f4af4c678e4103c53157",
+    "source_sha256": "a46c1c86ac920401d23b618f68ce3700a1f845b4d4015dd74269c4f191edca69",
     "status": "pass",
     "symbols": [
       "?Function10d4310@hkpContinuousSimulation@@UEAAIXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "2df2216251143bb6f522bfe765ddbb2ea211301c873b047b740f66b6f29d867c",
           "code_sections": 1,
-          "object_sha256": "2a3fc59db77471a05af5827bbe46b3b5af0442aa5c390b6c8e0ceb72330d2a00"
+          "object_sha256": "b94816e4556ef34e12b7d5bc2fc1ea51d17bc41d5301f00829ac217669f3c42f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpContinuousSimulation_10d4310.cpp",
-          "source_revision": "d1c2800a796b968372f25ccc660a8732a188fb4e0033f4af4c678e4103c53157"
+          "source_revision": "a46c1c86ac920401d23b618f68ce3700a1f845b4d4015dd74269c4f191edca69"
         },
         "symbol_map_sha256": "3f8ee9bbb7cd40734d2dc171c1ecbe961f35f7097a462f523bcd23019a1f4647",
         "target": {
@@ -177,9 +178,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpContinuousSimulation_10d4310.cpp",
-    "digest": "d1c2800a796b968372f25ccc660a8732a188fb4e0033f4af4c678e4103c53157",
+    "digest": "a46c1c86ac920401d23b618f68ce3700a1f845b4d4015dd74269c4f191edca69",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkpContinuousSimulation_10d4310.cpp",
       "reconstruction/bshavok/hkpContinuousSimulation_10d4310.h",
       "reconstruction/bshavok/hkpWorld_b5a190.h"

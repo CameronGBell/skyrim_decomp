@@ -56,6 +56,20 @@ def sha(path):
 
 
 class Pure(unittest.TestCase):
+    def test_an_interrupted_comparison_does_not_supply_a_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            args = ROOT, folder, folder / 'candidate.obj', folder / 'image', folder / 'diagnostics.json'
+            with mock.patch('verify_function.run', side_effect=KeyboardInterrupt), \
+                    mock.patch.object(subprocess, 'run') as cli:
+                with self.assertRaises(KeyboardInterrupt):
+                    ub.verify_built(*args)
+                cli.assert_not_called()
+            with mock.patch('verify_function.run', side_effect=OSError(28, 'No space left on device')), \
+                    mock.patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 2, '', 'error')) as cli:
+                self.assertEqual(ub.verify_built(*args), (2, 'error'))
+                self.assertIn(str(ROOT / 'tools/verifier/verify_function.py'), cli.call_args.args[0])
+
     def test_clean_env_removes_search_and_flag_variables(self):
         env = ub.clean_env({'PATH': '/bin', 'INCLUDE': 'x', 'CL': '/Ox', '_CL_': '/FIx.h', 'LIB': 'y',
                             'LIBPATH': 'z', 'EXTERNAL_INCLUDE': 'w', 'HOME': '/h'})

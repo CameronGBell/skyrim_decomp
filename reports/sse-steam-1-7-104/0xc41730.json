@@ -26,18 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c54d6fd3cc0e78c44cb3dabceceb14785600d1559f6ae6d56bcf4e472b370fc0",
+        "object_sha256": "ff4e297be1c4e1b3c8830f4d9e8584d23f8ab584f2445885e23a7028a608f4e8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/FreeFunction_c41730.cpp",
           "reconstruction/bshavok/FreeFunction_c41730.h",
+          "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkpWorld_b5a190.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "6af10003337fcc292e27d98b7edd9cf9cb20cd8b",
+    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0f4d413c6d5aa6c67ce97981836e171923007016",
+    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51837346078,
+    "run_id": 51853128558,
     "rva": "0xc41730",
     "schema": 2,
-    "source_sha256": "0bf8f5c154ca9db691972b8d3061292a1226779258b2cbcfbc618cd2a71fd411",
+    "source_sha256": "bfbead5b193e20739a74c268095c0c6f2341459d6b4aa221a4d4a936acec4606",
     "status": "pass",
     "symbols": [
       "?Functionc41730@@YAXPEAVJobQueuec41680@@PEAUJobc41680@@@Z"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "cd6b3971392b4a8373641363061843c51385a5abbecca21887a19e482aa313c1",
           "code_sections": 1,
-          "object_sha256": "c54d6fd3cc0e78c44cb3dabceceb14785600d1559f6ae6d56bcf4e472b370fc0"
+          "object_sha256": "ff4e297be1c4e1b3c8830f4d9e8584d23f8ab584f2445885e23a7028a608f4e8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_c41730.cpp",
-          "source_revision": "0bf8f5c154ca9db691972b8d3061292a1226779258b2cbcfbc618cd2a71fd411"
+          "source_revision": "bfbead5b193e20739a74c268095c0c6f2341459d6b4aa221a4d4a936acec4606"
         },
         "symbol_map_sha256": "fc384a896716f339392acaa279f2067f72a38d4af46329c5bfc3c04c5c19e820",
         "target": {
@@ -176,11 +177,12 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_c41730.cpp",
-    "digest": "0bf8f5c154ca9db691972b8d3061292a1226779258b2cbcfbc618cd2a71fd411",
+    "digest": "bfbead5b193e20739a74c268095c0c6f2341459d6b4aa221a4d4a936acec4606",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/FreeFunction_c41730.cpp",
       "reconstruction/bshavok/FreeFunction_c41730.h",
+      "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkpWorld_b5a190.h"
     ]
   },

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8bad18563bb8566f26093915bb1b5921085250344e99beb6a0d8b268df3be80e",
+        "object_sha256": "1f3f68cd7f523e302e6e27d1d2b5c8cbc04e43044494d92c171b2a74478b7c0f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/BaseFormComponent.h",
@@ -41,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8fa3945eb14456ad3e0c443c7584744a50b0351",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f9f9c3fec0886ca0c513f8e5e514eebb840ec6b7",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51531389623,
+    "run_id": 51858399867,
     "rva": "0x2e1020",
     "schema": 2,
-    "source_sha256": "0b0e62950605a2957c3a5087edff902f65d4e889525c214b8f83e751f3214750",
+    "source_sha256": "fec7b4d08ac9025fdc7d5eab97f55b9687a6b0a250459302619049846f034aaa",
     "status": "pass",
     "symbols": [
       "?InitLoadGame@TESObjectREFR@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
@@ -97,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "95fd78ec9cab014d352bfbb23d8449e12cce90bcd878441a5c390c0c6dd1bb3c",
           "code_sections": 3,
-          "object_sha256": "8bad18563bb8566f26093915bb1b5921085250344e99beb6a0d8b268df3be80e"
+          "object_sha256": "1f3f68cd7f523e302e6e27d1d2b5c8cbc04e43044494d92c171b2a74478b7c0f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e1020.cpp",
-          "source_revision": "0b0e62950605a2957c3a5087edff902f65d4e889525c214b8f83e751f3214750"
+          "source_revision": "fec7b4d08ac9025fdc7d5eab97f55b9687a6b0a250459302619049846f034aaa"
         },
         "symbol_map_sha256": "2e6d5b70f6540337251d81a35d1ea1819e85d01a1e03f1ae93c45cf0df2f9418",
         "target": {
@@ -210,7 +210,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e1020.cpp",
-    "digest": "0b0e62950605a2957c3a5087edff902f65d4e889525c214b8f83e751f3214750",
+    "digest": "fec7b4d08ac9025fdc7d5eab97f55b9687a6b0a250459302619049846f034aaa",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/BaseFormComponent.h",

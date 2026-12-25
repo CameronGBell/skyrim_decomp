@@ -10,12 +10,12 @@
   "review_date": "2026-12-25",
   "review_kind": "full",
   "review_record_schema": 3,
-  "review_sha256": "92a14ad5b17eebe976aa9fda28f314d6ebbe8fcb944a157ef89a0852b19633d9",
-  "review_task_id": "pr-bot-4255-71e1e4b6",
+  "review_sha256": "7baa7454a1ca40daf63362562280d71a55c2633ddcade1b4c25683ee83cfa6f8",
+  "review_task_id": "pr-bot-4466-69356eb6",
   "reviewer_model": "gemini-helium-high",
   "rva": 16729472,
   "size": 12,
-  "source_digest": "b2a20af7f845dd74a5056a1c94c81aee4df30e75483baa19aeb7c07f59a57e1e",
+  "source_digest": "d562c51bc506239946fb14a5481c01a93024af2515688742894135668133da52",
   "source_digest_method": "tu-sha256-v2",
   "verdict": "approve"
 }

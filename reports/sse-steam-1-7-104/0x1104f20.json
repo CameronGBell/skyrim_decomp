@@ -25,11 +25,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6f14ed6b3db99e8f8fe0e55bde1b476c88d7f7ca9c02d98b37f6e8759bff1196",
+        "object_sha256": "54192ad50cec5445c84d0b47804cfded6c6ed05a69745a18f68d2dd9ab2f4432",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkArraySearch.h",
+          "reconstruction/bshavok/hkArray_b7afa0.h",
           "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
           "reconstruction/bshavok/hkpPhysicsSystem_b7afa0.h",
           "reconstruction/unmapped/support/Ownerad9830_ad9830.cpp",
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "754e1172a6deb67a927911dcc56cd78ed68732ab",
+    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "71f2dc229c442a1a4ad49cbe8683e9825859bd01",
+    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51814016611,
+    "run_id": 51853128558,
     "rva": "0x1104f20",
     "schema": 2,
-    "source_sha256": "f66b0bb6dd8a8ae35d9cef4dfbe539a21d24aa744e91ab2eabdf7593d2c8cb23",
+    "source_sha256": "740a12de06b2b5fd32255777ac57569996e24d9d57e41dceda4df2674443f120",
     "status": "pass",
     "symbols": [
       "?Function1104f20@Owner1104f20@@QEAAXPEAX@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "d5f777215b0dfd0f4345182e7204cf69f54ece4e486da8bb3254c9ad4de3ebbe",
           "code_sections": 1,
-          "object_sha256": "6f14ed6b3db99e8f8fe0e55bde1b476c88d7f7ca9c02d98b37f6e8759bff1196"
+          "object_sha256": "54192ad50cec5445c84d0b47804cfded6c6ed05a69745a18f68d2dd9ab2f4432"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Ownerad9830_ad9830.cpp",
-          "source_revision": "f66b0bb6dd8a8ae35d9cef4dfbe539a21d24aa744e91ab2eabdf7593d2c8cb23"
+          "source_revision": "740a12de06b2b5fd32255777ac57569996e24d9d57e41dceda4df2674443f120"
         },
         "symbol_map_sha256": "fb3216ecc108ed4dcddaf7f54429d82b7e4ee01ff1eab3a1c3cb15e8547ba1dd",
         "target": {
@@ -175,11 +176,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Ownerad9830_ad9830.cpp",
-    "digest": "f66b0bb6dd8a8ae35d9cef4dfbe539a21d24aa744e91ab2eabdf7593d2c8cb23",
+    "digest": "740a12de06b2b5fd32255777ac57569996e24d9d57e41dceda4df2674443f120",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkArraySearch.h",
+      "reconstruction/bshavok/hkArray_b7afa0.h",
       "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
       "reconstruction/bshavok/hkpPhysicsSystem_b7afa0.h",
       "reconstruction/unmapped/support/Ownerad9830_ad9830.cpp",

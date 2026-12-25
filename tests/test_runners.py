@@ -823,6 +823,57 @@ class AgentEndToEnd(unittest.TestCase):
         self.assertEqual([p.name for p in (self.tmp / 'work').iterdir() if p.name != '.prep'], [])
         self.assertEqual(list((self.tmp / 'stage').iterdir()), [])
 
+    def local_object(self):
+        from test_pipeline import load_script
+
+        attempt = load_script('attempt')
+        self.task['symbols_local'] = self.files[pipeline.PRIVATE_SYMBOLS]
+        code, out, dest, worker, _ = self.run_one('local')
+        self.assertEqual(code, 0, out)
+        private = ROOT / '.local'
+        private.mkdir(exist_ok=True)
+        directory = Path(tempfile.mkdtemp(dir=private))
+        self.addCleanup(shutil.rmtree, directory)
+        shutil.copytree(dest, directory / 'unit')
+        return attempt, worker, directory / 'unit'
+
+    def test_rebinding_compares_the_local_object_again_with_the_new_name_and_map(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        report = dest / hex(fn['rva']) / 'report.json'
+        original = json.loads(report.read_text())
+        renamed = dict(self.task, functions=[dict(fn, symbol='missing')])
+        self.assertEqual(attempt.recompare_local(renamed, worker, self.files, dest), 1)
+        self.assertEqual(json.loads(report.read_text())['function']['symbol'], 'missing')
+        symbols = self.task['symbols_local']
+        symbols.write_bytes(symbols.read_bytes() + b'\n')
+        self.assertEqual(attempt.recompare_local(self.task, worker, self.files, dest), 0)
+        self.assertEqual(json.loads(report.read_text()), dict(original, symbol_map_sha256=sha(symbols)))
+        self.assertEqual((dest / 'unit-exit.txt').read_text().strip(), '0')
+        self.assertEqual(json.loads((dest / 'result.json').read_text())['functions'][0]['result'], 'pass')
+
+    def test_rebinding_requires_the_exact_build_inputs_and_object(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        resized = dict(self.task, functions=[dict(fn, size=fn['size'] + 1)])
+        self.assertIsNone(attempt.recompare_local(resized, worker, self.files, dest))
+        for name in (self.task['compiled'], self.task['recipe'], 'tools/verifier/pinned.sha256'):
+            with self.subTest(name=name):
+                files = {**self.files, name: self.image}
+                self.assertIsNone(attempt.recompare_local(self.task, worker, files, dest))
+        (dest / 'candidate.obj').write_bytes(b'incomplete')
+        with self.assertRaises(pipeline.PipelineError):
+            attempt.recompare_local(self.task, worker, self.files, dest)
+
+    def test_rebinding_does_not_turn_a_failed_comparator_into_a_mismatch(self):
+        attempt, worker, dest = self.local_object()
+        with mock.patch('verify_function.run', return_value=(2, 'no verdict')), self.assertRaises(pipeline.PipelineError):
+            attempt.recompare_local(self.task, worker, self.files, dest)
+        for fault in (OSError(28, 'disk full'), RuntimeError('interrupted')):
+            with self.subTest(fault=fault), mock.patch('verify_function.run', side_effect=fault), \
+                    self.assertRaises(pipeline.PipelineError):
+                attempt.recompare_local(self.task, worker, self.files, dest)
+
     def test_ssh_stub_sends_only_plain_tokens_and_no_source(self):
         code, out, dest, worker, transport = self.run_one('ssh')
         self.assertEqual(code, 0, out)
