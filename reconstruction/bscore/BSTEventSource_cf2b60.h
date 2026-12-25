@@ -28,7 +28,7 @@ enum class BSEventNotifyControl : int
 };
 
 // Takes the lock. The owner only adds a hold; another thread polls once, then sleeps until the count is zero.
-inline void BSSpinLock::Lock(std::uint32_t a_pauses)
+inline void BSSpinLock::Lock(std::uint32_t a_pauses) noexcept
 {
     const std::uint32_t currentThread = GetCurrentThreadId();
     _mm_lfence();  // load fence before the owner check

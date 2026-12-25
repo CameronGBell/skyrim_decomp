@@ -30,7 +30,7 @@ constexpr std::uint32_t kFastSpinThreshold = 10000;
 
 // Takes the lock. The owning thread only adds a hold; another thread tries, pauses, then sleeps until the count is zero.
 // The function also exists on its own at 0x1b4d80, compared in bscore/BSSpinLockGuard_199fa0.cpp; here it is inlined.
-inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
+inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts) noexcept
 {
     const std::uint32_t thread = GetCurrentThreadId();
     _mm_lfence();  // load fence before the owner check

@@ -12,7 +12,7 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
 // Takes the lock. The owner only adds a hold; another thread polls, then sleeps, until the count is zero.
-inline void BSSpinLock::Lock(std::uint32_t a_pauses)
+inline void BSSpinLock::Lock(std::uint32_t a_pauses) noexcept
 {
     const std::uint32_t threadID = GetCurrentThreadId();
     _mm_lfence();  // load fence before the owner check

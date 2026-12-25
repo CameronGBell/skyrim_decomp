@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::IFunctionArguments, BSScript::Internal::OneVariableArgument: EXE_RTTI; class names as the image's type descriptors give them
 // IFunctionArguments::operator(), a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Part1491a00, Part1491a00::Clear, Part1491a00::unk00: GUESS(low) STANDIN
 // OneVariableArgument::argument, ResizeScriptValues_9d5630, kScriptMemoryContext, a_values, a_size: GUESS(low)
 #pragma once
 
@@ -14,6 +15,16 @@
 
 // The memory context for script allocations.
 constexpr std::uint32_t kScriptMemoryContext = 20;
+
+// A member that clears itself on destruction; only its first word is declared.
+class Part1491a00
+{
+public:
+    ~Part1491a00() { Clear(); }
+    void Clear();  // callee at 0x1491a00
+
+    std::uint64_t unk00;  // 00
+};
 
 // Sets the number of script values in the array and returns whether that worked. Callee at 0x9d5630.
 bool ResizeScriptValues_9d5630(BSScrapArray<BSScript::Variable>& a_values, std::uint32_t a_size);
