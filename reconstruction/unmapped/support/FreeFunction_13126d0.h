@@ -67,7 +67,7 @@ public:
     Release release;  // 08
 };
 
-// A callback that has been cloned for one request. It also holds the response that the request fills in.
+// What Callback13126d0::Clone makes for one request. It holds the response that the request fills in.
 struct Response13126d0
 {
     std::uint8_t     unk000[0x78];   // 000
@@ -174,15 +174,14 @@ public:
     ClientSettings* settings;  // 00
 };
 
-// The client that sends the requests. Its queue is the third base.
-class Client13126d0 : public ClientPart0, public ClientPart8, public OperationQueue
+// The client that sends the requests. guess: its queue is a private base, and Submit is how others reach it.
+class Client13126d0 : public ClientPart0, public ClientPart8, private OperationQueue
 {
 public:
     // Makes an operation that sends a request, and starts it.
     Obj13109a0 Submit_13485b0(UniquePtr13126d0<ServiceRequestBase>&& a_request);  // compared: 0x13485b0
 
-    // Starts an operation on the client's queue. guess: a method of the client, because the operation passes through one more
-    // function on its way to the queue than in Submit_13485b0.
+    // Starts an operation on the client's queue, which callers cannot reach because it is a private base.
     template <class T>
     Obj13109a0 Submit(UniquePtr13126d0<T>&& a_operation)
     {
@@ -213,7 +212,7 @@ struct Context13126d0
     std::uint8_t   unk1A53;          // 1A53
     std::uint8_t   stopped;          // 1A54; IsReady_12fce70 wants it clear
     std::uint8_t   unk1A55[0x1B];    // 1A55
-    std::unique_ptr<Client13126d0> client;  // 1A70; guess: owned by the context, which 0x13203c0 needs to match
+    std::unique_ptr<Client13126d0> client;  // 1A70; guess: owned by the context
 };
 static_assert(offsetof(Context13126d0, started) == 0x1A52, "started offset");
 static_assert(offsetof(Context13126d0, stopped) == 0x1A54, "stopped offset");

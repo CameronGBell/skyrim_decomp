@@ -18,7 +18,7 @@
 #include "FreeFunction_1308e90.h"
 #include "Holder1305a60.h"
 
-// A callback that has been cloned for one request, with the session it belongs to.
+// What Callback13203c0::Clone makes for one request. It holds the session the request belongs to.
 struct Response13203c0
 {
     std::uint8_t  unk0000[0x19E8];  // 0000
@@ -39,7 +39,7 @@ public:
 // What the caller passes to the operation. Only its address is used.
 struct Input13203c0;
 
-// The two shared pointers an operation keeps for its session. Function1305a60 of the merged Holder1305a60 returns the second.
+// The two shared pointers an operation keeps for its session. The merged Holder1305a60 is a view of the same class with the second one only.
 class SessionLink13203c0
 {
 public:
@@ -51,7 +51,8 @@ public:
 static_assert(offsetof(SessionLink13203c0, unk18) == offsetof(Holder1305a60, shared), "SessionLink13203c0::unk18 offset");
 static_assert(sizeof(SessionLink13203c0) == 0x28, "SessionLink13203c0 size");
 
-// An operation for a session: a job made of others that also has a number for its proxy. Its constructor is at 0x1431f40.
+// An operation for a session: a job made of others, and the operation that a proxy refers to. Its constructor, at 0x1431f40, is
+// not reconstructed.
 class SessionOperation13203c0 : public BufferedComposite130a390, public Node130a390
 {
 public:
@@ -61,8 +62,8 @@ public:
     void AsyncSlot00() override;                 // 0x14327e0, for the base at 0x120
     float AsyncSlot01() override;                // 0x13af420, for the base at 0x120
 
-    std::int32_t                      unk148;       // 148, starts at 0
-    float                             unk14C;       // 14C, one divided by the number of steps
+    std::int32_t                      unk148;       // 148
+    float                             unk14C;       // 14C
     SRWLock1308e90                    lock150;      // 150
     SessionLink13203c0                link;         // 158
     ClientPart8*                      client;       // 180
@@ -70,8 +71,8 @@ public:
     SRWLock1308e90                    lock190;      // 190
     UniquePtr13126d0<Response13203c0> callback;     // 198
     ClientSettings*                   settings;     // 1A8
-    bool                              unk1B0;       // 1B0, starts as false
-    bool                              unk1B1;       // 1B1, adds one step when set
+    bool                              unk1B0;       // 1B0
+    bool                              unk1B1;       // 1B1
 };
 static_assert(offsetof(SessionOperation13203c0, unk148) == 0x148, "SessionOperation13203c0::unk148 offset");
 static_assert(offsetof(SessionOperation13203c0, link) == 0x158, "SessionOperation13203c0::link offset");
