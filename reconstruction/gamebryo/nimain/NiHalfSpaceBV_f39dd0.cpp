@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0xf39dd0 NiHalfSpaceBV::SetPlane
 // CI hash: 0xf39dd0 ?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z
-// Adapted bodies: none
+// Adapted bodies: NiPoint3::Length and NiPoint3::Unitize, inlined from the included NiPlane_ef7640.h, which names their source; the function itself is original
 #include "NiHalfSpaceBV_f39dd0.h"
 
 // Stores the given plane, normally with its normal scaled to unit length and its constant divided by the old length.

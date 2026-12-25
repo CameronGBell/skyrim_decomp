@@ -47,8 +47,9 @@ public:
 
     NiHalfSpaceBV* Clone() const override;  // 07, compared: 0xf39f50
 
-    // Stores the plane with its normal scaled to unit length, or zero when it is too short; compared: 0xf39dd0.
-    // noexcept: the body, in NiHalfSpaceBV_f39dd0.cpp, only does arithmetic on floats, through inline helpers.
+    // Stores the plane with its normal scaled to unit length and its constant divided by the old length. A normal that is too
+    // short becomes zero, and the constant is then divided by zero. Compared: 0xf39dd0.
+    // noexcept: the body, in NiHalfSpaceBV_f39dd0.cpp, only computes and copies floats, through inline helpers.
     void SetPlane(const NiPlane& a_plane) noexcept;
 
     NiPlane  plane;  // 08
