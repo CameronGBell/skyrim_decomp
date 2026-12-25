@@ -5,7 +5,7 @@
 // Request1373ed0, Request1487b90, Request13bb3e0, Request13bb4f0, Request1414f30, Reply1414f30: GUESS(low) STANDIN; five requests that send a JSON text, what they ask for is not named
 // WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Reply1362720, result: declared and labelled in WebRequest_1353b50.h
 // BeginJsonObject, AddJsonText, EndJsonObject: GUESS(low); as in the merged RefreshSessionRequest1413ff0.h, where they take the same object as a RequestBody
-// HideRequestValue: GUESS(low); as in the merged ServiceRequestBase_13d41d0.h, where it is a member of another view of the base class
+// HideRequestValue: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there
 // Callee1309ae0: GUESS(low); as in the merged Obj1382270.h, but with the text that it returns as its return type
 // SetDefaultHeaders13d4000, Function13d4070, SetHeader13d4050, SetHeader13d41b0, SetHeader13d4890: GUESS(low); the merged units for these addresses have placeholder owners
 // kPathPrefix01, kPathPrefix0A, kPathPrefix10, kPathPrefix13: GUESS(low); after kPathPrefixId in the merged RefreshSessionRequest1413ff0.h, which has one of the same values
@@ -48,9 +48,6 @@ void Function13d4070(WebRequestBase* a_request);                         // call
 void SetHeader13d4050(WebRequestBase* a_request, const char* a_value);   // callee at 0x13d4050
 void SetHeader13d41b0(WebRequestBase* a_request, const char* a_value);   // callee at 0x13d41b0
 void SetHeader13d4890(WebRequestBase* a_request, const char* a_value);   // callee at 0x13d4890
-
-// guess: keeps the value of the field a_field out of logs.
-void HideRequestValue(WebRequestBase* a_request, const char* a_field);  // callee at 0x13d4330
 
 // Returns the text for a_number.
 const char* Callee1309ae0(std::uint32_t a_number);  // callee at 0x1309ae0

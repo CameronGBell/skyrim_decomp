@@ -57,7 +57,7 @@ Request13bb3e0::Request13bb3e0(const char* a_text, RequestCallback<Reply1362720>
 Request13bb4f0::Request13bb4f0(const char* a_text, RequestCallback<Reply1362720>&& a_callback) :
     WebRequest<Reply1362720>(kPathPrefix01, const_cast<char*>(g_path1b06918), kPriority, static_cast<RequestCallback<Reply1362720>&&>(a_callback), false, true)
 {
-    HideRequestValue(this, g_name1b04048);
+    HideRequestValue(g_name1b04048);
     SetDefaultHeaders13d4000(this);
     SetHeader13d4050(this, g_contentType1af2398);
     BeginJsonObject(&result);

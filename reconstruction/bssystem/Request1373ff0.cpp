@@ -17,7 +17,7 @@
 Request1373ff0::Request1373ff0(const char* a_headerText, const Token1373ff0& a_token, RequestCallback<Reply1362720>&& a_callback) :
     WebRequest<Reply1362720>(kPathPrefix0A, const_cast<char*>(g_path1afa908), kPriority, static_cast<RequestCallback<Reply1362720>&&>(a_callback), false, true)
 {
-    HideRequestValue(this, g_name1afaa60);
+    HideRequestValue(g_name1afaa60);
     SetDefaultHeaders13d4000(this);
     Function13d4070(this);
     SetHeader13d4890(this, a_headerText);
@@ -32,7 +32,7 @@ Request1373ff0::Request1373ff0(const char* a_headerText, const Token1373ff0& a_t
 Request1487cb0::Request1487cb0(const char* a_headerText, const Token1373ff0& a_token, RequestCallback<Reply1362720>&& a_callback) :
     WebRequest<Reply1362720>(kPathPrefix13, const_cast<char*>(g_path1b21428), kPriority, static_cast<RequestCallback<Reply1362720>&&>(a_callback), false, true)
 {
-    HideRequestValue(this, g_name1afaa60);
+    HideRequestValue(g_name1afaa60);
     SetDefaultHeaders13d4000(this);
     Function13d4070(this);
     SetHeader13d4890(this, a_headerText);
@@ -48,14 +48,14 @@ Request1487cb0::Request1487cb0(const char* a_headerText, const Token1373ff0& a_t
 Request13bc1a0::Request13bc1a0(const char* a_sessionToken, RequestCallback<Reply13bc1a0>&& a_callback) :
     WebRequest<Reply13bc1a0>(kPathPrefix10, const_cast<char*>(g_path20d6100), kPriority, static_cast<RequestCallback<Reply13bc1a0>&&>(a_callback), false, true)
 {
-    HideRequestValue(this, g_name1b06fb0);
-    HideResponseValue(this, g_name1b04038);
-    HideResponseValue(this, g_name1b06fc0);
-    HideResponseValue(this, g_name18eece4);
-    HideResponseValue(this, g_name1b06fd8);
-    HideResponseValue(this, g_name1b03828);
-    HideResponseValue(this, g_name1b04068);
-    HideResponseValue(this, g_name1b04080);
+    HideRequestValue(g_name1b06fb0);
+    HideResponseValue(g_name1b04038);
+    HideResponseValue(g_name1b06fc0);
+    HideResponseValue(g_name18eece4);
+    HideResponseValue(g_name1b06fd8);
+    HideResponseValue(g_name1b03828);
+    HideResponseValue(g_name1b04068);
+    HideResponseValue(g_name1b04080);
     SetDefaultHeaders13d4000(this);
     Function13d4070(this);
     SetHeader13d4050(this, g_contentType1af2398);
