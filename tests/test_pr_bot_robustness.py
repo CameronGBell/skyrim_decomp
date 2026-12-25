@@ -1268,6 +1268,24 @@ class PoolTests(WorkDir):
             pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=sleep, rounds=1)
         self.assertEqual(asked, [1])
 
+    def test_a_pr_that_cannot_be_claimed_asks_nobody_for_a_place(self):
+        for cap, wanted in ((1, 0), (2, 1)):
+            with self.subTest(cap=cap):
+                shutil.rmtree(self.work / 'state', ignore_errors=True)
+                asked, release = [], threading.Event()
+                prs = self.prs(1, 2)
+                prs[0]['assignees'] = [{'login': 'operator'}]
+                bot = self.pool_bot(lambda *a: prs, lambda pr, tree: release.wait(30))
+                bot.login = 'operator'
+                bot.pr_claims = mock.Mock(cap=cap)
+
+                def sleep(seconds):
+                    asked.append(bot.demand[0])
+                    release.set()
+                with contextlib.redirect_stdout(io.StringIO()):
+                    pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=sleep, rounds=1)
+                self.assertEqual(asked, [wanted])
+
     def test_a_reviewed_pr_merges_while_every_place_is_taken(self):
         both = threading.Barrier(2, timeout=30)  # passes only when the two run side by side
         bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: both.wait())

@@ -52,7 +52,8 @@ own new approval. If the approved one is now refused too, the others like it are
 Only plausibility and hygiene refusals of units with one function are settled this way.
 
 A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
-place to the next PR and is looked at again every one to five minutes. Two PRs may wait like this besides the three in
+place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
+tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides the three in
 work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
@@ -139,7 +140,7 @@ Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
 in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex` or `agy`) and
-`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
+`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` or `gemini-helium-high` with `agy`; any model used
 for live acceptance must still be admitted in [verification.md](verification.md)).
 The bot refuses `SR_REVIEW_BACKEND = "claude"` and never falls back to the Claude CLI: a few such reviews used up a
 large part of a plan's usage limit. To review with Claude, take
