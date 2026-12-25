@@ -1002,6 +1002,8 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
+FIX_HEAD_WAITS = (2, 4, 8)
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
@@ -6384,6 +6386,10 @@ class Bot:
                         self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     raise Stop('hash check left no result')
                 elif probed_at is None:
+                    # Another run on this head would use the same old rules and fail the same way.
+                    if (run.get('conclusion') == 'failure' and state is not None and not state.get('old_base_merges')
+                            and self.rules_moved(number, head)):
+                        self.merge_newer_main(dict(number=number, headRefOid=head), state)
                     probed_at = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
                     if not self.probe_hash_run(number, head, force=True):
                         raise Waiting(f'hash run not requested: {state.get("probe_blocked") if state else "unknown"}')
@@ -6454,6 +6460,44 @@ class Bot:
         if late and isinstance(base, str) and re.fullmatch(r'[0-9a-f]{40}', base):
             late -= self.target_rvas_at(base)
         return sorted(late)
+
+    def rules_moved(self, number, head):
+        """True when main changed the tools or workflows since `head` branched off: CI would judge it by the old ones."""
+        with self.root_lock:
+            self.fetch_main_and_pr(number)
+            base = self.run(['git', 'merge-base', 'origin/main', head], check=False)
+            if base.returncode:
+                return False
+            return self.run(['git', 'diff', '--quiet', base.stdout.decode().strip(), 'origin/main', '--', *CI_RULES],
+                            check=False).returncode == 1
+
+    def merge_main_after_fix(self, pr):
+        """The head to go on with after a small fix: main merged into it when CI would otherwise use older rules.
+
+        Done at once, so the run of the fix alone is superseded instead of waited for. Any failure leaves the fix as
+        it is, and `host1` still merges main if that run fails.
+        """
+        number, head = pr['number'], pr['headRefOid']
+        try:
+            for wait in (*FIX_HEAD_WAITS, None):  # GitHub can name the old head for a moment after the push
+                if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                                'headRefOid').get('headRefOid') == head:
+                    break
+                if wait is None:
+                    raise Stop('GitHub does not show the fix as the head yet')
+                time.sleep(wait)
+            if not self.rules_moved(number, head):
+                return head
+            sha = self.merge_main_into_branch(pr, push_error=True)
+        except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+            print(f'{stamp()} pr {number}: main was not merged after the fix ({type(exc).__name__}: {exc})',
+                  file=sys.stderr, flush=True)
+            return head
+        if not sha:
+            return head
+        State(self.work / 'state', number, sha).set('old_base_merges', [time.time()])
+        print(f'{stamp()} main merged into the branch ({sha[:12]}): its CI rules were older', flush=True)
+        return sha
 
     def merge_newer_main(self, pr, state):
         """Merge main into a branch whose CI run compiled an older one, then stop: the new head starts from the top.
@@ -11649,6 +11693,7 @@ def main(argv=None):
                     State(bot.work / 'state', a.number, pr['headRefOid']).set('fix_declined', True)
                 if a.fix:
                     pr['headRefOid'] = bot.push_small_fix(pr)  # in place: a fault is noted for the new head
+                    pr['headRefOid'] = bot.merge_main_after_fix(pr)
                 print(json.dumps(bot.process(pr, base=a.base), indent=1))
         except pr_claims.ClaimError as exc:
             print(f'pr-bot: {exc}', file=sys.stderr)

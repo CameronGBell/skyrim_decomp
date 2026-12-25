@@ -249,7 +249,8 @@ the files that may be edited and a folder at the PR's head. Then run the same co
   compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
   everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
-  them. The leak scan reads the commit before it is pushed.
+  them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
+  started, main is merged into it right after the fix, so CI does not judge the fix by older rules.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
 A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
