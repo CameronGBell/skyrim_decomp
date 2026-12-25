@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRegionDataSound, TESRegionDataSound::sounds, TESRegionDataSound::Sound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SoundPosition, BeginSounds, EndSounds: GUESS(low); the shape follows BSTArrayIterator of reconstruction/bsshader/ShadowSceneNode.h
-// FindSound, a_sound, index, i, listed, a_sounds, a_current, a_rhs, current, searching, it: GUESS(low)
+// a_sound, index, i, listed, a_sounds, a_current, a_rhs, current, searching, it: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #pragma once
 
