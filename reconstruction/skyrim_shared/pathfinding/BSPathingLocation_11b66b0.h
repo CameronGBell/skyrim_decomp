@@ -6,7 +6,7 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator=, NiPoint3::operator*, NiPoint3::operator+, NiPoint3::operator+=, BSPathingCell::IncRef, BSPathingCell::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingCell::refCount, BSTSmartPointer::ptr: GUESS(low)
 // BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingLocation::Function11b6cf0, BSPathingLocation::Function11b83e0, BSPathingLocation::Flag, BSPathingLocation::kHasNavMeshInfo, BSPathingLocation::kNoTriangle: GUESS(low)
-// BSNavmeshInfo::unk00, BSNavmeshInfoArray::data, BSNavmeshInfoArray::capacity, BSNavmeshInfoArray::size, PathingCellInfoMap, PathingCellInfoMap::Unk_00, PathingCellInfoMap::Lookup, g_pathingCellInfoMap, NavMeshTrianglePoint11b66b0, NavMeshTrianglePoint11b66b0::navMesh, NavMeshTrianglePoint11b66b0::triangle, NavMeshTrianglePoint11b66b0::unk0A, NavMeshTrianglePoint11b66b0::point, NavMeshTrianglePoint11b6760, NavMeshTrianglePoint11b6760::navMesh, NavMeshTrianglePoint11b6760::triangle, NavMeshTrianglePoint11b6760::unk10, NavMeshTrianglePoint11b6760::point: GUESS(low)
+// BSNavmeshInfo::unk00, BSNavmeshInfoArray::data, BSNavmeshInfoArray::capacity, BSNavmeshInfoArray::size, PathingCellInfoMap, PathingCellInfoMap::Unk_00, PathingCellInfoMap::Lookup, g_pathingCellInfoMap, NavMeshTrianglePoint11b66b0, NavMeshTrianglePoint11b66b0::navMesh, NavMeshTrianglePoint11b66b0::triangle, NavMeshTrianglePoint11b66b0::unk0A, NavMeshTrianglePoint11b66b0::point, NavMeshTriangle11b6760, NavMeshTriangle11b6760::navMesh, NavMeshTriangle11b6760::triangle, NavMeshTrianglePart11b6760, NavMeshTrianglePart11b6760::mesh, NavMeshTrianglePart11b6760::unk10, NavMeshTrianglePoint11b6760, NavMeshTrianglePoint11b6760::part, NavMeshTrianglePoint11b6760::point: GUESS(low)
 // Adapted bodies: none known. The origin check reports NiPoint3::operator=, NiPoint3::operator*, NiPoint3::operator+ and NiPoint3::operator+= as similar to
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28, :43 and :58 (MIT), momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0);
 // those files were not opened while drafting and nothing was adapted from them.
@@ -174,15 +174,34 @@ struct NavMeshTrianglePoint11b66b0
     NiPoint3 point;          // 10
 };
 
-// A triangle of a navmesh and a point, with the point at 0x18.
+// One triangle of a navmesh.
+struct NavMeshTriangle11b6760
+{
+    // Copies the navmesh and the triangle number.
+    NavMeshTriangle11b6760(const NavMeshTriangle11b6760& a_rhs) :
+        navMesh(a_rhs.navMesh),
+        triangle(a_rhs.triangle)
+    {}
+
+    BSNavmesh* navMesh;      // 00
+    std::uint16_t triangle;  // 08
+};
+static_assert(sizeof(NavMeshTriangle11b6760) == 0x10, "NavMeshTriangle11b6760 size");
+
+// A triangle of a navmesh and a number that goes with it.
+struct NavMeshTrianglePart11b6760
+{
+    NavMeshTriangle11b6760 mesh;  // 00
+    std::uint32_t unk10;          // 10
+};
+static_assert(sizeof(NavMeshTrianglePart11b6760) == 0x18, "NavMeshTrianglePart11b6760 size");
+
+// Such a triangle and a point, with the point at 0x18.
 struct NavMeshTrianglePoint11b6760
 {
-    BSNavmesh* navMesh;               // 00
-    std::uint16_t triangle;           // 08
-    alignas(8) std::uint32_t unk10;   // 10
-    alignas(8) NiPoint3 point;  // 18
+    NavMeshTrianglePart11b6760 part;  // 00
+    NiPoint3 point;                   // 18
 };
-static_assert(offsetof(NavMeshTrianglePoint11b6760, unk10) == 0x10, "NavMeshTrianglePoint11b6760::unk10 offset");
 static_assert(offsetof(NavMeshTrianglePoint11b6760, point) == 0x18, "NavMeshTrianglePoint11b6760::point offset");
 
 class BSPathingLocation

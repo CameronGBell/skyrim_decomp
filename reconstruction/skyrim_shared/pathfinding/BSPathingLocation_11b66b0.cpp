@@ -39,10 +39,10 @@ BSPathingLocation::BSPathingLocation(const NavMeshTrianglePoint11b66b0& a_source
 // Construct a location on a navmesh triangle, taking the cell from the navmesh info.
 BSPathingLocation::BSPathingLocation(const NavMeshTrianglePoint11b6760& a_source) :
     location(a_source.point),
-    navMeshInfo(a_source.navMesh ? static_cast<BSNavmeshInfo*>(a_source.navMesh->Function11deea0()) : nullptr),
+    navMeshInfo(a_source.part.mesh.navMesh ? static_cast<BSNavmeshInfo*>(a_source.part.mesh.navMesh->Function11deea0()) : nullptr),
     navMeshInfoArray(nullptr),
     pathingCell(),
-    triangle(a_source.triangle),
+    triangle(a_source.part.mesh.triangle),
     flags(kHasNavMeshInfo),
     clientData(0)
 {
