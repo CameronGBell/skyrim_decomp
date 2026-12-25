@@ -4,7 +4,7 @@
 // RequestHeader1376c50, RequestDescription1376c50, DescribedRequest1376c50: GUESS(low) STANDIN
 // Reply1376c50, Reply1377020: GUESS(low) STANDIN; what each request asks for is not known
 // AddHeaders, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: from the included headers, labelled there
-// HasHiddenFields, method, host, port, path, headers, name, value, field: GUESS(low)
+// HasHiddenFields, method, host, port, path, headers, name, value, field, text: GUESS(low)
 // hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, a_description, a_callback: GUESS(low)
 // RequestHeaders1376c50: GUESS(low) STANDIN
 // WebRequest, WebRequestBase, RequestCallback, HeaderName, HeaderValue, InlineText, FieldNameList, FixedVector1281c90: from the included headers, labelled there
@@ -30,7 +30,7 @@ static_assert(sizeof(RequestHeader1376c50) == 0x2040, "RequestHeader1376c50 size
 
 using RequestHeaders1376c50 = FixedVector1281c90<RequestHeader1376c50, 16>;
 
-// Everything a caller says about a request.
+// What a caller says about a request, apart from the callback.
 struct RequestDescription1376c50
 {
     // Tells whether any of the four lists has a name in it.

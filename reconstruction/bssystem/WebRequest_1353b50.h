@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Reply1353b50, Reply1356040, Reply1357580, Reply13598f0, Reply135b200, Reply1362720, Reply1363320, Reply13642a0, Reply1367130, Reply1368430, Reply1368ec0, Reply1369d00, Reply137f7f0, Reply139d050, Reply139f230, Reply13cd7c0, Reply14241f0, Reply143d090: GUESS(low) STANDIN; what each request asks for is not known
-// WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk0C, unk10, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
+// WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Prepare, SetHeader, result, callback, unk23038, unk08, unk00, target, context, g_acceptHeader, g_acceptedType: GUESS(low) STANDIN; web requests by the header they set
 // AddHeaders, a_headers, unk21F98: GUESS(low)
 // ServiceRequestBase_13d41d0: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there
 // RequestHeader1376c50, FixedVector1281c90: declared only; labelled where they are defined
@@ -22,7 +22,7 @@ struct RequestHeader1376c50;
 template <class T, std::size_t Count>
 class FixedVector1281c90;
 
-// The part of a request that all kinds have. Its own base holds the lists of field names that the log leaves out.
+// The base of the request classes here. guess: the lists of field names in its own base are for fields to keep out of logs.
 class WebRequestBase : public ServiceRequestBase_13d41d0
 {
 public:
