@@ -10,7 +10,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// Empty: the counted objects of each array, taken to be of different classes.
+// The counted objects of the three arrays. The original repeats the release code for each array instead of sharing
+// it, so they are taken to be of different classes; nothing is known of their own members.
 struct First7c5a60 : NiRefObject
 {
 };

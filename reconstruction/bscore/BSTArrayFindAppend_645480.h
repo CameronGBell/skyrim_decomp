@@ -32,9 +32,8 @@ struct BSTArrayFindAppend_645480
         const std::uint32_t size = a_array.iSize;
         for (std::uint32_t i = 0; i < size && index == kNotFound; ++i) {
             T* const& listed = static_cast<T**>(a_array.QBuffer())[i];
-            index = i;
-            if (listed != a_item) {
-                index = kNotFound;
+            if (listed == a_item) {
+                index = i;
             }
         }
         return index;

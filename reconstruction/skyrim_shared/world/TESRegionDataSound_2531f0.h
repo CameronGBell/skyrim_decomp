@@ -18,9 +18,6 @@ public:
     // Stands at the given slot.
     SoundPosition(TESRegionDataSound::Sound** a_current) : current(a_current) {}
 
-    // Stands where a_rhs stands.
-    SoundPosition(const SoundPosition& a_rhs) : current(a_rhs.current) {}
-
     // Does nothing, like the destructor of BSTArrayIterator in reconstruction/bsshader/ShadowSceneNode.h.
     ~SoundPosition() {}
 
@@ -56,18 +53,4 @@ inline SoundPosition EndSounds(PointerList645480<TESRegionDataSound::Sound>& a_s
         return SoundPosition(nullptr);
     }
     return SoundPosition(static_cast<TESRegionDataSound::Sound**>(a_sounds.QBuffer()) + a_sounds.iSize);
-}
-
-// Returns the position of a record in the list, or kNotFound.
-inline std::uint32_t FindSound(PointerList645480<TESRegionDataSound::Sound>& a_sounds, const TESRegionDataSound::Sound* a_sound)
-{
-    std::uint32_t index = BSTArrayFindAppend_645480::kNotFound;
-    for (std::uint32_t i = 0; i < a_sounds.iSize && index == BSTArrayFindAppend_645480::kNotFound; ++i) {
-        const TESRegionDataSound::Sound* listed = static_cast<TESRegionDataSound::Sound**>(a_sounds.QBuffer())[i];
-        index = i;
-        if (listed != a_sound) {
-            index = BSTArrayFindAppend_645480::kNotFound;
-        }
-    }
-    return index;
 }

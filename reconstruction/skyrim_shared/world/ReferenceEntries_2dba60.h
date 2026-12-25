@@ -92,6 +92,7 @@ public:
     NiPointer(const NiPointer& a_other) :
         pointee(a_other.pointee)
     {
+        // NOTE: original stores the pointer again after counting.
         Attach(a_other.pointee);
     }
 

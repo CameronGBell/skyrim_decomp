@@ -7,7 +7,8 @@
 #include "TESRegionDataSound_2531f0.h"
 
 // Copies the flags and chance onto the first record with the same sound. When no record has that sound,
-// appends the given record unless it is null or already listed.
+// appends the given record unless it is null.
+// NOTE: original also looks for the record itself before it appends, although a listed record would have been found by its sound.
 // BUG: original reads a_sound in the search before it tests it for null.
 void TESRegionDataSound::Function2531f0(Sound* a_sound)
 {
@@ -21,7 +22,7 @@ void TESRegionDataSound::Function2531f0(Sound* a_sound)
     }
 
     if (searching && a_sound) {
-        if (FindSound(sounds, a_sound) == BSTArrayFindAppend_645480::kNotFound) {
+        if (BSTArrayFindAppend_645480::Find(sounds, a_sound) == BSTArrayFindAppend_645480::kNotFound) {
             BSTArrayFindAppend_645480::Append(sounds, a_sound);
         }
     }
