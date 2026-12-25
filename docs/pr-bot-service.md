@@ -59,7 +59,8 @@ work, so a bot that works on three has at most five begun; a wait of over an hou
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
-and if other PRs are waiting it opens one issue that names the PR and the reason.
+and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
+later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
 rises with it to two more than that number. Every PR at once has its own checkout on disk, and all of them share the account's
@@ -355,9 +356,9 @@ contributor before you offer their functions.
 An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
 the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
-The service logs to `.local/pr-bot/service.log`. The `status` command reports
-whether the service is loaded and running, the most recently recorded sticky
-edit and the last log line.
+The service logs to `.local/pr-bot/service.log`. Each step of a PR is a `progress pr<number>` line with its time.
+The `status` command reports whether the service is loaded and running, the most recently recorded sticky edit and the
+last log line.
 
 For a handover, finish the current work or stop the service before releasing
 your claims as described in [the watcher runbook](watcher.md#running-the-bot-as-any-maintainer).

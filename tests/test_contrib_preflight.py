@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -206,6 +207,23 @@ class Preflight(fixtures.SubmitTests):
             code, result = self.submit()
             self.assertEqual((code, result['blockers'], result['project_reconfirmation']), (contrib.OK, [], []))
             self.assertEqual(self.preflight()[1]['project_reconfirmation'], [])
+
+    def test_a_large_submission_fits_the_command_line_of_windows(self):
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        source = {'source': {'compiled': self.unit[1], 'translation_unit': self.unit}}
+        real, longest = subprocess.run, []
+
+        def run(argv, *args, **kwargs):
+            longest.append(len(subprocess.list2cmdline(argv)))
+            return real(argv, *args, **kwargs)
+        new = [f'reconstruction/{"long_folder_name/" * 4}Unit{number:04}.cpp' for number in range(600)]
+        with patch('contrib_validation.accepted_records', return_value=[({'rva': 0x2000}, source)]), \
+                patch('contrib_validation.subprocess.run', run):
+            self.assertEqual([fn['rva'] for fn, _ in contrib_validation.accepted_users(
+                self.repo, [*new, self.unit[1]], 'HEAD')], [0x2000])
+            self.assertEqual(list(contrib_validation.accepted_users(self.repo, new, 'HEAD')), [])
+        self.assertLess(max(longest), 32_767)
 
     def test_one_submission_loads_the_accepted_records_once_and_keeps_only_what_is_used(self):
         self.git('add', *self.unit)

@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c3072d7fe725cf589d7a2c19fcb83efc9d89fe64a3029341730e1e4e06fda552",
+        "object_sha256": "f3cd1411051301a8aea96c5a91e16167bbaeba819938ff532096a2869ca9ac3a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkpWorld_b5a190.h",
           "reconstruction/unmapped/support/FreeFunction_adae70.cpp",
           "reconstruction/unmapped/support/FreeFunction_adae70.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d85af000575ebe5e3dfde8ae42a9fb78abb72426",
+    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "1809449b045c98584620a751da259698214c0282",
+    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51775360451,
+    "run_id": 51853128558,
     "rva": "0xadae70",
     "schema": 2,
-    "source_sha256": "41a20b9956cc7d7364fe280046407979e0c587049f1b33b1fb5c4063abd0a976",
+    "source_sha256": "dbe98146f8eb6724029117980109878f821ea48c872a160870c033993a730e7b",
     "status": "pass",
     "symbols": [
       "?Functionadae70@@YAXMPEAXPEAUObject3_adae70@@0@Z"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "d9b7230ac5cb242c97a158bd88940a2de2dc984bdf63735ccc88d82f26e5fa59",
           "code_sections": 1,
-          "object_sha256": "c3072d7fe725cf589d7a2c19fcb83efc9d89fe64a3029341730e1e4e06fda552"
+          "object_sha256": "f3cd1411051301a8aea96c5a91e16167bbaeba819938ff532096a2869ca9ac3a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_adae70.cpp",
-          "source_revision": "41a20b9956cc7d7364fe280046407979e0c587049f1b33b1fb5c4063abd0a976"
+          "source_revision": "dbe98146f8eb6724029117980109878f821ea48c872a160870c033993a730e7b"
         },
         "symbol_map_sha256": "c63f3bc677add82d7b954661308da5d280fb106a06ee891c632aa3e7bb3a9fbd",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_adae70.cpp",
-    "digest": "41a20b9956cc7d7364fe280046407979e0c587049f1b33b1fb5c4063abd0a976",
+    "digest": "dbe98146f8eb6724029117980109878f821ea48c872a160870c033993a730e7b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkpWorld_b5a190.h",
       "reconstruction/unmapped/support/FreeFunction_adae70.cpp",
       "reconstruction/unmapped/support/FreeFunction_adae70.h"

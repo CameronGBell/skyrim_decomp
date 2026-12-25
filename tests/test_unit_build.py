@@ -8,10 +8,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -137,6 +139,26 @@ class Pure(unittest.TestCase):
         paths = [r'reconstruction\a\b.h', r'reconstruction\a\c.h', r'..\repo2\b.h']
         self.assertEqual(ub.fold_case_includes(paths, '/w/repo', ['reconstruction/a/B.h'], []),
                          (['reconstruction/a/B.h'], paths[1:]))
+
+    def test_lower_case_toolchain_paths_count_only_when_they_open_that_file(self):
+        exact = '/Users/A/MSVC/Windows Kits/10/Include/um/DirectXMathConvert.inl'
+        # What Wine prints for a header included by its neighbour: the folder in lower case.
+        printed = 'z:' + (posixpath.dirname(exact).lower() + '/DirectXMathConvert.inl').replace('/', '\\')
+        strangers = ['/users/a/msvc-other/x.h', '/users/a/msvc/../secret.h', 'c:\\users\\a\\msvc\\x.h',
+                     posixpath.dirname(exact).lower() + '/Missing.h']
+
+        def insensitive(a, b):  # a volume that ignores case, as macOS has by default
+            if a.lower() != exact.lower():
+                raise FileNotFoundError(a)
+            return a.lower() == b.lower()
+
+        def fold(opened, samefile):
+            paths = types.SimpleNamespace(join=posixpath.join, realpath=posixpath.normpath, samefile=samefile)
+            with mock.patch.object(ub, 'os', types.SimpleNamespace(path=paths)):
+                return ub.fold_case_toolchain(opened, '/Users/A/repo', '/Users/A/MSVC')
+        self.assertEqual(fold([printed, *strangers], insensitive), (1, strangers))
+        # The path has to open the toolchain's file: a name that only folds to one is still outside.
+        self.assertEqual(fold([printed], lambda a, b: False), (0, [printed]))
 
     def test_closure_difference_both_directions(self):
         closure = ['reconstruction/a/B.cpp', 'reconstruction/a/B.h']
