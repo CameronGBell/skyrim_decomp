@@ -8,12 +8,11 @@
 // Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
-// BSTArray::AddByAssignment: GUESS(low); our name for a variant of the sibling Add
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray::BSTArray, BSTArray::begin, BSTArray::end, BSTArrayBase::BSTArrayBase, BSTArrayHeapAllocator::BSTArrayHeapAllocator, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::~BSTArrayBase, BSTArrayHeapAllocator::~BSTArrayHeapAllocator: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// Adapted bodies: BSTArray::Add and BSTArray::AddByAssignment from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_0_o2.cpp:407 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142750570.cpp:56 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -114,17 +113,6 @@ public:
 
     // One past the last element, or nothing when the array is empty.
     const T* end() const { return iSize ? static_cast<const T*>(A::pBuffer) + iSize : nullptr; }
-
-    // Appends like Add, but assigns a_arg to the new slot; returns its index, or 0xFFFFFFFF when there is no room.
-    template <class U>
-    std::uint32_t AddByAssignment(U a_arg)
-    {
-        std::uint32_t index = BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), sizeof(T));
-        if (index != 0xFFFFFFFF) {
-            static_cast<T*>(A::QBuffer())[index] = a_arg;
-        }
-        return index;
-    }
 
     // Appends an element built from a_arg; returns its index, or 0xFFFFFFFF when there is no room.
     template <class U>
