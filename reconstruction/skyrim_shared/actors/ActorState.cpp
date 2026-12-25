@@ -63,7 +63,7 @@ float ActorState::Function11d6760() {
     return 0.0f;
 }
 
-// Fills the query block and returns the float behind the one above, or zero when the query declines.
+// Clears unk28 of a zeroed query block and runs the query with it. Returns values[5], or zero when the query returns false.
 float ActorState::Function11d67b0() {
     Unknown08Arg arg;
     arg.unk28 = 0;

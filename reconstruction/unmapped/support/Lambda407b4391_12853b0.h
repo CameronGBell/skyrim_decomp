@@ -15,6 +15,7 @@
 // a byte buffer to the game heap.
 struct Lambda407b4391
 {
+    // Returns the buffer to the game heap.
     void operator()(unsigned char* a_buffer) const
     {
         FreeToGameHeap(a_buffer);
