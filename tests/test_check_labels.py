@@ -403,6 +403,11 @@ public:
         h.write_text(f'// Widget::flags1: {self.label()}\n')
         self.assertEqual(check_labels.check([h], self.checkouts, root=self.root), [])
 
+    def test_a_gameswf_revision_is_read_as_a_community_label(self):
+        label = 'COMMUNITY(tu-testbed/gameswf@r1714, public-domain)'
+        self.assertEqual(check_labels.COMMUNITY.search(label).group(1, 2), ('tu-testbed/gameswf', 'r1714'))
+        self.assertIsNone(check_labels.COMMUNITY.search(label.replace('tu-testbed/gameswf', 'owner/repo')))
+
 
 class RttiPrefixTests(unittest.TestCase):
     def test_the_prefix_set_answers_like_a_scan_of_every_token(self):
@@ -440,7 +445,8 @@ class ConfirmNoteTests(unittest.TestCase):
 
     def test_source_state_uses_the_tasks_comparator_engine(self):
         for functions, expected in (([{'rva': 16}], (self.confirm.check.compare_runtime,
-                                                     self.confirm.check.compare_signed)),
+                                                     self.confirm.check.compare_signed,
+                                                     self.confirm.check.compare_lambda)),
                                     ([{'rva': 16, 'internal_selector': {}}],
                                      (self.confirm.check.compare_internal,))):
             task = {'functions': functions, 'recipe': 'recipe.json', 'symbols_repo': 'map.json'}

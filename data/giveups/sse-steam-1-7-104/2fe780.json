@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2fe780",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions"
+      ],
+      "still_differs": "the buffer of the small array is read again at another place",
+      "suspected_cause": "the order in which the index and the size are read",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

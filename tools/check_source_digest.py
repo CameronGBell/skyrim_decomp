@@ -19,7 +19,7 @@ def source_digest_cache():
     if _CACHE.get() is not None:
         yield
         return
-    token = _CACHE.set({'directories': {}, 'includes': {}, 'closures': {}})
+    token = _CACHE.set({'roots': {}, 'directories': {}, 'includes': {}, 'closures': {}})
     try:
         with memo_scope():
             yield
@@ -42,6 +42,15 @@ def _directory_entries(path):
     return result
 
 
+def _real_root(root):
+    cache = _CACHE.get()
+    if cache is None:
+        return os.path.realpath(root)
+    if root not in cache['roots']:
+        cache['roots'][root] = os.path.realpath(root)
+    return cache['roots'][root]
+
+
 def _repo_file(root, rel):
     """`rel` normalised to a repository-relative POSIX path if it names an admissible file, else None."""
     norm = os.path.normpath(rel).replace(os.sep, '/')
@@ -50,7 +59,7 @@ def _repo_file(root, rel):
     parts = norm.split('/')
     if parts[0] in PRIVATE_DIRS:
         return None
-    base = os.path.realpath(root)
+    base = _real_root(root)
     current = base
     for part in parts:
         try:
@@ -151,3 +160,13 @@ def include_closure(root, compiled, roots=None):
     if cache is not None:
         cache['closures'][closure_key] = tuple(result)
     return result
+
+
+def fresh_closure(root, compiled, roots=None):
+    """`include_closure` for a caller without a cache scope: every folder is read once for this call.
+
+    The reference lists a folder again for every path it tries, and one folder of the tree holds about 60,000
+    files. Nothing is kept after the call, so a tree that changes between two calls is read again.
+    """
+    with source_digest_cache():
+        return include_closure(root, compiled, roots)

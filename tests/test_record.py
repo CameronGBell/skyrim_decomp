@@ -12,8 +12,10 @@ sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_index  # noqa: E402
 import build_leaderboard  # noqa: E402
+import claimable  # noqa: E402
 import record  # noqa: E402
 import record_store  # noqa: E402
+from scoped_memo import memoized  # noqa: E402
 from check import validate  # noqa: E402
 from check import DIGEST_METHOD  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402
@@ -41,6 +43,23 @@ class RecordTests(GateFixture, unittest.TestCase):
     def apply(self, rvas=None, **kw):
         return record.apply(self.root, 'synthetic-fixture', rvas or [self.fn['rva']], BLOB,
                             model='gpt-6.1-terra', task_id='pr-bot-1-abcd', **kw)
+
+    def test_the_target_hashes_are_loaded_once_and_the_bounds_resolved_once_for_all_functions(self):
+        loads, resolved = [], []
+        real_validate, real_resolve = record.validate_match, claimable.resolve_many
+
+        def validate_match(*args):
+            for _ in range(2):  # as the checks of two functions would
+                memoized('target hashes', lambda: loads.append(1))
+            return real_validate(*args)
+
+        with mock.patch.object(record, 'validate_match', validate_match), \
+                mock.patch.object(claimable, 'resolve_many', lambda *a, **k: resolved.append(1) or real_resolve(*a, **k)):
+            out = self.apply([self.fn['rva'], 0x7770, 0x7780])
+        self.assertEqual(out['recorded'], [self.fn['rva']])
+        self.assertEqual(out['refused'], {0x7770: 'not in inventory', 0x7780: 'not in inventory'})
+        self.assertEqual(len(loads), 1)
+        self.assertEqual(len(resolved), 1)
 
     def test_rows_point_at_their_own_report_and_validate(self):
         out = self.apply()
@@ -89,6 +108,18 @@ class RecordTests(GateFixture, unittest.TestCase):
                 record.main(['--build', 'b', '--rva', '0x1', '--review', str(path), '--task-id', 't', *extra])
         self.assertEqual([call.kwargs['credits'] for call in apply.call_args_list], [{self.fn['rva']: ['writer']}, None])
 
+    def test_a_first_record_credits_its_author_even_if_the_list_names_it(self):
+        self.apply(author='writer', untouched={self.fn['rva']})
+        self.assertEqual(json.loads(record_store.read_text(self.root / RECORD))['submitter'], 'writer')
+
+    def test_the_untouched_file_is_read_from_the_command_line(self):
+        path = self.root / 'untouched.json'
+        path.write_text(json.dumps([hex(self.fn['rva'])]))
+        with mock.patch.object(record, 'apply', return_value=dict(recorded=[1], refused={}, files=[])) as apply:
+            for extra in (['--untouched', str(path)], []):
+                record.main(['--build', 'b', '--rva', '0x1', '--review', str(path), '--task-id', 't', *extra])
+        self.assertEqual([call.kwargs['untouched'] for call in apply.call_args_list], [{self.fn['rva']}, ()])
+
     def test_index_patch_equals_full_render(self):
         self.apply()
         data = json.loads((self.root / 'data/progress.json').read_text())
@@ -133,6 +164,44 @@ class RecordTests(GateFixture, unittest.TestCase):
         self.assertEqual(row['name'], f'Function{self.fn["rva"]:x}')
         validate(data, self.target, self.root)
         self.assertEqual((self.root / build_index.INDEX).read_text(), build_index.render_index(data, self.root))
+
+    def test_index_update_renders_only_the_changed_rows(self):
+        build_index.write_index(self.data, self.root)
+        full = (self.root / build_index.INDEX).read_text()
+        fn = self.data['functions'][0]
+        lines = full.splitlines(keepends=True)
+        kept = [line for line in lines if f'/ `0x{fn["rva"]:x}` /' not in line]
+        self.assertEqual(len(kept), len(lines) - 1)
+        (self.root / build_index.INDEX).write_text(''.join(kept))
+        with mock.patch.object(build_index, 'row', wraps=build_index.row) as row:
+            build_index.update_index(self.data, [fn], self.root)
+        self.assertEqual(row.call_count, 1)
+        self.assertEqual((self.root / build_index.INDEX).read_text(), full)
+
+    def test_index_update_renders_an_index_that_does_not_fit_in_full(self):
+        build_index.write_index(self.data, self.root)
+        full = (self.root / build_index.INDEX).read_text()
+        fn = self.data['functions'][0]
+        rows = full.removeprefix(build_index.HEADER)
+        for text in (None, '', full + 'not a row\n', full + rows, full.replace('| unit |', '| old |'),
+                     build_index.HEADER if len(self.data['functions']) > 1 else full + rows,
+                     full + rows.splitlines(keepends=True)[0].replace(f'`0x{fn["rva"]:x}`', '`0x99999`')):
+            with self.subTest(text=text and text[-60:]):
+                path = self.root / build_index.INDEX
+                path.unlink(missing_ok=True) if text is None else path.write_text(text)
+                build_index.update_index(self.data, [fn], self.root)
+                self.assertEqual(path.read_text(), full)
+
+    def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
+        built = []
+
+        def build(root, task, ci_run, out):
+            if task == 'bad':
+                raise ValueError('refused')
+            built.append((task, ci_run))
+        with mock.patch.object(record, 'build_match_record', build), mock.patch.object(record.sys, 'stderr'):
+            record.build_match_records(self.root, [['a', 1], ['bad', 2], ['c', 3]], self.root)
+        self.assertEqual(built, [('a', 1), ('c', 3)])
 
     def test_an_unpublished_function_is_still_refused(self):
         self.data['functions'].remove(self.fn)
@@ -354,6 +423,66 @@ class CarriedRecordTests(GateFixture, unittest.TestCase):
         review = json.loads(record_store.read_text((self.root / REVIEW)))
         self.assertEqual(review['source_digest'], new['source']['digest'])
         validate(json.loads((self.root / 'data/progress.json').read_text()), self.target, self.root)
+
+    def recorded_again(self, held, **kw):
+        """The record written when a PR outdates an accepted function that `held` credits."""
+        self.carry_edited()
+        for path in Path(self.out).rglob('*.json'):  # the comparator's record names nobody
+            row = json.loads(path.read_text())
+            for key in ('submitter', 'matchers', 'drafter_model'):
+                row.pop(key, None)
+            path.write_text(json.dumps(row))
+        report = self.root / RECORD
+        row = json.loads(record_store.read_text(report))
+        for key in ('submitter', 'matchers', 'drafter_model'):
+            row.pop(key, None)
+        report.write_text(json.dumps({**row, **held}))
+        out = record.apply(self.root, 'synthetic-fixture', [self.fn['rva']], BLOB, model='gpt-6.1-terra',
+                           task_id='pr-bot-482-abcd', records=self.out, **kw)
+        self.assertEqual((out['recorded'], out['refused']), ([self.fn['rva']], {}))
+        data = json.loads((self.root / 'data/progress.json').read_text())
+        validate(data, self.target, self.root)
+        stored = json.loads(record_store.read_text(report))
+        return stored, build_leaderboard.credit(data['functions'][0], stored, self.root)
+
+    def test_a_header_change_leaves_the_credit_with_who_wrote_the_function(self):
+        stored, credit = self.recorded_again({'submitter': 'writer', 'drafter_model': 'claude-opus-5-5'}, author='Header',
+                                             drafter='gpt-6.2-sol', untouched={self.fn['rva']})
+        self.assertEqual(credit, {'@writer'})
+        self.assertEqual((stored['submitter'], stored['drafter_model']), ('writer', 'claude-opus-5-5'))
+
+    def test_a_header_change_keeps_every_matcher_as_it_was(self):
+        rows = [{'handle': 'one', 'model': 'none'}, {'handle': 'two'}]
+        stored, credit = self.recorded_again({'submitter': 'one', 'matchers': rows}, author='header',
+                                             untouched={self.fn['rva']})
+        self.assertEqual((stored['matchers'], credit), (rows, {'@one', '@two'}))
+
+    def test_a_header_change_gives_no_credit_for_a_function_nobody_is_credited_for(self):
+        stored, credit = self.recorded_again({}, author='header', untouched={self.fn['rva']})
+        self.assertNotIn('submitter', stored)
+        self.assertFalse([name for name in credit if name.startswith('@')])
+
+    def test_changed_code_credits_both(self):
+        stored, credit = self.recorded_again({'submitter': 'writer'}, author='Editor')
+        self.assertEqual((stored['submitter'], credit), ('editor', {'@editor', '@writer'}))
+
+    def test_changed_code_keeps_every_earlier_matcher_and_lists_nobody_twice(self):
+        stored, credit = self.recorded_again({'submitter': 'one', 'matchers': [{'handle': 'one'}, {'handle': 'Editor'}]},
+                                             author='editor')
+        self.assertEqual((len(stored['matchers']), credit), (2, {'@editor', '@one'}))
+
+    def test_a_record_written_without_an_author_keeps_the_credit(self):
+        stored, credit = self.recorded_again({'submitter': 'writer'})
+        self.assertEqual(credit, {'@writer'})
+
+    def test_an_unreadable_old_record_does_not_wipe_the_credit(self):
+        new = {'submitter': 'bob'}
+        record.keep_credit(new, {}, True)
+        self.assertEqual(new, {'submitter': 'bob'})
+
+    def test_a_record_written_without_an_author_keeps_a_matcher_listed_alone(self):
+        stored, credit = self.recorded_again({'matchers': [{'handle': 'writer'}]})
+        self.assertEqual(credit, {'@writer'})
 
     def test_a_carried_function_recorded_twice_is_a_no_op_the_second_time(self):
         self.carry_edited()

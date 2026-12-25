@@ -103,10 +103,45 @@ class ProgressSvgTests(unittest.TestCase):
     def test_a_fill_never_passes_its_track_even_at_the_minimum_width(self):
         import picture_style as look
         for part, whole in ((1, 100000), (9, 10), (10, 10), (12, 10)):
-            d = re.search(r'class="fill" d="M([\d.]+) [\d.]+L[^"]*?L([\d.]+) ', look.bar(10, 0, 200, 24, part, whole))
-            self.assertGreaterEqual(float(d[2]) - float(d[1]), look.MIN_FILL)
-            self.assertLessEqual(float(d[2]), 210 - 17)
+            fill = re.search(r'class="fill" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', look.bar(10, 0, 200, 24, part, whole))
+            self.assertGreaterEqual(float(fill[2]), look.MIN_FILL)
+            self.assertLessEqual(float(fill[1]) + float(fill[2]), 210 - 20.5)
         self.assertNotIn('class="fill"', look.bar(10, 0, 200, 24, 0, 10))
+
+    def test_the_level_bar_is_the_sites(self):
+        import picture_style as look
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        self.assertIn(','.join(f'{colour} {at * 100:g}%' for at, colour in look.LEVEL), css)
+        # High contrast: the level bar's own frame picture must go too, or the plain outline is not drawn.
+        self.assertRegex(css, r'@media\(forced-colors:active\)\{[^@]*\.bar\{border:1px solid CanvasText\}\.bar\.level\{border-image:none\}')
+
+    def test_the_sites_frames_are_what_frame_art_draws(self):
+        import frame_art
+        from site_checkout import require_site
+        require_site(ROOT)
+        for name, text in frame_art.pictures().items():
+            self.assertEqual((ROOT / 'site/ui' / name).read_text(encoding='utf-8'), text,
+                             f'{name}: run python3 tools/frame_art.py')
+
+    def test_strands_pass_over_and_under_in_turn(self):
+        import frame_art
+        square = [(-5, -5), (5, -5), (5, 5), (-5, 5)]
+        # A line through a square goes under one side and over the other: one opening each.
+        self.assertEqual(frame_art.weave([([(-9, 0), (9, 0)], False), (square, True)], 1).count('M'), 3)
+        # Two circles side by side cross twice, once each way.
+        self.assertEqual(len(frame_art.crossings([(square, True), ([(x + 4, y + 4) for x, y in square], True)])), 2)
+
+    def test_the_compass_knots_keep_their_shape_at_every_width(self):
+        from site_checkout import require_site
+        require_site(ROOT)
+        css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        # compass.svg is 48 high and its ends are 59 wide: each height the bar takes needs the matching image width.
+        rules = re.findall(r'\.compass>div\{[^}]*?height:(\d+)px[^}]*?(?:fill / 0 |border-image-width:0 )(\d+)px', css)
+        self.assertEqual(len(rules), 3)
+        for height, width in rules:
+            self.assertAlmostEqual(int(width), 59 * int(height) / 48, delta=.6)
 
     def test_the_picture_letters_are_the_sites(self):
         from site_checkout import require_site
@@ -432,6 +467,18 @@ class UnitReadOrderTests(unittest.TestCase):
         units, reads = self.count_decompressions(lambda: gen.units_of(self.fns, self.root))
         self.assertEqual(reads, 3)
         self.assertEqual(units, [('Alpha' if i % 2 else 'Beta', f'Class{i % 4}') for i in range(12)])
+
+    def test_two_pictures_in_one_scope_read_the_records_once(self):
+        def twice():
+            with gen.memo_scope():
+                return gen.units_of(self.fns, self.root), gen.units_of(self.fns, self.root)
+        (first, second), reads = self.count_decompressions(twice)
+        self.assertEqual((first, reads), (second, 3))
+
+    def test_a_function_without_a_usable_record_has_no_known_unit(self):
+        (self.root / 'reports/b1/0x900000.json').write_text('[]')
+        fns = [dict(report=r) for r in (None, 'reports/b1/0x800000.json', 'reports/b1/0x900000.json')] + [{}]
+        self.assertEqual(gen.units_of(fns, self.root), [('unknown', None)] * 4)
 
     def test_stats_match_the_per_function_reading(self):
         stats, _ = self.count_decompressions(lambda: gen.stats(dict(functions=self.fns), self.root))

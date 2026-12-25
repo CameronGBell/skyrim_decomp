@@ -27,15 +27,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import picture_style as look  # noqa: E402
 import progress_io  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memoized  # noqa: E402
+from scoped_memo import memo_scope, memoized  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'docs/progress.svg'
 MAP_OUTPUT = ROOT / 'docs/progress-map.svg'
-W, PAD = 840, 20
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-BG, TEXT, MUTED = '#0d1117', '#e6edf3', '#9ba3ad'
-GREEN, GREY = '#3fb950', '#6e7681'
+W, PAD = 840, 36
+BG = '#0b0c0d'                       # the ground of the frame, seen between the class map's cells
+DONE, OPEN = '#5f94bd', '#45474a'    # an accepted cell, in the level bar's blue, and one still to do
 
 # The bar is one measured partition of the denominator (every function except EH funclets and thunks), so each
 # segment's accepted functions come from the same functions as its total (#1567 and its review): the areas of
@@ -111,34 +110,28 @@ def load(root):
     return progress, scope
 
 
-def unit_of(fn, root):
-    """(area, class) of an accepted function's unit, read from its match record."""
-    return memoized(('unit_of', str(root), fn.get('report')), lambda: _unit_of(fn, root))
-
-
-def _unit_of(fn, root):
+def unit_in(text):
+    """(area, class) of the unit a match record names."""
     try:
-        record = json.loads(record_store.read_text(root / fn['report']))
+        record = json.loads(text)
         parts = record['source']['compiled'].split('/')
         if parts[0] == 'reconstruction' and len(parts) > 2:
             # A second unit of a split class is `<Class>_<lowest rva>`; it counts for the class.
             return parts[1], re.sub(r'_[0-9a-f]{3,8}$', '', parts[-1].rsplit('.', 1)[0])
-    except (KeyError, OSError, ValueError):
+    except (AttributeError, KeyError, TypeError, ValueError):
         pass
     return 'unknown', None
 
 
 def units_of(fns, root):
-    """`unit_of` for each function, in the order given.
+    """(area, class) of each accepted function's unit, in the order given, read from the match records in bulk.
 
-    The inventory is not in shard order and the shard cache holds a fraction of the shards, so
-    reading the records in inventory order decompresses most shards many times over. The result
-    does not depend on the order records are read in.
+    Inside a `memo_scope` a record is read once, however many pictures ask for it.
     """
-    found = {}
-    for fn in sorted(fns, key=lambda fn: record_store.shard_key(root / str(fn.get('report') or ''))):
-        found.setdefault(fn.get('report'), unit_of(fn, root))
-    return [found[fn.get('report')] for fn in fns]
+    found = memoized(('units_of', str(root)), dict)  # filled here only
+    missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
+    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 
 TRACKED_MAP = object()
@@ -303,11 +296,11 @@ def where_table(rows, y):
 CELL = 4          # smallest cell pitch; a tile is never so small that its cells would be finer
 TILE_H = 24       # height of a class tile: room for one label line
 TILE_GAP = 2
-NAME_PX = 7.4     # generous per-character width of the 12 px label font; nothing is clipped to a tile
+NAME_PX = 7.4     # generous per-character width of the 15 px condensed label font; nothing is clipped to a tile
 
 
 def tile(key, x, y, w, h, n, done, label):
-    """One class: a w*h rectangle divided into n cells, the first `done` of them green, with the label
+    """One class: a w*h rectangle divided into n cells, the first `done` of them blue, with the label
     written over the cells. Cells are solid rectangles under a grid of background-coloured lines, so a
     tile costs a handful of elements whatever n is."""
     # Rows are chosen for near-square cells with few empty places in the last row.
@@ -331,7 +324,7 @@ def tile(key, x, y, w, h, n, done, label):
             f'<path d="M{cw - 0.5:.3f} 0V{ch:.3f}M0 {ch - 0.5:.3f}H{cw:.3f}" stroke="{BG}" stroke-width="1"/></pattern>'
             f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" fill="url(#g{key})"/>')
     text = f'<text x="{fmt(x + 5)}" y="{fmt(y + 16.5)}" class="bl">{escape(label)}</text>'
-    return fill(n, GREY) + fill(done, GREEN) + grid + text
+    return fill(n, OPEN) + fill(done, DONE) + grid + text
 
 
 def flow(items, width):
@@ -392,18 +385,19 @@ def render_map(root=ROOT):
     drawn = sum(a['functions'] for a in areas)
     shown = sum(c['done'] for a in areas for c in a['classes']) + sum((a['other'] or {}).get('done', 0) for a in areas)
     inner = W - 2 * PAD
-    body = [f'<text x="{PAD}" y="42" class="h">Class map</text>',
-            f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>',
-            f'<text x="{PAD}" y="68" class="rl mu">One cell is one function, whatever its size. In-scope code with a known class: '
+    body = [f'<style>.bl{{font-size:15px;fill:{look.WHITE};stroke:{BG};stroke-width:3px;paint-order:stroke;stroke-linejoin:round;'
+            'white-space:pre}</style>',
+            f'<text x="{W // 2}" y="84" class="h m">Skyrim Special Edition · build {escape(build)}</text>',
+            f'<text x="{PAD}" y="114" class="h">One cell is one function, whatever its size. In-scope code with a known class: '
             f'{thousands(drawn)} of {thousands(pop["functions"])} functions (measured).</text>',
-            f'<rect x="{PAD}" y="79" width="11" height="11" fill="{GREEN}"/>'
-            f'<text x="{PAD + 18}" y="89" class="rl mu">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
+            f'<rect x="{PAD}" y="125" width="11" height="11" fill="{DONE}"/>'
+            f'<text x="{PAD + 18}" y="136" class="h">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
             f'class drawn here</text>']
-    y = 128
+    y = 176
     key = 0
     for a in areas:
-        body.append(f'<text x="{PAD}" y="{y}" class="st">{escape(a["label"])}</text>'
-                    f'<text x="{W - PAD}" y="{y}" class="rl mu" text-anchor="end">{thousands(a["functions"])} functions</text>')
+        body.append(f'<text x="{PAD}" y="{y}" class="n">{escape(a["label"])}</text>'
+                    f'<text x="{W - PAD}" y="{y}" class="h e">{thousands(a["functions"])} functions</text>')
         y += 10
         items = []
         for c in a['classes']:
@@ -428,24 +422,9 @@ def render_map(root=ROOT):
 
     not_classed = next((b['functions'] for b in scope['areas']['blocks'] if b['id'] == 'unattributed'), 0)
     library = sum(b['functions'] for b in scope['areas']['blocks'] if b['treatment'] == 'library')
-    body.append(f'<text x="{PAD}" y="{y}" class="fn">Not drawn: {thousands(not_classed)} functions with no known class and '
+    body.append(f'<text x="{PAD}" y="{y}" class="h">Not drawn: {thousands(not_classed)} functions with no known class and '
                 f'{thousands(library)} in library code · generated from tracked data · no game data</text>')
-    H = y + PAD
-
-    head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Class map of the Skyrim Special Edition byte-matching reconstruction, build {escape(build)}">',
-            f'<title>Class map, build {escape(build)}</title>',
-            style(),
-            f'<rect width="{W}" height="{H}" rx="6" fill="{BG}"/>']
-    return '\n'.join(head + body + ['</svg>']) + '\n'
-
-
-def style():
-    return ('<style>'
-            f'text{{font-family:{FONT};fill:{TEXT};white-space:pre}}'
-            '.h{font-size:26px;font-weight:600}.st{font-size:15px;font-weight:600}.lb{font-size:13px;font-weight:600}'
-            f'.bl{{font-size:12px;font-weight:600;stroke:{BG};stroke-width:3px;paint-order:stroke;stroke-linejoin:round}}'
-            f'.rl{{font-size:13px}}.fn{{font-size:12px;fill:{MUTED}}}.mu{{fill:{MUTED}}}</style>')
+    return look.framed(y + 21, f'Class map of the Skyrim Special Edition byte-matching reconstruction, build {build}', 'Class map', body)
 
 
 def area_rows(scope, st):
@@ -487,16 +466,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--check', action='store_true', help='fail when a picture is out of date')
     args = ap.parse_args(argv)
-    pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
+    with memo_scope():
+        pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
     if args.check:
-        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text() != svg]
+        stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text(encoding='utf-8') != svg]
         if stale:
             print(f'FAIL: {", ".join(map(str, stale))} out of date; run python3 tools/build_progress_svg.py', file=sys.stderr)
             return 1
         print('PASS: progress pictures are current')
         return 0
     for path, svg in pictures:
-        path.write_text(svg)
+        path.write_text(svg, encoding='utf-8', newline='\n')
         print(f'Wrote {path} ({len(svg.encode()):,} bytes)')
     return 0
 

@@ -16,6 +16,7 @@ import sys
 import time
 import tempfile
 
+import gh_reads
 import progress_io
 import record_store
 import agent_advice
@@ -233,6 +234,16 @@ def claimed(index, address, me=None):
             (not me or me not in (it.get('assignees') or [it.get('author')]))]
 
 
+def held_by_others(index, me=None):
+    """The addresses in live claims and open pull requests that are not `me`'s, as one ClaimIntervals.
+
+    The one answer to "may I plan this function?": a planner that asks per address reads every claim's dates again."""
+    now = datetime.now(timezone.utc)
+    return ClaimIntervals(entry for it in index.records
+                          if not me or me not in (it.get('assignees') or [it.get('author')])
+                          for entry in live_entries(it, now))
+
+
 def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
     if item.get('pull_request'):
@@ -264,8 +275,20 @@ def git_json(root, ref='HEAD'):
     return progress_io.loads(p.stdout)
 
 
+def holds_claim(pull, raw):
+    """Whether `pull` is an open pull request of the claimant whose `Claim:` line links the claim issue `raw`."""
+    owners = [raw.get('user') or {}, *(raw.get('assignees') or [])]
+    login = ((pull.get('user') or {}).get('login') or '').casefold()
+    return ('pull_request' in pull and pull.get('state') == 'open' and bool(login)
+            and login in {(owner.get('login') or '').casefold() for owner in owners}
+            and raw.get('number') in linked_claims(pull.get('body')))
+
+
 def activity(api, repo, raw):
-    """Comments and linked PR activity also renew the containing claim."""
+    """Comments and linked PR activity also renew the containing claim.
+
+    A claim whose own open PR links it counts as active now: the PR may wait longer than CLAIM_LAPSE for its review,
+    and nothing else holds the functions of a PR without a claim block."""
     updated = raw.get('updated_at')
     renewals, ordinary = [], []
     if not (raw.get('comments') or raw.get('body')):
@@ -298,6 +321,8 @@ def activity(api, repo, raw):
             dates = [event.get('updated_at'), event.get('created_at')]
             if 'pull_request' in linked:
                 dates.append(linked.get('updated_at'))
+                if holds_claim(linked, raw):
+                    dates.append(datetime.now(timezone.utc).isoformat())
             ordinary.extend(filter(None, dates))
             for value in filter(None, dates):
                 if not updated or stamp(value) > stamp(updated):
@@ -316,8 +341,9 @@ def gh_timeout(args):
 
 
 class GitHub:
-    def __init__(self, root=ROOT, runner=None):
+    def __init__(self, root=ROOT, runner=None, reads=None):
         self.root, self.runner = Path(root), runner or subprocess.run
+        self.reads = reads or gh_reads.Store(gh_reads.shared_folder(self.root))
 
     def run(self, *args, body=None):
         # Body text goes through stdin, never shell interpolation or a command-line argument.
@@ -326,10 +352,14 @@ class GitHub:
             if len(body) >= BODY_LIMIT:
                 raise ValueError('refusing issue body at or above 60,000 characters')
             cmd += ['--body-file', '-']
+
+        def call(argv):
+            # The answer is kept for other runs, so it must not depend on this one's locale.
+            return self.runner(argv, cwd=self.root, input=body, capture_output=True, text=True, encoding='utf-8',
+                               timeout=gh_timeout(argv))
         for attempt in range(2):
             try:
-                p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True,
-                                timeout=gh_timeout(cmd))
+                p = gh_reads.read(cmd, call, self.reads) or call(cmd)
             except subprocess.TimeoutExpired as exc:
                 raise RuntimeError('gh command timed out: ' + ' '.join(map(str, args[:2]))) from exc
             if p.returncode == 0:
@@ -361,14 +391,15 @@ class GitHub:
         """Open claim issues of any author.
 
         By default they are parsed without the per-issue timeline reads `issues` makes; `with_activity`
-        adds those reads so comments, renewals and linked pull requests count toward `updated_at`.
+        adds those reads so comments, renewals and linked pull requests count toward `updated_at`. It may be a
+        function of the parsed claim that says whether this one needs the read.
         """
         result = []
         for page in range(1, 101):
             rows = self.api(f'repos/{REPO}/issues?state=open&per_page=100&page={page}')
             for raw in rows:
                 if 'pull_request' not in raw and (raw.get('title') or '').startswith('claim:'):
-                    if with_activity:
+                    if with_activity(parse_issue(raw)) if callable(with_activity) else with_activity:
                         raw['updated_at'] = activity(self.api, REPO, raw)
                     result.append(parse_issue(raw))
             if len(rows) < 100:
@@ -754,9 +785,13 @@ def sweep(gh, public, dry_run=False, now=None):
     A claim whose functions are all matched closes as done even when it is also silent; a silent claim
     with unmatched functions closes as lapsed; a recently active claim with unmatched functions stays.
     Claims are advisory, so closing only tidies the list; the single comment says why.
+
+    The timeline is read (one GitHub call each) only for a claim that its listing alone would close as lapsed: the
+    timeline can only show later activity, so it cannot make a claim listed as recently updated lapse any sooner than
+    a day after that update.
     """
     done, stale = [], []
-    for item in gh.open_claims(with_activity=True):
+    for item in gh.open_claims(with_activity=lambda item: not completed(item, public) and lapsed(item, now)):
         if completed(item, public):
             reason, bucket = DONE_COMMENT, done
         elif lapsed(item, now):

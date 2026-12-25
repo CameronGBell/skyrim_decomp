@@ -18,6 +18,7 @@ import argparse
 import bisect
 from collections import Counter, defaultdict
 from contextlib import contextmanager
+import functools
 import hashlib
 import json
 import os
@@ -801,6 +802,42 @@ def funclet_branch_refs(img, rva, funclets):
     return rows
 
 
+def leaf_body(img, rva, gmeta, grefs):
+    """(analysis facts, references) of a leaf without the other functions that the analysis put into its body.
+
+    Where no function is defined at the target of a leaf's conditional tail jump, the analysis follows the jump
+    and counts the target's code as the leaf's own. The size then ran to that code and the jump target was not
+    listed, so the compare could neither size the leaf nor bind the jump. A separate piece that starts a function
+    and is jumped to marks this; the leaf is then the piece that starts it, and its references and computed
+    jumps are that piece's.
+    """
+    ranges = gmeta['ranges']
+    own = next(((a, b) for a, b in ranges if a <= rva < b), None)
+    jumped = {r['target'] for r in grefs if r['mnemonic'].startswith('J')}
+    if own is None or not any(a != own[0] and a in jumped and starts_function(img, a) for a, _b in ranges):
+        return gmeta, grefs
+    rows = []
+    for r in grefs:
+        if not own[0] <= rva + r['offset'] < own[1]:
+            continue
+        if r['target_entry'] == rva and not own[0] <= r['target'] < own[1]:
+            # The analysis names the leaf as the target's function; 0 keeps a target inside another one refused.
+            r = dict(r, target_entry=r['target'] if starts_function(img, r['target']) else 0)
+        rows.append(r)
+    gmeta = dict(gmeta, ranges=[own])
+    code, at, jumps = img.read(own[0], own[1] - own[0]), 0, 0
+    try:
+        while at < len(code):
+            ins = x64.decode(code, at, own[0] + at)
+            jumps += ins.flow == x64.IJMP
+            at += ins.length
+    except x64.DecodeError:
+        return gmeta, rows  # keep the analysis' own counts: too many jumps only makes the verdict stricter
+    targets = {r['target'] for r in rows if r['mnemonic'] == 'JMP' and r['ref_type'] in ('INDIRECTION', 'COMPUTED_JUMP')}
+    gmeta.update(computed_jumps=jumps, computed_targets=len(targets))
+    return gmeta, rows
+
+
 def classify(img, addrlib, communities, rva, gmeta, grefs):
     """Return the pack facts for one function: range, unwind, exception data, references and a
     verdict against comparator contract v2."""
@@ -808,6 +845,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
     if not gmeta or not gmeta['found']:
         return {'rva': rva, 'verdict': 'unsupported', 'reasons': ['not-a-function'], 'cautions': []}
     entry = img.pdata_at.get(rva)
+    if not entry and len(gmeta['ranges']) > 1:
+        gmeta, grefs = leaf_body(img, rva, gmeta, grefs)
     ranges = gmeta['ranges']
     body_lo = min(r[0] for r in ranges)
     body_hi = max(r[1] for r in ranges)
@@ -1734,18 +1773,18 @@ def shared_unit_functions(root=None):
     root = Path(root or REPO)
     out = defaultdict(list)
     progress = progress_io.load(root / 'data/progress.json')
-    for fn in progress['functions']:
-        path = fn.get('report')
-        if not path:
-            continue
-        try:
-            record = json.loads(record_store.read_text(root / path))
-        except FileNotFoundError:
-            continue
+    found = {}
+    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+        record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
         if unit:
-            symbol = run.get('function', {}).get('symbol')
+            found[path] = unit, run.get('function', {}).get('symbol')
+    for fn in progress['functions']:
+        path = fn.get('report')
+        if path in found:
+            unit, symbol = found[path]
             out[unit].append({'function_id': fn['id'], 'status': fn['status'], 'record': path,
                               'rva': hex(fn['rva']), 'size': fn['size'], 'symbol': symbol, 'community_name': fn['name']})
     return out
@@ -2176,6 +2215,12 @@ def progress_rows(root=None):
     return {f['id']: f for f in data['functions']}
 
 
+@functools.lru_cache(maxsize=4)
+def brief_rows(root):
+    """`progress_rows`, read once per run for the briefs."""
+    return progress_rows(root)
+
+
 def function_id(task, f):
     return f.get('function_id') or f'{task["build_id"]}-{f["rva"]}'
 
@@ -2194,7 +2239,7 @@ def task_evidence(task, rows):
 
 def evidence_brief_lines(task, rows=None):
     try:
-        rows = progress_rows() if rows is None else rows
+        rows = brief_rows(REPO) if rows is None else rows
     except (OSError, ValueError, KeyError):
         return []
     files = task_evidence(task, rows)
@@ -2328,9 +2373,12 @@ def listing_traits(listing, function):
     return traits
 
 
-def repository_headers(root=None):
-    """{class: 'area/Class.h'} for every header under reconstruction/."""
-    root = Path(root or REPO)
+@functools.lru_cache(maxsize=4)
+def repository_headers(root):
+    """{class: 'area/Class.h'} for every header under reconstruction/.
+
+    Read once per run: every brief asks for it, and listing the whole tree takes seconds.
+    """
     return {p.stem: p.relative_to(root / 'reconstruction').as_posix() for p in (root / 'reconstruction').rglob('*.h')}
 
 
@@ -2627,9 +2675,9 @@ def open_claim_rvas():
               file=sys.stderr)
         return set()
     import claims
-    me = ctx.github().user()
+    held = claims.held_by_others(items, ctx.github().user())
     addresses = set(items) | {fn['rva'] for fn in contrib.inventory(ctx.repo)['functions']}
-    return {rva for rva in addresses if claims.claimed(items, rva, me)}
+    return {rva for rva in addresses if rva in held}
 
 
 def cmd_plan(args):

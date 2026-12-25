@@ -98,7 +98,10 @@ def new_claimed_functions(git, base, head, files):
     return len(now - before)
 
 
-# Per-PR cap on new functions; the intake bot's limit and its timeouts are sized for it.
+# Per-PR cap, counted as Bot.check_size does. A PR of 1,896 functions kept one bot busy for hours (#3702).
+PR_FUNCTIONS = 256
+PR_FUNCTIONS_FROM_PR = 4300  # older PRs keep the cap they were opened under, MAX_FUNCTIONS new functions
+# The most functions one PR can bring; the intake bot's timeouts and hash publications are sized for it.
 MAX_FUNCTIONS = 2000
 
 

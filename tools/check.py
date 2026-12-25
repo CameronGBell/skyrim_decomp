@@ -35,6 +35,7 @@ import symbol_map as symbol_maps
 import sparse_checkouts as sparse
 import compare_internal
 from static_helper_name import STATIC_HELPER
+import compare_lambda
 import compare_runtime
 import compare_signed
 import check_include_resolve
@@ -42,6 +43,10 @@ import compare as legacy_comparator
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKED = set('.exe .dll .pdb .obj .o .lib .a .so .dylib .dmp .mdmp .bin .bsa .ba2 .esm .esp .esl .nif .dds .pex .hkx .ess .skse .gdt .gpr .idb .i64 .zip .7z .iso .vhdx .qcow2 .png .jpg .jpeg .pdf'.split())
+
+# Settings and hooks run on every contributor's machine, and local instruction files hold one person's preferences.
+PERSONAL_AGENT_CONFIG = re.compile(r'(?:.*/)?(?:\.claude/(?:settings[^/]*\.json|(?:hooks|rules|projects)/.*|CLAUDE\.md)'
+                                   r'|CLAUDE\.local\.md|AGENTS\.override\.md|MEMORY\.md|\.codex/.*|\.agents/.*)', re.I)
 
 
 def require(condition, message):
@@ -126,8 +131,9 @@ MODEL_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')
 TOOLCHAIN_PIN = 'tools/verifier/pinned.sha256'
 # Pin files of the compilers a match record may name besides the default one: the compiler is the
 # one the unit's recipe pins by cl.exe hash (tools/verifier/toolsets.py), and these are the only
-# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects.
-SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256',)
+# other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects; Update 1 is
+# admitted for units of recorded libraries (docs/authorizations.md).
+SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256')
 MIN_HOSTS = 2
 
 
@@ -317,9 +323,10 @@ def check_match(fn, target, root=None):
     identity = first.get('comparator') if isinstance(first, dict) else None
     version = identity.get('version') if isinstance(identity, dict) else None
     signed = not internal and version == compare_signed.COMPARATOR_VERSION
-    runtime = signed or (not internal and version == compare_runtime.COMPARATOR_VERSION)
-    engine = (compare_internal if internal else compare_signed if signed else compare_runtime if runtime
-              else legacy_comparator)
+    lambdas = not internal and version == compare_lambda.COMPARATOR_VERSION
+    runtime = signed or lambdas or (not internal and version == compare_runtime.COMPARATOR_VERSION)
+    engine = (compare_internal if internal else compare_signed if signed else compare_lambda if lambdas
+              else compare_runtime if runtime else legacy_comparator)
     require(not internal or map_ref.get('sha256') == map_state.current_sha,
             'Match record: internal prototype requires the exact current symbol map')
     identities, runtime_actions = set(), set()
@@ -334,7 +341,8 @@ def check_match(fn, target, root=None):
         compared_on.add(run['compared_on'])
         report = run.get('report')
         require(isinstance(report, dict), 'Match record: run without a comparator report')
-        sanitized(without_code_section(report))
+        checked = without_code_section(report)
+        sanitized(compare_lambda.without_names(checked, compare_lambda.report_names(checked)) if lambdas else checked)
         require(report.get('report_schema') == engine.REPORT_SCHEMA and report.get('contract_version') == engine.CONTRACT_VERSION,
                 'Match record: report schema or contract version differs from this comparator')
         comparator = report.get('comparator') or {}
@@ -384,6 +392,9 @@ def check_match(fn, target, root=None):
             fields = cov.get(compare_signed.COVERAGE_KEY)
             require(integer(fields) and fields > 0,
                     'Match record: signed-addend report names no negative ADDR32NB addend')
+        if lambdas:
+            names = cov.get(compare_lambda.COVERAGE_KEY)
+            require(integer(names) and names > 0, 'Match record: lambda-names report counts no lambda name')
         if internal or runtime:
             runtime_actions.add(check_runtime_actions(report, symbol_map))
         require(cov.get('code_bytes_total') == fn['size']
@@ -572,12 +583,12 @@ def legacy_review_allowed(name, review):
     return (name, legacy_review_digest(review)) in _legacy_review_records()
 
 
-def naming_finding_problem(item):
+def naming_finding_problem(item, longest=MAX_NAMING_FINDING_LEN):
     """Why one naming finding may not be published, or None (docs/verification.md, Reviewer record)."""
     if not isinstance(item, str) or not item.strip():
         return 'a naming finding must be a non-empty string'
-    if len(item) > MAX_NAMING_FINDING_LEN:
-        return f'a naming finding is longer than {MAX_NAMING_FINDING_LEN} characters'
+    if len(item) > longest:
+        return f'a naming finding is longer than {longest} characters'
     if not all(' ' <= c <= '~' for c in item):
         return 'a naming finding must be one line of printable ASCII'
     for pattern, what in NAMING_FINDING_BANNED:
@@ -1020,9 +1031,9 @@ def validate(data, target, root=None, stale_ok=False, *, staged=False):
     return data
 
 
-def lint(root, names=None, skeleton_ok=()):
+def lint(root, names=None, skeleton_ok=(), jobs=1):
     """The mechanical source rules of tools/lint_reconstruction.py, as a validation failure."""
-    problems = lint_tree(root, names, skeleton_ok)
+    problems = lint_tree(root, names, skeleton_ok, jobs=jobs)
     require(not problems, 'Reconstruction lint: ' + '; '.join(problems[:5])
             + (f' (and {len(problems) - 5} more)' if len(problems) > 5 else ''))
 
@@ -1178,7 +1189,12 @@ def _load_uncached(staged=False):
         # does not track the file, so --staged, a CI checkout and acceptance still refuse it.
         untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z',
                                              '--', 'reconstruction'], cwd=ROOT).decode('utf-8').split('\0')
-        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
+        # Without fork the lint of the whole tree outlasts the validation pool, so a third of the processors go to
+        # it; a small or capped machine keeps it in one process.
+        lint_jobs = 1
+        if _start_method() == 'spawn' and local_load.limit() is None and len(names) >= _SPAWN_MIN:
+            lint_jobs = max(1, min(8, int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1) // 3))
+        lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''}, lint_jobs)
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))], spawn=len(names) >= _SPAWN_MIN):
             data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),
@@ -1259,6 +1275,8 @@ def inspect_payload(name, payload, mode='100644'):
     require(path.suffix.lower() not in BLOCKED, f'{name}: prohibited extension')
     require(path.name.lower() not in {'.env', '.ds_store'} and not path.name.lower().startswith('.env.'),
             f'{name}: private config')
+    require(not PERSONAL_AGENT_CONFIG.fullmatch(name),
+            f"{name}: one person's agent config; keep it in ~/.claude, ~/.codex or an untracked file")
     large = name in LARGE_INVENTORIES or LARGE_REPORT_INVENTORY.fullmatch(name) is not None
     limit_mib = LARGE_INVENTORY_MIB if large else 1
     require(len(payload) <= limit_mib * 1024 * 1024, f'{name}: exceeds {limit_mib} MiB limit')

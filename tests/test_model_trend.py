@@ -91,6 +91,45 @@ class History(unittest.TestCase):
         self.assertEqual(rows['2026-01-02']['total_bytes'], 3)
         self.assertEqual(len(current), 1)
 
+    def test_a_resumed_walk_reads_only_new_versions_and_gives_the_same_rows(self):
+        import tempfile
+        def fn(rva, size):
+            return {'id': f'b-0x{rva:x}', 'build_id': 'b', 'rva': rva, 'size': size, 'status': 'matched'}
+        data = {'one': [fn(1, 10)], 'two': [fn(1, 12), fn(2, 3)], 'three': [fn(2, 3)], 'four': [fn(2, 3), fn(4, 7)]}
+        days = {'one': '2026-01-01T01:00:00+00:00', 'two': '2026-01-01T05:00:00+00:00',
+                'three': '2026-01-01T06:00:00+00:00', 'four': '2026-01-02T01:00:00+00:00'}
+        read = []
+        class Blobs:
+            def read(self, rev, path):
+                if path != 'data/progress.json':
+                    return None
+                read.append(rev)
+                return json.dumps({'functions': data[rev]}).encode()
+
+        def walk(revs, checkpoint, generated=(), **kw):
+            read.clear()
+            log = ''.join(f'{r} {days[r]}\n' for r in revs)
+            with patch.object(trend.subprocess, 'check_output', side_effect=['false\n', log]), \
+                    patch.object(trend, 'generated_members', return_value=set(generated)), patch('builtins.print'):
+                rows, current = trend.history('HEAD', Blobs(), checkpoint=checkpoint, **kw)
+            return json.dumps(rows, sort_keys=True), current, list(read)
+        every = list(data)
+        data['other'], days['other'] = [fn(9, 1)], days['two']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'new' / 'history.json'
+            full = walk(every, None)[:2]
+            self.assertEqual(walk(every[:2], path)[2], ['one', 'two'])
+            self.assertEqual(walk(every, path), (*full, ['three', 'four']))
+            self.assertEqual(walk(every, path), (*full, []))
+            # Another history, another attribution list, or a damaged file: count everything again.
+            self.assertEqual(walk(['one', 'other'], path)[2], ['one', 'other'])
+            self.assertEqual(walk(every, path), (*full, every))
+            self.assertEqual(walk(every, path, generated=['b-0x4'])[2], every)
+            path.write_text('{"key": 1')
+            self.assertEqual(walk(every, path), (*full, every))
+            # A walk that must hear every acceptance never starts part-way.
+            self.assertEqual(walk(every, path, on_gap=lambda *a: None)[2], every)
+
     def test_one_tall_day_does_not_set_the_scale(self):
         self.assertLess(trend.chart_limit([100, 120, 5000]), 5000)
 

@@ -78,7 +78,8 @@ different, `setup` says so.
 
 - Source files go in `reconstruction/<area>/<Class>.h` and `.cpp`, with the header comment the
   skeleton gives you. Label every name with its origin (`docs/contributor-card.md`). Write C++ a
-  programmer could have written; no inline assembly, byte arrays or tricks to force bytes.
+  programmer could have written; no inline assembly, byte arrays or tricks to force bytes
+  (one exception for byte arrays: `PROVENANCE.md`, "Library lookup tables").
 - Never paste or attach bytes, listings, disassembly or decompiler output anywhere public (issues,
   pull requests, comments, screenshots). They stay in `.local/` on your machine. When you post the
   tool's output (for example in a platform report), run it with `--redact`, which replaces your

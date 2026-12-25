@@ -768,6 +768,38 @@ class CompareTests(Base):
         text = json.dumps({k: v for k, v in data.items() if k != 'private_dir'})
         self.assertNotIn(sp.CODE.hex()[:16], text)
 
+    def test_a_helper_named_for_another_function_is_advised_without_changing_the_verdict(self):
+        # The same object each time but for the helper's name, hinted to the callee the target really calls.
+        other = f'Helper_{sp.LAYOUT[sp.OTHER_CALLEE]:x}'
+        right = f'Helper_{sp.LAYOUT[sp.CALLEE]:x}'
+        known = {'functions': [{'rva': rva, 'status': 'matched'} for rva in (sp.LAYOUT[sp.CALLEE],
+                                                                             sp.LAYOUT[sp.OTHER_CALLEE])]}
+        tdir = self.private / 'tasks/contrib-synthetic'
+        stub_object = self.tmp / 'renamed.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(stub_object)
+
+        for name, want in ((right, []), ('Helper_abcdef', []), (other, [other])):
+            relocs = tuple((off, name if sym == sp.CALLEE else sym, kind) for off, sym, kind in sp.RELOCS)
+            with unittest.mock.patch.object(sp, 'CALLEE', name):  # the object's symbol table takes the name too
+                stub_object.write_bytes(sp.coff_object(relocs=relocs))
+            (tdir / 'bind-hints.json').write_text(json.dumps({name: hex(sp.LAYOUT[sp.CALLEE])}))
+            with unittest.mock.patch.object(contrib, 'inventory', return_value=known):
+                code, data, nxt = contrib.run_compare(self.ctx_, 'contrib-synthetic', retry=False)
+                self.assertEqual((code, data['functions'][0]['result']), (contrib.OK, 'pass'), data)
+                self.assertIn('submit', nxt)
+                self.assertEqual([line.split()[5] for line in data['name_advisories']], want)
+                self.assertEqual([line for line in self.ctx_.log if line.startswith('name advisory')][-1:],
+                                 data['name_advisories'])
+                # preflight's source: the same task, its kept candidate and map, and no image.
+                task = json.loads((tdir / 'task.json').read_text())
+                candidate = sorted((tdir / 'runs').glob('*/candidate.obj'))[-1]
+                ctx = self.ctx(repo=self.repo, env={})
+                self.assertEqual(contrib.helper_name_advisories(ctx, self.repo, tdir, task, candidate),
+                                 data['name_advisories'])
+        (line,) = data['name_advisories']
+        self.assertIn(f'ends in {sp.LAYOUT[sp.OTHER_CALLEE]:#x}', line)
+        self.assertIn(f'bound to {sp.LAYOUT[sp.CALLEE]:#x}', line)
+
     def test_compare_records_phase_timings_in_a_private_log(self):
         code, data, _ = contrib.run_compare(self.ctx_, 'contrib-synthetic')
         self.assertEqual(code, contrib.OK, data)
@@ -1210,7 +1242,7 @@ class TaskRoutingTests(Base):
 
         def run(argv, **_kw):
             calls.append(argv[1:3])
-            return subprocess.CompletedProcess(argv, 0, stdout='octocat\n' if argv[1] == 'api' else '', stderr='')
+            return subprocess.CompletedProcess(argv, 0, stdout='{"login": "octocat"}' if argv[1] == 'api' else '', stderr='')
 
         with unittest.mock.patch.object(self.ctx_, 'run', side_effect=run), \
                 unittest.mock.patch.object(self.ctx_, 'which', return_value='/bin/gh'):
@@ -1379,6 +1411,13 @@ class SubmitTests(Base):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
 
+    def test_a_hand_written_virtual_table_blocks(self):
+        with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:
+            code, out = self.submit()
+        self.assertNotEqual(code, 0)
+        self.assertIn('x.cpp: a table', out['blockers'])
+        self.assertEqual([task['compiled'] for _tdir, task in check.call_args.args[1]], [self.unit[1]])
+
     def test_dry_run_is_clean_and_writes_no_git_state(self):
         before = self.state()
         code, out = self.submit()
@@ -1409,6 +1448,17 @@ class SubmitTests(Base):
         code, out = self.submit(gh)
         self.assertEqual(code, contrib.FAILED)
         return '\n'.join(out['blockers'])
+
+    def test_more_functions_than_the_pr_cap_block_unless_one_unit_already_has_them(self):
+        with unittest.mock.patch('contrib_publication.PR_FUNCTIONS', 0):
+            self.assertIn('1 functions, over the limit of 0 per PR', self.blockers())
+            self.git('add', *self.unit)
+            self.git('commit', '-q', '-m', 'the unit is on the base')
+            (self.repo / self.unit[1]).write_text((self.repo / self.unit[1]).read_text() + '// again\n')
+            self.assertNotIn('over the limit', '\n'.join(self.submit()[1]['blockers']))
+            self.task['functions'].append(dict(self.task['functions'][0], rva='0x1de700'))  # new to the unit
+            self.write()
+            self.assertIn('1 functions, over the limit of 0 per PR', '\n'.join(self.submit()[1]['blockers']))
 
     def test_a_recipe_that_changed_since_the_compare_blocks(self):
         self.summary['recipe_sha256'] = 'ab' * 32
@@ -2056,7 +2106,10 @@ class FollowUpTests(Base):
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
         import export_pack
-        gh = FakeGitHub({MAPPED: [item('someone', 0)], 0x2000: [item('someone', 4)]})
+        import claims
+        gh = FakeGitHub(claims.ClaimIndex([
+            dict(item(who, days, number), entries=[(rva, rva + 1)])
+            for number, (who, days, rva) in enumerate([('someone', 0, MAPPED), ('someone', 4, 0x2000), ('me', 0, 0x3000)])]))
         with unittest.mock.patch.object(contrib.Ctx, 'github', return_value=gh):
             self.assertEqual(export_pack.open_claim_rvas(), {MAPPED})
         err = io.StringIO()

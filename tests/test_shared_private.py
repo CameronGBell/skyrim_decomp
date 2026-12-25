@@ -291,7 +291,7 @@ class SharedStoreTests(unittest.TestCase):
         ctx = self.ctx()
         ctx.redact = True
         text = f'prefix {self.main / ".local/contrib/wineprefix"} in {self.linked}'
-        self.assertEqual(ctx.scrub(text), 'prefix <local>/contrib/wineprefix in <repo>')
+        self.assertEqual(ctx.scrub(text).replace(os.sep, '/'), 'prefix <local>/contrib/wineprefix in <repo>')
 
     def test_windows_runs_no_wine_setup(self):
         ctx = self.ctx(platform='win32')

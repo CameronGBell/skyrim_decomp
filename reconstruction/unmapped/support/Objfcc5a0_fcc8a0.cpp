@@ -10,28 +10,12 @@
 Objfcb910* Objfcc5a0::Functionfcc8a0(int a_kind, Objfcb910* a_start) const
 {
     Objfcb910* found = nullptr;
-    if (unk0C != 0)
+    for (Objfcb910* entry = First(a_start); found == nullptr && entry != nullptr; entry = Next(entry))
     {
-        if (a_start == nullptr)
+        if (entry->GetKind() == a_kind)
         {
-            a_start = reinterpret_cast<Objfcb910*>(unk00);
+            found = entry;
         }
     }
-    else
-    {
-        a_start = nullptr;
-    }
-    do
-    {
-        if (a_start == nullptr)
-        {
-            break;
-        }
-        if (a_start->GetKind() == a_kind)
-        {
-            found = a_start;
-        }
-        a_start = Next(a_start);
-    } while (found == nullptr);
     return found;
 }

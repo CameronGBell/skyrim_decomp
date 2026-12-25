@@ -2,7 +2,9 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -153,8 +155,47 @@ def generated_members(revision, blobs):
     return members
 
 
-def history(revision, blobs, pending=None, on_gap=None):
-    """Daily rows and the current accepted set; `on_gap(fn, report, commit, when)` hears each first acceptance left unattributed."""
+def new_row():
+    return {'families': Counter(), 'models': Counter(), 'sources': Counter(),
+            'functions': 0, 'revoked_bytes': 0, 'correction_bytes': 0}
+
+
+def checkpoint_key(generated, raw_claims):
+    """Digest of everything but the history itself that decides a row: this code and the two attribution lists."""
+    parts = [hashlib.sha256((ROOT / 'tools' / name).read_bytes()).hexdigest() for name in ('build_model_trend.py', 'progress_io.py')]
+    return hashlib.sha256(json.dumps([parts, sorted(generated), hashlib.sha256(raw_claims or b'').hexdigest()]).encode()).hexdigest()
+
+
+def load_checkpoint(path, key, commits):
+    """(commits already counted, current, rows) of a saved walk that is a prefix of `commits`; (0, {}, {}) otherwise.
+
+    First-parent history below a commit never changes, so a walk saved at a commit in the list holds for it.
+    """
+    try:
+        saved = json.loads(Path(path).read_text(encoding='utf-8'))
+        if saved['key'] != key or saved['commit'] not in commits:
+            return 0, {}, {}
+        current = {(build, rva): tuple(rest) for build, rva, *rest in saved['current']}
+        rows = {day: {k: Counter(v) if isinstance(v, dict) else v for k, v in row.items()} for day, row in saved['rows'].items()}
+        return commits.index(saved['commit']) + 1, current, rows
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0, {}, {}
+
+
+def save_checkpoint(path, key, commit, current, rows):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(path.name + '.partial')
+    partial.write_text(json.dumps(dict(key=key, commit=commit, current=[[*k, *v] for k, v in current.items()], rows=rows)), encoding='utf-8')
+    os.replace(partial, path)
+
+
+def history(revision, blobs, pending=None, on_gap=None, checkpoint=None):
+    """Daily rows and the current accepted set; `on_gap(fn, report, commit, when)` hears each first acceptance left unattributed.
+
+    `checkpoint` names a file holding an earlier walk: only later commits are read, and the file is brought up to date.
+    Without it every version of the inventory is read, which takes minutes and grows with each record commit.
+    """
     shallow = subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT, text=True).strip()
     if shallow != 'false':
         raise ValueError('A full Git history is required; this checkout is shallow.')
@@ -162,12 +203,16 @@ def history(revision, blobs, pending=None, on_gap=None):
                                      revision, '--', 'data/progress.json'], cwd=ROOT, text=True).splitlines()
     if pending:
         lines.append(f': {pending}')
-    current, rows = {}, defaultdict(lambda: {'families': Counter(), 'models': Counter(), 'sources': Counter(),
-                                             'functions': 0, 'revoked_bytes': 0, 'correction_bytes': 0})
     generated = generated_members(':' if pending else revision, blobs)
     raw_claims = blobs.read(':' if pending else revision, CLAIMS)
     claims = json.loads(raw_claims)['claims'] if raw_claims else {}
-    for line in lines:
+    done, current, rows = 0, {}, {}
+    if checkpoint and not pending and not on_gap:
+        decided_by, commits = checkpoint_key(generated, raw_claims), [line.split()[0] for line in lines]
+        done, current, rows = load_checkpoint(checkpoint, decided_by, commits)
+        print(f'History: {done} of {len(commits)} inventory versions already counted.', flush=True)
+    rows = defaultdict(new_row, rows)
+    for line in lines[done:]:
         commit, timestamp = line.split()
         day = datetime.fromisoformat(timestamp).astimezone(timezone.utc).date().isoformat()
         data = progress_io.loads(blobs.read(commit, 'data/progress.json'))
@@ -195,6 +240,8 @@ def history(revision, blobs, pending=None, on_gap=None):
             row['functions'] += 1
         row['total_bytes'] = sum(item[0] for item in current.values())
         row['total_functions'] = len(current)
+    if checkpoint and not pending and not on_gap and done < len(lines):
+        save_checkpoint(checkpoint, decided_by, commits[-1], current, rows)
     return dict(sorted(rows.items())), current
 
 
@@ -230,11 +277,12 @@ def main():
     parser.add_argument('--revision', default='HEAD')
     parser.add_argument('--pending-date', help='UTC commit timestamp for staged integration data')
     parser.add_argument('--rows-out', required=True, help='write the history rows to this file')
+    parser.add_argument('--checkpoint', help='file that keeps the counted history between runs')
     args = parser.parse_args()
     revision = subprocess.check_output(['git', 'rev-parse', '--verify', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
     blobs = GitBlobs()
     try:
-        rows, current = history(revision, blobs, args.pending_date)
+        rows, current = history(revision, blobs, args.pending_date, checkpoint=args.checkpoint)
     finally:
         blobs.close()
     dump_rows(rows, args.rows_out)

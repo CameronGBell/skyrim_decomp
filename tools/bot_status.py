@@ -7,7 +7,7 @@ revision it approved last, what it is doing about updates, and why the last upda
 
 `/update` (every bot) or `/update NAME` as a comment on that issue, from an account with write access, makes a bot
 look at origin/main now instead of waiting out a failed update's retry delay, and restart sooner once the new
-revision is approved. It cannot name a revision or skip the replay that approves one (tools/pr_bot_deploy.py). The
+revision is approved. It cannot name a revision or skip the start check that approves one (tools/pr_bot_deploy.py). The
 bot answers in its own comment, after the restart, with the revision it then runs.
 
 The posts come from the poll loop (tools/pr_bot.py), so a hung or stopped bot goes quiet. It cannot read `/update`
@@ -16,6 +16,7 @@ a bot host, and says on the same issue which bots are quiet or behind. It also d
 day old, so the board does not fill up with them.
 """
 import argparse
+import collections
 import datetime
 import json
 import os
@@ -24,18 +25,23 @@ import re
 import secrets
 import subprocess
 import sys
+import threading
 import time
 
+import bounded_run
 import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
 BOARD_ISSUE = 3534  # the board issue's number; SR_BOT_BOARD overrides it and 0 turns the board off
 TICK_EVERY = 120  # seconds between looks at the board for a command
 POST_EVERY = 900  # seconds between posts that only say "still here"
-HURRIED_DRAIN = 3600  # seconds a restart asked for with /update waits for running PRs (a normal one: about 12 h)
+# Seconds a restart waits for running PRs. Another wait set by the operator holds until somebody asks with /update.
+HURRIED_DRAIN = 3600
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported
+IDLE = 'No PR work'  # the first line of a summary with nothing in it
+WORK_EVERY = 3600  # seconds between two summaries of what the bot spent its time on
 COMMAND_KEPT = 86400  # a /update comment is deleted after this long; a running bot reads it within minutes
 SHA = re.compile(r'[0-9a-f]{40}')
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,31}')
@@ -65,19 +71,128 @@ def censor(text, roots=(), limit=200):
         for spelled in (root, root.replace('\\', '\\\\'), root.replace('\\', '/')):
             text = re.sub(re.escape(spelled) + r'(?=[\\/\s\'",;:)]|$)', '~/_', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:)?[\\/]+(?:Users|home)[\\/]+[^\\/\'",;:<>|]+(?=[\\/])', '~', text)
-    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+', '<token>', text)
+    text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+|\b(?:AIza|ya29\.|eyJ)[\w.-]{16,}|\b(?:org|proj|user|acct|req)[-_][A-Za-z0-9]{16,}'
+                  r'|(?<=\bBearer )\S{20,}', '<token>', text, flags=re.I)
+    # The name may be part of a longer one (`api_key`, `OPENAI_API_KEY`); lower-case words are an error code, not a key.
+    named = r'(?<![A-Za-z0-9])((?:%s)\\?["\']?\s*[:=]\s*\\?["\']?)'
+    text = re.sub(named % '(?:api|access|auth|refresh)?(?:key|token)|bearer|secret'
+                  + r'(?!(?-i:[a-z]+(?:[_-][a-z]+)+)(?![\w.~+/-]))[\w.~+/-]{16,}', r'\1<token>', text, flags=re.I)
+    text = re.sub(named % 'password|passwd|project_number' + r'[^\s"\'\\,;)}]+', r'\1<token>', text, flags=re.I)
     text = re.sub(r'(?:\b[A-Za-z]:|~)?[\\/][^\s\'",;)]+', '<path>', text)
     text = re.sub(r'[^\s@]+@[^\s@]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{1,4}\b',
                   '<address>', text)
     text = re.sub(r'\b[0-9a-fA-F]{16,}\b', lambda m: m[0][:10], text)
     text = re.sub(r'[`<>|]', lambda m: {'`': "'", '|': '/'}.get(m[0], m[0]), text)
-    return text[:limit].replace('-->', '')
+    return re.sub(r'--+!?>+', '', text[:limit])
 
 
 def link(sha):
     if not sha:
         return 'unknown'
     return f'[`{sha[:10]}`](https://github.com/{REPOSITORY}/commit/{sha})'
+
+
+def minutes(seconds):
+    return f'{seconds:.0f} s' if seconds < 120 else f'{seconds / 60:.0f} min'
+
+
+def machine():
+    """The host's load and free memory, as far as it tells."""
+    parts = []
+    try:
+        parts.append(f'load {os.getloadavg()[2]:.1f} (15 min average) on {os.cpu_count()} cores')
+    except (AttributeError, OSError):  # Windows has no load average
+        parts.append(f'{os.cpu_count()} cores')
+    try:
+        info = dict(re.findall(r'^(\w+):\s+(\d+) kB', Path('/proc/meminfo').read_text(encoding='utf-8'), re.M))
+        parts.append(f'{int(info["MemAvailable"]) / 2**20:.1f} of {int(info["MemTotal"]) / 2**20:.1f} GB memory free')
+        used = int(info['SwapTotal']) - int(info['SwapFree'])
+        parts.append(f'{used / 2**20:.1f} GB swapped out')
+    except (OSError, KeyError, ValueError):  # Linux only
+        pass
+    return ', '.join(parts)
+
+
+def booted():
+    """When this computer was started (a time.time() value), or None when it does not tell."""
+    try:
+        if sys.platform == 'win32':
+            import ctypes
+            ticks = ctypes.windll.kernel32.GetTickCount64
+            ticks.restype = ctypes.c_uint64
+            return time.time() - ticks() / 1000
+        if sys.platform == 'darwin':
+            said = subprocess.run(['/usr/sbin/sysctl', '-n', 'kern.boottime'], capture_output=True, text=True, timeout=10)
+            return float(re.search(r'sec = (\d+)', said.stdout)[1])
+        return float(re.search(r'^btime (\d+)', Path('/proc/stat').read_text(encoding='utf-8'), re.M)[1])
+    except Exception:  # noqa: BLE001 - it only adds a detail to one line
+        return None
+
+
+class WorkMeter:
+    """How long the steps of the bot's PRs took lately, and the reviews that failed. Whoever posts the reasons of
+    `failures` censors them first; the rest is step names and seconds."""
+
+    def __init__(self, names, clock=time.time):
+        self.names, self.clock, self.lock = names, clock, threading.Lock()
+        self.steps = collections.deque(maxlen=5000)  # (time it ended, step, seconds)
+        self.sleeps = collections.deque(maxlen=500)  # (time it ended, seconds)
+        self.failures = collections.deque(maxlen=500)  # (time, the error of a failed review call)
+
+    def add(self, step, seconds):
+        with self.lock:
+            self.steps.append((self.clock(), step, seconds))
+
+    def review_failed(self, error):
+        """Note the error of a review call; returns it, to be raised."""
+        with self.lock:
+            self.failures.append((self.clock(), str(error)))
+        return error
+
+    def failed_reviews(self, period=WORK_EVERY):
+        """[(error, how often)] of the last `period` seconds, the most frequent first. Not censored."""
+        now = self.clock()
+        with self.lock:
+            return collections.Counter(why for at, why in self.failures if at >= now - period).most_common()
+
+    def slept(self, seconds):
+        """The machine slept, or the whole bot was frozen, for `seconds` until now."""
+        with self.lock:
+            self.sleeps.append((self.clock(), seconds))
+
+    def lines(self, running=(), calls=(), period=WORK_EVERY):
+        """The summary. `running` are Progress entries, `calls` the review calls as (ended, seconds, ok, model)."""
+        now = self.clock()
+        with self.lock:
+            recent = [step for step in self.steps if step[0] >= now - period]
+            sleeps = [seconds for ended, seconds in self.sleeps if ended >= now - period]
+        out, taken = [], {}
+        for _, step, seconds in recent:
+            taken.setdefault(self.names.get(step, step), []).append(seconds)
+        if taken:
+            out.append('Steps finished: ' + '; '.join(
+                f'{name} {len(times)}x, {minutes(sum(times))} in all, longest {minutes(max(times))}'
+                for name, times in sorted(taken.items(), key=lambda item: -sum(item[1]))))
+        for entry in sorted(running, key=lambda entry: entry['started_at']):
+            count = f' ({entry["done"]} of {entry["total"]} done)' if entry['total'] > 1 else ''
+            out.append(f'Running: #{entry["pr"]}, {self.names.get(entry["stage"], entry["stage"])}{count}, for '
+                       f'{minutes(now - entry["started_at"])}')
+        if calls:
+            times = sorted(call[1] for call in calls)
+            failed = sum(not call[2] for call in calls)
+            out.append(f'AI review calls ({", ".join(sorted({str(call[3]) for call in calls}))}): {len(calls)}, typically '
+                       f'{minutes(times[len(times) // 2])}, longest {minutes(times[-1])}, {failed} failed')
+        out = out or [IDLE]
+        if sleeps:  # the times above can include it
+            out.append(f'Computer asleep or bot frozen: {len(sleeps)}x, {minutes(sum(sleeps))} in all, longest '
+                       f'{minutes(max(sleeps))}')
+        return [*out, 'Machine: ' + machine()]
+
+
+def work_line(line):
+    """A work line as a bullet. An error's text goes in a code span, where it can mention nobody and link nothing."""
+    head, error = re.fullmatch(r'(Failed review, \d+x: )?(.*)', line, re.S).groups()
+    return f'- {head}`{error}`' if head else f'- {line}'
 
 
 def render(row, now):
@@ -91,7 +206,14 @@ def render(row, now):
         lines.append(f'| Last update error | `{row["error"]}` |')
     if row.get('answer'):
         lines.append(f'| Last `/update` | {row["answer"]} |')
-    lines += [f'| Checked in | {utc(now)} |', '', f'<!-- bot-status v1 {json.dumps(row, sort_keys=True)} -->']
+    if row.get('before'):
+        lines.append(f'| Run before this one | `{row["before"]}` |')
+    lines += [f'| Checked in | {utc(now)} |', '']
+    if row.get('work'):
+        lines += [f'The hour before {row["work_at"]}:', '', *map(work_line, row['work']), '']
+    # Without a `>` no text in the row can close the comment early; `json.loads` gives it back.
+    hidden = json.dumps(row, sort_keys=True).replace('>', '\\u003e')
+    lines += [f'<!-- bot-status v1 {hidden} -->']
     return '\n'.join(lines)
 
 
@@ -124,14 +246,18 @@ class Board:
 
     `api(method, path, payload)` returns parsed JSON. `watcher` is the MainWatcher, or None when nothing updates this
     bot while it runs; `mode` then says why ('held', 'manual' or 'restart': a restart alone fetches new tools). Only
-    'restart' may exit to update, so it is for a bot whose supervisor starts it again.
+    'restart' may exit to update, so it is for a bot whose supervisor starts it again. `summary()` returns the lines
+    on what the bot spent the last hour on; it is asked every WORK_EVERY seconds. `roots` are the bot's own folders
+    beside `work`, and `publish(text)` censors the reason a process ends the way the bot's other public errors are.
     """
 
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
-                 log=print):
+                 log=print, summary=None, roots=(), publish=str):
+        self.summary, self.work, self.summed = summary, None, clock()
+        self.saving = threading.Lock()
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
-        self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
+        self.roots, self.publish = [work, getattr(watcher, 'source', work), *roots], publish
         self.path = Path(work) / 'bot-status.json'
         try:
             saved = json.loads(self.path.read_text(encoding='utf-8'))
@@ -143,7 +269,12 @@ class Board:
         if self.saved.get('issue') != issue:  # the board moved: its comment and commands are on the new issue
             self.saved = {'id': self.saved['id'], 'issue': issue}
         self.name = name if is_name(name) else f'bot-{self.saved["id"]}'
+        kept = self.saved.get('work'), self.saved.get('work_at')  # the summary the process before this one left
+        if isinstance(kept[0], list) and all(isinstance(line, str) for line in kept[0]) and isinstance(kept[1], str):
+            self.work = dict(work=kept[0], work_at=kept[1])
         self.started = clock()
+        self.before = self.last_run()  # how the process before this one ended
+        self.first_save = True
         self.hurry = False  # a /update is open: the next drain is short
         self.restart = False  # the poll loop should drain and exit, since only a restart updates this bot
         self.opened = False  # whether this process has acted on the saved request
@@ -155,12 +286,47 @@ class Board:
     def save(self, **changes):
         """Write the state with `changes` (None removes a key). Memory changes only once the file has: a failed save
         leaves everything for the next tick."""
-        saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
-        temporary = self.path.with_suffix('.tmp')
-        temporary.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
-        temporary.replace(self.path)
-        self.saved = saved
+        with self.saving:  # a forced restart keeps its last summary while a tick may still run
+            saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
+            temporary = self.path.with_suffix('.tmp')
+            temporary.parent.mkdir(parents=True, exist_ok=True)
+            temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
+            temporary.replace(self.path)
+            self.saved = saved
+
+    def last_run(self):
+        """How the process before this one ended, or None. `alive` is when it last checked in, `ended` what it said."""
+        ended, alive = self.saved.get('ended'), self.saved.get('alive')
+        if isinstance(ended, str):
+            return censor(ended, self.roots, limit=400)
+        if not isinstance(alive, (int, float)):
+            return None
+        boot = booted()
+        why = (f'the computer was restarted {utc(boot)}' if boot is not None and boot > alive else
+               'it was stopped from outside or crashed; the computer was not restarted since' +
+               (' (Windows does not count a shutdown and power-on as a restart)' if sys.platform == 'win32' else '')
+               if boot is not None else
+               'it was stopped from outside, it crashed, or the computer went off')
+        return f'ended without a word after {utc(alive)}: {why}'
+
+    def note_alive(self):
+        """Keep the time on disk, so that the next process can say when this one was cut off."""
+        changes = dict(ended=None) if self.first_save else {}
+        self.save(alive=int(self.clock()), **changes)
+        self.first_save = False
+
+    def end(self, why):
+        """Leave the next process the reason this one ends. Never raises."""
+        try:
+            try:
+                why = self.publish(why)
+            except Exception as exc:  # noqa: BLE001 - it still ended on purpose, and the next process should say so
+                self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
+                why = 'for a reason that could not be shown'
+            self.save(ended=f'ended {utc(self.clock())}: {why}')
+            self.first_save = False  # a check-in still under way must not remove it
+        except Exception as exc:  # noqa: BLE001 - the board is an extra; the bot is on its way out
+            self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 
     def due(self):
         return self.ticked is None or self.clock() - self.ticked >= TICK_EVERY
@@ -171,7 +337,7 @@ class Board:
         if self.opened or not isinstance(request, dict):
             return
         if self.running and self.running != request.get('from'):
-            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, running since '
+            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, restarted '
                        f'{utc(self.started)}')
         elif request.get('restarted'):
             self.close(f'restarted {utc(self.started)}, but still runs {link(self.running)}')
@@ -239,8 +405,8 @@ class Board:
         if watcher is None:
             return {'held': 'held on this revision by its operator (`SR_BOT_WATCH_MAIN=0`)',
                     'restart': 'only at a restart'}.get(self.mode, 'automatic updates are not set up on this host')
-        if watcher.testing:
-            return f'testing {link(watcher.testing)} before switching to it'
+        if watcher.checking:
+            return f'switching to {link(watcher.checking)}'
         if watcher.last_result == 'failed':
             return 'the last update failed; it is retried'
         if watcher.last_result == 'unreachable':
@@ -263,7 +429,8 @@ class Board:
         self.ticked = self.clock()
         trouble = None
         # Each step on its own: a bot that cannot read commands still says that it is alive.
-        for step in (self.read_commands, self.act, lambda: self.settle(draining), lambda: self.post(draining)):
+        for step in (self.note_alive, self.read_commands, self.act, lambda: self.settle(draining), self.refresh_work,
+                     lambda: self.post(draining)):
             try:
                 step()
             except Exception as exc:  # the board is an extra; the poll must not die of it
@@ -272,6 +439,30 @@ class Board:
             self.log(f'board: {trouble}', file=sys.stderr, flush=True)
         self.trouble = trouble
 
+    def refresh_work(self):
+        """A new summary once an hour, so the comment's edit history shows where each hour went."""
+        now = self.clock()
+        if self.summary is None or now - self.summed < WORK_EVERY:
+            return
+        self.sum_up(now, self.summary())
+
+    def sum_up(self, now, lines):
+        self.summed = now
+        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in lines], work_at=utc(now))
+        self.save(**self.work)
+
+    def keep_work(self):
+        """Leave a last summary for the next process, which posts it at its first check-in. Never raises."""
+        try:
+            if self.summary is None:
+                return
+            now, lines = self.clock(), list(self.summary())
+            if self.work is not None and now - self.started < WORK_EVERY and lines[:1] == [IDLE]:
+                return  # a bot that restarts again before it did anything keeps the summary it was left
+            self.sum_up(now, [*lines, 'The bot stopped here; the next summary comes about an hour after it started again'])
+        except Exception as exc:  # noqa: BLE001 - the board is an extra; the restart must go on
+            self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
+
     def row(self, draining):
         request = self.saved.get('request')
         answer = (f'by `{request["by"]}`, {request["at"]}: working on it' if isinstance(request, dict)
@@ -279,7 +470,8 @@ class Board:
         error = self.watcher.last_error if self.watcher is not None else None
         return dict(id=self.saved['id'], name=self.name, login=self.login, running=self.running,
                     started=int(self.started), pinned=self.watcher.pinned() if self.watcher is not None else None,
-                    state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer)
+                    state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer,
+                    **({'before': self.before} if self.before else {}), **(self.work or {}))
 
     def post(self, draining):
         row = self.row(draining)
@@ -298,6 +490,12 @@ class Board:
         if comment != self.saved.get('comment'):
             self.save(comment=comment)
         self.posted, self.posted_key = now, row
+
+    def say_stalled(self, part, since):
+        """The public line of the stall watchdog (bot_stall.py), from its thread: it needs no poll loop and no tick."""
+        body = (f'**{self.name}**: {part} has made no progress since {utc(since)}. A stack snapshot is in the bot\'s '
+                'log; its operator should save it before a restart.')
+        self.api('POST', f'issues/{self.issue}/comments', {'body': body})
 
     def find_comment(self):
         """This bot's comment when only the state file's comment number was lost."""
@@ -431,7 +629,7 @@ def main(argv=None):
         return 0
 
     def run(argv, **options):
-        return subprocess.run(argv, capture_output=True, **options)
+        return bounded_run.run(argv, capture_output=True, **options)
     check(gh_api(run), issue, time.time(), args.post)
     return 0
 
