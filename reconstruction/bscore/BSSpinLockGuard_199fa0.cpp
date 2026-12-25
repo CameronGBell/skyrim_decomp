@@ -21,7 +21,7 @@
 // declaration and the body follow the community class. Neither name is verified for this address.
 // NiCamera_935fb0.cpp and BSParabolicCullingProcess_1586dd0.cpp have their own bodies of this function for their
 // own compares. Folding them into one shared definition is open work.
-void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
+void BSSpinLock::Lock(std::uint32_t a_pauseAttempts) noexcept
 {
     const std::uint32_t currentThread = GetCurrentThreadId();
     _mm_lfence();  // load fence before the owner check
