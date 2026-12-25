@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image's RTTI and std::function tables; CrashLogger PDB function boundaries).
+// Source exposure: mixed (the pinned image's RTTI and std::function tables; CrashLogger PDB function boundaries; through BSContentId.h, sibling game-code names).
 // Code origin: original explicit instantiations of the standard library's std::_Func_impl_no_alloc.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Adapted bodies: none

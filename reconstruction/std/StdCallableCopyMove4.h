@@ -1,11 +1,12 @@
-// Source exposure: binary-analysis (the pinned image's RTTI and std::function tables).
+// Source exposure: mixed (the pinned image's RTTI, std::function tables and listing; through BSContentId.h, sibling game-code names).
 // Code origin: original explicit instantiations of the standard library's std::_Func_impl_no_alloc.
 // std::_Func_impl_no_alloc, _Copy, _Move: the toolchain's own <functional>
 // <parameter types>Callback: GUESS(low); function-pointer callables, named after their parameter types
 // Lambda<hash>: GUESS(low) STANDIN; lambdas, named after the first 8 characters of their RTTI name hash
 // Lambda0e231cd8::result, Lambda0e231cd8::target: GUESS(low); from the call at 0x12cbe60
 // capture00, capture08: GUESS(low); captured state of unknown meaning, named by offset
-// BSPlatform::BNetResult, BSPlatform::BSContentId, BSPlatform::BSEntitlement, BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: EXE_RTTI; names and kinds from the std::function tables' type names
+// BSPlatform::BSContentId: from BSContentId.h, labelled there
+// BSPlatform::BNetResult, BSPlatform::BSEntitlement, BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: EXE_RTTI; names and kinds from the std::function tables' type names
 // StdCallableCopyMove4: GUESS(low); the unit's name
 #pragma once
 

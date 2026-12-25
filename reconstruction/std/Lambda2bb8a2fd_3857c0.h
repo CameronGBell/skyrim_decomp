@@ -15,7 +15,7 @@
 #include "StdCallableCopyMove1.h"
 
 // Looks a key up in a text, ignoring case, and returns null when it finds nothing.
-// noexcept: it cannot throw, as it calls nothing but the C library's character conversion.
+// noexcept: in the exception data of 0x3857c0 the terminate state begins only after this call.
 const char* Function226a70(const char* a_text, const char* a_key) noexcept;  // callee at 0x226a70, declared only
 
 extern const char gHeader1840c08[];     // the line printed once before the first match

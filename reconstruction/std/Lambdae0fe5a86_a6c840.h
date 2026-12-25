@@ -31,7 +31,7 @@ struct Itema6b3e0
 };
 static_assert(offsetof(Itema6b3e0, unk48) == 0x48, "Itema6b3e0::unk48 offset");
 
-// The object that the owner tells about each answer.
+// The object that takes the two ids of a successful answer, and hears when the owner's count has run out.
 struct Obja6db30
 {
     void Functiona6db30(BSPlatform::BSContentId a_first, BSPlatform::BSContentId a_second);  // callee at 0xa6db30, declared only
