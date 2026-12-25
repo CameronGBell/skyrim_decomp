@@ -1,5 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers).
 // Code origin: original reconstruction from the pinned image listing; PopFront follows the matched 0x1175db0 (reconstruction/unmapped/support/FreeFunction_1175db0.h).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource, Entry, EntryDB, EntryDBBase, IEntryDB, EntryDBTraits, CArgs, DBTraits: EXE_RTTI; class names from the image's run-time type information; the singleton base of EntryDB is left out
 // LipSynchAnimDB, LipSynchAnim, BSFaceGenDB, FG, CoordData, TRI, TriData, BGSBtoDB, BGSDistantObjectBlock, BGSBttDB, BGSDistantTreeBlock: EXE_RTTI
@@ -7,12 +8,19 @@
 // NiPointer, NiNode, NiTexture, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI
 // StreamBase, DoOpen, DoClose, DoGetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EntryQueue, PopFront, SortByStreamKey, StreamKey, CompareStreams, EntryOf, EntryType, Resource, EntryQueueRing, NextQueue, ReleaseEntry, ReleaseFromOneQueue, ReleaseEntries, queue: GUESS(low) STANDIN
-// uiLock, pHead, ppTail, pNext, pStream, queues, uiTurn, loadQueues, releaseQueues, kReleaseQueues, unk00, unk08, unk28, unk40: GUESS(low) STANDIN
+// uiLock, pHead, ppTail, pNext, pStream, queues, uiTurn, loadQueues, releaseQueues, kReleaseQueues, unk00, unk08, unk28: GUESS(low) STANDIN
 // a_all, a_arg, a_entry, a_index, a_list, a_other, a_queue, bPopped, pEntry, pFirst, pLeft, pRight, pSorted, pTaken, ppLast, uiAhead, uiFollowing, uiKey, uiLeft, uiMerges, uiOtherKey, uiQueue, uiRight, uiRun, E, T, Args, Count, Traits, DB: GUESS(low) STANDIN
+// EntryMap, EntryCache, PoolItem, ItemPool, AllocateTable, Location: GUESS(low) STANDIN; partial views of what the database constructor builds
+// cache, rootLocation, unk8170: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// detail::BSTScatterTableSentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// capacity, freeCount, freeIndex, sentinel, entries, table, tableSize, tombstoneCount, active, hits, misses, ctrl, kFirstSize: GUESS(low)
+// items, freeItems, kItems, map, pool, unk00, unk08, unk20, unk30, unk34, i, a_size: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_2_o2.cpp:920 resembles EntryDBBase::EntryDBBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(std::uint32_t dwMilliseconds);
@@ -59,10 +67,106 @@ namespace BSResource
         void*        unk28;        // 28
     };
 
+    class Location;
+
+    namespace detail
+    {
+        extern const unsigned char BSTScatterTableSentinel[];
+    }
+
+    // The memory of the hash tables, from the game heap.
+    void* AllocateTable(std::uint32_t a_size);  // callee at 0xecf950, declared only
+
+    // The hash map at the front of a database. A partial view: only its empty state is known.
+    class EntryMap
+    {
+    public:
+        EntryMap() :
+            capacity(0),
+            freeCount(0),
+            freeIndex(0),
+            sentinel(detail::BSTScatterTableSentinel),
+            entries(nullptr)
+        {
+        }
+
+        ~EntryMap();
+
+        std::uint64_t unk00;      // 00
+        std::uint32_t unk08;      // 08
+        std::uint32_t capacity;   // 0C
+        std::uint32_t freeCount;  // 10
+        std::uint32_t freeIndex;  // 14
+        const void*   sentinel;   // 18
+        std::uint64_t unk20;      // 20
+        void*         entries;    // 28
+    };
+
+    // The hash table of a database's entries, empty with its first size.
+    class EntryCache
+    {
+    public:
+        static constexpr std::uint32_t kFirstSize = 0x40;
+
+        EntryCache() :
+            table(static_cast<void**>(AllocateTable(kFirstSize * sizeof(void*)))),
+            tableSize(kFirstSize),
+            tombstoneCount(0),
+            active(0),
+            hits(0),
+            misses(0),
+            ctrl(0)
+        {
+            std::memset(table, 0, kFirstSize * sizeof(void*));
+        }
+
+        ~EntryCache();
+
+        void**        table;           // 00
+        std::uint32_t tableSize;       // 08
+        std::uint32_t tombstoneCount;  // 0C
+        std::uint32_t active;          // 10
+        std::uint32_t hits;            // 14
+        std::uint32_t misses;          // 18
+        long          ctrl;            // 1C
+    };
+
+    // A slot of the pool a database hands out.
+    class PoolItem
+    {
+    public:
+        PoolItem();
+        ~PoolItem();
+
+        std::uint8_t unk00[0x18];  // 00
+    };
+
+    // A fixed pool with a list of its free slots.
+    class ItemPool
+    {
+    public:
+        static constexpr std::uint32_t kItems = 0x400;
+
+        ItemPool() :
+            freeCount(kItems)
+        {
+            for (std::uint32_t i = 0; i < kItems; ++i) {
+                freeItems[i] = &items[i];
+            }
+        }
+
+        PoolItem      items[kItems];      // 0000
+        PoolItem*     freeItems[kItems];  // 6000
+        std::uint32_t freeCount;          // 8000
+    };
+
     // A list of entries behind a spin lock.
     template <class E>
     struct EntryQueue
     {
+        EntryQueue();   // callee at 0x50d040, declared only
+        ~EntryQueue();  // declared only
+
         // Takes the first entry; false when the queue is empty.
         bool PopFront(E*& a_entry)
         {
@@ -161,6 +265,11 @@ namespace BSResource
     template <class E, std::uint32_t Count>
     struct EntryQueueRing
     {
+        EntryQueueRing() :
+            uiTurn(0)
+        {
+        }
+
         // Gives the next queue in turn and its index.
         EntryQueue<E>& NextQueue(std::uint32_t& a_index)
         {
@@ -194,7 +303,14 @@ namespace BSResource
         using EntryType = Entry<typename Traits::Resource, CArgs>;
         using DBTraits = Traits;
 
-        std::uint8_t unk00[0x40];  // 00
+        EntryDBTraits() :
+            unk30(0)
+        {
+        }
+
+        EntryMap      map;    // 00
+        std::uint32_t unk30;  // 30
+        std::uint8_t  unk34[0xc];  // 34
     };
 
     // The entry type of a database.
@@ -220,15 +336,25 @@ namespace BSResource
             }
         }
 
-        std::uint8_t                                                unk40[0x20];    // 040
+        EntryDBBase() :
+            rootLocation(nullptr),
+            unk8170(nullptr)
+        {
+        }
+
+        EntryCache                                                  cache;          // 040
         EntryQueueRing<EntryType, 8>                                loadQueues;     // 060
         EntryQueueRing<EntryType, Traits::DBTraits::kReleaseQueues> releaseQueues;  // 128
+        Location*                                                   rootLocation;   // 160
+        ItemPool                                                    pool;           // 168
+        void*                                                       unk8170;        // 8170
     };
 
     // The interface of all databases. A partial view: only the destructor slot is declared.
     class IEntryDB
     {
     public:
+        IEntryDB();  // callee at 0xecd450, declared only; its unit has its own view of the class
         virtual ~IEntryDB();
 
         std::uint8_t unk08[0xc8];  // 08
