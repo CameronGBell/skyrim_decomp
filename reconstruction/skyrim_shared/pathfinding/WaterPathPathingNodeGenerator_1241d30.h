@@ -1,67 +1,13 @@
-// Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
-// Code origin: original reconstruction from pinned-image observations; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// WaterPathPathingNodeGenerator, WaterPathPathingNodeGenerator::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// Base1241d30, Source1241d30, Vec3_1241d30: GUESS(low)
+// Source exposure: mixed (CrashLogger PDB names; the executable's run-time type information; community headers; the 2013 symbol map through the included header; compared functions from the pinned image; a sibling append body through the included IPathingNodeGenerator_12418c0.h).
+// Code origin: original reconstruction from pinned-image observations; the class is declared in the included header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// WaterPathPathingNodeGenerator, WaterPathPathingNodeGenerator::WaterPathPathingNodeGenerator: CRASHLOGGER_PDB(59818@2026.10.24); declared in WaterPathPathingNodeGenerator_1241da0.h
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "WaterPathPathingNodeGenerator_1241da0.h"
 
-struct Vec3_1241d30
+// The base constructor, with the body of IPathingNodeGenerator_1241920.cpp; the constructor of this unit has it inlined.
+inline IPathingNodeGenerator::IPathingNodeGenerator(BSScrapArray<BSPathingNode>* a_nodes) :
+    nodes(a_nodes)
 {
-    std::uint32_t x;
-    std::uint32_t y;
-    std::uint32_t z;
-
-    Vec3_1241d30(const Vec3_1241d30& other)
-        : x(other.x)
-        , y(other.y)
-        , z(other.z)
-    {
-    }
-};
-
-struct Source1241d30
-{
-    std::uint8_t pad00[0xC0];
-    std::uint32_t valueC0;
-    std::uint32_t valueC4;
-};
-
-static_assert(offsetof(Source1241d30, valueC0) == 0xC0, "field offset");
-static_assert(offsetof(Source1241d30, valueC4) == 0xC4, "field offset");
-
-class Base1241d30
-{
-public:
-    explicit Base1241d30(void* arg) : unk08(arg) {}
-    virtual ~Base1241d30();
-
-    void* unk08;
-};
-
-class WaterPathPathingNodeGenerator : public Base1241d30
-{
-public:
-    WaterPathPathingNodeGenerator(
-        const Source1241d30* source,
-        void* unk10Arg,
-        const Vec3_1241d30& startPos,
-        const Vec3_1241d30& endPos,
-        void* baseArg);
-    ~WaterPathPathingNodeGenerator() override;
-
-    void* unk10;
-    std::uint32_t unk18;
-    std::uint32_t unk1C;
-    Vec3_1241d30 startPos;
-    Vec3_1241d30 endPos;
-};
-
-static_assert(offsetof(WaterPathPathingNodeGenerator, unk08) == 0x8, "field offset");
-static_assert(offsetof(WaterPathPathingNodeGenerator, unk10) == 0x10, "field offset");
-static_assert(offsetof(WaterPathPathingNodeGenerator, unk18) == 0x18, "field offset");
-static_assert(offsetof(WaterPathPathingNodeGenerator, unk1C) == 0x1C, "field offset");
-static_assert(offsetof(WaterPathPathingNodeGenerator, startPos) == 0x20, "field offset");
-static_assert(offsetof(WaterPathPathingNodeGenerator, endPos) == 0x2C, "field offset");
+}
