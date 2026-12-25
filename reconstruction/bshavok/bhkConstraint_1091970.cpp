@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x1091970 bhkConstraint::SetEntityA
-// CI hash: 0x1091970 ?SetEntityA@bhkConstraint@@UEAAXPEAVhkpEntity@@@Z
-// 0x1091a10 bhkConstraint::SetEntityB
-// CI hash: 0x1091a10 ?SetEntityB@bhkConstraint@@UEAAXPEAVhkpEntity@@@Z
+// 0x1091970 bhkConstraint_1091970::SetEntityA
+// CI hash: 0x1091970 ?SetEntityA@bhkConstraint_1091970@@UEAAXPEAVhkpEntity@@@Z
+// 0x1091a10 bhkConstraint_1091970::SetEntityB
+// CI hash: 0x1091a10 ?SetEntityB@bhkConstraint_1091970@@UEAAXPEAVhkpEntity@@@Z
 // Adapted bodies: none.
 #include "bhkConstraint_1091970.h"
 
@@ -13,7 +13,7 @@
 
 // Replaces the first body; the constraint holds one reference to it. Without a Havok constraint nothing happens.
 // The thread is in the memory context of constraints while the references change.
-void bhkConstraint::SetEntityA(hkpEntity* a_entity)
+void bhkConstraint_1091970::SetEntityA(hkpEntity* a_entity)
 {
     hkpConstraintInstance* instance = constraint;
     if (instance) {
@@ -29,7 +29,7 @@ void bhkConstraint::SetEntityA(hkpEntity* a_entity)
 }
 
 // Replaces the second body in the same way.
-void bhkConstraint::SetEntityB(hkpEntity* a_entity)
+void bhkConstraint_1091970::SetEntityB(hkpEntity* a_entity)
 {
     hkpConstraintInstance* instance = constraint;
     if (instance) {

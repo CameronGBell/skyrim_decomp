@@ -12,8 +12,8 @@ bool bhkConstraintChain_10ecdf0::IsEqual(NiObject* a_object)
 {
     bool equal = bhkConstraint::IsEqual(a_object);
     if (equal) {
-        const ConstraintChainInstance_10ecdf0* const chain = GetInstance();
-        const ConstraintChainInstance_10ecdf0* const otherChain = static_cast<bhkConstraintChain_10ecdf0*>(a_object)->GetInstance();
+        const ConstraintChainInstance_10ecdf0* const chain = instance;
+        const ConstraintChainInstance_10ecdf0* const otherChain = static_cast<bhkConstraintChain_10ecdf0*>(a_object)->instance;
         const int count = chain->chainedEntities._size;
         equal &= (count == otherChain->chainedEntities._size);
         for (int i = 0; i < count; ++i) {
