@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function_50a8b0, LocationHandle, location, GetLocationHandle_ece4c0, RegisterEntryDB_ece7f0, g_entryDB_31f4e38, g_entryDBStorage_31f4e40, g_entryDBType_31f4e2c: GUESS(low)
-// a_alternate, a_type, a_database, root, database: GUESS(low)
+// a_alternate, a_location, a_type, a_database, root, database: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -11,11 +11,15 @@
 
 #include "../../bssystem/EntryDB_246390.h"
 
-// The answer of the location query; it is returned through a hidden pointer.
+// The answer of the location query.
 class LocationHandle
 {
 public:
-    LocationHandle();
+    // Holds a location.
+    explicit LocationHandle(BSResource::Location* a_location) :
+        location(a_location)
+    {
+    }
 
     BSResource::Location* location;  // 00
 };
