@@ -15,7 +15,7 @@ BSDecalPlacementVectorExtraData::BSDecalPlacementVectorExtraData(std::int32_t a_
     list.count = 0;
     list.head = nullptr;
     list.tail = nullptr;
-    for (std::size_t i = 0; i < 8; ++i) {
+    for (std::size_t i = 0; i < kMaxBlocks; ++i) {
         blocks[i] = nullptr;
     }
 }

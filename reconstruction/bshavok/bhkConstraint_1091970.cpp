@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,7 +11,8 @@
 
 #include "bscore/AutoMemContext.h"
 
-// Replaces the first body; the constraint holds one reference to it.
+// Replaces the first body; the constraint holds one reference to it. Without a Havok constraint nothing happens.
+// Memory for the change comes from the context of constraints.
 void bhkConstraint::SetEntityA(hkpEntity* a_entity)
 {
     hkpConstraintInstance* instance = constraint;
@@ -27,7 +28,7 @@ void bhkConstraint::SetEntityA(hkpEntity* a_entity)
     }
 }
 
-// Replaces the second body; the constraint holds one reference to it.
+// Replaces the second body in the same way.
 void bhkConstraint::SetEntityB(hkpEntity* a_entity)
 {
     hkpConstraintInstance* instance = constraint;

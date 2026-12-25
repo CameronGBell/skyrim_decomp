@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "BSQueuedResourceCollectionBase_fc8380.h"
 
-// Starts with nothing pending and marks the task as queued.
+// Starts with nothing pending. What Functionfc7ef0 does is described where it is compared.
 BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase(std::uint8_t a_priority, void* a_parent) :
     QueuedFile(a_priority, a_parent),
     pendingCount(0),

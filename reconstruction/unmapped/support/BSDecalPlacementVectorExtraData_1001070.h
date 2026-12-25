@@ -6,7 +6,7 @@
 // BSDecalPlacementVectorExtraData::BSDecalPlacementVectorExtraData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB calls it ctor
 // NiIntegerExtraData, value, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiIntegerExtraData::NiIntegerExtraData: GUESS(low); the image inlines a value-taking base constructor
-// DecalListNode, DecalNodeList, numBlocks, blocks, list, head, tail, count: GUESS(low)
+// DecalVectorBlock, kMaxBlocks, DecalListNode, DecalNodeList, numBlocks, blocks, list, head, tail, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -41,10 +41,12 @@ struct DecalVectorBlock;
 class BSDecalPlacementVectorExtraData : public NiIntegerExtraData
 {
 public:
+    static constexpr std::size_t kMaxBlocks = 8;
+
     BSDecalPlacementVectorExtraData(std::int32_t a_value);  // compared: 0x1001070
 
     std::uint16_t numBlocks;         // 20
-    DecalVectorBlock* blocks[8];     // 28
+    DecalVectorBlock* blocks[kMaxBlocks];  // 28
     DecalNodeList list;              // 68
 };
 static_assert(offsetof(BSDecalPlacementVectorExtraData, numBlocks) == 0x20, "BSDecalPlacementVectorExtraData::numBlocks offset");
