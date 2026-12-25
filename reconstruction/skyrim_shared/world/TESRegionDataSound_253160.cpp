@@ -8,19 +8,18 @@
 
 bool TESRegionDataSound::Function253160(std::uint32_t a_index)
 {
-    const std::uint32_t count = sounds.iSize;
+    const std::uint32_t count = sounds.size;
     if (a_index < count) {
-        Sound** const data = static_cast<Sound**>(sounds.QBuffer());
-        Sound* const sound = data[a_index];
+        Sound* const sound = sounds.data[a_index];
         if (count == 1) {
             // Releasing the only record empties the array without shifting anything.
-            if (data != nullptr) {
-                sounds.iSize = 0;
+            if (sounds.data != nullptr) {
+                sounds.size = 0;
             }
         } else {
-            RemoveElements_ce0980(&sounds.iSize, data, a_index, a_index + 1,
+            RemoveElements_ce0980(&sounds.size, sounds.data, a_index, a_index + 1,
                                   count - a_index - 1, sizeof(Sound*));
-            --sounds.iSize;
+            --sounds.size;
         }
 
         DeallocatorTarget15a743c(sound, sizeof(Sound));
