@@ -10,12 +10,12 @@
 // EntryQueue, PopFront, SortByStreamKey, StreamKey, CompareStreams, EntryOf, EntryType, Resource, EntryQueueRing, NextQueue, ReleaseEntry, ReleaseFromOneQueue, ReleaseEntries, queue: GUESS(low) STANDIN
 // uiLock, pHead, ppTail, pNext, pStream, queues, uiTurn, loadQueues, releaseQueues, kReleaseQueues, unk00, unk08, unk28: GUESS(low) STANDIN
 // a_all, a_arg, a_entry, a_index, a_list, a_other, a_queue, bPopped, pEntry, pFirst, pLeft, pRight, pSorted, pTaken, ppLast, uiAhead, uiFollowing, uiKey, uiLeft, uiMerges, uiOtherKey, uiQueue, uiRight, uiRun, E, T, Args, Count, Traits, DB: GUESS(low) STANDIN
-// EntryMap, EntryCache, PoolItem, ItemPool, AllocateTable, Location: GUESS(low) STANDIN; partial views of what the database constructor builds
-// cache, rootLocation, unk8170: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// EntryMap, EntryCache, ItemPool, ItemPool::Free, AllocateTable, FreeTable, Location: GUESS(low) STANDIN; partial views of what the database constructor builds
+// cache, rootLocation: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // detail::BSTScatterTableSentinel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, freeCount, freeIndex, sentinel, entries, table, tableSize, tombstoneCount, active, hits, misses, ctrl, kFirstSize: GUESS(low)
-// BaseEntry, baseQueues, unk10: GUESS(low) STANDIN
-// items, freeItems, kItems, map, pool, unk00, unk08, unk20, unk30, unk34, i, a_size: GUESS(low) STANDIN
+// BaseEntry, baseQueues, unkEnd, kArgWords, kPoolItems, kLoadQueues, DropFromOneQueue, SetReleased, a_queues, a_table, a_item, pArgs, lState, lSeen, lOld, lReleased, kUseCountMask, kStateReleased: GUESS(low) STANDIN
+// items, freeItems, map, pool, unk00, unk08, unk20, unk30, unk34, i, a_size: GUESS(low) STANDIN
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140360000_2_o2.cpp:920 resembles EntryDBBase::EntryDBBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -62,10 +62,28 @@ namespace BSResource
             return uiKey > uiOtherKey ? 1 : (uiKey < uiOtherKey ? -1 : 0);
         }
 
-        std::uint8_t unk00[0x18];  // 00
-        Entry*       pNext;        // 18
-        StreamBase*  pStream;      // 20
-        void*        unk28;        // 28
+        // Marks the entry as released; the use count in the low bits stays.
+        void SetReleased()
+        {
+            long lSeen = lState;
+            long lOld;
+            do {
+                lOld = lSeen;
+                const long lReleased = (lOld & kUseCountMask) | kStateReleased;
+                lSeen = _InterlockedCompareExchange(&lState, lReleased, lOld);  // other threads change the use count
+            } while (lSeen != lOld);
+        }
+
+        static constexpr long kUseCountMask = 0x07FFFFFF;
+        static constexpr long kStateReleased = 0x50000000;
+
+        std::uint8_t unk00[0xC];  // 00
+        // volatile: threads change the state and the use count with a compare-exchange
+        volatile long lState;     // 0C
+        Args*         pArgs;      // 10
+        Entry*        pNext;      // 18
+        StreamBase*   pStream;    // 20
+        void*         unk28;      // 28
     };
 
     class Location;
@@ -77,6 +95,9 @@ namespace BSResource
 
     // Gives the memory of an entry table.
     void* AllocateTable(std::uint32_t a_size);  // callee at 0xecf950, declared only
+
+    // Gives the memory of an entry table back.
+    void FreeTable(void* a_table);  // callee at 0xecf9a0, declared only
 
     // The hash map at the front of a database. A partial view: only its empty state is known.
     class EntryMap
@@ -123,7 +144,8 @@ namespace BSResource
             std::memset(table, 0, kFirstSize * sizeof(void*));
         }
 
-        ~EntryCache();  // declared only
+        // Frees the table.
+        ~EntryCache() { FreeTable(table); }
 
         void**        table;           // 00
         std::uint32_t tableSize;       // 08
@@ -134,36 +156,28 @@ namespace BSResource
         long          ctrl;            // 1C
     };
 
-    // An item of a database's pool; its use is unknown.
-    class PoolItem
-    {
-    public:
-        PoolItem();   // callee at 0x50d060, declared only
-        ~PoolItem();  // callee at 0x50d8f0, declared only
-
-        std::uint64_t unk00;  // 00
-        std::uint64_t unk08;  // 08
-        std::uint64_t unk10;  // 10
-    };
-
     // A fixed set of items and a list of pointers to them.
+    template <class T, std::uint32_t Count>
     class ItemPool
     {
     public:
-        static constexpr std::uint32_t kItems = 0x400;
-
         // Lists every item as free.
         ItemPool() :
-            freeCount(kItems)
+            freeCount(Count)
         {
-            for (std::uint32_t i = 0; i < kItems; ++i) {
+            for (std::uint32_t i = 0; i < Count; ++i) {
                 freeItems[i] = &items[i];
             }
         }
 
-        PoolItem      items[kItems];      // 0000
-        PoolItem*     freeItems[kItems];  // 6000
-        std::uint32_t freeCount;          // 8000
+        // Gives an item back; a null pointer is ignored. Callees: 0x42c8e0, 0x507c50, 0x50e210, 0x513730, 0xbc7860,
+        // 0x20b8d0, 0x245d60 and 0x1176010.
+        // noexcept: these merged bodies only release one member, exchange atomics and sleep; nothing in them throws.
+        void Free(T* a_item) noexcept;  // declared only
+
+        T             items[Count];      // 00
+        T*            freeItems[Count];  // behind the items
+        std::uint32_t freeCount;         // behind the list
     };
 
     // A list of entries behind a spin lock.
@@ -305,8 +319,15 @@ namespace BSResource
     template <class Traits, class DB>
     struct EntryDBTraits
     {
-        // What a load needs besides the file.
-        struct CArgs;
+        // What a load needs besides the file; what the words mean is unknown.
+        struct CArgs
+        {
+            CArgs();   // declared only
+            ~CArgs();  // declared only
+
+            std::uint64_t unk00[Traits::kArgWords];  // 00
+        };
+
         using EntryType = Entry<typename Traits::Resource, CArgs>;
         using DBTraits = Traits;
 
@@ -315,6 +336,8 @@ namespace BSResource
             unk30(0)
         {
         }
+
+        ~EntryDBTraits();  // declared only
 
         EntryMap      map;    // 00
         std::uint32_t unk30;  // 30
@@ -330,6 +353,7 @@ namespace BSResource
     struct EntryDBBase : Traits
     {
         using EntryType = typename Traits::EntryType;
+        using CArgs = typename Traits::CArgs;
 
         void ReleaseEntry(EntryType* a_entry, std::uint32_t a_queue);
 
@@ -347,16 +371,36 @@ namespace BSResource
         // Starts empty, without a root location.
         EntryDBBase() :
             rootLocation(nullptr),
-            unk8170(nullptr)
+            unkEnd(nullptr)
         {
         }
 
+        // Empties every queue and destroys the members.
+        ~EntryDBBase();  // defined in EntryDBBase_2451b0.cpp
+
+        // Empties a ring's next queue in turn. The arguments of each entry go back to the pool.
+        template <std::uint32_t Count>
+        void DropFromOneQueue(EntryQueueRing<EntryType, Count>& a_queues)
+        {
+            std::uint32_t          uiQueue;
+            EntryQueue<EntryType>& queue = a_queues.NextQueue(uiQueue);
+            EntryType*             pEntry = nullptr;
+            while (queue.PopFront(pEntry)) {
+                CArgs* pArgs = pEntry->pArgs;
+                pEntry->pArgs = nullptr;
+                pool.Free(pArgs);
+                pEntry->SetReleased();
+            }
+        }
+
+        static constexpr std::uint32_t kLoadQueues = 8;
+
         EntryCache                                                  cache;          // 040
-        EntryQueueRing<EntryType, 8>                                loadQueues;     // 060
+        EntryQueueRing<EntryType, kLoadQueues>                      loadQueues;     // 060
         EntryQueueRing<EntryType, Traits::DBTraits::kReleaseQueues> releaseQueues;  // 128
         Location*                                                   rootLocation;   // 160
-        ItemPool                                                    pool;           // 168
-        void*                                                       unk8170;        // 8170
+        ItemPool<CArgs, Traits::DBTraits::kPoolItems>               pool;           // 168
+        void*                                                       unkEnd;         // behind the pool
     };
 
     class BaseEntry;
@@ -382,7 +426,7 @@ namespace BSResource
     };
 }
 
-// The databases and the resource each one keeps. A database without kReleaseQueues has no compared function that needs it.
+// The databases and the resource each one keeps. A database without these numbers has no compared function that needs them.
 class LipSynchAnim;
 namespace LipSynchAnimDB
 {
@@ -390,6 +434,8 @@ namespace LipSynchAnimDB
     {
         using Resource = LipSynchAnim*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 2;
+        static constexpr std::uint32_t kPoolItems = 0x40;
     };
 }
 
@@ -411,6 +457,8 @@ namespace BSFaceGenDB
         {
             using Resource = BSTSmartPointer<TriData, BSTSmartPointerIntrusiveRefCount>;
             static constexpr std::uint32_t kReleaseQueues = 2;
+            static constexpr std::uint32_t kArgWords = 2;
+            static constexpr std::uint32_t kPoolItems = 0x200;
         };
     }
 }
@@ -422,6 +470,8 @@ namespace BGSBtoDB
     {
         using Resource = BGSDistantObjectBlock*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 5;
+        static constexpr std::uint32_t kPoolItems = 0x200;
     };
 }
 
@@ -432,6 +482,8 @@ namespace BGSBttDB
     {
         using Resource = BGSDistantTreeBlock*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 3;
+        static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
 
@@ -442,6 +494,8 @@ namespace BGSBtrDB
     {
         using Resource = BGSTerrainChunk*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 5;
+        static constexpr std::uint32_t kPoolItems = 0x200;
     };
 }
 
@@ -461,6 +515,8 @@ namespace BShkbHkxDB
     {
         using Resource = DBData*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 3;
+        static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
 
@@ -471,6 +527,8 @@ namespace BSModelDB
     {
         using Resource = NiPointer<NiNode>;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 3;
+        static constexpr std::uint32_t kPoolItems = 0x400;
     };
 }
 
@@ -490,5 +548,7 @@ namespace ScaleformFile
     {
         using Resource = FileData*;
         static constexpr std::uint32_t kReleaseQueues = 2;
+        static constexpr std::uint32_t kArgWords = 2;
+        static constexpr std::uint32_t kPoolItems = 0x40;
     };
 }
