@@ -34,7 +34,7 @@ void CreationsRequest::OnNamesFound(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_e
 // Asks for the missing part of every request.
 void CreationsRequest::AskForAll()
 {
-    for (std::uint32_t i = 0; i < all.size; ++i) {
+    for (std::uint32_t i = 0; i < all.iSize; ++i) {
         At(i)->AskForMore();
     }
 }
