@@ -34,7 +34,8 @@ inline void FreeBlock10d710(void* a_block) noexcept
 }
 
 // Copies at most aiMaxLen characters of a text, or all of it when aiMaxLen is zero. A null text empties the string.
-// A block that is too small is replaced by a larger one. Its noted size is at most 0xFFFF, and a longer text is cut to fit. Returns whether the number of characters to copy is not zero.
+// A block that is too small is replaced by a larger one. Its noted size is at most 0xFFFF, and a longer text is cut to fit.
+// Returns whether the number of characters to copy is not zero.
 // BUG: original, when there is no memory for a larger block: the old block is not given back, sLen keeps its value,
 // and count wraps around, so that the result is true although pString is null.
 // BUG: original, when aiMaxLen is 0xFFFFFFFF: size wraps around to zero and count to 0xFFFFFFFF, which is then the place of the
