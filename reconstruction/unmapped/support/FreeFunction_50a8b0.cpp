@@ -11,12 +11,13 @@
 // Either way it then sets the root location from the location query and registers the database.
 void Function_50a8b0()
 {
-    const LocationHandle root = GetLocationHandle_ece4c0(false);
+    BSResource::Location* root;
+    GetRootLocation_ece4c0(&root, false);
     BSResource::EntryDB<BGSBttDB::DBTraits>* database = g_entryDB_31f4e38;
     if (!database) {
         database = new (g_entryDBStorage_31f4e40) BSResource::EntryDB<BGSBttDB::DBTraits>;
         g_entryDB_31f4e38 = database;
     }
-    database->rootLocation = root.location;
+    database->rootLocation = root;
     RegisterEntryDB_ece7f0(g_entryDBType_31f4e2c, g_entryDB_31f4e38);
 }
