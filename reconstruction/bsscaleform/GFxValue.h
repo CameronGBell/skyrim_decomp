@@ -55,7 +55,7 @@ public:
     }
 
     bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
-    // Gives the object a member. Only a value that holds an object has an object interface.
+    // Gives the object a member. The value must hold an object; that is not tested.
     bool SetMember(const char* a_name, const GFxValue& a_value)
     {
         return objectInterface->SetMember(value, a_name, a_value, IsDisplayObject());

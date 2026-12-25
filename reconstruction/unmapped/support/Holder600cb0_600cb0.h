@@ -24,7 +24,7 @@ public:
     ~HolderBase600cb0() { g_instance3211b68 = nullptr; }
 };
 
-// An array of records of 0x70 bytes.
+// An array of records; what they hold is not known.
 class RecordArray600cb0 : public Obj603420::HeapAllocator, public Obj603420::ArrayBase
 {
 public:

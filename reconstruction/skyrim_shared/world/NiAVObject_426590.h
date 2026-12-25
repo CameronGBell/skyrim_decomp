@@ -11,8 +11,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSFixedString.h"
-
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a_lhs, const char* a_rhs);
 
 class FixedStrings

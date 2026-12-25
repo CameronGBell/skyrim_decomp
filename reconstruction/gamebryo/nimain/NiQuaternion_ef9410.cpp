@@ -12,7 +12,7 @@
 // The largest size that counts as almost zero.
 constexpr float kTiny = 1.0e-8f;
 
-// The three components of the axis come first, then w.
+// Sets each component that is almost zero to zero.
 void NiQuaternion::ClearTiny()
 {
     if (fabsf(x) <= kTiny && x != 0.0f) {

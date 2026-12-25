@@ -14,7 +14,7 @@
 // The allocation context for saved forms.
 constexpr std::uint32_t kSaveContext = 0x5B;
 
-// Stores one byte, then the size, which takes one to four bytes, then the data. Without data it does nothing.
+// Stores one byte, then the size, which takes one to four bytes, then the data. A size of zero stores nothing.
 void SavedBuffer638800::Copy(const FormBuffer638800& a_source)
 {
     MemoryContextScope  scope(kSaveContext);
