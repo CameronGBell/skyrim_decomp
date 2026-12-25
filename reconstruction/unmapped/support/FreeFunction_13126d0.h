@@ -145,12 +145,14 @@ public:
     }
 };
 
+// The first base of the client. guess: polymorphic, because it takes the eight bytes of a table pointer.
 class ClientPart0
 {
 public:
     virtual ~ClientPart0();
 };
 
+// The second base of the client, polymorphic for the same reason. The session operations keep a pointer to it.
 class ClientPart8
 {
 public:
@@ -167,6 +169,7 @@ struct ClientSettings
 class SettingsRef
 {
 public:
+    // Keeps the address of the settings.
     explicit SettingsRef(ClientSettings* a_settings) :
         settings(a_settings)
     {}
@@ -174,7 +177,7 @@ public:
     ClientSettings* settings;  // 00
 };
 
-// guess: a number that may be absent. The callee at 0x13e5690 reads both members and copies them into the request.
+// guess: a number that may be absent. Submit_13485b0 passes the address of the client's one to MakeOperation_13e5690.
 struct OptionalNumber13485b0
 {
     std::uint64_t value;    // 00
@@ -182,7 +185,7 @@ struct OptionalNumber13485b0
 };
 static_assert(sizeof(OptionalNumber13485b0) == 0x10, "OptionalNumber13485b0 size");
 
-// Something the client points to and hands to each operation. Nothing of it is known.
+// Something the client points to. Submit_13485b0 passes the pointer to MakeOperation_13e5690; nothing else of it is known.
 struct ClientPartB650;
 
 // The client that sends the requests. guess: its queue is a private base, and Submit is how others reach it.

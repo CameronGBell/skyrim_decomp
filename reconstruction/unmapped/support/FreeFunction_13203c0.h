@@ -39,7 +39,7 @@ public:
 // What the caller passes to the operation. Only its address is used.
 struct Input13203c0;
 
-// The two shared pointers an operation keeps for its session. Holder1305a60 has the function at 0x1305a60, which reads the second.
+// guess: links an operation to its session. A partial view: two shared pointers behind a table pointer.
 class SessionLink13203c0
 {
 public:
@@ -87,7 +87,7 @@ public:
     Operation_13b04f0(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b04f0, declared only
 };
 static_assert(sizeof(Operation_13b04f0) == 0x1B8, "Operation_13b04f0 size");
-void DeleteOperation_131d470(void* a_operation);  // callee at 0x131d470
+void DeleteOperation_131d470(void* a_operation);  // 0x131d470, declared only; its address is passed on
 
 // One kind of operation for a session. It has no members of its own.
 class Operation_13b1120 : public SessionOperation13203c0
@@ -96,7 +96,7 @@ public:
     Operation_13b1120(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b1120, declared only
 };
 static_assert(sizeof(Operation_13b1120) == 0x1B8, "Operation_13b1120 size");
-void DeleteOperation_131d4b0(void* a_operation);  // callee at 0x131d4b0
+void DeleteOperation_131d4b0(void* a_operation);  // 0x131d4b0, declared only; its address is passed on
 
 // One kind of operation for a session. It has no members of its own.
 class Operation_13ca480 : public SessionOperation13203c0
@@ -105,7 +105,7 @@ public:
     Operation_13ca480(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13ca480, declared only
 };
 static_assert(sizeof(Operation_13ca480) == 0x1B8, "Operation_13ca480 size");
-void DeleteOperation_131d630(void* a_operation);  // callee at 0x131d630
+void DeleteOperation_131d630(void* a_operation);  // 0x131d630, declared only; its address is passed on
 
 // One kind of operation for a session. It has no members of its own.
 class Operation_13b2530 : public SessionOperation13203c0
@@ -114,7 +114,7 @@ public:
     Operation_13b2530(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b2530, declared only
 };
 static_assert(sizeof(Operation_13b2530) == 0x1B8, "Operation_13b2530 size");
-void DeleteOperation_131d730(void* a_operation);  // callee at 0x131d730
+void DeleteOperation_131d730(void* a_operation);  // 0x131d730, declared only; its address is passed on
 
 // One kind of operation for a session. It has no members of its own.
 class Operation_13cadd0 : public SessionOperation13203c0
@@ -123,7 +123,7 @@ public:
     Operation_13cadd0(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13cadd0, declared only
 };
 static_assert(sizeof(Operation_13cadd0) == 0x1B8, "Operation_13cadd0 size");
-void DeleteOperation_131d8f0(void* a_operation);  // callee at 0x131d8f0
+void DeleteOperation_131d8f0(void* a_operation);  // 0x131d8f0, declared only; its address is passed on
 
 // The results for a client that is not ready and for a session that is not known.
 constexpr std::uint64_t kNotReady = 0x1000000000006;
