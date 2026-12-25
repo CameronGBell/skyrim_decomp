@@ -3,6 +3,7 @@
 // std::_Func_impl_no_alloc, _Copy, _Move: the toolchain's own <functional>
 // <parameter types>Callback: GUESS(low); function-pointer callables, named after their parameter types
 // Lambda<hash>: GUESS(low) STANDIN; lambdas, named after the first 8 characters of their RTTI name hash
+// Lambda2bb8a2fd::key, Lambda2bb8a2fd::headerPrinted: GUESS(low); from the call at 0x3857c0
 // capture00, capture08: GUESS(low); captured state of unknown meaning, named by offset
 // BSFixedString, BSPlatform::BNetResult, BSPlatform::BSEntitlement, BSPlatform::BSLegalDocument, BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection, BSPlatform::Vccs::BundlePreviewInfo, BSStringT, BSTArray, BSTArrayHeapAllocator, DynamicMemoryManagementPol, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail, TextureCreator::createTask: EXE_RTTI; names and kinds from the std::function tables' type names
 // StdCallableCopyMove1: GUESS(low); the unit's name
@@ -56,11 +57,11 @@ struct StdCallableCopyMove1
 using MarketplaceEventTypeMarketplaceEventDetailVectorMarketplaceRequestResultCallback = void (*)(MarketplaceEvent::MARKETPLACE_EVENT_TYPE, std::vector<MarketplaceEvent::MarketplaceEventDetail>&, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT);
 
 // The callable of the table at 0x1844d18: a lambda (RTTI name hash beginning 2bb8a2fd), called with
-// (char const*, char const*). It captures 16 bytes whose meaning is unknown.
+// (char const*, char const*). It captures the key to look for and whether the header line has been printed.
 struct Lambda2bb8a2fd
 {
-    const void* capture00;  // 00
-    const void* capture08;  // 08
+    const char* key;            // 00
+    bool*       headerPrinted;  // 08
     void operator()(char const*, char const*) const;
 };
 

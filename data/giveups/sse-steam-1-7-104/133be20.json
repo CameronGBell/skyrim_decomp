@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x133be20",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "The held class was written as a pooled string, a callback, four destroyed members and two flags cleared on destruction.",
+        "The pooled string and the callback were moved into a base class.",
+        "The pooled text was given an inline destructor that calls its release function."
+      ],
+      "still_differs": "The draft has another exception frame and keeps other values in registers.",
+      "suspected_cause": "Which of the member destructors are declared as able to throw.",
+      "best_similarity": 38.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/133be20/1"
+      }
+    }
+  ]
+}

@@ -3,11 +3,25 @@
 // SPDX-License-Identifier: CC0-1.0
 // Obj6496c0, Function6496c0, callback, totalCount, a_result, pending, kNoRequest: GUESS(low); owner unknown
 // unk00, unk48, unkC8, unkD0: GUESS(low); only unkC8's width and reset value are read here
+// Obj64a830, Function64a830, a_content, contents, expectedCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+
+namespace BSPlatform
+{
+    class BSUserContent;
+}
+
+// The member at D8 that takes one piece of user content by value.
+struct Obj64a830
+{
+    void Function64a830(BSPlatform::BSUserContent a_content);  // callee at 0x64a830, declared only
+
+    std::uint8_t unk00[0x10];  // 00
+};
 
 // The owner of a one-shot completion callback that takes a result code and a count.
 class Obj6496c0
@@ -22,7 +36,9 @@ public:
     std::function<void(std::uint32_t, std::uint32_t)> callback;  // 08
     std::uint8_t  unk48[0x80];                                 // 48
     std::int64_t  unkC8;                                       // C8
-    std::uint8_t  unkD0[0x18];                                 // D0
+    std::uint8_t  unkD0[0x4];                                  // D0
+    std::uint32_t expectedCount;                               // D4
+    Obj64a830     contents;                                    // D8
     std::uint32_t totalCount;                                  // E8
 };
 static_assert(offsetof(Obj6496c0, unkC8) == 0xC8, "unkC8 offset");

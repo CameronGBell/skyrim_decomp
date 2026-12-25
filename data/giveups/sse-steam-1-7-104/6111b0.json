@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6111b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The first content with a listed id has its name added to the owner list unless it is present.",
+        "The pooled name was a temporary of the search, and also a local of the search helper.",
+        "The content was taken by reference, by pointer and by its id only; the id was also read through a getter.",
+        "The search for the id was moved into helpers that take the id by value, the id by reference or the whole content.",
+        "Both sides of the id comparison were swapped in each of these forms.",
+        "The listed id was held in a local or read again at the call."
+      ],
+      "still_differs": "The draft has the right size; two instructions at the start of the inner search are in the other order.",
+      "suspected_cause": "How the id of the content reaches the inner search.",
+      "best_similarity": 99.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6111b0/1"
+      }
+    }
+  ]
+}

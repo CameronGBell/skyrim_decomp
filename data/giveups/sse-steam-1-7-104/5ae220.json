@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5ae220",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "The captured list was copied and passed on with its code.",
+        "The call operator was tried with and without noexcept.",
+        "The standard library was built with and without exception handling.",
+        "The copy was built from the begin and end of the captured list.",
+        "The whole wrapper class was instantiated.",
+        "The copy was the by-value argument of an inline sending helper."
+      ],
+      "still_differs": "The draft calls or expands the copy of the vector in another way and has another size.",
+      "suspected_cause": "The element type and the constructor that the copy of the captured vector uses.",
+      "best_similarity": 50.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5ae220/1"
+      }
+    }
+  ]
+}

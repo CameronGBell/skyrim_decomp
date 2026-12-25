@@ -3,6 +3,7 @@
 // std::_Func_impl_no_alloc, _Copy, _Move: the toolchain's own <functional>
 // <parameter types>Callback: GUESS(low); function-pointer callables, named after their parameter types
 // Lambda<hash>: GUESS(low) STANDIN; lambdas, named after the first 8 characters of their RTTI name hash
+// Lambda0e231cd8::result, Lambda0e231cd8::target: GUESS(low); from the call at 0x12cbe60
 // capture00, capture08: GUESS(low); captured state of unknown meaning, named by offset
 // BSPlatform::BNetResult, BSPlatform::BSContentId, BSPlatform::BSEntitlement, BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: EXE_RTTI; names and kinds from the std::function tables' type names
 // StdCallableCopyMove4: GUESS(low); the unit's name
@@ -10,6 +11,8 @@
 
 #include <cstdint>
 #include <functional>
+
+#include "BSContentId.h"
 
 template <class T, class Allocator>
 class BSTArray;
@@ -19,7 +22,6 @@ class BSTArrayHeapAllocator;
 namespace BSPlatform
 {
     enum BNetResult : int;
-    class BSContentId;
     class BSEntitlement;
     class BSUserContent;
 }
@@ -138,14 +140,13 @@ struct Lambda06ccc860
 };
 
 // The callable of the table at 0x1adffb8: a lambda (RTTI name hash beginning 0e231cd8), called with
-// (BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSContentId). It captures 16 bytes whose meaning is unknown.
-// It takes the BSPlatform::BSContentId argument by reference: the class is only declared here, and a reference
-// parameter accepts the by-value argument of the std::function signature.
+// (BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSContentId). It captures where to store the result and the id.
+// It takes the id by value, as the call at 0x12cbe60 copies it.
 struct Lambda0e231cd8
 {
-    const void* capture00;  // 00
-    const void* capture08;  // 08
-    void operator()(BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSContentId const&) const;
+    BSPlatform::BNetResult*  result;  // 00
+    BSPlatform::BSContentId* target;  // 08
+    void operator()(BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSContentId) const;
 };
 
 // The callable of the table at 0x1adff10: a lambda (RTTI name hash beginning 251388fb), called with

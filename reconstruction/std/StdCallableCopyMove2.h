@@ -6,10 +6,13 @@
 // capture00: GUESS(low); captured state of unknown meaning, named by offset
 // BSPlatform::BNetEntitlementMapping, BSPlatform::BNetResult, BSPlatform::BNetStreamStatus, BSPlatform::BNetUGCServicesStatus, BSPlatform::BSContentId, BSPlatform::BSEntitlement, BSPlatform::BSUserContent, BSPlatform::BSUserContentCollection, BSPlatform::ContentIdResolution, BSTArray, BSTArrayHeapAllocator, DownloadAll::DownloadAllResult, DownloadableContent::DownloadableContentResult: EXE_RTTI; names and kinds from the std::function tables' type names
 // StdCallableCopyMove2: GUESS(low); the unit's name
+// Lambda036154ee: from Lambda036154ee.h, labelled there
 #pragma once
 
 #include <cstdint>
 #include <functional>
+
+#include "Lambda036154ee.h"
 #include <memory>
 #include <vector>
 
@@ -107,12 +110,4 @@ struct Lambdab7cf2f50
 {
     const void* capture00;  // 00
     void operator()(BSPlatform::BNetResult, std::uint64_t, BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> const&) const;
-};
-
-// The callable of the table at 0x190de08: a lambda (RTTI name hash beginning 036154ee), called with
-// (BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSUserContent const&). It captures 8 bytes whose meaning is unknown.
-struct Lambda036154ee
-{
-    const void* capture00;  // 00
-    void operator()(BSPlatform::BNetResult, std::uint64_t, BSPlatform::BSUserContent const&) const;
 };

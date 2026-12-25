@@ -3,6 +3,7 @@
 // std::_Func_impl_no_alloc, _Copy, _Move: the toolchain's own <functional>
 // <parameter types>Callback: GUESS(low); function-pointer callables, named after their parameter types
 // Lambda<hash>: GUESS(low) STANDIN; lambdas, named after the first 8 characters of their RTTI name hash
+// Lambda25dd7bd3::result, Lambda25dd7bd3::flag: GUESS(low); from the call at 0x125a960
 // capture00, capture08: GUESS(low); captured state of unknown meaning, named by offset
 // BSPlatform::BNetResult, BSPlatform::BSLegalDocument, BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator, Upsell::UpsellResult: EXE_RTTI; names and kinds from the std::function tables' type names
 // StdCallableCopyMove3: GUESS(low); the unit's name
@@ -49,11 +50,11 @@ struct Lambda4b7cf2ae
 };
 
 // The callable of the table at 0x1acd750: a lambda (RTTI name hash beginning 25dd7bd3), called with
-// (BSPlatform::BNetResult, std::uint64_t, bool). It captures 16 bytes whose meaning is unknown.
+// (BSPlatform::BNetResult, std::uint64_t, bool). It captures where to store the result and the flag.
 struct Lambda25dd7bd3
 {
-    const void* capture00;  // 00
-    const void* capture08;  // 08
+    BSPlatform::BNetResult* result;  // 00
+    bool*                   flag;    // 08
     void operator()(BSPlatform::BNetResult, std::uint64_t, bool) const;
 };
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through BSStringT_10d660.h, sibling game-code names).
+// Source exposure: mixed (the pinned image listing and its RTTI; through BSStringT_10d660.h, sibling game-code names; the public Fallout 4 sibling, named by the origin check only).
 // Template from the compiler's standard headers; the source is our own instantiation.
 // Code origin: explicit instantiation of std::_Func_impl_no_alloc, in the form of merged std/Lambda22f0981d_5ae5a0
 // SPDX-License-Identifier: CC0-1.0

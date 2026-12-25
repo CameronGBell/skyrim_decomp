@@ -6,10 +6,12 @@
 // BSPlatform::BNetResult: EXE_RTTI; name and kind from the table's type name
 // Capture584b00: from Lambda22f0981d_5ae5a0.h, labelled there; the table's type name calls it BSPlatform::BSContentId
 // a_result, a_request, a_contentId, callable: GUESS(low) STANDIN
+// Lambdaff9fd72b::capture, Lambdaff9fd72b::unk28, Lambdaff9fd72b::onResult: GUESS(low); the signature of onResult is not known
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 
 #include "../../std/Lambda22f0981d_5ae5a0.h"
 
@@ -18,7 +20,7 @@ namespace BSPlatform
     enum BNetResult : int;
 }
 
-// Takes the answer to a request for one content; what it captures is not used here.
+// Takes the answer to a request for one content. It captures a content identifier, a number and a callback.
 struct Lambdaff9fd72b
 {
     void operator()(BSPlatform::BNetResult a_result, std::uint64_t a_request, Capture584b00 a_contentId) const;  // callee at 0x605140
@@ -28,7 +30,12 @@ struct Lambdaff9fd72b
     {
         (*this)(a_result, a_request, a_contentId);
     }
+
+    Capture584b00         capture;   // 00
+    std::uint32_t         unk28;     // 28
+    std::function<void()> onResult;  // 30
 };
+static_assert(offsetof(Lambdaff9fd72b, onResult) == 0x30, "Lambdaff9fd72b::onResult offset");
 
 // The wrapper that holds the lambda.
 class Invoker_605570
