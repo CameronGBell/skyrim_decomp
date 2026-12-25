@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "Location_a17a60.h"
 
-// Script native: true if the other location lies anywhere below this one. Without a location it reports an error.
+// Script native: goes up the parents of the other location and returns true when it meets this one. Without the other
+// location it reports an error and returns false.
 bool papyrus::Location::IsChild(VM* a_vm, std::uint32_t a_stackId, BGSLocation* a_self, BGSLocation* a_other)
 {
     bool found = false;

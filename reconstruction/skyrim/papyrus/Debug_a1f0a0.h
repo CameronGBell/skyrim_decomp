@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the string and the script machine come from the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Debug, papyrus::Debug::CloseUserLog, papyrus::Debug::OpenUserLog: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_skyrimVM21a36e0, a_vm, a_stackId, a_tag, a_logName: GUESS(low)
+// g_skyrimVM21a36e0, a_vm, a_stackId, a_tag, a_logName, name: GUESS(low)
 #pragma once
 
 #include <cstdint>

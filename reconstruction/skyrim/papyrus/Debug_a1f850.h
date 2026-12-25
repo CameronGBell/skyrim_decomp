@@ -4,7 +4,7 @@
 // papyrus::Debug, papyrus::Debug::StopScriptProfiling: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, SkyrimVM::GetProfiler: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; CrashLogger gives the function to GameVM; the class name is the one the accepted units use for this global
 // BSScript::IVirtualMachine, BSScript::IVirtualMachine::SetLinkedCallback, BSScript::IVirtualMachine::TraceStack, a_callback, a_severity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the first three slots
-// Profiler, Profiler::Function9c39a0, g_skyrimVM21a36e0, kSeverityWarning, kText1992e30, a_vm, a_stackId, a_tag, a_scriptName, a_text, profiler: GUESS(low)
+// Profiler, Profiler::Function9c39a0, g_skyrimVM21a36e0, kSeverityWarning, kText1992e30, a_vm, a_stackId, a_tag, a_scriptName, a_text, profiler, name: GUESS(low)
 #pragma once
 
 #include <cstdint>
