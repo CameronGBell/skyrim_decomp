@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-#include "../../bscore/BSTSmartPointer.h"
+#include "Reference6b7650.h"
 #include "../../bscore/BSTArray_3aa130.h"
 
 // An object pointer in front of an array of words.
@@ -17,6 +17,6 @@ class Obj8ef080
 public:
     Obj8ef080(const Obj8ef080& a_rhs);  // compared: 0x8ef080
 
-    BSTSmartPointer<CountedObject> unk00;                  // 00
+    Reference6b7650<CountedObject> unk00;                  // 00
     BSTArray<std::uint32_t, BSTArrayHeapAllocator> unk08;  // 08
 };

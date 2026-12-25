@@ -9,7 +9,7 @@
 #include <cstdint>
 
 #include "../../bscore/BSTArray_3aa130.h"
-#include "../../bscore/BSTSmartPointer.h"
+#include "Reference6b7650.h"
 
 // The first counted object: its count follows 0x80 unknown bytes.
 struct Body8ce460
@@ -53,8 +53,8 @@ public:
     Obj8ce460(const Obj8ce460& a_rhs);  // compared: 0x8ce460
 
     std::uint32_t unk00;                                 // 00
-    BSTSmartPointer<Target8ce460> unk08;                       // 08
+    Reference6b7650<Target8ce460> unk08;                       // 08
     BSTArray<Item8ce460, BSTArrayHeapAllocator> unk10;  // 10
     Item8ce460 unk28;                                    // 28
-    BSTSmartPointer<Owner8ce460> unk38;                        // 38
+    Reference6b7650<Owner8ce460> unk38;                        // 38
 };
