@@ -1,0 +1,18 @@
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the included headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// scaled: GUESS(low)
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// 0xf39dd0 NiHalfSpaceBV::SetPlane
+// CI hash: 0xf39dd0 ?SetPlane@NiHalfSpaceBV@@QEAAXAEBVNiPlane@@@Z
+// Adapted bodies: none
+#include "NiHalfSpaceBV_f39dd0.h"
+
+// Stores the given plane with its normal scaled to unit length and its constant divided by the old length. The length is not
+// tested before the division.
+void NiHalfSpaceBV::SetPlane(const NiPlane& a_plane) noexcept
+{
+    NiPlane scaled = a_plane;
+    scaled.constant /= scaled.normal.Unitize();
+    plane = scaled;
+}
