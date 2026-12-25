@@ -160,14 +160,14 @@ class SessionBackendTests(unittest.TestCase):
         self.out = self.dir / 'pr1-otherhead.txt'
         self.assertIsInstance(self.ask()[0], pr_bot.Waiting)
 
-    def main(self, process=None):
+    def main(self, *options, process=None):
         view = dict(number=7, headRefOid='a' * 40, author=dict(login='someone'))
         with mock.patch.dict('os.environ', SR_REVIEW_BACKEND='session'), \
                 mock.patch.object(pr_bot.Bot, 'authenticate'), \
                 mock.patch.object(pr_bot.Bot, 'gh_json', return_value=view), \
                 mock.patch.object(pr_bot.Bot, 'process', side_effect=process, return_value={}) as ran, \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
-            return pr_bot.main(['pr', '7', '--work', str(self.dir / 'm')]), ran.called, err.getvalue()
+            return pr_bot.main(['pr', '7', '--work', str(self.dir / 'm'), *options]), ran.called, err.getvalue()
 
     def test_the_run_ends_with_one_line_when_it_must_wait_or_the_pr_is_refused(self):
         self.assertEqual(self.main()[0], 0)
@@ -175,6 +175,14 @@ class SessionBackendTests(unittest.TestCase):
             with self.subTest(exc=exc):
                 code, _, err = self.main(process=exc)
                 self.assertEqual((code, err.count('\n')), (1, 1))
+
+    def test_a_fix_goes_on_with_the_head_that_has_main_merged_in(self):
+        heads = []
+        with mock.patch.object(pr_bot.Bot, 'push_small_fix', return_value='b' * 40), \
+                mock.patch.object(pr_bot.Bot, 'merge_main_after_fix',
+                                  side_effect=lambda pr: heads.append(pr['headRefOid']) or 'c' * 40):
+            self.assertEqual(self.main('--fix', process=lambda pr, **kw: heads.append(pr['headRefOid']) or {})[0], 0)
+        self.assertEqual(heads, ['b' * 40, 'c' * 40])
 
     def test_the_run_refuses_while_another_one_has_the_scratch_trees(self):
         (self.dir / 'm').mkdir()

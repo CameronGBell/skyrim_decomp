@@ -1022,10 +1022,10 @@ AUTOFIX_WHAT = {'header': 'a unit header over the line budget was trimmed (free-
 AUTOFIX_MESSAGE = ('Fix mechanical unit problems\n\n{lines}\n\n'
                    'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
-SMALL_FIX_COMMENT = ('The review found small problems in {count} function(s), so a maintainer fixed them and pushed one '
-                     'commit to your branch. You stay the author. Both hosts compare the new head, and a fresh reviewer '
-                     'judges the changed units. Nothing is needed from you.')
-SMALL_FIX_MESSAGE = ('Fix small review findings\n\n{lines}\n\n'
+SMALL_FIX_COMMENT = ('Small problems would have kept {count} function(s) out of the merge, so a maintainer fixed them and '
+                     'pushed one commit to your branch. You stay the author. Both hosts compare the new head, and a fresh '
+                     'reviewer judges every function that has no approval yet. Nothing is needed from you.')
+SMALL_FIX_MESSAGE = ('Fix small problems before the merge\n\n{lines}\n\n'
                      'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>\n')
 
 MAIN_MERGED_COMMENT = ('Main conflicted with your branch only in unit header comment blocks or near-miss record '
@@ -4256,16 +4256,18 @@ class Bot:
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
 
     def offer_small_fix(self, pr, state, decision, units, reasons, approved):
-        """Stop a session run before the merge when the review or the precheck rejected functions.
+        """Stop a session run when the precheck (before the review) or the review (before the merge) rejected functions.
 
         The session then fixes them in the folder named here (`--fix`), or lands the PR without them (`--land`).
         `approved` are the functions the review approved; the digests their units had then are kept, so that a fix
-        elsewhere need not have them reviewed again. One fix per PR.
+        elsewhere need not have them reviewed again. One fix per PR. `fix_declined` holds the functions `--land` was
+        given for, so what the review rejects afterwards is still offered; True declines everything.
         """
         number, head = pr['number'], pr['headRefOid']
+        declined = state.get('fix_declined') or ()
         if (self.dry_run or self.config.get('review_backend') != 'session' or not reasons
                 or decision.get('blocked') not in (None, 'companion', 'stale')
-                or state.get('fix_declined') or self.small_fixes(number, head)):
+                or declined is True or set(reasons) <= set(declined) or self.small_fixes(number, head)):
             return
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'maintainerCanModify')
         if not info.get('maintainerCanModify'):
@@ -4305,6 +4307,11 @@ class Bot:
         print(f'  edit only these files: {", ".join(files)}\n  in: {folder.resolve().as_posix()}\n'
               '  then run the same command with --fix, or with --land to leave these functions out', flush=True)
         raise SmallFixOffered(f'{len(reasons)} rejected function(s): run again with --fix or --land')
+
+    def decline_small_fix(self, number, head):
+        """`--land`: leave out the functions the last offer named, or every rejected one when nothing was offered yet."""
+        state = State(self.work / 'state', number, head)
+        state.set('fix_declined', (state.get('fix_offer') or {}).get('rejected') or True)
 
     def push_small_fix(self, pr):
         """Push the session's edits as one commit to the contributor's branch; returns the new head."""
@@ -6471,6 +6478,15 @@ class Bot:
             return self.run(['git', 'diff', '--quiet', base.stdout.decode().strip(), 'origin/main', '--', *CI_RULES],
                             check=False).returncode == 1
 
+    def shows_head(self, number, head):
+        """True once GitHub names `head`; it can name the old one for a moment after a push."""
+        for wait in (*FIX_HEAD_WAITS, None):
+            if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid') == head:
+                return True
+            if wait is not None:
+                time.sleep(wait)
+        return False
+
     def merge_main_after_fix(self, pr):
         """The head to go on with after a small fix: main merged into it when CI would otherwise use older rules.
 
@@ -6479,13 +6495,8 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         try:
-            for wait in (*FIX_HEAD_WAITS, None):  # GitHub can name the old head for a moment after the push
-                if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                                'headRefOid').get('headRefOid') == head:
-                    break
-                if wait is None:
-                    raise Stop('GitHub does not show the fix as the head yet')
-                time.sleep(wait)
+            if not self.shows_head(number, head):
+                raise Stop('GitHub does not show the fix as the head yet')
             if not self.rules_moved(number, head):
                 return head
             sha = self.merge_main_into_branch(pr, push_error=True)
@@ -6497,6 +6508,10 @@ class Bot:
             return head
         State(self.work / 'state', number, sha).set('old_base_merges', [time.time()])
         print(f'{stamp()} main merged into the branch ({sha[:12]}): its CI rules were older', flush=True)
+        try:
+            self.shows_head(number, sha)  # `process` stops when GitHub still names the fix
+        except (Stop, subprocess.SubprocessError, OSError, ValueError):
+            pass  # the merge is pushed either way
         return sha
 
     def merge_newer_main(self, pr, state):
@@ -7464,6 +7479,11 @@ class Bot:
         behind = old_base_only(refused)
         # Before the review: the new head is compared and reviewed as a whole.
         author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None
+        # A session fixes what the precheck refused before the review, so one review covers those functions too.
+        # Not when approvals of an earlier head carry over: that review comes first, or the fix would drop them.
+        if not state.get('review_text' + sfx) and not state.get('carried_review'):
+            self.offer_small_fix(pr, state, {}, check_units,
+                                 {r: '; '.join(lines) for r, lines in refused.items() if r not in behind}, [])
         reused = sorted(r for r in passed if r in unchanged)
         passed = [r for r in passed if r not in unchanged]
         leak, verdict, notes, evidence_kinds, grounds, places = 'no', {}, {}, [], {}, []
@@ -11690,7 +11710,7 @@ def main(argv=None):
                 bot.session_fault_first(a.number)
             with bot.claim_pr(pr), bot.noting_session_fault(pr) if session and not a.dry_run else contextlib.nullcontext():
                 if a.land:
-                    State(bot.work / 'state', a.number, pr['headRefOid']).set('fix_declined', True)
+                    bot.decline_small_fix(a.number, pr['headRefOid'])
                 if a.fix:
                     pr['headRefOid'] = bot.push_small_fix(pr)  # in place: a fault is noted for the new head
                     pr['headRefOid'] = bot.merge_main_after_fix(pr)

@@ -167,15 +167,12 @@ class NamingResult(unittest.TextTestResult):
         self.name(test, err)
         super().addError(test, err)
 
-    def addFailure(self, test, err):
-        if lacks_symlinks(err[1]):
-            self.addSkip(test, NO_SYMLINKS)
-            return
+    def addFailure(self, test, err):  # a failed assertion is never excused, so the test of the rule always counts
         self.name(test, err)
         super().addFailure(test, err)
 
     def addSubTest(self, test, subtest, err):
-        if err is not None and lacks_symlinks(err[1]):
+        if err is not None and not issubclass(err[0], test.failureException) and lacks_symlinks(err[1]):
             self.addSkip(subtest, NO_SYMLINKS)
             return
         if err is not None:
