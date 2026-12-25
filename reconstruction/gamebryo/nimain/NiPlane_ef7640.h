@@ -31,16 +31,20 @@
 class NiPoint3
 {
 public:
+    // Leaves the three numbers unset.
     NiPoint3() {}
+    // Takes the three numbers.
     NiPoint3(float a_x, float a_y, float a_z) :
         x(a_x), y(a_y), z(a_z)
     {
     }
+    // Copies the three numbers one by one.
     NiPoint3(const NiPoint3& a_other) :
         x(a_other.x), y(a_other.y), z(a_other.z)
     {
     }
 
+    // Copies the three numbers one by one.
     NiPoint3& operator=(const NiPoint3& a_other)
     {
         x = a_other.x;
@@ -49,6 +53,7 @@ public:
         return *this;
     }
 
+    // The distance from the origin.
     float Length() const { return std::sqrt(x * x + y * y + z * z); }
 
     // Scales the point to unit length and returns the old length. A point too short to scale becomes zero, with length zero.
