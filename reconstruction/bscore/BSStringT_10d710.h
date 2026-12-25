@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; through MemoryManager.h, community headers and sibling symbol-file names; through BSStringT_10d660.h, sibling game-code names, the public Fallout 4 sibling, the New Vegas sibling and the Fallout 3 sibling, named by the origin check only).
+// Source exposure: mixed (the pinned image listing; through MemoryManager.h, community headers and sibling symbol-file names; through BSStringT_10d660.h, sibling game-code names, the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Set, BSStringT, DynamicMemoryManagementPol, Init, pString, sLen, sMaxLen: from BSStringT_10d660.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from MemoryManager.h, labelled there
+// apString, aiMaxLen: GUESS(low); the names follow the declaration in BSStringT_10d660.h
 // ClampLength10d710, AllocateBlock10d710, FreeBlock10d710, a_length, a_block, a_room, a_size, length, limit, size, room, count, old: GUESS(low)
 #pragma once
 
@@ -11,13 +12,13 @@
 #include "BSStringT_10d660.h"
 #include "MemoryManager.h"
 
-// A length as the string stores it.
+// A length as the string stores it: at most 0xFFFF.
 inline unsigned short ClampLength10d710(unsigned int a_length)
 {
     return a_length <= 0xFFFF ? static_cast<unsigned short>(a_length) : 0xFFFF;
 }
 
-// Makes a block on the engine's heap and notes its size, which is zero when there is no memory.
+// Makes a block on the engine's heap and notes its size, at most 0xFFFF, or zero when there is no memory.
 template <class T>
 inline void AllocateBlock10d710(T*& a_block, unsigned short& a_room, unsigned int a_size)
 {
@@ -32,8 +33,10 @@ inline void FreeBlock10d710(void* a_block) noexcept
     MemoryManager::Instance().Deallocate(a_block, false);
 }
 
-// Copies at most aiMaxLen characters of a text, or all of it when aiMaxLen is zero. The text may be a part of this string.
-// Tells whether the string holds any characters afterwards.
+// Copies at most aiMaxLen characters of a text, or all of it when aiMaxLen is zero. A null text empties the string.
+// A text that does not fit into the noted size of the block is cut. Returns whether the number of characters to copy is not zero.
+// BUG: original, when there is no memory for a larger block: the old block is not given back, sLen keeps its value,
+// and count wraps around, so that the result is true although pString is null.
 template <class T, int N, template <class, int> class Pol>
 inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
 {
@@ -49,7 +52,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
     const unsigned int count = size <= length ? size - 1 : length;
     if (pString) {
         if (apString) {
-            if (sMaxLen >= 1) {
+            if (sMaxLen >= 1) {  // false only for a block whose noted size is zero
+                // Only a text that starts before the block and reaches into it is copied with memmove_s.
                 if (pString > apString && pString <= apString + count) {
                     memmove_s(pString, sMaxLen, apString, count);
                 } else if (pString != apString) {
@@ -60,7 +64,7 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
             } else {
                 sLen = 0;
             }
-        } else if (size) {
+        } else if (size) {  // zero only when aiMaxLen is 0xFFFFFFFF and the sum above wrapped around
             pString[0] = 0;
             sLen = 0;
         } else {
