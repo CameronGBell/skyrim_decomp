@@ -33,13 +33,11 @@ inline void FreeBlock10d710(void* a_block) noexcept
     MemoryManager::Instance().Deallocate(a_block, false);
 }
 
-// Copies at most aiMaxLen characters of a text, or all of it when aiMaxLen is zero. A null text empties the string.
-// A block that is too small is replaced by a larger one. Its noted size is at most 0xFFFF, and a longer text is cut to fit.
-// Returns whether the number of characters to copy is not zero.
-// BUG: original, when there is no memory for a larger block: the old block is not given back, sLen keeps its value,
-// and count wraps around, so that the result is true although pString is null.
-// BUG: original, when aiMaxLen is 0xFFFFFFFF: size wraps around to zero and count to 0xFFFFFFFF, which is then the place of the
-// final zero of a text that is not null.
+// Copies a text into the string's own block, which is replaced when it is too small. A null text is treated as an empty one.
+// aiMaxLen limits the number of characters when it is not zero. The noted size of a block is at most 0xFFFF, and a longer text is cut to fit.
+// Returns whether count, the number of characters to copy, is not zero.
+// BUG: original does not handle a failed allocation: the old block is not given back, and count wraps around, so that the result is true.
+// BUG: original does not handle an aiMaxLen of 0xFFFFFFFF: size wraps around to zero, and count to 0xFFFFFFFF.
 template <class T, int N, template <class, int> class Pol>
 inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
 {

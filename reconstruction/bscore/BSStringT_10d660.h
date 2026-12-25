@@ -20,7 +20,7 @@ class BSStringT : public Pol<T, N>
 public:
     BSStringT(const BSStringT& aString);
     bool Set(const BSStringT& aString);
-    // aiMaxLen is a 32-bit length. guess: 0, the default, sets no limit.
+    // aiMaxLen is a 32-bit limit for the number of characters; 0, the default, stands for the length of the text.
     bool Set(const T* apString, unsigned int aiMaxLen = 0);
     const T* QString() const;
     void Init();
