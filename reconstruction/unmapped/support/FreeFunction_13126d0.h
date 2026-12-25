@@ -203,15 +203,16 @@ public:
         return Start(std::move(a_operation));
     }
 
+    // Refers to the settings inside the client.
     SettingsRef GetSettings() { return SettingsRef(&settings); }
 
     std::uint8_t   unk0018[0x698];  // 0018
     ClientSettings settings;        // 06B0
     std::uint8_t   unk06B8[0x88];   // 06B8
-    std::uint8_t  unk0740[0xAF10];  // 0740; only its address is used
-    void*         unkB650;          // B650
-    std::uint8_t  unkB658[0x308];   // B658
-    std::uint32_t state;            // B960; above 2 no request is sent
+    std::uint8_t   unk0740[0xAF10]; // 0740; only its address is used
+    void*          unkB650;         // B650
+    std::uint8_t   unkB658[0x308];  // B658
+    std::uint32_t  state;           // B960; above 2 no request is sent
 };
 static_assert(offsetof(Client13126d0, settings) == 0x6B0, "settings offset");
 static_assert(offsetof(Client13126d0, unk0740) == 0x740, "unk0740 offset");
