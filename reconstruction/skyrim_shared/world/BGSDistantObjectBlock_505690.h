@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSDistantObjectBlock, BGSDistantObjectBlock::GetMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, NiRefObject: from the included NiPointer.h, labelled there
-// DistantObjectNode, DistantObjectChild, a_index: GUESS(low)
+// DistantObjectNode, DistantObjectNode::unk10, DistantObjectNode::children, DistantObjectNode::unk120, DistantObjectNode::childCount, DistantObjectChild, BGSDistantObjectBlock::unk00, BGSDistantObjectBlock::rootNode, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,9 +33,9 @@ public:
 class DistantObjectNode : public NiRefObject
 {
 public:
-    std::uint8_t pad10[0x108];
+    std::uint8_t unk10[0x108];
     DistantObjectChild** children;
-    std::uint32_t pad120;
+    std::uint32_t unk120;
     std::uint16_t childCount;
 };
 
@@ -44,7 +44,7 @@ class BGSDistantObjectBlock
 public:
     void* GetMesh(const std::uint32_t& a_index) const;
 
-    std::uint64_t pad00;
-    NiPointer<DistantObjectNode> rootNode;
+    std::uint64_t unk00;                  // 00
+    NiPointer<DistantObjectNode> rootNode;  // 08
 };
 static_assert(offsetof(DistantObjectNode, children) == 0x118, "children offset");
