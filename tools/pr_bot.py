@@ -6338,6 +6338,9 @@ class Bot:
                     if report.get('result') != 'pass':
                         # The helper's own reason replaces the external boundary's, which says nothing about it.
                         why[rva] = host_category(report.get('reason') or 'differs')
+                        # The folder goes and the status names only the category, so the log keeps the reason.
+                        print(f'{stamp()} static helper 0x{rva:x} isolated compare failed: '
+                              f'{report.get("reason") or "no report"}', flush=True)
                         shutil.rmtree(retry, ignore_errors=True)
                         continue
                     # The isolated task owns this function's evidence for review and record building.
