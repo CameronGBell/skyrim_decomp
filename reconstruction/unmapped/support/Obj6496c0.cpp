@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSUserContent.h and bscore/BSTArray.h, community headers).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6496c0 Obj6496c0::Function6496c0
 // CI hash: 0x6496c0 ?Function6496c0@Obj6496c0@@QEAAXI@Z
 // Adapted bodies: none
