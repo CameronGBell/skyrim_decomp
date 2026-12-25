@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkThreadMemorySource, bhkThreadMemorySource::Allocate, bhkThreadMemorySource::Deallocate, lock, a_size, a_alignment, a_pointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryAllocator, IMemoryHeap, MemoryStats, a_stats, a_block: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IMemoryHeap lists the methods of its own bases too
+// IMemoryHeap::Size, ::GetMemoryStats, ::ContainsBlockImpl, ::AllocateAlignImpl, ::DeallocateAlignImpl, ::TryAllocateImpl, ::GetName, ::Allocate, ::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkThreadMemorySource::sub_140E39380, bhkThreadMemorySource::sub_140E389B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function10e31d0, a_usedSize, unk38, MemoryBlock10e4220, header, kPageAlign, kHeaderSize, kSizeMask, kDecommittedFlag, kMemDecommit: GUESS(low)
 #pragma once

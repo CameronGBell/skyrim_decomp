@@ -4,7 +4,7 @@
 // BSTextureDB::QueuedHandles, BSTextureDB::DBTraits, BSResource::EntryDB, BSQueuedResourceCollection: EXE_RTTI
 // queue: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_priority, a_parent: GUESS(low)
-// BGSQueuedGrassModelHandles::ctor: CRASHLOGGER_PDB(59818@2026.10.24); its name of 0xfd6790, not used here, because the tables that are stored belong to BSTextureDB::QueuedHandles.
+// BGSQueuedGrassModelHandles::ctor: CRASHLOGGER_PDB(59818@2026.10.24); its name of 0xfd6790, not used here, because the class is BSTextureDB::QueuedHandles.
 // QueuedHandles_fd6800.h has the same class on stand-in bases without constructors.
 #pragma once
 

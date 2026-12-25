@@ -5,7 +5,7 @@
 // bhkConstraint_1091970: STANDIN EXE_RTTI; bhkConstraint with its data members, which the merged base class lacks
 // SetEntityA, SetEntityB, constraint, unk08, kConstraintMemoryContext, a_entity, context, instance: GUESS(low)
 // PathingRequestFlee::Func5, PathingRequestFlee::Func6: CRASHLOGGER_PDB(59818@2026.10.24); its names of 0x1091970 and 0x1091a10, not used
-// here, because the functions are in slots 32 and 33 of the tables of bhkConstraint and its subclasses.
+// here, because the functions belong to bhkConstraint.
 // bhkConstraint comes from the included header, labelled there.
 #pragma once
 

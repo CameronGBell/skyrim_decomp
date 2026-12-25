@@ -5,7 +5,7 @@
 // BSDecalPlacementVectorExtraData: EXE_RTTI SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSDecalPlacementVectorExtraData::BSDecalPlacementVectorExtraData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB calls it ctor
 // NiIntegerExtraData, value, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiIntegerExtraData::NiIntegerExtraData: GUESS(low); the image inlines a value-taking base constructor
+// NiIntegerExtraData::NiIntegerExtraData: GUESS(low)
 // DecalVectorBlock, kMaxBlocks, DecalListNode, DecalNodeList, numBlocks, blocks, list, head, tail, count: GUESS(low)
 #pragma once
 
