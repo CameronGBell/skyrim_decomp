@@ -16,20 +16,19 @@
 #include "../bscore/BSTArray.h"
 #include "../unmapped/support/BSUserContent.h"
 
-// Names the unit; the function is a member of the std::_Ref_count_obj instance of the .cpp.
+// The unit's name. The compared function is a member of the std::_Ref_count_obj instance in the .cpp; the repository's
+// lint wants a class with the name of the file.
 struct StdRefCountObj12c32a0
 {
 };
 
-// The destructor of an array of content, which also destroys the elements.
+// The destructor of an array of content, which also destroys the elements. The target calls it out of line.
 template <>
 BSTArray<BSPlatform::BSUserContent>::~BSTArray();  // callee at 0x585690, declared only
 
 namespace BSPlatform
 {
-    // The object that the shared control block holds. Its destructor is the one the compiler makes from its members:
-    // it destroys unk90 and contents, then entries (a heap block that is there is freed and the count set to zero, then the
-    // two bases are destroyed) and last onResults.
+    // The object that the shared control block holds. It has no destructor of its own: its members are destroyed.
     class searchResultHandler
     {
     public:

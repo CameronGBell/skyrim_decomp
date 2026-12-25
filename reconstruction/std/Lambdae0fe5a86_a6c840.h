@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>
 // Lambdae0fe5a86, Obja6b3e0, owner, capture: from Lambdae0fe5a86_a6c660.h, labelled there
-// BSPlatform::BSContentId, Capture584b00: from BSContentId.h and Lambda22f0981d_5ae5a0.h, labelled there
+// BSPlatform::BSContentId: from BSContentId.h, labelled there
 // Obj58ef50, Function58ef50, Itema6b3e0, unk48, SetContentId, Obja6db30, Functiona6db30, Functiona6d480, Functiona6b3e0, unk00, unk08, unk10, unk44: GUESS(low)
 // a_first, a_second, a_contentId, a_result, entry, HandleAnswer, a_lambda, kSuccessa6c840: GUESS(low)
 #pragma once
@@ -14,7 +14,7 @@
 
 #include "Lambdae0fe5a86_a6c660.h"
 
-// The member of an entry that takes a content id.
+// The member of an entry that takes a content id. Its members are not known.
 struct Obj58ef50
 {
     void Function58ef50(const BSPlatform::BSContentId& a_contentId);  // callee at 0x58ef50, declared only
@@ -34,14 +34,14 @@ static_assert(offsetof(Itema6b3e0, unk48) == 0x48, "Itema6b3e0::unk48 offset");
 // The object that the owner tells about each answer.
 struct Obja6db30
 {
-    void Functiona6db30(Capture584b00 a_first, BSPlatform::BSContentId a_second);  // callee at 0xa6db30, declared only
+    void Functiona6db30(BSPlatform::BSContentId a_first, BSPlatform::BSContentId a_second);  // callee at 0xa6db30, declared only
     void Functiona6d480();                                                         // callee at 0xa6d480, declared only
 };
 
 // The object that asked for the content.
 struct Obja6b3e0
 {
-    Itema6b3e0* Functiona6b3e0(Capture584b00 a_contentId);  // callee at 0xa6b3e0, declared only
+    Itema6b3e0* Functiona6b3e0(BSPlatform::BSContentId a_contentId);  // callee at 0xa6b3e0, declared only
 
     std::uint8_t unk00[0x08];  // 00
     Obja6db30*   unk08;        // 08
@@ -74,7 +74,7 @@ inline void HandleAnswer(const Lambdae0fe5a86& a_lambda, const BSPlatform::BNetR
     }
 }
 
-// Hands the lambda, the result and a copy of the id to the helper above.
+// The boundary around the function that does the work.
 // noexcept: the target's exception data has a terminate state over the calls.
 inline void Lambdae0fe5a86::operator()(const BSPlatform::BNetResult& a_result, std::uint64_t, const BSPlatform::BSContentId& a_contentId) const noexcept
 {

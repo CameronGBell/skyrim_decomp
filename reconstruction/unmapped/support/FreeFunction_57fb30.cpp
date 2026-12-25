@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x57fb30 RefreshContent57fb30
-// CI hash: 0x57fb30 ?RefreshContent57fb30@@YAXUCapture584b00@@@Z
+// CI hash: 0x57fb30 ?RefreshContent57fb30@@YAXVBSContentId@BSPlatform@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_57fb30.h"
 

@@ -1,27 +1,25 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj6496c0, Function6496c0, callback, totalCount, a_result, pending, kNoRequest: GUESS(low); owner unknown
+// Obj6496c0, Function6496c0, callback, a_result, pending, kNoRequest: GUESS(low); owner unknown
 // unk00, unk48, unkC8, unkD0: GUESS(low); only unkC8's width and reset value are read here
 // Obj64a830, Function64a830, a_content, contents, expectedCount: GUESS(low)
+// BSTArray, BSPlatform::BSUserContent: from bscore/BSTArray.h and BSUserContent.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <functional>
 
-namespace BSPlatform
-{
-    class BSUserContent;
-}
+#include "../../bscore/BSTArray.h"
+#include "BSUserContent.h"
 
-// The member at D8 that takes one piece of user content by value.
-struct Obj64a830
+// The array of the contents received so far, with the function that takes one more by value.
+struct Obj64a830 : public BSTArray<BSPlatform::BSUserContent>
 {
     void Function64a830(BSPlatform::BSUserContent a_content);  // callee at 0x64a830, declared only
-
-    std::uint8_t unk00[0x10];  // 00
 };
+static_assert(sizeof(Obj64a830) == 0x18, "Obj64a830 size");
 
 // The owner of a one-shot completion callback that takes a result code and a count.
 class Obj6496c0
@@ -39,7 +37,6 @@ public:
     std::uint8_t  unkD0[0x4];                                  // D0
     std::uint32_t expectedCount;                               // D4
     Obj64a830     contents;                                    // D8
-    std::uint32_t totalCount;                                  // E8
 };
 static_assert(offsetof(Obj6496c0, unkC8) == 0xC8, "unkC8 offset");
-static_assert(offsetof(Obj6496c0, totalCount) == 0xE8, "totalCount offset");
+static_assert(offsetof(Obj6496c0, contents) == 0xD8, "contents offset");

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>
 // Lambda036154ee, Obj6496c0, BSPlatform::BSUserContent: from Lambda036154ee.h, unmapped/support/Obj6496c0.h and unmapped/support/BSUserContent.h, labelled there
-// AddContent, a_lambda, a_result, a_content, received, kSuccess64aef0: GUESS(low)
+// ReceiveContent, a_lambda, a_result, a_content, received, kSuccess64aef0: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -17,24 +17,24 @@
 // The result value of a request that succeeded.
 constexpr int kSuccess64aef0 = 0;
 
-// Hands a copy of the content to the owner's list.
-inline void AddContent(const Lambda036154ee& a_lambda, BSPlatform::BSUserContent const& a_content)
+// On success it adds the content to the owner's list; otherwise it lowers the number of expected contents by one.
+// When the number received then equals the expected count, it calls the owner's completion function with zero.
+inline void ReceiveContent(const Lambda036154ee& a_lambda, BSPlatform::BNetResult a_result, BSPlatform::BSUserContent const& a_content)
 {
-    a_lambda.owner->contents.Function64a830(a_content);
+    if (static_cast<int>(a_result) == kSuccess64aef0) {
+        a_lambda.owner->contents.Function64a830(a_content);
+    } else {
+        --a_lambda.owner->expectedCount;
+    }
+    const std::uint32_t received = a_lambda.owner->contents.size;
+    if (received == a_lambda.owner->expectedCount) {
+        a_lambda.owner->Function6496c0(0);
+    }
 }
 
-// On success it adds the content to the owner's list; otherwise it lowers the number of expected contents by one.
-// When the total count then equals the expected count, it calls the owner's completion function with zero.
+// The boundary around the function that does the work.
 // noexcept: the target's exception data has a terminate state over the calls.
 inline void Lambda036154ee::operator()(BSPlatform::BNetResult a_result, std::uint64_t, BSPlatform::BSUserContent const& a_content) const noexcept
 {
-    if (static_cast<int>(a_result) == kSuccess64aef0) {
-        AddContent(*this, a_content);
-    } else {
-        --owner->expectedCount;
-    }
-    const std::uint32_t received = owner->totalCount;
-    if (received == owner->expectedCount) {
-        owner->Function6496c0(0);
-    }
+    ReceiveContent(*this, a_result, a_content);
 }

@@ -11,7 +11,6 @@
 // Wrappera6c660: GUESS(low); a short name for the instantiation
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 // Builds the standard library without exception handling. The image does not free the new wrapper when copying the

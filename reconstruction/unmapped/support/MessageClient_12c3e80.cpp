@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x12c3e80 MessageClient_12c3e80::SendAndWait<Request_12c3e80>
-// CI hash: 0x12c3e80 ??$SendAndWait@URequest_12c3e80@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@UCapture584b00@@@Z
+// CI hash: 0x12c3e80 ??$SendAndWait@URequest_12c3e80@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@VBSContentId@2@@Z
 // 0x12c4110 MessageClient_12c3e80::SendAndWait<Request_12c4110>
-// CI hash: 0x12c4110 ??$SendAndWait@URequest_12c4110@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@UCapture584b00@@@Z
+// CI hash: 0x12c4110 ??$SendAndWait@URequest_12c4110@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@VBSContentId@2@@Z
 // 0x12c43a0 MessageClient_12c3e80::SendAndWait<Request_12c43a0>
-// CI hash: 0x12c43a0 ??$SendAndWait@URequest_12c43a0@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@UCapture584b00@@@Z
+// CI hash: 0x12c43a0 ??$SendAndWait@URequest_12c43a0@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@VBSContentId@2@@Z
 // 0x12c4630 MessageClient_12c3e80::SendAndWait<Request_12c4630>
-// CI hash: 0x12c4630 ??$SendAndWait@URequest_12c4630@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@UCapture584b00@@@Z
+// CI hash: 0x12c4630 ??$SendAndWait@URequest_12c4630@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@VBSContentId@2@@Z
 // 0x12c5a00 MessageClient_12c3e80::SendAndWait<Request_12c5a00>
-// CI hash: 0x12c5a00 ??$SendAndWait@URequest_12c5a00@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@UCapture584b00@@@Z
+// CI hash: 0x12c5a00 ??$SendAndWait@URequest_12c5a00@@@MessageClient_12c3e80@@QEAA?AW4BNetResult@BSPlatform@@VBSContentId@2@@Z
 // Adapted bodies: none.
 #include "MessageClient_12c3e80.h"
 

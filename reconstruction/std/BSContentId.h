@@ -14,7 +14,8 @@
 
 namespace BSPlatform
 {
-    // The identifier of a piece of content: two numbers and two strings. The merged Capture584b00 is another view of it.
+    // The identifier of a piece of content: two numbers and two strings. The merged Owner125ad10 has
+    // the same destructor, but declares only 8 of the 16 bytes of the second string.
     class BSContentId
     {
     public:

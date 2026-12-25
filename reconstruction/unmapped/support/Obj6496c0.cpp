@@ -13,7 +13,7 @@ void Obj6496c0::Function6496c0(std::uint32_t a_result)
         unkC8 = kNoRequest;
         const auto pending = callback;
         callback = nullptr;
-        pending(a_result, totalCount);
+        pending(a_result, contents.size);
     }
     unkC8 = kNoRequest;
 }

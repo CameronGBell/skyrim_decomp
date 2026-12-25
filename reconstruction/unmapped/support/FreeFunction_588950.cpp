@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x588950 CopySecondText588950
-// CI hash: 0x588950 ?CopySecondText588950@@YAXUCapture584b00@@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z
+// CI hash: 0x588950 ?CopySecondText588950@@YAXVBSContentId@BSPlatform@@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_588950.h"
 
