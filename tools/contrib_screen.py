@@ -56,7 +56,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     A file the change does not touch (`changed=False`) has no size or line-style finding.
     """
     from decompiler_privacy import private_decompiler_path, private_decompiler_text
-    from lint_reconstruction import STRAY_CONTROL, mask_allocator_members, reserved_define
+    from lint_reconstruction import PASTE_MACRO, STRAY_CONTROL, mask_allocator_members, reserved_define
     problems = set()
     if private_decompiler_path(name):
         problems.add('private-decompiler-output')
@@ -85,14 +85,14 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     hops = {target for kind, target in includes if kind == '"' and '..' in target.split('/')
             and relative_include(name, target)}
     for text_variant in (text, spliced, normalized):
-        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma)\b', text_variant):
+        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma|__identifier)\b', text_variant):
             problems.add('assembly-or-pragma-operator')
         if (reserved_define(text_variant) is not None
                 or re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', mask_allocator_members(text_variant))):
             problems.add('unsafe-declspec')
         if re.search(r'#[ \t]*(?:import|include_next|line)\b', text_variant):
             problems.add('unsafe-directive')
-        if '##' in text_variant:
+        if '##' in text_variant or PASTE_MACRO.search(text_variant):
             problems.add('token-pasting')
         for match in re.finditer(r'#[ \t]*pragma\b([^\n]*)', text_variant):
             if not PRAGMAS.fullmatch(match.group(1).strip()):
@@ -129,7 +129,10 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
         elif re.match(r'\s*#\s*endif\b', line):
             level -= 1
     # Remove literals and comments only for resource accounting; dangerous spelling above sees all.
-    code = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*', '', spliced, flags=re.S)
+    code = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*', ' ', spliced, flags=re.S)
+    # `<<`, `<<=`, `<=` and `<=>` are single tokens that never open a template, unlike the two halves of `>>`.
+    # A space stands in for what was removed, above and here, so that it cannot join two `<` into a shift.
+    code = re.sub(r'<<=?|<=>?', ' ', code)
     for left, right in (('(', ')'), ('{', '}'), ('[', ']'), ('<', '>')):
         depth = 0
         for ch in code:
@@ -204,7 +207,7 @@ def screen_tree(root, compiled, *, headers=STANDARD_HEADERS, changed=None):
     """Screen the whole compiler input closure, not just files changed by the PR.
 
     `changed` names the files the change touches; without it every file counts as changed."""
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     closure = include_closure(root, compiled)
     problems = []
     for name in closure:

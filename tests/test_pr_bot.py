@@ -15,6 +15,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import check  # noqa: E402
 import pr_bot  # noqa: E402
 import self_review  # noqa: E402
 
@@ -87,7 +88,7 @@ class PollableTests(unittest.TestCase):
         class Bot:
             maintainers = MAINTAINERS
 
-            def changed_files(self, number):
+            def changed_files(self, number, head=None):
                 calls.append(number)
                 return [{'filename': 'reconstruction/a/B.cpp'}] if number == 1 else [{'filename': 'tools/x.py'}]
         mixed = dict(self.pr(owner), number=2, headRefOid='b' * 40)
@@ -351,6 +352,31 @@ class DropLandedTests(unittest.TestCase):
             bot.overlay(head, files)
             self.assertFalse((bot.tree / 'reconstruction/gone.cpp').exists())
 
+    def test_the_files_of_a_head_are_read_by_one_git_process_and_a_dropped_head_is_fetched_again(self):
+        bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))
+        held, calls = {}, []
+
+        def run(argv, **kw):
+            calls.append(argv[1])
+            if argv[1] == 'fetch':
+                held.update({'h:a': b'1\n', 'h:b': b'x missing\n'})
+            if argv[:3] == ['git', 'cat-file', '--batch']:
+                out = b''.join(b'%s missing\n' % spec if (blob := held.get(spec.decode())) is None else
+                               b'0123 blob %d\n%s\n' % (len(blob), blob) for spec in kw['input'].split())
+                return subprocess.CompletedProcess(argv, 0, out, b'')
+            if argv[1] == 'show':
+                return subprocess.CompletedProcess(argv, 0, b'odd', b'')
+            return subprocess.CompletedProcess(argv, 0 if held else 1, b'', b'')
+        bot.run = run
+        self.assertEqual(bot.head_blobs('h', ['a', 'b', 'gone']), {'a': b'1\n', 'b': b'x missing\n', 'gone': None})
+        self.assertEqual(calls, ['cat-file', 'cat-file', 'fetch', 'cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a', 'b', 'a']), {'a': b'1\n', 'b': b'x missing\n'})
+        self.assertEqual(calls, ['cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a\nb']), {'a\nb': b'odd'})  # a name the batch cannot carry
+        self.assertEqual(calls, ['show'])
+
 
 class RemovedAcceptedTests(unittest.TestCase):
     def test_only_accepted_functions_a_changed_unit_no_longer_names_are_removed(self):
@@ -423,7 +449,7 @@ class FakeBot(pr_bot.Bot):
     def gh_json(self, *a):
         return {'id': 99, 'headRefOid': HEAD, 'state': 'OPEN'}
 
-    def changed_files(self, number):
+    def changed_files(self, number, head=None):
         self.calls.append(['changed_files'])
         return self.files
 
@@ -462,8 +488,8 @@ class FakeBot(pr_bot.Bot):
     def companion_symbol_changes(self, records_dir, companions):
         return [], {}
 
-    def unchanged_accepted(self, base, files, units):
-        return set(self.unchanged)
+    def unchanged_accepted(self, base, files, units, credit_beyond=None):
+        return set(self.unchanged) - set(credit_beyond or ())
 
     def removed_accepted(self, units, files, named):
         return list(self.removed)
@@ -548,6 +574,15 @@ class OriginFindingTests(unittest.TestCase):
         for header in ('// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/Game/Other.cpp',
                        '// Sibling source: momusdigital/fnv_decomp@deadbeef src/Game/Thing.cpp'):
             self.assertEqual(pr_bot.origin_findings([origin_hit()], {UNIT: header})[0], [(UNIT, 'invalid-label')])
+
+    def test_a_library_copy_outside_cc0_is_a_note_without_the_line_the_lint_refuses(self):
+        named, line = '// Resemblance: as check_origin accepts it', '// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3'
+        hit = origin_hit('momusdigital/f4_decomp', 'src/vs2010/a.c')
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: named}), ([], [UNIT]))
+        self.assertEqual(pr_bot.origin_findings([dict(hit, declared=False)], {UNIT: named})[0], [(UNIT, 'unlabelled')])
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: line})[0], [(UNIT, 'invalid-label')])
+        other = origin_hit('momusdigital/f4_decomp', 'src/f4global/a.cpp')  # any other folder still needs its line
+        self.assertEqual(pr_bot.origin_findings([other], {UNIT: named})[0], [(UNIT, 'invalid-label')])
 
     def test_a_declared_mit_community_body_is_a_note(self):
         hit = dict(origin_hit('CharmedBaryon/CommonLibSSE-NG', 'src/Thing.cpp'), licence='MIT')
@@ -739,9 +774,14 @@ class ProcessTests(unittest.TestCase):
         bot = pr_bot.Bot(self.work, work=self.work / 'w')
         report = bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json'
         report.parent.mkdir(parents=True)
-        report.write_text('{}')
+        report.write_text('{"result": "pass"}')
         self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
         self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        for text in ('{"result": "fail"}', '{}', '[]', '{cut'):
+            with self.subTest(text=text):
+                report.write_text(text)
+                self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
+                self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)
@@ -1796,14 +1836,14 @@ class Host1Tests(unittest.TestCase):
     def test_warm_probes_only_a_head_with_no_run_and_in_scope(self):
         probed = []
         self.bot.probe_hash_run = lambda number, head: probed.append(number)
-        self.bot.changed_files = lambda number: [{'filename': 'reconstruction/a/B.cpp'}]
+        self.bot.changed_files = lambda number, head=None: [{'filename': 'reconstruction/a/B.cpp'}]
         pr = {'number': 7, 'headRefOid': HEAD}
         self.bot.warm(pr)
         self.assertEqual(probed, [])  # the head already has a hash run
         self.job['name'] = 'other'
         self.bot.warm(pr)
         self.assertEqual(probed, [7])
-        self.bot.changed_files = lambda number: [{'filename': 'tools/x.py'}]
+        self.bot.changed_files = lambda number, head=None: [{'filename': 'tools/x.py'}]
         self.bot.warm(pr)
         self.assertEqual(probed, [7])
 
@@ -1890,6 +1930,32 @@ class Host1Tests(unittest.TestCase):
         with self.assertRaisesRegex(pr_bot.Stop, 'did not download'):
             self.host1()
         self.assertEqual(probed, [])
+
+    def test_a_hash_job_without_the_units_compiler_is_a_host_failure_that_names_it_not_a_failed_unit(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job['conclusion'] = 'failure'
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        self.bot.probe_hash_run = lambda *a, **k: False  # no fresh run to be had
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.host1()
+        self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')
+
+    def test_a_hash_job_without_the_compiler_is_run_again_once_per_bot_revision(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job.update(conclusion='failure', started_at='2000-01-01T00:00:00Z')
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        probed = []
+        self.bot.probe_hash_run = lambda number, head, force=False: probed.append(number) or True
+        kept = {}
+        state = mock.Mock(get=kept.get, set=kept.__setitem__)
+        with self.assertRaises(pr_bot.Waiting):
+            self.bot.host1(7, HEAD, [0x10], state)
+        kept.pop('rows_at')  # as if the fresh run had started and lacked the compiler too
+        with self.assertRaises(pr_bot.HostFailure):
+            self.bot.host1(7, HEAD, [0x10], state)
+        self.assertEqual(probed, [7])
 
     def test_check_runs_are_read_from_every_page(self):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
@@ -2124,6 +2190,27 @@ class NewFunctionRecordTests(unittest.TestCase):
         out, failed = self.build({0x10})
         self.assertEqual(failed, {0x10})
 
+    def test_the_status_names_the_record_steps_reason_without_numbers_or_paths(self):
+        said = b'Traceback\nValueError: CI confirmation: function is in neither the inventory nor the published target list\n'
+        why = 'function is in neither the inventory nor the published target list'
+        self.assertEqual(pr_bot.refusal_reason(said), why)
+        for unsafe in (b'OSError: C:\\Users\\x\\file', b'ValueError: 48 8b c4', b'KeyError: /home/x', b''):
+            self.assertEqual(pr_bot.refusal_reason(unsafe), '')
+        decision = pr_bot.int_keyed_decision({'record_why': {'16': why}})
+        self.assertEqual(pr_bot.reason_text(decision, 0x10, 'record'), f'{pr_bot.REASONS["record"]} ({why})')
+        self.assertEqual(pr_bot.reason_text({}, 0x10, 'record'), pr_bot.REASONS['record'])
+
+    def test_a_validator_refusal_is_named_without_its_entry_and_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp) / 'reports' / '0x10.json'
+            record.parent.mkdir()
+            record.write_text(json.dumps({'match_record_schema': 3, 'function_id': 'f-0x10'}), encoding='utf-8')
+            with self.assertRaises(ValueError) as caught:
+                check.validate_match({'id': 'f-0x10', 'report': 'reports/0x10.json'}, {}, Path(tmp))
+        said = f'Traceback\nValueError: {caught.exception}\n'
+        self.assertIn(' [entry f-0x10, record reports/0x10.json, ', said)
+        self.assertEqual(pr_bot.refusal_reason(said.encode()), 'unknown source digest method')
+
     def test_only_the_functions_being_recorded_are_bound_so_a_debt_function_cannot_refuse_them(self):
         out, failed = self.build({0x10})
         self.assertEqual((failed, self.bound_rvas), (set(), ['0x10']))
@@ -2341,7 +2428,7 @@ class ReviewContextTests(unittest.TestCase):
         prompt = self.prompts[0]
         self.assertIn('.local/tasks/prbot-7-aaaaaaaa-0/attempts/001/0x10/report.json: result pass: agree', prompt)
         self.assertNotIn('DIFFER', prompt)
-        self.assertIn('second-host run 555 (CI hash job, which compares the published target hashes) on head ' + HEAD[:12] + ': pass; its source digest agrees, its recipe hash agrees', prompt)
+        self.assertIn('second-host run 555 on head ' + HEAD[:12] + ': pass; its source digest agrees, its recipe hash agrees', prompt)
 
     def test_the_sheet_names_the_digest_method_so_the_reviewer_does_not_hash_with_v1(self):
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), {'reconstruction/a/B.cpp': [0x10]}, self.evidence())
@@ -2449,10 +2536,32 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('a' * 64 + ' cl.exe', prompt)
         self.assertIn('0x10: inventory size 8, status mapped', prompt)
         self.assertIn('.local/packs/b/0x10/', prompt)
-        self.assertIn('.local/analysis/fnv_index.jsonl', prompt)
         self.assertIn('check provenance: missing origin', prompt)
         self.assertIn('reconstruction/a/B.cpp, reconstruction/a/B.h', prompt)
         self.assertLess(prompt.index('Binding sheet'), prompt.index('UNTRUSTED DIFF DATA'))
+
+    READ_INDEX = 'For the provenance comparison read .local/analysis/fnv_index.jsonl'
+    NO_INDEX = 'the note "FNV index not available on this host" on the first function only'
+
+    def context(self):
+        return self.bot.review_context({'reconstruction/a/B.cpp': [0x10]}, {0x10}, self.evidence())
+
+    def test_the_reviewer_is_sent_to_the_fnv_index_only_where_it_exists(self):
+        text = self.context()
+        self.assertNotIn(self.READ_INDEX, text)
+        self.assertIn(self.NO_INDEX, text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
+        index = self.tree / pr_bot.FNV_INDEX
+        index.parent.mkdir(parents=True)
+        index.write_text('{}\n')
+        for backend in ('codex', 'session'):
+            self.bot.config['review_backend'] = backend
+            text = self.context()
+            self.assertIn(self.READ_INDEX, text)
+            self.assertNotIn(self.NO_INDEX, text)
+            self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)
@@ -2811,7 +2920,7 @@ class StickyCommentTests(unittest.TestCase):
         bot = FakeBot(self.work)
         self.assertEqual(bot.config['max_functions'], 2000)
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
-                         (3000, 5400, 1800))
+                         (600, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
 
     def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
@@ -2939,12 +3048,89 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual(bot.header_sizes({'reconstruction/a/B.cpp': [0x10, 0x20]}), {0x10: 40, 0x20: 8})
 
 
+class SplitVerdictTests(unittest.TestCase):
+    ROWS = {0x10: ('approve', 'none'), 0x20: ('approve', 'none'), 0x30: ('reject', 'plausibility'),
+            0x40: ('reject', 'provenance'), 0x50: ('reject', 'plausibility')}
+
+    @staticmethod
+    def answer(rows, leak='no', **more):
+        return json.dumps(dict(leak=leak, functions={
+            f'0x{r:x}': dict(verdict=v, ground=g, why='because') for r, (v, g) in rows.items()}, **more))
+
+    def verdicts(self, text):
+        return {r for r, v in pr_bot.parse_review(text, list(self.ROWS))[1].items() if v == 'approve'}
+
+    def setUp(self):
+        self.text = self.answer(self.ROWS)
+        self.split = pr_bot.split_verdicts(pr_bot.review_rows(self.text), [list(self.ROWS)], 40)
+
+    def test_only_addresses_in_comments_and_name_endings_are_masked(self):
+        a = '// RVA 0x1f95e0, 40 bytes, A::f\nint Get_1f95e0() { return x_[0x10000]; }\n'
+        self.assertEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace('1f95e0', '1f6230')))
+        for other in ('40 bytes', '0x10000', 'A::f'):
+            self.assertNotEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace(other, '0x20000')))
+        for one, two in (('Get_added()', 'Get_faded()'), ('Log("//", 0x12345);', 'Log("//", 0x54321);')):
+            self.assertNotEqual(pr_bot.twin_text(one), pr_bot.twin_text(two))
+
+    def test_a_group_is_split_only_by_a_refusal_the_text_decides(self):
+        self.assertEqual(self.split, [([0x10, 0x20], [0x30, 0x50])])
+        rows = pr_bot.review_rows(self.text)
+        self.assertEqual(pr_bot.split_verdicts(rows, [[0x10, 0x20], [0x30, 0x50], [0x10, 0x40]], 40), [])
+        self.assertEqual(len(pr_bot.split_verdicts(rows, [[0x10, 0x30], [0x20, 0x50]], 3)), 1)
+        self.assertEqual(pr_bot.split_verdicts(rows, [list(self.ROWS)], 2), [([0x10, 0x20], [0x30])])
+
+    def test_a_refusal_is_lifted_only_by_that_functions_own_second_answer(self):
+        yes = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, yes)), {0x10, 0x20, 0x30})
+        mixed = self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'hygiene'), 0x50: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, mixed)), {0x10, 0x20, 0x50})
+
+    def test_the_second_look_shows_the_reason_of_every_refusal(self):
+        rows = pr_bot.review_rows(self.text)
+        rows[0x50]['why'] = 'names the wrong function'
+        note = pr_bot.split_note(rows, self.split)
+        self.assertIn('0x30 was refused: "because"', note)
+        self.assertIn('0x50 was refused: "names the wrong function"', note)
+
+    def test_only_units_with_one_function_are_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = pr_bot.Bot(root=ROOT, work=Path(tmp))
+            units = {f'reconstruction/U{n}.cpp': rvas for n, rvas in enumerate(([0x10], [0x20], [0x30, 0x40]))}
+            for name in units:
+                (bot.tree / name).parent.mkdir(parents=True, exist_ok=True)
+                (bot.tree / name).write_text('int f();\n')
+            self.assertEqual(bot.same_text(units, [0x10, 0x20, 0x30, 0x40]), [[0x10, 0x20]])
+
+    def test_a_new_refusal_of_the_approved_one_holds_for_the_others_like_it(self):
+        no = self.answer({0x10: ('reject', 'plausibility'), 0x30: ('reject', 'plausibility')})
+        settled = pr_bot.settle_split(self.text, self.split, no)
+        self.assertEqual(self.verdicts(settled), set())
+        self.assertIn('decided on 0x10', pr_bot.review_rows(settled)[0x20]['why'])
+
+    def test_an_answer_that_settles_nothing_changes_no_verdict(self):
+        for answer in ('no json', self.answer({0x10: ('approve', 'none')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('reject', 'provenance'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='maybe')):
+            settled = pr_bot.settle_split(self.text, self.split, answer)
+            self.assertEqual(self.verdicts(settled), {0x10, 0x20}, answer)
+            self.assertEqual(pr_bot.parse_review(settled, [])[0], 'no')
+
+    def test_a_leak_found_by_the_second_look_blocks_the_pr(self):
+        found = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, found), [])[0], 'yes')
+        odd = self.answer({0x10: ('approve', 'none')}, leak='Yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, odd), [])[0], 'unreadable')
+
+
 class NewFunctionsTest(unittest.TestCase):
     def test_functions_already_on_base_do_not_count(self):
         bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))
         shown = {'base:reconstruction/a/B.h': b'// RVA 0x10, 4 bytes: B::f\n', 'base:reconstruction/a/B.cpp': b''}
 
         def run(argv, **kw):
+            if argv[1] == 'cat-file':
+                return subprocess.CompletedProcess(argv, 128, b'', b'')
             out = shown.get(argv[-1])
             return subprocess.CompletedProcess(argv, 0 if out is not None else 128, out or b'')
         bot.run = run

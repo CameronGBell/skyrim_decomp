@@ -86,19 +86,18 @@ class Strikes(unittest.TestCase):
         text = '| R1 | match | a |\n| R38 | match | b |\nR40 in prose is not a row\n| R39 | match | c |\n'
         self.assertEqual(verdicts.rules_in_force(text), ['R1', 'R38', 'R39'])
         self.assertEqual(verdicts.rules_in_force(None), [])
-        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'R3 is not one']),
-                         ['R38', 'R40'])
+        self.assertEqual(verdicts.rules_in(['x.cpp:1: R38 pragma: y', 'x.cpp:2: R40 comment: z', 'x.cpp:3: R41 loop: w', 'R3 is not one']),
+                         ['R38', 'R40', 'R41'])
 
 
 class Comment(unittest.TestCase):
-    def test_the_sticky_comment_ends_with_a_row_for_each_function_that_was_not_accepted(self):
+    def test_the_sticky_comment_ends_with_a_row_for_each_verdict_and_names_its_functions(self):
         d = decision({0x10: 'matched', 0x20: 'fail:host1', 0x30: 'fail:host2', 0x40: 'fail:missing', 0x50: 'debt'},
                      host_why={0x20: {'host1': 'bytes differ'}, 0x30: {'host2': 'compile'}})
         body = pr_bot.comment_body(HEAD, d)
         self.assertIn('Merged and recorded: 0x10.', body)
-        rows = [line for line in body.splitlines() if line.startswith('| 0x')]
-        self.assertEqual([r.split('|')[1].strip() for r in rows], ['0x20', '0x30', '0x40'])
-        self.assertEqual([r.split('|')[2].strip() for r in rows], ['`mismatch`', '`compile_error`', '`needs_review`'])
+        rows = [[c.strip() for c in line.split('|')[1:3]] for line in body.splitlines() if line.startswith('| `')]
+        self.assertEqual(rows, [['`mismatch`', '0x20'], ['`compile_error`', '0x30'], ['`needs_review`', '0x40']])
         self.assertNotIn('0x50', body)
         self.assertNotIn('0x10 |', body)
 
@@ -109,18 +108,44 @@ class Comment(unittest.TestCase):
         self.assertIn('- 0x20: did not byte-match on the CI hash check (bytes differ)', body)
 
     def test_a_pr_that_merged_everything_gets_no_table(self):
-        self.assertNotIn('| Function |', pr_bot.comment_body(HEAD, decision({0x10: 'matched'})))
+        self.assertNotIn('| Verdict |', pr_bot.comment_body(HEAD, decision({0x10: 'matched'})))
 
-    def test_a_long_list_is_cut_and_counted_by_kind(self):
-        d = decision({r: 'fail:missing' for r in range(1, 31)})
-        table = verdicts.table_lines(d)
-        self.assertEqual(sum(line.startswith('| 0x') for line in table), verdicts.SHOWN)
-        self.assertIn('and 10 more', table[-1])
-        self.assertIn('`needs_review` 10', table[-1])
+    def test_what_many_functions_share_is_said_once(self):
+        rvas = list(range(0x1000, 0x1000 + 93))
+        shared = 'a/H.h: X::X is close to a body in a sibling'
+        d = decision({r: 'fail:precheck' for r in rvas},
+                     pre={r: [shared, f'0x{r:x}: merge current main'] for r in rvas})
+        body = pr_bot.comment_body(HEAD, d)
+        names = ', '.join(f'0x{r:x}' for r in rvas)
+        self.assertIn(f'- {pr_bot.REASONS["precheck"]} (93 functions): {names}\n', body)
+        self.assertIn(f'- {shared}\n- merge current main (93 functions): {names}\n', body)
+        self.assertEqual([line.split('|')[1:3] for line in body.splitlines() if line.startswith('| `')], [[' `unfit` ', ' all 93 ']])
+        self.assertEqual(body.count(verdicts.KINDS['unfit'][2]), 1)
+        self.assertLess(len(body), 4000)
+
+    def test_a_record_hold_names_every_function_in_its_table(self):
+        d = decision({0x10: 'fail:record', 0x20: 'fail:record', 0x30: 'matched', 0x40: 'fail:missing'},
+                     blocked='record', record_refused=[0x20])
+        self.assertIn('| `needs_review` | 0x10, 0x20, 0x40 |', pr_bot.comment_body(HEAD, d))
+
+    def test_a_finding_with_and_without_an_address_is_two_findings(self):
+        found = pr_bot.precheck_finding_lines(decision({0x10: 'fail:precheck'}, pre={0x10: ['x', '0x10: x']}))
+        self.assertEqual(found[1:], ['- x', '- 0x10: x'])
+
+    def test_functions_with_different_notes_or_strikes_stay_apart(self):
+        d = decision({0x10: 'fail:review', 0x20: 'fail:review', 0x30: 'fail:review'},
+                     notes={0x10: ['Name it.'], 0x20: ['Name it.'], 0x30: ['Other.']})
+        body = pr_bot.comment_body(HEAD, d)
+        self.assertIn('- the review did not approve it (2 functions): 0x10, 0x20\n  - Name it.\n'
+                      '- 0x30: the review did not approve it\n  - Other.', body)
+        d = decision({0x10: 'fail:precheck', 0x20: 'fail:precheck'}, base_rules=['R39'],
+                     pre={0x10: ['f.cpp:3: R39 type: undefined'], 0x20: ['f.cpp:4: R40 comment: x']})
+        rows = [line.split('|')[2].strip() for line in verdicts.table_lines(d) if line.startswith('| `')]
+        self.assertEqual(rows, ['0x10', '0x20'])
 
     def test_a_pr_wide_hold_for_a_leak_gets_no_table(self):
         d = dict(blocked='leak', leak_source='leakgrep', merge=False, verdicts={0x10: 'blocked'})
-        self.assertNotIn('| Function |', pr_bot.comment_body(HEAD, d, ['R1']))
+        self.assertNotIn('| Verdict |', pr_bot.comment_body(HEAD, d, ['R1']))
 
     def test_the_lint_hold_says_whether_a_rule_refusal_is_a_strike(self):
         found = ['reconstruction/a/B.cpp:3: R38 pragma: `#pragma optimize` steers code generation; remove it']
@@ -144,6 +169,20 @@ class BotMethods(unittest.TestCase):
             bot = types.SimpleNamespace(tree=tree)
             found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.cpp', status='added')])
         self.assertTrue(any('R38' in line and 'W.cpp' in line for line in found), found)
+
+    def test_the_hold_refuses_a_wrong_vtable_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            (tree / 'builds').mkdir()
+            (tree / 'builds/target.json').write_text(json.dumps(dict(build_id='sse-steam-1-7-104')))
+            types_dir = tree / 'reconstruction/generated/crashlogger_pdb/types'
+            types_dir.mkdir(parents=True)
+            (types_dir / 'Foo_vtbl.h').write_text('struct Foo_vtbl {\n  void (*A)(void);\n  void (*B)(void);\n};\n')
+            (tree / 'reconstruction/area').mkdir(parents=True)
+            (tree / 'reconstruction/area/W.h').write_text('#pragma once\nclass Foo\n{\n virtual void B();\n};\n')
+            bot = types.SimpleNamespace(tree=tree)
+            found = pr_bot.Bot.lint_problems(bot, [dict(filename='reconstruction/area/W.h', status='added')])
+        self.assertTrue(any('vtable-slot' in line for line in found), found)
 
     def test_the_hold_leaves_out_a_comment_the_base_already_has(self):
         with tempfile.TemporaryDirectory() as tmp:

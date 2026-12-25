@@ -59,6 +59,8 @@ import urllib.parse
 import urllib.request
 
 import profiles
+import gh_reads
+import rest_fallback
 import rva_headers
 import agent_advice
 import agent_identity
@@ -834,7 +836,9 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
-    from source_digest import include_closure, recipe_flag_problem
+    from object_shape import object_problem
+    from check_source_digest import fresh_closure as include_closure
+    from source_digest import recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
     # The compiler reports opened files from the real working directory, so compare against that.
@@ -860,7 +864,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     if status == 'override':
         cmd, roots, flavour = list(tool['command']), [], 'override'
     elif status != 'ok':
-        raise Stop(MISSING, f'compiler toolchain is {status}', f'{ctx.cli} setup')
+        lacking = status in ('missing', 'mismatch') and second_toolchain_missing(ctx, root, recipe_rel)
+        raise lacking or Stop(MISSING, f'compiler toolchain is {status}', f'{ctx.cli} setup')
     elif tool['flavour'] == 'wine':
         msvc = Path(tool['root'])
         wine_env.harden_wrapper(msvc)
@@ -898,6 +903,13 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
+    problem = object_problem(obj.read_bytes())
+    if problem:
+        obj.unlink()
+        raise Stop(COMPILE, f'the compiled object has {problem}',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
+                   object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)
     else:
@@ -1008,31 +1020,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def switch_table_offset(image_bytes, code, rva, stopped):
-    """Offset of the first switch table in the function's own range, or None.
-
-    MSVC puts the tables after the code, and the recorded range can hold them. `stopped` is where decoding
-    failed. A table is what an image-base-relative operand of an instruction before it names, inside the
-    range, when it starts with a run of addresses in the range (`export_pack.tables_in_range`).
-    """
-    import export_pack
-    import imagemodel
-    img = export_pack.ImageFacts(blob=image_bytes)
-    end = rva + len(code)
-    fields = imagemodel.field_records(code, rva, len(code), img.pe.image_base, end, table_start=stopped)[0]
-    first = None
-    for offset, _width, kind, _tail, target in fields:
-        if first is not None and offset >= first:
-            break  # table data that happened to decode
-        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
-                and export_pack.tables_in_range(img, rva, end, {target})):
-            first = min(target - rva, first if first is not None else target - rva)
-    return first
-
-
 def build_pack(image_bytes, rva, size, identity, names):
     """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
     calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from bind import switch_table_offset
     from pecoff import PeImage
     import x64
     image = PeImage(image_bytes)
@@ -1049,7 +1040,7 @@ def build_pack(image_bytes, rva, size, identity, names):
                 stopped += decoded[stopped].length
         except x64.DecodeError:
             pass
-        table = switch_table_offset(image_bytes, code, rva, stopped)
+        table = switch_table_offset(code, rva, image.image_base)
         if table == stopped or table in decoded:  # never inside an instruction
             insns = [(off, ins) for off, ins in decoded.items() if off < table]
             note = f'instructions end at the switch table at +0x{table:x}'
@@ -1149,7 +1140,7 @@ def find_objdump(ctx):
     return None
 
 
-def write_pack(ctx, exe, fn, names):
+def write_pack(ctx, exe, fn, names, decompile=True):
     rva, size = fn['rva'], fn['size']
     dest = ctx.private / 'packs' / fn['build_id'] / f'0x{rva:x}'
     dest.mkdir(parents=True, exist_ok=True)
@@ -1167,7 +1158,7 @@ def write_pack(ctx, exe, fn, names):
             (dest / 'listing.txt').write_text(''.join(f'  +0x{r[0]:03x}  {r[2].upper()}\n' for r in rows))
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
-    if load_config(ctx).get('decompiler'):
+    if decompile and load_config(ctx).get('decompiler'):
         import contrib_decompiler
         contrib_decompiler.decompile(ctx, rva, dest, required=False)
     return dest, pack
@@ -1195,13 +1186,21 @@ class GitHub:
         self.repo = ctx.env.get('SR_UPSTREAM') or UPSTREAM
         self._gh = None
         self._gh_lock = threading.Lock()
+        self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
+        self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
+
+    def run_gh(self, argv):
+        try:
+            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
+                                timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
     def gh(self):
         with self._gh_lock:
             if self._gh is None:
                 exe = self.ctx.which('gh')
-                ok = bool(exe) and self.ctx.run([exe, 'auth', 'status'], capture_output=True, text=True,
-                                                timeout=20).returncode == 0
+                ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
                 if not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
@@ -1212,13 +1211,18 @@ class GitHub:
             raise Offline('offline mode (SR_CONTRIB_OFFLINE)')
         gh = self.gh()
         if gh:
-            proc = self.ctx.run([gh, 'api', path], capture_output=True, text=True)
-            if proc.returncode != 0:
-                detail = proc.stderr.strip()[:200]
-                if 'rate limit' in detail.lower():
-                    raise Offline('GitHub rate-limit exhausted; run gh auth login or retry after the quota resets')
-                raise Offline(detail)
-            return json.loads(proc.stdout)
+            if not self.rest.spent:
+                proc = gh_reads.read([gh, 'api', path], lambda argv: self.ctx.run(
+                    argv, capture_output=True, text=True, encoding='utf-8'), self.reads)
+                if proc.returncode == 0:
+                    return json.loads(proc.stdout)
+                if not rest_fallback.limited(proc.stderr):
+                    raise Offline(proc.stderr.strip()[:200])
+                self.rest.spent = True
+            try:
+                return self.rest.read(path)
+            except rest_fallback.Unavailable as exc:
+                raise Offline(str(exc)) from exc
         req = urllib.request.Request(f'https://api.github.com/{path}', headers={
             'Accept': 'application/vnd.github+json', 'User-Agent': 'skyrim-research-contrib'})
         try:
@@ -1243,6 +1247,16 @@ class GitHub:
     TIMELINE_REUSE_SECONDS = 3600
     TIMELINE_FIELDS = ('updated_at', 'claim_takeovers', 'claim_base_updated_at', 'claim_renewals')
 
+    def open_rows(self):
+        """Every open issue and pull request, as GitHub lists them."""
+        rows = []
+        for page in range(1, self.MAX_PAGES + 1):
+            batch = self.api(f'repos/{self.repo}/issues?state=open&per_page=100&page={page}')
+            rows += batch
+            if len(batch) < 100:
+                return rows
+        raise Offline(f'more than {100 * self.MAX_PAGES} open items; claims cannot all be checked')
+
     def open_items(self, refresh=False, *, build=None, entries=None):
         """Open issues and pull requests naming RVAs, optionally scoped to a pending claim."""
         wanted = batch_claims.ClaimIntervals(entries) if entries is not None else None
@@ -1264,23 +1278,18 @@ class GitHub:
                     return self._items
             except (KeyError, TypeError):
                 pass
+        rows = rest_fallback.again(self.open_rows)
         reusable = saved.get('timelines') if wanted is None and isinstance(saved.get('timelines'), dict) else {}
         now = time.time()
         pending = []
-        for page in range(1, self.MAX_PAGES + 1):
-            batch = self.api(f'repos/{self.repo}/issues?state=open&per_page=100&page={page}')
-            if page == self.MAX_PAGES and len(batch) == 100:
-                raise Offline(f'more than {100 * self.MAX_PAGES} open items; claims cannot all be checked')
-            for it in batch:
-                parsed = batch_claims.parse_issue(it)
-                if not parsed['entries']:
-                    continue
-                if wanted is not None and (parsed['build_id'] not in (None, build)
-                                           or not any(wanted.overlaps(a, b) for a, b in parsed['entries'])):
-                    continue
-                pending.append(it)
-            if len(batch) < 100:
-                break
+        for it in rows:
+            parsed = batch_claims.parse_issue(it)
+            if not parsed['entries']:
+                continue
+            if wanted is not None and (parsed['build_id'] not in (None, build)
+                                       or not any(wanted.overlaps(a, b) for a, b in parsed['entries'])):
+                continue
+            pending.append(it)
         listed = {str(it['number']): it.get('updated_at') for it in pending}
         todo = []
         for it in pending:
@@ -1294,7 +1303,7 @@ class GitHub:
 
         def timeline(it):
             had = set(it)
-            it['updated_at'] = batch_claims.activity(self.api, self.repo, it)
+            it['updated_at'] = rest_fallback.again(lambda: batch_claims.activity(self.api, self.repo, it))
             return {k: it[k] for k in self.TIMELINE_FIELDS if k == 'updated_at' or (k in it and k not in had)}
 
         if len(todo) > 1:
@@ -1336,15 +1345,17 @@ class GitHub:
         if saved is not None:
             self._pr_files = saved
             return saved
-        gh = self.gh()
-        if not gh:
+        if not self.gh():
             raise Offline('gh is not signed in')
         owner, name = self.repo.split('/', 1)
         prs, after = [], None
         for _ in range(self.MAX_PAGES):
-            argv = [gh, 'api', 'graphql', '-f', f'query={unit_overlap.QUERY}', '-f', f'owner={owner}',
+            argv = ['api', 'graphql', '-f', f'query={unit_overlap.QUERY}', '-f', f'owner={owner}',
                     '-f', f'name={name}'] + (['-f', f'after={after}'] if after else [])
-            proc = self.ctx.run(argv, capture_output=True, text=True)
+            try:
+                proc = self.rest.ask(argv)
+            except rest_fallback.Unavailable as exc:
+                raise Offline(str(exc)) from exc
             if proc.returncode != 0:
                 raise Offline(proc.stderr.strip()[:200] or 'GitHub did not answer')
             rows, after = unit_overlap.parse_listing(json.loads(proc.stdout))
@@ -1365,10 +1376,10 @@ class GitHub:
         if len(partial) > 1:
             from concurrent.futures import ThreadPoolExecutor
             with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(partial))) as pool:
-                list(pool.map(complete, partial))
+                list(pool.map(lambda pr: rest_fallback.again(lambda: complete(pr)), partial))
         else:
             for pr in partial:
-                complete(pr)
+                rest_fallback.again(lambda: complete(pr))
         self._pr_files = prs
         unit_overlap.save_cache(cache, self.repo, prs)
         return prs
@@ -1384,17 +1395,18 @@ class GitHub:
                 return known['login']
         except (OSError, ValueError, KeyError, TypeError):
             pass
-        gh = self.gh()
-        if gh:
-            proc = self.ctx.run([gh, 'api', 'user', '-q', '.login'], capture_output=True, text=True)
-            if proc.returncode == 0 and proc.stdout.strip():
-                try:
-                    saved.parent.mkdir(parents=True, exist_ok=True)
-                    saved.write_text(json.dumps({'login': proc.stdout.strip(), 'at': time.time()}))
-                except OSError:
-                    pass
-                return proc.stdout.strip()
-        return None
+        if not self.gh():
+            return None
+        try:
+            login = self.api('user')['login']
+        except Offline:
+            return None
+        try:
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            saved.write_text(json.dumps({'login': login, 'at': time.time()}))
+        except OSError:
+            pass
+        return login
 
     def feedback(self):
         import contrib_feedback
@@ -1567,11 +1579,16 @@ def task_unit_claims(ctx, task, rva):
     return rva in rva_headers.claimed_rvas(texts)
 
 
-def load_task(ctx, ident=None, pick_current=False):
+def load_tasks(ctx):
+    """[(dir, task)] of every contributor task. The store is shared by all checkouts and can hold thousands."""
+    return [(p.parent, json.loads(p.read_text())) for p in task_files(ctx)]
+
+
+def load_task(ctx, ident=None, pick_current=False, loaded=None):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
-    `pick_current`, the current one when several exist)."""
-    tasks = task_files(ctx)
-    loaded = [(p.parent, json.loads(p.read_text())) for p in tasks]
+    `pick_current`, the current one when several exist). A caller that looks up several names passes
+    `load_tasks(ctx)` as `loaded`, so the store is read once."""
+    loaded = load_tasks(ctx) if loaded is None else loaded
     if ident:
         try:
             rva = parse_rva(ident) if re.fullmatch(r'(0x)?[0-9a-fA-F]+', ident) else None
@@ -1695,7 +1712,7 @@ def cmd_doctor(ctx, args):
         f'{ctx.cli} setup --accept-microsoft-license   (a person must accept Microsoft\'s licence first; '
         'or set SR_MSVC to an unpacked toolchain)')
     for tid, info in SECOND_TOOLCHAINS.items():
-        second = check_toolchain(ctx, ctx.repo, f'reconstruction/recipes/msvc-{tid}-o2.json')
+        second = check_toolchain(ctx, ctx.repo, info['recipe'])
         add(f'compiler {tid} ({info["alias"]})', second['status'] == 'ok',
             f'cl {tid} at {second.get("bin")} matches its pin file' if second['status'] == 'ok'
             else f'not installed; only units whose Recipe: line names msvc-{tid}-* need it',
@@ -2151,16 +2168,21 @@ def install_toolchain(ctx, accept):
     return check_toolchain(ctx)
 
 
-# Compilers other than the default one that a recipe may name: toolset id -> alias, what it builds,
-# and the licence of the packages (tools/verifier/vs2015_u2.py installs it from Microsoft's own image).
+# Compilers other than the default one that a recipe may name: toolset id -> alias, the recipe a new unit gets,
+# what it builds, and the licence of the packages (tools/verifier/vs2015_u2.py installs both from Microsoft's
+# own images).
 SECOND_TOOLCHAINS = {
-    '19.00.23918': dict(alias='havok', what='the Visual Studio 2015 Update 2 compiler (Havok code)',
+    '19.00.23918': dict(alias='havok', recipe='reconstruction/recipes/msvc-19.00.23918-o2.json',
+                        what='the Visual Studio 2015 Update 2 compiler (Havok code)',
+                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+    '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
+                        what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
                         licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
 }
 
 
 def second_toolchain_id(name):
-    """The toolset id for `havok` or an id such as 19.00.23918, else None."""
+    """The toolset id for an alias (`havok`, `vs2015u1`) or an id such as 19.00.23918, else None."""
     for tid, info in SECOND_TOOLCHAINS.items():
         if name in (tid, info['alias']):
             return tid
@@ -2174,6 +2196,16 @@ def recipe_toolset(repo, recipe):
     return toolsets.toolset_of_recipe(repo, recipe)
 
 
+def second_toolchain_missing(ctx, repo, recipe):
+    """The Stop for a unit whose recipe names a second compiler that is not installed here, else None."""
+    toolset = recipe_toolset(repo, recipe)
+    if toolset not in SECOND_TOOLCHAINS:
+        return None
+    return Stop(MISSING, f'toolset {toolset} not installed: the unit\'s recipe {recipe} names a compiler that is not '
+                'installed here', f'{ctx.cli} setup --toolchain {SECOND_TOOLCHAINS[toolset]["alias"]} '
+                '--accept-vs2015-license   (a person accepts the licence first)', toolset=toolset)
+
+
 def install_second_toolchain(ctx, toolset, accept):
     """Install the second compiler `toolset` next to the default one and return its check_toolchain state.
 
@@ -2181,7 +2213,6 @@ def install_second_toolchain(ctx, toolset, accept):
     by SHA-256, then the compiler binaries against their pin file. Needs the default toolchain first: its
     Windows SDK and wrapper scripts are reused."""
     info = SECOND_TOOLCHAINS[toolset]
-    recipe = f'reconstruction/recipes/msvc-{toolset}-o2.json'
     pinned = check_toolchain(ctx)
     if pinned['status'] != 'ok':
         raise Stop(MISSING, 'the default compiler must be installed first', f'{ctx.cli} setup')
@@ -2201,7 +2232,7 @@ def install_second_toolchain(ctx, toolset, accept):
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier/vs2015_u2.py'), 'install', '--accept-license',
-           '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
+           '--toolset', toolset, '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
     ctx.say(f'reading the compiler packages from Microsoft into {dest} (about 16 MB read, about 1.5 GB on disk)')
@@ -2210,7 +2241,7 @@ def install_second_toolchain(ctx, toolset, accept):
     if proc.returncode != 0:
         raise Stop(FAILED, 'the compiler install failed: ' + (proc.stderr or proc.stdout).strip()[-200:],
                    f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (resumes)')
-    return check_toolchain(ctx, ctx.repo, recipe)
+    return check_toolchain(ctx, ctx.repo, info['recipe'])
 
 
 def cmd_setup(ctx, args):
@@ -2348,10 +2379,10 @@ def cmd_setup(ctx, args):
         step('compiler', 'installed', tool['bin'])
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
-        raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compiler is `havok` '
-                   '(VS2015 Update 2)')
+        raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
+                   '(VS2015 Update 2) and `vs2015u1` (Update 1)')
     if wanted_second:
-        second = check_toolchain(ctx, ctx.repo, f'reconstruction/recipes/msvc-{wanted_second}-o2.json')
+        second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
             second = install_second_toolchain(ctx, wanted_second, getattr(args, 'accept_vs2015_license', False))
         if second['status'] != 'ok':
@@ -2698,7 +2729,7 @@ def claim_trim(ctx, args):
     # nothing another fresh claim or open pull request names.
     if keep:
         try:
-            batch_claims.activity(gh.api, gh.repo, raw)
+            rest_fallback.again(lambda: batch_claims.activity(gh.api, gh.repo, raw))
             index = gh.open_items(refresh=True)
         except (Offline, RuntimeError) as exc:
             raise Stop(NETWORK, f'cannot check the claims on #{number} ({exc})',
@@ -3379,8 +3410,13 @@ def start(ctx, args, quiet=False):
 
     data = inventory(ctx.repo)
     target = target_manifest(ctx.repo)
+    # A written unit that only needs its task for `compare` has no use for the drafting hints, which take most of
+    # the time: the decompiler, the PDB and sibling lookups, and the open claims and PRs. It drafts nothing, so
+    # another person's claim does not stop it (`submit` still checks the claims), and it stays on this branch.
+    hints = not getattr(args, 'compare_only', False)
     # The GitHub lookups for the overlap advice do not depend on the unit, so they start now.
-    prefetch = background(prefetch_overlap_inputs, ctx) if not args.practice and not quiet else (lambda: None)
+    advise = hints and not args.practice and not quiet
+    prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
         fn = resolve_function(ctx, data, parse_rva(text))
@@ -3410,7 +3446,7 @@ def start(ctx, args, quiet=False):
     member_names = [PLAIN_NAME.fullmatch(fn.get('name') or '') for fn in fns]
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
-    if not args.practice and not quiet and not getattr(args, 'force', False):
+    if advise and not getattr(args, 'force', False):
         fresh = start_claim_conflicts(ctx, fns, target['build_id'])
         if fresh:
             first = min(fresh)
@@ -3427,7 +3463,7 @@ def start(ctx, args, quiet=False):
             owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
             raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
                        'start needs --class with the plain class name',
-                       f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
+                       f'{ctx.cli} start {" ".join(format(fn["rva"], "#x") for fn in fns)} --class {owner}')
         if not free and not all(member_names):
             raise Stop(USAGE, 'start takes one plain free-function name or plain Class::Method names from one class',
                        f'{ctx.cli} next')
@@ -3447,7 +3483,7 @@ def start(ctx, args, quiet=False):
     # The open-PR lookup is network latency with no dependency on the rest of start: overlap it with the
     # local work and report it once that is done.
     overlap_job = None
-    if cpp and not args.practice and not quiet:
+    if cpp and advise:
         overlap_job = background(lambda: (prefetch(), overlap_items(ctx, [cpp]))[1])
     if cpp:
         header = Path(cpp).with_suffix('.h').as_posix()
@@ -3457,6 +3493,9 @@ def start(ctx, args, quiet=False):
     if area is None:
         raise Stop(USAGE, f'no area rule for class {cls} (reconstruction/README.md, "Layout")',
                    f'{ctx.cli} start {" ".join(args.rva)} --area <area>  (ask in your claim issue which area)')
+    if not hints and not (ctx.repo / cpp).is_file():
+        raise Stop(USAGE, f'--compare-only needs a written unit; {cpp} does not exist',
+                   f'{ctx.cli} start {" ".join(args.rva)}')
     tid = task_id_for(Path(cpp).stem, args.practice)
     tdir = task_dir(ctx, tid)
     old = attempt_progress.read_json(tdir / 'task.json')
@@ -3470,7 +3509,7 @@ def start(ctx, args, quiet=False):
     by_rva = {e['rva']: n for n, e in smap.items() if isinstance(e, dict) and isinstance(e.get('rva'), int)}
     functions = {parse_rva(f['rva']): f for f in old.get('functions', [])}
     for fn in fns:
-        dest, _pack = write_pack(ctx, exe, fn, names)
+        dest, _pack = write_pack(ctx, exe, fn, names, decompile=hints)
         entry = functions.setdefault(fn['rva'], {
             'rva': f'0x{fn["rva"]:x}', 'size': fn['size'],
             'symbol': by_rva.get(fn['rva']) or f'unbound:{fn["name"]}',
@@ -3485,15 +3524,17 @@ def start(ctx, args, quiet=False):
     if getattr(args, 'toolchain', None):
         second = second_toolchain_id(args.toolchain)
         if second is None:
-            raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compiler is `havok` (VS2015 Update 2)')
-    recipe = args.recipe or (f'reconstruction/recipes/msvc-{second}-o2.json' if second else None) \
+            raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
+                       '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+    recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
-    sibling = sibling_section(ctx, cls, sorted(functions)) if cls else []
+    sibling = sibling_section(ctx, cls, sorted(functions)) if cls and hints else []
     if sibling:
         (tdir / 'sibling.md').write_text(f'# {cls}: pointers into the FNV decompilation (private)\n'
                                          + '\n'.join(sibling) + '\n')
     from header_index import advice as header_advice
-    declaration_advice = [hint for match in member_names if match for hint in header_advice(ctx.repo, *match.groups())]
+    declaration_advice = [hint for match in member_names if match and hints
+                          for hint in header_advice(ctx.repo, *match.groups())]
     created = []
     existing = (ctx.repo / cpp).is_file()
     extending_skeleton = existing and BODY_MARKER in (ctx.repo / cpp).read_text(encoding='utf-8-sig')
@@ -3524,7 +3565,7 @@ def start(ctx, args, quiet=False):
         write_source(ctx.repo / cpp, cpp_text)
         created.append(cpp)
         save_config(ctx, drafted_by=drafted)
-    if not args.practice and (created or extending_skeleton):
+    if hints and not args.practice and (created or extending_skeleton):
         drafted = args.drafted_by or load_config(ctx).get('drafted_by') or 'unknown'
         text = (ctx.repo / cpp).read_text()
         claimed = rva_headers.claimed_rvas([text, (ctx.repo / header).read_text() if (ctx.repo / header).is_file() else ''])
@@ -3555,7 +3596,7 @@ def start(ctx, args, quiet=False):
             'drafter_model': getattr(args, 'model', None) or load_config(ctx).get('model') or load_config(ctx).get('drafted_by'),
             'contrib': {'practice': bool(args.practice), 'unit': [header, cpp], 'profile': prof['name']}}
     branch = None
-    if not args.no_branch and not args.practice:
+    if hints and not args.no_branch and not args.practice:  # another branch could hold an older copy of the unit
         branch = f'contrib/{tdir.name[len("contrib-"):]}'
         exists = ctx.run(['git', 'rev-parse', '--verify', '--quiet', branch], cwd=ctx.repo,
                          capture_output=True).returncode == 0
@@ -3565,16 +3606,18 @@ def start(ctx, args, quiet=False):
     (tdir / 'task.json').write_text(json.dumps(task, indent=2) + '\n')
     refresh_symbols(ctx, tdir, target['build_id'])
     packs = [f['pack'] for f in task['functions']]
-    pdb, suggestions = pdb_names(ctx), {}
+    pdb, suggestions = pdb_names(ctx) if hints else None, {}
     for fn in fns:
         found = pdb.suggest(fn['rva']) if pdb else None
         if found:
             suggestions[f'0x{fn["rva"]:x}'] = {'name': found.name, 'label': found.label, 'source': found.source}
-    import x64_lookup
-    x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
-                                             ctx.local / 'sources', find_objdump(ctx), exe, fns)
-    x64_lookup.write_record(tdir, x64_record)
-    fact_lines = pdb_fact_lines(ctx, fns)
+    x64_lines, fact_lines = [], []
+    if hints:
+        import x64_lookup
+        x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
+                                                 ctx.local / 'sources', find_objdump(ctx), exe, fns)
+        x64_lookup.write_record(tdir, x64_record)
+        fact_lines = pdb_fact_lines(ctx, fns)
     if overlap_job:
         import unit_overlap
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
@@ -3592,9 +3635,9 @@ def start(ctx, args, quiet=False):
                     + (' and decomp.c (untrusted hint)' if (Path(p) / 'decomp.c').is_file() else ''))
         if sibling:
             ctx.say(f'sibling source pointers (FNV; shape and names only, never evidence): {tdir / "sibling.md"}')
-        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
+        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns) if hints else []:
             ctx.say(line)
-        if cls:
+        if cls and hints:
             for line in symbol_name_hints(ctx.repo, cls, fns):
                 ctx.say(line)
         for line in fact_lines:
@@ -3605,8 +3648,8 @@ def start(ctx, args, quiet=False):
                 + f' Hard cap: {prof["contrib_max_tries"]} compare runs. {prof["cost"]}')
     return OK, {'task': tdir.name, 'unit': [header, cpp], 'created': created, 'packs': packs, 'branch': branch,
                 'practice': bool(args.practice), 'declarations': declaration_advice,
-                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json'),
-                 'pdb': pdb_hints(ctx.repo, fns),
+                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json') if hints else None,
+                 'pdb': pdb_hints(ctx.repo, fns) if hints else [],
                 'pdb_facts': fact_lines,
                 'profile': prof['name'], 'read': prof['contrib_docs'], 'max_tries': prof['contrib_max_tries'],
                 'cost': prof['cost'], **({'pdb_names': suggestions} if suggestions else {})}, \
@@ -3631,6 +3674,33 @@ def cmd_facts(ctx, args):
         ctx.say(line)
     earlier = giveup_notice(ctx, [rva])
     return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'giveups': earlier}, f'{ctx.cli} start 0x{rva:x}'
+
+
+def cmd_callers(ctx, args):
+    import callers
+    import claimable
+    from pecoff import PeImage
+    rva = parse_rva(args.rva)
+    data = inventory(ctx.repo)
+    exe = require_exe(ctx, target_manifest(ctx.repo))
+    sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
+    image = PeImage(Path(exe['path']).read_bytes())
+    rows, unconfirmed = callers.find(image, rva, sizes)
+    is_start = rva in sizes or any(begin == rva and callers.chain_start(image, begin, info) == rva
+                                   for begin, _end, info in image.runtime_functions())
+    names = public_names(ctx.repo, data)
+    for row in rows:
+        row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
+        counts = [f'{row[kind]} {kind[:-1] if row[kind] == 1 else kind}' for kind in ('calls', 'jumps') if row[kind]]
+        ctx.say(f'{row["rva"]} {row["name"] or "(no public name)"}: {", ".join(counts)}')
+    ctx.say(f'{len(rows)} direct callers of 0x{rva:x}. Calls through a pointer, such as a vtable, are not found.')
+    if not is_start:
+        ctx.say(f'0x{rva:x} is not the start of a known function; check the address.')
+    if unconfirmed:
+        ctx.say(f'{len(unconfirmed)} more places have the bytes of such a branch but were not reached as code: '
+                + ', '.join(f'0x{site:x}' for site in unconfirmed))
+    return OK, {'rva': f'0x{rva:x}', 'known_start': is_start, 'callers': rows,
+                'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
 
 
 def cmd_start(ctx, args):
@@ -3745,7 +3815,7 @@ def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
         if found is None:
             return None
         work = fdir / 'static-helper'
-        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        config = static_helper_task.binding_config(root, tdir, image=str(exe))
         objdump = find_objdump(ctx)
         if objdump:
             config['objdump'] = objdump
@@ -3954,6 +4024,40 @@ def bind_attempt(root, tdir, out, exe, objdump):
     return report, lines + bind.describe(report, tdir)
 
 
+def helper_name_advisories(ctx, root, tdir, task, candidate):
+    """A line for each name the candidate object uses that ends in `_<rva>` of another known function.
+
+    `bind` binds a stand-in name by position and never reads it, so a helper named for the wrong function
+    passes. The ending often means something else (the caller, another build's address), so this is only
+    advice: endings that are no known function, or are a function of this task, say nothing.
+    """
+    try:
+        import bind
+        import claimable
+
+        map_name = task.get('symbols', 'symbols.json')
+        bound = json.loads(((Path(root) if map_name.startswith('reports/') else tdir) / map_name).read_text())['symbols']
+        used = sorted(s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values()
+                      if not s.name.startswith(('??', '__imp_')) and isinstance((bound.get(s.name) or {}).get('rva'), int))
+        demangled = bind.Names(bind.find_undname())
+        demangled.load(used)
+        own = {parse_rva(fn['rva']) for fn in task['functions']}
+        odd = []
+        for name in used:
+            m = re.search(r'_(?:0x)?([0-9a-fA-F]+)\Z', bind.member(demangled(name)) or '')
+            if m and (named := int(m.group(1), 16)) != bound[name]['rva'] and named not in own:
+                odd.append((name, named, bound[name]['rva']))
+        if not odd:
+            return []
+        known = {fn['rva'] for fn in inventory(root)['functions']}
+        if any(named not in known for _name, named, _at in odd):
+            known |= set(claimable.published_sizes(root))  # published functions the inventory does not hold
+        return [f'name advisory (no verdict change): {name} ends in {named:#x}, another function, '
+                f'but is bound to {at:#x}' for name, named, at in odd if named in known]
+    except Exception:  # an advisory check must never stop `compare` or `preflight`
+        return []
+
+
 def count_attempts(root, task, results, history, digest):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
@@ -4068,10 +4172,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     tool = check_toolchain(ctx, root, recipe)
     if tool['status'] == 'ok':
         say(f'compiler: toolset {Path(tool["bin"]).parents[2].name} at {tool["root"]} (recipe pin)')
-    elif tool['status'] in ('missing', 'mismatch') and second_toolchain_id(recipe_toolset(root, recipe)):
-        alias = SECOND_TOOLCHAINS[recipe_toolset(root, recipe)]['alias']
-        raise Stop(MISSING, f'the unit\'s recipe {recipe} names a compiler that is not installed here',
-                   f'{ctx.cli} setup --toolchain {alias} --accept-vs2015-license   (a person accepts the licence first)')
+    elif tool['status'] in ('missing', 'mismatch') and (stop := second_toolchain_missing(ctx, root, recipe)):
+        raise stop
     timer.lap('setup')
     built = compile_unit(ctx, root, task['compiled'], recipe, out, tool)
     timer.lap('compile')
@@ -4079,6 +4181,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
+    name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
@@ -4129,7 +4232,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused,
+               'refused_headers': refused, 'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4154,6 +4257,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     for line in retry_notes:
         say('  ' + line)
     for line in bind_lines:
+        say(line)
+    for line in name_advisories:
         say(line)
     if objdump:
         for r in results:
@@ -4413,7 +4518,7 @@ def prune_unused_headers(ctx, tdir, task):
     """Remove untouched starter lines for plain members with no source definition."""
     from bind import load_hints, unit_hints
     from permute import find_bodies, lex
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
 
     compiled = task['compiled']
     placeholders = {}
@@ -4489,7 +4594,7 @@ def check_dependents(ctx, changes, head, problems, warnings):
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
-        (problems if row['result'] == 'mismatch' else warnings).append(line)
+        (problems if row['result'] in ('mismatch', 'not-checked') else warnings).append(line)
     return result
 
 
@@ -4537,7 +4642,15 @@ def cmd_preflight(ctx, args):
                 f'{len(warnings)} warning(s)')
         if details_lines:
             ctx.say(details_lines[0] + (' (use --verbose for all findings)' if len(details_lines) > 1 else ''))
+    # From each task's last compiled candidate and its symbol map; no game image is needed.
+    name_advisories = list(dict.fromkeys(
+        line for tdir, task in picked
+        for candidate in sorted((tdir / 'runs').glob('[0-9][0-9][0-9]/candidate.obj'))[-1:]
+        for line in helper_name_advisories(ctx, ctx.repo, tdir, task, candidate)))
+    for line in name_advisories:
+        ctx.say(line)
     return (FAILED if problems else OK), dict(problems=problems, blockers=problems, label_findings=labels,
+                                            name_advisories=name_advisories,
                                             project_reconfirmation=reconfirmation, origin_findings=origin,
                                             warnings=warnings, dependent_recheck=dependents), \
         'fix the listed findings' if problems else f'{ctx.cli} compare'
@@ -4629,6 +4742,21 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
+def compact_origin(origin):
+    """The origin findings with repeats (one helper in several units) once and the trivial ones (one-statement
+    accessors) as one line of counts per source."""
+    trivial = [x for x in origin if '(trivial, same as community' in x]
+    listed = set(trivial)
+    kept = [x for x in dict.fromkeys(origin) if x not in listed]
+    if not trivial:
+        return kept
+    sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
+    return kept + [
+        f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
+        f'(`python tools/check_origin.py <unit files>` lists them): '
+        + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
+
+
 def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
@@ -4686,6 +4814,9 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
         # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
         return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
                        claim_numbers)
+    if len(template) >= batch_claims.BODY_LIMIT and compact_origin(origin) != origin:
+        # The bot runs the origin check itself; a trivial body needs no declaration, so its line is the first to go.
+        return pr_body(ctx, task, summary, args, labels, compact_origin(origin), claim_numbers)
     return template
 
 
@@ -4734,9 +4865,9 @@ def select_tasks(ctx, args):
         return picked
     if not names:
         return [load_task(ctx, None)]
-    picked = []
+    picked, loaded = [], load_tasks(ctx)
     for name in names:
-        item = load_task(ctx, name)
+        item = load_task(ctx, name, loaded=loaded)
         if all(item[0] != d for d, _t in picked):
             picked.append(item)
     return picked
@@ -4749,7 +4880,7 @@ def submit_task_blockers(ctx, tdir, task):
         summary = json.loads((tdir / 'last-compare.json').read_text())
     except (OSError, ValueError):
         raise Stop(USAGE, 'no comparison yet', f'{ctx.cli} compare {tdir.name}')
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     from digest_v2 import tu_digest
     try:
         digest = tu_digest(ctx.repo, include_closure(ctx.repo, task['compiled']))
@@ -4774,6 +4905,40 @@ def submit_task_blockers(ctx, tdir, task):
     if task.get('contrib', {}).get('practice'):
         blockers.append('practice tasks re-do accepted functions and are not submitted')
     return blockers, summary
+
+
+def hand_vtable_blockers(ctx, picked, base, files):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is.
+
+    `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
+    blocks nothing: the bot runs it again."""
+    import vtable_check
+    from check_source_digest import fresh_closure as include_closure
+    names, closures = {}, {}
+    try:
+        info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
+        if info is None or info['status'] != 'ok':
+            return []
+        image = vtable_check.Image(Path(info['path']).read_bytes())
+    except (OSError, ValueError, KeyError, struct.error):
+        return []
+    for tdir, task in picked:
+        try:
+            symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+            closures[tdir] = include_closure(ctx.repo, task['compiled'])
+            names[tdir] = vtable_check.hand_written(image, symbols)
+        except (OSError, ValueError, KeyError, struct.error):
+            continue  # the compare and digest blockers already say what is missing
+    if not any(names.values()):
+        return []
+    fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+    files = [(status, name) for status, name in files if name.startswith('reconstruction/')]
+    texts = {name: (ctx.repo / name).read_text(errors='replace') for status, name in files
+             if status != 'D' and (ctx.repo / name).is_file()}
+    old = {name: git_blob(ctx, fork, name) for _status, name in files}
+    old = {name: blob.decode('utf-8', 'replace') for name, blob in old.items() if blob is not None}
+    return list(dict.fromkeys(line for tdir, found in names.items()
+                              for line in vtable_check.findings(found, closures[tdir], texts, old)))
 
 
 def submit_branch(ctx, allow_default=False):
@@ -4845,6 +5010,7 @@ def cmd_submit(ctx, args):
     details = {}
     problems = intake_problems(ctx, base, head=None, files=files, details=details)
     blockers += problems
+    blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation
@@ -4858,7 +5024,7 @@ def cmd_submit(ctx, args):
             if stale:
                 blockers.append(stale)
         except Offline as exc:
-            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            hint = '' if re.search('gh auth login|quota|rate limit', str(exc)) else ' (gh auth login gives more API quota than anonymous access)'
             blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
     unmatched_fns = []
     if not internal:
@@ -4916,7 +5082,7 @@ def cmd_submit(ctx, args):
         else:
             # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
             # unreviewed. Refuse rather than open it.
-            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            hint = '' if re.search('gh auth login|quota|rate limit', str(exc)) else ' (gh auth login gives more API quota than anonymous access)'
             blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
                             f'cannot be written without that check; restore GitHub access{hint} and run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
@@ -5326,6 +5492,26 @@ def _local_unit_texts(root, head, base, units, wanted, run=subprocess.run):
     return texts
 
 
+def merge_base(reader, base, head, root, run):
+    """The PR's merge base from GitHub, or from this clone when GitHub cannot say: GraphQL has no such field."""
+    from contrib_feedback import Unavailable
+    try:
+        return reader.read(f'repos/{reader.repo}/compare/{base}...{head}')['merge_base_commit']['sha']
+    except Unavailable:
+        if not reader.rest.spent or root is None:
+            raise
+    def git(*argv):
+        return run(['git', *argv], cwd=root, capture_output=True, text=True, timeout=30)
+    # A shallow clone can hide the newest common commit and answer with an older one.
+    shallow = git('rev-parse', '--is-shallow-repository')
+    proc = git('merge-base', base, head)
+    if shallow.returncode or shallow.stdout.strip() != 'false' or proc.returncode:
+        raise Unavailable('the GitHub REST quota is used up and this clone is shallow or lacks the PR commits: git '
+                          f'fetch https://github.com/{reader.repo} main (add --unshallow for a shallow clone), check '
+                          'out the PR branch, then run this again')
+    return proc.stdout.strip()
+
+
 def self_review_expected(reader, number, pull, head, root=None, run=subprocess.run):
     """{unit: {rva: claimed on base}} for the PR's changed units, read locally when possible or from GitHub."""
     import self_review
@@ -5333,7 +5519,7 @@ def self_review_expected(reader, number, pull, head, root=None, run=subprocess.r
     units = self_review.changed_units(reader.pages(f'repos/{reader.repo}/pulls/{number}/files'))
     if not units:
         return {}
-    base = reader.read(f'repos/{reader.repo}/compare/{pull["base"]["sha"]}...{head}')['merge_base_commit']['sha']
+    base = merge_base(reader, pull['base']['sha'], head, root, run)
     if not re.fullmatch(r'[0-9a-f]{40}', base):
         raise ValueError('invalid merge base')
     wanted = [(unit, ref, unit[:-4] + suffix) for unit in units for ref in (head, base)
@@ -5393,13 +5579,16 @@ def cmd_self_review(ctx, args):
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
             # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting
-            # OAuth apps refuses whatever the token's scopes (#2161).
+            # OAuth apps refuses whatever the token's scopes (#2161). GraphQL is only for a used-up REST quota.
             posted = ctx.run([reader.gh, 'api', '-X', 'POST', f'repos/{reader.repo}/issues/{args.pr}/comments',
                               '--input', '-', '--jq', '.html_url'], input=json.dumps({'body': body}),
                              capture_output=True, text=True, encoding='utf-8', timeout=20)
+            if posted.returncode and rest_fallback.limited(posted.stderr):
+                posted = ctx.run([reader.gh, 'pr', 'comment', str(args.pr), '--repo', reader.repo, '--body-file', '-'],
+                                 input=body, capture_output=True, text=True, encoding='utf-8', timeout=20)
             if posted.returncode:
                 said = next((line.strip() for line in (posted.stderr or '').splitlines() if line.strip()), '')
-                raise Stop(NETWORK, 'could not post the self-review through the GitHub REST API'
+                raise Stop(NETWORK, 'could not post the self-review to GitHub'
                            + (f' ({said[:200]})' if said else ''))
     except Unavailable as exc:
         raise Stop(NETWORK, str(exc)) from None
@@ -5590,6 +5779,8 @@ def parser():
     s.add_argument('--exe')
     s = sub.add_parser('facts')
     s.add_argument('rva')
+    s = sub.add_parser('callers', help='list the functions that call or jump to this one, from your own local image')
+    s.add_argument('rva')
     s = sub.add_parser('decomp')
     s.add_argument('rva')
     s = sub.add_parser('feedback')
@@ -5610,9 +5801,9 @@ def parser():
     s.add_argument('--accept-microsoft-license', action='store_true',
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
-                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*)')
+                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*) or `vs2015u1` (Update 1, msvc-19.00.23506-*)')
     s.add_argument('--accept-vs2015-license', action='store_true',
-                   help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain havok)')
+                   help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
     s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
@@ -5656,8 +5847,8 @@ def parser():
     s.add_argument('--class', dest='class_name', metavar='CLASS',
                    help='use this owner for members or Function<rva> placeholders (label inferred names GUESS)')
     s.add_argument('--recipe')
-    s.add_argument('--toolchain', help='build the unit with the second compiler: `havok` (VS 2015 Update 2); '
-                   'writes the msvc-19.00.23918 recipe on the unit\'s Recipe: line')
+    s.add_argument('--toolchain', help='build the unit with a second compiler: `havok` (VS 2015 Update 2) or '
+                   '`vs2015u1` (Update 1); writes its recipe on the unit\'s Recipe: line')
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
@@ -5666,6 +5857,8 @@ def parser():
     s.add_argument('--profile', choices=CONTRIB_PROFILES,
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
+    s.add_argument('--compare-only', action='store_true',
+                   help='the unit is written: prepare its compare task on this branch, without the drafting hints (much faster)')
     s.add_argument('--force', action='store_true', help=argparse.SUPPRESS)
     s = sub.add_parser('compare')
     s.add_argument('task', nargs='?')
@@ -5720,7 +5913,7 @@ def parser():
     s.add_argument('--exe')
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
-    s.add_argument('--toolchain', help='also install the second compiler: `havok` (VS 2015 Update 2)')
+    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2) or `vs2015u1` (Update 1)')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
@@ -5734,7 +5927,7 @@ def parser():
 
 
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
-            'start': cmd_start, 'facts': cmd_facts, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
+            'start': cmd_start, 'facts': cmd_facts, 'callers': cmd_callers, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
             'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
             'self-review': cmd_self_review}
