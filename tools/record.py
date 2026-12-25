@@ -22,13 +22,13 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import build_index  # noqa: E402
 import claimable  # noqa: E402
 import giveup  # noqa: E402
@@ -129,7 +129,7 @@ def build_match_record(root, task_dir, ci_run, out):
     inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
     if fn['rva'] not in inventory:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root, [fn['rva']]))
+        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory))
         ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
         inventory[fn['rva']] = fresh
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
@@ -192,12 +192,6 @@ def build_carried_record(root, build_id, rva, out, note):
     finally:
         scratch.unlink(missing_ok=True)
     return dest
-
-
-def private_table(root, rvas):
-    """The private function table's rows of `rvas` when this host has one; None means the published bounds alone."""
-    import claimable
-    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl', rvas)
 
 
 def _write_json(path, value):
@@ -280,7 +274,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
             if published is None:
-                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva), private_table(root, rvas))
+                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva))
             fn = published.get(rva)
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
@@ -374,7 +368,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
                 if (root / 'data/scope.json').is_file():
                     (root / name).write_text(render(root), encoding='utf-8', newline='\n')
                     out['files'].append(name)
-    # Records are committed as shards; the loose files written above were only the working copy.
+    # Records stay loose until enough have piled up, then all go into the shards at once.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing
     # while progress.json still says matched. Refuse to hand such a result to a commit.
@@ -399,6 +393,12 @@ def git_failure(action, done):
     return f'git {action} exited {done.returncode}: {detail}'
 
 
+def add(root, files):
+    """`git add` in batches: a fold lists more paths than one command line holds."""
+    for batch in bounded_run.batches(files):
+        git(root, 'add', '--', *batch)
+
+
 def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwargs):
     """Apply, commit and push; each retry after a lost race starts from the fetched main."""
     last = None
@@ -412,7 +412,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
                 last = apply(root, build_id, rvas, review_blob, **kwargs)
                 if not last['recorded']:
                     return last
-                git(root, 'add', '--', *last['files'])
+                add(root, last['files'])
                 git(root, 'commit', '-q', '-m', message)
             else:
                 retired = [name for rva in last['recorded'] for name in giveup.retire(root, build_id, rva)]
@@ -424,7 +424,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
             last = apply(root, build_id, rvas, review_blob, **kwargs)
             if not last['recorded']:
                 return last
-            git(root, 'add', '--', *last['files'])
+            add(root, last['files'])
             git(root, 'commit', '-q', '-m', message)
         if not push:
             return last

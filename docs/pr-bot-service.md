@@ -51,7 +51,7 @@ refused function of them are reviewed again with the earlier answers shown. A re
 own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
 Only plausibility and hygiene refusals of units with one function are settled this way.
 
-A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
+A bot works on up to three PRs at a time unless its operator sets another number. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
 place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides the three in
 work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
@@ -60,7 +60,9 @@ ends when a retry works, new bot code gets past the fault, the author pushes, th
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens one issue that names the PR and the reason.
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
-A PR that waits for its author holds nothing up. To work on fewer at once, set `SR_PRS_AT_ONCE` to `"1"` or `"2"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
+A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
+rises with it to two more than that number. Every PR at once has its own checkout on disk, and all of them share the account's
+5,000 GitHub requests an hour: raise it only on a machine whose cores and memory are mostly free with three. The third and later ones start only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
@@ -170,10 +172,14 @@ While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, se
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
 and can be older than the bot it starts, so it cannot be what enables the watch. If the watch cannot run the
 log says `poll: NOT watching origin/main`, and an unreadable `origin/main` is logged once. A new
-head whose start check passes is pinned; the poll loop sees the pin change within a tick,
-takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
-A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
-the 30-second restart delay and startup), not at the next hourly restart. A head that does not start is
+head whose start check passes is pinned; the poll loop sees the pin change within a tick. When no PR is running it
+exits, and the service restarts it on the new revision, about two minutes after the merge (one poll interval,
+the 30-second restart delay and startup). A busy bot keeps taking PRs, because a restart leaves its slots empty until the
+last running PR is done: it restarts once it has run for three hours (`UPDATE_EVERY`), onto the newest revision pinned by
+then. It then takes no new PR and lets the running ones finish. When a fix cannot wait, comment `/update` on
+[the status board](#status-board). Do that too after merging a change to both `pr_bot.py` and a script it runs from a PR's
+tree (such as `record.py`): those come from `main`, so until the restart an old bot calls the new script. A pin written by
+hand, on a bot that does not watch `main`, takes effect at once. A head that does not start is
 tried again after 30 minutes, or as soon as `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 

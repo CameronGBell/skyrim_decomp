@@ -411,6 +411,9 @@ class Board:
             return 'the last update failed; it is retried'
         if watcher.last_result == 'unreachable':
             return 'cannot read `main`'
+        pinned = watcher.pinned()
+        if pinned and self.running and pinned != self.running:
+            return 'an update is approved; it starts when no PR is running, and the bot takes no new PR for it from three hours after its start'
         return 'up to date' if watcher.last_result == 'current' else 'checking `main`'
 
     def settle(self, draining):

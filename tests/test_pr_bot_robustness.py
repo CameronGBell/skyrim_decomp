@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+import types
 import unittest
 from unittest import mock
 
@@ -1064,6 +1065,12 @@ class RecordRebindTests(WorkDir):
 
 
 class PoolTests(WorkDir):
+    def setUp(self):
+        super().setUp()
+        spacing = mock.patch.object(pr_bot, 'UPDATE_EVERY', 0)  # a new pin restarts the bot at once, unless a test says otherwise
+        spacing.start()
+        self.addCleanup(spacing.stop)
+
     class PoolBot(FakeBot):
         def close_done_claims(self):
             return ([], [])
@@ -1391,9 +1398,48 @@ class PoolTests(WorkDir):
         self.assertEqual(delays[pr_bot.Waiting], 300)
         self.assertGreater(delays[pr_bot.ReviewTimeout], 300)
 
-    def test_prs_at_once_defaults_to_and_stops_at_the_pool_size(self):
-        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '99')]
-        self.assertEqual(got, [pr_bot.POOL_SIZE, pr_bot.POOL_SIZE, 1, 2, pr_bot.POOL_SIZE])
+    def test_prs_at_once_defaults_to_the_pool_size_and_a_machine_may_ask_for_more(self):
+        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '5', '99')]
+        self.assertEqual(got, [3, 3, 1, 2, 5, pr_bot.MAX_POOL_SIZE])
+
+    def test_the_claim_limit_follows_the_prs_at_once(self):
+        bot = pr_bot.Bot.__new__(pr_bot.Bot)
+        bot.login, bot.maintainers, bot.dry_run = 'boss', {'boss'}, False
+        bot.identify = bot.resolve_maintainers = lambda: None
+        for env, cap in (({}, 5), ({'SR_PRS_AT_ONCE': '1'}, 5), ({'SR_PRS_AT_ONCE': '5'}, 7),
+                         ({'SR_PRS_AT_ONCE': '5', 'SR_PR_CLAIM_LIMIT': '8'}, 8)):
+            with self.subTest(env=env), mock.patch.object(pr_bot, 'pin_git_credentials'), \
+                    mock.patch.object(pr_bot.pr_claims, 'Claims') as claims:
+                bot.github_env = env
+                bot.authenticate()
+                self.assertEqual(claims.call_args.kwargs['cap'], cap)
+
+    def test_five_prs_run_at_once_when_the_machine_has_room(self):
+        release, started = threading.Event(), []
+        self.addCleanup(release.set)
+
+        def arrived(pr, tree):
+            started.append((pr['number'], tree))
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*range(1, 8)), arrived)
+
+        def sleep(seconds):
+            time.sleep(0.2)
+            if len(started) >= 5:
+                release.set()
+        with mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers):
+            running = []
+            real = release.set
+            release.set = lambda: (running.append(len(started)), real())
+            pr_bot.poll(bot, 0, workers=5, at_once=5, sleep=sleep, rounds=4)
+        self.assertEqual(running[0], 5)
+        self.assertEqual(len({tree for _, tree in started[:5]}), 5)
+
+    def test_finished_compares_are_found_in_the_trees_of_the_added_slots(self):
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        task = bot.work / 'tree-4/.local/tasks/prbot-7-aaaaaaaa-0'
+        task.mkdir(parents=True)
+        self.assertEqual(bot.task_slot(7, 'a' * 40).tree, bot.work / 'tree-4')
 
     def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
         prs = self.prs(1, 2)
@@ -1431,6 +1477,55 @@ class PoolTests(WorkDir):
         self.assertEqual(pr_bot.poll(bot, 0, workers=1, sleep=sleep, restart_on=marker), 0)
         # One slot, one PR started before the pin changed; the other never started and the loop ended by itself.
         self.assertEqual(len(calls), 1)
+
+    def pinned_while_busy(self, board=None, step=60.0, watcher=types.SimpleNamespace(check=lambda: 'current')):
+        """The PRs taken by a bot whose PR 1 runs while a new revision is pinned at the first tick."""
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
+        release, first = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, taken, ticks = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            taken.append(pr['number'])
+            if pr['number'] == 1:
+                first.set()
+                release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+
+        def sleep(seconds):
+            ticks.append(1)
+            first.wait(5)
+            if len(ticks) == 1:
+                marker.write_text('new')
+                listing.append(2)
+            if len(ticks) == 6:
+                release.set()
+                listing.clear()
+            now[0] += step
+            self.assertLess(len(ticks), 500)
+            time.sleep(0.02)
+        with mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600):
+            self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, board=board, watcher=watcher,
+                                         clock=lambda: now[0]), 0)
+        return sorted(set(taken))  # the stand-in never settles a PR, so PR 2 is taken again each tick
+
+    def test_a_busy_bot_keeps_taking_prs_after_a_new_pin_and_restarts_when_none_runs(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(self.pinned_while_busy(), [1, 2])
+        self.assertEqual(out.getvalue().count('restarting onto it when no PR is running'), 1)
+
+    def test_a_busy_bot_that_ran_long_enough_restarts_onto_a_new_pin(self):
+        self.assertEqual(self.pinned_while_busy(step=3600.0), [1])
+
+    def test_a_pin_that_an_operator_wrote_does_not_wait_for_the_spacing(self):
+        self.assertEqual(self.pinned_while_busy(watcher=None), [1])
+
+    def test_an_update_command_does_not_wait_for_the_spacing(self):
+        board = types.SimpleNamespace(hurry=True, restart=False, due=lambda: False, end=lambda why: None,
+                                      keep_work=lambda: None)
+        self.assertEqual(self.pinned_while_busy(board), [1])
 
     def test_a_watcher_that_pins_a_new_revision_stops_the_loop_without_waiting_for_the_hourly_restart(self):
         marker = Path(tempfile.mkdtemp()) / 'pin'

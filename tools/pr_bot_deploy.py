@@ -147,7 +147,7 @@ class MainWatcher:
     The supervisor only deployed at (re)start, so a merged bot fix waited for the hourly restart. `check` is
     cheap when nothing changed (one `git fetch`); commits that touch only reconstruction content, reports,
     charts or inventory data keep the current pin without a restart. For a changed bot/policy head it checks that the
-    new bot starts and writes the pin; the poll loop's own pin watch then drains and exits. A head that does not start
+    new bot starts and writes the pin; the poll loop's own pin watch then restarts the bot, a busy one within hours (`pr_bot.UPDATE_EVERY`). A head that does not start
     is tried again after REFUSED_RETRY_AFTER (or immediately when origin/main moves).
     """
 

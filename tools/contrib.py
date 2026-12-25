@@ -1140,7 +1140,7 @@ def find_objdump(ctx):
     return None
 
 
-def write_pack(ctx, exe, fn, names):
+def write_pack(ctx, exe, fn, names, decompile=True):
     rva, size = fn['rva'], fn['size']
     dest = ctx.private / 'packs' / fn['build_id'] / f'0x{rva:x}'
     dest.mkdir(parents=True, exist_ok=True)
@@ -1158,7 +1158,7 @@ def write_pack(ctx, exe, fn, names):
             (dest / 'listing.txt').write_text(''.join(f'  +0x{r[0]:03x}  {r[2].upper()}\n' for r in rows))
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
-    if load_config(ctx).get('decompiler'):
+    if decompile and load_config(ctx).get('decompiler'):
         import contrib_decompiler
         contrib_decompiler.decompile(ctx, rva, dest, required=False)
     return dest, pack
@@ -3410,8 +3410,13 @@ def start(ctx, args, quiet=False):
 
     data = inventory(ctx.repo)
     target = target_manifest(ctx.repo)
+    # A written unit that only needs its task for `compare` has no use for the drafting hints, which take most of
+    # the time: the decompiler, the PDB and sibling lookups, and the open claims and PRs. It drafts nothing, so
+    # another person's claim does not stop it (`submit` still checks the claims), and it stays on this branch.
+    hints = not getattr(args, 'compare_only', False)
     # The GitHub lookups for the overlap advice do not depend on the unit, so they start now.
-    prefetch = background(prefetch_overlap_inputs, ctx) if not args.practice and not quiet else (lambda: None)
+    advise = hints and not args.practice and not quiet
+    prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
         fn = resolve_function(ctx, data, parse_rva(text))
@@ -3441,7 +3446,7 @@ def start(ctx, args, quiet=False):
     member_names = [PLAIN_NAME.fullmatch(fn.get('name') or '') for fn in fns]
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
-    if not args.practice and not quiet and not getattr(args, 'force', False):
+    if advise and not getattr(args, 'force', False):
         fresh = start_claim_conflicts(ctx, fns, target['build_id'])
         if fresh:
             first = min(fresh)
@@ -3478,7 +3483,7 @@ def start(ctx, args, quiet=False):
     # The open-PR lookup is network latency with no dependency on the rest of start: overlap it with the
     # local work and report it once that is done.
     overlap_job = None
-    if cpp and not args.practice and not quiet:
+    if cpp and advise:
         overlap_job = background(lambda: (prefetch(), overlap_items(ctx, [cpp]))[1])
     if cpp:
         header = Path(cpp).with_suffix('.h').as_posix()
@@ -3488,6 +3493,9 @@ def start(ctx, args, quiet=False):
     if area is None:
         raise Stop(USAGE, f'no area rule for class {cls} (reconstruction/README.md, "Layout")',
                    f'{ctx.cli} start {" ".join(args.rva)} --area <area>  (ask in your claim issue which area)')
+    if not hints and not (ctx.repo / cpp).is_file():
+        raise Stop(USAGE, f'--compare-only needs a written unit; {cpp} does not exist',
+                   f'{ctx.cli} start {" ".join(args.rva)}')
     tid = task_id_for(Path(cpp).stem, args.practice)
     tdir = task_dir(ctx, tid)
     old = attempt_progress.read_json(tdir / 'task.json')
@@ -3501,7 +3509,7 @@ def start(ctx, args, quiet=False):
     by_rva = {e['rva']: n for n, e in smap.items() if isinstance(e, dict) and isinstance(e.get('rva'), int)}
     functions = {parse_rva(f['rva']): f for f in old.get('functions', [])}
     for fn in fns:
-        dest, _pack = write_pack(ctx, exe, fn, names)
+        dest, _pack = write_pack(ctx, exe, fn, names, decompile=hints)
         entry = functions.setdefault(fn['rva'], {
             'rva': f'0x{fn["rva"]:x}', 'size': fn['size'],
             'symbol': by_rva.get(fn['rva']) or f'unbound:{fn["name"]}',
@@ -3520,12 +3528,13 @@ def start(ctx, args, quiet=False):
                        '(VS2015 Update 2) and `vs2015u1` (Update 1)')
     recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
-    sibling = sibling_section(ctx, cls, sorted(functions)) if cls else []
+    sibling = sibling_section(ctx, cls, sorted(functions)) if cls and hints else []
     if sibling:
         (tdir / 'sibling.md').write_text(f'# {cls}: pointers into the FNV decompilation (private)\n'
                                          + '\n'.join(sibling) + '\n')
     from header_index import advice as header_advice
-    declaration_advice = [hint for match in member_names if match for hint in header_advice(ctx.repo, *match.groups())]
+    declaration_advice = [hint for match in member_names if match and hints
+                          for hint in header_advice(ctx.repo, *match.groups())]
     created = []
     existing = (ctx.repo / cpp).is_file()
     extending_skeleton = existing and BODY_MARKER in (ctx.repo / cpp).read_text(encoding='utf-8-sig')
@@ -3556,7 +3565,7 @@ def start(ctx, args, quiet=False):
         write_source(ctx.repo / cpp, cpp_text)
         created.append(cpp)
         save_config(ctx, drafted_by=drafted)
-    if not args.practice and (created or extending_skeleton):
+    if hints and not args.practice and (created or extending_skeleton):
         drafted = args.drafted_by or load_config(ctx).get('drafted_by') or 'unknown'
         text = (ctx.repo / cpp).read_text()
         claimed = rva_headers.claimed_rvas([text, (ctx.repo / header).read_text() if (ctx.repo / header).is_file() else ''])
@@ -3587,7 +3596,7 @@ def start(ctx, args, quiet=False):
             'drafter_model': getattr(args, 'model', None) or load_config(ctx).get('model') or load_config(ctx).get('drafted_by'),
             'contrib': {'practice': bool(args.practice), 'unit': [header, cpp], 'profile': prof['name']}}
     branch = None
-    if not args.no_branch and not args.practice:
+    if hints and not args.no_branch and not args.practice:  # another branch could hold an older copy of the unit
         branch = f'contrib/{tdir.name[len("contrib-"):]}'
         exists = ctx.run(['git', 'rev-parse', '--verify', '--quiet', branch], cwd=ctx.repo,
                          capture_output=True).returncode == 0
@@ -3597,16 +3606,18 @@ def start(ctx, args, quiet=False):
     (tdir / 'task.json').write_text(json.dumps(task, indent=2) + '\n')
     refresh_symbols(ctx, tdir, target['build_id'])
     packs = [f['pack'] for f in task['functions']]
-    pdb, suggestions = pdb_names(ctx), {}
+    pdb, suggestions = pdb_names(ctx) if hints else None, {}
     for fn in fns:
         found = pdb.suggest(fn['rva']) if pdb else None
         if found:
             suggestions[f'0x{fn["rva"]:x}'] = {'name': found.name, 'label': found.label, 'source': found.source}
-    import x64_lookup
-    x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
-                                             ctx.local / 'sources', find_objdump(ctx), exe, fns)
-    x64_lookup.write_record(tdir, x64_record)
-    fact_lines = pdb_fact_lines(ctx, fns)
+    x64_lines, fact_lines = [], []
+    if hints:
+        import x64_lookup
+        x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
+                                                 ctx.local / 'sources', find_objdump(ctx), exe, fns)
+        x64_lookup.write_record(tdir, x64_record)
+        fact_lines = pdb_fact_lines(ctx, fns)
     if overlap_job:
         import unit_overlap
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
@@ -3624,9 +3635,9 @@ def start(ctx, args, quiet=False):
                     + (' and decomp.c (untrusted hint)' if (Path(p) / 'decomp.c').is_file() else ''))
         if sibling:
             ctx.say(f'sibling source pointers (FNV; shape and names only, never evidence): {tdir / "sibling.md"}')
-        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
+        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns) if hints else []:
             ctx.say(line)
-        if cls:
+        if cls and hints:
             for line in symbol_name_hints(ctx.repo, cls, fns):
                 ctx.say(line)
         for line in fact_lines:
@@ -3637,8 +3648,8 @@ def start(ctx, args, quiet=False):
                 + f' Hard cap: {prof["contrib_max_tries"]} compare runs. {prof["cost"]}')
     return OK, {'task': tdir.name, 'unit': [header, cpp], 'created': created, 'packs': packs, 'branch': branch,
                 'practice': bool(args.practice), 'declarations': declaration_advice,
-                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json'),
-                 'pdb': pdb_hints(ctx.repo, fns),
+                'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json') if hints else None,
+                 'pdb': pdb_hints(ctx.repo, fns) if hints else [],
                 'pdb_facts': fact_lines,
                 'profile': prof['name'], 'read': prof['contrib_docs'], 'max_tries': prof['contrib_max_tries'],
                 'cost': prof['cost'], **({'pdb_names': suggestions} if suggestions else {})}, \
@@ -5846,6 +5857,8 @@ def parser():
     s.add_argument('--profile', choices=CONTRIB_PROFILES,
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
+    s.add_argument('--compare-only', action='store_true',
+                   help='the unit is written: prepare its compare task on this branch, without the drafting hints (much faster)')
     s.add_argument('--force', action='store_true', help=argparse.SUPPRESS)
     s = sub.add_parser('compare')
     s.add_argument('task', nargs='?')
