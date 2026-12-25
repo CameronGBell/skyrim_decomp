@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; declarations and names as labelled below
 // Adapted bodies: SpinLockGuard::SpinLockGuard and SpinLockGuard::~SpinLockGuard follow BSSpinLockGuard in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); the lock is a pointer that is tested first.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// VirtualMachine, VirtualMachine::Initialize, initialized, typeInfoLock, objectTypeToTypeID, runningStacksLock, waitingLatentReturns, attachedScriptsLock, objectLock, objectTable, saveGameVersion: CRASHLOGGER_PDB(59818@2026.10.24)
+// VirtualMachine, VirtualMachine::Initialize, initialized, typeInfoLock, objectTypeToTypeID, runningStacksLock, waitingLatentReturns, attachedScriptsLock, objectLock, objectTable: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScript, BSScript::Internal, IVMObjectBindInterface, IVMSaveLoadInterface: EXE_RTTI
-// GetScriptObjectType1, GetTypeIDForScriptObject, FindBoundObject, IsWaitingOnLatent, a_className, a_typeID, a_handle, a_result, a_stackID, a_out, a_storage, SaveGame, LoadGame, MarkSaveInvalid, GetSaveGameVersion, CleanupSave, DropAllRunningData, GetStackByID, GetWritableStringTable, GetWritableStringTable2, GetReadableStringTable, GetWritableTypeTable, GetWritableTypeTable2, GetReadableTypeTable, CreateEmptyTasklet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetScriptObjectType1, GetTypeIDForScriptObject, FindBoundObject, IsWaitingOnLatent, a_className, a_typeID, a_handle, a_result, a_stackID, a_out, SaveGame, LoadGame, MarkSaveInvalid, GetSaveGameVersion, CleanupSave, DropAllRunningData, GetStackByID, GetWritableStringTable, GetWritableStringTable2, GetReadableStringTable, GetWritableTypeTable, GetWritableTypeTable2, GetReadableTypeTable, CreateEmptyTasklet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_06, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholder names of the community header
-// Function14bc440, Function14bda90, ScriptTable, ScriptTable::GetAt, SpinLockGuard, lock, a_lock, a_key, a_value, a_unk, unk00, unk0020, unk00C8, unk01E8, unk827E, unk9320, unk9380, unk93A8, unk9478, unk94CA: GUESS(low)
+// Function14bc440, Function14bda90, ScriptTable, ScriptTable::GetAt, SpinLockGuard, lock, a_lock, a_key, a_value, a_unk, unk00, unk0020, unk00C8, unk01E8, unk827E, unk9320, unk9380, unk93A8, unk9478, unk94C8: GUESS(low)
+// ScriptTable::capacity, ScriptTable::free, ScriptTable::good, ScriptTable::sentinel, ScriptTable::entries, unk20: GUESS(low); the names follow BSTScatterTable in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // ScriptTable: GUESS(low) STANDIN; the engine's hash map, of which only the lookup is called here
 #pragma once
 
@@ -15,7 +16,6 @@
 
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/BSSpinLock.h"
-#include "../bscore/BSStorage.h"
 #include "IVirtualMachine.h"
 
 // Takes a lock for a scope.
@@ -60,7 +60,13 @@ public:
     // Copies the value stored under the key. False if there is none.
     bool GetAt(const Key& a_key, Value& a_value) const;  // external: 0x14ca030, 0x14c9f60, 0x14ca460
 
-    std::uint8_t unk00[0x30];  // 00
+    std::uint8_t  unk00[0x0C];  // 00
+    std::uint32_t capacity;     // 0C
+    std::uint32_t free;         // 10
+    std::uint32_t good;         // 14
+    const void*   sentinel;     // 18, marks the end of a chain
+    std::uint64_t unk20;        // 20
+    void*         entries;      // 28
 };
 
 struct IVMObjectBindInterface
@@ -86,7 +92,7 @@ public:
     virtual void Unk_0B() = 0;                                                    // 0B
     virtual void Unk_0C() = 0;                                                    // 0C
     virtual void Unk_0D() = 0;                                                    // 0D
-    virtual bool Unk_0E(const BSStorage& a_storage, VMHandle& a_handle) = 0;      // 0E
+    virtual void Unk_0E() = 0;                                                    // 0E
     virtual void GetStackByID() = 0;                                              // 0F
     virtual void GetWritableStringTable() = 0;                                    // 10
     virtual void GetWritableStringTable2() = 0;                                   // 11
@@ -108,7 +114,6 @@ public:
     bool FindBoundObject(VMHandle a_handle, const char* a_className, BSTSmartPointer<Object>& a_result) const override;        // compared: 0x14b2710
     bool IsWaitingOnLatent(VMStackID a_stackID) const override;                                                                // compared: 0x14b4770
     bool Unk_0A(VMHandle a_handle, BSTSmartPointer<Object>& a_out) override;                                                   // compared: 0x14b8b80
-    bool Unk_0E(const BSStorage& a_storage, VMHandle& a_handle) override;                                                      // compared: 0x14b8d20
 
     bool Initialize();  // compared: 0x14b01c0
 
@@ -133,8 +138,7 @@ public:
     BSSpinLock objectLock;                                                   // 9440
     ScriptTable<VMHandle, BSTSmartPointer<Object>> objectTable;              // 9448
     std::uint8_t unk9478[0x50];                                              // 9478
-    std::uint16_t saveGameVersion;                                           // 94C8; the PDB layout shows one byte, the listing reads two
-    std::uint8_t unk94CA[0x6];                                               // 94CA
+    std::uint8_t unk94C8[0x8];                                               // 94C8
 };
 }
 }
@@ -147,4 +151,3 @@ static_assert(offsetof(BSScript::Internal::VirtualMachine, waitingLatentReturns)
 static_assert(offsetof(BSScript::Internal::VirtualMachine, attachedScriptsLock) == 0x93A0, "attachedScriptsLock offset");
 static_assert(offsetof(BSScript::Internal::VirtualMachine, objectLock) == 0x9440, "objectLock offset");
 static_assert(offsetof(BSScript::Internal::VirtualMachine, objectTable) == 0x9448, "objectTable offset");
-static_assert(offsetof(BSScript::Internal::VirtualMachine, saveGameVersion) == 0x94C8, "saveGameVersion offset");
