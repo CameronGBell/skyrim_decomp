@@ -7,10 +7,11 @@
 // Adapted bodies: BSScrapArray::RemoveLast and BSScrapArray::DestructItems, inlined from the included IPathingNodeGenerator_12418c0.h; the function itself is original
 #include "WaterPathPathingNodeGenerator_1241da0.h"
 
-// Adds a node with the location of the triangle point and the given direction, then places it on the water. Takes the node
-// off the array again, and returns false, when that fails.
+// Adds a node with the location of the triangle point and the given direction, then tries to place it on the water. Takes the
+// node off the array again, and returns false, when that fails.
 bool WaterPathPathingNodeGenerator::AddNode(const NavMeshTrianglePoint11b6760& a_point, const NiPoint3& a_tangent)
 {
+    // NOTE: original ignores a failed Add; the steps below then work on the node before it, or outside an empty array.
     nodes->Add(BSPathingLocation(a_point), a_tangent);
     const bool placed = PlaceLastNode();
     if (!placed) {
