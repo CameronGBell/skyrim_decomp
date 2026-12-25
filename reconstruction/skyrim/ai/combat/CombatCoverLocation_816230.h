@@ -53,7 +53,10 @@ struct PointPair_814900
 // The cover that a location stands for; the constructor copies it whole.
 struct CombatCover_814900
 {
-    std::uint8_t      unk00[4]; // 00
+    std::uint8_t      unk00;    // 00
+    std::uint8_t      unk01;    // 01
+    std::uint8_t      unk02;    // 02
+    std::uint8_t      unk03;    // 03
     CombatSpot_814900 spot;     // 08
     std::uint32_t     unk20;    // 20, the reservation is looked up by it
     PointPair_814900  unk24;    // 24

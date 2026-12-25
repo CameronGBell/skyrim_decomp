@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "BGSTerrainBlock_511400.h"
 
-// Takes the block's root off the land node of its level when the parts needed for that exist, removes registered water
+// Takes the root off the land node of the block level, when there is a root or a terrain, a tile with a world and the land;
+// removes registered water
 // and marks the block as not attached.
 // NOTE: original clears the registered flag inside the loop, so water is removed for the first child of the detail node only.
 void BGSTerrainBlock::Detach()

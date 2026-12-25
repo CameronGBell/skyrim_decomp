@@ -10,10 +10,10 @@
 // the values that place the spot, and then the rest of the record.
 void Function8134c0(CombatCover_814900* a_cover, BGSLoadGameBuffer* a_buffer)
 {
-    a_buffer->LoadDataEndian(&a_cover->unk00[0], sizeof(std::uint8_t), 1);
-    a_buffer->LoadDataEndian(&a_cover->unk00[1], sizeof(std::uint8_t), 1);
-    a_buffer->LoadDataEndian(&a_cover->unk00[2], sizeof(std::uint8_t), 1);
-    a_buffer->LoadDataEndian(&a_cover->unk00[3], sizeof(std::uint8_t), 1);
+    a_buffer->LoadDataEndian(&a_cover->unk00, sizeof(std::uint8_t), 1);
+    a_buffer->LoadDataEndian(&a_cover->unk01, sizeof(std::uint8_t), 1);
+    a_buffer->LoadDataEndian(&a_cover->unk02, sizeof(std::uint8_t), 1);
+    a_buffer->LoadDataEndian(&a_cover->unk03, sizeof(std::uint8_t), 1);
     Reader8134c0 reader(a_buffer);
     std::uint32_t navmeshID = 0;
     reader.ReadID(navmeshID);
