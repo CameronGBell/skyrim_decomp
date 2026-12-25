@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4311348c3f9b3ca45c255284b42fd6bcc902138db7e2e15cb930181b7165f03c.json",
+  "versions": [
+    {
+      "sha256": "4311348c3f9b3ca45c255284b42fd6bcc902138db7e2e15cb930181b7165f03c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function942370@@YA_NPEBUScriptValue_942370@@N@Z",
+        "?g_methodName_942370@@3QBDB",
+        "?InvokeScriptMethod_942370@@YAXPEAX0PEAUScriptValue_942370@@PEBDPEBU1@_K_N@Z",
+        "?ReleaseScriptValue_942370@@YAXPEAXPEAUScriptValue_942370@@0@Z",
+        "??1ScriptValue_942370@@QEAA@XZ"
+      ]
+    }
+  ]
+}

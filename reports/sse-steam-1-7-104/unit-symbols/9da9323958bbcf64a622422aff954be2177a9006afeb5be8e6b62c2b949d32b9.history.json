@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9da9323958bbcf64a622422aff954be2177a9006afeb5be8e6b62c2b949d32b9.json",
+  "versions": [
+    {
+      "sha256": "9da9323958bbcf64a622422aff954be2177a9006afeb5be8e6b62c2b949d32b9",
+      "base": null,
+      "added": [
+        "?PartitionFixedOrKeyframed@@YAXAEAU?$hkArray@UConstraintViolation@@@@AEAHH@Z"
+      ]
+    }
+  ]
+}

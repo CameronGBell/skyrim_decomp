@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/383d9b3b4e526ac6e6b49c78d04f8fdb9bdc8529e63f660e9eac3d66dcb55872.json",
+  "versions": [
+    {
+      "sha256": "383d9b3b4e526ac6e6b49c78d04f8fdb9bdc8529e63f660e9eac3d66dcb55872",
+      "base": null,
+      "added": [
+        "??0hkpHingeConstraintData@@QEAA@XZ",
+        "??_7hkpHingeConstraintData@@6B@",
+        "??0Atoms@hkpHingeConstraintData@@QEAA@XZ"
+      ]
+    }
+  ]
+}

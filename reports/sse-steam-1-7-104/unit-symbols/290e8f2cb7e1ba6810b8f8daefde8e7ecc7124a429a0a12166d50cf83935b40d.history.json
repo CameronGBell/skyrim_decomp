@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/290e8f2cb7e1ba6810b8f8daefde8e7ecc7124a429a0a12166d50cf83935b40d.json",
+  "versions": [
+    {
+      "sha256": "290e8f2cb7e1ba6810b8f8daefde8e7ecc7124a429a0a12166d50cf83935b40d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function380c90@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?g_31e0138@@3PEAXEA",
+        "?Function1253270@@YA?AW4QueryResult@@PEAXAEAVBSString@@@Z",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_text1844728@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?g_text18446e8@@3QBDB",
+        "?g_text1844690@@3QBDB",
+        "?g_text1844640@@3QBDB",
+        "?g_emptyText1b58020@@3QBDB",
+        "?g_format1844618@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

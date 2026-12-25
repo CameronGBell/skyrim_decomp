@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
@@ -130,6 +131,36 @@ class VerifyFunctionTests(unittest.TestCase):
         self.assertEqual(report['result'], 'error')
         self.assertEqual(report['acceptance'], 'not-evaluated')
         self.assertIn('ERROR', text)
+
+    def constant_inputs(self, rva=None):
+        """Inputs whose code refers to a constant whose name spells its value, bound at `rva` if given."""
+        name = 'constant_' + '3f800000' * 4
+        relocs = [(offset, name if symbol == sp.BASE else symbol, kind) for offset, symbol, kind in sp.RELOCS]
+        with mock.patch.dict(sp.LAYOUT, {name: sp.LAYOUT[sp.BASE]}), mock.patch.object(sp, 'BASE', name):
+            paths = self.write_inputs(obj=sp.coff_object(relocs=relocs))
+        symbols = json.loads(paths['symbols.json'].read_text())
+        del symbols['symbols'][name]
+        if rva is not None:
+            symbols['symbols'][name] = {'rva': rva, 'size': 4}
+        paths['symbols.json'].write_text(json.dumps(symbols))
+        return paths
+
+    def test_a_failure_naming_a_constant_is_a_fail_and_not_a_comparator_error(self):
+        for rva, reason in ((None, 'unresolved-symbol'), (sp.LAYOUT[sp.BASE] + 4, 'relocation-target-mismatch')):
+            with self.subTest(reason=reason):
+                status, text, report = self.verify(self.constant_inputs(rva))
+                self.assertEqual((status, report['result'], report['reason']), (1, 'fail', reason))
+                self.assertIn('constant_<hex>', report['detail'])
+                self.assert_no_bytes(text)
+
+    def test_a_constant_bound_to_its_address_still_passes(self):
+        status, _, report = self.verify(self.constant_inputs(sp.LAYOUT[sp.BASE]))
+        self.assertEqual((status, report['reason']), (0, 'all-checks-passed'))
+
+    def test_any_other_comparator_crash_stays_an_error(self):
+        paths = self.write_inputs(task_overrides={'symbol': 'f_' + 'ab' * 8})
+        status, _, report = self.verify(paths)
+        self.assertEqual((status, report['result']), (2, 'error'))
 
     def test_diagnostics_must_stay_private(self):
         paths = self.write_inputs()

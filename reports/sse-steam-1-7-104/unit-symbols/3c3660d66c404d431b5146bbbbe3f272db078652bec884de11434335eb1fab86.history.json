@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c3660d66c404d431b5146bbbbe3f272db078652bec884de11434335eb1fab86.json",
+  "versions": [
+    {
+      "sha256": "3c3660d66c404d431b5146bbbbe3f272db078652bec884de11434335eb1fab86",
+      "base": null,
+      "added": [
+        "__real@40000000",
+        "?CalculateDoFavor@TESObjectDOOR@@UEAA_NPEAVActor@@_NPEAVTESObjectREFR@@M@Z",
+        "?GetTeleport@TESObjectREFR@@QEBAPEAVDoorTeleportData@@XZ",
+        "?GetLock@TESObjectREFR@@QEBAPEAUREFR_LOCK@@XZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?ProcessGreet@AIProcess@@QEAA_NPEAVActor@@W4DIALOGUE_TYPE@@W4DIALOGUE_SUBTYPE@@PEAVTESObjectREFR@@PEAVBGSDialogueBranch@@_N555@Z",
+        "?HasObjects@Actor@@QEBA_NPEAVTESBoundObject@@W4PACKAGE_OBJECT_TYPE@@HIAEAW43@@Z",
+        "?GetLockLevel@REFR_LOCK@@QEBA?AW4LOCK_LEVEL@@PEBVTESObjectREFR@@@Z",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?g_lockpick31df2b0@@3PEAVTESBoundObject@@EA",
+        "?GetLevel@REFR_LOCK@@QEBAHPEBVTESObjectREFR@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cbb5669337c89accf652ae3fc22d242d9415f601f45ea7aa687f039b2d1dd52d.json",
+  "versions": [
+    {
+      "sha256": "cbb5669337c89accf652ae3fc22d242d9415f601f45ea7aa687f039b2d1dd52d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b36f0@ModManager@@SAXAEAVGFxValue@@@Z",
+        "?g_modNameKey_20b4760@@3PEBDEB",
+        "?GetStringMember_6476e0@@YAXAEAVGFxValue@@PEBDAEAVBSFixedString@@@Z",
+        "?UninstallMod_5b3840@@YA_NPEBD@Z",
+        "??_C@_0BA@ENECIKEB@uninstallQueued@",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "??_C@_0O@HKDAILEK@installQueued@",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_modMenu_32111b0@@3VGFxValue@@A",
+        "??_C@_0BD@PKLPIENF@onDataObjectChange@",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b77c976ba74d7c88f7ee9c41f3329cfb6181e1945994a57cc333f0573401595.json",
+  "versions": [
+    {
+      "sha256": "6b77c976ba74d7c88f7ee9c41f3329cfb6181e1945994a57cc333f0573401595",
+      "base": null,
+      "added": [
+        "local-uz6dc26i-2jdmsar6-nj2dpdqm-dpqgcz4t-butiroom-ozcnxfqw-lggq",
+        "_Init_thread_epoch",
+        "?$TSS0@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@XZ@4HA",
+        "?instance@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@XZ@4V1@A",
+        "?kProcedureDialogueActivateParamTypes@@3QBUBGSProcedureParamInfo@@B",
+        "?kLocationName_181cae8@@3QBDB",
+        "?$TSS0@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4HA",
+        "?instance@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4V1@A",
+        "?kLookAtTargetName_18c99f0@@3QBDB",
+        "?$TSS0@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@@@YAPEAV?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@XZ@4HA",
+        "?instance@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@@@YAPEAV?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@XZ@4V1@A",
+        "_Init_thread_header",
+        "??_7?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@6B@",
+        "local-fp4mhqmw-wtbdj74e-p4ukajus-sai7j75c-zkupkhjt-vss4zvyb-7gba",
+        "atexit",
+        "_Init_thread_footer",
+        "??_7?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@6B@",
+        "local-yltxgznd-42dj6uam-kcd6ximl-b7mdmcrq-ixlk3wt2-m75e7nvv-droa",
+        "??_7?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@6B@",
+        "local-4huyw6yd-qophtmxn-xdmvdo3v-r6li2tc4-4ztbraxk-od22yynw-b2ia"
+      ]
+    }
+  ]
+}

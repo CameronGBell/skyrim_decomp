@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e456a4dff1adeb55b3101776b36396795e230ee3c22eb30d236e6e1af017729.json",
+  "versions": [
+    {
+      "sha256": "4e456a4dff1adeb55b3101776b36396795e230ee3c22eb30d236e6e1af017729",
+      "base": null,
+      "added": [
+        "?AddEventHandler@GRenderer@@UEAA_NPEAVGRendererEventHandler@@@Z",
+        "?RemoveEventHandler@GRenderer@@UEAAXPEAVGRendererEventHandler@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ccfffdc8d8585e6c450c7b9f4fcd4da5a4a64c3ce29d7d08e0160b97889955e.json",
+  "versions": [
+    {
+      "sha256": "8ccfffdc8d8585e6c450c7b9f4fcd4da5a4a64c3ce29d7d08e0160b97889955e",
+      "base": null,
+      "added": [
+        "?Function66fc40@ActorProcess_66fc40@@QEBAPEAVTESForm@@AEBI@Z",
+        "?GetEquippedRightHand@ActorProcess@@QEBAPEAVTESForm@@XZ",
+        "?GetEquippedLeftHand@ActorProcess@@QEBAPEAVTESForm@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b13776747835d2d9d5c1bce25d26f6259179f1911945f95c00e01ee23d902cf5.json",
+  "versions": [
+    {
+      "sha256": "b13776747835d2d9d5c1bce25d26f6259179f1911945f95c00e01ee23d902cf5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Reset@ScrapTableOwner@@QEAAXXZ",
+        "?DeleteObject@QueuePointer@@QEAAXPEAUNameQueue@@@Z",
+        "??1Function_14ae2e0@@QEAA@XZ",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

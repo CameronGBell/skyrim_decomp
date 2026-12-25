@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61ea016fb78bde983964c835235b00b5ca0c8780bb26e943bd25a25d2ddcbb9a.json",
+  "versions": [
+    {
+      "sha256": "61ea016fb78bde983964c835235b00b5ca0c8780bb26e943bd25a25d2ddcbb9a",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?getProcessId@hkProcessFactory_115a710@@QEAAHPEBD@Z",
+        "?Functionaa58f0@@YAHPEBD0@Z"
+      ]
+    }
+  ]
+}

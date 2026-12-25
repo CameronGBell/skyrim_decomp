@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6216aa8b051cc6d003df87911261fff513a09f2a114142c582325d0999f80134.json",
+  "versions": [
+    {
+      "sha256": "6216aa8b051cc6d003df87911261fff513a09f2a114142c582325d0999f80134",
+      "base": null,
+      "added": [
+        "?AttachLight@Projectile_7fc140@@QEAAXXZ",
+        "?GenDynamic@TESObjectLIGH_7fc140@@QEAAPEAVNiLight_7fc140@@PEAVTESObjectREFR_7fc140@@PEAUNiAVObject_7fc140@@_N22@Z"
+      ]
+    }
+  ]
+}

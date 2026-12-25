@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SpeakSoundHelper@TESObjectREFR@@QEAAXPEBDAEAVBSSoundHandle@@PEAVBGSSoundOutput@@@Z": {
+      "rva": 3106560,
+      "size": 240
+    },
+    "?GetDefaultObject@@YAPEAVTESForm@@H@Z": {
+      "rva": 1393728,
+      "size": null
+    },
+    "?g_soundFolder1806250@@3QBDB": {
+      "rva": 25190992,
+      "size": null
+    },
+    "?PreparePath@BSResource@@YAPEBDPEADIPEBD1@Z": {
+      "rva": 15523504,
+      "size": null
+    },
+    "??0ID@BSResource@@QEAA@PEBD@Z": {
+      "rva": 15548032,
+      "size": null
+    },
+    "?GetAudioManager@@YAPEAVBSAudioManager@@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?BuildSoundDataFromFile@BSAudioManager@@QEAAXAEAVBSSoundHandle@@AEBUID@BSResource@@IIPEBD@Z": {
+      "rva": 13414768,
+      "size": null
+    },
+    "?SetPriority@BSSoundHandle@@QEAAXI@Z": {
+      "rva": 13410144,
+      "size": null
+    },
+    "?SetOutputModel@BSSoundHandle@@QEAAXPEAVBSISoundOutputModel@@@Z": {
+      "rva": 13408224,
+      "size": null
+    },
+    "?SetObjectToFollow@BSSoundHandle@@QEAAXPEAVNiAVObject@@@Z": {
+      "rva": 13409200,
+      "size": null
+    },
+    "?Play@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13407696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SpeakSoundHelper@TESObjectREFR@@QEAAXPEBDAEAVBSSoundHandle@@PEAVBGSSoundOutput@@@Z",
+        "rva": "0x2f6700",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultObject@@YAPEAVTESForm@@H@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_soundFolder1806250@@3QBDB",
+        "rva": "0x1806250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PreparePath@BSResource@@YAPEBDPEADIPEBD1@Z",
+        "rva": "0xecdeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ID@BSResource@@QEAA@PEBD@Z",
+        "rva": "0xed3e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAudioManager@@YAPEAVBSAudioManager@@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildSoundDataFromFile@BSAudioManager@@QEAAXAEAVBSSoundHandle@@AEBUID@BSResource@@IIPEBD@Z",
+        "rva": "0xccb170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPriority@BSSoundHandle@@QEAAXI@Z",
+        "rva": "0xcc9f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetOutputModel@BSSoundHandle@@QEAAXPEAVBSISoundOutputModel@@@Z",
+        "rva": "0xcc97e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetObjectToFollow@BSSoundHandle@@QEAAXPEAVNiAVObject@@@Z",
+        "rva": "0xcc9bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Play@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc95d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

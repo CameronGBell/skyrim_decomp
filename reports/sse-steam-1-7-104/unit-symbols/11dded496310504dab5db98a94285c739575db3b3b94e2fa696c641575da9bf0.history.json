@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11dded496310504dab5db98a94285c739575db3b3b94e2fa696c641575da9bf0.json",
+  "versions": [
+    {
+      "sha256": "11dded496310504dab5db98a94285c739575db3b3b94e2fa696c641575da9bf0",
+      "base": null,
+      "added": [
+        "?Function154c800@@YAXAEAUConstantBuffer154be50@@IAEBUVector154c800@@@Z",
+        "?g_currentPixelShader@@3PEAUPixelShader@BSGraphics@@EA"
+      ]
+    }
+  ]
+}

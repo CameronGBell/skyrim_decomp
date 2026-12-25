@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function7a13f0@@YA_NAEBUBSFixedString@@@Z": {
+      "rva": 8000496,
+      "size": 495
+    },
+    "?QClassType@ClassTypeLeaf11d34e0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18691296,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1224a00@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19024384,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1223840@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19019840,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1230c40@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19074112,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf121b970@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18987376,
+      "size": null
+    },
+    "?QClassAgentType@MovementHandlerAgentSprintActionTrigger@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8018720,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf7a56f0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8017648,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1221240@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19010112,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122af40@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19050304,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122c550@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19055952,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122c1e0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19055072,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122bed0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19054288,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122cac0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19057344,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf11cd050@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18665552,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf11ca860@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18655328,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf7aad00@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8039680,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1227650@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19035728,
+      "size": null
+    },
+    "?QClassAgentType@MovementHandlerAgentPlayerControls@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8011536,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122d670@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19060336,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf121c660@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18990688,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf121dc80@@SAAEBUBSFixedString@@XZ": {
+      "rva": 18996352,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122f680@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19068544,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1222350@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19014480,
+      "size": null
+    },
+    "?QClassAgentType@MovementTweenerAgentNodeFollower@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8042048,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf7a2b00@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8006400,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf7a78d0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 8026320,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf122cf50@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19058512,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1233270@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19083888,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf12340c0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19087552,
+      "size": null
+    },
+    "?QClassType@ClassTypeLeaf1227ff0@@SAAEBUBSFixedString@@XZ": {
+      "rva": 19038192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function7a13f0@@YA_NAEBUBSFixedString@@@Z",
+        "rva": "0x7a13f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf11d34e0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x11d34e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1224a00@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1224a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1223840@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1223840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1230c40@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1230c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf121b970@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x121b970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassAgentType@MovementHandlerAgentSprintActionTrigger@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7a5b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf7a56f0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7a56f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1221240@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1221240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122af40@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122af40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122c550@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122c550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122c1e0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122c1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122bed0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122bed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122cac0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122cac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf11cd050@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x11cd050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf11ca860@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x11ca860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf7aad00@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7aad00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1227650@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1227650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassAgentType@MovementHandlerAgentPlayerControls@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7a3f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122d670@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122d670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf121c660@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x121c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf121dc80@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x121dc80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122f680@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122f680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1222350@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1222350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassAgentType@MovementTweenerAgentNodeFollower@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7ab640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf7a2b00@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7a2b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf7a78d0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x7a78d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf122cf50@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x122cf50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1233270@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1233270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf12340c0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x12340c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QClassType@ClassTypeLeaf1227ff0@@SAAEBUBSFixedString@@XZ",
+        "rva": "0x1227ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96ab22731c37cc3ead46e189a6464d74ce1d4beb98256517ece3c298056d4066.json",
+  "versions": [
+    {
+      "sha256": "96ab22731c37cc3ead46e189a6464d74ce1d4beb98256517ece3c298056d4066",
+      "base": null,
+      "added": [
+        "?LoadBuffer@BGSPackageDataObjectList@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?sub_140597CF0@BGSLoadFormBuffer@@QEAAIXZ",
+        "?SetSize@?$BSTArray@VObjectListItem_452460@@@@QEAA_NI@Z"
+      ]
+    }
+  ]
+}

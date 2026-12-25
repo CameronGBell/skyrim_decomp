@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd4327b4b79bfaa4624d6fa275800c5f7cc47be71afe1f04b23859ac662ea5ad.json",
+  "versions": [
+    {
+      "sha256": "fd4327b4b79bfaa4624d6fa275800c5f7cc47be71afe1f04b23859ac662ea5ad",
+      "base": null,
+      "added": [
+        "??0hkpSimulationIsland@@QEAA@PEAVhkpWorld@@@Z",
+        "??_7hkpSimulationIsland@@6B@"
+      ]
+    }
+  ]
+}

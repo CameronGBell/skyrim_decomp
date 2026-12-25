@@ -1,0 +1,230 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a769cae2bd4837884c07cfad14e6bed8d4efadec262b509747643fad841452f8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/skyrim/ai/combat/CombatActorRef.h",
+          "reconstruction/skyrim/ai/combat/CombatInventoryItem.h",
+          "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp",
+          "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.h",
+          "reconstruction/skyrim/ai/combat/CombatObject.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "9c700eaccf2c0014d6113d31e506f69cec7509d6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "6b6afcb1d454279b424994ace39484eed9e694fb",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "ba0090fc3e236764294bdcd265b67c98212e1a516aa6a582d04e59c21c204c53",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "61fecf3bad6836ec371b0e4542d0cabe7c1043181ee8e4a099bf4d83d3f85660",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51847752519,
+    "rva": "0x82dcd0",
+    "schema": 2,
+    "source_sha256": "52804495f2e871689c890b9bb4c5fa7d5567c2fcaddfad05f29eef8b90735838",
+    "status": "pass",
+    "symbols": [
+      "?CalculateScore@CombatInventoryItemShield@@UEAAMPEAVCombatController@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "ba0090fc3e236764294bdcd265b67c98212e1a516aa6a582d04e59c21c204c53",
+      "normalized_sha256": "61fecf3bad6836ec371b0e4542d0cabe7c1043181ee8e4a099bf4d83d3f85660",
+      "rva": 8576208,
+      "size": 235
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-5",
+  "function_id": "sse-steam-1-7-104-0x82dcd0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c57823b1d435a7d21083a4464c8399a29141d10f8d5c98f0a8df068993b2ba88",
+          "code_sections": 3,
+          "object_sha256": "a769cae2bd4837884c07cfad14e6bed8d4efadec262b509747643fad841452f8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 223,
+          "code_bytes_total": 235,
+          "eh": {
+            "bytes": 116,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 3,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23758978,
+              12
+            ],
+            [
+              23758990,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 8576208,
+          "size": 235,
+          "symbol": "?CalculateScore@CombatInventoryItemShield@@UEAAMPEAVCombatController@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp",
+          "source_revision": "52804495f2e871689c890b9bb4c5fa7d5567c2fcaddfad05f29eef8b90735838"
+        },
+        "symbol_map_sha256": "6e88700813aad282c76c1a7eece4a5279aa003c2f5796e49837f3a4477721df4",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x82dcd0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp",
+    "digest": "52804495f2e871689c890b9bb4c5fa7d5567c2fcaddfad05f29eef8b90735838",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/skyrim/ai/combat/CombatActorRef.h",
+      "reconstruction/skyrim/ai/combat/CombatInventoryItem.h",
+      "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp",
+      "reconstruction/skyrim/ai/combat/CombatInventoryItemShield_82df60.h",
+      "reconstruction/skyrim/ai/combat/CombatObject.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/6e88700813aad282c76c1a7eece4a5279aa003c2f5796e49837f3a4477721df4.json",
+    "sha256": "6e88700813aad282c76c1a7eece4a5279aa003c2f5796e49837f3a4477721df4"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

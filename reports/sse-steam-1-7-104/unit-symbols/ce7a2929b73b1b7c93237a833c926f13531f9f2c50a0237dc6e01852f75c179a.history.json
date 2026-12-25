@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce7a2929b73b1b7c93237a833c926f13531f9f2c50a0237dc6e01852f75c179a.json",
+  "versions": [
+    {
+      "sha256": "ce7a2929b73b1b7c93237a833c926f13531f9f2c50a0237dc6e01852f75c179a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ForEach@AliasArray@@QEBA?AW4ForEachResult@BSContainer@@AEAUAliasDumpFunctor@@@Z",
+        "?g_refAliasType31e0290@@3VPooledString@@B",
+        "?CreateRefHandleByAliasID@TESQuest@@QEAAAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV2@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?kText199d860@@3QBDB",
+        "sprintf_s",
+        "?kText199d878@@3QBDB",
+        "?g_locationAliasType31e0190@@3VPooledString@@B",
+        "?FindAliasData@TESQuest@@QEAAPEAVBGSLocation@@I@Z",
+        "?kText199d890@@3QBDB",
+        "?kText199d8a8@@3QBDB",
+        "?WriteEntry@BSLog@@QEAAXPEBD_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

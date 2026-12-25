@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b014a6de9bac262c694c44cbb0baa7f48adc4ac38203d17829805be1daee0154.json",
+  "versions": [
+    {
+      "sha256": "b014a6de9bac262c694c44cbb0baa7f48adc4ac38203d17829805be1daee0154",
+      "base": null,
+      "added": [
+        "__imp_CreateDirectoryA",
+        "__CxxFrameHandler3",
+        "?Callee662760@@YAHPEBDPEAX@Z"
+      ]
+    }
+  ]
+}

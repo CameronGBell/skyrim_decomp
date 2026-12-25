@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7dab1741d3d113c76b1ba38803fdd105c63efe892243e179d2ada1a76f3ea60e.json",
+  "versions": [
+    {
+      "sha256": "7dab1741d3d113c76b1ba38803fdd105c63efe892243e179d2ada1a76f3ea60e",
+      "base": null,
+      "added": [
+        "?projectPrimitive@hkpCollidableMediator@@QEAAXPEBVhkpCollidable@@AEAUhkKdTreeProjectedEntry@@@Z",
+        "?kClipHigh20c65f0@@3UhkVector4@@B",
+        "?kClipLow19ba670@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

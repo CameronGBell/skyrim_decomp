@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetVector@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z": {
+      "rva": 12414384,
+      "size": 20
+    },
+    "?GetQuaternion@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z": {
+      "rva": 12414416,
+      "size": 20
+    },
+    "?GetFloat@hkbVariableValueSet@@QEBAMH@Z": {
+      "rva": 12414464,
+      "size": 21
+    },
+    "?SetVector@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z": {
+      "rva": 12414544,
+      "size": 28
+    },
+    "?SetQuaternion@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z": {
+      "rva": 12414576,
+      "size": 28
+    },
+    "?SetFloat@hkbVariableValueSet@@QEAAXHM@Z": {
+      "rva": 12414624,
+      "size": 21
+    },
+    "?SetBool@hkbVariableValueSet@@QEAAXH_N@Z": {
+      "rva": 12414656,
+      "size": 16
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetVector@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z",
+        "rva": "0xbd6db0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetQuaternion@hkbVariableValueSet@@QEBAAEBUQuadValue@@H@Z",
+        "rva": "0xbd6dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFloat@hkbVariableValueSet@@QEBAMH@Z",
+        "rva": "0xbd6e00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVector@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z",
+        "rva": "0xbd6e50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetQuaternion@hkbVariableValueSet@@QEAAXHAEBUQuadValue@@@Z",
+        "rva": "0xbd6e70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFloat@hkbVariableValueSet@@QEAAXHM@Z",
+        "rva": "0xbd6ea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBool@hkbVariableValueSet@@QEAAXH_N@Z",
+        "rva": "0xbd6ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

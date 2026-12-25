@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df693213ef1946fe20229b2f297b5496f0710935d04b7b336c485dde563005b0.json",
+  "versions": [
+    {
+      "sha256": "df693213ef1946fe20229b2f297b5496f0710935d04b7b336c485dde563005b0",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?CalculateWouldDoFavor@TESObjectREFR@@QEAA_NPEAVActor@@@Z",
+        "?Refuses6c98c0@Actor@@QEAA_NXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?ProcessGreet@AIProcess@@QEAAXPEAVActor@@IIPEAVTESObjectREFR@@PEAX_N333@Z",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?GetFactionFightReaction@Actor@@QEAAHPEAV1@@Z",
+        "?GetNPC@Actor@@QEAAPEAVTESNPC@@XZ",
+        "?GetRelationshipLevel@BGSRelationship@@SAHPEAVTESNPC@@0@Z"
+      ]
+    }
+  ]
+}

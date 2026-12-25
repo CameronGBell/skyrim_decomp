@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4077edab667b894687fdabf7ac81272aaa9989e6f993e0954a912981c6f34088.json",
+  "versions": [
+    {
+      "sha256": "4077edab667b894687fdabf7ac81272aaa9989e6f993e0954a912981c6f34088",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_G?$Callback@V?$UniquePtr@VAuthResult@Account@bnet@@@bnet@@VAuthenticationStatus@Account@2@@bnet@@UEAAPEAXI@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/217354d786bab0e3fbf2aa9b2bcf31685b93b16f05a7df32c2e8b55bd9963f33.json",
+  "versions": [
+    {
+      "sha256": "217354d786bab0e3fbf2aa9b2bcf31685b93b16f05a7df32c2e8b55bd9963f33",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1Ownerc6acb0@@QEAA@XZ",
+        "?Functionc5aa10@@YAXPEAUFunctionc5aa10Ptr@@@Z",
+        "?g_stackMemorySlot@@3IA",
+        "?g_memory20bce00@@3UMemoryBase_202480@@A",
+        "?g_arrayHeap@@3VArrayHeap@@A",
+        "?Functionc6baa0@Objc6baa0@@QEAAIPEAUDataAc6baa0@@@Z"
+      ]
+    }
+  ]
+}

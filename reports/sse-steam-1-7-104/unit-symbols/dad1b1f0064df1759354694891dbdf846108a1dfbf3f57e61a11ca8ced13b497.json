@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function2fffc0@TESObjectREFR@@QEAAXM@Z": {
+      "rva": 3145664,
+      "size": 75
+    },
+    "?Function300080@TESObjectREFR@@QEAAXM@Z": {
+      "rva": 3145856,
+      "size": 75
+    },
+    "__real@3a83126f": {
+      "rva": 28687812,
+      "size": null
+    },
+    "?Function16c330@ExtraDataList@@QEAAXM@Z": {
+      "rva": 1491760,
+      "size": null
+    },
+    "?Function16c4d0@ExtraDataList@@QEAAXM@Z": {
+      "rva": 1492176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function2fffc0@TESObjectREFR@@QEAAXM@Z",
+        "rva": "0x2fffc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function300080@TESObjectREFR@@QEAAXM@Z",
+        "rva": "0x300080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3a83126f",
+        "rva": "0x1b5bdc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function16c330@ExtraDataList@@QEAAXM@Z",
+        "rva": "0x16c330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function16c4d0@ExtraDataList@@QEAAXM@Z",
+        "rva": "0x16c4d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

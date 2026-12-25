@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc90f731ede9f27aae0e2f6e4bf72a7723c346f5e739f69a6f26996a80eecc8d.json",
+  "versions": [
+    {
+      "sha256": "cc90f731ede9f27aae0e2f6e4bf72a7723c346f5e739f69a6f26996a80eecc8d",
+      "base": null,
+      "added": [
+        "?Function4d14c0@@YA_JIPEBX@Z",
+        "?g_manager31df208@@3PEAVManager31df208@@EA",
+        "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z",
+        "?g_obstacleManager21a05a8@@3PEAVNavMeshObstacleManager@@EA",
+        "?Function4c9730@@YAXPEAVNavMeshObstacleManager@@PEAVTESForm@@@Z",
+        "?QueueObstacleUpdate@NavMeshObstacleManager@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

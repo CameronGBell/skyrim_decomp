@@ -1,0 +1,195 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "f040718492c76255514a6fc9d7381cf68610377a1400b157262313ebba55f681",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/magic/FreeFunction_5e9b40.cpp",
+          "reconstruction/skyrim/magic/FreeFunction_5e9b40.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "f8fa3945eb14456ad3e0c443c7584744a50b0351",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "f9f9c3fec0886ca0c513f8e5e514eebb840ec6b7",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "77493ce3e6f0a55e2c70948dcb0206522e6617610d9d76e2959a496b531ebcdc",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "0579eb2d76859bcb39d4388b7996aa93c4c20e26e15560684c55fe175cf1bc10",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51531389623,
+    "rva": "0x5e9b40",
+    "schema": 2,
+    "source_sha256": "bb05f5420f892af0c4ddc82a108f7c20e94ee81aa5518d410d908909e28be767",
+    "status": "pass",
+    "symbols": [
+      "?UpdateHeartbeatSound@@YAXM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "77493ce3e6f0a55e2c70948dcb0206522e6617610d9d76e2959a496b531ebcdc",
+      "normalized_sha256": "0579eb2d76859bcb39d4388b7996aa93c4c20e26e15560684c55fe175cf1bc10",
+      "rva": 6200128,
+      "size": 345
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/magic/FreeFunction_5e9b40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x5e9b40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "fb8918f37fe776596b3722087452ef3443b13824d87bb54768f2772a2921c9f7",
+          "code_sections": 1,
+          "object_sha256": "f040718492c76255514a6fc9d7381cf68610377a1400b157262313ebba55f681"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 112,
+          "code_bytes_exact": 233,
+          "code_bytes_total": 345,
+          "eh": {
+            "bytes": 52,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 27,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 6200128,
+          "size": 345,
+          "symbol": "?UpdateHeartbeatSound@@YAXM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/magic/FreeFunction_5e9b40.cpp",
+          "source_revision": "bb05f5420f892af0c4ddc82a108f7c20e94ee81aa5518d410d908909e28be767"
+        },
+        "symbol_map_sha256": "c47180d79f5c3e5f33676da6302e4d71e85a5f26af372f230f4b49ada59153dd",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x5e9b40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/magic/FreeFunction_5e9b40.cpp",
+    "digest": "bb05f5420f892af0c4ddc82a108f7c20e94ee81aa5518d410d908909e28be767",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/magic/FreeFunction_5e9b40.cpp",
+      "reconstruction/skyrim/magic/FreeFunction_5e9b40.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c47180d79f5c3e5f33676da6302e4d71e85a5f26af372f230f4b49ada59153dd.json",
+    "sha256": "c47180d79f5c3e5f33676da6302e4d71e85a5f26af372f230f4b49ada59153dd"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

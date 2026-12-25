@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function112e540@hkpMoppDefaultAssembler@@QEAAXHH@Z": {
+      "rva": 18015552,
+      "size": 59
+    },
+    "?Callee112ecf0@@YAXPEAXII@Z": {
+      "rva": 18017520,
+      "size": null
+    },
+    "?Callee112ea80@@YAXPEAXII@Z": {
+      "rva": 18016896,
+      "size": null
+    },
+    "?Callee112ebf0@@YAXPEAXII@Z": {
+      "rva": 18017264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function112e540@hkpMoppDefaultAssembler@@QEAAXHH@Z",
+        "rva": "0x112e540",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee112ecf0@@YAXPEAXII@Z",
+        "rva": "0x112ecf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee112ea80@@YAXPEAXII@Z",
+        "rva": "0x112ea80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee112ebf0@@YAXPEAXII@Z",
+        "rva": "0x112ebf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

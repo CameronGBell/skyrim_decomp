@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/128ecf7cb9733ebb6813c1b949e3344c26be8ced94fee93e710ca8d63c5ab84f.json",
+  "versions": [
+    {
+      "sha256": "128ecf7cb9733ebb6813c1b949e3344c26be8ced94fee93e710ca8d63c5ab84f",
+      "base": null,
+      "added": [
+        "?VicinityFind@NiFixedAllocator_eb0610@@QEAAPEAUChunk@1@PEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/46d187b63f0beeb348ccd2398f2109f787d840f9726f2166fb1e034485458d7f.json",
+  "versions": [
+    {
+      "sha256": "46d187b63f0beeb348ccd2398f2109f787d840f9726f2166fb1e034485458d7f",
+      "base": null,
+      "added": [
+        "?Functionb1ba10@hkbBlendingTransitionEffect@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

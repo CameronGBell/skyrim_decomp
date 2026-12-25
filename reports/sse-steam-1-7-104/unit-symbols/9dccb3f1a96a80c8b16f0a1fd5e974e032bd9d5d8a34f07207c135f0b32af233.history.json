@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dccb3f1a96a80c8b16f0a1fd5e974e032bd9d5d8a34f07207c135f0b32af233.json",
+  "versions": [
+    {
+      "sha256": "9dccb3f1a96a80c8b16f0a1fd5e974e032bd9d5d8a34f07207c135f0b32af233",
+      "base": null,
+      "added": [
+        "?Function317010@BGSCameraPath@@QEAAXXZ"
+      ]
+    }
+  ]
+}

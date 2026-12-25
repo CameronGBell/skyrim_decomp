@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CastSpellImmediate@NonActorMagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z": {
+      "rva": 6131328,
+      "size": 278
+    },
+    "?gNullHandle_219e55c@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateRefHandleId@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z": {
+      "rva": 1565872,
+      "size": null
+    },
+    "?CastSpellImmediate@MagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z": {
+      "rva": 6071552,
+      "size": null
+    },
+    "?PrepareCastingSounds@MagicCaster@@QEAAXPEAVMagicItem@@@Z": {
+      "rva": 6084864,
+      "size": null
+    },
+    "?Function5ceea0@MagicCaster@@QEAAXPEAVMagicItem@@@Z": {
+      "rva": 6090400,
+      "size": null
+    },
+    "?g_nonActorMagicCasterManager_3211910@@3PEAVManager@NonActorMagicCaster@@EA": {
+      "rva": 52500752,
+      "size": null
+    },
+    "?Add@Manager@NonActorMagicCaster@@QEAAXPEAVTESObjectREFR@@@Z": {
+      "rva": 6132400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CastSpellImmediate@NonActorMagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z",
+        "rva": "0x5d8e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gNullHandle_219e55c@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandleId@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z",
+        "rva": "0x17e4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CastSpellImmediate@MagicCaster@@UEAAXPEAVMagicItem@@_NPEAVTESObjectREFR@@M1MPEAVActor@@@Z",
+        "rva": "0x5ca500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareCastingSounds@MagicCaster@@QEAAXPEAVMagicItem@@@Z",
+        "rva": "0x5cd900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5ceea0@MagicCaster@@QEAAXPEAVMagicItem@@@Z",
+        "rva": "0x5ceea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nonActorMagicCasterManager_3211910@@3PEAVManager@NonActorMagicCaster@@EA",
+        "rva": "0x3211910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@Manager@NonActorMagicCaster@@QEAAXPEAVTESObjectREFR@@@Z",
+        "rva": "0x5d92b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

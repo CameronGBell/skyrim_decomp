@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24d7b676385562832e9e68a4f8d80d4f7801b1327639eb3b0b3082a31fcb151b.json",
+  "versions": [
+    {
+      "sha256": "24d7b676385562832e9e68a4f8d80d4f7801b1327639eb3b0b3082a31fcb151b",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?SetHeight@bhkBipedOrientationController_10a07f0@@UEAAXPEAUCharacterController10a07f0@@M@Z",
+        "?SelectShape@CharacterController10a07f0@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

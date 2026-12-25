@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47d60a8180d5abe1875cd3c273aef08911ccd4c1711f563613633c3e69632e74.json",
+  "versions": [
+    {
+      "sha256": "47d60a8180d5abe1875cd3c273aef08911ccd4c1711f563613633c3e69632e74",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?StackFramePopQueued@Profiler@SkyrimScript@@UEAAXIIAEBVVariable@BSScript@@AEBVPooledString@@11@Z",
+        "??_7RawProfileCallQuery@@6B@",
+        "?Assign@Variable@BSScript@@QEAAXAEBV12@@Z",
+        "??0PooledString@@QEAA@AEBV0@@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?kText198c3c0@@3QBDB",
+        "?WriteQuery9c4590@Profiler@SkyrimScript@@QEAAXPEBDIIPEAVIProfileCallQuery@Internal@2@@Z",
+        "?Release@PooledString@@QEAAXXZ",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1RawProfileCallQuery@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ",
+        "??1PooledString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

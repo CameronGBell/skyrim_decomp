@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ebd62dd02d2c3f2fa6f99ba9f09ab610d30df5553946a9bc5b36aab53fc39690.json",
+  "versions": [
+    {
+      "sha256": "ebd62dd02d2c3f2fa6f99ba9f09ab610d30df5553946a9bc5b36aab53fc39690",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@ModelReferenceEffect@@UEAA_NM@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?CheckArtReady@ModelReferenceEffect@@QEAA_NXZ",
+        "?Update@ReferenceEffect@@UEAA_NM@Z",
+        "?CheckAge@ReferenceEffect@@QEAA_NXZ",
+        "?UpdateAnimationGraphManager@IAnimationGraphManagerHolder@@QEAA_NAEBUBSAnimationUpdateData@@@Z",
+        "??_C@_0BG@PMABPGEE@SpecialIdle_HitEffect@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?Function1da490@NiControllerManager@@QEAAPEAVNiControllerSequence@@AEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?GetSingleton@FixedStrings1544f0@@SAPEAV1@XZ",
+        "?g_maxWaitTime_20ab9c0@@3MA",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

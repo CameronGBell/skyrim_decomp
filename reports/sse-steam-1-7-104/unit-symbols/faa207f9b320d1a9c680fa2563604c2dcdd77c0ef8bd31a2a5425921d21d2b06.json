@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0QueuedHandles@BSTextureDB@@QEAA@EPEAX@Z": {
+      "rva": 16607120,
+      "size": 104
+    },
+    "??0BSQueuedResourceCollectionBase@@QEAA@EPEAX@Z": {
+      "rva": 16548736,
+      "size": null
+    },
+    "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01@@6BQueuedFile@@@": {
+      "rva": 27701384,
+      "size": null
+    },
+    "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@": {
+      "rva": 27701544,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7QueuedHandles@BSTextureDB@@6BQueuedFile@@@": {
+      "rva": 27701576,
+      "size": null
+    },
+    "??_7QueuedHandles@BSTextureDB@@6BPostFlushNotify@IEntryDB@BSResource@@@": {
+      "rva": 27701736,
+      "size": null
+    },
+    "??1BSQueuedResourceCollectionBase@@UEAA@XZ": {
+      "rva": 1384544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedHandles@BSTextureDB@@QEAA@EPEAX@Z",
+        "rva": "0xfd6790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSQueuedResourceCollectionBase@@QEAA@EPEAX@Z",
+        "rva": "0xfc8380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01@@6BQueuedFile@@@",
+        "rva": "0x1a6b088",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@$01@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "rva": "0x1a6b128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7QueuedHandles@BSTextureDB@@6BQueuedFile@@@",
+        "rva": "0x1a6b148",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7QueuedHandles@BSTextureDB@@6BPostFlushNotify@IEntryDB@BSResource@@@",
+        "rva": "0x1a6b1e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSQueuedResourceCollectionBase@@UEAA@XZ",
+        "rva": "0x152060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

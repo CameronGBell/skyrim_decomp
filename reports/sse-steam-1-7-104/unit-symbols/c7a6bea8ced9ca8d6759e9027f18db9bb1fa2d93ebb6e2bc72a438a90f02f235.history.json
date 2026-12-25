@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7a6bea8ced9ca8d6759e9027f18db9bb1fa2d93ebb6e2bc72a438a90f02f235.json",
+  "versions": [
+    {
+      "sha256": "c7a6bea8ced9ca8d6759e9027f18db9bb1fa2d93ebb6e2bc72a438a90f02f235",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_do_read_transformations@@YAXPEAUpng_struct_def@@@Z",
+        "?png_set_crc_action@@YAXPEAUpng_struct_def@@HH@Z",
+        "?png_set_dither@@YAXPEAUpng_struct_def@@PEAUpng_color_struct@@HHPEAGH@Z",
+        "?png_set_rgb_to_gray_fixed@@YAXPEAUpng_struct_def@@HJJ@Z",
+        "__security_cookie",
+        "??_C@_0CF@HEFPFJHN@NULL?5row?5buffer?5for?5row?5?$CFld?0?5pas@",
+        "?FormatString226ba0@@YAHPEADPEBDZZ",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "?png_do_expand_palette@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_struct@@1H@Z",
+        "?png_do_expand@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@@Z",
+        "?png_do_strip_filler@@YAXPEAUpng_row_info_struct@@PEAEK@Z",
+        "?png_do_rgb_to_gray@@YAHPEAUpng_struct_def@@PEAUpng_row_info_struct@@PEAE@Z",
+        "??_C@_0CH@DAMIMNHG@png_do_rgb_to_gray?5found?5nongray@",
+        "?Function11a16f0@@YAXPEAUHandler_11a16f0@@PEBD@Z",
+        "?png_do_gray_to_rgb@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_background@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_16_struct@@22111PEAPEAG33H@Z",
+        "?png_do_gamma@@YAXPEAUpng_row_info_struct@@PEAE1PEAPEAGH@Z",
+        "?png_do_dither@@YAXPEAUpng_row_info_struct@@PEAE11@Z",
+        "??_C@_0CC@JEAKIKEF@png_do_dither?5returned?5rowbytes?$DN@",
+        "?png_do_invert@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_unshift@@YAXPEAUpng_row_info_struct@@PEAEPEAUpng_color_8_struct@@@Z",
+        "?png_do_unpack@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_bgr@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_packswap@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_read_filler@@YAXPEAUpng_row_info_struct@@PEAEKK@Z",
+        "?png_do_read_invert_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?png_do_read_swap_alpha@@YAXPEAUpng_row_info_struct@@PEAE@Z",
+        "?SwapSamples_11a75d0@ItemQueries@@SAXPEBUSampleLayout@ItemQueryData@@PEAE@Z",
+        "__security_check_cookie",
+        "??_C@_0CK@BDBGBGO@Can?8t?5discard?5critical?5data?5on?5C@",
+        "?Function11a6f40@@YAPEAXPEAUContext_11a6f40@@I@Z",
+        "?Function11a6ee0@Unlock11a6ee0@@SAXPEAUContext11a6ee0@@PEAX@Z",
+        "?Function11a6fd0@@YAPEAXPEAUObj11a6fd0@@@Z",
+        "memset",
+        "??_C@_0CP@HEBPIFPB@ignoring?5out?5of?5range?5rgb_to_gra@"
+      ]
+    }
+  ]
+}

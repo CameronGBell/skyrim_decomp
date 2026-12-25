@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc0bba5ebfb4e3ee578d0294ae6fea0129d7acb610865025748cc2f95c24263b.json",
+  "versions": [
+    {
+      "sha256": "cc0bba5ebfb4e3ee578d0294ae6fea0129d7acb610865025748cc2f95c24263b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function36ce90@@YAXPEAUObjectLists36ce90@@_NPEAUMarkerChange36ce90@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "?Function310ea0@Object310ea0@@QEAAXAEAV?$BSScrapArray@V?$BSPointerHandle@VTESObjectREFR@@@@@@PEAX@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetMapMarkerData301120@@YAPEAVMapMarkerData@@PEAVTESObjectREFR@@@Z",
+        "?GetHidden@MapMarkerData@@QEBA_NXZ",
+        "?SetVisible@MapMarkerData@@QEAAX_N@Z",
+        "?Function190b40@MapMarkerData@@QEBA_NXZ",
+        "?SetCanTravelTo@MapMarkerData@@QEAAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
