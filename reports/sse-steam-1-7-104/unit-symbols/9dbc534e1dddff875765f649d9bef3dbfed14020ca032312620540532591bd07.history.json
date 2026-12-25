@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dbc534e1dddff875765f649d9bef3dbfed14020ca032312620540532591bd07.json",
+  "versions": [
+    {
+      "sha256": "9dbc534e1dddff875765f649d9bef3dbfed14020ca032312620540532591bd07",
+      "base": null,
+      "added": [
+        "__real@4034000000000000",
+        "__real@43f0000000000000",
+        "__real@bff0000000000000",
+        "?setNewTextFormat@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?getNewTextFormat@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?getCharIndexAtPoint@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?getLineOffset@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?appendHtml@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?copyToClipboard@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?cutToClipboard@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?pasteFromClipboard@GASTextFieldProto@@SAXAEBVGASFnCall@@@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToObject_d0e3b0@GASValue@@QEBAPEAVGASObject@@PEAVGASEnvironment@@@Z",
+        "?Merge_dffb60@TextFormat@@QEBA?AV1@AEBV1@@Z",
+        "?SetNewTextFormat_e45180@StyledText@@QEAAXAEBVTextFormat@@@Z",
+        "??1TextFormat@@QEAA@XZ",
+        "?Merge_e00070@ParagraphFormat@@QEBA?AV1@AEBV1@@Z",
+        "?SetNewParagraphFormat_e450a0@StyledText@@QEAAXAEBVParagraphFormat@@@Z",
+        "??1ParagraphFormat@@QEAA@XZ",
+        "??0GASTextFormatObject@@QEAA@PEAVGASEnvironment@@@Z",
+        "?SetTextFormat_dcaa70@GASTextFormatObject@@QEAAXPEAVGASStringContext@@AEBVTextFormat@@@Z",
+        "?SetParagraphFormat_dca300@GASTextFormatObject@@QEAAXPEAVGASStringContext@@AEBVParagraphFormat@@@Z",
+        "?SetAsObject_d0d6d0@GASValue@@QEAAXPEAVGASObject@@@Z",
+        "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?GetCharIndexAtPoint_e4cb30@TextDocument@@QEAA_KMM@Z",
+        "?SetAsNumber_d2e430@GASValue@@QEAAXN@Z",
+        "?ToInt32_d0dfc0@GASValue@@QEBAHPEAVGASEnvironment@@@Z",
+        "?GetLineOffset_e4d8d0@TextDocument@@QEAA_KI@Z",
+        "?ToString_d0ead0@GASValue@@QEBA?AVASConstString@@PEAVGASEnvironment@@H_N@Z",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?AppendHtml_e48610@TextDocument@@QEAAXPEBD_K_NPEAVHtmlImageArray@@@Z",
+        "?LoadImages_d97610@GFxEditTextCharacter@@QEAAXAEBVHtmlImageArray@@@Z",
+        "??1HtmlImageArray@@QEAA@XZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToBool_d0dde0@GASValue@@QEBA_NPEAVGASEnvironment@@@Z",
+        "?ToUInt32_d0eff0@GASValue@@QEBAIPEAVGASEnvironment@@@Z",
+        "?Copy_e51400@TextEditor@@QEAAX_K0_N@Z",
+        "?Cut_e51570@TextEditor@@QEAAX_K0_N@Z",
+        "?Paste_e53160@TextEditor@@QEAAX_K0_N@Z"
+      ]
+    }
+  ]
+}

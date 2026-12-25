@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@30c90fdb": {
+      "rva": 25157208,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__xmm@3f800000000000000000000000000000": {
+      "rva": 25078656,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?PlaySplashEffects@BGSWaterCollisionManager@@SAXMAEBUNiPoint3@@@Z": {
+      "rva": 5392832,
+      "size": 578
+    },
+    "?g_splashLargeSize_20a9458@@3MA": {
+      "rva": 34247768,
+      "size": null
+    },
+    "?GetSingleton@BSAudioManager@@SAPEAV1@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "??_C@_0M@KKCILIMH@CWaterLarge@": {
+      "rva": 26101344,
+      "size": null
+    },
+    "?GetSoundHandleByName@BSAudioManager@@QEAAXPEAVBSSoundHandle@@PEBDI@Z": {
+      "rva": 13415056,
+      "size": null
+    },
+    "?g_splashLargeScale_20a9500@@3MA": {
+      "rva": 34247936,
+      "size": null
+    },
+    "?g_splashMediumSize_20a9470@@3MA": {
+      "rva": 34247792,
+      "size": null
+    },
+    "??_C@_0N@PLEGJFIC@CWaterMedium@": {
+      "rva": 26101360,
+      "size": null
+    },
+    "?g_splashMediumScale_20a9518@@3MA": {
+      "rva": 34247960,
+      "size": null
+    },
+    "?g_splashSmallSize_20a9488@@3MA": {
+      "rva": 34247816,
+      "size": null
+    },
+    "??_C@_0M@CGDEJFB@CWaterSmall@": {
+      "rva": 26101376,
+      "size": null
+    },
+    "?g_splashSmallScale_20a9530@@3MA": {
+      "rva": 34247984,
+      "size": null
+    },
+    "?IsValid@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13408048,
+      "size": null
+    },
+    "?SetPosition@BSSoundHandle@@QEAA_NMMM@Z": {
+      "rva": 13408704,
+      "size": null
+    },
+    "?Play@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13407696,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetWaterType_2bf3e0@TESObjectCELL@@QEAAPEAVTESWaterForm@@XZ": {
+      "rva": 2880480,
+      "size": null
+    },
+    "?GetRandomGenerator_1ea850@@YAAEAVBSRandom@@XZ": {
+      "rva": 2009168,
+      "size": null
+    },
+    "?GetNumber_ce44e0@BSRandom@@QEAAII@Z": {
+      "rva": 13518048,
+      "size": null
+    },
+    "?Function15a8050@@YA?AT__m128@@M@Z": {
+      "rva": 22708304,
+      "size": null
+    },
+    "?g_splashModel_20a94e8@@3PEBDEB": {
+      "rva": 34247912,
+      "size": null
+    },
+    "?SpawnParticle_4aeaf0@@YAXPEAVTESObjectCELL@@MPEBDAEBUNiMatrix3@@AEBUNiPoint3@@MIPEAVNiAVObject@@@Z": {
+      "rva": 4909808,
+      "size": null
+    },
+    "?IsTaskPoolRequired_6e49e0@@YA_NXZ": {
+      "rva": 7227872,
+      "size": null
+    },
+    "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA": {
+      "rva": 35259880,
+      "size": null
+    },
+    "?AddRipple@TESWaterSystem@@QEAAXAEBUNiPoint3@@M@Z": {
+      "rva": 5428240,
+      "size": null
+    },
+    "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA": {
+      "rva": 52700752,
+      "size": null
+    },
+    "?QueueAddRipple@TaskQueueInterface@@QEAAXMAEBUNiPoint3@@@Z": {
+      "rva": 6720784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@30c90fdb",
+        "rva": "0x17fde58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f800000000000000000000000000000",
+        "rva": "0x17eab80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaySplashEffects@BGSWaterCollisionManager@@SAXMAEBUNiPoint3@@@Z",
+        "rva": "0x5249c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashLargeSize_20a9458@@3MA",
+        "rva": "0x20a9458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_0M@KKCILIMH@CWaterLarge@",
+        "rva": "0x18e4660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSoundHandleByName@BSAudioManager@@QEAAXPEAVBSSoundHandle@@PEBDI@Z",
+        "rva": "0xccb290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashLargeScale_20a9500@@3MA",
+        "rva": "0x20a9500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashMediumSize_20a9470@@3MA",
+        "rva": "0x20a9470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_0N@PLEGJFIC@CWaterMedium@",
+        "rva": "0x18e4670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashMediumScale_20a9518@@3MA",
+        "rva": "0x20a9518",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashSmallSize_20a9488@@3MA",
+        "rva": "0x20a9488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_0M@CGDEJFB@CWaterSmall@",
+        "rva": "0x18e4680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashSmallScale_20a9530@@3MA",
+        "rva": "0x20a9530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc9730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPosition@BSSoundHandle@@QEAA_NMMM@Z",
+        "rva": "0xcc99c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Play@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc95d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWaterType_2bf3e0@TESObjectCELL@@QEAAPEAVTESWaterForm@@XZ",
+        "rva": "0x2bf3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRandomGenerator_1ea850@@YAAEAVBSRandom@@XZ",
+        "rva": "0x1ea850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNumber_ce44e0@BSRandom@@QEAAII@Z",
+        "rva": "0xce44e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15a8050@@YA?AT__m128@@M@Z",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_splashModel_20a94e8@@3PEBDEB",
+        "rva": "0x20a94e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SpawnParticle_4aeaf0@@YAXPEAVTESObjectCELL@@MPEBDAEBUNiMatrix3@@AEBUNiPoint3@@MIPEAVNiAVObject@@@Z",
+        "rva": "0x4aeaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTaskPoolRequired_6e49e0@@YA_NXZ",
+        "rva": "0x6e49e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA",
+        "rva": "0x21a05e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRipple@TESWaterSystem@@QEAAXAEBUNiPoint3@@M@Z",
+        "rva": "0x52d410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "rva": "0x3242650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueAddRipple@TaskQueueInterface@@QEAAXMAEBUNiPoint3@@@Z",
+        "rva": "0x668d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

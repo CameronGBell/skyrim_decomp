@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "local-7w6xo4wl-kggk7g65-w6az2fos-p6lz4l5l-wdljwpsv-toja3hun-nx2q": {
+      "rva": 24846704,
+      "size": 52
+    },
+    "local-cqxkpzhf-tol7mwu5-hloazcuw-oftfgmmw-il73naxw-nk4lzfvr-m5vq": {
+      "rva": 53605400,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-7w6xo4wl-kggk7g65-w6az2fos-p6lz4l5l-wdljwpsv-toja3hun-nx2q",
+        "rva": "0x17b2170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-cqxkpzhf-tol7mwu5-hloazcuw-oftfgmmw-il73naxw-nk4lzfvr-m5vq",
+        "rva": "0x331f418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

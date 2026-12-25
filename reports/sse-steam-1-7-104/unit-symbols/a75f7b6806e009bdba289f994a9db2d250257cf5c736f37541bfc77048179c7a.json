@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?PlayReferenceEffect@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z": {
+      "rva": 3576688,
+      "size": 416
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ": {
+      "rva": 3427488,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a2200@TES@@QEBA_NPEAVTESObjectCELL@@_N@Z": {
+      "rva": 1712640,
+      "size": null
+    },
+    "?ApplyArtObject@TESObjectREFR@@QEAAXPEAVBGSArtObject@@MPEAV1@_N2PEAVNiAVObject@@2@Z": {
+      "rva": 3592592,
+      "size": null
+    },
+    "?ApplyEffectShader@TESObjectREFR@@QEAAXPEAVTESEffectShader@@MPEAV1@_N2PEAVNiAVObject@@2@Z": {
+      "rva": 3109920,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlayReferenceEffect@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "rva": "0x369370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "rva": "0x344ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a2200@TES@@QEBA_NPEAVTESObjectCELL@@_N@Z",
+        "rva": "0x1a2200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyArtObject@TESObjectREFR@@QEAAXPEAVBGSArtObject@@MPEAV1@_N2PEAVNiAVObject@@2@Z",
+        "rva": "0x36d190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyEffectShader@TESObjectREFR@@QEAAXPEAVTESEffectShader@@MPEAV1@_N2PEAVNiAVObject@@2@Z",
+        "rva": "0x2f7420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

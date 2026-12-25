@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkbCombineTransformsModifier@@QEAA@XZ": {
+      "rva": 11560640,
+      "size": 187
+    },
+    "?Activate@hkbCombineTransformsModifier@@QEAAXAEBVhkbContext@@@Z": {
+      "rva": 11561024,
+      "size": 19
+    },
+    "??_7hkbNode@@6B@": {
+      "rva": 27002880,
+      "size": null
+    },
+    "??0hkStringPtr@@QEAA@XZ": {
+      "rva": 11171520,
+      "size": null
+    },
+    "??_7hkbCombineTransformsModifier@@6B@": {
+      "rva": 27127976,
+      "size": null
+    },
+    "?g_vector19ba670@@3UhkVector4@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?g_vector19ba810@@3UhkVector4@@B": {
+      "rva": 26978320,
+      "size": null
+    },
+    "?g_vector19ba510@@3UhkVector4@@B": {
+      "rva": 26977552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkbCombineTransformsModifier@@QEAA@XZ",
+        "rva": "0xb066c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Activate@hkbCombineTransformsModifier@@QEAAXAEBVhkbContext@@@Z",
+        "rva": "0xb06840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkbNode@@6B@",
+        "rva": "0x19c0800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkStringPtr@@QEAA@XZ",
+        "rva": "0xaa76c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkbCombineTransformsModifier@@6B@",
+        "rva": "0x19df0a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector19ba670@@3UhkVector4@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector19ba810@@3UhkVector4@@B",
+        "rva": "0x19ba810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector19ba510@@3UhkVector4@@B",
+        "rva": "0x19ba510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

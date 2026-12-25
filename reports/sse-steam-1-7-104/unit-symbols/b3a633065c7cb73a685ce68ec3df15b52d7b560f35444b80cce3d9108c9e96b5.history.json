@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3a633065c7cb73a685ce68ec3df15b52d7b560f35444b80cce3d9108c9e96b5.json",
+  "versions": [
+    {
+      "sha256": "b3a633065c7cb73a685ce68ec3df15b52d7b560f35444b80cce3d9108c9e96b5",
+      "base": null,
+      "added": [
+        "__imp__strnicmp",
+        "__imp_atoi",
+        "__CxxFrameHandler3",
+        "?Function622390@BGSSaveLoadManager@@QEAA?AVSaveFilePtr_614ac0@@PEBD_NW4SaveCategory@@@Z",
+        "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ",
+        "?Function159abe0@BSWin32SaveDataSystemUtility@@SA_NPEBD@Z",
+        "?Function159aba0@BSWin32SaveDataSystemUtility@@SA_NPEBD@Z",
+        "?g_savePrefix_1b51d00@@3USavePrefix4@@A",
+        "?g_autosavePrefix_1b51ce8@@3USavePrefix8@@A",
+        "??_C@_02OAHAMPIN@AS@",
+        "??_C@_0N@CODFBIKO@?$CFs?$CF08X?$CF04X?$CFu@",
+        "?Format@FixedString260@@QEAAXPEBDZZ",
+        "??_C@_02PMFGGMPN@QS@",
+        "??_C@_0L@OADNGEOG@?$CFs?$CF08X?$CF04X@",
+        "?Function159aad0@BSWin32SaveDataSystemUtility@@QEAA?AVSaveFilePtr_614ac0@@PEBD_N@Z",
+        "?Set@FileName_630430@@QEAAXPEBDI@Z",
+        "??_C@_00CNPNBAHC@@",
+        "??1FixedString260@@QEAA@XZ",
+        "??1SaveFilePtr_614ac0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

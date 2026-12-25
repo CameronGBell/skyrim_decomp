@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76a6f3641df7f1b0df76c884178ab75916ff0568fcebab01a5c636a834959c5e.json",
+  "versions": [
+    {
+      "sha256": "76a6f3641df7f1b0df76c884178ab75916ff0568fcebab01a5c636a834959c5e",
+      "base": null,
+      "added": [
+        "?stbi__cleanup_jpeg@StbImageB@@YAXPEAUstbi__jpeg@@@Z",
+        "?stbi__setup_jpeg@StbImageB@@YAXPEAUstbi__jpeg@@@Z",
+        "?stbi__YCbCr_to_RGB_row@StbImageB@@YAXPEAEPEBE11HH@Z",
+        "?stbi__resample_row_generic@StbImageB@@YAPEAEPEAE00HH@Z",
+        "?stbi__resample_row_hv_2@StbImageB@@YAPEAEPEAE00HH@Z",
+        "?stbi__decode_jpeg_header@StbImageB@@YAHPEAUstbi__jpeg@@H@Z",
+        "?stbi__process_frame_header@StbImageB@@YAHPEAUstbi__jpeg@@H@Z",
+        "?stbi__process_scan_header@StbImageB@@YAHPEAUstbi__jpeg@@@Z",
+        "?Unk_14369ac98@@3IA",
+        "?Unk_14369a810@@3DA",
+        "?Unk_cde810@@YAXPEAXPEAI@Z",
+        "?Unk_cde6a0@@YAXPEAX0_N@Z",
+        "?stbi__idct_block@StbImageB@@YAXPEAEHQEAF@Z",
+        "?stbi__get_marker@StbImageB@@YAEPEAUstbi__jpeg@@@Z",
+        "?stbi__process_marker@StbImageB@@YAHPEAUstbi__jpeg@@H@Z",
+        "?Function15de200@Owner15de200@@QEAAHXZ",
+        "?stbi__refill_buffer@StbImageB@@YAXPEAUstbi__context@@@Z",
+        "?Unk_cde250@@YAPEAXPEAX_KI_N@Z"
+      ]
+    }
+  ]
+}

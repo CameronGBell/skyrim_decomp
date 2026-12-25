@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c312f27eed9ae360be97f21c8c7b6b032b4f872c954bea809cacef02a1b2af54.json",
+  "versions": [
+    {
+      "sha256": "c312f27eed9ae360be97f21c8c7b6b032b4f872c954bea809cacef02a1b2af54",
+      "base": null,
+      "added": [
+        "?Function665890@@YAIPEAUSelf_665890@@@Z",
+        "?GetExtra_665890@@YAPEAUExtra_665890@@PEAUSelf_665890@@@Z",
+        "?FindNode_665890@@YAXPEAXPEAPEAUNode_665890@@@Z",
+        "?g_rtti_665890@@3URtti_665890@@B",
+        "?CheckInner_665890@@YAPEAEPEAXPEA_K@Z"
+      ]
+    }
+  ]
+}

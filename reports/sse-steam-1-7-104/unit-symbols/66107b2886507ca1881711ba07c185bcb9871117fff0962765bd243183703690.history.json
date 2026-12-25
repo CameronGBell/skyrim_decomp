@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66107b2886507ca1881711ba07c185bcb9871117fff0962765bd243183703690.json",
+  "versions": [
+    {
+      "sha256": "66107b2886507ca1881711ba07c185bcb9871117fff0962765bd243183703690",
+      "base": null,
+      "added": [
+        "?reset@hkbFootIkDriver_ad41c0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

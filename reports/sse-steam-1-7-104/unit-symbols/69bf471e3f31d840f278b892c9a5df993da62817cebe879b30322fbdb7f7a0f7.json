@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1?$CCallbackImpl@$00@@QEAA@XZ": {
+      "rva": 22646656,
+      "size": 24
+    },
+    "??1?$CCallbackImpl@$07@@QEAA@XZ": {
+      "rva": 22646688,
+      "size": 24
+    },
+    "??_7?$CCallbackImpl@$00@@6B@": {
+      "rva": 28645336,
+      "size": null
+    },
+    "__imp_SteamAPI_UnregisterCallback": {
+      "rva": 24941512,
+      "size": null
+    },
+    "??_7?$CCallbackImpl@$07@@6B@": {
+      "rva": 28645376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1?$CCallbackImpl@$00@@QEAA@XZ",
+        "rva": "0x1598f80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$CCallbackImpl@$07@@QEAA@XZ",
+        "rva": "0x1598fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CCallbackImpl@$00@@6B@",
+        "rva": "0x1b517d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_SteamAPI_UnregisterCallback",
+        "rva": "0x17c93c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CCallbackImpl@$07@@6B@",
+        "rva": "0x1b51800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

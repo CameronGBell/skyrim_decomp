@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ba54a55e6c76c8f6f56b09e8ff5efcecde0d0007ecfe938d2e82b8856baf05c.json",
+  "versions": [
+    {
+      "sha256": "0ba54a55e6c76c8f6f56b09e8ff5efcecde0d0007ecfe938d2e82b8856baf05c",
+      "base": null,
+      "added": [
+        "?Slot0F@hkDataArrayImpl_c5f710@@UEAA?AVhkHalf@@H@Z"
+      ]
+    }
+  ]
+}

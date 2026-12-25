@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6ac70a8dacee80dec4e0d718160af2265a34061156e4a3376bda8c496761fc4.json",
+  "versions": [
+    {
+      "sha256": "d6ac70a8dacee80dec4e0d718160af2265a34061156e4a3376bda8c496761fc4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0ImageSpaceEffectRadialBlur_1565b40@@QEAA@XZ",
+        "??0ImageSpaceEffect@@QEAA@XZ",
+        "??_7ImageSpaceEffectRadialBlur_1565b40@@6B@",
+        "?Functioneac790@@YAPEAX_K@Z",
+        "?Functioneaca30@@YAXPEAX@Z",
+        "??1ImageSpaceEffect@@UEAA@XZ"
+      ]
+    }
+  ]
+}

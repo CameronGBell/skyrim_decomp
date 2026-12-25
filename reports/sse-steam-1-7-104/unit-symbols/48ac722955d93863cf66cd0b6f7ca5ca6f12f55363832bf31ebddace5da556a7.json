@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function519530@@YAXPEAVBGSTerrainNode@@@Z": {
+      "rva": 5346608,
+      "size": 353
+    },
+    "?g_level3203584@@3IA": {
+      "rva": 52442500,
+      "size": null
+    },
+    "?SetTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ": {
+      "rva": 5314480,
+      "size": null
+    },
+    "?Detach@TerrainChunk_519350@@QEAAXXZ": {
+      "rva": 5313536,
+      "size": null
+    },
+    "?ClearTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ": {
+      "rva": 5314528,
+      "size": null
+    },
+    "?g_level3203588@@3IA": {
+      "rva": 52442504,
+      "size": null
+    },
+    "?Detach@DistantBlock_519350@@QEAAXXZ": {
+      "rva": 5264880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function519530@@YAXPEAVBGSTerrainNode@@@Z",
+        "rva": "0x519530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_level3203584@@3IA",
+        "rva": "0x3203584",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ",
+        "rva": "0x5117b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Detach@TerrainChunk_519350@@QEAAXXZ",
+        "rva": "0x511400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearTerrainBlockHidden@BGSTerrainBlock@@QEAAXXZ",
+        "rva": "0x5117e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_level3203588@@3IA",
+        "rva": "0x3203588",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Detach@DistantBlock_519350@@QEAAXXZ",
+        "rva": "0x5055f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

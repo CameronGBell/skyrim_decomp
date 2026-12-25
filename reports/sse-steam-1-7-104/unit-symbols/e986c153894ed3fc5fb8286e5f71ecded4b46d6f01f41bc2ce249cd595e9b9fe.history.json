@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e986c153894ed3fc5fb8286e5f71ecded4b46d6f01f41bc2ce249cd595e9b9fe.json",
+  "versions": [
+    {
+      "sha256": "e986c153894ed3fc5fb8286e5f71ecded4b46d6f01f41bc2ce249cd595e9b9fe",
+      "base": null,
+      "added": [
+        "__real@41a00000",
+        "?getSelected@GASTextSnapshotProto@@SAXAEBVGASFnCall@@@Z",
+        "?getSelectedText@GASTextSnapshotProto@@SAXAEBVGASFnCall@@@Z",
+        "?getText@GASTextSnapshotProto@@SAXAEBVGASFnCall@@@Z",
+        "?hitTestTextNearPos@GASTextSnapshotProto@@SAXAEBVGASFnCall@@@Z",
+        "?setSelectColor@GASTextSnapshotProto@@SAXAEBVGASFnCall@@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d648@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToUInt32_d0eff0@GASValue@@QEBAIPEAVGASEnvironment@@@Z",
+        "?GetCharCount_e09260@StaticTextSnapshotData@@QEBAIXZ",
+        "?IsSelected_e099b0@StaticTextSnapshotData@@QEBA_N_K0@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?ToBool_d0dde0@GASValue@@QEBA_NPEAVGASEnvironment@@@Z",
+        "?GetSelectedText_e093e0@StaticTextSnapshotData@@QEBA?AVGString@@_N@Z",
+        "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?GetSubString_e095a0@StaticTextSnapshotData@@QEBA?AVGString@@_K0_N@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?HitTest_e09640@StaticTextSnapshotData@@QEBAHMMM@Z",
+        "?SetAsNumber_d2e430@GASValue@@QEAAXN@Z",
+        "?SetSelectColor_e0a5c0@StaticTextSnapshotData@@QEAAXAEBVGColor@@@Z"
+      ]
+    }
+  ]
+}

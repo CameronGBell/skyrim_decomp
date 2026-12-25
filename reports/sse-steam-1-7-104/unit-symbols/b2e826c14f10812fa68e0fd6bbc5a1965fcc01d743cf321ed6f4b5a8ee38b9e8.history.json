@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2e826c14f10812fa68e0fd6bbc5a1965fcc01d743cf321ed6f4b5a8ee38b9e8.json",
+  "versions": [
+    {
+      "sha256": "b2e826c14f10812fa68e0fd6bbc5a1965fcc01d743cf321ed6f4b5a8ee38b9e8",
+      "base": null,
+      "added": [
+        "?GetSkillUsageData@SpellItem@@UEBA_NAEAUSkillUsageData@@@Z",
+        "?GetCostliestEffectItem_151a00@MagicItem@@QEBAPEAVEffect@@W4Delivery@MagicSystem@@_N@Z",
+        "?GetCost_148a60@Effect@@QEBAMPEAVActor@@@Z",
+        "?gTypeTable_151630@@3QBUTypeInfo_151630@@B"
+      ]
+    }
+  ]
+}

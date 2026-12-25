@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b88f03c54121e6db1cda37846f8c6fef0d1b136afe9ffad032fe8d17457dd711.json",
+  "versions": [
+    {
+      "sha256": "b88f03c54121e6db1cda37846f8c6fef0d1b136afe9ffad032fe8d17457dd711",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MakeDynamic@hkpRigidBody_1073500@@QEAAXXZ",
+        "?Lock@LockObj_10873f0@@QEAAXXZ",
+        "?SetMotionType@hkpRigidBody_1073500@@QEAAXW4HavokMotionType@@II@Z",
+        "?SetKeyframedMode@hkpRigidBody_1073500@@QEAAX_N@Z",
+        "?Unlock@LockObj_10873f0@@QEAAXXZ",
+        "??1ScopedLock_10873f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

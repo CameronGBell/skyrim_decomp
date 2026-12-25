@@ -76,13 +76,18 @@ recorded lookup table of a recorded library (LIBRARY_TABLES).
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
 import bisect
+from concurrent.futures import ProcessPoolExecutor
 import functools
 import hashlib
+from itertools import repeat
 import json
+import multiprocessing
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -197,7 +202,9 @@ FREEFORM_LABEL_FILES = frozenset((
 def label_grammar_applies(name, text):
     """Whether the v2 label grammar applies to this file."""
     return name not in FREEFORM_LABEL_FILES or bool(LABELS_VERSION.search(text[:4000]))
-LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
+# A COMMUNITY revision is a commit hash. gameswf alone lives in Subversion and is cited as `r<number>`.
+REVISION = r'(?:[0-9a-f]{7,40}|(?<=tu-testbed/gameswf@)r[0-9]+)'
+LABEL = (rf'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@{REVISION}, [A-Za-z0-9.+-]+\)'
          r'|SIBLING\((?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+|fo4-private)@[0-9a-f]{7,40}, [A-Za-z0-9.+-]+\)'
          r'|CRASHLOGGER_PDB\(59818@[0-9A-Za-z][0-9A-Za-z.+-]*\)'
          r'|SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)'
@@ -815,8 +822,10 @@ COMMUNITY_LICENCES = {
     'lz4/lz4': 'BSD-2-Clause',
     'libtom/libtomcrypt': 'public-domain',
     'open-source-parsers/jsoncpp': 'MIT',
+    'singularinversions/FaceGenBaseLibrary': 'MIT',
+    'tu-testbed/gameswf': 'public-domain',
 }
-COMMUNITY_LABEL = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), ([A-Za-z0-9.+-]+)\)')
+COMMUNITY_LABEL = re.compile(rf'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@({REVISION}), ([A-Za-z0-9.+-]+)\)')
 # Any case: a `community(` written in another case is still read as a label by a person.
 COMMUNITY_OPEN = re.compile(r'community\(', re.I)
 
@@ -904,6 +913,8 @@ MIT_LIBRARIES = {
         ('microsoft/DirectXTex', 'DirectXTex', 'licenses/DirectXTex.txt', MICROSOFT_COPYRIGHT),
         ('nothings/stb', 'stb', 'licenses/stb.txt', 'Copyright (c) 2017 Sean Barrett'),
         ('open-source-parsers/jsoncpp', 'JsonCpp', 'licenses/jsoncpp.txt', 'Copyright (c) 2007-2010 Baptiste Lepilleur'),
+        ('singularinversions/FaceGenBaseLibrary', 'FaceGenBaseLibrary', 'licenses/FaceGenBaseLibrary.txt',
+         'Copyright (c) 2015 Singular Inversions Inc.'),
     )
 }
 # The same for libraries under a licence other than MIT, in the form PROVENANCE.md gives.
@@ -919,6 +930,7 @@ OTHER_LIBRARIES = {
             'Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler'),
            ('lz4/lz4', 'BSD-2-Clause', 'LZ4 and its xxHash', 'licenses/LZ4.txt', 'Copyright (c) 2011-2015, Yann Collet'),
            ('libtom/libtomcrypt', 'LicenseRef-public-domain', 'LibTomCrypt', 'licenses/LibTomCrypt.txt', 'Tom St Denis'),
+           ('tu-testbed/gameswf', 'LicenseRef-public-domain', 'gameswf', 'licenses/gameswf-r1714.txt', 'Thatcher Ulrich'),
        )},
 }
 # SHA-256 of each non-MIT licence text, whitespace collapsed (`normalised`).
@@ -927,6 +939,7 @@ OTHER_TEXT_SHA256 = {
     'licenses/zlib-1.2.7.txt': 'a21b4f954aee2fecdcb57bff9702b6de62e49806f5d4e66130484a3ebb7f8c81',
     'licenses/LZ4.txt': 'b20fbdf3128b1ba0c25709e6148e4088c125fde73d31a423ae0f062718f1eae4',
     'licenses/LibTomCrypt.txt': 'f93c7b684f5504cd291459c70909d779f369103245a30d30b8821d13fb6c0c05',
+    'licenses/gameswf-r1714.txt': 'c13265a3fae441d6edcf5fe6fa8c9a6433f56d831c15ffe4fa3bcccee3c71d52',
 }
 LIBRARY_NOTICES = {**MIT_LIBRARIES, **OTHER_LIBRARIES}
 GPL_LICENCE_LINE = re.compile(r'^//[ \t]*Licen[cs]e:.*GPL', re.M | re.I)
@@ -1087,7 +1100,7 @@ def licence_problems(name, text, header):
         m = COMMUNITY_LABEL.match(text, opening.start())
         if not m:
             problems.append(f'{where}: a COMMUNITY( label is not "COMMUNITY(<owner>/<repo>@<rev>, <licence>)" '
-                            '(upper case, lower-case hex revision, one licence word)')
+                            '(upper case, a lower-case hex revision or r<number> for tu-testbed/gameswf, one licence word)')
             continue
         repo, _, licence = m.groups()
         listed = known.get(repo.casefold())
@@ -1296,6 +1309,12 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                        or not (root / recipe.group(1).rstrip('.,;')).is_file()):
             problems.append(f'{name}: "Recipe:" must name an existing reconstruction/recipes/<name>.json; '
                             'leave it out for the default recipe')
+        # The compile takes the first recipe path anywhere in the unit (ci_target_hash_check.unit_recipe).
+        built_with = re.search(r'\breconstruction/recipes/[a-zA-Z0-9_.-]+\.json', text)
+        if (built_with and '/msvc-19.00.23506-' in built_with[0]
+                and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
+            problems.append(f'{name}: the msvc-19.00.23506 recipes are for units of recorded libraries only; '
+                            'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():
@@ -1352,19 +1371,50 @@ def declared_by_include(root, name, targets, classes):
     return False
 
 
-def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
+LINT_CHUNK = 1000
+
+
+def _lint_names(root, names, build_id, skeleton_ok, compact):
+    """(findings, the licences its files name) for one run of names."""
+    problems, spdx_files = [], set()
+    for name in names:
+        problems += lint_file(root, name, build_id, name in skeleton_ok, name in compact, spdx_files)
+    return problems, spdx_files
+
+
+def _end_with_parent():
+    """End this pool worker when the process that started it is gone.
+
+    On Windows stopping that process leaves its workers running, and they hold its output pipe open for whoever
+    reads it. tools/check.py stops the lint this way when the validation beside it fails.
+    """
+    def watch(parent):
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
+
+
+def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
-    may still hold skeleton placeholders."""
+    may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
+    the findings and their order are the same."""
     root = Path(root)
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
         base = root / 'reconstruction'
         names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
-    problems, spdx_files = [], set()
-    for name in names:
-        problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    for licence_text, copyright_line in sorted(spdx_files):
+    build_id = target.get('build_id')
+    if jobs > 1:
+        chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_end_with_parent) as pool:
+            parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
+                                  [skeleton_ok.intersection(chunk) for chunk in chunks],
+                                  [compact.intersection(chunk) for chunk in chunks]))
+    else:
+        parts = [_lint_names(root, names, build_id, skeleton_ok, compact)]
+    problems = [problem for found, _ in parts for problem in found]
+    for licence_text, copyright_line in sorted(set().union(*(licences for _, licences in parts))):
         problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 

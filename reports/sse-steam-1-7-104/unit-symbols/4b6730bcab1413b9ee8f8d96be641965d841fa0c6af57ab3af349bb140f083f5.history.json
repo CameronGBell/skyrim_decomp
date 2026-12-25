@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b6730bcab1413b9ee8f8d96be641965d841fa0c6af57ab3af349bb140f083f5.json",
+  "versions": [
+    {
+      "sha256": "4b6730bcab1413b9ee8f8d96be641965d841fa0c6af57ab3af349bb140f083f5",
+      "base": null,
+      "added": [
+        "??0hkThreadMemory_10e10d0@@QEAA@XZ",
+        "??_7hkThreadMemory_10e10d0@@6B@",
+        "?Initialize@hkThreadMemory_10e10d0@@QEAAXXZ",
+        "?setMemory@hkThreadMemory_10e10d0@@QEAAXPEAXI@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?GenInterp@NiPosKey_f6fdb0@@SA?AUNiPoint3_f6fdb0@@MPEAU1@W4KeyType@NiAnimationKey_f6fdb0@@IAEAIE@Z": {
+      "rva": 16186800,
+      "size": 498
+    },
+    "?g_sentinel17F4248@@3MB": {
+      "rva": 25117256,
+      "size": null
+    },
+    "?g_table_331e070@@3PAP6AXMPEAUNiPosKey_f6fdb0@@0PEAUNiPoint3_f6fdb0@@@ZA": {
+      "rva": 53600368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiPosKey_f6fdb0@@SA?AUNiPoint3_f6fdb0@@MPEAU1@W4KeyType@NiAnimationKey_f6fdb0@@IAEAIE@Z",
+        "rva": "0xf6fdb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sentinel17F4248@@3MB",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table_331e070@@3PAP6AXMPEAUNiPosKey_f6fdb0@@0PEAUNiPoint3_f6fdb0@@@ZA",
+        "rva": "0x331e070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

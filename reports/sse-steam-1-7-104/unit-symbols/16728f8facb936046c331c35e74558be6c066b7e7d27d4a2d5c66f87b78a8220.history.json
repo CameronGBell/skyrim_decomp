@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16728f8facb936046c331c35e74558be6c066b7e7d27d4a2d5c66f87b78a8220.json",
+  "versions": [
+    {
+      "sha256": "16728f8facb936046c331c35e74558be6c066b7e7d27d4a2d5c66f87b78a8220",
+      "base": null,
+      "added": [
+        "?HasAlphaFlag15@@YA_NPEAVBSGeometry@@@Z",
+        "?HasShaderFlag26@@YA_NPEAVBSGeometry@@@Z"
+      ]
+    }
+  ]
+}

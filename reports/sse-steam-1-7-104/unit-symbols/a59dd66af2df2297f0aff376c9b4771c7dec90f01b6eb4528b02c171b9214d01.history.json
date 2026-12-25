@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a59dd66af2df2297f0aff376c9b4771c7dec90f01b6eb4528b02c171b9214d01.json",
+  "versions": [
+    {
+      "sha256": "a59dd66af2df2297f0aff376c9b4771c7dec90f01b6eb4528b02c171b9214d01",
+      "base": null,
+      "added": [
+        "??0hkbDampingModifier@@QEAA@XZ",
+        "??_7hkbNode@@6B@",
+        "??0hkStringPtr@@QEAA@XZ",
+        "??_7hkbDampingModifier@@6B@",
+        "?g_vector19ba670@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7af6d3b97851f887c9baa6a59763069d0a24f1aa6ca9e0f44cbc0975f69e0684.json",
+  "versions": [
+    {
+      "sha256": "7af6d3b97851f887c9baa6a59763069d0a24f1aa6ca9e0f44cbc0975f69e0684",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?Functione26980@@YAIPEAUParser_e26980@@@Z",
+        "__security_cookie",
+        "?ReadNext@EdgeReader_e26980@@QEAAXXZ",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

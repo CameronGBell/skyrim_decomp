@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1Ownerba8c70@@UEAA@XZ": {
+      "rva": 12225648,
+      "size": 100
+    },
+    "??_7Ownerba8c70@@6B@": {
+      "rva": 27243584,
+      "size": null
+    },
+    "?Calleeba8d80@@YAXPEAVOwnerba8c70@@@Z": {
+      "rva": 12225920,
+      "size": null
+    },
+    "?g_arrayHeap@@3VArrayHeap@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "CleanupTargetba6b20": {
+      "rva": 12217120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1Ownerba8c70@@UEAA@XZ",
+        "rva": "0xba8c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Ownerba8c70@@6B@",
+        "rva": "0x19fb440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleeba8d80@@YAXPEAVOwnerba8c70@@@Z",
+        "rva": "0xba8d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_arrayHeap@@3VArrayHeap@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "CleanupTargetba6b20",
+        "rva": "0xba6b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

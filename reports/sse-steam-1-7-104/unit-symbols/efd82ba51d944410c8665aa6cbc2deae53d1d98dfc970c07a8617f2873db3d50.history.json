@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/efd82ba51d944410c8665aa6cbc2deae53d1d98dfc970c07a8617f2873db3d50.json",
+  "versions": [
+    {
+      "sha256": "efd82ba51d944410c8665aa6cbc2deae53d1d98dfc970c07a8617f2873db3d50",
+      "base": null,
+      "added": [
+        "?GetThreadBit@@YAIXZ",
+        "?g_threadBit_tls_0x688@@3IA",
+        "?g_lastThreadBit20b6ec0@@3U?$atomic@I@std@@A"
+      ]
+    }
+  ]
+}

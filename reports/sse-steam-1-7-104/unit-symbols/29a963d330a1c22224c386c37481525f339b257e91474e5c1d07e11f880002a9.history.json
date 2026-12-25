@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29a963d330a1c22224c386c37481525f339b257e91474e5c1d07e11f880002a9.json",
+  "versions": [
+    {
+      "sha256": "29a963d330a1c22224c386c37481525f339b257e91474e5c1d07e11f880002a9",
+      "base": null,
+      "added": [
+        "?Functionb704c0@@YAXPEBUhkpConstraintAtom@@PEBUQueryInputb704c0@@PEBXPEBUVelocityPairb704c0@@23@Z",
+        "?Functionb708d0@@YAXPEBUMovingSurfaceAtomb704c0@@PEBUQueryInputb704c0@@PEBXPEBUVelocityPairb704c0@@2PEAU3@@Z",
+        "?Functionb70910@@YAXPEBUMovingSurfaceAtomb704c0@@PEBUQueryInputb704c0@@MPEBXPEBUVelocityPairb704c0@@2PEAU3@@Z",
+        "?g_velocity3265250@@3UVelocityPairb704c0@@A",
+        "?g_velocity3265270@@3UVelocityPairb704c0@@A"
+      ]
+    }
+  ]
+}

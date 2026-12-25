@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Functione75140@@YAXPEBUColor_e75140@@PEAD@Z": {
+      "rva": 15159616,
+      "size": 214
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?InitFmt_e75140@@YAXPEAUFmt_e75140@@PEBUBufDesc_e75140@@@Z": {
+      "rva": 14091088,
+      "size": null
+    },
+    "?g_fmt_e75140@@3QBDB": {
+      "rva": 27524744,
+      "size": null
+    },
+    "?SetFmt_e75140@@YAXPEAUFmt_e75140@@PEBD@Z": {
+      "rva": 14104576,
+      "size": null
+    },
+    "?PushVal_e75140@@YAXPEAUFmt_e75140@@PEBI@Z": {
+      "rva": 14403856,
+      "size": null
+    },
+    "?Finish_e75140@@YAXPEAUFmt_e75140@@@Z": {
+      "rva": 14098032,
+      "size": null
+    },
+    "?DestroyFmt_e75140@@YAXPEAUFmt_e75140@@@Z": {
+      "rva": 14092160,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione75140@@YAXPEBUColor_e75140@@PEAD@Z",
+        "rva": "0xe75140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitFmt_e75140@@YAXPEAUFmt_e75140@@PEBUBufDesc_e75140@@@Z",
+        "rva": "0xd70350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fmt_e75140@@3QBDB",
+        "rva": "0x1a3fe88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFmt_e75140@@YAXPEAUFmt_e75140@@PEBD@Z",
+        "rva": "0xd73800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushVal_e75140@@YAXPEAUFmt_e75140@@PEBI@Z",
+        "rva": "0xdbc910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Finish_e75140@@YAXPEAUFmt_e75140@@@Z",
+        "rva": "0xd71e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyFmt_e75140@@YAXPEAUFmt_e75140@@@Z",
+        "rva": "0xd70780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

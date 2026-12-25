@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91a8d61cd5ec89c80f337188f033ace3345cb0f90fe77a6bddc8b577961fab36.json",
+  "versions": [
+    {
+      "sha256": "91a8d61cd5ec89c80f337188f033ace3345cb0f90fe77a6bddc8b577961fab36",
+      "base": null,
+      "added": [
+        "?ReleaseManagers1400f53f0_1a0250@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_waterSystem21a05e8@@3PEAVTESWaterSystem@@EA",
+        "?Function5297d0@@YAXPEAVTESWaterSystem@@@Z",
+        "?g_pointer21a05e0@@3PEAUSecondManager1400f53f0_1a0250@@EA",
+        "?Function520fe0@@YAXPEAUSecondManager1400f53f0_1a0250@@@Z"
+      ]
+    }
+  ]
+}

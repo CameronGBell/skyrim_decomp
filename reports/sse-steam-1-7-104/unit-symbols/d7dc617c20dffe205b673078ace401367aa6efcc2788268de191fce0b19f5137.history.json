@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7dc617c20dffe205b673078ace401367aa6efcc2788268de191fce0b19f5137.json",
+  "versions": [
+    {
+      "sha256": "d7dc617c20dffe205b673078ace401367aa6efcc2788268de191fce0b19f5137",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Delete@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?IsMainThread6e49e0@@YA_NXZ",
+        "?Set3D17fcd0@@YAXPEAVTESObjectREFR@@PEAVNiAVObject@@_N@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueDelete668a50@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IsCreated1e6010@@YA_NPEBVTESForm@@@Z",
+        "?IsPermanentlyPersistent2e4b10@@YA_NPEBVTESObjectREFR@@@Z",
+        "?SetFormFlag1e6b60@@YAXPEAVTESForm@@G_N@Z",
+        "?IsPersistent2e4ac0@@YA_NPEBVTESObjectREFR@@@Z",
+        "?MemoryAllocDynamic@@YAPEAX_K@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV2@@Z",
+        "??_7DeleteFunctor@SkyrimScript@@6B@",
+        "?g_skyrimVM21a36e0@@3PEAVSkyrimVM@@EA",
+        "?QueuePostRenderCall@SkyrimVM@@QEAA_NAEBV?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@@Z",
+        "?kText19ab158@@3QBDB",
+        "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetVariableValue@ScriptLocals@@QEAAXIN@Z": {
+      "rva": 3416896,
+      "size": 129
+    },
+    "?GetVariableValue@ScriptLocals@@QEAANI@Z": {
+      "rva": 3417040,
+      "size": 189
+    },
+    "?t_infoOwner_tls_0x628@@3PEAVScriptLocals@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1576,
+      "size": null
+    },
+    "?t_info_tls_0x618@@3PEAUVariableInfo342340@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1560,
+      "size": null
+    },
+    "?t_infoData_tls_0x608@@3PEAXEA": {
+      "kind": "thread-local",
+      "tls_offset": 1544,
+      "size": null
+    },
+    "?t_infoIndex_tls_0x610@@3HA": {
+      "kind": "thread-local",
+      "tls_offset": 1552,
+      "size": null
+    },
+    "?t_valueOwner_tls_0x638@@3PEAVScriptLocals@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1592,
+      "size": null
+    },
+    "?t_value_tls_0x630@@3PEAUScriptVariable@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1584,
+      "size": null
+    },
+    "?t_valueID_tls_0x614@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1556,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetVariableValue@ScriptLocals@@QEAAXIN@Z",
+        "rva": "0x342340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetVariableValue@ScriptLocals@@QEAANI@Z",
+        "rva": "0x3423d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_infoOwner_tls_0x628@@3PEAVScriptLocals@@EA",
+        "tls_offset": "0x628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_info_tls_0x618@@3PEAUVariableInfo342340@@EA",
+        "tls_offset": "0x618",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_infoData_tls_0x608@@3PEAXEA",
+        "tls_offset": "0x608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_infoIndex_tls_0x610@@3HA",
+        "tls_offset": "0x610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_valueOwner_tls_0x638@@3PEAVScriptLocals@@EA",
+        "tls_offset": "0x638",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_value_tls_0x630@@3PEAUScriptVariable@@EA",
+        "tls_offset": "0x630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_valueID_tls_0x614@@3IA",
+        "tls_offset": "0x614",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

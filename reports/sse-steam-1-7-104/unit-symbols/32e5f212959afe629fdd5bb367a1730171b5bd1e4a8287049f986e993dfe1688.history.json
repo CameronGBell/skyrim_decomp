@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32e5f212959afe629fdd5bb367a1730171b5bd1e4a8287049f986e993dfe1688.json",
+  "versions": [
+    {
+      "sha256": "32e5f212959afe629fdd5bb367a1730171b5bd1e4a8287049f986e993dfe1688",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "??1GFxLoaderTask@@UEAA@XZ",
+        "??_7GFxLoaderTask@@6B@",
+        "?g_globalHeap3275ae0@@3PEAVGMemoryHeap@@EA",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "??_7GFxTask@@6B@",
+        "??1GRefCountImplCore@@UEAA@XZ"
+      ]
+    }
+  ]
+}

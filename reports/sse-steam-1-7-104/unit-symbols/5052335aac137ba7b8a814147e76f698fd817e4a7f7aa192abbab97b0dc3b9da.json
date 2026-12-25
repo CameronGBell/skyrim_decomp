@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?_Capture@DirectX@@YAHPEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEBUTexMetadata@1@AEBVScratchImage@1@@Z": {
+      "rva": 16951040,
+      "size": 1045
+    },
+    "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z": {
+      "rva": 16914736,
+      "size": null
+    },
+    "memcpy_s": {
+      "rva": 16952096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?_Capture@DirectX@@YAHPEAUID3D11DeviceContext@@PEAUID3D11Resource@@AEBUTexMetadata@1@AEBVScratchImage@1@@Z",
+        "rva": "0x102a700",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "rva": "0x1021930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy_s",
+        "rva": "0x102ab20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

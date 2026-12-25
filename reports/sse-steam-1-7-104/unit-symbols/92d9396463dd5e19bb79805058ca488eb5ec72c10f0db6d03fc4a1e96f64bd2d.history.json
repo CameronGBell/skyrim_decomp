@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92d9396463dd5e19bb79805058ca488eb5ec72c10f0db6d03fc4a1e96f64bd2d.json",
+  "versions": [
+    {
+      "sha256": "92d9396463dd5e19bb79805058ca488eb5ec72c10f0db6d03fc4a1e96f64bd2d",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "?Finish@AccumulatingValueModifierEffect@@UEAAXXZ",
+        "?Finish@ValueModifierEffect@@UEAAXXZ",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "??_7FinishActiveEffectVisitor@@6B@",
+        "?VisitEffects@MagicTarget@@QEAAXAEAVForEachActiveEffectVisitor@1@@Z",
+        "?GetActorValueModifier@Actor@@QEBAMW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@@Z",
+        "??_7FindMaxMagnitudeVisitor@@6B@",
+        "?Function6d8530@Actor@@QEAAXM@Z",
+        "??1FinishActiveEffectVisitor@@UEAA@XZ",
+        "??1FindMaxMagnitudeVisitor@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d26a159384bbb1c9964693360a22a4e10b7387f3112369a6384f70365751e23e.json",
+  "versions": [
+    {
+      "sha256": "d26a159384bbb1c9964693360a22a4e10b7387f3112369a6384f70365751e23e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddRefItem@@YAXPEAVTESObjectREFR@@0_NIPEAVVM@@@Z",
+        "?GetContainer2e8660@@YAPEAVTESContainer@@PEBVTESObjectREFR@@@Z",
+        "?CanContainerHold1e0bf0@@YA_NW4FormType@@@Z",
+        "?GetReferenceHandle@ExtraDataList@@QEBAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV2@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetInventoryChanges22b2c0@@YAPEAVInventoryChanges@@PEAVTESObjectREFR@@@Z",
+        "?RemoveReference230cc0@InventoryChanges@@QEAA_NPEAVTESObjectREFR@@0_N@Z",
+        "?kText19aab88@@3QBDB",
+        "sprintf_s",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?SetReferenceHandle161750@ExtraDataCount@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?MarkAsPickedUp2f38a0@@YAXPEAVTESObjectREFR@@@Z",
+        "?GetCount1648f0@ExtraDataCount@@QEBAFXZ",
+        "?AddReferenceItem2e7b60@@YAXPEAVTESObjectREFR@@0H_N1@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?GetDisplayFullName2f08d0@@YAPEBDPEAVTESObjectREFR@@@Z",
+        "?ShowInventoryChange935d60@@YAXPEAVTESBoundObject@@H_N1PEBD@Z",
+        "?SendInventoryUpdate98dea0@@YAXPEAVTESObjectREFR@@PEAVTESForm@@@Z",
+        "?kText19aabc0@@3QBDB",
+        "?kText19aaaf8@@3QBDB",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

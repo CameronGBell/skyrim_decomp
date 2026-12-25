@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be78737f138b72e86377bbad5dcff117b3f2776b0a7d88f3da08b111ad6aeedd.json",
+  "versions": [
+    {
+      "sha256": "be78737f138b72e86377bbad5dcff117b3f2776b0a7d88f3da08b111ad6aeedd",
+      "base": null,
+      "added": [
+        "Functiond85980",
+        "initialized85b30",
+        "filld85b30",
+        "findd85b30",
+        "poold85b30"
+      ]
+    }
+  ]
+}

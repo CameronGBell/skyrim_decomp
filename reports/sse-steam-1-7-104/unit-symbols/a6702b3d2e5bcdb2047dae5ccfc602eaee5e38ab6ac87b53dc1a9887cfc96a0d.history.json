@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6702b3d2e5bcdb2047dae5ccfc602eaee5e38ab6ac87b53dc1a9887cfc96a0d.json",
+  "versions": [
+    {
+      "sha256": "a6702b3d2e5bcdb2047dae5ccfc602eaee5e38ab6ac87b53dc1a9887cfc96a0d",
+      "base": null,
+      "added": [
+        "??0PlainPrototypedb7870@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionReferenceda2650@@@Z",
+        "??0ScriptObjectda2650@@QEAA@PEAVGASStringContext@@@Z",
+        "??_7PlainObjectdb7870@@6BGASRefCountBase@@@",
+        "??_7PlainObjectdb7870@@6BGASObjectInterface@@@",
+        "?Calleecf8630@Basedb0180_1@@QEAAXPEAVGASStringContext@@PEAVGASObject@@@Z",
+        "??_7?$ScriptPrototypeda2650@VPlainObjectdb7870@@@@6BGASRefCountBase@@@",
+        "??_7?$ScriptPrototypeda2650@VPlainObjectdb7870@@@@6BGASObjectInterface@@@",
+        "??_7?$ScriptPrototypeda2650@VPlainObjectdb7870@@@@6B@",
+        "?Connect_d13210@PrototypeLinkda2650@@QEAAXPEAVScriptObjectda2650@@PEAVGASStringContext@@AEBUFunctionReferenceda2650@@@Z",
+        "??_7PlainPrototypedb7870@@6BGASRefCountBase@@@",
+        "??_7PlainPrototypedb7870@@6BGASObjectInterface@@@",
+        "??_7PlainPrototypedb7870@@6B@"
+      ]
+    }
+  ]
+}

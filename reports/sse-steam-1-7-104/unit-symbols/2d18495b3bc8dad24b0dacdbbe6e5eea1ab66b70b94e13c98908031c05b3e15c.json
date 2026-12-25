@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__imp_IsDebuggerPresent": {
+      "rva": 24936712,
+      "size": null
+    },
+    "__imp_DebugBreak": {
+      "rva": 24936720,
+      "size": null
+    },
+    "__real@c2c80000": {
+      "rva": 25207720,
+      "size": null
+    },
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "?Function102abd0@@YAXXZ": {
+      "rva": 16952272,
+      "size": 1344
+    },
+    "?Function102b120@@YAXXZ": {
+      "rva": 16953632,
+      "size": 1356
+    },
+    "?Function102b6c0@@YAXXZ": {
+      "rva": 16955072,
+      "size": 584
+    },
+    "?Function102b910@@YAXXZ": {
+      "rva": 16955664,
+      "size": 540
+    },
+    "?Function102bb40@@YAXXZ": {
+      "rva": 16956224,
+      "size": 328
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?g_activeSub_1007b20@@3PEAXEA": {
+      "rva": 53674376,
+      "size": null
+    },
+    "?g_blendStates_3330e30@@3PAY21N@1PEAUID3D11BlendState@@A": {
+      "rva": 53677616,
+      "size": null
+    },
+    "?g_depthStencilStates_3330230@@3PAY0CI@PEAUID3D11DepthStencilState@@A": {
+      "rva": 53674544,
+      "size": null
+    },
+    "?g_rasterizerStates_33309b0@@3PAY22M@1PEAUID3D11RasterizerState@@A": {
+      "rva": 53676464,
+      "size": null
+    },
+    "?g_samplerStates_3331990@@3PAY04PEAUID3D11SamplerState@@A": {
+      "rva": 53680528,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_IsDebuggerPresent",
+        "rva": "0x17c8108",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_DebugBreak",
+        "rva": "0x17c8110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@c2c80000",
+        "rva": "0x180a3a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function102abd0@@YAXXZ",
+        "rva": "0x102abd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function102b120@@YAXXZ",
+        "rva": "0x102b120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function102b6c0@@YAXXZ",
+        "rva": "0x102b6c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function102b910@@YAXXZ",
+        "rva": "0x102b910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function102bb40@@YAXXZ",
+        "rva": "0x102bb40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_activeSub_1007b20@@3PEAXEA",
+        "rva": "0x3330188",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blendStates_3330e30@@3PAY21N@1PEAUID3D11BlendState@@A",
+        "rva": "0x3330e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_depthStencilStates_3330230@@3PAY0CI@PEAUID3D11DepthStencilState@@A",
+        "rva": "0x3330230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rasterizerStates_33309b0@@3PAY22M@1PEAUID3D11RasterizerState@@A",
+        "rva": "0x33309b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_samplerStates_3331990@@3PAY04PEAUID3D11SamplerState@@A",
+        "rva": "0x3331990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

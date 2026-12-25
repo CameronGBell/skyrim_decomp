@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/abdb700d4c993f5b44e766a4a21b2498338c56be2ef13ad091b2de894322cb5c.json",
+  "versions": [
+    {
+      "sha256": "abdb700d4c993f5b44e766a4a21b2498338c56be2ef13ad091b2de894322cb5c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateStreamObject@bhkRagdollTemplate_109dbb0@@SAPEAV1@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiExtraData@@QEAA@XZ",
+        "??_7bhkRagdollTemplate_109dbb0@@6B@",
+        "??0BoneLODPartA@@QEAA@XZ",
+        "??0BoneLODPartB@@QEAA@XZ",
+        "?g_fixedString331d820@@3VBSFixedString@@A",
+        "?SetName@NiExtraData@@QEAAXAEBVBSFixedString@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NiExtraData@@UEAA@XZ",
+        "??1BoneLODPartA@@QEAA@XZ"
+      ]
+    }
+  ]
+}

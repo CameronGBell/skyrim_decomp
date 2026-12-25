@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetPoint60@NiPSysAirFieldModifier@@QEAAXAEBVNiPoint3@@@Z": {
+      "rva": 16408352,
+      "size": 136
+    },
+    "?UnitizePoint@@YAXPEAVNiPoint3@@@Z": {
+      "rva": 2843968,
+      "size": null
+    },
+    "?g_niPointZero@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?g_defaultDirection@@3VNiPoint3@@B": {
+      "rva": 34401608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetPoint60@NiPSysAirFieldModifier@@QEAAXAEBVNiPoint3@@@Z",
+        "rva": "0xfa5f20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnitizePoint@@YAXPEAVNiPoint3@@@Z",
+        "rva": "0x2b6540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niPointZero@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultDirection@@3VNiPoint3@@B",
+        "rva": "0x20ced48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

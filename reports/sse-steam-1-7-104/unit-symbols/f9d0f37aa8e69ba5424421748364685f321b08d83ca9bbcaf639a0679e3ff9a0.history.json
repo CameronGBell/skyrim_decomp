@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9d0f37aa8e69ba5424421748364685f321b08d83ca9bbcaf639a0679e3ff9a0.json",
+  "versions": [
+    {
+      "sha256": "f9d0f37aa8e69ba5424421748364685f321b08d83ca9bbcaf639a0679e3ff9a0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateImpl@?$ConcreteFormFactory@VTESObjectTREE@@$0CG@@@UEAAPEAVTESForm@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESBoundObject@@QEAA@XZ",
+        "??0TESModel@@QEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??0PooledString20d030@@QEAA@XZ",
+        "??0TESProduceForm@@QEAA@XZ",
+        "??_7TESObjectTREE@@6BTESBoundObject@@@",
+        "??_7TESObjectTREE@@6BTESModel@@@",
+        "??_7TESObjectTREE@@6BTESFullName@@@",
+        "??_7TESObjectTREE@@6BTESProduceForm@@@",
+        "??3@YAXPEAX_K@Z",
+        "??1TESBoundObject@@UEAA@XZ",
+        "??1TESModel@@UEAA@XZ",
+        "??1TESFullName@@UEAA@XZ",
+        "??1BaseFormComponent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

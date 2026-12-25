@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25059f6d8a59ac2d01feba6859abc8686dbcd15cf70493ab5ac6c66fb1be9a89.json",
+  "versions": [
+    {
+      "sha256": "25059f6d8a59ac2d01feba6859abc8686dbcd15cf70493ab5ac6c66fb1be9a89",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSLocation@@UEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7BGSLocation@@6BTESForm@@@",
+        "??_7BGSLocation@@6BTESFullName@@@",
+        "??_7BGSLocation@@6BBGSKeywordForm@@@",
+        "?ClearData@TESForm@@QEAAXXZ",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1OverrideMember29c8f0@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BGSKeywordForm@@UEAA@XZ",
+        "??_7TESFullName@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7BaseFormComponent@@6B@",
+        "??1TESForm@@UEAA@XZ"
+      ]
+    }
+  ]
+}

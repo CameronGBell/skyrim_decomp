@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94d421d09e963f6d0dc3239efcc48b4e05edfc7c4aeddcc12a91c34435da77bd.json",
+  "versions": [
+    {
+      "sha256": "94d421d09e963f6d0dc3239efcc48b4e05edfc7c4aeddcc12a91c34435da77bd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatEquipment@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "?gCombatEquipmentDefaultRange@@3MA",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe684527470606b80560bbbc7f928e4e4009196c8b45f816ca70d4f8d9377711.json",
+  "versions": [
+    {
+      "sha256": "fe684527470606b80560bbbc7f928e4e4009196c8b45f816ca70d4f8d9377711",
+      "base": null,
+      "added": [
+        "__imp_VirtualAlloc",
+        "?NewStoreBlock@Store_ce5e00@@QEAAPEAUStoreBlock_ce5e00@@XZ"
+      ]
+    }
+  ]
+}

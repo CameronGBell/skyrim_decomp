@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b00e1a4856e7d1cbef929ce36d8ce666d942ee1d2baf79308d43374bb8c6327b.json",
+  "versions": [
+    {
+      "sha256": "b00e1a4856e7d1cbef929ce36d8ce666d942ee1d2baf79308d43374bb8c6327b",
+      "base": null,
+      "added": [
+        "?InitModelsToLoad@TES_1a6400@@QEAAXW4MODEL_COUNT_TYPE_1a6400@@@Z",
+        "?g_gridsToLoad2079eb0@@3IA",
+        "?GetCellSlot@GridCellArray@@QEBAPEAPEAVTESObjectCELL@@II@Z",
+        "?IsCellAttached@GridCellArray@@QEBA_NII@Z",
+        "?GetOrCreateCell@TESWorldSpace_1a6400@@QEAAPEAVTESObjectCELL@@HH@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?CreateCellAt@TESDataHandler@@QEAAPEAVTESObjectCELL@@HHPEAVTESWorldSpace@@_N@Z"
+      ]
+    }
+  ]
+}

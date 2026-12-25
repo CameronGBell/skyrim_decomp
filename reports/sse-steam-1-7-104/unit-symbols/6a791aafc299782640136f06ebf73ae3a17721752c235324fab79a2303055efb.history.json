@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a791aafc299782640136f06ebf73ae3a17721752c235324fab79a2303055efb.json",
+  "versions": [
+    {
+      "sha256": "6a791aafc299782640136f06ebf73ae3a17721752c235324fab79a2303055efb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Open@Store@SkyrimScript@@UEAA_NPEBD@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?kText198cd2c@@3QBDB",
+        "?kText198cd20@@3QBDB",
+        "?kText17e1068@@3QBDB",
+        "FormatText118990",
+        "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?Function17eed0@@YAAEBVBSFixedString@@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1StringCopy@@QEAA@XZ"
+      ]
+    }
+  ]
+}

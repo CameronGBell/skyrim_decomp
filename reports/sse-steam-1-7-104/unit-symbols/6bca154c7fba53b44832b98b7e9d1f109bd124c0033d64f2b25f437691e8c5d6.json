@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?stbi__check_png_header@StbImageB@@YAHPEAUstbi__context@@@Z": {
+      "rva": 22905712,
+      "size": 227
+    },
+    "?stbi__jpeg_dequantize@StbImageB@@YAXPEAFPEAE@Z": {
+      "rva": 22919072,
+      "size": 544
+    },
+    "?stbi__parse_entropy_coded_data@StbImageB@@YAHPEAUstbi__jpeg@@@Z": {
+      "rva": 22919632,
+      "size": 2037
+    },
+    "?stbi__jpeg_reset@StbImageB@@YAXPEAUstbi__jpeg@@@Z": {
+      "rva": 22921680,
+      "size": 75
+    },
+    "?stbi__idct_block@StbImageB@@YAXPEAEHQEAF@Z": {
+      "rva": 22921984,
+      "size": 1568
+    },
+    "?stbi__clamp@StbImageB@@YAEH@Z": {
+      "rva": 22923568,
+      "size": 29
+    },
+    "?stbi__jpeg_decode_block_prog_ac@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@PEAF@Z": {
+      "rva": 22923616,
+      "size": 1631
+    },
+    "?stbi__jpeg_decode_block_prog_dc@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@H@Z": {
+      "rva": 22925264,
+      "size": 617
+    },
+    "?stbi__jpeg_decode_block@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@2PEAFHPEAE@Z": {
+      "rva": 22925888,
+      "size": 1061
+    },
+    "?stbi__extend_receive@StbImageB@@YAHPEAUstbi__jpeg@@H@Z": {
+      "rva": 22927152,
+      "size": 134
+    },
+    "?stbi__jpeg_huff_decode@StbImageB@@YAHPEAUstbi__jpeg@@PEAUstbi__huffman@@@Z": {
+      "rva": 22927296,
+      "size": 280
+    },
+    "?stbi__grow_buffer_unsafe@StbImageB@@YAXPEAUstbi__jpeg@@@Z": {
+      "rva": 22927584,
+      "size": 410
+    },
+    "?stbi__build_fast_ac@StbImageB@@YAXPEAFPEAUstbi__huffman@@@Z": {
+      "rva": 22928000,
+      "size": 221
+    },
+    "?png_sig@StbImageB@@3QBEB": {
+      "rva": 28674536,
+      "size": null
+    },
+    "?stbi__jpeg_dezigzag@@3PAEA": {
+      "rva": 28660000,
+      "size": null
+    },
+    "?stbi__bmask@@3PAIA": {
+      "rva": 28659584,
+      "size": null
+    },
+    "?stbi__jbias@@3QBHB": {
+      "rva": 28659936,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__check_png_header@StbImageB@@YAHPEAUstbi__context@@@Z",
+        "rva": "0x15d8370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_dequantize@StbImageB@@YAXPEAFPEAE@Z",
+        "rva": "0x15db7a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__parse_entropy_coded_data@StbImageB@@YAHPEAUstbi__jpeg@@@Z",
+        "rva": "0x15db9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_reset@StbImageB@@YAXPEAUstbi__jpeg@@@Z",
+        "rva": "0x15dc1d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__idct_block@StbImageB@@YAXPEAEHQEAF@Z",
+        "rva": "0x15dc300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__clamp@StbImageB@@YAEH@Z",
+        "rva": "0x15dc930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_decode_block_prog_ac@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@PEAF@Z",
+        "rva": "0x15dc960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_decode_block_prog_dc@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@H@Z",
+        "rva": "0x15dcfd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_decode_block@StbImageB@@YAHPEAUstbi__jpeg@@QEAFPEAUstbi__huffman@@2PEAFHPEAE@Z",
+        "rva": "0x15dd240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__extend_receive@StbImageB@@YAHPEAUstbi__jpeg@@H@Z",
+        "rva": "0x15dd730",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_huff_decode@StbImageB@@YAHPEAUstbi__jpeg@@PEAUstbi__huffman@@@Z",
+        "rva": "0x15dd7c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__grow_buffer_unsafe@StbImageB@@YAXPEAUstbi__jpeg@@@Z",
+        "rva": "0x15dd8e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__build_fast_ac@StbImageB@@YAXPEAFPEAUstbi__huffman@@@Z",
+        "rva": "0x15dda80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_sig@StbImageB@@3QBEB",
+        "rva": "0x1b589e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jpeg_dezigzag@@3PAEA",
+        "rva": "0x1b55120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__bmask@@3PAIA",
+        "rva": "0x1b54f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__jbias@@3QBHB",
+        "rva": "0x1b550e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

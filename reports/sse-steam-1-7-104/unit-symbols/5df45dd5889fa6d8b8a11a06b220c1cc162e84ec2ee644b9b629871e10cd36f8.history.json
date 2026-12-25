@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5df45dd5889fa6d8b8a11a06b220c1cc162e84ec2ee644b9b629871e10cd36f8.json",
+  "versions": [
+    {
+      "sha256": "5df45dd5889fa6d8b8a11a06b220c1cc162e84ec2ee644b9b629871e10cd36f8",
+      "base": null,
+      "added": [
+        "?UpdateDigest_1444440@@YAHPEAUDigestState_1444440@@PEBEK@Z",
+        "?g_sourceName_1b18c60@@3QBDB",
+        "?g_stateCheck_1b0c350@@3QBDB",
+        "?Function1444380@@YAXPEBX0I@Z",
+        "?g_inputCheck_1b0c360@@3QBDB",
+        "?MixBlock_1444790@@YAHPEAUDigestState_1444440@@PEBE@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

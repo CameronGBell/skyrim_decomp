@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/12d40796c97b094e484255bb862eb5a88bcd5b4135eb30459f6524afdf1397b0.json",
+  "versions": [
+    {
+      "sha256": "12d40796c97b094e484255bb862eb5a88bcd5b4135eb30459f6524afdf1397b0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Add@?$BSScrapArray_4df180@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@QEAAIAEBV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

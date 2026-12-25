@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c75900197889f006c2f1a3ee35acda9c2c1020965b1c3a8f75cf32e61ab5d9a1.json",
+  "versions": [
+    {
+      "sha256": "c75900197889f006c2f1a3ee35acda9c2c1020965b1c3a8f75cf32e61ab5d9a1",
+      "base": null,
+      "added": [
+        "??1BSClearZNode@@UEAA@XZ",
+        "??_7BSClearZNode@@6B@",
+        "??1NiNode@@UEAA@XZ"
+      ]
+    }
+  ]
+}

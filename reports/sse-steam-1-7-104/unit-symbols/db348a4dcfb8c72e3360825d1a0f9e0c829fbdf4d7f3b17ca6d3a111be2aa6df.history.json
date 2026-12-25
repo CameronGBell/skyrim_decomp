@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db348a4dcfb8c72e3360825d1a0f9e0c829fbdf4d7f3b17ca6d3a111be2aa6df.json",
+  "versions": [
+    {
+      "sha256": "db348a4dcfb8c72e3360825d1a0f9e0c829fbdf4d7f3b17ca6d3a111be2aa6df",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitChildActivates@TESObjectREFR@@QEAAXPEAV1@@Z",
+        "?GetActivateRefChildren@ExtraDataList@@QEAAPEAU?$BSSimpleList@PEAUREF_ACTIVATE_DATA@@@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetActivateDelay168730@ExtraDataList@@QEAAMPEAVTESObjectREFR@@@Z",
+        "?HasFlag172810@ExtraDataList@@QEAA_NI@Z",
+        "?Activate@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z",
+        "?GetHandle2f60c0@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?AddDelayedActivator2d9bd0@TESObjectCELL@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

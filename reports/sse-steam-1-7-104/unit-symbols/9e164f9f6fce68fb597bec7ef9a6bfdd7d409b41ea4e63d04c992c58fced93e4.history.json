@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e164f9f6fce68fb597bec7ef9a6bfdd7d409b41ea4e63d04c992c58fced93e4.json",
+  "versions": [
+    {
+      "sha256": "9e164f9f6fce68fb597bec7ef9a6bfdd7d409b41ea4e63d04c992c58fced93e4",
+      "base": null,
+      "added": [
+        "?FindStealableJob@JobThread@BSJobs@@QEAAPEAUJobSlot@2@PEBUJobRecord@2@@Z"
+      ]
+    }
+  ]
+}

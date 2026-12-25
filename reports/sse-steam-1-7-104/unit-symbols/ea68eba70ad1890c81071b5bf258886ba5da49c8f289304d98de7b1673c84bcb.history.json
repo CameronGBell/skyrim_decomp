@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea68eba70ad1890c81071b5bf258886ba5da49c8f289304d98de7b1673c84bcb.json",
+  "versions": [
+    {
+      "sha256": "ea68eba70ad1890c81071b5bf258886ba5da49c8f289304d98de7b1673c84bcb",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?ShiftCellOffsets@TESWorldSpace@@QEAAXPEAVTESFile@@H@Z",
+        "?GetOffsetData@TESWorldSpace@@QEAAPEAUOFFSET_DATA@@PEAVTESFile@@@Z",
+        "?GetIndexForCellCoord@TESWorldSpace@@QEAAHPEAVTESFile@@HH@Z"
+      ]
+    }
+  ]
+}
