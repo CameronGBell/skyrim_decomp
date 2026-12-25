@@ -320,7 +320,7 @@ class World:
         for name, text in files.items():
             path = self.src / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_text(text, newline='\n')
 
     def push_to_pr(self, number, files):
         pr = self.github.prs[number]
