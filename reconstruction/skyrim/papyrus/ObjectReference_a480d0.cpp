@@ -10,12 +10,9 @@
 void papyrus::ObjectReference::RemoveAllItems(void* a_vm, std::uint32_t a_stackId, TESObjectREFR* a_self,
                                               TESObjectREFR* a_transferTo, bool a_keepOwnership, bool a_removeQuestItems)
 {
-    ExtraDataList* const extraList = &a_self->extraList;
-    if (extraList) {
-        InventoryChanges* const changes = extraList->GetInventoryChanges();
-        if (changes) {
-            changes->RemoveAllItems(a_self, a_transferTo, false, a_keepOwnership, false, a_removeQuestItems);
-            g_player3230778->Function74ad20(a_self);
-        }
+    InventoryChanges* const changes = GetInventoryChangesOf(&a_self->extraList);
+    if (changes) {
+        changes->RemoveAllItems(a_self, a_transferTo, false, a_keepOwnership, false, a_removeQuestItems);
+        g_player3230778->Function74ad20(a_self);
     }
 }

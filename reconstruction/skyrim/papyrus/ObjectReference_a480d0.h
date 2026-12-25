@@ -5,7 +5,7 @@
 // ExtraDataList, InventoryChanges, PlayerCharacter, TESObjectREFR, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // a_ref, a_moveToRef, a_arg4, a_keepOwnership, a_arg6: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of InventoryChanges::RemoveAllItems there
 // PlayerCharacter::Function74ad20, g_player3230778, a_subject: GUESS(low); the names the merged unit bsscript/GameFunctions_365b80.h uses
-// TESObjectREFR::unk00, a_removeQuestItems, a_vm, a_stackId, a_self, a_transferTo, changes: GUESS(low)
+// GetInventoryChangesOf, a_list, TESObjectREFR::unk00, a_removeQuestItems, a_vm, a_stackId, a_self, a_transferTo, changes: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,12 @@ class ExtraDataList
 public:
     InventoryChanges* GetInventoryChanges();  // callee at 0x164c20
 };
+
+// The inventory changes of an extra data list, or null when there is no list.
+inline InventoryChanges* GetInventoryChangesOf(ExtraDataList* a_list)
+{
+    return a_list ? a_list->GetInventoryChanges() : nullptr;
+}
 
 // A reference. Only its extra data is declared.
 class TESObjectREFR
