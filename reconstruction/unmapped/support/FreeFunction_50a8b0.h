@@ -11,7 +11,7 @@
 
 #include "../../bssystem/EntryDB_246390.h"
 
-// Gives one of the two root locations.
+// Puts a root location into a_location. The compared callers pass false.
 void GetRootLocation_ece4c0(BSResource::Location** a_location, bool a_alternate);  // callee at 0xece4c0, declared only
 // Makes a database known under its type.
 void RegisterEntryDB_ece7f0(std::uint32_t a_type, BSResource::IEntryDB* a_database);  // callee at 0xece7f0

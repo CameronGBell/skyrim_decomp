@@ -21,7 +21,8 @@
 // Adapted bodies: none
 #include "EntryDBBase_2451b0.h"
 
-// Takes every entry out of the load queues and the release queues; the members are destroyed after that.
+// Takes every entry out of the load queues and the release queues, gives its arguments back to the pool and marks it as
+// released. The members are destroyed after that.
 template <class Traits>
 BSResource::EntryDBBase<Traits>::~EntryDBBase()
 {
