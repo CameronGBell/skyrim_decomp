@@ -10,7 +10,8 @@
 
 // Removes the entry the iterator stands on, if it stands on a used one, and returns an iterator on the next used
 // entry. An entry that ends its chain is unlinked from the entry before it, if there is one, and its slot is freed; any
-// other takes over the key, value and link of its successor, whose slot is freed instead. A null iterator is returned unchanged.
+// other takes over the key, value and link of its successor, whose slot is freed instead. When that
+// slot lies behind this one, the iterator stays here and gives the moved entry next. A null iterator is returned unchanged.
 ModelLoaderScatterTable::Iterator ModelLoaderScatterTable::RemoveAtImpl(const Iterator& a_it)
 {
     ModelLoaderEntry* entry = a_it.cur;

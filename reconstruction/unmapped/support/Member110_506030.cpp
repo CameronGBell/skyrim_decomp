@@ -30,7 +30,7 @@ void Member110::ForEach506030(Visitor& a_visitor)
         _InterlockedIncrement(&entry->state);
         QueuedTaskHandle51b280 handle;
         handle.entry = entry;
-        for (std::uint32_t child = 0; child < RootNode(entry->block)->childCount; ++child) {
+        for (std::uint32_t child = 0; child < entry->block->rootNode->childCount; ++child) {
             BSSubIndexTriShape* shape = static_cast<BSSubIndexTriShape*>(MeshAt(entry->block, child)->AsGeometry());
             if (shape) {
                 shape->nonSegmented = false;

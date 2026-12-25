@@ -7,5 +7,3 @@
 
 #include "Member110_506030.h"
 #include "Object31eeb80.h"
-
-class Member110;

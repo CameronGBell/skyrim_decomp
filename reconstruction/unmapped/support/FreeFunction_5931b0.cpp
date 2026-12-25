@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the shape follows reconstruction/unmapped/support/FreeFunction_593040.cpp of this batch.
+// Code origin: original reconstruction from the pinned image listing; the shape follows reconstruction/unmapped/support/FreeFunction_593040.cpp.
 // SPDX-License-Identifier: CC0-1.0
 // 0x5931b0 Function5931b0
 // CI hash: 0x5931b0 ?Function5931b0@@YA_NPEAXV?$shared_ptr@URequest593040@@@std@@@Z

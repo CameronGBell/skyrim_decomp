@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Member110, Visitor: GUESS(low); declared in the included reconstruction/unmapped/support/Object31eeb80.h
 // BGSDistantObjectBlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// BlockEntry506030, unk10, block, g_tombstone20b3328, RootNode, MeshAt, HasFinishedEntry, a_table, a_block, a_index, entry, state, subNode: GUESS(low) STANDIN
+// BlockEntry506030, unk10, block, g_tombstone20b3328, MeshAt, HasFinishedEntry, a_table, a_block, a_index, entry, state, subNode: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -15,8 +15,6 @@
 #include "../../skyrim_shared/world/BGSDistantObjectBlock_505690.h"
 #include "../../skyrim_shared/world/BGSQueuedObjectDowngrade_51b280.h"
 #include "Object31eeb80.h"
-
-class Member110;
 
 // A database entry whose resource is a distant object block.
 class BlockEntry506030 : public QueuedTaskEntry51b280
@@ -29,18 +27,11 @@ public:
 // Marks a slot of the table whose entry was removed.
 extern std::uint32_t g_tombstone20b3328;
 
-// Gives the block's root node as a reference-counted pointer.
-inline const NiPointer<DistantObjectNode>& RootNode(const BGSDistantObjectBlock* a_block)
-{
-    // the shared header types this member as a plain pointer
-    return reinterpret_cast<const NiPointer<DistantObjectNode>&>(a_block->rootNode);
-}
-
 // Gives the mesh under one child of the block's root node, or none past the last child.
 inline DistantObjectChild* MeshAt(const BGSDistantObjectBlock* a_block, const std::uint32_t& a_index)
 {
-    if (a_index < RootNode(a_block)->childCount) {
-        DistantObjectNode* subNode = RootNode(a_block)->children[a_index]->AsNode();
+    if (a_index < a_block->rootNode->childCount) {
+        DistantObjectNode* subNode = a_block->rootNode->children[a_index]->AsNode();
         return static_cast<DistantObjectChild*>(subNode->children[0]->AsGeometry());
     }
     return nullptr;

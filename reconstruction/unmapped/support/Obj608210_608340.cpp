@@ -12,6 +12,7 @@ std::uint32_t Obj608210::Function608340(BSTArray<Entry608210, BSTArrayHeapAlloca
 {
     for (std::uint32_t i = 0; i < items40.iSize; ++i) {
         const Entry608210 entry(*static_cast<Entry608210**>(items40.QBuffer())[i]);
+        // the explicit argument passes the entry by reference; a deduced one would copy it once more
         a_out.Add<const Entry608210&>(entry);
     }
     return a_out.iSize;
