@@ -4,6 +4,7 @@
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>
 // Lambdad2c774bc: from Lambdad2c774bc_5ae690.h, labelled there
 // BSStringT_5f8e60, Function15bb460: from unmapped/support/BSUserContent.h and unmapped/support/FreeFunction_15bb460.h, labelled there
+// Capture584b00, capture, unk18: from Lambdad2c774bc_5ae690.h and the headers it includes, labelled there
 // SendText, a_capture, a_result, parts, text, flags, kTextKey, kFailureFlags, kSuccess5ae3b0: GUESS(low)
 #pragma once
 

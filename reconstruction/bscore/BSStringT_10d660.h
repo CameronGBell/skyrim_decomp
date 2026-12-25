@@ -30,7 +30,7 @@ public:
     }
 
     bool Set(const BSStringT& aString);
-    // The length is 32 bits wide: the call at 0x12cbe60 passes a register whose upper half it has not looked at.
+    // aiMaxLen is a 32-bit length. guess: 0, the default, sets no limit.
     bool Set(const T* apString, unsigned int aiMaxLen = 0);
     const T* QString() const;
     void Init();

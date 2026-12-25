@@ -38,7 +38,7 @@ struct Obja6db30
     void Functiona6d480();                                                         // callee at 0xa6d480, declared only
 };
 
-// The object that asked for the content.
+// guess: the object that asked for the content.
 struct Obja6b3e0
 {
     Itema6b3e0* Functiona6b3e0(BSPlatform::BSContentId a_contentId);  // callee at 0xa6b3e0, declared only
@@ -70,7 +70,7 @@ inline void HandleAnswer(const Lambdae0fe5a86& a_lambda, const BSPlatform::BNetR
     }
     --a_lambda.owner->unk44;
     if (a_lambda.owner->unk44 <= 0) {
-        a_lambda.owner->unk08->Functiona6d480();
+        a_lambda.owner->unk08->Functiona6d480();  // NOTE: original does not test unk08 here
     }
 }
 

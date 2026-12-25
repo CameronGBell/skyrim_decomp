@@ -11,10 +11,10 @@
 
 #include <cstdint>
 #include <functional>
-
-#include "Lambda036154ee.h"
 #include <memory>
 #include <vector>
+
+#include "Lambda036154ee.h"
 
 template <class T, class Allocator>
 class BSTArray;
