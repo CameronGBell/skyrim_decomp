@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?HasCommonParent@Location@papyrus@@SA_NPEAVVM@@IPEAVBGSLocation@@1PEAVBGSKeyword@@@Z": {
+      "rva": 10582240,
+      "size": 371
+    },
+    "?g_endOfTable20bcb88@@3UEntry@LocationTable@@A": {
+      "rva": 34327432,
+      "size": null
+    },
+    "?FindLocationWithKeyword@BGSLocation@@QEAAPEAV1@PEAVBGSKeyword@@@Z": {
+      "rva": 2726864,
+      "size": null
+    },
+    "?SetAt@LocationTable@@QEAA_NAEBQEAVBGSLocation@@AEB_NAEBUDefaultPolicy@1@@Z": {
+      "rva": 10584944,
+      "size": null
+    },
+    "?HashPointer@@YAXPEAIPEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "??1LocationTable@@QEAA@XZ": {
+      "rva": 10585376,
+      "size": null
+    },
+    "?kText199adf8@@3QBDB": {
+      "rva": 26848760,
+      "size": null
+    },
+    "??1LocationSet@@QEAA@XZ": {
+      "rva": 10585360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasCommonParent@Location@papyrus@@SA_NPEAVVM@@IPEAVBGSLocation@@1PEAVBGSKeyword@@@Z",
+        "rva": "0xa178e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_endOfTable20bcb88@@3UEntry@LocationTable@@A",
+        "rva": "0x20bcb88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindLocationWithKeyword@BGSLocation@@QEAAPEAV1@PEAVBGSKeyword@@@Z",
+        "rva": "0x299bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAt@LocationTable@@QEAA_NAEBQEAVBGSLocation@@AEB_NAEBUDefaultPolicy@1@@Z",
+        "rva": "0xa18370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashPointer@@YAXPEAIPEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LocationTable@@QEAA@XZ",
+        "rva": "0xa18520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText199adf8@@3QBDB",
+        "rva": "0x199adf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LocationSet@@QEAA@XZ",
+        "rva": "0xa18510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

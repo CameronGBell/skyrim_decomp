@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8f33545e57164c332d18a5aa717c76f1f7d816b10ba1554d5bc869b20815303.json",
+  "versions": [
+    {
+      "sha256": "c8f33545e57164c332d18a5aa717c76f1f7d816b10ba1554d5bc869b20815303",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?LoadInitialDataStruct@BGSSaveLoadInitialData@@SAIPEADW4INITIAL_DATA_TYPE@@PEAX@Z",
+        "?iInitialDataTypeData_20b5420@BGSSaveLoadInitialData@@2PAUInitialDataTypeData@@A",
+        "memcpy",
+        "?g_saveLoadGame3223e18@@3PEAUSaveLoadGame6201c0@@EA",
+        "?Helper614dc0@@YAIPEAXG@Z",
+        "?GetNumericID@BGSNumericIDIndex@@QEBAIXZ"
+      ]
+    }
+  ]
+}

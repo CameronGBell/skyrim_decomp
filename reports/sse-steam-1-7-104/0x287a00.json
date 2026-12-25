@@ -1,0 +1,236 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "7207cb96864e121773c18a716e1a66077bb631bb7fa8b5d9064d4042db9c7144",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/ConcreteFormFactory.h",
+          "reconstruction/skyrim_shared/forms/IFormFactory.h",
+          "reconstruction/skyrim_shared/forms/TESObjectMISC_2866c0.h",
+          "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.cpp",
+          "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "16894831b573e47275534014cf716c15da272dee",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "cd9c16228a5ba347d0dc7a9265ac3de2e26cc8e1",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "213db4453ccac3743ec8c17ceb1b75920c60f11ba72710493d77cf307bd5edd4",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5d668862c07393d361592d5bf3b6fcfba0a84d751dc236b0c268ee2e6a251349",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51478449048,
+    "rva": "0x287a00",
+    "schema": 2,
+    "source_sha256": "e8973f180c2577bffb8a29f1e6951e8ceed1716232e91710a15c945c1aec2e26",
+    "status": "pass",
+    "symbols": [
+      "?CreateImpl@?$ConcreteFormFactory@VTESObjectTREE@@$0CG@@@UEAAPEAVTESForm@@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "213db4453ccac3743ec8c17ceb1b75920c60f11ba72710493d77cf307bd5edd4",
+      "normalized_sha256": "5d668862c07393d361592d5bf3b6fcfba0a84d751dc236b0c268ee2e6a251349",
+      "rva": 2652672,
+      "size": 382
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x287a00",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b1ab2d777ce90e826787d293561e762fc36deae605de1bc58b930cbf72895519",
+          "code_sections": 6,
+          "object_sha256": "7207cb96864e121773c18a716e1a66077bb631bb7fa8b5d9064d4042db9c7144"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 60,
+          "code_bytes_exact": 322,
+          "code_bytes_total": 382,
+          "eh": {
+            "bytes": 160,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 17,
+            "ref_fields": 17,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 5
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 20,
+          "funclet_bytes_exact": 65,
+          "funclet_bytes_total": 85,
+          "funclet_end_evidence": {
+            "compared-code": 2,
+            "int3-padding": 2,
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23326256,
+              29
+            ],
+            [
+              23326288,
+              12
+            ],
+            [
+              23326304,
+              16
+            ],
+            [
+              23326336,
+              12
+            ],
+            [
+              23326320,
+              16
+            ]
+          ],
+          "funclet_sections": 5,
+          "relocations_by_type": {
+            "REL32": 19,
+            "REL32_1": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2652672,
+          "size": 382,
+          "symbol": "?CreateImpl@?$ConcreteFormFactory@VTESObjectTREE@@$0CG@@@UEAAPEAVTESForm@@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.cpp",
+          "source_revision": "e8973f180c2577bffb8a29f1e6951e8ceed1716232e91710a15c945c1aec2e26"
+        },
+        "symbol_map_sha256": "f9d0f37aa8e69ba5424421748364685f321b08d83ca9bbcaf639a0679e3ff9a0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x287a00"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.cpp",
+    "digest": "e8973f180c2577bffb8a29f1e6951e8ceed1716232e91710a15c945c1aec2e26",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/ConcreteFormFactory.h",
+      "reconstruction/skyrim_shared/forms/IFormFactory.h",
+      "reconstruction/skyrim_shared/forms/TESObjectMISC_2866c0.h",
+      "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.cpp",
+      "reconstruction/skyrim_shared/forms/TESObjectTREE_287a00.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/f9d0f37aa8e69ba5424421748364685f321b08d83ca9bbcaf639a0679e3ff9a0.json",
+    "sha256": "f9d0f37aa8e69ba5424421748364685f321b08d83ca9bbcaf639a0679e3ff9a0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

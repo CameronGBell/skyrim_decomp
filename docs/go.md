@@ -21,11 +21,13 @@ review each) and lands far less. After your first function, every claim is a bat
 Skip this if you are already inside a clone. You need git and Python 3.11 or newer.
 
 ```sh
-git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
+git clone --filter=blob:none https://github.com/Mudcrab-Team/skyrim_decomp.git
 cd skyrim_decomp
 ```
 
-If cloning stalls, use `git -c http.version=HTTP/1.1 clone` with the same address.
+Keep `--filter=blob:none`: it skips old versions of files, which are most of the roughly 3 GB history, and git
+fetches one by itself when a command needs it. If cloning stalls, use
+`git clone -c http.version=HTTP/1.1 --filter=blob:none` with the same address.
 
 On Windows use `.\sr.cmd` wherever this page says `./sr`. Run `./sr --json doctor` to see what is
 already present.

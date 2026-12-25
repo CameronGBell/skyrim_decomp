@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29e3cf95f8e6016dcac59dc6ebe77fd4b0fc470d23384e929d77715e7498948c.json",
+  "versions": [
+    {
+      "sha256": "29e3cf95f8e6016dcac59dc6ebe77fd4b0fc470d23384e929d77715e7498948c",
+      "base": null,
+      "added": [
+        "?Func2_140C491F0@ArchiveRegistrationTaskData@@QEAAXXZ",
+        "?Calleeecfec0@@YAXPEAVObjecf510@@PEAULocalecf510@@@Z"
+      ]
+    }
+  ]
+}

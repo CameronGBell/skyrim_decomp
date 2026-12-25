@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84dd1837eb9a93af906a39f88c02aa9cc294bf7e82e023ef78b6caab7ebbcf2e.json",
+  "versions": [
+    {
+      "sha256": "84dd1837eb9a93af906a39f88c02aa9cc294bf7e82e023ef78b6caab7ebbcf2e",
+      "base": null,
+      "added": [
+        "?Functionab5180@@YAXPEAVObject_ab5180@@PEAT__m128@@@Z",
+        "?TransformPoint_aa71c0@VectorTransforms@@SAXPEAT__m128@@PEBUFrame@TransformData@@PEBT2@@Z"
+      ]
+    }
+  ]
+}

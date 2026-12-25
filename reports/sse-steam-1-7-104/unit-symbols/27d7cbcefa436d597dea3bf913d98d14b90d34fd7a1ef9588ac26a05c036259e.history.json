@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27d7cbcefa436d597dea3bf913d98d14b90d34fd7a1ef9588ac26a05c036259e.json",
+  "versions": [
+    {
+      "sha256": "27d7cbcefa436d597dea3bf913d98d14b90d34fd7a1ef9588ac26a05c036259e",
+      "base": null,
+      "added": [
+        "?Callbackc2fa00@@YAXPEAXPEAURecordc2fa00@@G@Z",
+        "?Functionc9a2a0@@YAXAEAUPointListc2fa00@@H@Z"
+      ]
+    }
+  ]
+}

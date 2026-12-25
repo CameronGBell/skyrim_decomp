@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c30dc34f4f1f1b2571a32d96dcdc7053627a519f395c1b3d79aa8e74858c788.json",
+  "versions": [
+    {
+      "sha256": "7c30dc34f4f1f1b2571a32d96dcdc7053627a519f395c1b3d79aa8e74858c788",
+      "base": null,
+      "added": [
+        "?Functioncb6650@@YAXHHAEBUFloatArray_cb6650@@PEAUCostTable_cb6650@@AEAU1@HH@Z",
+        "?IsUnique@hkaNURBS@@SA?AUhkBool@@HPEAPEAMH@Z",
+        "?Functioncb5500@@YAHHHAEBUFloatArray_cb6650@@@Z",
+        "?Functioncb5190@@YAMHHAEBUFloatArray_cb6650@@PEAUCostTable_cb6650@@MHH@Z"
+      ]
+    }
+  ]
+}

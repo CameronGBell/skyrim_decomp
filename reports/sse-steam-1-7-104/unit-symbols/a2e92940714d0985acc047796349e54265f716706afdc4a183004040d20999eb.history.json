@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2e92940714d0985acc047796349e54265f716706afdc4a183004040d20999eb.json",
+  "versions": [
+    {
+      "sha256": "a2e92940714d0985acc047796349e54265f716706afdc4a183004040d20999eb",
+      "base": null,
+      "added": [
+        "local-3q6hcmp3-c4kz6ddq-75m4crf7-lqbzl5ml-6nhw25ej-i2bkbqiy-jprq",
+        "_Init_thread_epoch",
+        "?$TSS0@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4HA",
+        "?instance@?1???$GetSharedInstance@V?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@@@YAPEAV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4V1@A",
+        "?kProcedureOrbitParamTypes@@3QBUBGSProcedureParamInfo@@B",
+        "?kInnerRadiusName_18ce0b0@@3QBDB",
+        "??$GetSharedInstance@V?$BGSPackageDataTypeCheck@VBGSPackageDataFloat@@V1@@@@@YAPEAV?$BGSPackageDataTypeCheck@VBGSPackageDataFloat@@V1@@@XZ",
+        "?kOuterRadiusName_18ce0c0@@3QBDB",
+        "?kHeightName_18cd0b0@@3QBDB",
+        "_Init_thread_header",
+        "??_7?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@6B@",
+        "local-rtfnbmk3-z6soqz4i-27lxcexp-64cvjbjk-3ekv25pd-mod7dah6-6qtq",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

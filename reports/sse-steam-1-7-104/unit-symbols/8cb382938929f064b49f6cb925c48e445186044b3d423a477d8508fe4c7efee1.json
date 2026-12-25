@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?inflateGetHeader@@YAHPEAUz_stream@@PEAUgz_header@@@Z": {
+      "rva": 11104272,
+      "size": 40
+    },
+    "?inflateInit2_@@YAHPEAUz_stream@@HPEBDH@Z": {
+      "rva": 11104320,
+      "size": 337
+    },
+    "?inflateInit_@@YAHPEAUz_stream@@PEBDH@Z": {
+      "rva": 11104672,
+      "size": 278
+    },
+    "?inflateMark@@YAJPEAUz_stream@@@Z": {
+      "rva": 11104960,
+      "size": 82
+    },
+    "?inflatePrime@@YAHPEAUz_stream@@HH@Z": {
+      "rva": 11105056,
+      "size": 83
+    },
+    "?inflateReset@@YAHPEAUz_stream@@@Z": {
+      "rva": 11105152,
+      "size": 149
+    },
+    "?inflateReset2@@YAHPEAUz_stream@@H@Z": {
+      "rva": 11105312,
+      "size": 147
+    },
+    "?inflateResetKeep@@YAHPEAUz_stream@@@Z": {
+      "rva": 11105472,
+      "size": 119
+    },
+    "?inflateSync@@YAHPEAUz_stream@@@Z": {
+      "rva": 11105840,
+      "size": 347
+    },
+    "?inflateSyncPoint@@YAHPEAUz_stream@@@Z": {
+      "rva": 11106192,
+      "size": 40
+    },
+    "?inflateUndermine@@YAHPEAUz_stream@@H@Z": {
+      "rva": 11106240,
+      "size": 36
+    },
+    "?Functiona9b480@@YAPEAXPEBXII@Z": {
+      "rva": 11121792,
+      "size": null
+    },
+    "?Forward@ForwardLeafa9b490@@QEAAXPEAX@Z": {
+      "rva": 11121808,
+      "size": null
+    },
+    "?syncsearch@@YAIPEAIPEAEI@Z": {
+      "rva": 11106288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?inflateGetHeader@@YAHPEAUz_stream@@PEAUgz_header@@@Z",
+        "rva": "0xa97010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateInit2_@@YAHPEAUz_stream@@HPEBDH@Z",
+        "rva": "0xa97040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateInit_@@YAHPEAUz_stream@@PEBDH@Z",
+        "rva": "0xa971a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateMark@@YAJPEAUz_stream@@@Z",
+        "rva": "0xa972c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflatePrime@@YAHPEAUz_stream@@HH@Z",
+        "rva": "0xa97320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateReset@@YAHPEAUz_stream@@@Z",
+        "rva": "0xa97380",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateReset2@@YAHPEAUz_stream@@H@Z",
+        "rva": "0xa97420",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateResetKeep@@YAHPEAUz_stream@@@Z",
+        "rva": "0xa974c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateSync@@YAHPEAUz_stream@@@Z",
+        "rva": "0xa97630",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateSyncPoint@@YAHPEAUz_stream@@@Z",
+        "rva": "0xa97790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateUndermine@@YAHPEAUz_stream@@H@Z",
+        "rva": "0xa977c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona9b480@@YAPEAXPEBXII@Z",
+        "rva": "0xa9b480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Forward@ForwardLeafa9b490@@QEAAXPEAX@Z",
+        "rva": "0xa9b490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?syncsearch@@YAIPEAIPEAEI@Z",
+        "rva": "0xa977f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

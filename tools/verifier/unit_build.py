@@ -365,6 +365,30 @@ def fold_case_includes(outside, repo, closure, repo_files):
     return sorted(files), rest
 
 
+def fold_case_toolchain(outside, repo, toolchain):
+    """(how many entries of `outside` are toolchain files spelled in another case, the other entries).
+
+    A header that includes its neighbour by a quoted name, as `<DirectXMath.h>` includes its `.inl` files, gets the
+    folder printed in lower case. On macOS that path opens the toolchain's file but does not start with the toolchain
+    path as spelled. Only a path that opens the very file below the toolchain is taken; anything else stays outside.
+    """
+    toolchain = os.path.realpath(toolchain)
+    prefix = toolchain.lower() + '/'
+    count, rest = 0, []
+    for raw in outside:
+        path = _norm(raw, repo)
+        try:
+            found = (path is not None and path.lower().startswith(prefix)
+                     and os.path.samefile(path, os.path.join(toolchain, path[len(prefix):])))
+        except OSError:
+            found = False
+        if found:
+            count += 1
+        else:
+            rest.append(raw)
+    return count, rest
+
+
 def closure_difference(compiler_files, compiled, closure):
     """Problem text if the compiler's repository files differ from the derived closure, else None.
 
@@ -660,9 +684,12 @@ def run(args):
     if loader == 'native':
         repo_files, tool_count, outside = classify_includes_windows(opened, source_dir, wrapper['BASE'])
     else:
-        repo_files, tool_count, outside = classify_includes(opened, source_dir, Path(wrapper['BASE'][2:].replace('\\', '/')))
+        toolchain = Path(wrapper['BASE'][2:].replace('\\', '/'))
+        repo_files, tool_count, outside = classify_includes(opened, source_dir, toolchain)
         if outside and sys.platform == 'darwin':
             repo_files, outside = fold_case_includes(outside, source_dir, closure, repo_files)
+            folded, outside = fold_case_toolchain(outside, source_dir, toolchain)
+            tool_count += folded
     if outside:
         raise UnitError(4, 'include-outside', f'{len(outside)} included file(s) outside the repository and toolchain')
     diff = closure_difference(repo_files, compiled, closure)

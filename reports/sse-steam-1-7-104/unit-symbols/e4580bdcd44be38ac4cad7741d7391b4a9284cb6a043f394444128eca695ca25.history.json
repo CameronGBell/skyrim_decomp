@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4580bdcd44be38ac4cad7741d7391b4a9284cb6a043f394444128eca695ca25.json",
+  "versions": [
+    {
+      "sha256": "e4580bdcd44be38ac4cad7741d7391b4a9284cb6a043f394444128eca695ca25",
+      "base": null,
+      "added": [
+        "??_GGFxFontMap@@UEAAPEAXI@Z",
+        "??_7GFxFontMap@@6B@",
+        "??1FontMapData@@QEAA@XZ",
+        "?gGlobalHeap@@3PEAVGMemoryHeap@@EA",
+        "??_7GFxState@@6B@",
+        "??1GRefCountImplCore@@UEAA@XZ",
+        "?__global_delete@@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

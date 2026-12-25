@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?OnRemove@PeakValueModifierEffect@@UEAAXXZ": {
+      "rva": 6135936,
+      "size": 288
+    },
+    "?Update@ActiveEffect@@UEAAXM@Z": {
+      "rva": 6016480,
+      "size": null
+    },
+    "?GetBaseObject@ActiveEffect@@QEBAPEBUEffectSetting@@XZ": {
+      "rva": 6008976,
+      "size": null
+    },
+    "?Function5da3a0@PeakValueModifierEffect@@QEBA_NPEBV1@@Z": {
+      "rva": 6136736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?OnRemove@PeakValueModifierEffect@@UEAAXXZ",
+        "rva": "0x5da080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@ActiveEffect@@UEAAXM@Z",
+        "rva": "0x5bcde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBaseObject@ActiveEffect@@QEBAPEBUEffectSetting@@XZ",
+        "rva": "0x5bb090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5da3a0@PeakValueModifierEffect@@QEBA_NPEBV1@@Z",
+        "rva": "0x5da3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

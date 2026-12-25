@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6acf1b6663d57357b49613ecd0ecdba882be8cb98794ac63b3f3087ef301457d.json",
+  "versions": [
+    {
+      "sha256": "6acf1b6663d57357b49613ecd0ecdba882be8cb98794ac63b3f3087ef301457d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Clone@Cloneable1409f60@@UEBA?AV?$UniquePtr@UCloneBase1409f60@@@bnet@@XZ",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??_7CloneBase1409f60@@6B@",
+        "??_7Cloneable1409f60@@6B@",
+        "ConditionalCallAt1408bf0"
+      ]
+    }
+  ]
+}

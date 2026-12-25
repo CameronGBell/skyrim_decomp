@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3445e1892c132da04897c9e3946dc382fb220d36e4c1fb7a7cfa2eaa578fdb7d.json",
+  "versions": [
+    {
+      "sha256": "3445e1892c132da04897c9e3946dc382fb220d36e4c1fb7a7cfa2eaa578fdb7d",
+      "base": null,
+      "added": [
+        "__real@42000000",
+        "__real@43800000",
+        "__CxxFrameHandler3",
+        "?Function105e1d0@@YAPEAUPool_105e1d0@@M_N@Z",
+        "?g_largePool_105e1d0@@3PEAUPool_105e1d0@@EA",
+        "??2Pool_105e1d0@@SAPEAX_K@Z",
+        "?g_state_105e1d0@@3PEAUPoolState_105e1d0@@EA",
+        "??0Pool_105e1d0@@QEAA@MI@Z",
+        "?g_smallPool_105e1d0@@3PEAUPool_105e1d0@@EA",
+        "??3Pool_105e1d0@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8de4962cfb497c8cb79a6cfa2e9330859d869e634ad0fc471f74f4dcff05609f.json",
+  "versions": [
+    {
+      "sha256": "8de4962cfb497c8cb79a6cfa2e9330859d869e634ad0fc471f74f4dcff05609f",
+      "base": null,
+      "added": [
+        "?Function612f20@@YAIPEAUContext_612f20@@@Z",
+        "?gActorMgr_612f20@@3PEAXEA",
+        "?RegisterActor_612f20@@YAXPEAXPEAVRef_612f20@@@Z",
+        "?ApplyBase_612f20@@YAXPEAUBaseForm_612f20@@PEAVRef_612f20@@_N222@Z",
+        "?GetCell_612f20@@YAPEAXPEAVRef_612f20@@@Z",
+        "?GetTerrain_612f20@@YAPEAXPEAX@Z",
+        "?UpdateTerrain_612f20@@YAXPEAXPEAVRef_612f20@@@Z"
+      ]
+    }
+  ]
+}

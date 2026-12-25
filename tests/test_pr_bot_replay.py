@@ -128,7 +128,7 @@ class FakeGitHub:
                     headRefName=pr['branch'], headRepository={'name': 'fork'}, headRepositoryOwner={'login': pr['author']})
 
     def handle(self, argv):
-        a = [str(x) for x in argv[1:]]
+        a = [str(x) for x in argv[1:] if x != '-i']  # answered without headers, so nothing is reused
         with self.lock:
             self.calls.append(a)
             return self.route(a)
@@ -148,12 +148,12 @@ class FakeGitHub:
             return self.ok((head + '\n').encode())
         m = re.search(r'pulls/(\d+)/files', line)
         if m:
-            return self.ok([w.files_of(int(m[1]))])
+            return self.ok(w.files_of(int(m[1])))
         m = re.search(r'issues/(\d+)/comments\?per_page=100$', line)
-        if m and a[:3] == ['api', '--paginate', '--slurp']:
+        if m and a[0] == 'api':
             pr = self.prs[int(m[1])]
-            return self.ok([[dict(user=dict(login=pr['author'], type='User'),
-                                  body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')]])
+            return self.ok([dict(user=dict(login=pr['author'], type='User'),
+                                 body=f'<!-- self-review v1 head={pr.get("self_reviewed", pr["head"])} -->\nready\nFindings\n- None.')])
         if a[:3] == ['api', 'graphql', '--paginate']:
             number = int(a[-1].split('=', 1)[1])
             return self.ok(''.join(json.dumps(c) + '\n' for c in self.comments.get(number, [])).encode())
@@ -227,7 +227,7 @@ class FakeGitHub:
             return self.ok()
         if 'check-runs' in line:
             head = re.search(r'commits/(\w+)/check-runs', line)[1]
-            return self.ok([{'check_runs': ci.runs.get(head, [])}])
+            return self.ok({'check_runs': ci.runs.get(head, [])})
         m = re.search(r'actions/runs/(\d+)/artifacts', line)
         if m:
             found = ci.artifacts.get(int(m[1]))
@@ -539,11 +539,8 @@ class ReplayBot(pr_bot.Bot):
     def header_sizes(self, units):
         return {}
 
-    def companions(self, units, files, functions):
-        return {}
-
-    def stale_accepted(self, units, files):
-        return list(self.world.stale)
+    def affected_accepted(self, units, files, functions):
+        return {}, list(self.world.stale)
 
     def removed_accepted(self, units, files, named):
         return []
@@ -1410,6 +1407,32 @@ class StaleRecordedHintTests(Replay):
         self.assertEqual(json.loads((task / 'bind-hints.json').read_text()), {})
         self.assertEqual([f['rva'] for f in json.loads((task / 'task.json').read_text())['functions']], ['0x1000'])
 
+    def test_a_unit_map_the_clean_removed_is_put_back_without_binding(self):
+        smap = {'schema': 1, 'build_id': 'b', 'symbols': {}, 'folds': [], '_provenance': {'entries': []}}
+        name = f'reports/b/unit-symbols/{pr_bot.symbol_map.sha256(pr_bot.symbol_map.serialize(smap))}.json'
+        task, info = self.task({}, unit(0x1000))
+        info['symbols'] = name
+        (task / 'task.json').write_text(json.dumps(info))
+        pr_bot.symbol_map.create(self.bot.tree, name, smap)
+        history = pr_bot.symbol_map.history_name(name)
+        want = [(self.bot.tree / n).read_bytes() for n in (name, history)]
+
+        def clean():
+            for n in (name, history):
+                (self.bot.tree / n).unlink()
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(smap))
+        self.assertEqual(self.bot.bind_unit_map(task, info, {0x1000}), info)
+        self.assertEqual(self.w.bound, [])
+        self.assertEqual([(self.bot.tree / n).read_bytes() for n in (name, history)], want)
+        # A copy that is not the named map is never used: the map is bound again.
+        clean()
+        (task / 'unit-map.json').write_text(json.dumps(dict(smap, build_id='other')))
+        self.assertIsNotNone(self.bot.bind_unit_map(task, info, {0x1000}))
+        self.assertEqual(self.w.bound, [self.bot.tree.name])
+        # Binding keeps a copy of what it wrote.
+        self.assertEqual((task / 'unit-map.json').read_bytes(), (self.bot.tree / name).read_bytes())
+
     def test_a_hint_the_unit_itself_states_stays_fatal(self):
         self.w.stale_hints = {self.STATED_NAME}
         task, info = self.task({self.STATED_NAME: '0x1000'},
@@ -2273,8 +2296,10 @@ class HashYieldAndReportsTests(Replay):
 class IncludeRefusalTests(Replay):
     """The verifier refuses a unit whose header its recipe cannot resolve; that is a finding, not a host failure."""
 
-    def compare(self, code):
+    def compare(self, *codes, status=None):
+        """Compare one unit whose attempts end with `codes` in turn; one with `status` leaves it as its error."""
         cpp, tag = unit_path(0x1000), '7-abcdef12'
+        self.runs = runs = []
         (self.bot.tree / cpp).parent.mkdir(parents=True, exist_ok=True)
         (self.bot.tree / cpp).write_text(unit(0x1000))
         (self.bot.tree / 'builds').mkdir(exist_ok=True)
@@ -2290,6 +2315,14 @@ class IncludeRefusalTests(Replay):
             if name.endswith('compare_batch.py'):
                 return subprocess.CompletedProcess(argv, 0, b'', b'')
             if name.endswith('attempt'):  # the refusal is printed on stdout, so stderr is empty
+                code = codes[min(len(runs), len(codes) - 1)]
+                runs.append(code)
+                kept = task / f'attempts/{len(runs):03d}'
+                (kept / '0x1000').mkdir(parents=True)
+                if code == 0:
+                    (kept / '0x1000/report.json').write_text(json.dumps(dict(result='pass')))
+                elif status:
+                    (kept / 'error.json').write_text(json.dumps(dict(status=status, detail='x')))
                 return subprocess.CompletedProcess(argv, code, b'REFUSED include (not counted)\n', b'')
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
@@ -2303,6 +2336,14 @@ class IncludeRefusalTests(Replay):
         decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'include'}})
         self.assertIn('-root-includes', pr_bot.reason_text(decision, 0x1000, 'host2'))
 
+    def test_a_header_the_host_did_not_recognise_is_not_the_units_fault(self):
+        result, why = self.compare(pr_bot.REFUSED_INCLUDE_EXIT, status='include-outside')
+        self.assertEqual((result, why), ({0x1000: 'fail'}, {0x1000: 'host-include'}))
+        decision = dict(verdicts={0x1000: 'fail:host2'}, host_why={0x1000: {'host2': 'host-include'}})
+        text = pr_bot.reason_text(decision, 0x1000, 'host2')
+        self.assertIn('not your source', text)
+        self.assertNotIn('-root-includes', text)
+
     def test_a_failed_compile_is_not_reported_as_a_byte_difference(self):
         result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
         self.assertEqual(result, {0x1000: 'fail'})
@@ -2311,6 +2352,19 @@ class IncludeRefusalTests(Replay):
         text = pr_bot.reason_text(decision, 0x1000, 'host2')
         self.assertIn('did not compile', text)
         self.assertNotIn('byte', text)
+
+    def test_a_compile_that_only_ran_out_of_time_is_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT, 0, status='compile-timeout')
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'pass'}, {}, 2))
+
+    def test_a_compile_that_runs_out_of_time_twice_is_the_hosts_failure_and_not_the_units(self):
+        with self.assertRaisesRegex(pr_bot.HostFailure, 'compile time'):
+            self.compare(pr_bot.COMPILE_FAILED_EXIT, status='compile-timeout')
+        self.assertEqual(len(self.runs), 2)
+
+    def test_a_real_compile_error_is_not_tried_again(self):
+        result, why = self.compare(pr_bot.COMPILE_FAILED_EXIT)
+        self.assertEqual((result, why, len(self.runs)), ({0x1000: 'fail'}, {0x1000: 'compile'}, 1))
 
     def test_any_other_unexpected_exit_is_still_a_host_failure(self):
         with self.assertRaises(pr_bot.HostFailure):

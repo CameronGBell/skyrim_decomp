@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UHandler13b6b30@bnet@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z": {
+      "rva": 20671280,
+      "size": 124
+    },
+    "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z": {
+      "rva": 19851888,
+      "size": null
+    },
+    "??RHandler13b6b30@bnet@@QEBAXU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@1@@Z": {
+      "rva": 20668096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UHandler13b6b30@bnet@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@@Z",
+        "rva": "0x13b6b30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HttpResponseInfo_12eea70@bnet@@QEAA@$$QEAV01@@Z",
+        "rva": "0x12eea70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??RHandler13b6b30@bnet@@QEBAXU?$CallbackParams@V?$UniquePtr@VResponse13b6b30@bnet@@@bnet@@VHttpResponseInfo_12eea70@2@@1@@Z",
+        "rva": "0x13b5ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

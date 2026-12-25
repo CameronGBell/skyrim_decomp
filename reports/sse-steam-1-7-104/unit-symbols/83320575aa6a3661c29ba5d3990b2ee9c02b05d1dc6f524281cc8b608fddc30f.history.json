@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83320575aa6a3661c29ba5d3990b2ee9c02b05d1dc6f524281cc8b608fddc30f.json",
+  "versions": [
+    {
+      "sha256": "83320575aa6a3661c29ba5d3990b2ee9c02b05d1dc6f524281cc8b608fddc30f",
+      "base": null,
+      "added": [
+        "__imp_SteamAPI_Init",
+        "__imp_SteamInternal_ContextInit",
+        "?Unk_05@BSWin32SystemUtility_159e800@@QEAAXXZ",
+        "?Function159f540@Obj159f540@@QEAAXXZ",
+        "?g_steamClientContext@@3PAPEAXA",
+        "?g_utilsVersion@@3QBDB",
+        "?g_deckText@@3QBDB",
+        "?Print@Obj31c530@@SAXPEBDZZ",
+        "?g_steamUserContext159e800@@3PAPEAXA",
+        "?g_steamInputContext@@3PAPEAXA",
+        "?g_inputManifestPath@@3QBDB",
+        "?g_controllerText@@3QBDB"
+      ]
+    }
+  ]
+}

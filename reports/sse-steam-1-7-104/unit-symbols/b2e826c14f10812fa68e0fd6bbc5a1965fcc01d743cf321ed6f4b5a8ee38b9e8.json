@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetSkillUsageData@SpellItem@@UEBA_NAEAUSkillUsageData@@@Z": {
+      "rva": 1398080,
+      "size": 238
+    },
+    "?GetCostliestEffectItem_151a00@MagicItem@@QEBAPEAVEffect@@W4Delivery@MagicSystem@@_N@Z": {
+      "rva": 1382912,
+      "size": null
+    },
+    "?GetCost_148a60@Effect@@QEBAMPEAVActor@@@Z": {
+      "rva": 1346144,
+      "size": null
+    },
+    "?gTypeTable_151630@@3QBUTypeInfo_151630@@B": {
+      "rva": 34037800,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetSkillUsageData@SpellItem@@UEBA_NAEAUSkillUsageData@@@Z",
+        "rva": "0x155540",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCostliestEffectItem_151a00@MagicItem@@QEBAPEAVEffect@@W4Delivery@MagicSystem@@_N@Z",
+        "rva": "0x151a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCost_148a60@Effect@@QEBAMPEAVActor@@@Z",
+        "rva": "0x148a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTypeTable_151630@@3QBUTypeInfo_151630@@B",
+        "rva": "0x2076028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

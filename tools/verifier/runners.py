@@ -437,6 +437,7 @@ class LocalTransport:
             wine = shutil.which('wine64', path=env.get('PATH')) or shutil.which('wine', path=env.get('PATH'))
             if wine:
                 wine_env.ensure_prefix(wine, self.host['wineprefix'], env)
+                wine_env.keep_server(wine, env)
 
     def put(self, paths, remote_dir):
         for path in paths:

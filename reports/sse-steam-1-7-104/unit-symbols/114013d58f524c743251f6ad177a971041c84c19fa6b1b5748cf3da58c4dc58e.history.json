@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/114013d58f524c743251f6ad177a971041c84c19fa6b1b5748cf3da58c4dc58e.json",
+  "versions": [
+    {
+      "sha256": "114013d58f524c743251f6ad177a971041c84c19fa6b1b5748cf3da58c4dc58e",
+      "base": null,
+      "added": [
+        "?Function76a540@@YA_NPEAVTargetActor_76a540@@PEAXPEAH@Z",
+        "?g_player_76a540@@3PEAXEA",
+        "?IsPlayerInState_76a540@@YA_NPEAX@Z",
+        "?GetDefaultObject_76a540@@YAPEAXH@Z",
+        "?ListContains_76a540@@YAHPEAXPEAVTargetActor_76a540@@@Z",
+        "?g_cachedActionId_76a540@@3HA",
+        "?ActionCallback_76a540@@YAXXZ",
+        "?ResolveActionId_76a540@@YAHP6AXXZ@Z"
+      ]
+    }
+  ]
+}

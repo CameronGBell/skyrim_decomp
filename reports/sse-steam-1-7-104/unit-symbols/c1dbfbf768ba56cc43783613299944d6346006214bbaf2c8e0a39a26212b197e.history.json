@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1dbfbf768ba56cc43783613299944d6346006214bbaf2c8e0a39a26212b197e.json",
+  "versions": [
+    {
+      "sha256": "c1dbfbf768ba56cc43783613299944d6346006214bbaf2c8e0a39a26212b197e",
+      "base": null,
+      "added": [
+        "?GetExporterInfo@GFxMovieDefImpl@@QEBAPEBUGFxExporterInfo@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Activate@TESObjectCONT@@UEAA_NPEAVTESObjectREFR@@0EPEAVTESBoundObject@@H@Z": {
+      "rva": 2628624,
+      "size": 687
+    },
+    "?g_player31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z": {
+      "rva": 3149040,
+      "size": null
+    },
+    "?GetLock@TESObjectREFR@@QEBAPEAUREFR_LOCK@@XZ": {
+      "rva": 3150688,
+      "size": null
+    },
+    "?HasObjects@Actor@@QEBA_NPEAVTESKey@@W4PACKAGE_OBJECT_TYPE@@HIAEAW43@@Z": {
+      "rva": 6864512,
+      "size": null
+    },
+    "?g_activated31a5600@@3PEAVTESObjectREFR@@EA": {
+      "rva": 52057600,
+      "size": null
+    },
+    "?GetLockData@TESObjectREFR@@QEBAPEAUExtraLock@@XZ": {
+      "rva": 3151232,
+      "size": null
+    },
+    "?SetLocked@REFR_LOCK@@QEAAX_N@Z": {
+      "rva": 1576240,
+      "size": null
+    },
+    "?OnUnlocked2df840@TESObjectREFR@@QEAAXXZ": {
+      "rva": 3012672,
+      "size": null
+    },
+    "?g_unlockedFormat20ac1b8@@3PEBDEB": {
+      "rva": 34259384,
+      "size": null
+    },
+    "?FormatString118990@@YAHPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?kUnlockSound1817908@@3QBDB": {
+      "rva": 25262344,
+      "size": null
+    },
+    "?ShowNotification991a30@@YAXPEBD0_N@Z": {
+      "rva": 10033712,
+      "size": null
+    },
+    "?Activate@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z": {
+      "rva": 3084720,
+      "size": null
+    },
+    "?TryBeginLockPicking@TESObjectREFR@@QEAAXXZ": {
+      "rva": 9755744,
+      "size": null
+    },
+    "?Function282480@OpenSoundC0@@QEAAXPEAVTESObjectREFR@@PEAVTESObjectCONT@@@Z": {
+      "rva": 2630784,
+      "size": null
+    },
+    "?GetOpenState@BGSOpenCloseForm@@SA?AW4OPEN_STATE@1@PEBVTESObjectREFR@@@Z": {
+      "rva": 1941776,
+      "size": null
+    },
+    "?Function1d9590@BGSOpenCloseForm@@SAXPEAVTESObjectREFR@@0@Z": {
+      "rva": 1938832,
+      "size": null
+    },
+    "?Function681de0@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@HHPEAX_N@Z": {
+      "rva": 6823392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Activate@TESObjectCONT@@UEAA_NPEAVTESObjectREFR@@0EPEAVTESBoundObject@@H@Z",
+        "rva": "0x281c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "rva": "0x300cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLock@TESObjectREFR@@QEBAPEAUREFR_LOCK@@XZ",
+        "rva": "0x301360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasObjects@Actor@@QEBA_NPEAVTESKey@@W4PACKAGE_OBJECT_TYPE@@HIAEAW43@@Z",
+        "rva": "0x68be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_activated31a5600@@3PEAVTESObjectREFR@@EA",
+        "rva": "0x31a5600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLockData@TESObjectREFR@@QEBAPEAUExtraLock@@XZ",
+        "rva": "0x301580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocked@REFR_LOCK@@QEAAX_N@Z",
+        "rva": "0x180d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnUnlocked2df840@TESObjectREFR@@QEAAXXZ",
+        "rva": "0x2df840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unlockedFormat20ac1b8@@3PEBDEB",
+        "rva": "0x20ac1b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FormatString118990@@YAHPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kUnlockSound1817908@@3QBDB",
+        "rva": "0x1817908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "rva": "0x991a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Activate@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z",
+        "rva": "0x2f11b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TryBeginLockPicking@TESObjectREFR@@QEAAXXZ",
+        "rva": "0x94dc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function282480@OpenSoundC0@@QEAAXPEAVTESObjectREFR@@PEAVTESObjectCONT@@@Z",
+        "rva": "0x282480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOpenState@BGSOpenCloseForm@@SA?AW4OPEN_STATE@1@PEBVTESObjectREFR@@@Z",
+        "rva": "0x1da110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1d9590@BGSOpenCloseForm@@SAXPEAVTESObjectREFR@@0@Z",
+        "rva": "0x1d9590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function681de0@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@HHPEAX_N@Z",
+        "rva": "0x681de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

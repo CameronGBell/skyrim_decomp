@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64c664af2a9b6ea4dd7b90654db26d57762004145711e633ab9e9fbd2d43d0cb.json",
+  "versions": [
+    {
+      "sha256": "64c664af2a9b6ea4dd7b90654db26d57762004145711e633ab9e9fbd2d43d0cb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??RRemoveItemFunctor@SkyrimScript@@UEAA?AVVariable@BSScript@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "?kText19aacb0@@3QBDB",
+        "?GetInventoryChanges22b2c0@@YAPEAVInventoryChanges@@PEAVTESObjectREFR@@@Z",
+        "?RemoveReference230cc0@InventoryChanges@@QEAA_NPEAVTESObjectREFR@@0_N@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?GetDisplayName2f08d0@@YAPEBDPEAVTESObjectREFR@@@Z",
+        "?ShowItemChange935d60@@YAXPEAVTESForm@@H_N1PEBD@Z",
+        "?GetFile1e5ae0@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?IsPersistent2e4ac0@@YA_NPEBVTESObjectREFR@@@Z",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?kText19aac88@@3QBDB",
+        "?RemoveItemsa5db60@@YAXPEAVTESObjectREFR@@PEAVTESForm@@H_N0IPEAVVM@@@Z",
+        "?SendInventoryUpdate98dea0@@YAXPEAVTESObjectREFR@@PEAVTESForm@@@Z",
+        "?kText19aac38@@3QBDB",
+        "?kText19aac60@@3QBDB",
+        "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "?Assign@Variable@BSScript@@QEAAXAEBV12@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

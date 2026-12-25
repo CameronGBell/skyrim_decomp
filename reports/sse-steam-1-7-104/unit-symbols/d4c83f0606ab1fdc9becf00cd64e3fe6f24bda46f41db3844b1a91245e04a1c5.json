@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@00000002000000000000000400000000": {
+      "rva": 28688672,
+      "size": null
+    },
+    "__xmm@00000000000000040000000000000000": {
+      "rva": 28688576,
+      "size": null
+    },
+    "__xmm@00000004000000040000000800000008": {
+      "rva": 28688720,
+      "size": null
+    },
+    "__xmm@00000004000000080000000800000008": {
+      "rva": 28688736,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?stbi__create_png_image@StbImageA@@YAHPEAUstbi__png@@PEAEIHHHH@Z": {
+      "rva": 5904656,
+      "size": 929
+    },
+    "?stbi__create_png_image_raw@StbImageA@@YAHPEAUstbi__png@@PEAEIHIIHH@Z": {
+      "rva": 5905600,
+      "size": 3908
+    },
+    "?stbi__load_flip@StbImageA@@YAPEAEPEAUstbi__context@@PEAH11H@Z": {
+      "rva": 5915616,
+      "size": 594
+    },
+    "?stbi__parse_png_file@StbImageA@@YAHPEAUstbi__png@@HH@Z": {
+      "rva": 5919184,
+      "size": 3391
+    },
+    "?Unk_14369ac98@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?Unk_14369a810@@3DA": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?Unk_cde810@@YAXPEAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Unk_cde250@@YAPEAXPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "?Unk_cde6a0@@YAXPEAX0_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "?stbi__text_outofmem@StbImageA@@3QBDB": {
+      "rva": 28674544,
+      "size": null
+    },
+    "?stbi__g_failure_reason@StbImageA@@3PEBDEB": {
+      "rva": 52498464,
+      "size": null
+    },
+    "?first_row_filter@@3PAEA": {
+      "rva": 34292756,
+      "size": null
+    },
+    "?stbi__text_not_enough_pixels@StbImageA@@3QBDB": {
+      "rva": 28675184,
+      "size": null
+    },
+    "?stbi__paeth@StbImageA@@YAHHHH@Z": {
+      "rva": 5916224,
+      "size": null
+    },
+    "?stbi__depth_scale_table@@3PAEA": {
+      "rva": 34293360,
+      "size": null
+    },
+    "?stbi__text_invalid_filter@StbImageA@@3QBDB": {
+      "rva": 28675240,
+      "size": null
+    },
+    "?Function5a4350@@YAHPEAUStream5a4350@@@Z": {
+      "rva": 5915472,
+      "size": null
+    },
+    "?Function5a42f0@@YAXPEAX000I@Z": {
+      "rva": 5915376,
+      "size": null
+    },
+    "?stbi__check_png_header@StbImageA@@YAHPEAUstbi__context@@@Z": {
+      "rva": 5901856,
+      "size": null
+    },
+    "?stbi__convert_format@StbImageA@@YAPEAEPEAEHHII@Z": {
+      "rva": 5903456,
+      "size": null
+    },
+    "?stbi__text_bad_req_comp@StbImageA@@3QBDB": {
+      "rva": 28675024,
+      "size": null
+    },
+    "?stbi__text_unknown_image_type@StbImageA@@3QBDB": {
+      "rva": 28674560,
+      "size": null
+    },
+    "?stbi__vertically_flip_on_load@StbImageA@@3HA": {
+      "rva": 52498472,
+      "size": null
+    },
+    "__chkstk": {
+      "rva": 22708080,
+      "size": null
+    },
+    "?Function5a3060@Owner5a3060@@QEAAHXZ": {
+      "rva": 5910624,
+      "size": null
+    },
+    "?stbi__text_no_IDAT@StbImageA@@3QBDB": {
+      "rva": 28675504,
+      "size": null
+    },
+    "?Function1211b0@Obj1211b0@@QEAAX_K@Z": {
+      "rva": 1184176,
+      "size": null
+    },
+    "?stbi__text_outofdata@StbImageA@@3QBDB": {
+      "rva": 28675512,
+      "size": null
+    },
+    "?stbi__refill_buffer@StbImageA@@YAXPEAUstbi__context@@@Z": {
+      "rva": 5927520,
+      "size": null
+    },
+    "?stbi__text_too_large@StbImageA@@3QBDB": {
+      "rva": 28674960,
+      "size": null
+    },
+    "?stbi__skip@StbImageA@@YAXPEAUstbi__context@@H@Z": {
+      "rva": 5927632,
+      "size": null
+    },
+    "?stbi__parse_zlib@StbImageA@@YAHPEAUstbi__zbuf@@H@Z": {
+      "rva": 5922976,
+      "size": null
+    },
+    "?STBI_FREE@@YAXPEAX@Z": {
+      "rva": 1184272,
+      "size": null
+    },
+    "?stbi__de_iphone_flag@StbImageA@@3HA": {
+      "rva": 52498800,
+      "size": null
+    },
+    "?stbi__unpremultiply_on_load@StbImageA@@3HA": {
+      "rva": 52498476,
+      "size": null
+    },
+    "?stbi__text_no_PLTE@StbImageA@@3QBDB": {
+      "rva": 28675480,
+      "size": null
+    },
+    "?stbi__text_bad_comp_method@StbImageA@@3QBDB": {
+      "rva": 28675296,
+      "size": null
+    },
+    "?stbi__text_bad_filter_method@StbImageA@@3QBDB": {
+      "rva": 28675352,
+      "size": null
+    },
+    "?stbi__text_0_pixel_image@StbImageA@@3QBDB": {
+      "rva": 28675392,
+      "size": null
+    },
+    "?stbi__text_bad_interlace_method@StbImageA@@3QBDB": {
+      "rva": 28675328,
+      "size": null
+    },
+    "?stbi__text_bad_ctype@StbImageA@@3QBDB": {
+      "rva": 28675312,
+      "size": null
+    },
+    "?stbi__text_1_2_4_8_bit_only@StbImageA@@3QBDB": {
+      "rva": 28675256,
+      "size": null
+    },
+    "?stbi__text_bad_IHDR_len@StbImageA@@3QBDB": {
+      "rva": 28675280,
+      "size": null
+    },
+    "?stbi__text_multiple_IHDR@StbImageA@@3QBDB": {
+      "rva": 28675224,
+      "size": null
+    },
+    "?invalid_chunk@StbImageA@@3PADA": {
+      "rva": 34293408,
+      "size": null
+    },
+    "?stbi__text_tRNS_before_PLTE@StbImageA@@3QBDB": {
+      "rva": 28675456,
+      "size": null
+    },
+    "?stbi__text_bad_tRNS_len@StbImageA@@3QBDB": {
+      "rva": 28675440,
+      "size": null
+    },
+    "?stbi__text_tRNS_with_alpha@StbImageA@@3QBDB": {
+      "rva": 28675488,
+      "size": null
+    },
+    "?stbi__text_tRNS_after_IDAT@StbImageA@@3QBDB": {
+      "rva": 28675408,
+      "size": null
+    },
+    "?stbi__text_invalid_PLTE@StbImageA@@3QBDB": {
+      "rva": 28675424,
+      "size": null
+    },
+    "?stbi__text_first_not_IHDR@StbImageA@@3QBDB": {
+      "rva": 28675376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@00000002000000000000000400000000",
+        "rva": "0x1b5c120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000000000000040000000000000000",
+        "rva": "0x1b5c0c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000004000000040000000800000008",
+        "rva": "0x1b5c150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000004000000080000000800000008",
+        "rva": "0x1b5c160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__create_png_image@StbImageA@@YAHPEAUstbi__png@@PEAEIHHHH@Z",
+        "rva": "0x5a1910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__create_png_image_raw@StbImageA@@YAHPEAUstbi__png@@PEAEIHIIHH@Z",
+        "rva": "0x5a1cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__load_flip@StbImageA@@YAPEAEPEAUstbi__context@@PEAH11H@Z",
+        "rva": "0x5a43e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__parse_png_file@StbImageA@@YAHPEAUstbi__png@@HH@Z",
+        "rva": "0x5a51d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_14369ac98@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_14369a810@@3DA",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde810@@YAXPEAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde250@@YAPEAXPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde6a0@@YAXPEAX0_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_outofmem@StbImageA@@3QBDB",
+        "rva": "0x1b589f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__g_failure_reason@StbImageA@@3PEBDEB",
+        "rva": "0x3211020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?first_row_filter@@3PAEA",
+        "rva": "0x20b4414",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_not_enough_pixels@StbImageA@@3QBDB",
+        "rva": "0x1b58c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__paeth@StbImageA@@YAHHHH@Z",
+        "rva": "0x5a4640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__depth_scale_table@@3PAEA",
+        "rva": "0x20b4670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_invalid_filter@StbImageA@@3QBDB",
+        "rva": "0x1b58ca8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5a4350@@YAHPEAUStream5a4350@@@Z",
+        "rva": "0x5a4350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5a42f0@@YAXPEAX000I@Z",
+        "rva": "0x5a42f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__check_png_header@StbImageA@@YAHPEAUstbi__context@@@Z",
+        "rva": "0x5a0e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__convert_format@StbImageA@@YAPEAEPEAEHHII@Z",
+        "rva": "0x5a1460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_req_comp@StbImageA@@3QBDB",
+        "rva": "0x1b58bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_unknown_image_type@StbImageA@@3QBDB",
+        "rva": "0x1b58a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__vertically_flip_on_load@StbImageA@@3HA",
+        "rva": "0x3211028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__chkstk",
+        "rva": "0x15a7f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5a3060@Owner5a3060@@QEAAHXZ",
+        "rva": "0x5a3060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_no_IDAT@StbImageA@@3QBDB",
+        "rva": "0x1b58db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1211b0@Obj1211b0@@QEAAX_K@Z",
+        "rva": "0x1211b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_outofdata@StbImageA@@3QBDB",
+        "rva": "0x1b58db8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__refill_buffer@StbImageA@@YAXPEAUstbi__context@@@Z",
+        "rva": "0x5a7260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_too_large@StbImageA@@3QBDB",
+        "rva": "0x1b58b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__skip@StbImageA@@YAXPEAUstbi__context@@H@Z",
+        "rva": "0x5a72d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__parse_zlib@StbImageA@@YAHPEAUstbi__zbuf@@H@Z",
+        "rva": "0x5a60a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?STBI_FREE@@YAXPEAX@Z",
+        "rva": "0x121210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__de_iphone_flag@StbImageA@@3HA",
+        "rva": "0x3211170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__unpremultiply_on_load@StbImageA@@3HA",
+        "rva": "0x321102c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_no_PLTE@StbImageA@@3QBDB",
+        "rva": "0x1b58d98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_comp_method@StbImageA@@3QBDB",
+        "rva": "0x1b58ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_filter_method@StbImageA@@3QBDB",
+        "rva": "0x1b58d18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_0_pixel_image@StbImageA@@3QBDB",
+        "rva": "0x1b58d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_interlace_method@StbImageA@@3QBDB",
+        "rva": "0x1b58d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_ctype@StbImageA@@3QBDB",
+        "rva": "0x1b58cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_1_2_4_8_bit_only@StbImageA@@3QBDB",
+        "rva": "0x1b58cb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_IHDR_len@StbImageA@@3QBDB",
+        "rva": "0x1b58cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_multiple_IHDR@StbImageA@@3QBDB",
+        "rva": "0x1b58c98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?invalid_chunk@StbImageA@@3PADA",
+        "rva": "0x20b46a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_tRNS_before_PLTE@StbImageA@@3QBDB",
+        "rva": "0x1b58d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_tRNS_len@StbImageA@@3QBDB",
+        "rva": "0x1b58d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_tRNS_with_alpha@StbImageA@@3QBDB",
+        "rva": "0x1b58da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_tRNS_after_IDAT@StbImageA@@3QBDB",
+        "rva": "0x1b58d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_invalid_PLTE@StbImageA@@3QBDB",
+        "rva": "0x1b58d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_first_not_IHDR@StbImageA@@3QBDB",
+        "rva": "0x1b58d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

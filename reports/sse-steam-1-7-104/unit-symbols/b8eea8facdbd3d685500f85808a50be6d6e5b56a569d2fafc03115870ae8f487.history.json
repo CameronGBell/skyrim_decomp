@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b8eea8facdbd3d685500f85808a50be6d6e5b56a569d2fafc03115870ae8f487.json",
+  "versions": [
+    {
+      "sha256": "b8eea8facdbd3d685500f85808a50be6d6e5b56a569d2fafc03115870ae8f487",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Clone3D@TESObjectDOOR@@UEAAPEAVNiAVObject@@PEAVTESObjectREFR@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Clone3D@TESBoundObject@@UEAAPEAVNiAVObject@@PEAVTESObjectREFR@@@Z",
+        "?g_playerDistanceControllerRTTI3244358@@3VNiRTTI@@B",
+        "?GetController@NiObjectNET@@QEBAPEAVNiTimeController@@PEBVNiRTTI@@@Z",
+        "??2BSPlayerDistanceCheckController@@SAPEAX_K@Z",
+        "??0BSPlayerDistanceCheckController@@QEAA@XZ",
+        "?g_autoDoorDisplayDistance207b0b0@@3MB",
+        "?SetCheckDistance@BSPlayerDistanceCheckController@@QEAAXMI@Z",
+        "?g_autoDoorActivateDistance207b098@@3MB",
+        "?AutoDoorCallback@TESObjectDOOR@@SAXPEAVNiAVObject@@I_N@Z",
+        "?SetCallback@BSPlayerDistanceCheckController@@QEAAXP6AXPEAVNiAVObject@@I_N@Z@Z",
+        "?g_bsxFlagsName3327878@@3VBSFixedString@@B",
+        "?GetExtraData@NiObjectNET@@QEBAPEAVBSXFlags@@AEBVBSFixedString@@@Z",
+        "??2BSXFlags@@SAPEAX_K@Z",
+        "??0BSXFlags@@QEAA@XZ",
+        "?AddExtraData@NiObjectNET@@QEAA_NAEBVBSFixedString@@PEAVBSXFlags@@@Z",
+        "?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

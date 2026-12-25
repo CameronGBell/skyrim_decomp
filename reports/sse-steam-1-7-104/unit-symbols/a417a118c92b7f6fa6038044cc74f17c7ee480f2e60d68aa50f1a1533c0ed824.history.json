@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a417a118c92b7f6fa6038044cc74f17c7ee480f2e60d68aa50f1a1533c0ed824.json",
+  "versions": [
+    {
+      "sha256": "a417a118c92b7f6fa6038044cc74f17c7ee480f2e60d68aa50f1a1533c0ed824",
+      "base": null,
+      "added": [
+        "?Function5c1880@ActorMagicCaster_5c1880@@QEAA_NXZ",
+        "?g_table_20b4850@@3PAUCastingSourceEntry_5c1880@@A",
+        "?Function5c2bf0@@YA_NPEAUActor_5c1880@@H@Z",
+        "?Function5cd6b0@@YAXPEAVMagicCaster_5c1880@@@Z"
+      ]
+    }
+  ]
+}

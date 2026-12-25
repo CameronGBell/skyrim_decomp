@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a7fede7be1e4d645529b36a4ed7ad695104acc82702b23959d2dde9d540df43.json",
+  "versions": [
+    {
+      "sha256": "6a7fede7be1e4d645529b36a4ed7ad695104acc82702b23959d2dde9d540df43",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ@4HA",
+        "?queuedAttachments@?1??FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ@4V2@A",
+        "_Init_thread_header",
+        "?NiMalloc@@YAPEAX_K@Z",
+        "memset",
+        "??_7?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@6B@",
+        "??__FqueuedAttachments@?1??FreeFunction2dcbf0@@YAAEAV?$NiTMap@PEAVNiAVObject@@UQUEUED_ATTACH@@@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1AutoMemContext@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

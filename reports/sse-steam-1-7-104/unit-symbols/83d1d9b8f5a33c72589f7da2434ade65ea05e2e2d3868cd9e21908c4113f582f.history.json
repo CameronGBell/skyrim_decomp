@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83d1d9b8f5a33c72589f7da2434ade65ea05e2e2d3868cd9e21908c4113f582f.json",
+  "versions": [
+    {
+      "sha256": "83d1d9b8f5a33c72589f7da2434ade65ea05e2e2d3868cd9e21908c4113f582f",
+      "base": null,
+      "added": [
+        "?SelectChild@ValueChildSelector@@QEBAIPEBVCombatBehaviorTreeNode@@I@Z"
+      ]
+    }
+  ]
+}

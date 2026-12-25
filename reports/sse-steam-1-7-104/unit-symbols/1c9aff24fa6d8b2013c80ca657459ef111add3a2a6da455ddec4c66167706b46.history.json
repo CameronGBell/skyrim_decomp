@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c9aff24fa6d8b2013c80ca657459ef111add3a2a6da455ddec4c66167706b46.json",
+  "versions": [
+    {
+      "sha256": "1c9aff24fa6d8b2013c80ca657459ef111add3a2a6da455ddec4c66167706b46",
+      "base": null,
+      "added": [
+        "?ProcessFlaggedNodes_2e6250@@YA_NPEAVNiNode@@@Z",
+        "?ReadStaticcca610@StaticDataReaders@@SA_KXZ",
+        "?Functioncccaf0@@YAX_KPEAVNiNode@@MH@Z"
+      ]
+    }
+  ]
+}

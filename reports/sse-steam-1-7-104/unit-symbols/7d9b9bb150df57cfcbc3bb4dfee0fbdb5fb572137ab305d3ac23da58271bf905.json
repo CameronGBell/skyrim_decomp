@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0hkpConvexTransformShape@@QEAA@PEBVhkpConvexShape@@AEBVhkTransform@@W4ReferencePolicy@hkpShapeContainer@@@Z": {
+      "rva": 11802752,
+      "size": 94
+    },
+    "??0hkpConvexTransformShapeBase@@QEAA@W4hkpShapeType@@MPEBVhkpConvexShape@@W4ReferencePolicy@hkpShapeContainer@@@Z": {
+      "rva": 11761712,
+      "size": null
+    },
+    "??_7hkpConvexTransformShape@@6B@": {
+      "rva": 27172568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0hkpConvexTransformShape@@QEAA@PEBVhkpConvexShape@@AEBVhkTransform@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+        "rva": "0xb41880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpConvexTransformShapeBase@@QEAA@W4hkpShapeType@@MPEBVhkpConvexShape@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+        "rva": "0xb37830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpConvexTransformShape@@6B@",
+        "rva": "0x19e9ed8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

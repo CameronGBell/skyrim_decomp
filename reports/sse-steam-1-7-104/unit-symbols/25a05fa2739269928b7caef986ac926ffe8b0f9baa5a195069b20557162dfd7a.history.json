@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25a05fa2739269928b7caef986ac926ffe8b0f9baa5a195069b20557162dfd7a.json",
+  "versions": [
+    {
+      "sha256": "25a05fa2739269928b7caef986ac926ffe8b0f9baa5a195069b20557162dfd7a",
+      "base": null,
+      "added": [
+        "?RestoreValue_d0b670@@YAXPEAUScriptValued0b670@@PEAUGASRefCountCollector@@@Z",
+        "?Restored15c20@GCMemberTable@@QEAAXPEAUGASRefCountCollector@@@Z"
+      ]
+    }
+  ]
+}

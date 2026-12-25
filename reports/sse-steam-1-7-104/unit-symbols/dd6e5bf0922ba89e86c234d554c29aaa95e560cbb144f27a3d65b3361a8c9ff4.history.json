@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dd6e5bf0922ba89e86c234d554c29aaa95e560cbb144f27a3d65b3361a8c9ff4.json",
+  "versions": [
+    {
+      "sha256": "dd6e5bf0922ba89e86c234d554c29aaa95e560cbb144f27a3d65b3361a8c9ff4",
+      "base": null,
+      "added": [
+        "?_Clamp_suffix_size@?$_String_val@U?$_Simple_types@D@std@@@std@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

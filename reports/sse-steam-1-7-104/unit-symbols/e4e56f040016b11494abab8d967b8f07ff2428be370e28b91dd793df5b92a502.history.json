@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4e56f040016b11494abab8d967b8f07ff2428be370e28b91dd793df5b92a502.json",
+  "versions": [
+    {
+      "sha256": "e4e56f040016b11494abab8d967b8f07ff2428be370e28b91dd793df5b92a502",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??RCastFunctor@SkyrimScript@@UEAA?AVVariable@BSScript@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?kText19a3230@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@IW4Severity@@@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?IsCellLoaded1a2200@TES@@QEAA_NPEBVTESObjectCELL@@_N@Z",
+        "?InterruptCast@MagicCaster@@QEAAX_N@Z",
+        "?kText19a31c0@@3QBDB",
+        "?kText19a31f8@@3QBDB",
+        "?kText19a2c78@@3QBDB",
+        "?kText19a3280@@3QBDB",
+        "?GetNoneVariable@BSScript@@YAAEBVVariable@1@XZ",
+        "?Assign@Variable@BSScript@@QEAAXAEBV12@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

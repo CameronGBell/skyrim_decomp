@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2eca15aa994966bb93ea510f628f475ced55d7c539ef701875ffc6a25db03b1.json",
+  "versions": [
+    {
+      "sha256": "e2eca15aa994966bb93ea510f628f475ced55d7c539ef701875ffc6a25db03b1",
+      "base": null,
+      "added": [
+        "?Function51cd10@BGSTerrainUtils@@SAXPEADIPEBD_N@Z",
+        "?g_format18e3548@@3QBDB",
+        "?g_format18e3530@@3QBDB",
+        "?BSsprintf@@YAHPEAD_KPEBDZZ"
+      ]
+    }
+  ]
+}

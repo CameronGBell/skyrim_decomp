@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac440115c0ad2fe512e727b4372f978adee270bcfb93161d73948b8bea5a4812.json",
+  "versions": [
+    {
+      "sha256": "ac440115c0ad2fe512e727b4372f978adee270bcfb93161d73948b8bea5a4812",
+      "base": null,
+      "added": [
+        "??0BSDecalPlacementVectorExtraData@@QEAA@H@Z",
+        "??0NiExtraData@@QEAA@XZ",
+        "??_7BSDecalPlacementVectorExtraData@@6B@"
+      ]
+    }
+  ]
+}

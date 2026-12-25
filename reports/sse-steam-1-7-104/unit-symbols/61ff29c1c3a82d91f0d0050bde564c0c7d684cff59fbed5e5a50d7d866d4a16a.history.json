@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61ff29c1c3a82d91f0d0050bde564c0c7d684cff59fbed5e5a50d7d866d4a16a.json",
+  "versions": [
+    {
+      "sha256": "61ff29c1c3a82d91f0d0050bde564c0c7d684cff59fbed5e5a50d7d866d4a16a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Begin@HorseCameraState@@UEAAXXZ",
+        "?Begin@ThirdPersonState@@UEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

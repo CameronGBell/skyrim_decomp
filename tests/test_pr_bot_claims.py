@@ -521,10 +521,10 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
-            if argv[-1] == f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100':
+            if f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100' in argv:
                 return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
-            self.assertEqual(argv, ['gh', 'api', endpoint])
+            self.assertEqual(argv, ['gh', 'api', endpoint, '-i'])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
 
         with (patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': maintainers}, clear=True),

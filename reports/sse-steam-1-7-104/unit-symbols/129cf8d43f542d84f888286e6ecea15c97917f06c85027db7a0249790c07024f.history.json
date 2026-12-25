@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/129cf8d43f542d84f888286e6ecea15c97917f06c85027db7a0249790c07024f.json",
+  "versions": [
+    {
+      "sha256": "129cf8d43f542d84f888286e6ecea15c97917f06c85027db7a0249790c07024f",
+      "base": null,
+      "added": [
+        "?Function815cc0@@YA_NPEBUSegment_815cc0@@PEBUVec3_815cc0@@1M@Z",
+        "?g_defaultHeight_815cc0@@3MB",
+        "?IntersectSegments_815cc0@@YA_NPEBUVec3_815cc0@@000PEAU1@@Z"
+      ]
+    }
+  ]
+}

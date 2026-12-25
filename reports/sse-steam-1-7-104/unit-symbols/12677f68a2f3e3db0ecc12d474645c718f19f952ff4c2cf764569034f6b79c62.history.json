@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/12677f68a2f3e3db0ecc12d474645c718f19f952ff4c2cf764569034f6b79c62.json",
+  "versions": [
+    {
+      "sha256": "12677f68a2f3e3db0ecc12d474645c718f19f952ff4c2cf764569034f6b79c62",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function128ac00@@YA?AV?$UniquePtr@V?$MovableCallback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@bnet@@AEBV?$MovableCallback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@2@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$MovableCallbackImpl@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@6B@",
+        "??_7?$MovableCallback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@6B@",
+        "?Release_128ae50@@YAXPEAV?$MovableCallback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z"
+      ]
+    }
+  ]
+}

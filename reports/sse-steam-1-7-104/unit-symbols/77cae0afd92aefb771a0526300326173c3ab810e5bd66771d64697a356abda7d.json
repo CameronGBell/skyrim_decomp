@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??1?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@QEAA@XZ": {
+      "rva": 21786608,
+      "size": 210
+    },
+    "??$ClearNode@UNoOpFunctor@?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@@?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@AEAAXPEAPEAUNode@0@AEAUNoOpFunctor@0@_N@Z": {
+      "rva": 21768496,
+      "size": null
+    },
+    "??1ScriptTreeKey@@QEAA@XZ": {
+      "rva": 3685232,
+      "size": null
+    },
+    "?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z": {
+      "rva": 13516688,
+      "size": null
+    },
+    "??1BSTObjectArenaScrapAlloc@@QEAA@XZ": {
+      "rva": 13516640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@QEAA@XZ",
+        "rva": "0x14c6ff0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ClearNode@UNoOpFunctor@?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@@?$BSTBTreePolicy@UScriptTreeEntry@@UBSTObjectArenaScrapAlloc@@$0IA@@@AEAAXPEAPEAUNode@0@AEAUNoOpFunctor@0@_N@Z",
+        "rva": "0x14c2930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScriptTreeKey@@QEAA@XZ",
+        "rva": "0x383b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z",
+        "rva": "0xce3f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTObjectArenaScrapAlloc@@QEAA@XZ",
+        "rva": "0xce3f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

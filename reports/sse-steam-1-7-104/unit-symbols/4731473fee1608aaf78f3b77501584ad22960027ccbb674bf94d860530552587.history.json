@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4731473fee1608aaf78f3b77501584ad22960027ccbb674bf94d860530552587.json",
+  "versions": [
+    {
+      "sha256": "4731473fee1608aaf78f3b77501584ad22960027ccbb674bf94d860530552587",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateMembers@BGSScriptEvent@@SAXXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?g_scriptEventMembers_32040f0@@3VStoryEventMemberArray@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??_C@_02LKCMEDHO@K1@",
+        "??_C@_07GFNKAIHB@Keyword@",
+        "??0BGSStoryEventMember_533d10@@QEAA@W4DATA_TYPE@0@PEBD1@Z",
+        "??_C@_02LPGDFFPL@L1@",
+        "??_C@_08KDOEBHGA@Location@",
+        "??_C@_02KJNLNLIB@R1@",
+        "??_C@_05LOPEOGBA@Ref?51@",
+        "??_C@_02ICPGIIEC@R2@",
+        "??_C@_05JFNJLFND@Ref?52@",
+        "??_C@_02KONCHDFN@V1@",
+        "??_C@_07JILJHLHL@Value?51@",
+        "??_C@_02IFPPCAJO@V2@",
+        "??_C@_07LDJECILI@Value?52@",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

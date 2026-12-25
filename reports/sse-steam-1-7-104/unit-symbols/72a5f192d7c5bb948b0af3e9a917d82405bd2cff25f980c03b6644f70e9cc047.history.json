@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/72a5f192d7c5bb948b0af3e9a917d82405bd2cff25f980c03b6644f70e9cc047.json",
+  "versions": [
+    {
+      "sha256": "72a5f192d7c5bb948b0af3e9a917d82405bd2cff25f980c03b6644f70e9cc047",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Function5f74e0@Map5f7950_5f7370@@QEAAX_KV?$shared_ptr@X@std@@@Z"
+      ]
+    }
+  ]
+}

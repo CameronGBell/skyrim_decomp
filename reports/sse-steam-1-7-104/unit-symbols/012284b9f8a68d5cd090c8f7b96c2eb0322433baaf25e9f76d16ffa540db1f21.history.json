@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/012284b9f8a68d5cd090c8f7b96c2eb0322433baaf25e9f76d16ffa540db1f21.json",
+  "versions": [
+    {
+      "sha256": "012284b9f8a68d5cd090c8f7b96c2eb0322433baaf25e9f76d16ffa540db1f21",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8f4370@BleedoutCameraState@@QEAAXAEAVNiPoint3@@@Z",
+        "?Function8fb240@PlayerCamera@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "?Function687450@Actor@@QEAAMXZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/565f5180264947a66ae67fc6d46c72a3b69d2bf07d38ac44343a550a01b94658.json",
+  "versions": [
+    {
+      "sha256": "565f5180264947a66ae67fc6d46c72a3b69d2bf07d38ac44343a550a01b94658",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateMasterSystem@BSParticleSystemManager@@SAPEAVBSMasterParticleSystem@@PEAVNiAVObject@@@Z",
+        "?Functionff0530@BSParticleSystemManager@@SA_NPEAVNiAVObject@@0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSMasterParticleSystem@@QEAA@XZ",
+        "?Functionff0440@BSParticleSystemManager@@SA_NPEAVNiAVObject@@0@Z",
+        "?UpdateParticleSystemList@BSMasterParticleSystem@@QEAAXXZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

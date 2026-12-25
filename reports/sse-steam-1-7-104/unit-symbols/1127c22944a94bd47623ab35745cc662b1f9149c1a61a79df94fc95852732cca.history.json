@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1127c22944a94bd47623ab35745cc662b1f9149c1a61a79df94fc95852732cca.json",
+  "versions": [
+    {
+      "sha256": "1127c22944a94bd47623ab35745cc662b1f9149c1a61a79df94fc95852732cca",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?deflate_slow@@YA?AW4block_state@@PEAUinternal_state@@H@Z",
+        "?deflateBound@@YAKPEAUz_stream@@K@Z",
+        "?deflateInit2_@@YAHPEAXHHHHHPEBDH@Z",
+        "?deflateParams@@YAHPEAUz_stream@@HH@Z",
+        "?deflatePending@@YAHPEAUz_stream@@PEAIPEAH@Z",
+        "?deflateReset@@YAHPEAUz_stream@@@Z",
+        "?deflateSetHeader@@YAHPEAUz_stream@@PEAUgz_header@@@Z",
+        "?deflateTune@@YAHPEAUz_stream@@HHHH@Z",
+        "fill_window",
+        "?longest_match@@YAIPEAUinternal_state@@I@Z",
+        "?_length_code@@3QBEB",
+        "?_dist_code@@3QBEB",
+        "_tr_flush_block",
+        "?flush_pending@@YAXPEAUZStreamState@@@Z",
+        "?Functiona9b480@@YAPEAXPEBXII@Z",
+        "?Forward@ForwardLeafa9b490@@QEAAXPEAX@Z",
+        "?Functiona9ac80@Obja9ac80@@QEAAI_K@Z",
+        "?adler32@@YAKKPEBEI@Z",
+        "?_tr_init@@YAXPEAUinternal_state@@@Z",
+        "memset",
+        "?configuration_table@@3QBUconfig_s@@B",
+        "?z_errmsg@@3QBQEBDB",
+        "?deflateEnd@@YAHPEAUz_stream@@@Z",
+        "?deflate@@YAHPEAUz_stream@@H@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

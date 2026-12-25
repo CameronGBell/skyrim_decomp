@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/40898727892f140722dc3d6e07fbb16f05ee06d8edf1124add88c8e717d0df1a.json",
+  "versions": [
+    {
+      "sha256": "40898727892f140722dc3d6e07fbb16f05ee06d8edf1124add88c8e717d0df1a",
+      "base": null,
+      "added": [
+        "?GetPropertyPointer@WorldObjectHolder@@QEBAPEAXI@Z"
+      ]
+    }
+  ]
+}

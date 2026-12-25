@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4d67290912171be4da24a58e632b1d862c26de1ae84dcea1fd1359e0717074a.json",
+  "versions": [
+    {
+      "sha256": "b4d67290912171be4da24a58e632b1d862c26de1ae84dcea1fd1359e0717074a",
+      "base": null,
+      "added": [
+        "??$PlaceCallable_130b9e0@UCapture130bdb0@@VVirtualTail130f130@@$1?Dispatch@2@SAXPEAV2@@Z$1?ConditionalCallAt130b860@@YAXPEAUConditionalVirtualCall@@@Z@@YA?AV?$UniquePtr@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUArgument130b9e0@@@Z@detail@bnet_std@@@bnet@@$$QEAUCapture130bdb0@@PEAX_K@Z",
+        "??_7?$CallableBase130b9e0@UCapture130bdb0@@@@6B@",
+        "??_7Base130c790@@6B@",
+        "?g_nextId_130c790@@3_JA",
+        "??_7SharedPair130b9e0@@6B@",
+        "??_7?$Callable130b9e0@UCapture130bdb0@@@@6B@",
+        "?Dispatch@VirtualTail130f130@@SAXPEAV1@@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1acd8d0",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "gAllocFn_3356368",
+        "ConditionalCallAt130b860"
+      ]
+    }
+  ]
+}

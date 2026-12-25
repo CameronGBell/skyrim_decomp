@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98d5573bfd4155cb078f8e50273864690cef3b14902bfb7192f2c94daa7e53c6.json",
+  "versions": [
+    {
+      "sha256": "98d5573bfd4155cb078f8e50273864690cef3b14902bfb7192f2c94daa7e53c6",
+      "base": null,
+      "added": [
+        "__imp_strcat_s",
+        "?WriteKindText@@YAXHPEADI@Z",
+        "?g_text1b41260@@3QBDB",
+        "?Function118990@Unlock118990@@SAHPEAD_KPEBDZZ",
+        "?g_text1b41270@@3QBDB"
+      ]
+    }
+  ]
+}

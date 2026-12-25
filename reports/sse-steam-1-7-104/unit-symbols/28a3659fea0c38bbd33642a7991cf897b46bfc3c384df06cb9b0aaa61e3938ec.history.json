@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28a3659fea0c38bbd33642a7991cf897b46bfc3c384df06cb9b0aaa61e3938ec.json",
+  "versions": [
+    {
+      "sha256": "28a3659fea0c38bbd33642a7991cf897b46bfc3c384df06cb9b0aaa61e3938ec",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@41700000",
+        "__real@40c00000",
+        "__real@41200000",
+        "__real@3f800000",
+        "?Function1585f10@ImageSpaceEffectNoise_1585f10@@QEBAMMMMIII_N00@Z",
+        "__xmm@80000000800000008000000080000000"
+      ]
+    }
+  ]
+}

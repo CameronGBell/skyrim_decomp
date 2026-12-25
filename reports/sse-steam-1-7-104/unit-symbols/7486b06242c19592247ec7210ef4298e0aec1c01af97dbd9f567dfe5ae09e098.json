@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MakeWorldMatrix@DisplayObjectd358e0@@QEBA?AUGMatrix2D@@XZ": {
+      "rva": 13850848,
+      "size": 116
+    },
+    "?SetIdentity_d03aa0@@YAXPEAUGMatrix2D@@@Z": {
+      "rva": 13646496,
+      "size": null
+    },
+    "?GetWorldMatrix@DisplayObjectBase@@QEBAXPEAUGMatrix2D@@@Z": {
+      "rva": 13850976,
+      "size": null
+    },
+    "?PrependMatrix@@YAXPEAUGMatrix2D@@AEBU1@@Z": {
+      "rva": 13646304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MakeWorldMatrix@DisplayObjectd358e0@@QEBA?AUGMatrix2D@@XZ",
+        "rva": "0xd358e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetIdentity_d03aa0@@YAXPEAUGMatrix2D@@@Z",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldMatrix@DisplayObjectBase@@QEBAXPEAUGMatrix2D@@@Z",
+        "rva": "0xd35960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrependMatrix@@YAXPEAUGMatrix2D@@AEBU1@@Z",
+        "rva": "0xd039e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

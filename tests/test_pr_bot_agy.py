@@ -124,6 +124,23 @@ class AgyBackendTests(unittest.TestCase):
         with self.assertRaises(pr_bot.Stop):
             bot.run_model('prompt', self.out)
 
+    def test_the_status_page_shows_the_errors_of_failed_reviews(self):
+        bot = self.make_bot(review_backend='agy')
+        work = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        error = json.dumps({'event': 'result', 'result': {'status': 'ERROR', 'error': 'quota exceeded at /srv/example/x'}})
+
+        def slow(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, kw['timeout'])
+        failing = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, error.encode(), b'')
+        with unittest.mock.patch.object(pr_bot, 'WORK', work):
+            for run in (slow, failing, failing):
+                bot.run = run
+                with self.assertRaises(Exception):
+                    bot.run_model('prompt', self.out)
+            lines = pr_bot.work_summary(bot)
+        self.assertEqual(lines[1:3], ['Failed review, 2x: agy failed (quota exceeded at <path>)',
+                                      'Failed review, 1x: agy reviewer timed out'])
+
     def test_agy_missing_binary_stops(self):
         bot = self.make_bot(review_backend='agy')
 

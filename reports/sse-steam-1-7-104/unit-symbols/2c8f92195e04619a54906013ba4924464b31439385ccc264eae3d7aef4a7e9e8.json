@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0PathingCallbackMgr@SkyrimScript@@QEAA@XZ": {
+      "rva": 10230848,
+      "size": 123
+    },
+    "?instance@?$BSTSingletonSDM@VPathingCallbackMgr@SkyrimScript@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPathingCallbackMgr@SkyrimScript@@EA": {
+      "rva": 52793416,
+      "size": null
+    },
+    "??_7PathingCallbackMgr@SkyrimScript@@6B@": {
+      "rva": 26787392,
+      "size": null
+    },
+    "?g_tableEnd20bca28@@3UPathingCallbackEntry_9c1c40@@B": {
+      "rva": 34327080,
+      "size": null
+    },
+    "?g_pathEventOwner32309f0@@3PEAVPathEventOwner_9c1c40@@EA": {
+      "rva": 52627952,
+      "size": null
+    },
+    "?RegisterSink@?$BSTEventSource@UBSPathEvent@@@@QEAAXPEAV?$BSTEventSink@UBSPathEvent@@@@@Z": {
+      "rva": 10234880,
+      "size": null
+    },
+    "??1?$BSTSingletonSDM@VPathingCallbackMgr@SkyrimScript@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ": {
+      "rva": 10234432,
+      "size": null
+    },
+    "??1?$BSTEventSink@UBSPathEvent@@@@UEAA@XZ": {
+      "rva": 10234368,
+      "size": null
+    },
+    "??1PathingCallbackMap_9c1c40@@QEAA@XZ": {
+      "rva": 10234384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PathingCallbackMgr@SkyrimScript@@QEAA@XZ",
+        "rva": "0x9c1c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?$BSTSingletonSDM@VPathingCallbackMgr@SkyrimScript@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPathingCallbackMgr@SkyrimScript@@EA",
+        "rva": "0x3259048",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7PathingCallbackMgr@SkyrimScript@@6B@",
+        "rva": "0x198be40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tableEnd20bca28@@3UPathingCallbackEntry_9c1c40@@B",
+        "rva": "0x20bca28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathEventOwner32309f0@@3PEAVPathEventOwner_9c1c40@@EA",
+        "rva": "0x32309f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterSink@?$BSTEventSource@UBSPathEvent@@@@QEAAXPEAV?$BSTEventSink@UBSPathEvent@@@@@Z",
+        "rva": "0x9c2c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSingletonSDM@VPathingCallbackMgr@SkyrimScript@@UBSTSingletonSDMOpStaticBuffer@@@@QEAA@XZ",
+        "rva": "0x9c2a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@UBSPathEvent@@@@UEAA@XZ",
+        "rva": "0x9c2a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathingCallbackMap_9c1c40@@QEAA@XZ",
+        "rva": "0x9c2a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

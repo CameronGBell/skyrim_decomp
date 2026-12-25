@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e7bac6be76d94e8723c36f851ce736ba64b315aef3832b0fcdf508fd4c55f9a7.json",
+  "versions": [
+    {
+      "sha256": "e7bac6be76d94e8723c36f851ce736ba64b315aef3832b0fcdf508fd4c55f9a7",
+      "base": null,
+      "added": [
+        "?Create@Record1441440@@SAPEAU1@AEBUSource1441440@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A"
+      ]
+    }
+  ]
+}
