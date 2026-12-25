@@ -134,6 +134,55 @@ class PrClaimTests(unittest.TestCase):
         self.second.release(1)
         self.assertEqual(self.api.assignees[1], set())
 
+    def remove_idle(self, api=None):
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(out):
+            code = pr_claims.remove_idle(api or self.api, 'test/repo', clock=lambda: self.api.now)
+        return code, out.getvalue()
+
+    def test_an_idle_assignment_is_removed_whoever_holds_it_and_an_active_one_stays(self):
+        self.api.assign(1, 'first')
+        self.api.assign(1, 'visitor')
+        self.api.assign(2, 'second')
+        self.api.now += pr_claims.IDLE_LIMIT - timedelta(minutes=1)
+        self.assertEqual(self.remove_idle(), (0, ''))
+        self.api.activity(2, 'second', 'commented')
+        self.api.activity(1, 'visitor', 'commented')
+        self.api.now += timedelta(minutes=1)
+        code, said = self.remove_idle()
+        self.assertEqual((code, self.api.writes), (0, [(1, 'DELETE', 'first')]))
+        self.assertIn('PR #1: removed the assignment of first', said)
+        self.assertEqual(self.api.assignees, {1: {'visitor'}, 2: {'second'}})
+
+    def test_a_push_or_activity_during_the_check_keeps_the_assignment(self):
+        self.api.assign(1, 'first')
+        self.api.now += pr_claims.IDLE_LIMIT
+        self.api.pushes = [dict(type='PushEvent', actor={'login': 'first'}, created_at=self.api.now.isoformat(),
+                                payload={'ref': 'refs/heads/work'})]
+        self.remove_idle()
+        self.api.pushes, reads = [], []
+
+        def comes_back(*args):
+            if args[-1].endswith('/timeline?per_page=100'):
+                reads.append(1)
+                if len(reads) == 2:
+                    self.api.activity(1, 'first', 'commented')
+            return self.api(*args)
+        self.remove_idle(comes_back)
+        self.assertEqual((len(reads), self.api.writes), (2, []))
+
+    def test_a_pr_that_cannot_be_read_does_not_keep_the_others(self):
+        self.api.assign(1, 'first')
+        self.api.assign(2, 'second')
+        self.api.now += pr_claims.IDLE_LIMIT
+
+        def broken(*args):
+            if '/issues/1/timeline' in args[-1]:
+                raise RuntimeError('HTTP 502')
+            return self.api(*args)
+        code, said = self.remove_idle(broken)
+        self.assertEqual((code, self.api.writes), (1, [(2, 'DELETE', 'second')]))
+        self.assertIn('PR #1: could not be checked: HTTP 502', said)
+
     def test_release_mine_unassigns_only_this_login_and_reports_each_handover_once(self):
         self.first.take(1)
         self.first.take(2)
@@ -422,18 +471,43 @@ class OperatorTests(unittest.TestCase):
                 self.assertIs(bot.for_slot(1).pr_claims, bot.pr_claims)
                 api.assert_called_once()
 
-    def test_maintainer_override_and_api_failure_fallback(self):
-        with patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}, clear=True):
-            bot = pr_bot.Bot()
-            with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json') as api:
-                bot.authenticate()
-                self.assertEqual(bot.maintainers, {'second-maintainer', 'admin'})
-                api.assert_not_called()
+    def test_configured_maintainers_add_to_the_github_list_and_replace_only_a_failed_lookup(self):
+        rows = [[dict(login='New-Maintainer', permissions={'maintain': True})]]
+        setting = {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': ' Second-Maintainer, ADMIN, '}
+        for lookup, expected, said in (
+                ({'return_value': rows}, {'second-maintainer', 'admin', 'new-maintainer'}, 'lacks new-maintainer'),
+                ({'side_effect': pr_bot.GhFailure}, {'second-maintainer', 'admin'}, 'only SR_MAINTAINERS')):
+            with self.subTest(said=said), patch.dict(os.environ, setting, clear=True):
+                bot = pr_bot.Bot()
+                with (patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', **lookup),
+                      contextlib.redirect_stderr(io.StringIO()) as err):
+                    bot.authenticate()
+                self.assertEqual(bot.maintainers, expected)
+                self.assertEqual(bot.pr_claims.maintainers, expected)
+                self.assertIn(said, err.getvalue())
         with patch.dict(os.environ, {'GH_TOKEN': 'fake'}, clear=True):
             bot = pr_bot.Bot(dry_run=True)
             with patch.object(bot, 'run', side_effect=self.user), patch.object(bot, 'gh_json', side_effect=pr_bot.GhFailure):
                 bot.authenticate()
                 self.assertEqual(bot.maintainers, pr_bot.repo_slug.LEGACY_MAINTAINERS)
+
+    def test_poll_clears_git_locks_only_in_its_own_trees_and_only_when_it_holds_the_poll_lock(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = Mock(work=Path(path))
+            stale = [bot.work / name / '.git/index.lock' for name in ('tree', 'tree-1')]
+            other = bot.work / 'source/.git/index.lock'
+            for lock in (*stale, other):
+                lock.parent.mkdir(parents=True)
+                lock.touch()
+            with (patch.object(pr_bot, '_poll', return_value=0) as poll, contextlib.redirect_stdout(io.StringIO()),
+                  contextlib.redirect_stderr(io.StringIO())):
+                with patch.object(pr_bot.fcntl, 'flock', side_effect=OSError):
+                    self.assertEqual(pr_bot.poll(bot, 0), 1)
+                self.assertTrue(all(lock.exists() for lock in stale))
+                poll.side_effect = lambda *args: self.assertFalse(any(lock.exists() for lock in stale)) or 0
+                self.assertEqual(pr_bot.poll(bot, 0), 0)
+            poll.assert_called_once()
+            self.assertTrue(other.exists())
 
     def whoami(self, access, *, token=True, maintainers='second-maintainer', accounts=1):
         calls = []
@@ -447,8 +521,10 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
+            if f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100' in argv:
+                return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
-            self.assertEqual(argv, ['gh', 'api', endpoint])
+            self.assertEqual(argv, ['gh', 'api', endpoint, '-i'])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
 
         with (patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': maintainers}, clear=True),
@@ -467,7 +543,7 @@ class OperatorTests(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn(f'Login second-maintainer | permission {permission} | maintainer yes', out)
                 self.assertIn('SR_BOT_LOGIN and GH_TOKEN', err)
-                self.assertEqual([call[1] for call in calls], ['api', 'api', 'auth'])
+                self.assertEqual([call[1] for call in calls], ['api', 'api', 'api', 'auth'])
 
     def test_whoami_requires_rights_and_bot_membership(self):
         code, out, err, calls = self.whoami({'permission': 'write', 'role_name': 'write'})
@@ -479,7 +555,7 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('permission admin | maintainer no', out)
         self.assertIn('outside the bot maintainer set', err)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
 
     def test_whoami_does_not_query_permission_for_an_unauthenticated_user(self):
         code, out, err, calls = self.whoami({}, token=False)
@@ -521,6 +597,9 @@ class OperatorTests(unittest.TestCase):
                 bot.note_claim_activity(1)
                 self.assertEqual(body().count('<!-- pr-step -->'), 1)
                 self.assertIn('comparing functions (3 of 9 done), for 22 min so far', body())
+                # The line starts with a comment, which GitHub shows as raw HTML: no Markdown in it.
+                self.assertNotIn('**', pr_claims.STEP.search(body())[0])
+                self.assertIn('<strong>Working on it:</strong>', body())
                 self.assertEqual(len(bot.bot_comments(1)), 1)
                 if before:
                     self.assertEqual(pr_bot.visible_sticky(body()), pr_bot.visible_sticky(before))

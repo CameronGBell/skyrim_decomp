@@ -34,7 +34,7 @@ Read `LEGAL.md`, `PROVENANCE.md` and `docs/verification.md` before adding source
   `bshavok`, `bsscript`, `bsscaleform`), `skyrim_shared/` (data shared by the game's systems:
   forms, actors, extra data, conditions, magic, pathfinding, world, quests and the like),
   `skyrim/` (game logic: `ai`, `ai/combat`, `ai/movement`, `camera`, `controls`, `interface`,
-  `magic`, `papyrus`) `std/` (explicit instantiations of the compiler's standard templates that the game's code instantiated; counted as game code, `docs/resource-guidelines.md`) and `thirdparty/` (middleware, kept apart). `place(class)` in
+  `magic`, `papyrus`) `std/` (explicit instantiations of the compiler's standard templates that the game's code instantiated; counted as game code, `docs/resource-guidelines.md`) and `thirdparty/` (Scaleform; units of other libraries go where `contrib.py start` places them). `place(class)` in
   `tools/unit_paths.py` picks the area from the class name by ordered prefix rules; the few classes
   it does not decide are listed in `data/unit-areas.json`. A class with no rule is not filed
   anywhere by default: add a rule or an entry first. There is no `misc/`.
@@ -76,7 +76,8 @@ Read `LEGAL.md`, `PROVENANCE.md` and `docs/verification.md` before adding source
   class's functions need different recipes, split them into separate units, one per recipe,
   instead of mixing flags. Never edit a recipe that a record names; add one.
 - **Middleware stays apart.** Code identified as third-party middleware is not mixed into game
-  classes' units; it needs its own area and its own provenance and licence assessment.
+  classes' units; it needs a file pair of its own, where `contrib.py start` places it, and its own provenance and
+  licence record (`PROVENANCE.md`, "Any other open-source library").
 - Paths are build-independent. The build id lives in the match record and the inventory, not in
   the path. A class whose source differs between builds would need a reviewed layout extension.
 
