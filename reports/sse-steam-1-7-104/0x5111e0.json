@@ -1,0 +1,216 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "bce771078b2576d269826f5118c6e5cf49ad74063fefa9801d2a05fbf09b93cb",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.cpp",
+          "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "73c9eba9579b641c025d4933de0563d0d1486b26",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "b124e89b6fca22235a9fc810f513442e3001d92f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d086b8c0f59ffcafff80fc3611dad49237918ab22514bd86deddf1e45e0f6b72",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "ba3cde2c9469ea11dc8648b6060f587e867992e7921a94ac55e5368dbe2e9291",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51849344216,
+    "rva": "0x5111e0",
+    "schema": 2,
+    "source_sha256": "0ddd46713c358b356681fd9d0b8b017376295b77b2629bafd09012983dc693a8",
+    "status": "pass",
+    "symbols": [
+      "?Attach@BGSTerrainBlock@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d086b8c0f59ffcafff80fc3611dad49237918ab22514bd86deddf1e45e0f6b72",
+      "normalized_sha256": "ba3cde2c9469ea11dc8648b6060f587e867992e7921a94ac55e5368dbe2e9291",
+      "rva": 5312992,
+      "size": 459
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x5111e0",
+  "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "camerongbell"
+    },
+    {
+      "handle": "whocares66-dev"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c59fde17affe13bbfc7f0f34ee359518de879356e8c07095429ec77022ff269c",
+          "code_sections": 2,
+          "object_sha256": "bce771078b2576d269826f5118c6e5cf49ad74063fefa9801d2a05fbf09b93cb"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 48,
+          "code_bytes_exact": 411,
+          "code_bytes_total": 459,
+          "eh": {
+            "bytes": 96,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23552003,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 12,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5312992,
+          "size": 459,
+          "symbol": "?Attach@BGSTerrainBlock@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.cpp",
+          "source_revision": "0ddd46713c358b356681fd9d0b8b017376295b77b2629bafd09012983dc693a8"
+        },
+        "symbol_map_sha256": "8144330e8f948512e3d716951af081128bdfa75a88387fa36814e556697e28e8",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x5111e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.cpp",
+    "digest": "0ddd46713c358b356681fd9d0b8b017376295b77b2629bafd09012983dc693a8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.cpp",
+      "reconstruction/unmapped/support/BGSTerrainBlock_5111e0.h"
+    ]
+  },
+  "submitter": "camerongbell",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8144330e8f948512e3d716951af081128bdfa75a88387fa36814e556697e28e8.json",
+    "sha256": "8144330e8f948512e3d716951af081128bdfa75a88387fa36814e556697e28e8"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

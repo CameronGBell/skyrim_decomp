@@ -34,13 +34,13 @@ def complete(kept, task):
         return False
 
 
-def adopt(source, task, files, host_id):
+def adopt(source, task, files, host_id, *, ignore=None):
     """Copy the passing result folder `source` to the task and mark it as the task's own."""
     kept = task['dir'] / 'confirm' / host_id
     part = kept.with_name(f'.{host_id}.part')
     try:
         shutil.rmtree(part, ignore_errors=True)
-        shutil.copytree(source, part)
+        shutil.copytree(source, part, ignore=ignore)
         shutil.rmtree(kept, ignore_errors=True)
         part.replace(kept)
         compare_batch.mark_confirm(task['dir'], task, files, host_id, 0)

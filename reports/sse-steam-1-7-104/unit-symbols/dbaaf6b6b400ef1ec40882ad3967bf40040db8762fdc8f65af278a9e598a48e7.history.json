@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbaaf6b6b400ef1ec40882ad3967bf40040db8762fdc8f65af278a9e598a48e7.json",
+  "versions": [
+    {
+      "sha256": "dbaaf6b6b400ef1ec40882ad3967bf40040db8762fdc8f65af278a9e598a48e7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BGSStoryTeller@@UEAA@XZ",
+        "??_7BGSStoryTeller@@6B@",
+        "?Clear_53c880@QuestStageWaitMap@@QEAAX_N@Z",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?RemoveEventSink_53dfa0@?$BSTEventSource@UTESQuestStageItemDoneEvent@@@@QEAAXPEAV?$BSTEventSink@UTESQuestStageItemDoneEvent@@@@@Z",
+        "?KillTable_53cea0@QuestStageWaitTable@@QEAAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7?$BSTEventSink@UTESQuestStageItemDoneEvent@@@@6B@",
+        "?g_storyTeller_21a36e8@@3PEAVBGSStoryTeller@@EA"
+      ]
+    }
+  ]
+}

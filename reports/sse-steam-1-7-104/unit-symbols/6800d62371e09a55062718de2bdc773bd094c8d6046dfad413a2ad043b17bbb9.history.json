@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6800d62371e09a55062718de2bdc773bd094c8d6046dfad413a2ad043b17bbb9.json",
+  "versions": [
+    {
+      "sha256": "6800d62371e09a55062718de2bdc773bd094c8d6046dfad413a2ad043b17bbb9",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?_EncodeDDSHeader@DirectX@@YAHAEBUTexMetadata@1@IPEAX_KAEA_K@Z",
+        "?_DecodeDDSHeader@DirectX@@YAHPEBX_KIAEAUTexMetadata@1@PEAI@Z",
+        "?DDSPF_A8B8G8R8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_G16R16@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_A8L8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_L16@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_L8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_A8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_R8G8_B8G8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_G8R8_G8B8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_DXT1@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_DXT3@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_DXT5@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_BC4_UNORM@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_BC4_SNORM@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_BC5_UNORM@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_BC5_SNORM@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_R5G6B5@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_A1R5G5B5@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_A8R8G8B8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?DDSPF_X8R8G8B8@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "memset",
+        "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2I@Z",
+        "?DDSPF_DX10@DirectX@@3UDDS_PIXELFORMAT@1@B",
+        "?g_LegacyDDSMap@DirectX@@3QBULegacyDDS@1@B"
+      ]
+    }
+  ]
+}

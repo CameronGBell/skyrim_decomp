@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6a88ae442ae1bf5af16c377b3cc810c93cc2c91c415b71c56ee2beb1f511454.json",
+  "versions": [
+    {
+      "sha256": "a6a88ae442ae1bf5af16c377b3cc810c93cc2c91c415b71c56ee2beb1f511454",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@BGSListForm@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadForm1e5770@BGSListForm@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?RemoveAddedForms3203a0@BGSListForm@@QEAAXXZ",
+        "?LoadDataEndian@BGSLoadFormBuffer@@QEAAXPEAXII@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?ReadFormID637ab0@BGSLoadFormBuffer@@QEAA_NAEAI@Z",
+        "?LookupByID1e5860@FormView@@SAPEAV1@I@Z",
+        "?IsCreated1e6010@FormView@@QEBA_NXZ",
+        "?AddForm@BGSListForm@@QEAAXPEAVFormView@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b6abcdc6f5aee5e0fb4f76a1e2cd15ece944cd12bd641452c8a4eecc8b5fda2.json",
+  "versions": [
+    {
+      "sha256": "1b6abcdc6f5aee5e0fb4f76a1e2cd15ece944cd12bd641452c8a4eecc8b5fda2",
+      "base": null,
+      "added": [
+        "?Function7a13f0@@YA_NAEBUBSFixedString@@@Z",
+        "?QClassType@ClassTypeLeaf11d34e0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1224a00@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1223840@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1230c40@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf121b970@@SAAEBUBSFixedString@@XZ",
+        "?QClassAgentType@MovementHandlerAgentSprintActionTrigger@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf7a56f0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1221240@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122af40@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122c550@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122c1e0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122bed0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122cac0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf11cd050@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf11ca860@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf7aad00@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1227650@@SAAEBUBSFixedString@@XZ",
+        "?QClassAgentType@MovementHandlerAgentPlayerControls@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122d670@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf121c660@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf121dc80@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122f680@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1222350@@SAAEBUBSFixedString@@XZ",
+        "?QClassAgentType@MovementTweenerAgentNodeFollower@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf7a2b00@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf7a78d0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf122cf50@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1233270@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf12340c0@@SAAEBUBSFixedString@@XZ",
+        "?QClassType@ClassTypeLeaf1227ff0@@SAAEBUBSFixedString@@XZ"
+      ]
+    }
+  ]
+}

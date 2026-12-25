@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetModalClip_d48680@@YAPEAUGFxASCharacter@@PEBUGFxFocusGroupDescr@@PEAVGFxMovieRoot@@@Z": {
+      "rva": 13928064,
+      "size": 61
+    },
+    "?ResolveCharacter@GFxCharacterHandle@@QEAAPEAUGFxASCharacter@@PEAVGFxMovieRoot@@@Z": {
+      "rva": 13856816,
+      "size": null
+    },
+    "?Release@GFxASCharacter@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetModalClip_d48680@@YAPEAUGFxASCharacter@@PEBUGFxFocusGroupDescr@@PEAVGFxMovieRoot@@@Z",
+        "rva": "0xd48680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveCharacter@GFxCharacterHandle@@QEAAPEAUGFxASCharacter@@PEAVGFxMovieRoot@@@Z",
+        "rva": "0xd37030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GFxASCharacter@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

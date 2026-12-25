@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91387612add8db138c90b3745f31e5f18d8c6478a23b0dfd74d8eb2c39d5b695.json",
+  "versions": [
+    {
+      "sha256": "91387612add8db138c90b3745f31e5f18d8c6478a23b0dfd74d8eb2c39d5b695",
+      "base": null,
+      "added": [
+        "?CheckValid@BGSQueuedTerrainInitialLoad_51ae20@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

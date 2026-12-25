@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/303f36ff90ff6c20de851969b0364d1b2556f773c699b92b0c1d0ac508fd6390.json",
+  "versions": [
+    {
+      "sha256": "303f36ff90ff6c20de851969b0364d1b2556f773c699b92b0c1d0ac508fd6390",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?QuickSortSliced_e85140@@YAXAEAUArrayAdaptor_Cell_e85140@@_K1P6A_NPEBUCell_e85140@@2@Z@Z",
+        "__security_cookie",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

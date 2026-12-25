@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function66fc40@ActorProcess_66fc40@@QEBAPEAVTESForm@@AEBI@Z": {
+      "rva": 6749248,
+      "size": 26
+    },
+    "?GetEquippedRightHand@ActorProcess@@QEBAPEAVTESForm@@XZ": {
+      "rva": 7255216,
+      "size": null
+    },
+    "?GetEquippedLeftHand@ActorProcess@@QEBAPEAVTESForm@@XZ": {
+      "rva": 7255200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function66fc40@ActorProcess_66fc40@@QEBAPEAVTESForm@@AEBI@Z",
+        "rva": "0x66fc40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedRightHand@ActorProcess@@QEBAPEAVTESForm@@XZ",
+        "rva": "0x6eb4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedLeftHand@ActorProcess@@QEBAPEAVTESForm@@XZ",
+        "rva": "0x6eb4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

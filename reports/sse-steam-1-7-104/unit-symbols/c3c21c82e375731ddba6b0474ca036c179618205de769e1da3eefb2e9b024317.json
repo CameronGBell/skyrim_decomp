@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Record_f147a0@@QEAA@IPEBUVec3_f147a0@@@Z": {
+      "rva": 15812512,
+      "size": 222
+    },
+    "??0Inner_f147a0@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7Callback_f147a0@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "?RegisterCallback_f147a0@@YAXPEAUInner_f147a0@@AEBUCallbackBase_f147a0@@II@Z": {
+      "rva": 13502960,
+      "size": null
+    },
+    "??_7CallbackBase_f147a0@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "??1Container_f147a0@@QEAA@XZ": {
+      "rva": 4980640,
+      "size": null
+    },
+    "??1Inner_f147a0@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1Callback_f147a0@@QEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Record_f147a0@@QEAA@IPEBUVec3_f147a0@@@Z",
+        "rva": "0xf147a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Inner_f147a0@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Callback_f147a0@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterCallback_f147a0@@YAXPEAUInner_f147a0@@AEBUCallbackBase_f147a0@@II@Z",
+        "rva": "0xce09f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CallbackBase_f147a0@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Container_f147a0@@QEAA@XZ",
+        "rva": "0x4bffa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Inner_f147a0@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Callback_f147a0@@QEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

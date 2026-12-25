@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/438893b459b78dde95f48fafff0384454ffddde475b32e8fcfa8121cf2616e06.json",
+  "versions": [
+    {
+      "sha256": "438893b459b78dde95f48fafff0384454ffddde475b32e8fcfa8121cf2616e06",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AccumulateShownGeometry@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_sceneRoot34362d8@@3PEAUNiAVObject_1537a80@@EA",
+        "?g_byte3436311@@3_NA",
+        "?g_accumulator3436240@@3PEAUBSShaderAccumulator_1537a80@@EA",
+        "?g_cullingProcess3436040@@3PEAVBSCullingProcess@@EA",
+        "?AccumulateGeometry@BSCullingProcess@@QEAAXPEAUBSShaderAccumulator@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

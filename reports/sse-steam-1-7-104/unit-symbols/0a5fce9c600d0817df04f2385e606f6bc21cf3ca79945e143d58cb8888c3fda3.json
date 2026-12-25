@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Slot09@BGSProcedureActivate@@UEAAXAEAVBGSProcessContext@@@Z": {
+      "rva": 4583200,
+      "size": 209
+    },
+    "?Function45c380@ProcedureParams@@QEAAPEAVIPackageData@@IPEAX@Z": {
+      "rva": 4572032,
+      "size": null
+    },
+    "?Function4612e0@BGSProcedureActivateExecState@@QEAAXAEAVBGSProcessContext@@@Z": {
+      "rva": 4592352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Slot09@BGSProcedureActivate@@UEAAXAEAVBGSProcessContext@@@Z",
+        "rva": "0x45ef20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function45c380@ProcedureParams@@QEAAPEAVIPackageData@@IPEAX@Z",
+        "rva": "0x45c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4612e0@BGSProcedureActivateExecState@@QEAAXAEAVBGSProcessContext@@@Z",
+        "rva": "0x4612e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1365598c92276b837931382abdc86100b7f23846a39cd662622a523252ac7781.json",
+  "versions": [
+    {
+      "sha256": "1365598c92276b837931382abdc86100b7f23846a39cd662622a523252ac7781",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$PackObject@VBGSBaseAlias@@@BSScript@@YA?AVVariable@0@PEAVBGSBaseAlias@@AEAVIVirtualMachine@0@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?BindObject@ObjectBindPolicy@BSScript@@QEAAXAEAV?$BSTSmartPointer@VObject@BSScript@@@@_K@Z",
+        "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "?SetObject@Variable@BSScript@@QEAAXAEAV?$BSTSmartPointer@VObject@BSScript@@@@@Z",
+        "?DecRef@Object@BSScript@@QEAAIXZ",
+        "??1Object@BSScript@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1Variable@BSScript@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObject@BSScript@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

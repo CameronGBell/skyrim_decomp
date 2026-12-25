@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?Start@InvisibilityEffect@@UEAAXXZ": {
+      "rva": 6066336,
+      "size": 211
+    },
+    "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ": {
+      "rva": 6104800,
+      "size": null
+    },
+    "?Start@ValueModifierEffect@@UEAAXXZ": {
+      "rva": 6189744,
+      "size": null
+    },
+    "?GetInvisibilityMaxRefraction_1535c0@@YAMXZ": {
+      "rva": 1390016,
+      "size": null
+    },
+    "?GetInvisibilityMinRefraction_1535d0@@YAMXZ": {
+      "rva": 1390032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start@InvisibilityEffect@@UEAAXXZ",
+        "rva": "0x5c90a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "rva": "0x5d26e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start@ValueModifierEffect@@UEAAXXZ",
+        "rva": "0x5e72b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInvisibilityMaxRefraction_1535c0@@YAMXZ",
+        "rva": "0x1535c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInvisibilityMinRefraction_1535d0@@YAMXZ",
+        "rva": "0x1535d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

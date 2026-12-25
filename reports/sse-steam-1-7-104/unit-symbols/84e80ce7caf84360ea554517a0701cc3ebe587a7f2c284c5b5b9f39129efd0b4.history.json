@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84e80ce7caf84360ea554517a0701cc3ebe587a7f2c284c5b5b9f39129efd0b4.json",
+  "versions": [
+    {
+      "sha256": "84e80ce7caf84360ea554517a0701cc3ebe587a7f2c284c5b5b9f39129efd0b4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateStreamObject@bhkBlendCollisionObject_108cc30@@SAPEAVNiObject@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CollisionObjectBase108cc30@@QEAA@XZ",
+        "??_7bhkBlendCollisionObject_108cc30@@6B@",
+        "?objectCount@bhkBlendCollisionObject_108cc30@@2IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8baf47c773d566c9c294fcfa3c92002b1951870fb44872339f7b9314cdbc174f.json",
+  "versions": [
+    {
+      "sha256": "8baf47c773d566c9c294fcfa3c92002b1951870fb44872339f7b9314cdbc174f",
+      "base": null,
+      "added": [
+        "?SpeakSoundHelper@TESObjectREFR@@QEAAXPEBDAEAVBSSoundHandle@@PEAVBGSSoundOutput@@@Z",
+        "?GetDefaultObject@@YAPEAVTESForm@@H@Z",
+        "?g_soundFolder1806250@@3QBDB",
+        "?PreparePath@BSResource@@YAPEBDPEADIPEBD1@Z",
+        "??0ID@BSResource@@QEAA@PEBD@Z",
+        "?GetAudioManager@@YAPEAVBSAudioManager@@XZ",
+        "?BuildSoundDataFromFile@BSAudioManager@@QEAAXAEAVBSSoundHandle@@AEBUID@BSResource@@IIPEBD@Z",
+        "?SetPriority@BSSoundHandle@@QEAAXI@Z",
+        "?SetOutputModel@BSSoundHandle@@QEAAXPEAVBSISoundOutputModel@@@Z",
+        "?SetObjectToFollow@BSSoundHandle@@QEAAXPEAVNiAVObject@@@Z",
+        "?Play@BSSoundHandle@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

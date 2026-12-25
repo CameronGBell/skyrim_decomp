@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d35ed1343c4f043f2e048bdfe794c1b48e9e56f37272a9f1dda751610d54ecf2.json",
+  "versions": [
+    {
+      "sha256": "d35ed1343c4f043f2e048bdfe794c1b48e9e56f37272a9f1dda751610d54ecf2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0AcquirableFreeLessHeap_13e3580@@QEAA@_K@Z",
+        "??_7AcquirableFreeLessHeap_13e3580@@6B@",
+        "??_7FreeLessHeap_13e3580@@6B@",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??1TableStoreLeaf1346750@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a5383d004e694f491787cbf06349a11bff37d6b34f8078411d915624daa7a7d.json",
+  "versions": [
+    {
+      "sha256": "8a5383d004e694f491787cbf06349a11bff37d6b34f8078411d915624daa7a7d",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "__imp_calloc",
+        "__imp_memmove",
+        "?LZ4_count@@YAIPEBE00@Z",
+        "?LZ4HC_compress_generic@@YAHPEAXPEBDPEADHHHW4limitedOutput_directive@@@Z",
+        "?LZ4HC_setExternalDict@@YAXPEAULZ4HC_Data_Structure@@PEBE@Z",
+        "?LZ4_compressHC2@@YAHPEBDPEADHH@Z",
+        "?LZ4_compressHC_continue_generic@@YAHPEAULZ4HC_Data_Structure@@PEBDPEADHHW4limitedOutput_directive@@@Z",
+        "?LZ4_compress_HC@@YAHPEBDPEADHHH@Z",
+        "?LZ4_compress_HC_extStateHC@@YAHPEAXPEBDPEADHHH@Z",
+        "?LZ4_createHC@@YAPEAXPEAD@Z",
+        "?LZ4_loadDictHC@@YAHPEAULZ4_streamHC_t@@PEBDH@Z",
+        "?LZ4_resetStreamStateHC@@YAHPEAXPEAD@Z",
+        "?LZ4_saveDictHC@@YAHPEAULZ4_streamHC_t@@PEADH@Z",
+        "memcpy",
+        "?LZ4_compressBound@@YAHI@Z",
+        "memset",
+        "__chkstk",
+        "__security_cookie",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

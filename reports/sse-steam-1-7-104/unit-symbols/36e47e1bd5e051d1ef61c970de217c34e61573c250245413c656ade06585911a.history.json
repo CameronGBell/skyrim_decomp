@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36e47e1bd5e051d1ef61c970de217c34e61573c250245413c656ade06585911a.json",
+  "versions": [
+    {
+      "sha256": "36e47e1bd5e051d1ef61c970de217c34e61573c250245413c656ade06585911a",
+      "base": null,
+      "added": [
+        "?GetBorderRegion@TESWorldSpace_30dc80@@QEBAPEAUTESRegion_30dc80@@_N@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA"
+      ]
+    }
+  ]
+}

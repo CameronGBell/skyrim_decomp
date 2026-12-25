@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2448f0fef2c35d7332ac553119abf09945089606d279078c6bd179c026ac1b85.json",
+  "versions": [
+    {
+      "sha256": "2448f0fef2c35d7332ac553119abf09945089606d279078c6bd179c026ac1b85",
+      "base": null,
+      "added": [
+        "?Function8524d0@@YAXPEAVCombatManager@@PEAVObject_8524d0@@PEAX@Z",
+        "?Function7c1530@@YAXPEAUTarget_8524d0@@PEAX@Z",
+        "?sub_853180@CombatManager@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

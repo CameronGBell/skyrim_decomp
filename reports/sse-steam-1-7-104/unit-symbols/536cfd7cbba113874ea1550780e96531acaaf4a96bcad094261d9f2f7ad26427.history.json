@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/536cfd7cbba113874ea1550780e96531acaaf4a96bcad094261d9f2f7ad26427.json",
+  "versions": [
+    {
+      "sha256": "536cfd7cbba113874ea1550780e96531acaaf4a96bcad094261d9f2f7ad26427",
+      "base": null,
+      "added": [
+        "?IsCoordValidForFixedWorld@TESWorldSpace_30da20@@QEBA_NAEBUNiPoint3_30da20@@@Z",
+        "?unknownLocationConstant1b5be28@ReconstructedBGSAIWorldLocationInteriorCell@@3MB",
+        "?g_gridsToLoad2079eb0@@3IA"
+      ]
+    }
+  ]
+}

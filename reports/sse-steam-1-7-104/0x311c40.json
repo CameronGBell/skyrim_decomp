@@ -1,0 +1,228 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "local-native": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "f9ea5a66588c04b71b7a7ad06c4ea6e82e95927d0b304d4742f464c12f03d2dc",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSSimpleList_14c550.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSSimpleList_RE__TESFile_c7cbc6df.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__TESFile_da0f8183.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTSingletonSDMBase_RE__BSTSDMTraits_RE__TESDataHandler_01c04829.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSTSingletonSDM_RE__TESDataHandler_f3869707.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTArray_RE__BGSAddonNode_RE__NiTMallocInterface_RE__BGSAddonNode_1d3aa46f.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTArray_RE__TESObjectCELL_RE__NiTMallocInterface_RE__TESObjectCELL_697f4787.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTListBase_RE__DFALL_RE__TESForm_RE__TESForm_4bb0b595.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTList_RE__TESForm_bf037599.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTPointerListBase_RE__DFALL_RE__TESForm_RE__TESForm_f54ec8ba.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTPrimitiveArray_RE__BGSAddonNode_c5746d60.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiTPrimitiveArray_RE__TESObjectCELL_0b1122da.h",
+          "reconstruction/generated/crashlogger_pdb/types/Node_dfb14146.h",
+          "reconstruction/generated/crashlogger_pdb/types/TESFileCollection.h",
+          "reconstruction/skyrim/controls/TESDataHandler_1c3680.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_30e1b0.h",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.cpp",
+          "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "1f8ff746b6a778be721732d17a6913d01848e060",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
+    },
+    "head_sha": "80b14d8b563b3810e05a86327f35786197d664bc",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "17da2bb1e3f3890a3c5529ef103112a0fa8999c53bc596048fb6ad1508c41e9e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "50ea5602d117951910500d09ccaaecfe1618a3524562da2b6833a43f7434aeb3",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51604070975,
+    "rva": "0x311c40",
+    "schema": 2,
+    "source_sha256": "80e631db325ade5a74482cd921ca9d0528af56ba0acf29e98a91064c6730d2d5",
+    "status": "pass",
+    "symbols": [
+      "?Function311c40@TESWorldSpace@@QEAAXAEAF000_NH@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "17da2bb1e3f3890a3c5529ef103112a0fa8999c53bc596048fb6ad1508c41e9e",
+      "normalized_sha256": "50ea5602d117951910500d09ccaaecfe1618a3524562da2b6833a43f7434aeb3",
+      "rva": 3218496,
+      "size": 861
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x311c40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "62ae8820a4413dd38c39bec9b44eae6b2cf106d11cb2833993c25d5eb0bfb3e6",
+          "code_sections": 1,
+          "object_sha256": "f9ea5a66588c04b71b7a7ad06c4ea6e82e95927d0b304d4742f464c12f03d2dc"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 36,
+          "code_bytes_exact": 825,
+          "code_bytes_total": 861,
+          "eh": {
+            "bytes": 104,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 9
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 56,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3218496,
+          "size": 861,
+          "symbol": "?Function311c40@TESWorldSpace@@QEAAXAEAF000_NH@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.cpp",
+          "source_revision": "80e631db325ade5a74482cd921ca9d0528af56ba0acf29e98a91064c6730d2d5"
+        },
+        "symbol_map_sha256": "658c23395ccb132331bd75ffef0de38223901ef54838ab7991afadde724d297b",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x311c40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.cpp",
+    "digest": "80e631db325ade5a74482cd921ca9d0528af56ba0acf29e98a91064c6730d2d5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSSimpleList_14c550.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSSimpleList_RE__TESFile_c7cbc6df.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__TESFile_da0f8183.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTSingletonSDMBase_RE__BSTSDMTraits_RE__TESDataHandler_01c04829.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSTSingletonSDM_RE__TESDataHandler_f3869707.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTArray_RE__BGSAddonNode_RE__NiTMallocInterface_RE__BGSAddonNode_1d3aa46f.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTArray_RE__TESObjectCELL_RE__NiTMallocInterface_RE__TESObjectCELL_697f4787.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTListBase_RE__DFALL_RE__TESForm_RE__TESForm_4bb0b595.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTList_RE__TESForm_bf037599.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTPointerListBase_RE__DFALL_RE__TESForm_RE__TESForm_f54ec8ba.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTPrimitiveArray_RE__BGSAddonNode_c5746d60.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiTPrimitiveArray_RE__TESObjectCELL_0b1122da.h",
+      "reconstruction/generated/crashlogger_pdb/types/Node_dfb14146.h",
+      "reconstruction/generated/crashlogger_pdb/types/TESFileCollection.h",
+      "reconstruction/skyrim/controls/TESDataHandler_1c3680.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_30e1b0.h",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.cpp",
+      "reconstruction/skyrim_shared/world/TESWorldSpace_311c40.h"
+    ]
+  },
+  "submitter": "camerongbell",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/658c23395ccb132331bd75ffef0de38223901ef54838ab7991afadde724d297b.json",
+    "sha256": "658c23395ccb132331bd75ffef0de38223901ef54838ab7991afadde724d297b"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

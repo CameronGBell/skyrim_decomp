@@ -49,6 +49,7 @@ import argparse
 import difflib
 import hashlib
 import json
+from line_numbers import line_numbers
 from local_paths import local_dir, local_path
 from pathlib import Path
 import re
@@ -174,6 +175,7 @@ def functions(text, with_heads=False):
     """[{class, name, line, params, body}] for every function body in a cleaned text. `class` is
     the innermost class around an inline body or the qualifier of an out-of-line name."""
     pairs = brace_pairs(text)
+    line_of = line_numbers(text)
     out = []
 
     def walk(lo, hi, cls):
@@ -205,7 +207,7 @@ def functions(text, with_heads=False):
                     name = re.sub(r'operator_([0-9a-f]+)', lambda o: 'operator' + bytes.fromhex(o.group(1)).decode(), name)
                     parts = name.split('::')
                     owner = parts[-2] if len(parts) > 1 else cls
-                    out.append({'class': owner, 'name': parts[-1], 'line': text.count('\n', 0, pos) + 1,
+                    out.append({'class': owner, 'name': parts[-1], 'line': line_of(pos),
                                 'params': parameters(params), 'body': text[pos + 1:close]})
                     if with_heads:
                         out[-1]['head'] = ACCESS.sub(' ', head)

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetThreadBit@@YAIXZ": {
+      "rva": 7227984,
+      "size": 55
+    },
+    "?g_threadBit_tls_0x688@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1672,
+      "size": null
+    },
+    "?g_lastThreadBit20b6ec0@@3U?$atomic@I@std@@A": {
+      "rva": 34303680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetThreadBit@@YAIXZ",
+        "rva": "0x6e4a50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadBit_tls_0x688@@3IA",
+        "tls_offset": "0x688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lastThreadBit20b6ec0@@3U?$atomic@I@std@@A",
+        "rva": "0x20b6ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

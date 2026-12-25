@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c9d38817e539d7c6fa01a0d5ce50b5a5b0f919778a97db981f96f0f9aae2489.json",
+  "versions": [
+    {
+      "sha256": "4c9d38817e539d7c6fa01a0d5ce50b5a5b0f919778a97db981f96f0f9aae2489",
+      "base": null,
+      "added": [
+        "?Function1383340@@YAXPEAUSelf_1383340@@PEAUSharedPtr_1383340@@@Z",
+        "?Lock_1383340@@YAXPEAX@Z",
+        "?EmplaceRealloc_1383340@@YAXPEAUVec_1383340@@PEAUSharedPtr_1383340@@1@Z",
+        "?Unlock_1383340@@YAXPEAX@Z",
+        "?GetCount_1383340@@YA_KPEAUSlot_1383340@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e295fca1a59ce07a01dd84be5d7bc6e7164fbd26cbd5f3ec883c9ce8cbb5ce19.json",
+  "versions": [
+    {
+      "sha256": "e295fca1a59ce07a01dd84be5d7bc6e7164fbd26cbd5f3ec883c9ce8cbb5ce19",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "?SetParentCell@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?g_modelLoader219e5e8@@3PEAVModelLoader@@EA",
+        "?IsReferenceQueued@ModelLoader@@QEAA_NPEAVTESObjectREFR@@@Z",
+        "?GetCell3D@TESObjectCELL@@QEAAPEAVNiAVObject@@XZ",
+        "?DecQueuedRefCount@TESObjectCELL@@QEAAXXZ",
+        "?DecCriticalQueuedRefCount@TESObjectCELL@@QEAAXXZ",
+        "?DecQueuedDistantRefCount@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IncQueuedRefCount@TESObjectCELL@@QEAAXXZ",
+        "?IncCriticalQueuedRefCount@TESObjectCELL@@QEAAXXZ",
+        "?IncQueuedDistantRefCount@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetExteriorWaterHeight@TESObjectCELL@@QEAAMXZ"
+      ]
+    }
+  ]
+}

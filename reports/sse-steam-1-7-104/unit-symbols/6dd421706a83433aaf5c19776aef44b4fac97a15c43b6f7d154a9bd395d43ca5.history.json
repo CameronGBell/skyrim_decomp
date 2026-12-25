@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6dd421706a83433aaf5c19776aef44b4fac97a15c43b6f7d154a9bd395d43ca5.json",
+  "versions": [
+    {
+      "sha256": "6dd421706a83433aaf5c19776aef44b4fac97a15c43b6f7d154a9bd395d43ca5",
+      "base": null,
+      "added": [
+        "?Function859e50@CombatTargetLocationSearch@@QEBAXAEAVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

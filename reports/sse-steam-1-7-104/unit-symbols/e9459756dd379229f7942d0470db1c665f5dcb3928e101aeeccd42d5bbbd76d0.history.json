@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9459756dd379229f7942d0470db1c665f5dcb3928e101aeeccd42d5bbbd76d0.json",
+  "versions": [
+    {
+      "sha256": "e9459756dd379229f7942d0470db1c665f5dcb3928e101aeeccd42d5bbbd76d0",
+      "base": null,
+      "added": [
+        "?Functionbfc690@hkaMirroredSkeleton@@QEAAXHAEBUhkVector4@@@Z"
+      ]
+    }
+  ]
+}

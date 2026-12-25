@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e820e2399363bd2cc10fba1a5f247f6dc3f4411422baa228d5f58bf21fb7cb51.json",
+  "versions": [
+    {
+      "sha256": "e820e2399363bd2cc10fba1a5f247f6dc3f4411422baa228d5f58bf21fb7cb51",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "?Function156ca50@@YAXPEAUString_156ca50@@PEBD@Z",
+        "?Reserve@String_156ca50@@QEAAXI_N@Z",
+        "?FreeBuffer_156ca50@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

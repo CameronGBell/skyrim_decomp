@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/076927f0e5c88a163dc4b076d5ab212b8f5f0556dd8375076a6e89a7d161187d.json",
+  "versions": [
+    {
+      "sha256": "076927f0e5c88a163dc4b076d5ab212b8f5f0556dd8375076a6e89a7d161187d",
+      "base": null,
+      "added": [
+        "?Functionc66e90@PairMap_c66e90@@QEBA?AW4hkResult@@UKey@1@AEAUValue@1@@Z",
+        "?Functionc66a30@PairMap_c66e90@@QEBA_JUKey@1@@Z"
+      ]
+    }
+  ]
+}

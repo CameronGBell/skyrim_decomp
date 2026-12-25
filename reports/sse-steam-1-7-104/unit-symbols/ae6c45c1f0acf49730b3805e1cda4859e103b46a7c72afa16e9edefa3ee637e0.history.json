@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae6c45c1f0acf49730b3805e1cda4859e103b46a7c72afa16e9edefa3ee637e0.json",
+  "versions": [
+    {
+      "sha256": "ae6c45c1f0acf49730b3805e1cda4859e103b46a7c72afa16e9edefa3ee637e0",
+      "base": null,
+      "added": [
+        "?TeachWord@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?SetFlagBit6@TESForm@@QEAAX_N@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?GetSpellForWord@TESShout@@QEAAPEAVSpellItem@@PEAVTESWordOfPower@@@Z",
+        "?GetShoutLevel@TESShout@@QEAAHXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format183e3c8@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?Function73e600@@YAX_N@Z",
+        "?g_format183e3e8@@3QBDB"
+      ]
+    }
+  ]
+}

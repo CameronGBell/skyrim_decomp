@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00da5c416fb6b4b7d1eec435df51dcbe5683740000ba20bda2ad9adbc557388f.json",
+  "versions": [
+    {
+      "sha256": "00da5c416fb6b4b7d1eec435df51dcbe5683740000ba20bda2ad9adbc557388f",
+      "base": null,
+      "added": [
+        "?Validate@TESRegionPointList_25ab40@@QEBA_N_N@Z",
+        "?LineSegmentsIntersect@TESRegionPoint@@SA_NPEBU1@000@Z"
+      ]
+    }
+  ]
+}

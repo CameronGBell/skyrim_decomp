@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WidenRange@hkaFootstepAnalysisInfo@@QEAAXHM@Z": {
+      "rva": 12920608,
+      "size": 44
+    },
+    "?WidenAbsoluteRange@hkaFootstepAnalysisInfo@@QEAAXHM@Z": {
+      "rva": 12920672,
+      "size": 57
+    },
+    "?RecordFlag@hkaFootstepAnalysisInfo@@QEAAXH_N@Z": {
+      "rva": 12920736,
+      "size": 44
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WidenRange@hkaFootstepAnalysisInfo@@QEAAXHM@Z",
+        "rva": "0xc52720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WidenAbsoluteRange@hkaFootstepAnalysisInfo@@QEAAXHM@Z",
+        "rva": "0xc52760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecordFlag@hkaFootstepAnalysisInfo@@QEAAXH_N@Z",
+        "rva": "0xc527a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

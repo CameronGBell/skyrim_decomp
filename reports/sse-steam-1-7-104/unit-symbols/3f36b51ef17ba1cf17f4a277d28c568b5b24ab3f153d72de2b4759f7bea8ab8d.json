@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindFirstGridCellWithWater@TES_1a3850@@QEAAPEAPEAVTESObjectCELL@@XZ": {
+      "rva": 1718352,
+      "size": 414
+    },
+    "?g_gridsToLoad2079eb0@@3IA": {
+      "rva": 34053808,
+      "size": null
+    },
+    "?GetCellSlot@GridCellArray@@QEBAPEAPEAVTESObjectCELL@@II@Z": {
+      "rva": 2257184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindFirstGridCellWithWater@TES_1a3850@@QEAAPEAPEAVTESObjectCELL@@XZ",
+        "rva": "0x1a3850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gridsToLoad2079eb0@@3IA",
+        "rva": "0x2079eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCellSlot@GridCellArray@@QEBAPEAPEAVTESObjectCELL@@II@Z",
+        "rva": "0x227120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

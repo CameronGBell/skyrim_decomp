@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f475b2c2d0da90251fe629e28966f15bf2c5e3fe9f156f2672e4163f83f99c14.json",
+  "versions": [
+    {
+      "sha256": "f475b2c2d0da90251fe629e28966f15bf2c5e3fe9f156f2672e4163f83f99c14",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESCombatStyle@@QEAA@XZ",
+        "??0TESForm@@QEAA@XZ",
+        "??_7TESCombatStyle@@6B@",
+        "?GetSingleton_1c8530@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "??1TESForm@@UEAA@XZ"
+      ]
+    }
+  ]
+}

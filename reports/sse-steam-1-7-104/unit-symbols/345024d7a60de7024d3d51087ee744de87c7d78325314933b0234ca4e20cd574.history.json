@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/345024d7a60de7024d3d51087ee744de87c7d78325314933b0234ca4e20cd574.json",
+  "versions": [
+    {
+      "sha256": "345024d7a60de7024d3d51087ee744de87c7d78325314933b0234ca4e20cd574",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESRegionDataLandscape@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0TESRegionData@@QEAA@XZ",
+        "??_7TESRegionDataLandscape@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESTexture@@QEAA@XZ",
+        "?kDefaultCanopyShadow_18097b8@@3QBDB",
+        "??4BSFixedString@@QEAAAEAU0@PEBD@Z",
+        "??1TESRegionData@@UEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

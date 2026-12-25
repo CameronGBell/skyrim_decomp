@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5880df1720df5fe90baf5535399cec6dc18b43b5325a836555a2571a72200997.json",
+  "versions": [
+    {
+      "sha256": "5880df1720df5fe90baf5535399cec6dc18b43b5325a836555a2571a72200997",
+      "base": null,
+      "added": [
+        "?Exit@CombatBehaviorHide_8a1150@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?Function561bf0@CombatController@@QEAAXE@Z"
+      ]
+    }
+  ]
+}

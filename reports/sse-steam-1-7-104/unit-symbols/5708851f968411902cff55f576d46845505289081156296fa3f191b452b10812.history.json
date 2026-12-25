@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5708851f968411902cff55f576d46845505289081156296fa3f191b452b10812.json",
+  "versions": [
+    {
+      "sha256": "5708851f968411902cff55f576d46845505289081156296fa3f191b452b10812",
+      "base": null,
+      "added": [
+        "?GetProjectileArtReady@Projectile_803860@@QEAA_NXZ",
+        "?RequestArt@Projectile_803860@@QEAAXXZ"
+      ]
+    }
+  ]
+}

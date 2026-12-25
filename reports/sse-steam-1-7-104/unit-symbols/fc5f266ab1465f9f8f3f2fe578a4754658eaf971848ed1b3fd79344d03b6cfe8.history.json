@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc5f266ab1465f9f8f3f2fe578a4754658eaf971848ed1b3fd79344d03b6cfe8.json",
+  "versions": [
+    {
+      "sha256": "fc5f266ab1465f9f8f3f2fe578a4754658eaf971848ed1b3fd79344d03b6cfe8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__ImageBase",
+        "__std_terminate",
+        "?CreateDDSTextureFromStream@@YAHPEAUID3D11Device@@PEAVNiBinaryStream@@PEAPEAVRendererData@NiTexture@@PEAUDDS_HEADER@@IH@Z",
+        "?CreateD3DResources@@YAHPEAUID3D11Device@@I_K1111W4DXGI_FORMAT@@_NPEAUD3D11_SUBRESOURCE_DATA@@PEAPEAVRendererData@NiTexture@@@Z",
+        "?CreateTextureFromDDS@@YAHPEAUID3D11Device@@PEBUDDS_HEADER@@PEBE_KPEAPEAVRendererData@NiTexture@@3H@Z",
+        "?FillInitData@@YAH_K0000W4DXGI_FORMAT@@00PEBEAEA_K333PEAUD3D11_SUBRESOURCE_DATA@@@Z",
+        "?Instance@ThreadScrapHeap@@SAAEAV1@XZ",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Op10b9f0@MemoryAllocDynamic@@SAPEAX_K@Z",
+        "?BitsPerPixel@@YA_KW4DXGI_FORMAT@@@Z",
+        "?MakeSRGB@@YA?AW4DXGI_FORMAT@@W41@@Z",
+        "?GetDXGIFormat@@YA?AW4DXGI_FORMAT@@AEBUDDS_PIXELFORMAT@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$unique_ptr@UD3D11_SUBRESOURCE_DATA@@U?$default_delete@UD3D11_SUBRESOURCE_DATA@@@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

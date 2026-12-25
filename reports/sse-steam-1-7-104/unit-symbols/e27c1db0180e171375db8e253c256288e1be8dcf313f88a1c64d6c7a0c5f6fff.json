@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1BitmapDataPrototypedac510@@UEAA@XZ": {
+      "rva": 14337296,
+      "size": 111
+    },
+    "?Unk_01@BitmapDataObjectdac510@@UEAAXXZ": {
+      "rva": 14338160,
+      "size": 66
+    },
+    "??_7BitmapDataPrototypedac510@@6BGASRefCountBase@@@": {
+      "rva": 27468640,
+      "size": null
+    },
+    "??_7BitmapDataPrototypedac510@@6BGASObjectInterface@@@": {
+      "rva": 27468712,
+      "size": null
+    },
+    "??_7BitmapDataPrototypedac510@@6B@": {
+      "rva": 27468880,
+      "size": null
+    },
+    "??1GASPrototypeBase@@UEAA@XZ": {
+      "rva": 13703232,
+      "size": null
+    },
+    "??_7BitmapDataObjectdac510@@6BGASRefCountBase@@@": {
+      "rva": 27468400,
+      "size": null
+    },
+    "??_7BitmapDataObjectdac510@@6BGASObjectInterface@@@": {
+      "rva": 27468472,
+      "size": null
+    },
+    "?Release@GFxResource@@QEAAXXZ": {
+      "rva": 13664176,
+      "size": null
+    },
+    "??1GASObject@@UEAA@XZ": {
+      "rva": 13702864,
+      "size": null
+    },
+    "?Unk_01@GASObject@@UEAAXXZ": {
+      "rva": 13706688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1BitmapDataPrototypedac510@@UEAA@XZ",
+        "rva": "0xdac510",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_01@BitmapDataObjectdac510@@UEAAXXZ",
+        "rva": "0xdac870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BitmapDataPrototypedac510@@6BGASRefCountBase@@@",
+        "rva": "0x1a32360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BitmapDataPrototypedac510@@6BGASObjectInterface@@@",
+        "rva": "0x1a323a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BitmapDataPrototypedac510@@6B@",
+        "rva": "0x1a32450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASPrototypeBase@@UEAA@XZ",
+        "rva": "0xd11840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BitmapDataObjectdac510@@6BGASRefCountBase@@@",
+        "rva": "0x1a32270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BitmapDataObjectdac510@@6BGASObjectInterface@@@",
+        "rva": "0x1a322b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GFxResource@@QEAAXXZ",
+        "rva": "0xd07fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASObject@@UEAA@XZ",
+        "rva": "0xd116d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_01@GASObject@@UEAAXXZ",
+        "rva": "0xd125c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -130,7 +130,7 @@ def units_of(fns, root):
     """
     found = memoized(('units_of', str(root)), dict)  # filled here only
     missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
-    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing, unit_fields=True))
     return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 

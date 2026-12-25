@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fec02da42095b8bed94c6a4c519e9e1d906d647637c9d939862196f9758db4b1.json",
+  "versions": [
+    {
+      "sha256": "fec02da42095b8bed94c6a4c519e9e1d906d647637c9d939862196f9758db4b1",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?EnvelopeAlpha26ce10@TESEffectShader@@QEAAMMMM_NMMMMMM@Z"
+      ]
+    }
+  ]
+}
