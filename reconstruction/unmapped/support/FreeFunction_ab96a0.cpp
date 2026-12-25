@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included hkBool header keeps its own labels).
+// Source exposure: mixed (the pinned image listing; the included hkBool header keeps its own labels; the public Fallout 4 sibling, opened only after the match).
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141970000_a_o2.cpp:269 resembles hkAlgorithm::quickSortRecursive (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
