@@ -5,7 +5,13 @@
 #pragma once
 #include <cstdint>
 
+namespace bnet
+{
+namespace impl
+{
 class AsyncOperation;
+}  // namespace impl
+}  // namespace bnet
 class Owner13109a0;
 
 // What the holder points to; the function fills in two of its fields.
@@ -63,7 +69,7 @@ class Obj13109a0
 public:
     Obj13109a0();  // callee at 0x12ed570, declared only
     explicit Obj13109a0(Owner13109a0* a_owner);
-    explicit Obj13109a0(AsyncOperation* a_operation);  // callee at 0x12ed4b0, declared only
+    explicit Obj13109a0(bnet::impl::AsyncOperation* a_operation);  // callee at 0x12ed4b0, declared only
     virtual ~Obj13109a0();  // 00
 
     static Obj13109a0 Function13109a0(Owner13109a0* a_owner, Holder13109a0&& a_item);

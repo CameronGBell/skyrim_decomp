@@ -2,8 +2,9 @@
 // Code origin: written from the pinned image listing; the client, the callback's holder and the session lookup are included from FreeFunction_13126d0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function13203c0, Operation_13b04f0, DeleteOperation_131d470, Function1320cc0, Operation_13b1120, DeleteOperation_131d4b0, Function1322060, Operation_13ca480, DeleteOperation_131d630, Function1322900, Operation_13b2530, DeleteOperation_131d730, Function13241d0, Operation_13cadd0, DeleteOperation_131d8f0: GUESS(low) STANDIN
-// Response13203c0, Callback13203c0, OperationHead13203c0, Input13203c0, Fail_131f0b0, FailWithoutSession13203c0, CloneForSession13203c0, MakeOwned13203c0: GUESS(low) STANDIN
-// Slot1, Slot2, Clone, unk0000, unk008, unk128, session, result, memory, callback, kNotReady, kNoSession, Args, T: GUESS(low)
+// Response13203c0, Callback13203c0, SessionOperation13203c0, SessionLink13203c0, Slot00, unk18, unk148, unk14C, lock150, link, unk188, lock190, unk1B0, unk1B1, client, settings, Input13203c0, Fail_131f0b0, FailWithoutSession13203c0, CloneForSession13203c0, MakeOwned13203c0: GUESS(low) STANDIN
+// SessionOperation13203c0::Slot03, Slot05, AsyncSlot00, AsyncSlot01, a_unk: GUESS(low); the names are those of the bases in Object130a390.h
+// Slot1, Slot2, Clone, unk0000, session, result, memory, callback, kNotReady, kNoSession, Args, T: GUESS(low)
 // a_session, a_input, a_callback, a_client, a_settings, a_release, a_args, a_error: GUESS(low)
 #pragma once
 
@@ -14,6 +15,8 @@
 #include <utility>
 
 #include "FreeFunction_13126d0.h"
+#include "FreeFunction_1308e90.h"
+#include "Holder1305a60.h"
 
 // A callback that has been cloned for one request, with the session it belongs to.
 struct Response13203c0
@@ -36,65 +39,87 @@ public:
 // What the caller passes to the operation. Only its address is used.
 struct Input13203c0;
 
-// The first part of these operations. Only its size is known.
-class OperationHead13203c0 : public OperationBase
+// The two shared pointers an operation keeps for its session. Function1305a60 of the merged Holder1305a60 returns the second.
+class SessionLink13203c0
 {
 public:
-    std::uint8_t unk008[0x118];  // 008
-};
-static_assert(sizeof(OperationHead13203c0) == 0x120, "OperationHead13203c0 size");
+    virtual void Slot00();  // 00, 0x1304560
 
-// One kind of operation for a session. The members behind the second base are unknown.
-class Operation_13b04f0 : public OperationHead13203c0, public AsyncOperation
+    std::shared_ptr<Session> session;  // 08
+    std::shared_ptr<void>    unk18;    // 18
+};
+static_assert(offsetof(SessionLink13203c0, unk18) == offsetof(Holder1305a60, shared), "SessionLink13203c0::unk18 offset");
+static_assert(sizeof(SessionLink13203c0) == 0x28, "SessionLink13203c0 size");
+
+// An operation for a session: a job made of others that also has a number for its proxy. Its constructor is at 0x1431f40.
+class SessionOperation13203c0 : public BufferedComposite130a390, public Node130a390
+{
+public:
+    ~SessionOperation13203c0() override;
+    void Slot03() override;                      // 03, 0x1433140
+    void Slot05(std::uint64_t a_unk) override;   // 05, 0x14333f0
+    void AsyncSlot00() override;                 // 0x14327e0, for the base at 0x120
+    float AsyncSlot01() override;                // 0x13af420, for the base at 0x120
+
+    std::int32_t                      unk148;       // 148, starts at 0
+    float                             unk14C;       // 14C, one divided by the number of steps
+    SRWLock1308e90                    lock150;      // 150
+    SessionLink13203c0                link;         // 158
+    ClientPart8*                      client;       // 180
+    void*                             unk188;       // 188
+    SRWLock1308e90                    lock190;      // 190
+    UniquePtr13126d0<Response13203c0> callback;     // 198
+    ClientSettings*                   settings;     // 1A8
+    bool                              unk1B0;       // 1B0, starts as false
+    bool                              unk1B1;       // 1B1, adds one step when set
+};
+static_assert(offsetof(SessionOperation13203c0, unk148) == 0x148, "SessionOperation13203c0::unk148 offset");
+static_assert(offsetof(SessionOperation13203c0, link) == 0x158, "SessionOperation13203c0::link offset");
+static_assert(offsetof(SessionOperation13203c0, client) == 0x180, "SessionOperation13203c0::client offset");
+static_assert(offsetof(SessionOperation13203c0, callback) == 0x198, "SessionOperation13203c0::callback offset");
+static_assert(sizeof(SessionOperation13203c0) == 0x1B8, "SessionOperation13203c0 size");
+
+// One kind of operation for a session. It has no members of its own.
+class Operation_13b04f0 : public SessionOperation13203c0
 {
 public:
     Operation_13b04f0(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b04f0, declared only
-
-    std::uint8_t unk128[0x90];  // 128
 };
 static_assert(sizeof(Operation_13b04f0) == 0x1B8, "Operation_13b04f0 size");
 void DeleteOperation_131d470(void* a_operation);  // callee at 0x131d470
 
-// One kind of operation for a session. The members behind the second base are unknown.
-class Operation_13b1120 : public OperationHead13203c0, public AsyncOperation
+// One kind of operation for a session. It has no members of its own.
+class Operation_13b1120 : public SessionOperation13203c0
 {
 public:
     Operation_13b1120(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b1120, declared only
-
-    std::uint8_t unk128[0x90];  // 128
 };
 static_assert(sizeof(Operation_13b1120) == 0x1B8, "Operation_13b1120 size");
 void DeleteOperation_131d4b0(void* a_operation);  // callee at 0x131d4b0
 
-// One kind of operation for a session. The members behind the second base are unknown.
-class Operation_13ca480 : public OperationHead13203c0, public AsyncOperation
+// One kind of operation for a session. It has no members of its own.
+class Operation_13ca480 : public SessionOperation13203c0
 {
 public:
     Operation_13ca480(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13ca480, declared only
-
-    std::uint8_t unk128[0x90];  // 128
 };
 static_assert(sizeof(Operation_13ca480) == 0x1B8, "Operation_13ca480 size");
 void DeleteOperation_131d630(void* a_operation);  // callee at 0x131d630
 
-// One kind of operation for a session. The members behind the second base are unknown.
-class Operation_13b2530 : public OperationHead13203c0, public AsyncOperation
+// One kind of operation for a session. It has no members of its own.
+class Operation_13b2530 : public SessionOperation13203c0
 {
 public:
     Operation_13b2530(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13b2530, declared only
-
-    std::uint8_t unk128[0x90];  // 128
 };
 static_assert(sizeof(Operation_13b2530) == 0x1B8, "Operation_13b2530 size");
 void DeleteOperation_131d730(void* a_operation);  // callee at 0x131d730
 
-// One kind of operation for a session. The members behind the second base are unknown.
-class Operation_13cadd0 : public OperationHead13203c0, public AsyncOperation
+// One kind of operation for a session. It has no members of its own.
+class Operation_13cadd0 : public SessionOperation13203c0
 {
 public:
     Operation_13cadd0(std::shared_ptr<Session> a_session, const Input13203c0* a_input, ClientPart8* a_client, const SettingsRef& a_settings, UniquePtr13126d0<Response13203c0>&& a_callback);  // 0x13cadd0, declared only
-
-    std::uint8_t unk128[0x90];  // 128
 };
 static_assert(sizeof(Operation_13cadd0) == 0x1B8, "Operation_13cadd0 size");
 void DeleteOperation_131d8f0(void* a_operation);  // callee at 0x131d8f0
