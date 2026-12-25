@@ -5,12 +5,12 @@
 // 0x2a3290 ExteriorCellScatterTable::RemoveAtImpl
 // CI hash: 0x2a3290 ?RemoveAtImpl@ExteriorCellScatterTable@@QEAA?AUIterator@1@AEBU21@@Z
 // Adapted bodies: none.
-// a_it, entry, next, removed, previous, released, found, result: GUESS(low)
+// a_it, entry, next, removed, previous, found, result: GUESS(low)
 #include "ExteriorCellScatterTable_2a3290.h"
 
 // Removes the entry the iterator stands on, if it stands on a used one, and returns an iterator on the next used
-// entry. An entry that ends its chain is unlinked from the entry before it; any other takes over the key, value and
-// link of its successor, whose slot is freed instead. A null iterator is returned unchanged.
+// entry. An entry that ends its chain is unlinked from the entry before it, if there is one, and its slot is freed; any
+// other takes over the key, value and link of its successor, whose slot is freed instead. A null iterator is returned unchanged.
 ExteriorCellScatterTable::Iterator ExteriorCellScatterTable::RemoveAtImpl(const Iterator& a_it)
 {
     ExteriorCellEntry* entry = a_it.cur;
@@ -37,12 +37,9 @@ ExteriorCellScatterTable::Iterator ExteriorCellScatterTable::RemoveAtImpl(const 
                     ++entry;
                 }
             }
-            {
-                // the freed slot gives up its reference without writing the slot's value again
-                NiPointer<CellLoaderTask> released;
-                released._ptr = removed->Value._ptr;
-                removed->pNext = nullptr;
-            }
+            // the freed slot is marked empty and its entry destroyed
+            removed->pNext = nullptr;
+            removed->~ExteriorCellEntry();
             ++uiFree;
         }
         bool found = false;

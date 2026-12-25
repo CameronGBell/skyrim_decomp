@@ -5,7 +5,7 @@
 // 0x5061d0 Member110::ForEach5061d0
 // CI hash: 0x5061d0 ?ForEach5061d0@Member110@@QEAAXAEAUVisitor@@@Z
 // Adapted bodies: MeshAt, inlined here, adapts BGSDistantObjectBlock::GetMesh of reconstruction/skyrim_shared/world/BGSDistantObjectBlock_505690.cpp.
-// current, expected, index, entry, state, record, handle, child, shape: GUESS(low)
+// current, expected, index, entry, handle, child, shape: GUESS(low)
 #include "Member110_5061d0.h"
 
 // Holds the table as a reader, skips empty and removed slots and entries that are neither loaded nor failed, and
@@ -22,21 +22,16 @@ void Member110::ForEach5061d0(Visitor& a_visitor)
     } while (current != expected);
 
     for (std::uint32_t index = 0; index < tableSize; ++index) {
+        if (!HasFinishedEntry(this, index)) {
+            continue;
+        }
         BlockEntry506030* entry = table[index];
-        if (!entry || entry == reinterpret_cast<BlockEntry506030*>(&g_tombstone20b3328)) {
-            continue;
-        }
-        const std::uint32_t state = entry->state & kStateMask506030;
-        if (state != kLoaded && state != kFailed) {
-            continue;
-        }
-        BlockEntry506030* record = table[index];
         // the holder count is shared between threads
-        _InterlockedIncrement(&record->state);
+        _InterlockedIncrement(&entry->state);
         QueuedTaskHandle51b280 handle;
-        handle.entry = record;
-        for (std::uint32_t child = 0; child < RootNode(record->block)->childCount; ++child) {
-            BSSubIndexTriShape* shape = static_cast<BSSubIndexTriShape*>(MeshAt(record->block, child)->AsGeometry());
+        handle.entry = entry;
+        for (std::uint32_t child = 0; child < RootNode(entry->block)->childCount; ++child) {
+            BSSubIndexTriShape* shape = static_cast<BSSubIndexTriShape*>(MeshAt(entry->block, child)->AsGeometry());
             if (shape) {
                 shape->nonSegmented = true;
             }

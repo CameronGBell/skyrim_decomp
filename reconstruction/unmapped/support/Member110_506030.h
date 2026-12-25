@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Member110, Visitor: GUESS(low); declared in the included reconstruction/unmapped/support/Object31eeb80.h
 // BGSDistantObjectBlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// BlockEntry506030, unk10, block, g_tombstone20b3328, RootNode, MeshAt, a_block, a_index, subNode: GUESS(low) STANDIN
+// BlockEntry506030, unk10, block, g_tombstone20b3328, RootNode, MeshAt, HasFinishedEntry, a_table, a_block, a_index, entry, state, subNode: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -44,4 +44,15 @@ inline DistantObjectChild* MeshAt(const BGSDistantObjectBlock* a_block, const st
         return static_cast<DistantObjectChild*>(subNode->children[0]->AsGeometry());
     }
     return nullptr;
+}
+
+// Tells whether a slot holds an entry that is loaded or failed; an empty slot and one whose entry was removed do not.
+inline bool HasFinishedEntry(const Member110* a_table, std::uint32_t a_index)
+{
+    const BlockEntry506030* entry = a_table->table[a_index];
+    if (!entry || entry == reinterpret_cast<const BlockEntry506030*>(&g_tombstone20b3328)) {
+        return false;
+    }
+    const std::uint32_t state = entry->state & Member110::kStateMask506030;
+    return state == Member110::kLoaded || state == Member110::kFailed;
 }

@@ -5,12 +5,12 @@
 // 0x19e660 ModelLoaderScatterTable::RemoveAtImpl
 // CI hash: 0x19e660 ?RemoveAtImpl@ModelLoaderScatterTable@@QEAA?AUIterator@1@AEBU21@@Z
 // Adapted bodies: RemoveAtImpl repeats ExteriorCellScatterTable::RemoveAtImpl of reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp over another entry type.
-// entry, next, removed, previous, released, found, result: GUESS(low)
+// entry, next, removed, previous, found, result: GUESS(low)
 #include "ModelLoaderScatterTable_19e660.h"
 
 // Removes the entry the iterator stands on, if it stands on a used one, and returns an iterator on the next used
-// entry. An entry that ends its chain is unlinked from the entry before it; any other takes over the key, value and
-// link of its successor, whose slot is freed instead. A null iterator is returned unchanged.
+// entry. An entry that ends its chain is unlinked from the entry before it, if there is one, and its slot is freed; any
+// other takes over the key, value and link of its successor, whose slot is freed instead. A null iterator is returned unchanged.
 ModelLoaderScatterTable::Iterator ModelLoaderScatterTable::RemoveAtImpl(const Iterator& a_it)
 {
     ModelLoaderEntry* entry = a_it.cur;
@@ -37,12 +37,9 @@ ModelLoaderScatterTable::Iterator ModelLoaderScatterTable::RemoveAtImpl(const It
                     ++entry;
                 }
             }
-            {
-                // the freed slot gives up its reference without writing the slot's value again
-                NiPointer<IOTask> released;
-                released._ptr = removed->Value._ptr;
-                removed->pNext = nullptr;
-            }
+            // the freed slot is marked empty and its entry destroyed
+            removed->pNext = nullptr;
+            removed->~ModelLoaderEntry();
             ++uiFree;
         }
         bool found = false;

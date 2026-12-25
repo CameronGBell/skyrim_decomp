@@ -2,30 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x19de10 (reconstruction/bssystem/EntryDBBase_19de10.cpp) with a plain data pointer.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EntryDBBase: EXE_RTTI STANDIN; declared in EntryDB_246390.h
-// ReleasedDataEntry, ReleasedChunk, DestroyReleased, Function514ca0, Function510650, file, unk04, ctrl, unk10, stream, data, unk00, T, a_queues, a_entry, a_queue, a_data, g_tombstone20b3360: GUESS(low) STANDIN
+// BGSTerrainChunk: EXE_RTTI STANDIN
+// DestroyReleased, Function514ca0, Function510650, unk00, T, a_queues, a_entry, a_queue, a_data, g_tombstone20b3360: GUESS(low) STANDIN
 #pragma once
 
 #include "EntryDB_246390.h"
 #include "EntryDBBase_19de10.h"
 
-// The members of an entry whose data is a plain pointer to an object the release deletes.
-template <class T>
-struct ReleasedDataEntry
-{
-    std::uint32_t     file;         // 00, the hash the table is probed with
-    std::uint8_t      unk04[0x8];   // 04
-    long              ctrl;         // 0C, state and use count
-    std::uint8_t      unk10[0x10];  // 10
-    ReleasedStreamRef stream;       // 20
-    T*                data;         // 28
-};
-
 // The terrain chunk as its release sees it. BGSTerrainChunk_5105f0.h declares a class BGSBtrDB, which
 // EntryDB_246390.h declares as a namespace, so it cannot be included here.
-class ReleasedChunk
+class BGSTerrainChunk
 {
 public:
-    ~ReleasedChunk();  // callee at 0x5110c0
+    ~BGSTerrainChunk();  // callee at 0x5110c0
 
     std::uint8_t unk00[0x28];  // 00
 };
