@@ -42,8 +42,8 @@ public:
     }
 
     // Puts a child behind a_after, or in front of all when a_after is null, and links it with its neighbours.
-    // NOTE: if a_after is not in the list, or there is no list yet, the child goes one place past the used ones. The place
-    // before it stays empty, so the child has no previous one. The original does it too.
+    // NOTE: if a_after is given but not found, also because there is no list yet, the child goes one place past the used
+    // ones. The place before it stays empty, so the child has no previous one. The original does it too.
     void InsertChild(BGSCameraPath* a_after, BGSCameraPath* a_child);  // compared: 0x317340
 
     std::uint8_t unk20[0x20];   // 20
