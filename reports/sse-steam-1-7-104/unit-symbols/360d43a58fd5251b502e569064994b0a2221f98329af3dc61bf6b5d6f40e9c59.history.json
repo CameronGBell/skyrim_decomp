@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/360d43a58fd5251b502e569064994b0a2221f98329af3dc61bf6b5d6f40e9c59.json",
+  "versions": [
+    {
+      "sha256": "360d43a58fd5251b502e569064994b0a2221f98329af3dc61bf6b5d6f40e9c59",
+      "base": null,
+      "added": [
+        "?Function99f790@@YAXPEAUContext_99f790@@E@Z",
+        "?g_strings_99f790@@3PEAUStrings_99f790@@EA",
+        "?g_uiMgr_99f790@@3PEAUUiMgr_99f790@@EA",
+        "?IsOpen@UiMgr_99f790@@QEAA_NPEB_K@Z",
+        "?g_player_99f790@@3PEAUPlayer_99f790@@EA",
+        "?Update@Player_99f790@@QEAAXXZ",
+        "?g_srcPos_99f790@@3UVec3_99f790@@A",
+        "?g_dstPos_99f790@@3UVec3_99f790@@A",
+        "?SetCoords@MapMenu_99f790@@QEAAXMM@Z",
+        "?Finish@MapMenu_99f790@@QEAAX_NI@Z"
+      ]
+    }
+  ]
+}

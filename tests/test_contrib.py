@@ -768,6 +768,38 @@ class CompareTests(Base):
         text = json.dumps({k: v for k, v in data.items() if k != 'private_dir'})
         self.assertNotIn(sp.CODE.hex()[:16], text)
 
+    def test_a_helper_named_for_another_function_is_advised_without_changing_the_verdict(self):
+        # The same object each time but for the helper's name, hinted to the callee the target really calls.
+        other = f'Helper_{sp.LAYOUT[sp.OTHER_CALLEE]:x}'
+        right = f'Helper_{sp.LAYOUT[sp.CALLEE]:x}'
+        known = {'functions': [{'rva': rva, 'status': 'matched'} for rva in (sp.LAYOUT[sp.CALLEE],
+                                                                             sp.LAYOUT[sp.OTHER_CALLEE])]}
+        tdir = self.private / 'tasks/contrib-synthetic'
+        stub_object = self.tmp / 'renamed.obj'
+        self.ctx_.env['SR_STUB_OBJECT'] = str(stub_object)
+
+        for name, want in ((right, []), ('Helper_abcdef', []), (other, [other])):
+            relocs = tuple((off, name if sym == sp.CALLEE else sym, kind) for off, sym, kind in sp.RELOCS)
+            with unittest.mock.patch.object(sp, 'CALLEE', name):  # the object's symbol table takes the name too
+                stub_object.write_bytes(sp.coff_object(relocs=relocs))
+            (tdir / 'bind-hints.json').write_text(json.dumps({name: hex(sp.LAYOUT[sp.CALLEE])}))
+            with unittest.mock.patch.object(contrib, 'inventory', return_value=known):
+                code, data, nxt = contrib.run_compare(self.ctx_, 'contrib-synthetic', retry=False)
+                self.assertEqual((code, data['functions'][0]['result']), (contrib.OK, 'pass'), data)
+                self.assertIn('submit', nxt)
+                self.assertEqual([line.split()[5] for line in data['name_advisories']], want)
+                self.assertEqual([line for line in self.ctx_.log if line.startswith('name advisory')][-1:],
+                                 data['name_advisories'])
+                # preflight's source: the same task, its kept candidate and map, and no image.
+                task = json.loads((tdir / 'task.json').read_text())
+                candidate = sorted((tdir / 'runs').glob('*/candidate.obj'))[-1]
+                ctx = self.ctx(repo=self.repo, env={})
+                self.assertEqual(contrib.helper_name_advisories(ctx, self.repo, tdir, task, candidate),
+                                 data['name_advisories'])
+        (line,) = data['name_advisories']
+        self.assertIn(f'ends in {sp.LAYOUT[sp.OTHER_CALLEE]:#x}', line)
+        self.assertIn(f'bound to {sp.LAYOUT[sp.CALLEE]:#x}', line)
+
     def test_compare_records_phase_timings_in_a_private_log(self):
         code, data, _ = contrib.run_compare(self.ctx_, 'contrib-synthetic')
         self.assertEqual(code, contrib.OK, data)
@@ -1136,6 +1168,43 @@ class TaskRoutingTests(Base):
         self.assertEqual(json.loads(selected.read_text())['compiled'], self.large)
         self.assertEqual(json.loads((task / 'task.json').read_text())['compiled'], self.small)
 
+    def test_start_compare_only_makes_the_task_without_the_drafting_hints(self):
+        fn = {'id': 'toy-fn', 'build_id': 'toy', 'rva': 0x33, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        args = contrib.parser().parse_args(['start', '0x33', '--unit', self.large, '--compare-only'])
+        from unit_skeleton import BODY_MARKER
+        with open(self.repo / self.large, 'a') as source:  # a skeleton, which a plain start would extend
+            source.write(f'// {BODY_MARKER}\n')
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        before = (self.repo / self.large).read_bytes()
+        unused = AssertionError('compare-only looked up a drafting hint')
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})) as pack, \
+                unittest.mock.patch.object(contrib, 'start_claim_conflicts', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'prefetch_overlap_inputs', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'pdb_fact_lines', side_effect=unused), \
+                unittest.mock.patch.object(contrib, 'pdb_names', side_effect=unused), \
+                unittest.mock.patch('x64_lookup.hints', side_effect=unused):
+            code, result, _ = contrib.start(self.ctx_, args)
+        self.assertEqual(code, contrib.OK)
+        self.assertIs(pack.call_args.kwargs['decompile'], False)
+        self.assertIsNone(result['branch'])
+        self.assertEqual((self.repo / self.large).read_bytes(), before)
+        task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
+        self.assertEqual((task['compiled'], [f['rva'] for f in task['functions']]), (self.large, ['0x33']))
+
+    def test_start_compare_only_refuses_a_unit_that_is_not_written(self):
+        fn = {'id': 'toy-new', 'build_id': 'toy', 'rva': 0x44, 'size': 1, 'name': 'Widget::Spin', 'status': 'mapped'}
+        args = contrib.parser().parse_args(['start', '0x44', '--no-branch', '--compare-only', '--area', 'skyrim/ai'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                self.assertRaises(contrib.Stop) as stopped:
+            contrib.start(self.ctx_, args)
+        self.assertIn('--compare-only needs a written unit', stopped.exception.message)
+
     def test_start_lists_units_for_an_unclaimed_function(self):
         args = contrib.parser().parse_args(['start', '0x33'])
         with self.assertRaises(contrib.Stop) as stopped:
@@ -1210,7 +1279,7 @@ class TaskRoutingTests(Base):
 
         def run(argv, **_kw):
             calls.append(argv[1:3])
-            return subprocess.CompletedProcess(argv, 0, stdout='octocat\n' if argv[1] == 'api' else '', stderr='')
+            return subprocess.CompletedProcess(argv, 0, stdout='{"login": "octocat"}' if argv[1] == 'api' else '', stderr='')
 
         with unittest.mock.patch.object(self.ctx_, 'run', side_effect=run), \
                 unittest.mock.patch.object(self.ctx_, 'which', return_value='/bin/gh'):
@@ -1378,6 +1447,13 @@ class SubmitTests(Base):
     def state(self):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
+
+    def test_a_hand_written_virtual_table_blocks(self):
+        with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:
+            code, out = self.submit()
+        self.assertNotEqual(code, 0)
+        self.assertIn('x.cpp: a table', out['blockers'])
+        self.assertEqual([task['compiled'] for _tdir, task in check.call_args.args[1]], [self.unit[1]])
 
     def test_dry_run_is_clean_and_writes_no_git_state(self):
         before = self.state()
@@ -2067,7 +2143,10 @@ class FollowUpTests(Base):
     def test_planner_skips_open_claims_and_warns_offline(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'ghidra'))
         import export_pack
-        gh = FakeGitHub({MAPPED: [item('someone', 0)], 0x2000: [item('someone', 4)]})
+        import claims
+        gh = FakeGitHub(claims.ClaimIndex([
+            dict(item(who, days, number), entries=[(rva, rva + 1)])
+            for number, (who, days, rva) in enumerate([('someone', 0, MAPPED), ('someone', 4, 0x2000), ('me', 0, 0x3000)])]))
         with unittest.mock.patch.object(contrib.Ctx, 'github', return_value=gh):
             self.assertEqual(export_pack.open_claim_rvas(), {MAPPED})
         err = io.StringIO()

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0fc30b9ad66646c8bc67c64f2e41d06c4d0ed7320ba3ef62de254778ce7777c3.json",
+  "versions": [
+    {
+      "sha256": "0fc30b9ad66646c8bc67c64f2e41d06c4d0ed7320ba3ef62de254778ce7777c3",
+      "base": null,
+      "added": [
+        "__real@414b774000000000",
+        "__real@40ed4c0000000000",
+        "__real@408f400000000000",
+        "__real@4194997000000000",
+        "?getDate@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?getMonth@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?setDate@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?setMonth@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?getUTCDate@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?getUTCMonth@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?setUTCDate@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?setUTCMonth@GASDateProto@@SAXAEBVGASFnCall@@@Z",
+        "?UTC@GASDateCtorFunction@@SAXAEBVGASFnCall@@@Z",
+        "?CheckThisPtr_d0c840@GASFnCall@@QEBA_NW4ScriptObjectType@@@Z",
+        "?g_className_1a2d528@@3QBDB",
+        "?ThisPtrError_d0dd80@GASFnCall@@QEBAXPEBD0H@Z",
+        "?DropRefs@GASValue@@QEAAXXZ",
+        "?kMonthEnds@@3QAY0M@$$CBHA",
+        "?Arg@GASFnCall@@QEBAAEAVGASValue@@I@Z",
+        "?ToNumber_d0e090@GASValue@@QEBANPEAVGASEnvironment@@@Z",
+        "?IsLeapYear@@YA_NH@Z",
+        "?UpdateGMT_dbdbe0@GASDate@@QEAAXXZ",
+        "?UpdateLocal_dbdd00@GASDate@@QEAAXXZ"
+      ]
+    }
+  ]
+}

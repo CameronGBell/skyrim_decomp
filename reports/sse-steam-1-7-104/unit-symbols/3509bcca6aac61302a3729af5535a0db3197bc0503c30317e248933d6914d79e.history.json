@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3509bcca6aac61302a3729af5535a0db3197bc0503c30317e248933d6914d79e.json",
+  "versions": [
+    {
+      "sha256": "3509bcca6aac61302a3729af5535a0db3197bc0503c30317e248933d6914d79e",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "?Function1e0ea0@@YAPEAVTESObjectARMO@@PEAUEntryList1e0ea0@@PEAXH@Z",
+        "??_R0?AVTESObjectARMO@@@8",
+        "??_R0?AVTESBoundObject@@@8",
+        "__RTDynamicCast",
+        "?FillsBipedSlot@BGSBipedObjectForm@@QEBA_NH@Z",
+        "?ScoreItem1e0ea0@@YAMPEAXPEAVTESObjectARMO@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione0a190@@YAXPEAUArr_e0a190@@PEAUReader_e0a190@@HII@Z": {
+      "rva": 14721424,
+      "size": 227
+    },
+    "?Reserve@Arr_e0a190@@QEAAXPEAX_K@Z": {
+      "rva": 14721984,
+      "size": null
+    },
+    "?ReadInt1_e0a190@@YAHPEAUReader_e0a190@@I@Z": {
+      "rva": 14129664,
+      "size": null
+    },
+    "?ReadInt2_e0a190@@YAHPEAUReader_e0a190@@I@Z": {
+      "rva": 14128128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione0a190@@YAXPEAUArr_e0a190@@PEAUReader_e0a190@@HII@Z",
+        "rva": "0xe0a190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@Arr_e0a190@@QEAAXPEAX_K@Z",
+        "rva": "0xe0a3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadInt1_e0a190@@YAHPEAUReader_e0a190@@I@Z",
+        "rva": "0xd79a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadInt2_e0a190@@YAHPEAUReader_e0a190@@I@Z",
+        "rva": "0xd79400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

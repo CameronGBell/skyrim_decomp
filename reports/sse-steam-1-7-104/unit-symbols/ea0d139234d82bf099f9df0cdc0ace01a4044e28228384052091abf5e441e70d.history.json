@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea0d139234d82bf099f9df0cdc0ace01a4044e28228384052091abf5e441e70d.json",
+  "versions": [
+    {
+      "sha256": "ea0d139234d82bf099f9df0cdc0ace01a4044e28228384052091abf5e441e70d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSWaterShaderProperty@@UEAA@XZ",
+        "??_7BSWaterShaderProperty@@6B@",
+        "?Clear@WaterRenderPassArray@@QEAAXXZ",
+        "?ClearRenderPass@WaterRenderPass@@QEAAXXZ",
+        "?DoClearRenderPasses@WaterShaderPropertyBase@@QEAAXXZ",
+        "?FreeBuffer@WaterShaderArrayStorage@@QEAAXXZ",
+        "??1WaterShaderArrayCount@@QEAA@XZ",
+        "??1WaterShaderArrayStorage@@QEAA@XZ",
+        "??1WaterShaderPropertyBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function647570@@YAXUByValA_647570@@UByValB_647570@@PEBDPEAUFixedStr647570@@@Z": {
+      "rva": 6583664,
+      "size": 230
+    },
+    "?g_emptyStr_647570@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?GetGlobalState647570@@YAPEAUGlobalState647570@@XZ": {
+      "rva": 22649296,
+      "size": null
+    },
+    "?g_formatStr_647570@@3QBDB": {
+      "rva": 26270312,
+      "size": null
+    },
+    "?FormatBuffer647570@@YAXPEAUFixedBuffer647570@@PEBDZZ": {
+      "rva": 1872784,
+      "size": null
+    },
+    "??4FixedStr647570@@QEAAAEAU0@PEBD@Z": {
+      "rva": 15405344,
+      "size": null
+    },
+    "??1ByValA_647570@@QEAA@XZ": {
+      "rva": 19246352,
+      "size": null
+    },
+    "??1ByValB_647570@@QEAA@XZ": {
+      "rva": 13531920,
+      "size": null
+    },
+    "??1FixedBuffer647570@@QEAA@XZ": {
+      "rva": 1860656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function647570@@YAXUByValA_647570@@UByValB_647570@@PEBDPEAUFixedStr647570@@@Z",
+        "rva": "0x647570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyStr_647570@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGlobalState647570@@YAPEAUGlobalState647570@@XZ",
+        "rva": "0x15999d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_formatStr_647570@@3QBDB",
+        "rva": "0x190da68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FormatBuffer647570@@YAXPEAUFixedBuffer647570@@PEBDZZ",
+        "rva": "0x1c9390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4FixedStr647570@@QEAAAEAU0@PEBD@Z",
+        "rva": "0xeb1120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ByValA_647570@@QEAA@XZ",
+        "rva": "0x125ad10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ByValB_647570@@QEAA@XZ",
+        "rva": "0xce7b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FixedBuffer647570@@QEAA@XZ",
+        "rva": "0x1c6430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

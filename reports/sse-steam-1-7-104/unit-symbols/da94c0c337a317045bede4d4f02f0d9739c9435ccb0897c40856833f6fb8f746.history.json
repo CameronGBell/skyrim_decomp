@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da94c0c337a317045bede4d4f02f0d9739c9435ccb0897c40856833f6fb8f746.json",
+  "versions": [
+    {
+      "sha256": "da94c0c337a317045bede4d4f02f0d9739c9435ccb0897c40856833f6fb8f746",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSSkyShaderProperty_1553390@@QEAA@XZ",
+        "??0BSShaderProperty@@QEAA@XZ",
+        "??_7BSSkyShaderProperty_1553390@@6B@",
+        "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ",
+        "??0?$NiPointer@VNiSourceTexture@@@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_colour20ceed0@@3UNiColorA@@B",
+        "??1BSShaderProperty@@UEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

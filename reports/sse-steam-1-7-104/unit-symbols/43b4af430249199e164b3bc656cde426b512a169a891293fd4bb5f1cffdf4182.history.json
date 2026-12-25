@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43b4af430249199e164b3bc656cde426b512a169a891293fd4bb5f1cffdf4182.json",
+  "versions": [
+    {
+      "sha256": "43b4af430249199e164b3bc656cde426b512a169a891293fd4bb5f1cffdf4182",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function946260@ItemList@@QEAAXAEAUSoulCollector946260@@@Z",
+        "??_7ScrapStorage946260@@6B@",
+        "??_7ArrayStorage946260@@6B@",
+        "?GetSoulValue@InventoryEntry228bc0@@QEBAHXZ",
+        "?AddUninitialized@ArrayCount946260@@QEAAIAEBVArrayStorage946260@@II@Z",
+        "??1ScrapStorage946260@@UEAA@XZ"
+      ]
+    }
+  ]
+}

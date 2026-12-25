@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e5c1073307316fd53a62cfc5f3e2f54fd5033596d3910239865f3293eff8f63.json",
+  "versions": [
+    {
+      "sha256": "0e5c1073307316fd53a62cfc5f3e2f54fd5033596d3910239865f3293eff8f63",
+      "base": null,
+      "added": [
+        "?Function2236d0@@YAPEAVBGSMaterialType@@PEBUhkpCollidable@@@Z",
+        "?g_havokToGame17f423c@@3MB",
+        "?g_TES@@3PEAVTES@@EA",
+        "?Function1a5760@TES@@QEAAPEAVTESLandTexture@@AEBUNiPoint3@@@Z",
+        "?Function1051de0@@YAPEAVBGSMaterialType@@PEBUhkpCollidable@@@Z"
+      ]
+    }
+  ]
+}

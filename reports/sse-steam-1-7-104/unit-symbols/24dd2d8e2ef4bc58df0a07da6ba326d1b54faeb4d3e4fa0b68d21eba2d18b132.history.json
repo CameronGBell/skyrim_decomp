@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24dd2d8e2ef4bc58df0a07da6ba326d1b54faeb4d3e4fa0b68d21eba2d18b132.json",
+  "versions": [
+    {
+      "sha256": "24dd2d8e2ef4bc58df0a07da6ba326d1b54faeb4d3e4fa0b68d21eba2d18b132",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12eb40@@YAPEAUObj_12eb40@@PEAU1@@Z",
+        "??1ElemTarget_12eb40@@QEAA@XZ",
+        "?FreeBuf@Arr_12eb40@@QEAAXXZ",
+        "??1ArrBase_12eb40@@QEAA@XZ",
+        "??1Mem228_12eb40@@QEAA@XZ",
+        "??_7Sub_12eb40@@6B@",
+        "??1SubCleanup_12eb40@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

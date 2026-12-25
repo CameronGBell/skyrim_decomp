@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/358a5f489cd106d569112b5fa1d9a13a075dd60ca8648fff5e7ddedac352b985.json",
+  "versions": [
+    {
+      "sha256": "358a5f489cd106d569112b5fa1d9a13a075dd60ca8648fff5e7ddedac352b985",
+      "base": null,
+      "added": [
+        "?Functioneac940@@YAPEAXPEAX_K1@Z",
+        "?g_allocator_eac940@@3PEAUAllocatorHolder_eac940@@EA"
+      ]
+    }
+  ]
+}

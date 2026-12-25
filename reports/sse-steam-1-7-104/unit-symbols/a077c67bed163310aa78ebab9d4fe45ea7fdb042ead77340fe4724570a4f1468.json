@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function64a400@@YA_NPEAXPEBUEntry64a400@@@Z": {
+      "rva": 6595584,
+      "size": 220
+    },
+    "??0Inner64a400@@QEAA@AEBU0@@Z": {
+      "rva": 5786368,
+      "size": null
+    },
+    "?gMgr64a400@@3PEAUMgr64a400@@EA": {
+      "rva": 52498096,
+      "size": null
+    },
+    "?Contains@Mgr64a400@@QEAA_NUKey64a400@@@Z": {
+      "rva": 6324656,
+      "size": null
+    },
+    "?gOwner64a400@@3PEAUOwner64a400@@EA": {
+      "rva": 35272440,
+      "size": null
+    },
+    "?Lookup@Owner64a400@@QEAA?AUVersion64a400@@UKey64a400@@@Z": {
+      "rva": 10915184,
+      "size": null
+    },
+    "??0Version64a400@@QEAA@AEBU0@@Z": {
+      "rva": 13531840,
+      "size": null
+    },
+    "?Compare@Version64a400@@QEBA_NAEBU1@@Z": {
+      "rva": 13533936,
+      "size": null
+    },
+    "??1Version64a400@@QEAA@XZ": {
+      "rva": 13531920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function64a400@@YA_NPEAXPEBUEntry64a400@@@Z",
+        "rva": "0x64a400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Inner64a400@@QEAA@AEBU0@@Z",
+        "rva": "0x584b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gMgr64a400@@3PEAUMgr64a400@@EA",
+        "rva": "0x3210eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Contains@Mgr64a400@@QEAA_NUKey64a400@@@Z",
+        "rva": "0x6081b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gOwner64a400@@3PEAUOwner64a400@@EA",
+        "rva": "0x21a36f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lookup@Owner64a400@@QEAA?AUVersion64a400@@UKey64a400@@@Z",
+        "rva": "0xa68d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Version64a400@@QEAA@AEBU0@@Z",
+        "rva": "0xce7ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compare@Version64a400@@QEBA_NAEBU1@@Z",
+        "rva": "0xce82f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Version64a400@@QEAA@XZ",
+        "rva": "0xce7b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

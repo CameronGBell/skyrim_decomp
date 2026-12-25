@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f339840a844985c3adda618738d0a24f80af4a62861b0827804f7b540437905.json",
+  "versions": [
+    {
+      "sha256": "4f339840a844985c3adda618738d0a24f80af4a62861b0827804f7b540437905",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatInventoryItem@@QEAA@PEAVTESForm@@M@Z",
+        "??_7NiRefObject@@6B@",
+        "niRefObjectTotalCount",
+        "??_7CombatInventoryItem@@6B@",
+        "?IsTemporaryFormID@TESForm@@QEBA_NXZ",
+        "?gBGSSaveLoadGame@@3PEAVSaveLoadView@@EA",
+        "?g_singleton219e588@@3PEAXEA",
+        "?Function63f540@@YAXPEAXPEAVTESForm@@@Z",
+        "??1CombatObject@@UEAA@XZ"
+      ]
+    }
+  ]
+}

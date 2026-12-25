@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bbe33c793506eebe46e73e7f981eebe668b1067e55f905c0732eff021fe406b8.json",
+  "versions": [
+    {
+      "sha256": "bbe33c793506eebe46e73e7f981eebe668b1067e55f905c0732eff021fe406b8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1399390@Self_1399390@@QEAA?AURet_1399390@@V?$shared_ptr@UParam_1399390@@@std@@_KG111@Z",
+        "?Dispatch@Self_1399390@@QEAA?AURet_1399390@@V?$shared_ptr@UParam_1399390@@@std@@_KGG111@Z",
+        "??1?$shared_ptr@UParam_1399390@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

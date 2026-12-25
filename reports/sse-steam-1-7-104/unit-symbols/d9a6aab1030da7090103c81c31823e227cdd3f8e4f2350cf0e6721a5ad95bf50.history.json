@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9a6aab1030da7090103c81c31823e227cdd3f8e4f2350cf0e6721a5ad95bf50.json",
+  "versions": [
+    {
+      "sha256": "d9a6aab1030da7090103c81c31823e227cdd3f8e4f2350cf0e6721a5ad95bf50",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TESRegionDataWeather_253b30@@QEAA@PEBVUnk24fe90@@@Z",
+        "??0Unk24fe90@@QEAA@AEBV0@@Z",
+        "??_7TESRegionDataWeather_253b30@@6B@",
+        "??0WeatherEntryList@@QEAA@XZ",
+        "?CopyFrom@WeatherEntryList@@QEAAXPEBU1@_N@Z",
+        "??1Unk24fe90@@UEAA@XZ",
+        "??1WeatherEntryList@@QEAA@XZ"
+      ]
+    }
+  ]
+}
