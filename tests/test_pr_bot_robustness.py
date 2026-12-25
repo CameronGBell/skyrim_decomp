@@ -1239,13 +1239,11 @@ class PoolTests(WorkDir):
         wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)
         self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': wait}})[0], [2])
 
-    def announced(self, saved, listed=(), prs=None, rounds=3, fail=False):
+    def announced(self, saved, prs=None, rounds=3, fail=False):
         """(issue create commands, stderr) of polls while PR 2 has the state `saved`."""
         prs = prs or self.prs(1, 2, 3)
         bot = self.pool_bot(lambda *a: prs, lambda pr, tree: None)
-        listing, run, made = bot.gh_json, bot.run, []
-        bot.gh_json = lambda *a: list(listed) if a[:2] == ('issue', 'list') else listing(*a)
-
+        run, made = bot.run, []
         def create(argv, **kw):
             if argv[:3] == ['gh', 'issue', 'create']:
                 made.append(argv)
@@ -1267,21 +1265,88 @@ class PoolTests(WorkDir):
         made, _ = self.announced(stuck)
         self.assertEqual(len(made), 1)
         title, body = made[0][made[0].index('--title') + 1], made[0][made[0].index('--body') + 1]
-        self.assertEqual(title, 'PR bot stuck on PR 2: no other PR starts')
+        self.assertEqual(title, pr_bot.FAULT_ISSUE_TITLE)
         self.assertIn('HostFailure: no space', body)
         self.assertNotIn('someone', body)
         self.assertIn('2 PR(s) (#1, #3)', body)
         self.assertEqual(self.announced(stuck)[0], [])  # the saved state remembers it over a restart
 
-    def test_no_issue_for_an_early_fault_a_known_one_or_when_nothing_waits(self):
+    def test_no_issue_for_an_early_fault_or_when_nothing_waits(self):
         stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
-        title = 'PR bot stuck on PR 2: no other PR starts'
         for name, saved, kw in (('early', dict(stuck, count=pr_bot.FAILURE_THRESHOLD - 1), {}),
-                                ('known', stuck, dict(listed=[dict(title=title, url='u')])),
                                 ('alone', stuck, dict(prs=self.prs(2)))):
             with self.subTest(name):
                 shutil.rmtree(self.work, ignore_errors=True)
                 self.assertEqual(self.announced(saved, **kw)[0], [])
+
+    def stuck_on(self, number, fault, state='OPEN', reopen=None, view=None, ledger=None):
+        """The `gh issue` verbs and bodies of one `announce_fault` for PR `number`, with an issue in `state`.
+
+        `view` is the kind `gh issue view` fails with; `ledger` blocks the head, whose ledger words the fault so."""
+        calls = []
+
+        def run(argv, **kw):
+            calls.append((argv[2], argv[argv.index('--body') + 1] if '--body' in argv else ''))
+            if argv[2] == 'reopen' and reopen:
+                raise pr_bot.GhFailure('refused', reopen)
+            return subprocess.CompletedProcess(argv, 0, f'https://example.test/issues/{number}\n'.encode(), b'')
+
+        def gh_json(*a):
+            if view:
+                raise pr_bot.GhFailure('view failed', view)
+            return dict(state=state)
+        bot = mock.Mock(dry_run=False, work=self.work, login='op', code_sha='c' * 40, run=run,
+                        gh_json=gh_json, publishable_error=str)
+        saved = pr_bot.State(self.work / 'state', number, f'{number:040x}')
+        saved.set('failure', dict(signature=ledger or fault, count=pr_bot.FAILURE_THRESHOLD))
+        if ledger:
+            saved.set('blocked', 'bot-error')
+        with contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.announce_fault(bot, dict(number=number, headRefOid=f'{number:040x}'), saved, fault, [1])
+        return calls
+
+    def test_a_fault_has_one_issue_however_many_prs_it_holds(self):
+        fault = 'HostFailure: pack export (Stop) | Ghidra failed (exit #): locked; see .local/packs/_runs/{}'
+        self.assertEqual([c[0] for c in self.stuck_on(2, fault.format('a'))], ['create'])
+        (verb, body), = self.stuck_on(3, fault.format('b/c'))
+        self.assertEqual(verb, 'edit')
+        self.assertIn('stuck on PR #3', body)
+        self.assertIn('Same fault before on: #2', body)
+        (self.work / 'state' / 'pr3-000000000000.json').unlink()  # a new head of a PR the issue names
+        self.assertEqual(self.stuck_on(3, fault.format('d')), [])
+        self.assertEqual([c[0] for c in self.stuck_on(4, 'HostFailure: another fault')], ['create'])
+
+    def test_a_closed_issue_of_the_same_fault_is_reopened(self):
+        self.stuck_on(2, 'Stop: no disk')
+        self.assertEqual([c[0] for c in self.stuck_on(3, 'Stop: no disk', 'CLOSED')], ['reopen', 'comment', 'edit'])
+
+    def test_an_issue_that_cannot_be_reopened_is_named_by_a_new_one(self):
+        self.stuck_on(2, 'Stop: no disk')
+        with self.assertRaises(pr_bot.GhFailure):
+            self.stuck_on(3, 'Stop: no disk', 'CLOSED', reopen='server')
+        calls = self.stuck_on(3, 'Stop: no disk', 'CLOSED', reopen='other')
+        self.assertEqual([c[0] for c in calls], ['reopen', 'create'])
+        self.assertIn('Filed before as https://example.test/issues/2', calls[1][1])
+
+    def test_a_view_that_fails_files_no_second_issue(self):
+        self.stuck_on(2, 'Stop: no disk')
+        for kind in ('other', 'network'):
+            with self.subTest(kind), self.assertRaises(pr_bot.GhFailure):
+                self.stuck_on(3, 'Stop: no disk', view=kind)
+        calls = self.stuck_on(3, 'Stop: no disk', view='client')  # the issue was deleted
+        self.assertEqual([c[0] for c in calls], ['create'])
+
+    def test_task_names_numbers_and_paths_do_not_make_another_fault(self):
+        fault = 'HostFailure: compare of {} failed (exit {}) in {}: locked; see the log'
+        self.stuck_on(2, fault.format('prbot-2-1a2b3c4d-3', 1, 'C:\\work\\a'))
+        calls = self.stuck_on(3, fault.format('prbot-3-deadbeef-3', 2, '/srv/other/run'))
+        self.assertEqual([c[0] for c in calls], ['edit'])
+
+    def test_a_blocked_head_is_the_same_fault_as_its_ledger_words(self):
+        ledger = 'HostFailure: compare failed (exit 2)'
+        self.stuck_on(2, ledger)
+        calls = self.stuck_on(3, 'HostFailure: the verifier log says more', ledger=ledger)
+        self.assertEqual([c[0] for c in calls], ['edit'])
 
     def test_errors_that_take_turns_are_counted_too(self):
         record = None
@@ -1761,8 +1826,9 @@ class PoolTests(WorkDir):
         err = io.StringIO()
         t0 = time.monotonic()
         with contextlib.redirect_stderr(err):
+            # The fake exit leaves threads alive. Finish setup before the temporary tree is removed.
             rc = pr_bot.poll(bot, 60, restart_on=marker, drain_timeout=120, workers=1, sleep=sleep,
-                             clock=lambda: now[0], force_exit=lambda: forced.append(1))
+                             clock=lambda: now[0], force_exit=lambda: forced.append(1), await_housekeeping=True)
         elapsed = time.monotonic() - t0
         self.assertEqual(rc, 0)
         self.assertEqual(forced, [1])

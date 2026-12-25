@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,12 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b5fde27d5ec485d5e50a9ef8310365e56cac1b6cb350839b6e4a28b412333f5a",
+        "object_sha256": "1fcebdd7ed86c60bd660e27becab54714bfe8e36ff82f17af9d963e7b87bc18d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkArray_b7afa0.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
@@ -43,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "19412b441e19008e0ed4a97e23f712a92bf4c984",
+    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b86c29e8dfd53be048db29a51d37de3c11e6176c",
+    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "179c2bf352c7eba9488c788c3b28f0f4bff54cb03ff7355b6d4117f59afbb1a6",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51809645901,
+    "run_id": 51853128558,
     "rva": "0xc005d0",
     "schema": 2,
-    "source_sha256": "7d592008108fbe72096eb43ae263fc5e114ca15e2d95bc74ceb9ffd149dbaa39",
+    "source_sha256": "6b472a97f7c7f83450e60e76c0dc31617db6b459cda2df2c9946b075787855a4",
     "status": "pass",
     "symbols": [
       "?PadToAlignment@ByteWriterc005d0@@QEAAXH@Z"
@@ -99,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "6f2ae9f693ffb8a1e6d08c38dad584c5ffceb022f469a5cd222db28137470717",
           "code_sections": 1,
-          "object_sha256": "b5fde27d5ec485d5e50a9ef8310365e56cac1b6cb350839b6e4a28b412333f5a"
+          "object_sha256": "1fcebdd7ed86c60bd660e27becab54714bfe8e36ff82f17af9d963e7b87bc18d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/ByteWriterc005d0.cpp",
-          "source_revision": "7d592008108fbe72096eb43ae263fc5e114ca15e2d95bc74ceb9ffd149dbaa39"
+          "source_revision": "6b472a97f7c7f83450e60e76c0dc31617db6b459cda2df2c9946b075787855a4"
         },
         "symbol_map_sha256": "58937cf5ab9121f795c2ca91653ac935d65febfb284e7d942b260eef74eee45f",
         "target": {
@@ -183,11 +184,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/ByteWriterc005d0.cpp",
-    "digest": "7d592008108fbe72096eb43ae263fc5e114ca15e2d95bc74ceb9ffd149dbaa39",
+    "digest": "6b472a97f7c7f83450e60e76c0dc31617db6b459cda2df2c9946b075787855a4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkArray_b7afa0.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject_aa26b0.h",

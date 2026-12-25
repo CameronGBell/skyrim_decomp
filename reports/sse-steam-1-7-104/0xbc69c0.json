@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8b93853378112eb3e4de591d56496ff00f6fe0b047a2edaed4d260c1139ba79e",
+        "object_sha256": "3cd8511a3a32f37e643b06028c7c1c5a4990c73b023fa7420ac32962532d759d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTSmartPointer.h",
@@ -45,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f816c2b298a81ee718c51b22ae74c57a712e8c50",
+    "base_sha": "0b853713a23a7baac4ff5192b44b0234987e7dbc",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "3e21bcd3983162c662cf0f2d20d5c7700bc0110b",
+    "head_sha": "31dbb09f6106d917d70c9fb5667298cec35c4608",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +69,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51806014001,
+    "run_id": 51856230974,
     "rva": "0xbc69c0",
     "schema": 2,
-    "source_sha256": "248bedc35631d456160c14f026ea140c84d4ad3609ca2c764fe7a8d601f70500",
+    "source_sha256": "2fef292b0f91347254faf1d531196b11512b6e64d23e01ea274f225ca1c19899",
     "status": "pass",
     "symbols": [
       "??1StreamAdaptor@BShkbHkxDB@@UEAA@XZ"
@@ -101,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "32bd0b07f451becda2b76c9e71355ef1f58b533830d52abe83583b63d6d6b6e2",
           "code_sections": 1,
-          "object_sha256": "8b93853378112eb3e4de591d56496ff00f6fe0b047a2edaed4d260c1139ba79e"
+          "object_sha256": "3cd8511a3a32f37e643b06028c7c1c5a4990c73b023fa7420ac32962532d759d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +178,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/StreamAdaptor_bc69c0.cpp",
-          "source_revision": "248bedc35631d456160c14f026ea140c84d4ad3609ca2c764fe7a8d601f70500"
+          "source_revision": "2fef292b0f91347254faf1d531196b11512b6e64d23e01ea274f225ca1c19899"
         },
         "symbol_map_sha256": "eabc457533c9ff3e0697d3d5a94c537be31f6741d045d5e1633c7b516f5f02ce",
         "target": {
@@ -191,7 +191,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/StreamAdaptor_bc69c0.cpp",
-    "digest": "248bedc35631d456160c14f026ea140c84d4ad3609ca2c764fe7a8d601f70500",
+    "digest": "2fef292b0f91347254faf1d531196b11512b6e64d23e01ea274f225ca1c19899",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTSmartPointer.h",

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dc26e7428110d692cff90c27c42c54ae177c216ff3f73f1bb7fdb8c6c6c22588",
+        "object_sha256": "5a5f50e85d28a1c670a8f8baf6d8889290903a9cb49db57d1d171598e117cfb9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4b7a2d885cb85e668c328d9a2bee926e5d1c2ab",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "ba18474b9a724f9bceac00628be09789a65a4a03",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51459665895,
+    "run_id": 51858399867,
     "rva": "0x7bbbf0",
     "schema": 2,
-    "source_sha256": "b8aa6b5900263399704bead7ed1c24f9057f81e780c8a23ea7a7848790d245b9",
+    "source_sha256": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b",
     "status": "pass",
     "symbols": [
       "?SaveGame@GuardActorPackageData@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "61c86e5f391f94791914b2d5ffb43f62115bcfd8001a1a439124711d12b45009",
           "code_sections": 3,
-          "object_sha256": "dc26e7428110d692cff90c27c42c54ae177c216ff3f73f1bb7fdb8c6c6c22588"
+          "object_sha256": "5a5f50e85d28a1c670a8f8baf6d8889290903a9cb49db57d1d171598e117cfb9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
-          "source_revision": "b8aa6b5900263399704bead7ed1c24f9057f81e780c8a23ea7a7848790d245b9"
+          "source_revision": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b"
         },
         "symbol_map_sha256": "3f8297316506a5e0a4ad76b0c80b1fa3c5abd8927e78413add48f75d50b9ce8f",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
-    "digest": "b8aa6b5900263399704bead7ed1c24f9057f81e780c8a23ea7a7848790d245b9",
+    "digest": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",

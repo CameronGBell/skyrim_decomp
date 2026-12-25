@@ -126,10 +126,17 @@ class Claims:
         return self.github('api', '-X', method, f'{self.issue_path(number)}/assignees',
                            *(arg for who in logins for arg in ('-f', f'assignees[]={who}')))
 
-    def take(self, number, *, steal=False):
+    def take(self, number, *, steal=False, check_pull=None):
         """Return the assignment and whether a previous claim lapsed. A refusal changes no live claim."""
         with self.lock:
-            issue, claims = self.inspect(number)
+            if check_pull is None:
+                issue, claims = self.inspect(number)
+            else:
+                # A queued head needs a fresh look. The pull itself carries the same assignees and
+                # state as the issue, so this replaces the initial read under the claim lock.
+                issue = self.github('api', f'repos/{self.repo}/pulls/{number}')
+                check_pull(issue)
+                claims = self.claims(issue)
             if issue['state'] != 'open':
                 raise ClaimError(f'PR #{number} is closed')
             active = [claim for claim in claims if claim.expires > self.clock()]
