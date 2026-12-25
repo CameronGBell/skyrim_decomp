@@ -16,7 +16,8 @@ class BSStringT : public Pol<T, N>
 public:
     BSStringT(const BSStringT& aString);
     bool Set(const BSStringT& aString);
-    bool Set(const T* apString, unsigned long long aiMaxLen = 0);
+    // aiMaxLen is a 32-bit length. guess: 0, the default, sets no limit.
+    bool Set(const T* apString, unsigned int aiMaxLen = 0);
     const T* QString() const;
     void Init();
 
