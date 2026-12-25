@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Set, BSStringT, DynamicMemoryManagementPol, Init, pString, sLen, sMaxLen: from BSStringT_10d660.h, labelled there
 // MemoryManager, Instance, Allocate, Deallocate: from MemoryManager.h, labelled there
-// apString, aiMaxLen: GUESS(low); the names follow the declaration in BSStringT_10d660.h
+// apString, aiMaxLen: from BSStringT_10d660.h, labelled there
 // ClampLength10d710, AllocateBlock10d710, FreeBlock10d710, a_length, a_block, a_room, a_size, length, limit, size, room, count, old: GUESS(low)
 #pragma once
 
@@ -34,9 +34,11 @@ inline void FreeBlock10d710(void* a_block) noexcept
 }
 
 // Copies at most aiMaxLen characters of a text, or all of it when aiMaxLen is zero. A null text empties the string.
-// A text that does not fit into the noted size of the block is cut. Returns whether the number of characters to copy is not zero.
+// A block that is too small is replaced by a larger one. Its noted size is at most 0xFFFF, and a longer text is cut to fit. Returns whether the number of characters to copy is not zero.
 // BUG: original, when there is no memory for a larger block: the old block is not given back, sLen keeps its value,
 // and count wraps around, so that the result is true although pString is null.
+// BUG: original, when aiMaxLen is 0xFFFFFFFF: size wraps around to zero and count to 0xFFFFFFFF, which is then the place of the
+// final zero of a text that is not null.
 template <class T, int N, template <class, int> class Pol>
 inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
 {
@@ -54,6 +56,7 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
         if (apString) {
             if (sMaxLen >= 1) {  // false only for a block whose noted size is zero
                 // Only a text that starts before the block and reaches into it is copied with memmove_s.
+                // BUG: original; a text that starts inside the block can overlap the copy too, and goes to memcpy_s.
                 if (pString > apString && pString <= apString + count) {
                     memmove_s(pString, sMaxLen, apString, count);
                 } else if (pString != apString) {
