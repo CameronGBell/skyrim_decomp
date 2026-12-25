@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling, for one resemblance the origin check found; community declarations; CrashLogger community PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community declarations; CrashLogger community PDB names; the pinned image listing).
 // Code origin: declarations written by hand from the community headers and the pinned image listing; the body is in the matching .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiNode.h for NiNode.
@@ -9,11 +9,8 @@
 // BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through the shared header
 // BSMasterParticleSystem::accumulatedTime: GUESS(low); the community's unk15C, which the update adds the frame time to
 // BSMasterParticleSystem::UpdateEmitters, BSMasterParticleSystem::HasLiveParticles: GUESS(low); the PDB names the second one only by its address
-// BSMasterParticleSystem::GetTotalParticleCount: GUESS(low); as in BSMasterParticleSystem_ff0b10.h
 // BSMasterParticleSystem::unk167, MemoryContextScope, MemoryContextScope::previous, memoryContext_tls_0x768, kParticleMemoryContext: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_nood_variant.cpp:52 (CC0-1.0; MemoryContextScope::~MemoryContextScope resemblance, not opened while drafting, nothing adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18 resembles MemoryContextScope::MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400828f0.cpp:1005 resembles MemoryContextScope::~MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -65,7 +62,6 @@ public:
 
     void UpdateEmitters();     // external
     bool HasLiveParticles();   // external
-    std::uint32_t GetTotalParticleCount();  // external: 0xff0b10
 
     BSTArray<NiPointer<NiAVObject>> emitterObjs;  // 128
     BSTArray<NiParticles*> particles;              // 140

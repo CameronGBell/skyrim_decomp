@@ -12,7 +12,7 @@
 #include "bscore/AutoMemContext.h"
 
 // Replaces the first body; the constraint holds one reference to it. Without a Havok constraint nothing happens.
-// Memory for the change comes from the context of constraints.
+// The thread is in the memory context of constraints while the references change.
 void bhkConstraint::SetEntityA(hkpEntity* a_entity)
 {
     hkpConstraintInstance* instance = constraint;

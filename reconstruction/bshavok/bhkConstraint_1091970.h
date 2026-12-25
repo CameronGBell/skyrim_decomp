@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintInstance, hkpEntity, owner, data, constraintModifiers, entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// kConstraintMemoryContext: GUESS(low)
+// kConstraintMemoryContext, a_entity, context, instance: GUESS(low)
 // PathingRequestFlee::Func5, PathingRequestFlee::Func6: CRASHLOGGER_PDB(59818@2026.10.24); its names of 0x1091970 and 0x1091a10, not used
 // here, because the functions are in slots 32 and 33 of the tables of bhkConstraint and its subclasses.
 // bhkConstraint comes from the included header, labelled there.
