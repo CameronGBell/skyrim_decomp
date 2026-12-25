@@ -15,9 +15,11 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSimpleList_183cb0.h"
 
+// The base of all extra data, which form a list. A partial view: only the first three slots.
 class BSExtraData
 {
 public:
+    // Has nothing to release here.
     virtual ~BSExtraData() {}                                    // 00
     virtual std::uint32_t GetType() const;                       // 01
     virtual bool IsNotEqual(const BSExtraData* a_source) const;  // 02

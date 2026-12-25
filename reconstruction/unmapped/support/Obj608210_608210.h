@@ -3,24 +3,30 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // BSTArray: EXE_RTTI
+// BSString: GUESS(low); declared in reconstruction/bscore/BSString.h
 // BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission)
-// Obj608210, Obj608210::Function608210, Obj608210::unk00, Obj608210::items28, Obj608210::items40, Obj608210::Function608340, Entry608210, Entry608210::first, Entry608210::second, Entry608210::part, Part608210, Part608210::unk00, a_out, i, entry: GUESS(low)
+// Obj608210, Obj608210::Function608210, Obj608210::unk00, Obj608210::items28, Obj608210::items40, Obj608210::Function608340, Entry608210, Entry608210::first, Entry608210::second, Entry608210::part, Part608210, Part608210::unk00, Part608210::unk04, Part608210::text08, Part608210::text18, a_rhs, a_out, i, entry: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSString.h"
 #include "../../bscore/BSTArray_3aa130.h"
 
-// The third member of an entry; only its size, copy constructor and destructor are known.
+// The third member of an entry: two numbers and two texts. Its copy constructor and destructor treat it so.
 struct Part608210
 {
     Part608210(const Part608210& a_rhs);  // callee at 0x584b00
     ~Part608210();                        // callee at 0x125ad10
 
-    std::uint8_t unk00[0x28];  // 00
+    std::uint32_t unk00;   // 00
+    std::uint32_t unk04;   // 04
+    BSString      text08;  // 08
+    BSString      text18;  // 18
 };
+static_assert(sizeof(Part608210) == 0x28, "Part608210 size");
 
 // Two strings and one more member, copied as a whole.
 struct Entry608210

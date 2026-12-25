@@ -27,7 +27,7 @@ inline void ExtraLitWaterRefs::Add(TESObjectREFR* a_ref)
     }
 }
 
-// Does nothing when the source is of another type. Otherwise empties the list, then walks the source's list up to
+// Changes no list when the source is of another type. Otherwise empties the list, then walks the source's list up to
 // its end or an empty node and adds each reference that is not null and not already held.
 void ExtraLitWaterRefs::Copy(const BSExtraData* a_source)
 {
