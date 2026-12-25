@@ -1,29 +1,81 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: constructor written from the pinned image listing; the event source comes from reconstruction/bssystem/FreeFunction_1ef160.h; the singleton store takes the form of reconstruction/bsscript/SkyrimVM_9d5760.h.
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Code origin: original reconstruction from the pinned image listing; singleton and event source shapes from community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathEventManager: EXE_RTTI
-// BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSTSingletonSDMBase, BSTSingletonSDM: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSDMTraits::Allocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSSpinLock, BSTEventSink: from the included header, labelled there
-// BSPathEventManager::BSPathEventManager, BSPathEventManager::~BSPathEventManager, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, BSPathEvent: GUESS(low)
-// PathEventTable, PathEventTable::~PathEventTable, unk00, unk08, capacity, freeCount, freeIndex, sentinel, unk20, entries, table, unk98, gPathEventTableSentinel, gPathEventManager: GUESS(low) STANDIN
-// Adapted bodies: the event source, array and lock constructors are those of reconstruction/bssystem/FreeFunction_1ef160.h, included unchanged; BSTSingletonSDM::BSTSingletonSDM follows reconstruction/bsscript/SkyrimVM_9d5760.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSTSingletonSDMBase, Allocator, BSTSingletonSDM, BSTEventSource, BSTEventSink, BSTEventSource::BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPathEventManager::BSPathEventManager, BSPathEventManager::~BSPathEventManager, BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, EventArray::~EventArray, BSTSingletonSDM::liveInstance, BSTEventSource::~BSTEventSource, BSPathEvent: GUESS(low)
+// EventArrayStorage, EventArrayCount, EventArray, data, capacity, size, unk04, PathEventTable, PathEventTable::PathEventTable, PathEventTable::~PathEventTable, EventLock, owner, count, unk00, unk08, freeCount, freeIndex, sentinel, unk20, entries, table, unk98, gPathEventTableSentinel: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bssystem/FreeFunction_1ef160.h"
-
 struct BSPathEvent;
-class BSPathEventManager;
-
-// The one live manager.
-extern BSPathEventManager* gPathEventManager;
 
 // The shared end-of-chain entry of empty path event tables.
 extern std::uint8_t gPathEventTableSentinel[];
+
+// The heap block of an event source's sink list.
+struct EventArrayStorage
+{
+    EventArrayStorage();   // callee at 0xce0cb0
+    ~EventArrayStorage();  // releases the block; declared only
+
+    void*         data;      // 00
+    std::uint64_t capacity;  // 08
+};
+
+// The element count of an event source's sink list.
+struct EventArrayCount
+{
+    EventArrayCount();  // callee at 0xce0970
+
+    std::uint32_t size;   // 00
+    std::uint32_t unk04;  // 04
+};
+
+// One sink list.
+struct EventArray : EventArrayStorage, EventArrayCount
+{
+    ~EventArray();  // callee at 0x1211d80
+};
+
+// The lock that guards the sink lists.
+struct EventLock
+{
+    // Starts unlocked.
+    EventLock() :
+        owner(0),
+        count(0)
+    {
+    }
+
+    std::uint32_t owner;  // 00
+    std::uint32_t count;  // 04
+};
+
+// A listener for events of one type.
+template <class Event>
+class BSTEventSink;
+
+// The list of listeners for one event type.
+template <class Event>
+class BSTEventSource
+{
+public:
+    // Starts with no listeners.
+    BSTEventSource() :
+        notifying(false)
+    {
+    }
+    ~BSTEventSource();  // declared only
+
+    EventArray sinks;               // 00
+    EventArray pendingRegisters;    // 18
+    EventArray pendingUnregisters;  // 30
+    EventLock  lock;                // 48
+    bool       notifying;           // 50
+};
 
 // The storage policy of the singleton.
 template <class T>
@@ -44,18 +96,30 @@ struct BSTSingletonSDMBase : Traits, Traits::Allocator
 {
 };
 
-// The base that records the one live instance of its type.
+// Keeps a static pointer to the one live instance.
 template <class T>
 class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, BSTSingletonSDMOpStaticBuffer<T>>>
 {
 public:
-    BSTSingletonSDM();
+    // Publishes the new instance.
+    BSTSingletonSDM() { liveInstance = static_cast<T*>(this); }
     ~BSTSingletonSDM();  // callee at 0x1211f80
+
+    static T* liveInstance;
 };
 
-// The hash table of the manager; the constructor of the manager sets it empty.
+// The hash table of the manager; only its empty state is visible here.
 struct PathEventTable
 {
+    // Leaves the table empty.
+    PathEventTable() :
+        capacity(0),
+        freeCount(0),
+        freeIndex(0),
+        sentinel(gPathEventTableSentinel),
+        entries(nullptr)
+    {
+    }
     ~PathEventTable();  // declared only
 
     std::uint64_t unk00;      // 00
@@ -81,10 +145,3 @@ public:
     std::uint32_t  unk98;  // 98
 };
 static_assert(offsetof(BSPathEventManager, table) == 0x68, "table offset");
-
-// Stores the new manager in the global pointer.
-template <>
-inline BSTSingletonSDM<BSPathEventManager>::BSTSingletonSDM()
-{
-    gPathEventManager = static_cast<BSPathEventManager*>(this);
-}
