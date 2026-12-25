@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing. Stamped as a twin of matched 0x12da3f0 (unmapped/support/Obj12da3f0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
-// Obj13109a0, Function13109a0, unk08, Owner13109a0, Item13109a0, owner, link, Holder13109a0, data, release, Registry13109a0, Get13109a0, Add, ptr, unk00, unk80, a_other, a_ptr, a_item, a_owner, AsyncOperation, a_operation: GUESS(low) STANDIN; original owner is unknown
+// Obj13109a0, Function13109a0, unk08, Owner13109a0, Item13109a0, owner, link, Holder13109a0, data, release, Registry13109a0, Get13109a0, Add, ptr, unk00, unk80, a_other, a_ptr, a_item, a_owner, a_operation: GUESS(low) STANDIN; original owner is unknown
+// bnet::impl::AsyncOperation: declared only; the class is defined and labelled in Object130a390.h
 #pragma once
 #include <cstdint>
 

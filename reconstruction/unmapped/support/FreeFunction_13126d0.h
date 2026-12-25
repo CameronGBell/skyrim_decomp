@@ -8,7 +8,7 @@
 // NoOption13126d0, Request_13a2730, Client13126d0, Context13126d0, New13126d0, CloneForSession13126d0: GUESS(low) STANDIN
 // Slot1, Slot2, Clone, Unk_03, Unk_04, Submit_13485b0, IsReady_12fce70, FindSession_13050d0, GetContext_12fc5f0, Fail_13109a0, DeleteRequest_130f980, g_noSession_3358030: GUESS(low)
 // a_data, a_release, a_other, a_session, a_option, a_callback, a_request, a_error, a_args, memory, result: GUESS(low)
-// OperationQueue, ClientPart0, ClientPart8, Push, Start, Submit, ClientSettings, SettingsRef, GetSettings, settings, a_settings, unk00, unk06B8, unk0018, unk0740, unkB650, unkB658, state, a_operation, proxy: GUESS(low) STANDIN
+// OptionalNumber13485b0, value, engaged, ClientPartB650, unk0750, OperationQueue, ClientPart0, ClientPart8, Push, Start, Submit, ClientSettings, SettingsRef, GetSettings, settings, a_settings, unk00, unk06B8, unk0018, unk0740, unkB650, unkB658, state, a_operation, proxy: GUESS(low) STANDIN
 // data, release, session, client, value, engaged, unk000, unk078, unk080, text, unk0000, unk1A53, unk1A55, started, stopped: GUESS(low)
 // Obj13109a0, FixedText, gGlobalAllocFn, ServiceRequest, ServiceRequestBase: GUESS(low) STANDIN; declared in the included headers
 #pragma once
@@ -174,6 +174,17 @@ public:
     ClientSettings* settings;  // 00
 };
 
+// guess: a number that may be absent. The callee at 0x13e5690 reads both members and copies them into the request.
+struct OptionalNumber13485b0
+{
+    std::uint64_t value;    // 00
+    bool          engaged;  // 08
+};
+static_assert(sizeof(OptionalNumber13485b0) == 0x10, "OptionalNumber13485b0 size");
+
+// Something the client points to and hands to each operation. Nothing of it is known.
+struct ClientPartB650;
+
 // The client that sends the requests. guess: its queue is a private base, and Submit is how others reach it.
 class Client13126d0 : public ClientPart0, public ClientPart8, private OperationQueue
 {
@@ -194,10 +205,11 @@ public:
     std::uint8_t   unk0018[0x698];  // 0018
     ClientSettings settings;        // 06B0
     std::uint8_t   unk06B8[0x88];   // 06B8
-    std::uint8_t   unk0740[0xAF10]; // 0740; only its address is used
-    void*          unkB650;         // B650
+    OptionalNumber13485b0 unk0740;  // 0740
+    std::uint8_t   unk0750[0xAF00]; // 0750
+    ClientPartB650* unkB650;        // B650
     std::uint8_t   unkB658[0x308];  // B658
-    std::uint32_t  state;           // B960; Submit_13485b0 sends nothing when it is above 2
+    std::uint32_t  state;           // B960
 };
 static_assert(offsetof(Client13126d0, settings) == 0x6B0, "settings offset");
 static_assert(offsetof(Client13126d0, unk0740) == 0x740, "unk0740 offset");

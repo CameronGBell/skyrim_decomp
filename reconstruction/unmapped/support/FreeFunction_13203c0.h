@@ -39,7 +39,7 @@ public:
 // What the caller passes to the operation. Only its address is used.
 struct Input13203c0;
 
-// The two shared pointers an operation keeps for its session. The merged Holder1305a60 is a view of the same class with the second one only.
+// The two shared pointers an operation keeps for its session. Holder1305a60 has the function at 0x1305a60, which reads the second.
 class SessionLink13203c0
 {
 public:
