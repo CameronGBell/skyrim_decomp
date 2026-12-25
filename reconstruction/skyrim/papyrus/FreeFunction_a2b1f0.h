@@ -52,5 +52,5 @@ extern const char kFormat199f678[];
 // Writes formatted text into a buffer of the given size.
 int Function118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 
-// Raises the named skill of the player, for the script natives that do so.
+// Raises the named skill of the player. A name that is no skill is reported as an error.
 void IncrementSkillFromPapyrus(const BSFixedString& a_skillName, std::uint32_t a_count, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId);  // compared: 0xa2b1f0
