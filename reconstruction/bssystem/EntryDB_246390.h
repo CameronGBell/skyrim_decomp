@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers; the sibling parts of the included NiPointer.h are not used; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; PopFront follows the matched 0x1175db0 (reconstruction/unmapped/support/FreeFunction_1175db0.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource, Entry, EntryDB, EntryDBBase, IEntryDB, EntryDBTraits, CArgs, DBTraits: EXE_RTTI; class names from the image's run-time type information; the singleton base of EntryDB is left out

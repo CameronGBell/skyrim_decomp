@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x2cb270 (reconstruction/skyrim_shared/world/TESObjectCELL_2cb270.cpp).
 // SPDX-License-Identifier: CC0-1.0
-// table, tableSize, unk0C, ctrl, kReaderMask, kStateMask506030, kLoaded, kFailed, BlockEntry506030: GUESS(low) STANDIN; read from 0x506030 and 0x5061d0
+// unk0C: GUESS(low) STANDIN; not used by a compared function
+// table, tableSize, ctrl, kReaderMask, kStateMask506030, kLoaded, kFailed, BlockEntry506030: GUESS(low) STANDIN; read from 0x506030 and 0x5061d0
 // Function5058a0, Function5058e0, Object31eeb80, Member110, ForEach506030, ForEach5061d0, g_object31eeb80, unk000, unk110, Action, action, Visitor, visitor, a_visitor: STANDIN GUESS(low); named by address
 #pragma once
 

@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:34843 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSSimpleList, m_item, m_pkNext, RemoveAll, AddHead: SIBLING(fo4-private@1b765c70, author-permission)
 // TESObjectREFR: GUESS(low) STANDIN; opaque element type, only its pointer is stored
-// IsEmpty, IsInList, a_item, a_delete, a_data, a_size, node, next: GUESS(low)
+// IsEmpty, IsInList, a_item, a_delete, a_data, a_size, node, next, self, state, size, align, alignReq: GUESS(low)
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: GUESS(low); the heap singleton, its init guard and its allocation call
 #pragma once
 
@@ -42,7 +42,7 @@ public:
     // Frees the nodes that follow this one.
     ~BSSimpleList();
 
-    // Frees the nodes that follow this one and clears the first item.
+    // Frees the nodes that follow this one, through the callback when there is one, and clears the first item.
     void RemoveAll(void (*a_delete)(BSSimpleList*, void*), void* a_data);
 
     // Puts a non-null item in front of the list.
