@@ -182,7 +182,7 @@ struct NavMeshTriangle11b6760
 };
 static_assert(sizeof(NavMeshTriangle11b6760) == 0x10, "NavMeshTriangle11b6760 size");
 
-// A triangle of a navmesh and a number that goes with it.
+// A triangle of a navmesh, followed by a value whose meaning is not known.
 struct NavMeshTrianglePart11b6760
 {
     NavMeshTriangle11b6760 mesh;  // 00

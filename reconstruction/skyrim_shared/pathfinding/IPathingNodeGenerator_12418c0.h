@@ -9,6 +9,7 @@
 // BSScrapArray::RemoveLast, BSScrapArray::DestructItems, BSScrapArray::QSize, BSScrapArray::QBuffer: SYMBOLS(tesv-2013-map)
 // BSScrapArray::Add: SIBLING(fo4-private@1b765c70, author-permission); declared here, defined in BSScrapArray_1242160.h
 // IPathingNodeGenerator::Slot02, IPathingNodeGenerator::Slot03: GUESS(low); neutral names, their parameters are not established
+// BSScrapArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScrapArray::ConstructItem, a_first, a_second, A1, A2, IPathingNodeGenerator::AddNode, a_nodes, nodes, unk44, a_location, a_tangent, a_point, index, count, item, i, T: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b10000_1_f4.cpp:360 resembles BSScrapArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)

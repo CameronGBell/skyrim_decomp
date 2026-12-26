@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // WaterPathPathingNodeGenerator: EXE_RTTI
 // WaterPathPathingNodeGenerator::WaterPathPathingNodeGenerator: CRASHLOGGER_PDB(59818@2026.10.24)
-// WaterPathPathingNodeGenerator::AddNode, WaterPathPathingNodeGenerator::PlaceLastNode, startPos, endPos, unk10, unk18, unk1C, Source1241d30, valueC0, valueC4, a_source, a_unk10, a_startPos, a_endPos, a_nodes: GUESS(low)
+// WaterPathPathingNodeGenerator::AddNode, WaterPathPathingNodeGenerator::PlaceLastNode, startPos, endPos, unk10, unk18, unk1C, Source1241d30, Source1241d30::unk00, valueC0, valueC4, a_source, a_unk10, a_startPos, a_endPos, a_nodes: GUESS(low)
 // WaterPathSegment, WaterPathSegment::PlaceOnWater, start, end, a_start, a_end, a_node, a_point, a_tangent, segment: GUESS(low)
 // IPathingNodeGenerator, BSPathingNode, BSScrapArray: declared and labelled in the included header
 #pragma once
@@ -27,7 +27,7 @@ struct WaterPathSegment
 };
 static_assert(sizeof(WaterPathSegment) == 0x10, "WaterPathSegment size");
 
-// What the constructor of the water generator takes its two settings from; the rest is unknown.
+// The first argument of the constructor at 0x1241d30, which reads the two values; the rest is unknown.
 struct Source1241d30
 {
     std::uint8_t  unk00[0xC0];  // 00

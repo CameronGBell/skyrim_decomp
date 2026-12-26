@@ -8,8 +8,8 @@
 // Adapted bodies: none
 #include "MovementPathManagerArbiter_11d4470_11d3f30.h"
 
-// Under the read lock, makes the caller's pointer hold the current request, or nothing, and gives back the reference it held
-// before. Returns whether there is a request.
+// Under the read lock, makes the caller's pointer hold the current request, or nothing. The reference it held
+// before is given back, unless it is the same request. Returns whether there is a request.
 bool MovementPathManagerArbiter_11d4470::GetRequest(BSTSmartPointer<CountedObject>& a_request)
 {
     BSReadLockGuard guard(lock);
