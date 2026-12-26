@@ -2,7 +2,6 @@
 // Code origin: ConvertFloatToHalfInline adapted from XMConvertFloatToHalf of microsoft/DirectXMath@d9639569 Inc/DirectXPackedVector.inl; Function1018d20 original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (DirectXMath, Copyright (c) Microsoft Corporation; full text: licenses/DirectXMath.txt)
 // ConvertFloatToHalfInline: COMMUNITY(microsoft/DirectXMath@d9639569, MIT)
-// Labels: FreeFunction_1018d20.h.
 // 0x1018d20 Function1018d20
 // CI hash: 0x1018d20 ?Function1018d20@@YAXPEAGIPEBMIIPEBG@Z
 // Adapted bodies: ConvertFloatToHalfInline from microsoft/DirectXMath@d9639569 Inc/DirectXPackedVector.inl (MIT), the source that FreeFunction_101bd20.cpp names for its copy. The upper limit differs from that text: it is 0x47FFEFFF here, with one result for everything above; there it is 0x477FE000, and infinity has a result of its own.

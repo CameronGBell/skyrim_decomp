@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of skyrim/interface/Console_909ad0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/interface/Console_909ad0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x968c50 RaceSexMenu::Accept

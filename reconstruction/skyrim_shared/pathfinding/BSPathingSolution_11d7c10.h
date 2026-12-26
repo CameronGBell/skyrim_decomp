@@ -6,9 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2_mnipoint3copy.cpp:11
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 resembles BSPathingSolution::GetNode (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 resembles LastItem (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: GetData and the index operator of VirtualPathingNodeArray, GetSize, Front and GetLastNode follow the cited sibling. For GetNode and LastItem none known: the origin check reports GetNode as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 and LastItem as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 (both CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: GetData and the index operator of VirtualPathingNodeArray, GetSize, Front, GetLastNode, GetNode and LastItem follow the cited sibling; GetNode and LastItem follow the index operator and Last of its node array (f4blk_142490000_e_f2_mnipoint3copy.cpp:11). The origin check also reports GetNode as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 and LastItem as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 (both CC0-1.0); those two files were not opened while drafting.
 // ComputeApproxLocationForDistance, GetLastNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetNode, LastItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has these names, as the origin check reports; its files were not opened
+// GetNode, LastItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names were chosen here, the bodies follow the index operator and Last of the cited node array
 // tangent, unk44, a_array, a_currentParameter, a_newParameter: GUESS(low)
 // IsVirtualTeleportDoorNode, ComputeVirtualPathLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSVirtualPathingNode: GUESS(low) STANDIN; named as in the cited sibling

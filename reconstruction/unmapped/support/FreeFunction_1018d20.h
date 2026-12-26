@@ -2,6 +2,8 @@
 // Code origin: ConvertFloatToHalfInline adapted from XMConvertFloatToHalf of microsoft/DirectXMath@d9639569 Inc/DirectXPackedVector.inl; Function1018d20 original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (DirectXMath, Copyright (c) Microsoft Corporation; full text: licenses/DirectXMath.txt)
 // Function1018d20: GUESS(low)
+// a_value, a_output, a_outputStride, a_input, a_inputStride, a_count, a_remap, bits, inputStep, outputStep, index: GUESS(low)
+// result, sign, shift: COMMUNITY(microsoft/DirectXMath@d9639569, MIT); there Result, Sign and Shift
 #pragma once
 
 #include <cstdint>

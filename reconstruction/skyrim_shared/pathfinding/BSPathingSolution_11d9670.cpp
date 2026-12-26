@@ -1,11 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
+// Source exposure: mixed (name and body shape from the sibling momusdigital/f4_decomp@ac7151ed; declarations of skyrim_shared/pathfinding/BSPathingSolution_11d7c10.h and skyrim_shared/pathfinding/BSPathingSpline_11b5420.h, labelled there; the pinned image listing).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_e_f2_mnipoint3copy.cpp:11
 // 0x11d9670 BSPathingSolution::ComputeApproxLocationForDistance
 // CI hash: 0x11d9670 ?ComputeApproxLocationForDistance@BSPathingSolution@@QEBAXMMAEAMAEAVNiPoint3@@@Z
-// Labels: BSPathingSolution_11d9670.h.
 // Adapted bodies: BSPathingSolution::ComputeApproxLocationForDistance follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "BSPathingSolution_11d9670.h"
 
