@@ -365,6 +365,30 @@ def fold_case_includes(outside, repo, closure, repo_files):
     return sorted(files), rest
 
 
+def fold_case_toolchain(outside, repo, toolchain):
+    """(how many entries of `outside` are toolchain files spelled in another case, the other entries).
+
+    A header that includes its neighbour by a quoted name, as `<DirectXMath.h>` includes its `.inl` files, gets the
+    folder printed in lower case. On macOS that path opens the toolchain's file but does not start with the toolchain
+    path as spelled. Only a path that opens the very file below the toolchain is taken; anything else stays outside.
+    """
+    toolchain = os.path.realpath(toolchain)
+    prefix = toolchain.lower() + '/'
+    count, rest = 0, []
+    for raw in outside:
+        path = _norm(raw, repo)
+        try:
+            found = (path is not None and path.lower().startswith(prefix)
+                     and os.path.samefile(path, os.path.join(toolchain, path[len(prefix):])))
+        except OSError:
+            found = False
+        if found:
+            count += 1
+        else:
+            rest.append(raw)
+    return count, rest
+
+
 def closure_difference(compiler_files, compiled, closure):
     """Problem text if the compiler's repository files differ from the derived closure, else None.
 
@@ -409,6 +433,86 @@ def sync_copy(repo, files):
             rel = Path(dirpath, fn).relative_to(repo).as_posix()
             if rel not in wanted:
                 os.unlink(os.path.join(dirpath, fn))
+
+
+STABLE_COPIES = 'stable-src'
+STABLE_COPY_AGE = 24 * 3600
+
+
+def stable_source(repo, closure, base):
+    """The directory to compile in: a copy at a stable path, or `repo` where the host names no directory `base`.
+
+    The compiler names an unnamed namespace (`?A0x<hash>`) and many lambdas (`<lambda_<hash>>`) after the full
+    path of the source file, and every run's copy has its own directory. A symbol map bound on one run's object
+    then names nothing in the next run's. The copy's path depends only on the host's work directory and the names
+    and bytes of the closure, so every run of the same files on a host gets the same names. The source digest
+    cannot name it: it leaves out comments and paths, so two different sources can share one, and each would
+    replace the copy the other is being compiled in. The copy holds exactly the closure, checked against `repo`.
+    """
+    if not base:
+        return repo
+    try:
+        sources = {name: (repo / name).read_bytes() for name in closure}
+        return stable_copy(sources, Path(base).resolve() / STABLE_COPIES)
+    except OSError as exc:
+        raise UnitError(EXIT_SYNC, 'sync-mismatch', f'the stable source copy failed: {type(exc).__name__}')
+
+
+def stable_copy(sources, root):
+    """The directory under `root` that holds exactly `sources` ({path: bytes}), made if it is not there."""
+    listing = [[name, hashlib.sha256(blob).hexdigest()] for name, blob in sorted(sources.items())]
+    final = root / hashlib.sha256(json.dumps(listing).encode()).hexdigest()[:16]
+    root.mkdir(parents=True, exist_ok=True)
+    # Every compile looks at every copy, so the times come from one directory scan where the system gives them.
+    with os.scandir(root) as copies:
+        for old in copies:
+            try:
+                if old.name != final.name and time.time() - old.stat().st_mtime > STABLE_COPY_AGE:
+                    discard(Path(old.path))
+            except OSError:
+                pass
+    for _ in range(2):
+        if not final.is_dir():
+            fresh = Path(tempfile.mkdtemp(prefix='new-', dir=root))
+            for name, blob in sources.items():
+                (fresh / name).parent.mkdir(parents=True, exist_ok=True)
+                (fresh / name).write_bytes(blob)
+            try:
+                os.rename(fresh, final)
+            except OSError:
+                # Another run of the same files put its copy there first; the check below covers it.
+                shutil.rmtree(fresh, ignore_errors=True)
+        if holds_exactly(final, sources):
+            os.utime(final)
+            return final
+        discard(final)
+    raise UnitError(EXIT_SYNC, 'sync-mismatch', 'the stable source copy differs from the unit\'s files')
+
+
+def holds_exactly(directory, sources):
+    """Whether `directory` holds the files of `sources` ({path: bytes}) and no other, its own `.local` aside.
+
+    Parallel compiles of one unit create and remove their directories in `.local`, so it is never entered.
+    """
+    found = set()
+    for folder, folders, files in os.walk(directory):
+        if Path(folder) == Path(directory):
+            folders[:] = [name for name in folders if name != '.local']
+        found.update(Path(folder, name).relative_to(directory).as_posix() for name in files)
+    try:
+        return found == set(sources) and all((directory / name).read_bytes() == blob for name, blob in sources.items())
+    except OSError:
+        return False
+
+
+def discard(directory):
+    """Remove a stable copy. Renamed first, so no run finds it half removed; Windows refuses that while in use."""
+    aside = directory.with_name(f'old-{os.urandom(6).hex()}')
+    try:
+        os.rename(directory, aside)
+    except OSError:
+        return
+    shutil.rmtree(aside, ignore_errors=True)
 
 
 def boot_id():
@@ -495,6 +599,26 @@ def mismatch_offset(detail):
     return f'+0x{m.group(1)}' if m else '-'
 
 
+def verify_built(repo, d, obj, image, diagnostics):
+    """Avoid starting two interpreters per function inside the host's isolated unit copy."""
+    if repo == TOOLS.parent:
+        try:
+            import verify_function
+            status, summary = verify_function.run(d / 'task-file.json', obj, d / 'build-record.json',
+                                                  image, d / 'report.json', diagnostics, in_process=True)
+            return status, summary + '\n'
+        except Exception:
+            # The CLI also handles failures whose diagnostics need masking in a separate process.
+            # Never take an exception (including a failed write) as a verdict.
+            pass
+    proc = subprocess.run([sys.executable, str(repo / 'tools/verifier/verify_function.py'),
+                           '--task-file', str(d / 'task-file.json'), '--object', str(obj),
+                           '--build-record', str(d / 'build-record.json'), '--image', str(image),
+                           '--report', str(d / 'report.json'), '--diagnostics', str(diagnostics)],
+                          capture_output=True, text=True)
+    return proc.returncode, proc.stdout + proc.stderr
+
+
 def run(args):
     clock = time.monotonic()
     timings = {}
@@ -565,7 +689,10 @@ def run(args):
     obj = work / 'candidate.obj'
     cl = str(Path(wrapper['BINDIR']) / 'cl.exe') if loader == 'native' else str(msvc / 'bin/x64/cl')
     cmd = [cl] + recipe['flags'] + [SHOW_INCLUDES, f'/Fo{obj}', compiled]
-    proc = compile_bounded(cmd, repo, env)
+    source_dir = stable_source(repo, closure, os.environ.get('SR_PREP_MARKER_DIR'))
+    proc = compile_bounded(cmd, source_dir, env)
+    if source_dir != repo and not holds_exactly(source_dir, {name: (repo / name).read_bytes() for name in closure}):
+        raise UnitError(EXIT_SYNC, 'sync-mismatch', 'the stable source copy changed during the compile')
     (work / 'compile-command.json').write_text(json.dumps(cmd[1:], indent=1) + '\n')
     opened, rest = parse_show_includes(proc.stdout)
     (work / 'compile.log').write_text('\n'.join(rest) + '\n' + proc.stderr)
@@ -575,11 +702,14 @@ def run(args):
         print(f'compile failed exit {proc.returncode} errors {errors}')
         return 3
     if loader == 'native':
-        repo_files, tool_count, outside = classify_includes_windows(opened, repo, wrapper['BASE'])
+        repo_files, tool_count, outside = classify_includes_windows(opened, source_dir, wrapper['BASE'])
     else:
-        repo_files, tool_count, outside = classify_includes(opened, repo, Path(wrapper['BASE'][2:].replace('\\', '/')))
+        toolchain = Path(wrapper['BASE'][2:].replace('\\', '/'))
+        repo_files, tool_count, outside = classify_includes(opened, source_dir, toolchain)
         if outside and sys.platform == 'darwin':
-            repo_files, outside = fold_case_includes(outside, repo, closure, repo_files)
+            repo_files, outside = fold_case_includes(outside, source_dir, closure, repo_files)
+            folded, outside = fold_case_toolchain(outside, source_dir, toolchain)
+            tool_count += folded
     if outside:
         raise UnitError(4, 'include-outside', f'{len(outside)} included file(s) outside the repository and toolchain')
     diff = closure_difference(repo_files, compiled, closure)
@@ -609,12 +739,8 @@ def run(args):
         (d / 'task-file.json').write_text(json.dumps(task_file, indent=2) + '\n')
         (d / 'build-record.json').write_text(json.dumps(build_record, indent=2) + '\n')
         diagnostics = repo / '.local/verifier/diagnostics' / f'{spec["host"]}-0x{fn["rva"]:x}.json'
-        proc = subprocess.run([sys.executable, str(repo / 'tools/verifier/verify_function.py'),
-                               '--task-file', str(d / 'task-file.json'), '--object', str(obj),
-                               '--build-record', str(d / 'build-record.json'), '--image', str(args.image),
-                               '--report', str(d / 'report.json'), '--diagnostics', str(diagnostics)],
-                              capture_output=True, text=True)
-        (d / 'summary.txt').write_text(proc.stdout + proc.stderr)
+        code, summary = verify_built(repo, d, obj, args.image, diagnostics)
+        (d / 'summary.txt').write_text(summary)
         if diagnostics.exists():
             shutil.move(str(diagnostics), d / 'diagnostics.json')
         flat = diagnostics.with_name(diagnostics.stem + '.task.json')
@@ -624,7 +750,7 @@ def run(args):
             report = json.loads((d / 'report.json').read_text())
         except (OSError, ValueError):
             report = {'result': 'error', 'reason': 'no-report'}
-        status = {0: 0, 1: 1}.get(proc.returncode, 2)
+        status = {0: 0, 1: 1}.get(code, 2)
         worst = max(worst, status)
         results.append({'rva': fn['rva'], 'result': report.get('result'), 'reason': report.get('reason')})
         lap('compare')

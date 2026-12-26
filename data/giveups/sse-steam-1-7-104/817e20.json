@@ -16,6 +16,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "age-adjusted value less a clamped, weighted squared distance",
+        "default recipe, upper clamp written as a test",
+        "clamp test with the limit on the left"
+      ],
+      "still_differs": "the draft clamps the distance without a branch",
+      "suspected_cause": "the way the upper limit is written",
+      "best_similarity": 53.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/817e20/1"
+      }
     }
   ]
 }
