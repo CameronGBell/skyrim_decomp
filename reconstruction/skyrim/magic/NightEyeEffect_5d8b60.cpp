@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5d8b60 NightEyeEffect::Allocate
 // CI hash: 0x5d8b60 ?Allocate@NightEyeEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: NightEyeEffect_5d8b60.h.
+// Labels: in the header of this unit.
 // Adapted bodies: NightEyeEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "NightEyeEffect_5d8b60.h"
 

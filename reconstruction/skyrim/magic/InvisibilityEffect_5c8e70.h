@@ -6,7 +6,8 @@
 // a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_spell, a_effect, a_size: GUESS(low)
 // ValueModifierEffect, MagicTarget, MagicItem, Effect: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
-// Instance: from bscore/MemoryManager.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>

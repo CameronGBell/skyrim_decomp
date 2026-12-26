@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5c7db0 ConcussionEffect::Allocate
 // CI hash: 0x5c7db0 ?Allocate@ConcussionEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: ConcussionEffect_5c7db0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: ConcussionEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "ConcussionEffect_5c7db0.h"
 

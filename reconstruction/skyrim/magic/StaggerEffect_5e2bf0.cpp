@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5e2bf0 StaggerEffect::Allocate
 // CI hash: 0x5e2bf0 ?Allocate@StaggerEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: StaggerEffect_5e2bf0.h.
+// Labels: in the header of this unit.
 // Adapted bodies: StaggerEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "StaggerEffect_5e2bf0.h"
 

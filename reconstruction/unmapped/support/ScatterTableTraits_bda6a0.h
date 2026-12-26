@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; declarations of bscore/BSTScatterTable.h and bscore/BSFixedString.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in bscore/BSTScatterTable.h.
 // SPDX-License-Identifier: CC0-1.0
-// ScatterTableTraits_bda6a0: GUESS(low); stand-in, the original key and value types are not known
-// KeyType, ValueType, EntryType, HashPolicy, StorageType, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableFixedStorage: from bscore/BSTScatterTable.h, labelled there
+// ScatterTableTraits_bda6a0: GUESS(low) STANDIN; that the key is a BSFixedString and the value a pointer is a guess, the function only shows eight bytes for each
+// KeyType, ValueType, EntryType, HashPolicy, StorageType, BSTScatterTable, Rehash, ScatterTableCRCHash, ScatterTableEntry, ScatterTableFixedStorage: from bscore/BSTScatterTable.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 

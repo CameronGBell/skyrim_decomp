@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5e2820 SoulTrapEffect::Allocate
 // CI hash: 0x5e2820 ?Allocate@SoulTrapEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: SoulTrapEffect_5e2820.h.
+// Labels: in the header of this unit.
 // Adapted bodies: SoulTrapEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "SoulTrapEffect_5e2820.h"
 

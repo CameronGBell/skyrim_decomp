@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5c8e70 InvisibilityEffect::Allocate
 // CI hash: 0x5c8e70 ?Allocate@InvisibilityEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: InvisibilityEffect_5c8e70.h.
+// Labels: in the header of this unit.
 // Adapted bodies: InvisibilityEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "InvisibilityEffect_5c8e70.h"
 

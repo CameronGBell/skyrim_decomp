@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "ScatterTableTraits_45b1a0.h"
 
-// Gives the table the array inside it as its block, with all entries free. NOTE: on a table already in use it would free
-// every entry before it looks at the old ones, because the block is the same.
+// Gives the table the array inside it as its block, with all entries free.
+// BUG: on a table already in use the original doubles the size but gets the same array again. It marks every entry in it as
+// free, so what the table held is lost, and goes on marking as many entries again behind the end of the array.
 template void BSTScatterTable<ScatterTableTraits_45b1a0>::Rehash();

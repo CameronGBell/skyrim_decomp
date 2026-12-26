@@ -5,5 +5,6 @@
 // NiStream, a_stream, bhkTriangleShapeCinfo, Unk_2F, vertices, bhkConvexShape: from bshavok/bhkTriangleShape_10b21a0.h, labelled there
 // saveLittleEndian: from bshavok/bhkRigidBody.h, labelled there
 // SwapEndian: from bshavok/bhkConvexTransformShape_10acb20.h, labelled there
+// created: GUESS(low)
 #pragma once
 #include "bhkTriangleShape_10b21a0.h"

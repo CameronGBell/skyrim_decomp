@@ -4,7 +4,7 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// MemoryManager, Allocate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; allocator class and method names from the CrashLogger PDB; EnsureInitialized and the layouts are guesses
+// MemoryManager, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; allocator class and method names from the CrashLogger PDB; EnsureInitialized and the layouts are guesses
 #pragma once
 #include <cstddef>
 #include <cstdint>

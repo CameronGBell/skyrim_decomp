@@ -3,7 +3,7 @@
 // Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // 0x5c6d10 EtherealizationEffect::Allocate
 // CI hash: 0x5c6d10 ?Allocate@EtherealizationEffect@@SAPEAV1@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z
-// Labels: EtherealizationEffect_5c6d10.h.
+// Labels: in the header of this unit.
 // Adapted bodies: EtherealizationEffect::Allocate, from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp)
 #include "EtherealizationEffect_5c6d10.h"
 
