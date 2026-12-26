@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b142d1193ac7eda31fd3abeb275abbd5c3e18daba8eeb4e6094b7a6a14f4c7e6.json",
+  "versions": [
+    {
+      "sha256": "b142d1193ac7eda31fd3abeb275abbd5c3e18daba8eeb4e6094b7a6a14f4c7e6",
+      "base": null,
+      "added": [
+        "?Function75ae60@PlayerCharacter@@QEAAXPEAUBSHandleSource@@@Z",
+        "?kInvalidRefHandle@@3IA",
+        "?CreateRefHandleId@@YAXPEAIPEAUBSHandleSource@@@Z"
+      ]
+    }
+  ]
+}

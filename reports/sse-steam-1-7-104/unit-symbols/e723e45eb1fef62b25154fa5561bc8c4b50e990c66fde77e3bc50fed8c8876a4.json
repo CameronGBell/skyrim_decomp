@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondeaea0@@YAXPEAUOwner_deaea0@@IIPEBDI@Z": {
+      "rva": 14593696,
+      "size": 285
+    },
+    "?Find@HashTable_deaea0@@QEAA?AUHashIter_deaea0@@AEB_K@Z": {
+      "rva": 14589088,
+      "size": null
+    },
+    "?g_globalHeap_deaea0@@3PEAUMemoryHeap_deaea0@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??_7RefBase_deaea0@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7Node_deaea0@@6B@": {
+      "rva": 27505448,
+      "size": null
+    },
+    "??0String_deaea0@@QEAA@XZ": {
+      "rva": 13619632,
+      "size": null
+    },
+    "?Assign@String_deaea0@@QEAAXPEBD@Z": {
+      "rva": 13620288,
+      "size": null
+    },
+    "?Set@HashTable_deaea0@@QEAAXAEB_KAEBUNodePtr_deaea0@@@Z": {
+      "rva": 14595792,
+      "size": null
+    },
+    "?Release@RefBase_deaea0@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondeaea0@@YAXPEAUOwner_deaea0@@IIPEBDI@Z",
+        "rva": "0xdeaea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@HashTable_deaea0@@QEAA?AUHashIter_deaea0@@AEB_K@Z",
+        "rva": "0xde9ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_deaea0@@3PEAUMemoryHeap_deaea0@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RefBase_deaea0@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Node_deaea0@@6B@",
+        "rva": "0x1a3b328",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0String_deaea0@@QEAA@XZ",
+        "rva": "0xcfd1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@String_deaea0@@QEAAXPEBD@Z",
+        "rva": "0xcfd440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@HashTable_deaea0@@QEAAXAEB_KAEBUNodePtr_deaea0@@@Z",
+        "rva": "0xdeb6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@RefBase_deaea0@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

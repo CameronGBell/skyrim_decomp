@@ -58,7 +58,7 @@ class PrepareTreeTests(unittest.TestCase):
         self.assertIn('other/y.md', str(caught.exception))
 
     def test_an_edit_of_the_last_pr_never_reaches_the_next_when_a_git_command_dies(self):
-        for command in ('rev-parse', 'reset'):
+        for command in (['git', 'rev-parse'], ['git', 'checkout', '--quiet', '--force']):
             with self.subTest(command=command):
                 self.bot.prepare_tree(self.first)
                 edited = self.bot.tree / 'a.txt'
@@ -66,7 +66,7 @@ class PrepareTreeTests(unittest.TestCase):
                 run = self.bot.run
 
                 def dying(argv, *args, check=True, **kwargs):
-                    if argv[:2] != ['git', command]:
+                    if argv[:len(command)] != command:
                         return run(argv, *args, check=check, **kwargs)
                     if check:
                         raise pr_bot.Stop('git was killed')
@@ -77,6 +77,44 @@ class PrepareTreeTests(unittest.TestCase):
                     except pr_bot.Stop:
                         continue  # nothing is compared in this tree until a later try has reset it
                 self.assertEqual(edited.read_text(), 'a')
+
+    def test_what_the_last_pr_left_in_the_tree_is_undone(self):
+        (self.root / 'b.txt').write_text('b')
+        git(self.root, 'add', '.')
+        git(self.root, 'commit', '-qm', 'three')
+        base = git(self.root, 'rev-parse', 'HEAD')
+        self.bot.prepare_tree(base)
+        tree = self.bot.tree
+        (tree / 'a.txt').write_text('edited and staged')
+        (tree / 'added.txt').write_text('new')
+        git(tree, 'add', '.')
+        (tree / 'a.txt').write_text('edited again')
+        (tree / 'b.txt').unlink()
+        self.bot.prepare_tree(base)
+        self.assertEqual(git(tree, 'status', '--porcelain', '-uno'), '')
+        self.assertEqual([(tree / name).read_text() for name in ('a.txt', 'b.txt')], ['a', 'b'])
+        self.assertFalse((tree / 'added.txt').exists())
+
+    def test_a_conflict_or_a_begun_pick_of_the_last_pr_is_undone(self):
+        self.bot.prepare_tree(self.first)
+        tree = self.bot.tree
+        git(tree, 'config', 'user.name', 'x')
+        git(tree, 'config', 'user.email', 'x@example.test')
+        (tree / 'a.txt').write_text('one side')
+        git(tree, 'commit', '-qam', 'side')
+        side = git(tree, 'rev-parse', 'HEAD')
+        git(tree, 'checkout', '-q', '--detach', self.first)
+        (tree / 'a.txt').write_text('other side')
+        git(tree, 'commit', '-qam', 'other')
+        other = git(tree, 'rev-parse', 'HEAD')
+        for command in ('merge', 'cherry-pick'):
+            with self.subTest(command):
+                done = subprocess.run(['git', command, side], cwd=tree, capture_output=True)
+                self.assertNotEqual(done.returncode, 0)
+                self.bot.prepare_tree(self.first)
+                self.assertEqual((git(tree, 'status', '--porcelain', '-uno'), (tree / 'a.txt').read_text()), ('', 'a'))
+                self.assertFalse((tree / '.git/MERGE_HEAD').exists() or (tree / '.git/CHERRY_PICK_HEAD').exists())
+                git(tree, 'checkout', '-q', '--detach', other)
 
 
 if __name__ == '__main__':

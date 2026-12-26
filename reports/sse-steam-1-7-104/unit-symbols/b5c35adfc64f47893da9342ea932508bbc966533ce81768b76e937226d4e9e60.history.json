@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5c35adfc64f47893da9342ea932508bbc966533ce81768b76e937226d4e9e60.json",
+  "versions": [
+    {
+      "sha256": "b5c35adfc64f47893da9342ea932508bbc966533ce81768b76e937226d4e9e60",
+      "base": null,
+      "added": [
+        "?Function1561780@BSBatchRenderer@@QEAAXPEAX@Z",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

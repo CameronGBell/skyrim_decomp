@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11dd2665d30545ff1f3837c3042a2fe8b9663d6674237a7b700720330e0faa7f.json",
+  "versions": [
+    {
+      "sha256": "11dd2665d30545ff1f3837c3042a2fe8b9663d6674237a7b700720330e0faa7f",
+      "base": null,
+      "added": [
+        "local-xwkmwe6k-hi2hitxs-5vphtlpk-nfv7b7dc-mxvsayeb-d3bthnyg-q2dq",
+        "_Init_thread_epoch",
+        "?$TSS0@?1???$QInstanceS@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@YAPEBV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4HA",
+        "?Instance@?1???$QInstanceS@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@YAPEBV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@4V1@A",
+        "?g_locationParams20b1728@@3PAUBGSProcedureParamInfo@@A",
+        "_Init_thread_header",
+        "??_7?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@6B@",
+        "??__FInstance@?1???$QInstanceS@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@YAPEBV?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

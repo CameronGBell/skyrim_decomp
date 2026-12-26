@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strncpy_s": {
+      "rva": 24941024,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Initialize@BSSystemUtility@@QEAAXPEBD0I_N1PEBX2@Z": {
+      "rva": 22647056,
+      "size": 499
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?Op159dfc0@BSSysInfoSystemUtility@@SAPEAV1@XZ": {
+      "rva": 22667200,
+      "size": null
+    },
+    "?Destroy@BSSysInfoSystemUtility@@QEAAXXZ": {
+      "rva": 22667392,
+      "size": null
+    },
+    "?Op159efb0@BSDiscBootSystemUtility@@SAPEAV1@XZ": {
+      "rva": 22671280,
+      "size": null
+    },
+    "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ": {
+      "rva": 22653136,
+      "size": null
+    },
+    "?GetSingleton@BSSystemUtilitiesStrings@@SAPEAV1@XZ": {
+      "rva": 22666112,
+      "size": null
+    },
+    "?Op15999d0@BSGameDataSystemUtility@@SAPEAV1@XZ": {
+      "rva": 22649296,
+      "size": null
+    },
+    "?Function1599b80@BSGameDataSystemUtility@@QEAAXXZ": {
+      "rva": 22649728,
+      "size": null
+    },
+    "?Op159edf0@BSCacheDriveSystemUtility@@SAPEAV1@XZ": {
+      "rva": 22670832,
+      "size": null
+    },
+    "?Function159ef00@BSCacheDriveSystemUtility@@QEAAXXZ": {
+      "rva": 22671104,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Function159e070@BSSysInfoSystemUtility@@QEAAXXZ": {
+      "rva": 22667376,
+      "size": null
+    },
+    "?Function1599ab0@BSGameDataSystemUtility@@QEAAXXZ": {
+      "rva": 22649520,
+      "size": null
+    },
+    "?Initialize@BSCacheDriveSystemUtility@@QEAAX_N@Z": {
+      "rva": 22671008,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strncpy_s",
+        "rva": "0x17c91e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@BSSystemUtility@@QEAAXPEBD0I_N1PEBX2@Z",
+        "rva": "0x1599110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op159dfc0@BSSysInfoSystemUtility@@SAPEAV1@XZ",
+        "rva": "0x159dfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@BSSysInfoSystemUtility@@QEAAXXZ",
+        "rva": "0x159e080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op159efb0@BSDiscBootSystemUtility@@SAPEAV1@XZ",
+        "rva": "0x159efb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ",
+        "rva": "0x159a8d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSSystemUtilitiesStrings@@SAPEAV1@XZ",
+        "rva": "0x159db80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op15999d0@BSGameDataSystemUtility@@SAPEAV1@XZ",
+        "rva": "0x15999d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1599b80@BSGameDataSystemUtility@@QEAAXXZ",
+        "rva": "0x1599b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op159edf0@BSCacheDriveSystemUtility@@SAPEAV1@XZ",
+        "rva": "0x159edf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function159ef00@BSCacheDriveSystemUtility@@QEAAXXZ",
+        "rva": "0x159ef00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function159e070@BSSysInfoSystemUtility@@QEAAXXZ",
+        "rva": "0x159e070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1599ab0@BSGameDataSystemUtility@@QEAAXXZ",
+        "rva": "0x1599ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@BSCacheDriveSystemUtility@@QEAAX_N@Z",
+        "rva": "0x159eea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

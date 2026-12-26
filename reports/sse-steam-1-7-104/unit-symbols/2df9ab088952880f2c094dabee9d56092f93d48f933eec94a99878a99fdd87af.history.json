@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2df9ab088952880f2c094dabee9d56092f93d48f933eec94a99878a99fdd87af.json",
+  "versions": [
+    {
+      "sha256": "2df9ab088952880f2c094dabee9d56092f93d48f933eec94a99878a99fdd87af",
+      "base": null,
+      "added": [
+        "?SetLineStyle@ShapeDrawere073c0@@QEAAXMVGColor@@_NIIIM@Z",
+        "?AddLineStyle@StyleListse073c0@@QEAAIAEBVLineStylee03c90@@@Z"
+      ]
+    }
+  ]
+}

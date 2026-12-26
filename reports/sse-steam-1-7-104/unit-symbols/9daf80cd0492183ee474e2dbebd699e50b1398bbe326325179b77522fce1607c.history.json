@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9daf80cd0492183ee474e2dbebd699e50b1398bbe326325179b77522fce1607c.json",
+  "versions": [
+    {
+      "sha256": "9daf80cd0492183ee474e2dbebd699e50b1398bbe326325179b77522fce1607c",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function97da30@StatsMenu@@QEAAXXZ",
+        "??_7?$FxResponseArgs@$0N@@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?Function78dc60@PlayerSkills@@QEAAXPEAM0@Z",
+        "?GetLevel@Actor@@QEBAGXZ",
+        "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ",
+        "?GetActorValueModifier@Actor@@QEBAMW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@@Z",
+        "?Function992510@@YAPEBDW4ActorValue@@@Z",
+        "?kText_1980518@@3QBDB",
+        "?Invoke@FxDelegate@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$FxResponseArgs@$0N@@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

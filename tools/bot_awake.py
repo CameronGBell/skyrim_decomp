@@ -1,7 +1,8 @@
 """Keep the PR bot's computer from going to sleep on its own while the bot runs.
 
 A sleeping computer freezes the bot: steps that take seconds take an hour, and other bots wait for its claims. This
-asks the system not to sleep when idle. The screen may still turn off, and the request ends with the bot's process.
+asks the system not to sleep when idle. The screen may still turn off, and the request ends with the bot's process,
+on macOS a few minutes later.
 It cannot stop a sleep that somebody starts, such as closing a laptop's lid. `SR_BOT_KEEP_AWAKE=0` turns it off.
 """
 import os
@@ -10,6 +11,9 @@ import sys
 
 ES_CONTINUOUS = 0x80000000
 ES_SYSTEM_REQUIRED = 0x00000001
+# macOS: how long the request outlives the bot, in seconds. With nobody at the computer its idle time is long past, so
+# it falls asleep within seconds of the request's end: a restart must not leave a gap, and may first deploy.
+AFTER_THE_BOT = 600
 _helper = None  # macOS: the running caffeinate, held so that it is not reported as abandoned
 
 
@@ -23,10 +27,14 @@ def windows_request():
 
 
 def macos_request():
-    """caffeinate watches this process and exits with it, however the bot ends."""
+    """The outer caffeinate holds the request; the inner one only waits for this process, however the bot ends.
+
+    A session of its own, because launchd ends what is left of a service's process group."""
     global _helper
-    _helper = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())], stdin=subprocess.DEVNULL,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    _helper = subprocess.Popen(['/usr/bin/caffeinate', '-i', '/bin/sh', '-c',
+                                f'/usr/bin/caffeinate -i -w {os.getpid()}; exec /bin/sleep {AFTER_THE_BOT}'],
+                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               start_new_session=True)
 
 
 REQUESTS = {'win32': windows_request, 'darwin': macos_request}

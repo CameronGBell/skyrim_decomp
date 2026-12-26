@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1227060@@YAXPEAUMovementState_1227060@@PEAUSpeedProvider_1227060@@PEAUTarget_1227060@@PEBULimits_1227060@@AEAM4@Z": {
+      "rva": 19034208,
+      "size": 288
+    },
+    "?CheckSample_1227060@@YA_NPEBUSpeedSample_1227060@@@Z": {
+      "rva": 18934624,
+      "size": null
+    },
+    "?CheckTarget_1227060@@YA_NPEBX@Z": {
+      "rva": 19153600,
+      "size": null
+    },
+    "?g_threshold_1227060@@3MA": {
+      "rva": 28687980,
+      "size": null
+    },
+    "?CalcClampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z": {
+      "rva": 18705312,
+      "size": null
+    },
+    "?CalcUnclampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z": {
+      "rva": 18705760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1227060@@YAXPEAUMovementState_1227060@@PEAUSpeedProvider_1227060@@PEAUTarget_1227060@@PEBULimits_1227060@@AEAM4@Z",
+        "rva": "0x1227060",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckSample_1227060@@YA_NPEBUSpeedSample_1227060@@@Z",
+        "rva": "0x120eb60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckTarget_1227060@@YA_NPEBX@Z",
+        "rva": "0x12442c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threshold_1227060@@3MA",
+        "rva": "0x1b5be6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcClampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z",
+        "rva": "0x11d6ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcUnclampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z",
+        "rva": "0x11d6d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

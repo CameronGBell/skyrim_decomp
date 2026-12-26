@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Visit@UnequipArmorFunctor_23f9f0@@UEAAIPEAUInventoryEntry_23f9f0@@@Z": {
+      "rva": 2357744,
+      "size": 139
+    },
+    "?FillsBipedSlot@BGSBipedObjectForm_23f9f0@@QEBA_NI@Z": {
+      "rva": 1909104,
+      "size": null
+    },
+    "?g_actorEquipManager_23f9f0@@3PEAVActorEquipManager_23f9f0@@EA": {
+      "rva": 52052728,
+      "size": null
+    },
+    "?GetDefaultSlot_23f9f0@@YAPEAXXZ": {
+      "rva": 3734080,
+      "size": null
+    },
+    "?UnequipObject@ActorEquipManager_23f9f0@@QEAAXPEAXPEAUArmorForm_23f9f0@@0I0_N2220@Z": {
+      "rva": 7195392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Visit@UnequipArmorFunctor_23f9f0@@UEAAIPEAUInventoryEntry_23f9f0@@@Z",
+        "rva": "0x23f9f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillsBipedSlot@BGSBipedObjectForm_23f9f0@@QEBA_NI@Z",
+        "rva": "0x1d2170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actorEquipManager_23f9f0@@3PEAVActorEquipManager_23f9f0@@EA",
+        "rva": "0x31a42f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultSlot_23f9f0@@YAPEAXXZ",
+        "rva": "0x38fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnequipObject@ActorEquipManager_23f9f0@@QEAAXPEAXPEAUArmorForm_23f9f0@@0I0_N2220@Z",
+        "rva": "0x6dcb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77f132b0f672434771fd82b0cf76316a3971078249a16c5edb9d78b070a2611b.json",
+  "versions": [
+    {
+      "sha256": "77f132b0f672434771fd82b0cf76316a3971078249a16c5edb9d78b070a2611b",
+      "base": null,
+      "added": [
+        "?MultiplyVectorBlocks@HavokObj_ca56e0@@SAXPEAT__m128@@PEBT2@1H@Z"
+      ]
+    }
+  ]
+}

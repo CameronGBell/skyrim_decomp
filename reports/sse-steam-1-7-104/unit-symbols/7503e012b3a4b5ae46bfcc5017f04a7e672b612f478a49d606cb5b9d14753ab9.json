@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Free@AllocBitSet1_11a5ba0@@QEAAXPEAUSegment_11a5ba0@@PEAX_K@Z": {
+      "rva": 18504608,
+      "size": 315
+    },
+    "?Merge@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@_K_N2@Z": {
+      "rva": 18421440,
+      "size": null
+    },
+    "?Push@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@@Z": {
+      "rva": 18423968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Free@AllocBitSet1_11a5ba0@@QEAAXPEAUSegment_11a5ba0@@PEAX_K@Z",
+        "rva": "0x11a5ba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Merge@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@_K_N2@Z",
+        "rva": "0x11916c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Push@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@@Z",
+        "rva": "0x11920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

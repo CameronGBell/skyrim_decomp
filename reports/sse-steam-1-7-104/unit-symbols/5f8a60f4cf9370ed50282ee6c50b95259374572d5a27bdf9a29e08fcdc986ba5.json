@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0NavMeshSearch_8e1d60@@QEAA@PEAXAEBUSmartPtr_8e1d60@@@Z": {
+      "rva": 9313632,
+      "size": 320
+    },
+    "??_7AStarSearchBase_8e1d60@@6B@": {
+      "rva": 26075672,
+      "size": null
+    },
+    "?g_closedTableEnd_8e1d60@@3IA": {
+      "rva": 34288320,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "??0ArrayBase_8e1d60@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7NavMeshSearch_8e1d60@@6B@": {
+      "rva": 26641832,
+      "size": null
+    },
+    "?ReserveArrayA_8e1d60@@YAXPEAXI@Z": {
+      "rva": 9319008,
+      "size": null
+    },
+    "??0ReservedArrayB_8e1d60@@QEAA@I@Z": {
+      "rva": 9318880,
+      "size": null
+    },
+    "??1AStarSearchBase_8e1d60@@UEAA@XZ": {
+      "rva": 5149168,
+      "size": null
+    },
+    "??1SmartPtr_8e1d60@@QEAA@XZ": {
+      "rva": 8784096,
+      "size": null
+    },
+    "??1ReservedArrayA_8e1d60@@QEAA@XZ": {
+      "rva": 5105616,
+      "size": null
+    },
+    "??1ReservedArrayB_8e1d60@@QEAA@XZ": {
+      "rva": 5105552,
+      "size": null
+    },
+    "??1SearchOpenList_8e1d60@@QEAA@XZ": {
+      "rva": 5149136,
+      "size": null
+    },
+    "??1SearchClosedTable_8e1d60@@QEAA@XZ": {
+      "rva": 5149344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NavMeshSearch_8e1d60@@QEAA@PEAXAEBUSmartPtr_8e1d60@@@Z",
+        "rva": "0x8e1d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AStarSearchBase_8e1d60@@6B@",
+        "rva": "0x18de218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_closedTableEnd_8e1d60@@3IA",
+        "rva": "0x20b32c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArrayBase_8e1d60@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NavMeshSearch_8e1d60@@6B@",
+        "rva": "0x19685a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveArrayA_8e1d60@@YAXPEAXI@Z",
+        "rva": "0x8e3260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ReservedArrayB_8e1d60@@QEAA@I@Z",
+        "rva": "0x8e31e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AStarSearchBase_8e1d60@@UEAA@XZ",
+        "rva": "0x4e91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SmartPtr_8e1d60@@QEAA@XZ",
+        "rva": "0x8608e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReservedArrayA_8e1d60@@QEAA@XZ",
+        "rva": "0x4de7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReservedArrayB_8e1d60@@QEAA@XZ",
+        "rva": "0x4de790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SearchOpenList_8e1d60@@QEAA@XZ",
+        "rva": "0x4e91d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SearchClosedTable_8e1d60@@QEAA@XZ",
+        "rva": "0x4e92a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/13011ca7176fe6cfdc6d48202159e92768f33904191cabb0f87a056f3bef5937.json",
+  "versions": [
+    {
+      "sha256": "13011ca7176fe6cfdc6d48202159e92768f33904191cabb0f87a056f3bef5937",
+      "base": null,
+      "added": [
+        "?Revert@TESNPC@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?Revert@TESActorBase@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?Function3c8e10@TESNPC@@QEAAXII@Z",
+        "?SetAttackData@BGSAttackDataForm@@QEAAXPEAVBGSAttackDataMap@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "?g_defaultFaceData209c9d0@@3UFaceData@TESNPC@@A",
+        "?Function3c5850@TESNPC@@QEAAXXZ",
+        "?SetActorBaseFlag@TESActorBaseData@@QEAAXI_N0@Z",
+        "?Function3c14a0@TESNPC@@QEAAXXZ",
+        "?Function3b06b0@TESActorBase@@QEAAXE@Z"
+      ]
+    }
+  ]
+}

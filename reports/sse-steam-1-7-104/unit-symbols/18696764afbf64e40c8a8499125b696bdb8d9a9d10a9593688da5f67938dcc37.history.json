@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18696764afbf64e40c8a8499125b696bdb8d9a9d10a9593688da5f67938dcc37.json",
+  "versions": [
+    {
+      "sha256": "18696764afbf64e40c8a8499125b696bdb8d9a9d10a9593688da5f67938dcc37",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function691220@@YAXPEAVActor_691220@@EH@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreatePackage_496a80@Package_691220@@SAPEAV1@I@Z",
+        "?SetPackType_497810@Package_691220@@QEAAXI@Z",
+        "??0PackageLocation_691220@@QEAA@XZ",
+        "?SetLocationRef_4a36b0@PackageLocation_691220@@QEAAXPEAVActor_691220@@@Z",
+        "?SetPackageLocation_497dd0@Package_691220@@QEAAXPEAVPackageLocation_691220@@@Z",
+        "??0PackageTarget_691220@@QEAA@XZ",
+        "?SetPackageTarget_4982d0@Package_691220@@QEAAXPEAVPackageTarget_691220@@@Z",
+        "?SetTargType_4a5bd0@PackageTarget_691220@@QEAAXI@Z",
+        "?SetTargValue_4a5cf0@PackageTarget_691220@@QEAAXH@Z",
+        "?SetTargObjType_4a5cc0@PackageTarget_691220@@QEAAXI@Z",
+        "?ComputeLastTimeProcessed_6e8370@Process_691220@@QEAAXXZ",
+        "?Update_6f2520@Process_691220@@QEAAXXZ",
+        "??1PackageTarget_691220@@QEAA@XZ",
+        "??1PackageLocation_691220@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c6bb99823c674a002829e4d271e2c9240d87bab4efa14de42d0ff12bcd64ea3.json",
+  "versions": [
+    {
+      "sha256": "3c6bb99823c674a002829e4d271e2c9240d87bab4efa14de42d0ff12bcd64ea3",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?RemoveEntry@?$EntryDB_42eed0@UDBTraits@LipSynchAnimDB@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z",
+        "?RemoveEntry@?$EntryDB_42eed0@UDBTraits@BSModelDB@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z",
+        "?RemoveEntry@?$EntryDB_42eed0@UDBTraits@BSTextureDB@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z",
+        "?RemoveEntry@?$EntryDB_42eed0@UDBTraits@ScaleformFile@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z",
+        "??0RecordPath_42eed0@BSResource@@QEAA@XZ",
+        "?Refresh@RecordPath_42eed0@BSResource@@QEAAXAEBUResourceKey_42eed0@2@PEAX@Z",
+        "?removedMark@?$EntryTable_42eed0@UDBTraits@LipSynchAnimDB@@@BSResource@@0UTableEntry_42eed0@2@A",
+        "?Find@?$EntryTable_42eed0@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAAPEAPEAUTableEntry_42eed0@2@AEBUResourceKey_42eed0@2@PEAU32@@Z",
+        "?Rebuild@?$EntryTable_42eed0@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAAXXZ",
+        "??1RecordPath_42eed0@BSResource@@QEAA@XZ",
+        "?removedMark@?$EntryTable_42eed0@UDBTraits@BSModelDB@@@BSResource@@0UTableEntry_42eed0@2@A",
+        "?Find@?$EntryTable_42eed0@UDBTraits@BSModelDB@@@BSResource@@QEAAPEAPEAUTableEntry_42eed0@2@AEBUResourceKey_42eed0@2@PEAU32@@Z",
+        "?Rebuild@?$EntryTable_42eed0@UDBTraits@BSModelDB@@@BSResource@@QEAAXXZ",
+        "?removedMark@?$EntryTable_42eed0@UDBTraits@BSTextureDB@@@BSResource@@0UTableEntry_42eed0@2@A",
+        "?Find@?$EntryTable_42eed0@UDBTraits@BSTextureDB@@@BSResource@@QEAAPEAPEAUTableEntry_42eed0@2@AEBUResourceKey_42eed0@2@PEAU32@@Z",
+        "?Rebuild@?$EntryTable_42eed0@UDBTraits@BSTextureDB@@@BSResource@@QEAAXXZ",
+        "?removedMark@?$EntryTable_42eed0@UDBTraits@ScaleformFile@@@BSResource@@0UTableEntry_42eed0@2@A",
+        "?Find@?$EntryTable_42eed0@UDBTraits@ScaleformFile@@@BSResource@@QEAAPEAPEAUTableEntry_42eed0@2@AEBUResourceKey_42eed0@2@PEAU32@@Z",
+        "?Rebuild@?$EntryTable_42eed0@UDBTraits@ScaleformFile@@@BSResource@@QEAAXXZ"
+      ]
+    }
+  ]
+}

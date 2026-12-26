@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6445344b7b54c51eb04903e95b7d5bea198ae7d6918ef9674ac78ca6b8a042d.json",
+  "versions": [
+    {
+      "sha256": "a6445344b7b54c51eb04903e95b7d5bea198ae7d6918ef9674ac78ca6b8a042d",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function93fef0@@YAIPEAUItem_93fef0@@@Z",
+        "?GetDefaultObject_154440@@YAPEAXI@Z",
+        "?IsWorn_228c60@InventoryEntry_93fef0@@QEAAPEAXXZ",
+        "?g_player_93fef0@@3PEAUPlayer_93fef0@@EA",
+        "?CreateRefHandle_2f60c0@Player_93fef0@@QEAAPEAIPEAI@Z"
+      ]
+    }
+  ]
+}

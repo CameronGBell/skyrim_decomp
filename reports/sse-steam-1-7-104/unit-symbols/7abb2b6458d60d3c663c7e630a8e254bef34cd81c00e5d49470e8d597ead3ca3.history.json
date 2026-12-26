@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7abb2b6458d60d3c663c7e630a8e254bef34cd81c00e5d49470e8d597ead3ca3.json",
+  "versions": [
+    {
+      "sha256": "7abb2b6458d60d3c663c7e630a8e254bef34cd81c00e5d49470e8d597ead3ca3",
+      "base": null,
+      "added": [
+        "?Function3c3ec0@TESNPC@@QEAAXAEAV?$NiPointer@VNiRefObject@@@@@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?g_references209c958@@3V?$BSTHashMap@PEBVTESNPC@@V?$NiPointer@VNiRefObject@@@@@@A"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "25ce57d1ae23eaf59f023f91fc786f27818b9d8910d5944c40480302e4f3d562",
+        "object_sha256": "600b0bf5f571247790910af63481e67528281f7b668f53fd3b2247d21887ddd0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.cpp",
@@ -37,18 +37,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "36d1fa042d4824e48537403bb8fd53c3cc7636c7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "a560a63913614a879e1552b59f1b676a33d9471c",
+    "head_sha": "344f9fd0b44f149e32e654c5c3f9cba183ed991f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51864077343,
+    "run_id": 51928275812,
     "rva": "0xec59e0",
     "schema": 2,
-    "source_sha256": "42987c87156b07705a873e77524e1a2e950add4a2925ee0595dfa1d1da0b2d63",
+    "source_sha256": "4f3cb9b1d92d0a84ac89f52e2ce1daaa57e20cecd423a60663fb9ab6884a8e05",
     "status": "pass",
     "symbols": [
       "??_GBSWin32TaskletManager@@UEAAPEAXI@Z"
@@ -80,9 +80,17 @@
     "unit": "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0xec59e0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "bencorbin91"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -93,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d731ccbb0d39cbe0893104669fce011d1c36c3bfc775720d15aaa0df0e5f1f15",
           "code_sections": 1,
-          "object_sha256": "25ce57d1ae23eaf59f023f91fc786f27818b9d8910d5944c40480302e4f3d562"
+          "object_sha256": "600b0bf5f571247790910af63481e67528281f7b668f53fd3b2247d21887ddd0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.cpp",
-          "source_revision": "42987c87156b07705a873e77524e1a2e950add4a2925ee0595dfa1d1da0b2d63"
+          "source_revision": "4f3cb9b1d92d0a84ac89f52e2ce1daaa57e20cecd423a60663fb9ab6884a8e05"
         },
         "symbol_map_sha256": "b4506abccbfd42e875ac39366b8ea8cc4bf627044bb1e496a6d528886a4a5d72",
         "target": {
@@ -177,14 +185,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.cpp",
-    "digest": "42987c87156b07705a873e77524e1a2e950add4a2925ee0595dfa1d1da0b2d63",
+    "digest": "4f3cb9b1d92d0a84ac89f52e2ce1daaa57e20cecd423a60663fb9ab6884a8e05",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.cpp",
       "reconstruction/bsinput/BSWin32TaskletManager_ec59e0.h"
     ]
   },
-  "submitter": "bencorbin91",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/b4506abccbfd42e875ac39366b8ea8cc4bf627044bb1e496a6d528886a4a5d72.json",
     "sha256": "b4506abccbfd42e875ac39366b8ea8cc4bf627044bb1e496a6d528886a4a5d72"

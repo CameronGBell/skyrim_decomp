@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7dc0f3060e48a505eb9ac5ee9270262d9025a4d316af6be864a2c498baad002.json",
+  "versions": [
+    {
+      "sha256": "d7dc0f3060e48a505eb9ac5ee9270262d9025a4d316af6be864a2c498baad002",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function1013410@@YAXPEAUShader1013410@@@Z",
+        "?g_fallbackConstants3334bf0@@3PAMA",
+        "?g_constantBuffers3331c80@@3PAPEAUConstantBuffer1013410@@A",
+        "?g_constantBuffers3331d20@@3PAPEAUConstantBuffer1013410@@A",
+        "?g_constantBuffers3331dc0@@3PAPEAUConstantBuffer1013410@@A"
+      ]
+    }
+  ]
+}

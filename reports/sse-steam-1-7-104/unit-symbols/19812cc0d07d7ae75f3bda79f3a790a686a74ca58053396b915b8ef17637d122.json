@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CollectUnwornOutfitItems_233fd0@@YAXPEAUInventoryChanges_233fd0@@PEBUOutfit_233fd0@@PEAVItemCollector_233fd0@@@Z": {
+      "rva": 2310096,
+      "size": 316
+    },
+    "?GetOutfitExtra@ExtraDataList_233fd0@@QEBAPEAUOutfitExtra_233fd0@@XZ": {
+      "rva": 1460400,
+      "size": null
+    },
+    "?IsWorn@ExtraDataList_233fd0@@QEBA_N_N0@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?GetCount@ExtraDataList_233fd0@@QEBAFXZ": {
+      "rva": 1460464,
+      "size": null
+    },
+    "?Add@ItemCollector_233fd0@@QEAAXPEAUBoundObject_233fd0@@AEBUUnwornItemRecord_233fd0@@@Z": {
+      "rva": 7021936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CollectUnwornOutfitItems_233fd0@@YAXPEAUInventoryChanges_233fd0@@PEBUOutfit_233fd0@@PEAVItemCollector_233fd0@@@Z",
+        "rva": "0x233fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOutfitExtra@ExtraDataList_233fd0@@QEBAPEAUOutfitExtra_233fd0@@XZ",
+        "rva": "0x1648b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn@ExtraDataList_233fd0@@QEBA_N_N0@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCount@ExtraDataList_233fd0@@QEBAFXZ",
+        "rva": "0x1648f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@ItemCollector_233fd0@@QEAAXPEAUBoundObject_233fd0@@AEBUUnwornItemRecord_233fd0@@@Z",
+        "rva": "0x6b2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

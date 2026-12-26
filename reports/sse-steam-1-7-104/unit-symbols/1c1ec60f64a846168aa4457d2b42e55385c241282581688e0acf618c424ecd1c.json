@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "??$GetValue@U?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@@CombatBlackboard@@QEBA?AU?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@AEBV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@@@@Z": {
+      "rva": 9068960,
+      "size": 164
+    },
+    "?HashKeyce25f0@@YAXPEAIPEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$GetValue@U?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@@CombatBlackboard@@QEBA?AU?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@AEBV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@@VAITimeStamp@@@@@@@Z",
+        "rva": "0x8a61a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2fae5ce211754200684d22b766a6f66d1bff17b294c50daf33b37f7ba2a97edf.json",
+  "versions": [
+    {
+      "sha256": "2fae5ce211754200684d22b766a6f66d1bff17b294c50daf33b37f7ba2a97edf",
+      "base": null,
+      "added": [
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface_17ed00@VTESObjectREFR@@UBSPointerHandleManager@@@@SA_NAEBU?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_handleTable@@3PAUHandleEntry@@A"
+      ]
+    }
+  ]
+}

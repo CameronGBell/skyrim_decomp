@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe64f97af7d8c6445214abd7c23bb311acdfea1a3cfe1ceee8888e8717cf6aec.json",
+  "versions": [
+    {
+      "sha256": "fe64f97af7d8c6445214abd7c23bb311acdfea1a3cfe1ceee8888e8717cf6aec",
+      "base": null,
+      "added": [
+        "?Function4be200@@YAGPEAUBuilder_4be200@@GGG@Z",
+        "?g_eps_4be200@@3MB",
+        "?AddTriangle@Navmesh_4be200@@QEAAGAEBUTriangle_4be200@@@Z"
+      ]
+    }
+  ]
+}

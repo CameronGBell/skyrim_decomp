@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Draw@Polyline12478d0@@QEBAXPEAX0@Z": {
+      "rva": 19167440,
+      "size": 145
+    },
+    "?Draw@Polyline1247fa0@@QEBAXPEAX0@Z": {
+      "rva": 19169184,
+      "size": 145
+    },
+    "?Callee1573290@@YAXPEAXAEBUPoint12478d0@@10@Z": {
+      "rva": 22491792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Draw@Polyline12478d0@@QEBAXPEAX0@Z",
+        "rva": "0x12478d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Draw@Polyline1247fa0@@QEBAXPEAX0@Z",
+        "rva": "0x1247fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee1573290@@YAXPEAXAEBUPoint12478d0@@10@Z",
+        "rva": "0x1573290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

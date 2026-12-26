@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "06562cc47d6bd944a697d9d208d0b1ee4d945163be6292f8afd93a3adc27c451",
+        "object_sha256": "29d49ebe9d5285585c7b687d3f0823ae1cc1ad619ce13b3da481a115871ffe87",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/NiBlendInterpolator.h",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "dc4fb0e8606e30f14f3a31e0f9c8fd8d6b80affd",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "69356eb68c91818ca2ed9a2c968636f052ca3a7a",
+    "head_sha": "745ec6289fcc3aa8873ff7020837cede0d8e4fce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851655197,
+    "run_id": 51932695008,
     "rva": "0xf73c20",
     "schema": 2,
-    "source_sha256": "0a79fb11146303f7f190d0b9a6ea51b85ed8778aa8f7bc2631309d50c5145f1c",
+    "source_sha256": "2505ec70ff539f83ea484d07d4689ab5e0cfabd27e8b3f571cb4ca4a70007f7d",
     "status": "pass",
     "symbols": [
       "?IsEqual@NiBlendPoint3Interpolator@@UEAA_NPEAVNiObject@@@Z"
@@ -93,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "948c52beb0b32a47090b883f7e0c56ae68ad8a13b9e85be550b0b86deb9b748d",
           "code_sections": 1,
-          "object_sha256": "06562cc47d6bd944a697d9d208d0b1ee4d945163be6292f8afd93a3adc27c451"
+          "object_sha256": "29d49ebe9d5285585c7b687d3f0823ae1cc1ad619ce13b3da481a115871ffe87"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiBlendPoint3Interpolator_f73b10.cpp",
-          "source_revision": "0a79fb11146303f7f190d0b9a6ea51b85ed8778aa8f7bc2631309d50c5145f1c"
+          "source_revision": "2505ec70ff539f83ea484d07d4689ab5e0cfabd27e8b3f571cb4ca4a70007f7d"
         },
         "symbol_map_sha256": "698f667bd1cc1fed4fb0a5c5ea49b9926def6dfd38216efd36ce0afbd6203131",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiBlendPoint3Interpolator_f73b10.cpp",
-    "digest": "0a79fb11146303f7f190d0b9a6ea51b85ed8778aa8f7bc2631309d50c5145f1c",
+    "digest": "2505ec70ff539f83ea484d07d4689ab5e0cfabd27e8b3f571cb4ca4a70007f7d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/NiBlendInterpolator.h",

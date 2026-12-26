@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dee98d00ad7970900d4eca3e4ad3d1bd6d7e5bce3a10a6e4f9446ba892e77335.json",
+  "versions": [
+    {
+      "sha256": "dee98d00ad7970900d4eca3e4ad3d1bd6d7e5bce3a10a6e4f9446ba892e77335",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function606940@@YA_NXZ",
+        "?Prepare_6064d0@@YAXXZ",
+        "??_7?$_Func_impl_no_alloc@UFunctor_606940@@X$$V@std@@6B@",
+        "?g_service1_606940@@3PEAUService1_606940@@EA",
+        "?Call_12576f0@Service1_606940@@QEAA_JV?$function@$$A6AXXZ@std@@@Z",
+        "??0Allocator_606940@@QEAA@XZ",
+        "??0ArrayBase_606940@@QEAA@XZ",
+        "?FillItems_6043d0@@YAXPEAUItemArray_606940@@@Z",
+        "??_7?$_Func_impl_no_alloc@P6AXXZX$$V@std@@6B@",
+        "?Callback_606890@@YAXXZ",
+        "?g_service2_606940@@3PEAUService2_606940@@EA",
+        "?Call_648f30@Service2_606940@@QEAAHPEAUItemArray_606940@@V?$function@$$A6AXXZ@std@@@Z",
+        "?g_object_606940@@3PEAUObject_606940@@EA",
+        "?Release_963370@Object_606940@@QEAAXXZ",
+        "?Notify_607700@@YAX_K0@Z",
+        "??1Item_606940@@QEAA@XZ",
+        "?Deallocate_ce0ed0@Allocator_606940@@QEAAXXZ",
+        "??1ArrayBase_606940@@QEAA@XZ",
+        "??1Allocator_606940@@QEAA@XZ",
+        "??1ItemArray_606940@@QEAA@XZ"
+      ]
+    }
+  ]
+}

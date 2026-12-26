@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af7de3858dcf0828657c2336c872b6fe22f0fd883aa2409e030615cf41c0f089.json",
+  "versions": [
+    {
+      "sha256": "af7de3858dcf0828657c2336c872b6fe22f0fd883aa2409e030615cf41c0f089",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z",
+        "?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItem@@PEAVBGSEquipSlot@@@Z",
+        "?RemoveItems_82c610@@YAXAEAV?$BSTArray@UCombatEquippedItem@@VBSTArrayHeapAllocator@@@@II@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?g_currentTime324430c@@3MA",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?GetHands_825340@@YAIPEAVCombatInventory@@PEBVBGSEquipSlot@@@Z",
+        "?CompareItems_82a100@@YAHPEBV?$NiPointer@VCombatInventoryItem@@@@0@Z",
+        "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@PEAXIII@Z",
+        "??1?$NiPointer@VCombatInventoryItem@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

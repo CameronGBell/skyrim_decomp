@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?GetItem@Host13048b0@@QEAA?AV?$shared_ptr@UItem13048b0@@@std@@XZ": {
+      "rva": 19941552,
+      "size": 267
+    },
+    "?AcquireSRWLockExclusive13048b0@@YAXPEAUSRWLock13048b0@@@Z": {
+      "rva": 20455920,
+      "size": null
+    },
+    "?IsExpired13048b0@@YA_NPEAUItem13048b0@@@Z": {
+      "rva": 19959440,
+      "size": null
+    },
+    "?ReleaseSRWLockExclusive13048b0@@YAXPEAUSRWLock13048b0@@@Z": {
+      "rva": 20456016,
+      "size": null
+    },
+    "?CreateItem13048b0@@YA?AV?$shared_ptr@UItem13048b0@@@std@@XZ": {
+      "rva": 19957024,
+      "size": null
+    },
+    "??4?$shared_ptr@UItem13048b0@@@std@@QEAAAEAV01@$$QEAV01@@Z": {
+      "rva": 19939488,
+      "size": null
+    },
+    "??1ExclusiveLockGuard13048b0@@QEAA@XZ": {
+      "rva": 19897104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItem@Host13048b0@@QEAA?AV?$shared_ptr@UItem13048b0@@@std@@XZ",
+        "rva": "0x13048b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AcquireSRWLockExclusive13048b0@@YAXPEAUSRWLock13048b0@@@Z",
+        "rva": "0x13821f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsExpired13048b0@@YA_NPEAUItem13048b0@@@Z",
+        "rva": "0x1308e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSRWLockExclusive13048b0@@YAXPEAUSRWLock13048b0@@@Z",
+        "rva": "0x1382250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateItem13048b0@@YA?AV?$shared_ptr@UItem13048b0@@@std@@XZ",
+        "rva": "0x1308520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$shared_ptr@UItem13048b0@@@std@@QEAAAEAV01@$$QEAV01@@Z",
+        "rva": "0x13040a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ExclusiveLockGuard13048b0@@QEAA@XZ",
+        "rva": "0x12f9b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

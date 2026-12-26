@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6d0a90c89a6231b5bb7bb361d42a35236ecff245bc52c1b87f3a6a7b08689037.json",
+  "versions": [
+    {
+      "sha256": "6d0a90c89a6231b5bb7bb361d42a35236ecff245bc52c1b87f3a6a7b08689037",
+      "base": null,
+      "added": [
+        "__xmm@7f7fffff7f7fffff7f7fffff00000000",
+        "__CxxFrameHandler3",
+        "?Function6b5240@Character@@QEAAXXZ",
+        "?Function701250@AIProcess@@QEBA_NAEAUTypeData@Movement@@@Z",
+        "?Function6ae5c0@Actor@@QEAA_NAEAUTypeData@Movement@@@Z",
+        "?Function702560@AIProcess@@QEAAXAEBUTypeData@Movement@@@Z",
+        "?g_movementKey3350a40@@3VBSFixedString@@B",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MovementMessageMovementTypeChange@@QEAA@AEBUTypeData@Movement@@0@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1TypeData@Movement@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VMovementMessageMovementTypeChange@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

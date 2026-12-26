@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dacb9ac57a833a76eb0af7557399c7edb8b4cd6aa1f8d487c6eec298417e8a7c.json",
+  "versions": [
+    {
+      "sha256": "dacb9ac57a833a76eb0af7557399c7edb8b4cd6aa1f8d487c6eec298417e8a7c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSUserContentCollection@BSPlatform@@QEAA@AEBU01@@Z",
+        "??_7BSUserContentCollection@BSPlatform@@6B@",
+        "??_C@_00CNPNBAHC@@",
+        "??0Functionce7ac0@@QEAA@AEBU0@@Z",
+        "??0Capture584b00@@QEAA@AEBU0@@Z",
+        "??0?$CollectionArray@V?$shared_ptr@X@std@@@@QEAA@AEBU0@@Z",
+        "??0?$CollectionArray@UCollectionEntry5ac8c0@@@@QEAA@AEBU0@@Z",
+        "??0?$CollectionArray@I@@QEAA@AEBU0@@Z",
+        "??0?$CollectionArray@UCollectionText@@@@QEAA@AEBU0@@Z",
+        "??1CollectionText@@QEAA@XZ",
+        "??1Functionce7ac0@@QEAA@XZ",
+        "??1Capture584b00@@QEAA@XZ",
+        "??1?$shared_ptr@X@std@@QEAA@XZ",
+        "??1?$CollectionArray@V?$shared_ptr@X@std@@@@QEAA@XZ",
+        "??1?$CollectionArray@UCollectionEntry5ac8c0@@@@QEAA@XZ",
+        "??1?$CollectionArray@I@@QEAA@XZ",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z"
+      ]
+    }
+  ]
+}

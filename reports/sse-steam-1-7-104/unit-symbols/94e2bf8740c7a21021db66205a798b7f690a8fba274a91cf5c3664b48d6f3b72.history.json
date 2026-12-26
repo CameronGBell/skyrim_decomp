@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94e2bf8740c7a21021db66205a798b7f690a8fba274a91cf5c3664b48d6f3b72.json",
+  "versions": [
+    {
+      "sha256": "94e2bf8740c7a21021db66205a798b7f690a8fba274a91cf5c3664b48d6f3b72",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?UpdateLargeDelta@MovementControllerAI@@UEAAXMAEAUMovementHandlerOutputDataLargeDelta@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1MovementUpdateDataLargeDelta@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

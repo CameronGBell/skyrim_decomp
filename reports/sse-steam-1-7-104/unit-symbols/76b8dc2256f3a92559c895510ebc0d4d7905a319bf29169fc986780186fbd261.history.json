@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76b8dc2256f3a92559c895510ebc0d4d7905a319bf29169fc986780186fbd261.json",
+  "versions": [
+    {
+      "sha256": "76b8dc2256f3a92559c895510ebc0d4d7905a319bf29169fc986780186fbd261",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?RemoveElement@?$BSTMapBase_3154f0@PEBXPEAX@@QEAA_NAEBQEBX@Z",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}

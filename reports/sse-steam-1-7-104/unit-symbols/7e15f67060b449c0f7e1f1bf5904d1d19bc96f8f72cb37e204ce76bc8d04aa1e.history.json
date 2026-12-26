@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e15f67060b449c0f7e1f1bf5904d1d19bc96f8f72cb37e204ce76bc8d04aa1e.json",
+  "versions": [
+    {
+      "sha256": "7e15f67060b449c0f7e1f1bf5904d1d19bc96f8f72cb37e204ce76bc8d04aa1e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6d85d0@@YAXPEAUActor_6d85d0@@@Z",
+        "?ClearState_727280@Process_6d85d0@@QEAAX_N@Z",
+        "?GetDefaultObject_154440@@YAPEAXI@Z",
+        "??0ActionInput_6d85d0@@QEAA@IPEAUActor_6d85d0@@PEAX0@Z",
+        "??0ActionOutput_6d85d0@@QEAA@XZ",
+        "??_7DerivedActionData_6d85d0@@6B@",
+        "?g_mediator_6d85d0@@3PEAVMediator_6d85d0@@EA",
+        "?DoAction_6dfbc0@Mediator_6d85d0@@QEAA_NAEAVActionData_6d85d0@@@Z",
+        "?GetRefHandle_726eb0@Process_6d85d0@@QEAAPEAV?$BSPointerHandle@URef_6d85d0@@@@PEAV2@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@URef_6d85d0@@@@SA_NAEBV?$BSPointerHandle@URef_6d85d0@@@@AEAV?$NiPointer@URef_6d85d0@@@@@Z",
+        "?Fallback_6d87a0@Actor_6d85d0@@QEAAXPEAURef_6d85d0@@_N@Z",
+        "??_7ActionData_6d85d0@@6B@",
+        "??1FixedString_6d85d0@@QEAA@XZ",
+        "??1ActionInput_6d85d0@@UEAA@XZ",
+        "??1DerivedActionData_6d85d0@@UEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URef_6d85d0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@URef_6d85d0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

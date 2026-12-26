@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5910cd99801632793a490f63838482874b942b6f1bbf1586f6942ac664ef97c7.json",
+  "versions": [
+    {
+      "sha256": "5910cd99801632793a490f63838482874b942b6f1bbf1586f6942ac664ef97c7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14d4c10@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@0_N1I@Z",
+        "?LoadOperand@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEAVVariable@3@@Z",
+        "?StoreValue@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEBVVariable@3@_N2I@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1Variable@BSScript@@QEAA@XZ"
+      ]
+    }
+  ]
+}

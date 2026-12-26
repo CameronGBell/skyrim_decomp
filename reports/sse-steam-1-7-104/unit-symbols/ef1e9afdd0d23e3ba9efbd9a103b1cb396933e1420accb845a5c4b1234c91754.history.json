@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef1e9afdd0d23e3ba9efbd9a103b1cb396933e1420accb845a5c4b1234c91754.json",
+  "versions": [
+    {
+      "sha256": "ef1e9afdd0d23e3ba9efbd9a103b1cb396933e1420accb845a5c4b1234c91754",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FixModDependencies@ModManager@@SAXXZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?ReadPluginsTxt@TESDataHandler@@SAXAEAV?$OwningArray5b6ed0@VBSFixedString@@VBSTArrayHeapAllocator@@@@_N@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?FindModByFileName_14016D1B0@TESDataHandler@@QEBAPEAVTESFile@@PEBD@Z",
+        "?CheckMastersPresent@TESFile@@QEBA_NXZ",
+        "?IsChecked@TESFile@@QEBA_NXZ",
+        "?SetChecked@TESFile@@QEAAX_N@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?WritePluginsTxt@TESDataHandler@@SAXAEAV?$OwningArray5b6ed0@PEAVTESFile@@VBSTArrayHeapAllocator@@@@@Z",
+        "?FreeStorage@@YAXAEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@PEAVTESFile@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

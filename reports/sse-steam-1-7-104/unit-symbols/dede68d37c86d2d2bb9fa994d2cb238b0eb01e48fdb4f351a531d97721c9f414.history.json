@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dede68d37c86d2d2bb9fa994d2cb238b0eb01e48fdb4f351a531d97721c9f414.json",
+  "versions": [
+    {
+      "sha256": "dede68d37c86d2d2bb9fa994d2cb238b0eb01e48fdb4f351a531d97721c9f414",
+      "base": null,
+      "added": [
+        "?GetGlyphShape@CompactedFont_e1a9a0@GFx@Scaleform@@QEBAXIPEAUGlyphPathIterator_e1a9a0@23@@Z",
+        "?ReadBounds@GlyphPathIterator_e1a9a0@GFx@Scaleform@@QEAAXI@Z",
+        "?readPathHeader@GlyphPathIterator_e1a9a0@GFx@Scaleform@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function96a1e0@@YAXPEAUCallbackParams_96a1e0@@@Z": {
+      "rva": 9871840,
+      "size": 301
+    },
+    "?UpdateSlider_96c340@Menu_96a1e0@@QEAAXII@Z": {
+      "rva": 9880384,
+      "size": null
+    },
+    "?g_player_96a1e0@@3PEAUPlayer_96a1e0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetTintMask_75ceb0@Player_96a1e0@@QEAAPEAUTintMask_96a1e0@@II@Z": {
+      "rva": 7720624,
+      "size": null
+    },
+    "?GetBaseNPC_69dcd0@Player_96a1e0@@QEAAPEAUBaseNPC_96a1e0@@XZ": {
+      "rva": 6937808,
+      "size": null
+    },
+    "?UpdateTint_3bfe40@BaseNPC_96a1e0@@QEAAXPEAUTintState_96a1e0@@PEAUTintMask_96a1e0@@_N2@Z": {
+      "rva": 3931712,
+      "size": null
+    },
+    "?ApplyTint_43d430@Player_96a1e0@@QEAAXPEAUTintState_96a1e0@@@Z": {
+      "rva": 4445232,
+      "size": null
+    },
+    "?Refresh_96be70@Menu_96a1e0@@QEAAXXZ": {
+      "rva": 9879152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function96a1e0@@YAXPEAUCallbackParams_96a1e0@@@Z",
+        "rva": "0x96a1e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSlider_96c340@Menu_96a1e0@@QEAAXII@Z",
+        "rva": "0x96c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_96a1e0@@3PEAUPlayer_96a1e0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTintMask_75ceb0@Player_96a1e0@@QEAAPEAUTintMask_96a1e0@@II@Z",
+        "rva": "0x75ceb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBaseNPC_69dcd0@Player_96a1e0@@QEAAPEAUBaseNPC_96a1e0@@XZ",
+        "rva": "0x69dcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateTint_3bfe40@BaseNPC_96a1e0@@QEAAXPEAUTintState_96a1e0@@PEAUTintMask_96a1e0@@_N2@Z",
+        "rva": "0x3bfe40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTint_43d430@Player_96a1e0@@QEAAXPEAUTintState_96a1e0@@@Z",
+        "rva": "0x43d430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Refresh_96be70@Menu_96a1e0@@QEAAXXZ",
+        "rva": "0x96be70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

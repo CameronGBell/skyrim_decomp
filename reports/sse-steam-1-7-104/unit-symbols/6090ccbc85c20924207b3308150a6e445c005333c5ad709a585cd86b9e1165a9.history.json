@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6090ccbc85c20924207b3308150a6e445c005333c5ad709a585cd86b9e1165a9.json",
+  "versions": [
+    {
+      "sha256": "6090ccbc85c20924207b3308150a6e445c005333c5ad709a585cd86b9e1165a9",
+      "base": null,
+      "added": [
+        "??1BSEffectShader@@UEAA@XZ",
+        "??_7BSEffectShader@@6BNiRefObject@@@",
+        "??_7BSEffectShader@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSEffectShader@@6BBSReloadShaderI@@@",
+        "?g_BSEffectShaderInstance@@3PEAVBSEffectShader@@EA",
+        "??1BSShader@@UEAA@XZ"
+      ]
+    }
+  ]
+}

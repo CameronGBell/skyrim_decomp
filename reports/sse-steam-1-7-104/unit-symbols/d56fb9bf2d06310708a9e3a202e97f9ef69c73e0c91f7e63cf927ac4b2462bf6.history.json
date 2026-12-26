@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d56fb9bf2d06310708a9e3a202e97f9ef69c73e0c91f7e63cf927ac4b2462bf6.json",
+  "versions": [
+    {
+      "sha256": "d56fb9bf2d06310708a9e3a202e97f9ef69c73e0c91f7e63cf927ac4b2462bf6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14181a0@@YA?AUResult_14181a0@@V?$shared_ptr@UDep_1417890@@@std@@AEBQEAUCounter_1417890@@GGAEAV?$weak_ptr@UItem_1417890@@@3@@Z",
+        "??$allocate_shared@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@AEAV?$shared_ptr@UDep_1417890@@@std@@AEBQEAUCounter_1417890@@AEAGAEAG@std@@YA?AV?$shared_ptr@UItem_1417890@@@0@AEBU?$Alloc_1417890@UItem_1417890@@@@AEAV?$shared_ptr@UDep_1417890@@@0@AEBQEAUCounter_1417890@@AEAG3@Z",
+        "?g_allocator_14181a0@@3UAllocatorHooks_14181a0@@A",
+        "?DeleteBoxed_1417720@@YAXPEAX@Z",
+        "??4OwnedHandle_14181a0@@QEAAAEAU0@$$QEAU0@@Z",
+        "??1?$shared_ptr@UDep_1417890@@@std@@QEAA@XZ",
+        "??1Result_14181a0@@QEAA@XZ",
+        "??1?$shared_ptr@UItem_1417890@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

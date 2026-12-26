@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f3d1276bb53afdfb89aa27ed993643dcc4b8c189a65463435612fe72b56173bd",
+        "object_sha256": "13efb718cf8862e75105c956a004110f0c6f3febc72f5dc57ea25d780cdd351e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/NonActorMagicCaster_5d8fa0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5d8fa0",
     "schema": 2,
-    "source_sha256": "f7e4c298e7155c995512b9eeff41bb75a6c6d2255dc8332f7a99a02f947a074b",
+    "source_sha256": "760beaf2cc941ac94662cd9f192e932a3f392246716d455e2e0793020237784f",
     "status": "pass",
     "symbols": [
       "?GetCasterAsActor@NonActorMagicCaster@@UEBAPEAVActor@@XZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "fa78e33448da2c2b27177991f5498b9bccfb9436cd81475e6f757f996d691da3",
           "code_sections": 2,
-          "object_sha256": "f3d1276bb53afdfb89aa27ed993643dcc4b8c189a65463435612fe72b56173bd"
+          "object_sha256": "13efb718cf8862e75105c956a004110f0c6f3febc72f5dc57ea25d780cdd351e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/NonActorMagicCaster_5d8fa0.cpp",
-          "source_revision": "f7e4c298e7155c995512b9eeff41bb75a6c6d2255dc8332f7a99a02f947a074b"
+          "source_revision": "760beaf2cc941ac94662cd9f192e932a3f392246716d455e2e0793020237784f"
         },
         "symbol_map_sha256": "f4bb98bc596258b89d0d909dd5a711663a7c53aa07906b84775d7340b53f2692",
         "target": {
@@ -200,7 +200,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/NonActorMagicCaster_5d8fa0.cpp",
-    "digest": "f7e4c298e7155c995512b9eeff41bb75a6c6d2255dc8332f7a99a02f947a074b",
+    "digest": "760beaf2cc941ac94662cd9f192e932a3f392246716d455e2e0793020237784f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/NonActorMagicCaster_5d8fa0.cpp",

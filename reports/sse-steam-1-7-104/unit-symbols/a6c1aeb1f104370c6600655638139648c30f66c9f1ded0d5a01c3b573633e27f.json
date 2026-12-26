@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function247c10@@YA_NPEAUHolder_247c10@@AEBUSmartPtr_247c10@@AEAU2@@Z": {
+      "rva": 2391056,
+      "size": 268
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function247c10@@YA_NPEAUHolder_247c10@@AEBUSmartPtr_247c10@@AEAU2@@Z",
+        "rva": "0x247c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

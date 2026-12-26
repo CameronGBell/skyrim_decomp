@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$_Insert_at@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@UOwned1303010@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@1@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@1@1@Z": {
+      "rva": 19935248,
+      "size": 632
+    },
+    "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@Z": {
+      "rva": 19921136,
+      "size": null
+    },
+    "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@UOwned1303010@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@Z": {
+      "rva": 19952080,
+      "size": null
+    },
+    "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long@": {
+      "rva": 28672168,
+      "size": null
+    },
+    "?_Xlength_error@std@@YAXPEBD@Z": {
+      "rva": 22703273,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$_Insert_at@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@UOwned1303010@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@1@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@1@1@Z",
+        "rva": "0x1303010",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@Z",
+        "rva": "0x12ff8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@UOwned1303010@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@Z",
+        "rva": "0x13071d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long@",
+        "rva": "0x1b580a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength_error@std@@YAXPEBD@Z",
+        "rva": "0x15a6ca9",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

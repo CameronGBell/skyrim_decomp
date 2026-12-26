@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37f6f3476d3bd26fda6805c21de49a57c0b053d0238fc438499888217c35f195.json",
+  "versions": [
+    {
+      "sha256": "37f6f3476d3bd26fda6805c21de49a57c0b053d0238fc438499888217c35f195",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Run@QueuedPromoteQuestTask@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?LoadPersistentRefChunk@BGSLocation@@QEAA_NAEAV?$BSTArray@UUnloadedRefData@@VBSTArrayHeapAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Run@QueuedPromoteReferencesTask@@UEAAXXZ",
+        "?Function3da3d0@TESQuest@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArray@UUnloadedRefData@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a640b86b55cc2a9683c656e0e32291fe5cb4b48e77ae2f4ed6d0c8b433e25f74.json",
+  "versions": [
+    {
+      "sha256": "a640b86b55cc2a9683c656e0e32291fe5cb4b48e77ae2f4ed6d0c8b433e25f74",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForEach5061d0@Member110@@QEAAXAEAUVisitor@@@Z",
+        "?g_tombstone20b3328@@3IA",
+        "?g_queuedTaskManager31eeb80@@3PEAVQueuedTaskManager51b280@@EA",
+        "?Function509820@QueuedTaskQueue51b280@@QEAAXPEAVQueuedTaskEntry51b280@@H@Z",
+        "??1QueuedTaskHandle51b280@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a1ef68f0b5c28678cac800d24a00a12f99ad6d971a6efeaca4a643fb70f457f.json",
+  "versions": [
+    {
+      "sha256": "8a1ef68f0b5c28678cac800d24a00a12f99ad6d971a6efeaca4a643fb70f457f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GDoneEffectGatherFunctor@StartSpellHelpers@@UEAAPEAXI@Z",
+        "??_GEffectGatherFunctor@StartSpellHelpers@@UEAAPEAXI@Z",
+        "??_GSpellEffectGatherFunctor@StartSpellHelpers@@UEAAPEAXI@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7ForEachActiveEffectVisitor@MagicTarget@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "??1DoneEffectGatherFunctor@StartSpellHelpers@@UEAA@XZ",
+        "??1SpellEffectGatherFunctor@StartSpellHelpers@@UEAA@XZ"
+      ]
+    }
+  ]
+}

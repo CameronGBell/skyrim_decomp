@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?SetMotionDriven@MovementControllerNPC@@UEAAXXZ": {
+      "rva": 7955792,
+      "size": 519
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_flyingSet3242398@@3PEBUMovementControllerActiveSetDescription@@EB": {
+      "rva": 52700056,
+      "size": null
+    },
+    "?ActivateSet@MovementControllerAI@@QEAA_NAEBUMovementControllerActiveSetDescription@@@Z": {
+      "rva": 18957696,
+      "size": null
+    },
+    "?DoSetMotionDrivenControlsWithTweener@MovementControllerNPC@@QEAAXXZ": {
+      "rva": 7964112,
+      "size": null
+    },
+    "?DoSetMotionDrivenControls@MovementControllerNPC@@QEAAXXZ": {
+      "rva": 7964016,
+      "size": null
+    },
+    "?g_directControlSet3242378@@3PEBUMovementControllerActiveSetDescription@@EB": {
+      "rva": 52700024,
+      "size": null
+    },
+    "?g_plannerDirectControlSet3242370@@3PEBUMovementControllerActiveSetDescription@@EB": {
+      "rva": 52700016,
+      "size": null
+    },
+    "?IsBlocked@MovementAgent@@QEAA_NXZ": {
+      "rva": 18704880,
+      "size": null
+    },
+    "?g_handlerKey3350f88@@3VBSFixedString@@B": {
+      "rva": 53809032,
+      "size": null
+    },
+    "?DoSetStaticPathing@MovementControllerNPC@@QEAAXXZ": {
+      "rva": 7964800,
+      "size": null
+    },
+    "?Function798900@MovementControllerNPC@@QEAAXXZ": {
+      "rva": 7964928,
+      "size": null
+    },
+    "?Function798450@MovementControllerNPC@@QEAAXXZ": {
+      "rva": 7963728,
+      "size": null
+    },
+    "?g_smallFlyingSet3242338@@3PEBUMovementControllerActiveSetDescription@@EB": {
+      "rva": 52699960,
+      "size": null
+    },
+    "?g_smallSet3242340@@3PEBUMovementControllerActiveSetDescription@@EB": {
+      "rva": 52699968,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotionDriven@MovementControllerNPC@@UEAAXXZ",
+        "rva": "0x796550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flyingSet3242398@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "rva": "0x3242398",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ActivateSet@MovementControllerAI@@QEAA_NAEBUMovementControllerActiveSetDescription@@@Z",
+        "rva": "0x1214580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoSetMotionDrivenControlsWithTweener@MovementControllerNPC@@QEAAXXZ",
+        "rva": "0x7985d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoSetMotionDrivenControls@MovementControllerNPC@@QEAAXXZ",
+        "rva": "0x798570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_directControlSet3242378@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "rva": "0x3242378",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_plannerDirectControlSet3242370@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "rva": "0x3242370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsBlocked@MovementAgent@@QEAA_NXZ",
+        "rva": "0x11d69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_handlerKey3350f88@@3VBSFixedString@@B",
+        "rva": "0x3350f88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoSetStaticPathing@MovementControllerNPC@@QEAAXXZ",
+        "rva": "0x798880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function798900@MovementControllerNPC@@QEAAXXZ",
+        "rva": "0x798900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function798450@MovementControllerNPC@@QEAAXXZ",
+        "rva": "0x798450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_smallFlyingSet3242338@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "rva": "0x3242338",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_smallSet3242340@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "rva": "0x3242340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

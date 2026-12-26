@@ -13,7 +13,7 @@
 // Reports the array of child shapes, then every child, then the base object, whose class description is the object at 0x3262090.
 void hkpConvexListShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    a_collector->AddArray("ChildPtrs", childShapes);
+    a_collector->AddArray(g_childPointersName, childShapes);
     for (std::int32_t i = 0; i < childShapes._size; ++i) {
         a_collector->addChildObject(nullptr, childShapes._data[i], nullptr);
     }

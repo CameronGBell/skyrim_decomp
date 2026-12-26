@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2c2a71e8221b6f7342af3bb0bd8dd6e40465f273df1a587749fc1fd7309031f3.json",
+  "versions": [
+    {
+      "sha256": "2c2a71e8221b6f7342af3bb0bd8dd6e40465f273df1a587749fc1fd7309031f3",
+      "base": null,
+      "added": [
+        "?Function142c180@@YAXAEAV?$vector@_NV?$allocator@_N@std@@@std@@AEB_N@Z",
+        "?_Insert_x@?$vector@_NV?$allocator@_N@std@@@std@@QEAA_KV?$_Vb_const_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@_K@Z"
+      ]
+    }
+  ]
+}

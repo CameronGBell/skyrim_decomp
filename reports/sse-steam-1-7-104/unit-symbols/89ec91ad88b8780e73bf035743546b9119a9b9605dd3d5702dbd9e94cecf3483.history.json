@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89ec91ad88b8780e73bf035743546b9119a9b9605dd3d5702dbd9e94cecf3483.json",
+  "versions": [
+    {
+      "sha256": "89ec91ad88b8780e73bf035743546b9119a9b9605dd3d5702dbd9e94cecf3483",
+      "base": null,
+      "added": [
+        "?ReportModule@ModuleLogger_ab30b0@@QEAAXP6AXPEBDPEAX@Z1@Z",
+        "__chkstk",
+        "__imp_GetModuleFileNameW_ab30b0",
+        "__imp_WcstombsS_ab30b0",
+        "?gFormat_ab30b0@@3QBDB",
+        "?FormatMessage_ab30b0@@YAXPEADHPEBD1@Z"
+      ]
+    }
+  ]
+}

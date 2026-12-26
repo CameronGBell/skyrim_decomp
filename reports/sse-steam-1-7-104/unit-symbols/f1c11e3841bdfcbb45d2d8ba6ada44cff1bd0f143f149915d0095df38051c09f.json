@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function75d8a0@@YA_NPEAUObj_75d8a0@@0PEBUVec3_75d8a0@@@Z": {
+      "rva": 7723168,
+      "size": 296
+    },
+    "?GetWorldSpace_75d8a0@@YAPEAUWorld_75d8a0@@PEAUObj_75d8a0@@@Z": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?GetDefaultObject_75d8a0@@YAPEAUDefaultObj_75d8a0@@I@Z": {
+      "rva": 1393728,
+      "size": null
+    },
+    "?GetLocationFromPosition_75d8a0@@YAPEAULocation_75d8a0@@PEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z": {
+      "rva": 3215344,
+      "size": null
+    },
+    "?g_zeroVec_75d8a0@@3UVec3_75d8a0@@A": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?CheckRef_75d8a0@@YA_NPEAUObj_75d8a0@@@Z": {
+      "rva": 3040992,
+      "size": null
+    },
+    "?CheckLocation_75d8a0@@YAHPEAUDefaultObj_75d8a0@@PEAULocation_75d8a0@@@Z": {
+      "rva": 3277120,
+      "size": null
+    },
+    "?CheckWorldPos_75d8a0@@YA_NPEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z": {
+      "rva": 3223312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function75d8a0@@YA_NPEAUObj_75d8a0@@0PEBUVec3_75d8a0@@@Z",
+        "rva": "0x75d8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace_75d8a0@@YAPEAUWorld_75d8a0@@PEAUObj_75d8a0@@@Z",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultObject_75d8a0@@YAPEAUDefaultObj_75d8a0@@I@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocationFromPosition_75d8a0@@YAPEAULocation_75d8a0@@PEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z",
+        "rva": "0x310ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroVec_75d8a0@@3UVec3_75d8a0@@A",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckRef_75d8a0@@YA_NPEAUObj_75d8a0@@@Z",
+        "rva": "0x2e66e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckLocation_75d8a0@@YAHPEAUDefaultObj_75d8a0@@PEAULocation_75d8a0@@@Z",
+        "rva": "0x320140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckWorldPos_75d8a0@@YA_NPEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z",
+        "rva": "0x312f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

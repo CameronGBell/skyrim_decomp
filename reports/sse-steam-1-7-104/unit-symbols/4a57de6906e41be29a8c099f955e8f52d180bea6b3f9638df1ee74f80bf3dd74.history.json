@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a57de6906e41be29a8c099f955e8f52d180bea6b3f9638df1ee74f80bf3dd74.json",
+  "versions": [
+    {
+      "sha256": "4a57de6906e41be29a8c099f955e8f52d180bea6b3f9638df1ee74f80bf3dd74",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1572fd0@@YAXPEAUOwner_1572fd0@@PEAVSource_1572fd0@@PEAX22@Z",
+        "??0ArrayBase_1572fd0@@QEAA@XZ",
+        "?ProcessA_1573b20@@YAXPEAUOwner_1572fd0@@PEAU?$ScrapArray_1572fd0@UElemA_1572fd0@@@@PEAX2@Z",
+        "?ResizeB_1573c50@@YAXPEAUOwner_1572fd0@@PEAU?$ScrapArray_1572fd0@UElemB_1572fd0@@@@IPEAX@Z",
+        "?Apply_158f800@@YAXPEAUSub_1572fd0@@PEAU?$ScrapArray_1572fd0@UElemA_1572fd0@@@@PEAU?$ScrapArray_1572fd0@UElemB_1572fd0@@@@PEAU?$ScrapArray_1572fd0@UElemC_1572fd0@@@@@Z",
+        "?Deallocate@ScrapAllocator_1572fd0@@QEAAXXZ",
+        "??1ArrayBase_1572fd0@@QEAA@XZ",
+        "??1?$ScrapArray_1572fd0@UElemA_1572fd0@@@@QEAA@XZ",
+        "??1?$ScrapArray_1572fd0@UElemB_1572fd0@@@@QEAA@XZ",
+        "??1?$ScrapArray_1572fd0@UElemC_1572fd0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

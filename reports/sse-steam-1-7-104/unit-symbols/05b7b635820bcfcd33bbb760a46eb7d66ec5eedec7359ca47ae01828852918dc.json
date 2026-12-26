@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveMotor@hkConstraintCinfo@@QEAAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z": {
+      "rva": 17372256,
+      "size": 183
+    },
+    "?SaveSpringDamperMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z": {
+      "rva": 17630672,
+      "size": null
+    },
+    "?SaveVelocityMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z": {
+      "rva": 17629760,
+      "size": null
+    },
+    "?SavePositionMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z": {
+      "rva": 17628720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveMotor@hkConstraintCinfo@@QEAAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z",
+        "rva": "0x1091460",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveSpringDamperMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z",
+        "rva": "0x10d05d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveVelocityMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z",
+        "rva": "0x10d0240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SavePositionMotor@@YAXPEAVhkpConstraintMotor@@AEAVNiStream@@@Z",
+        "rva": "0x10cfe30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

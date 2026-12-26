@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddLine@LineBatch_158f5b0@@QEAAXAEBUVec3_158f5b0@@0AEBUColor_158f5b0@@@Z": {
+      "rva": 22607280,
+      "size": 314
+    },
+    "?Flush_158f9d0@@YAPEAULineObj_158f5b0@@PEAULineBatch_158f5b0@@@Z": {
+      "rva": 22608336,
+      "size": null
+    },
+    "?g_scene_331d7c0@@3PEAVScene_158f5b0@@EA": {
+      "rva": 53598144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddLine@LineBatch_158f5b0@@QEAAXAEBUVec3_158f5b0@@0AEBUColor_158f5b0@@@Z",
+        "rva": "0x158f5b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Flush_158f9d0@@YAPEAULineObj_158f5b0@@PEAULineBatch_158f5b0@@@Z",
+        "rva": "0x158f9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scene_331d7c0@@3PEAVScene_158f5b0@@EA",
+        "rva": "0x331d7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

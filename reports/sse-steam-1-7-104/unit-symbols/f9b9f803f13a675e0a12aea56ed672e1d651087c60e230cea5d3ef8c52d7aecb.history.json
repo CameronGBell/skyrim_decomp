@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9b9f803f13a675e0a12aea56ed672e1d651087c60e230cea5d3ef8c52d7aecb.json",
+  "versions": [
+    {
+      "sha256": "f9b9f803f13a675e0a12aea56ed672e1d651087c60e230cea5d3ef8c52d7aecb",
+      "base": null,
+      "added": [
+        "?Functiond50f80@@YAPEAXPEAUOwner_d50f80@@PEBD@Z",
+        "?Functiond09c80@@YAPEAUASStringNode_d50f80@@PEAUStringManager_d50f80@@PEBD@Z",
+        "?Functiond0a7e0@@YAXPEAUASStringNode_d50f80@@@Z"
+      ]
+    }
+  ]
+}

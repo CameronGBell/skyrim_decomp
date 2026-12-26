@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function13aac90@@YAXPEBUSender13aac90@@$$QEAUMessage13aac90@@@Z": {
+      "rva": 20622480,
+      "size": 108
+    },
+    "??0Payload13aac90@@QEAA@$$QEAU0@@Z": {
+      "rva": 19851888,
+      "size": null
+    },
+    "?Send@Endpoint13aac90@@QEAAXUMessage13aac90@@I@Z": {
+      "rva": 20624816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function13aac90@@YAXPEBUSender13aac90@@$$QEAUMessage13aac90@@@Z",
+        "rva": "0x13aac90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Payload13aac90@@QEAA@$$QEAU0@@Z",
+        "rva": "0x12eea70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Send@Endpoint13aac90@@QEAAXUMessage13aac90@@I@Z",
+        "rva": "0x13ab5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

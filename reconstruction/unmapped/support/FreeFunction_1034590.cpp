@@ -15,7 +15,7 @@ namespace DirectX
 {
 template void OptimizeAlpha<false>(float* pX, float* pY, const float* pPoints, std::size_t cSteps);
 
-// Stores the 16 colours, with their alpha rounded and dithered when BC_FLAGS_DITHER_A is set, and encodes them with a colour key.
+// Encodes 16 colours into one BC1 block that keys out pixels by the alpha reference; BC_FLAGS_DITHER_A first rounds and dithers alpha.
 void D3DXEncodeBC1(std::uint8_t *pBC, const XMVECTOR *pColor, float alphaRef, std::uint32_t flags)
 {
 

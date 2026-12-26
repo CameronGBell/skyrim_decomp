@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function23b5c0@@YAXPEAUChanges_23b5c0@@PEAX@Z": {
+      "rva": 2340288,
+      "size": 317
+    },
+    "?HasOwner@ExtraList_23b5c0@@QEAA_NXZ": {
+      "rva": 1460288,
+      "size": null
+    },
+    "?GetBase@Owner_23b5c0@@QEAAPEAUBase_23b5c0@@XZ": {
+      "rva": 3049056,
+      "size": null
+    },
+    "?Contains@Base_23b5c0@@QEAA_NPEAUForm_23b5c0@@@Z": {
+      "rva": 1968656,
+      "size": null
+    },
+    "?GetOwner@ExtraList_23b5c0@@QEAAPEAXXZ": {
+      "rva": 1459568,
+      "size": null
+    },
+    "?SetOwner@ExtraList_23b5c0@@QEAAXPEAX@Z": {
+      "rva": 1441184,
+      "size": null
+    },
+    "?AddOwner@Entry_23b5c0@@QEAAXPEAX@Z": {
+      "rva": 2268592,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function23b5c0@@YAXPEAUChanges_23b5c0@@PEAX@Z",
+        "rva": "0x23b5c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasOwner@ExtraList_23b5c0@@QEAA_NXZ",
+        "rva": "0x164840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBase@Owner_23b5c0@@QEAAPEAUBase_23b5c0@@XZ",
+        "rva": "0x2e8660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Contains@Base_23b5c0@@QEAA_NPEAUForm_23b5c0@@@Z",
+        "rva": "0x1e0a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOwner@ExtraList_23b5c0@@QEAAPEAXXZ",
+        "rva": "0x164570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetOwner@ExtraList_23b5c0@@QEAAXPEAX@Z",
+        "rva": "0x15fda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddOwner@Entry_23b5c0@@QEAAXPEAX@Z",
+        "rva": "0x229db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1ItemVector1390bc0@@QEAA@XZ": {
+      "rva": 20515776,
+      "size": 122
+    },
+    "?DestroyLocal@ItemVector1390bc0@@QEAAXXZ": {
+      "rva": 20528496,
+      "size": null
+    },
+    "?clear@?$vector@VItem1390bc0@@V?$StdAllocator@VItem1390bc0@@@impl@bnet@@@std@@QEAAXXZ": {
+      "rva": 19960896,
+      "size": null
+    },
+    "?_Destroy@?$vector@VItem1390bc0@@V?$StdAllocator@VItem1390bc0@@@impl@bnet@@@std@@AEAAXPEAVItem1390bc0@@0@Z": {
+      "rva": 19960800,
+      "size": null
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?gGlobalFreeFn@@3P6AXPEAX@ZEA": {
+      "rva": 53830512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ItemVector1390bc0@@QEAA@XZ",
+        "rva": "0x1390bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyLocal@ItemVector1390bc0@@QEAAXXZ",
+        "rva": "0x1393d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?clear@?$vector@VItem1390bc0@@V?$StdAllocator@VItem1390bc0@@@impl@bnet@@@std@@QEAAXXZ",
+        "rva": "0x1309440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Destroy@?$vector@VItem1390bc0@@V?$StdAllocator@VItem1390bc0@@@impl@bnet@@@std@@AEAAXPEAVItem1390bc0@@0@Z",
+        "rva": "0x13093e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "rva": "0x3356370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

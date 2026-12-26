@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "73ba415bfdb183db4e90761d22b1ef0aa819a4101139e4a496b207c5d69b9055",
+        "object_sha256": "0445d11a17a30611a2dc1e4cfe27f6bfd79503ff7c72776edbad77de890cd377",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GFxValue.h",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "5432137bd14e2b411e2a88810186c546f94f4e02",
+    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851695763,
+    "run_id": 51941327158,
     "rva": "0x93c220",
     "schema": 2,
-    "source_sha256": "ede1f93242feffc50b9817a028bdc3a40efd1b1229c7b8c91f0b697cce61aca1",
+    "source_sha256": "a3c9123d8381f538e070e6b582d7e597ffc58d70a2e1140a298d43eb6a1ce1e0",
     "status": "pass",
     "symbols": [
       "??_GStealthMeter@@UEAAPEAXI@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "bf476010c7deb879e243518d2735ff5cb7414848156302f0484b05c99c242271",
           "code_sections": 1,
-          "object_sha256": "73ba415bfdb183db4e90761d22b1ef0aa819a4101139e4a496b207c5d69b9055"
+          "object_sha256": "0445d11a17a30611a2dc1e4cfe27f6bfd79503ff7c72776edbad77de890cd377"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/StealthMeter_93c220.cpp",
-          "source_revision": "ede1f93242feffc50b9817a028bdc3a40efd1b1229c7b8c91f0b697cce61aca1"
+          "source_revision": "a3c9123d8381f538e070e6b582d7e597ffc58d70a2e1140a298d43eb6a1ce1e0"
         },
         "symbol_map_sha256": "dd9e475783c6fba1fa54b34f5b1b16e1e9f1300bc66186fd9f5d4a5786264e5b",
         "target": {
@@ -194,7 +194,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/StealthMeter_93c220.cpp",
-    "digest": "ede1f93242feffc50b9817a028bdc3a40efd1b1229c7b8c91f0b697cce61aca1",
+    "digest": "a3c9123d8381f538e070e6b582d7e597ffc58d70a2e1140a298d43eb6a1ce1e0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GFxValue.h",

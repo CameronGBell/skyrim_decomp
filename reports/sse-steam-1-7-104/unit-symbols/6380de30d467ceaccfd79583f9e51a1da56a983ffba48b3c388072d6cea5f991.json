@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessClone@LinkedModifier_fa5670@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16406128,
+      "size": 212
+    },
+    "?ProcessClone@NiPSysAgeDeathModifier_fa6950@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16410960,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fac190@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16433552,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fad100@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16437504,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fb0a90@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16452240,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fb7e10@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16481808,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fbb920@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16496928,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fbc6a0@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16500384,
+      "size": 212
+    },
+    "?ProcessClone@NiPSysVolumeEmitter_fc0420@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16516128,
+      "size": 212
+    },
+    "?ProcessClone@LinkedModifier_fc11c0@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16519616,
+      "size": 212
+    },
+    "?ProcessClone@NiPSysModifier@@QEAAXPEAUNiCloningProcess@@@Z": {
+      "rva": 16388560,
+      "size": null
+    },
+    "?CalcHashCe25f0@@YAXPEAIPEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessClone@LinkedModifier_fa5670@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfa5670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@NiPSysAgeDeathModifier_fa6950@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfa6950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fac190@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfac190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fad100@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfad100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fb0a90@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfb0a90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fb7e10@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfb7e10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fbb920@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfbb920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fbc6a0@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfbc6a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@NiPSysVolumeEmitter_fc0420@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfc0420",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@LinkedModifier_fc11c0@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfc11c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessClone@NiPSysModifier@@QEAAXPEAUNiCloningProcess@@@Z",
+        "rva": "0xfa11d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcHashCe25f0@@YAXPEAIPEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

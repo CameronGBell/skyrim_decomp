@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04e541d5e74aa24717b4c0bec02ca57e9f2ad9607d68cc6bb2b569d0739c4189.json",
+  "versions": [
+    {
+      "sha256": "04e541d5e74aa24717b4c0bec02ca57e9f2ad9607d68cc6bb2b569d0739c4189",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0LinkAccountRequest_1437200@@QEAA@V?$shared_ptr@UState1305850@@@std@@0PEBDAEAUResponseHolder@@@Z",
+        "?Text_1b16948@@3QBDB",
+        "??0JsonServiceRequest@@QEAA@PEBD_NAEAUResponseHolder@@H@Z",
+        "??_7LinkAccountRequest_1437200@@6B@",
+        "?Text_1b16a10@@3QBDB",
+        "?AddQuotedName@JsonServiceRequest@@QEAAXPEBD@Z",
+        "?GetSessionValue1305380@@YA_KPEAUState1305850@@@Z",
+        "?Function13d70e0@SessionRequest1437000@@QEAAX_K@Z",
+        "?SetTargetValue13d70d0@LinkAccountRequest_1437200@@QEAAX_K@Z",
+        "?SetSessionId13d4890@LinkAccountRequest_1437200@@QEAAXPEBD@Z",
+        "?BeginJsonObject@@YAXPEAVRequestBody@@@Z",
+        "?GetSessionToken1305590@@YAPEBDPEAUState1305850@@@Z",
+        "?AddJsonText@@YAXPEAVRequestBody@@PEBD1@Z",
+        "?EndJsonObject@@YAXPEAVRequestBody@@@Z",
+        "??1?$shared_ptr@UState1305850@@@std@@QEAA@XZ",
+        "??1SessionRequest1437000@@UEAA@XZ"
+      ]
+    }
+  ]
+}

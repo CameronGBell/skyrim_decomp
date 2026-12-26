@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionabd180@HavokObj_abd180@@QEBAPEBURangeEntry_abd180@@_K@Z": {
+      "rva": 11260288,
+      "size": 92
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionabd180@HavokObj_abd180@@QEBAPEBURangeEntry_abd180@@_K@Z",
+        "rva": "0xabd180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bbf494192d6b31706db46ffc4224c4c7e1e401153fea850c8dbd0987fa233597.json",
+  "versions": [
+    {
+      "sha256": "bbf494192d6b31706db46ffc4224c4c7e1e401153fea850c8dbd0987fa233597",
+      "base": null,
+      "added": [
+        "?Functionb60870@hkpWorld_b60870@@QEAAXXZ",
+        "?SplitIsland@hkpWorld_b60870@@QEAAXPEAUhkpSimulationIsland_b60870@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/334deeaa41b72b15f4ea1580be71714617998d7dbe9871d325232f3665998156.json",
+  "versions": [
+    {
+      "sha256": "334deeaa41b72b15f4ea1580be71714617998d7dbe9871d325232f3665998156",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCapsule@1@AEBV2@@Z",
+        "?CalculateSupport@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@1@AEBV2@@Z",
+        "??$CalculateSupport@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCapsule@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCapsule@0@AEBV1@@Z",
+        "??$CalculateSupport@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCone@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCone@0@AEBV1@@Z",
+        "??$CheckIntersection@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCapsule@2@@CombatMathUtilities@@YA_NAEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCapsule@0@@Z",
+        "??$CheckIntersection@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCone@2@@CombatMathUtilities@@YA_NAEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCone@0@@Z",
+        "__xmm@80000000800000008000000080000000",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?UNIT_X@NiPoint3@@2V1@B",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@IEAAIAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?UpdateSimplex@CombatMathUtilities@@YA_NAEAV?$BSScrapArray@VNiPoint3@@@@AEAVNiPoint3@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@VNiPoint3@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

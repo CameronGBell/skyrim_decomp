@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf3bbb76771102440d700eb347ff313ef94e813c8e53b064c1752b116fed8f3e.json",
+  "versions": [
+    {
+      "sha256": "bf3bbb76771102440d700eb347ff313ef94e813c8e53b064c1752b116fed8f3e",
+      "base": null,
+      "added": [
+        "?updatewindow@@YAHPEAUz_stream@@I@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

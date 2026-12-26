@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?InitializePhysicsMemory10952f0@@YAXXZ": {
+      "rva": 17388272,
+      "size": 142
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?SetUpPhysicsMemory104b780@@YAXXZ": {
+      "rva": 17086336,
+      "size": null
+    },
+    "?instance@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PEAVHavokThreadMemorySink_10952f0@@EA": {
+      "rva": 53708568,
+      "size": null
+    },
+    "?storage@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PADA": {
+      "rva": 53708576,
+      "size": null
+    },
+    "??_7HavokThreadMemorySink_10952f0@@6B@": {
+      "rva": 27823112,
+      "size": null
+    },
+    "?Register@ThreadSink_10952f0@@QEAAXXZ": {
+      "rva": 13546384,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1ThreadSink_10952f0@@UEAA@XZ": {
+      "rva": 17389888,
+      "size": null
+    },
+    "??1?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@QEAA@XZ": {
+      "rva": 17390112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitializePhysicsMemory10952f0@@YAXXZ",
+        "rva": "0x10952f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpPhysicsMemory104b780@@YAXXZ",
+        "rva": "0x104b780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?instance@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PEAVHavokThreadMemorySink_10952f0@@EA",
+        "rva": "0x3338718",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?storage@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PADA",
+        "rva": "0x3338720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7HavokThreadMemorySink_10952f0@@6B@",
+        "rva": "0x1a88c08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@ThreadSink_10952f0@@QEAAXXZ",
+        "rva": "0xceb390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ThreadSink_10952f0@@UEAA@XZ",
+        "rva": "0x1095940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@QEAA@XZ",
+        "rva": "0x1095a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

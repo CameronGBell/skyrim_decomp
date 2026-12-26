@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5a5553af978017112211e07170e9689a0247916d1b412547da72913890e6aa6.json",
+  "versions": [
+    {
+      "sha256": "f5a5553af978017112211e07170e9689a0247916d1b412547da72913890e6aa6",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?RemoveFloatKey@TESImageSpaceModifier_2a7660@@QEAA_NPEAVNiFloatInterpolator_2a7660@@@Z",
+        "?RemoveColorKey@TESImageSpaceModifier_2a7660@@QEAA_NPEAVNiColorInterpolator_2a7660@@@Z",
+        "?g_keyTime_31a5810@@3MA",
+        "?Functionf60810@@YA_NMPEBXIPEAIE@Z",
+        "??_U@YAPEAX_K@Z",
+        "??1NiLinFloatKey_2a7660@@QEAA@XZ",
+        "??0NiLinFloatKey_2a7660@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "memcpy",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiObject_2a7660@@QEAA@XZ",
+        "??_7NiFloatData_2a7660@@6B@",
+        "?ReplaceAnim@NiFloatData_2a7660@@QEAAXPEAUNiLinFloatKey_2a7660@@IW4KeyType@@@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1NiLinColorKey_2a7660@@QEAA@XZ",
+        "??0NiLinColorKey_2a7660@@QEAA@XZ",
+        "??_7NiColorData_2a7660@@6B@",
+        "?ReplaceAnim@NiColorData_2a7660@@QEAAXPEAUNiLinColorKey_2a7660@@IW4KeyType@@@Z"
+      ]
+    }
+  ]
+}

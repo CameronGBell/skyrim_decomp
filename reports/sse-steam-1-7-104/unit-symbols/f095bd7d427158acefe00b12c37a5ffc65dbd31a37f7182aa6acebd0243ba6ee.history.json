@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f095bd7d427158acefe00b12c37a5ffc65dbd31a37f7182aa6acebd0243ba6ee.json",
+  "versions": [
+    {
+      "sha256": "f095bd7d427158acefe00b12c37a5ffc65dbd31a37f7182aa6acebd0243ba6ee",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "?ClearLists15d22c0@@YAXXZ",
+        "?g_ownedEntries369ad98@@3VOwnedEntryList15d22c0@@A",
+        "?Release10bd30@@YAXPEAUObject10bd30@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?g_registeredItems15cfde0@@3VRegisteredItemList15cfde0@@A",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

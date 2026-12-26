@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19812cc0d07d7ae75f3bda79f3a790a686a74ca58053396b915b8ef17637d122.json",
+  "versions": [
+    {
+      "sha256": "19812cc0d07d7ae75f3bda79f3a790a686a74ca58053396b915b8ef17637d122",
+      "base": null,
+      "added": [
+        "?CollectUnwornOutfitItems_233fd0@@YAXPEAUInventoryChanges_233fd0@@PEBUOutfit_233fd0@@PEAVItemCollector_233fd0@@@Z",
+        "?GetOutfitExtra@ExtraDataList_233fd0@@QEBAPEAUOutfitExtra_233fd0@@XZ",
+        "?IsWorn@ExtraDataList_233fd0@@QEBA_N_N0@Z",
+        "?GetCount@ExtraDataList_233fd0@@QEBAFXZ",
+        "?Add@ItemCollector_233fd0@@QEAAXPEAUBoundObject_233fd0@@AEBUUnwornItemRecord_233fd0@@@Z"
+      ]
+    }
+  ]
+}

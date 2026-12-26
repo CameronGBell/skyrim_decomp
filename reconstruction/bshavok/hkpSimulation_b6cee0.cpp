@@ -6,6 +6,7 @@
 // 0xb6cee0 hkpSimulation::Collide
 // CI hash: 0xb6cee0 ?Collide@hkpSimulation@@UEAAIXZ
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpSimulation_b6cee0.h"
 
 // Does the collision part of a step, under a timer. A step that stopped early is handed to 0xb6dcb0 instead. Otherwise passes the time

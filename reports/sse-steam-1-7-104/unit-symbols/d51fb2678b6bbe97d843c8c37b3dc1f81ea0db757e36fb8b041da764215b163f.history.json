@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d51fb2678b6bbe97d843c8c37b3dc1f81ea0db757e36fb8b041da764215b163f.json",
+  "versions": [
+    {
+      "sha256": "d51fb2678b6bbe97d843c8c37b3dc1f81ea0db757e36fb8b041da764215b163f",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1PhysicsSingleton10a1a60@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??1HeldObject_10a1b10@@QEAA@XZ",
+        "?g_routerTlsSlot325a844@@3IA",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "??_7CollectedSetting_10a1b10@@6B@",
+        "?CreateINISettingCollection@@YAPEAVINISettingCollection@@XZ",
+        "??1Setting@@UEAA@XZ",
+        "?g_singleton326fb78@@3PEAVPhysicsSingleton10a1a60@@EA"
+      ]
+    }
+  ]
+}

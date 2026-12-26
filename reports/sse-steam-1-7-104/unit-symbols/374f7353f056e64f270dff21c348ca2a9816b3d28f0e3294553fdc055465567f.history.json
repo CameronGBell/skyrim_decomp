@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/374f7353f056e64f270dff21c348ca2a9816b3d28f0e3294553fdc055465567f.json",
+  "versions": [
+    {
+      "sha256": "374f7353f056e64f270dff21c348ca2a9816b3d28f0e3294553fdc055465567f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function9ce6d0@@YAXPEAVIVirtualMachine@BSScript@@@Z",
+        "?g_file198cd38@@3QBDB",
+        "?g_folder198cd20@@3QBDB",
+        "?g_pathFormat17f6b9c@@3QBDB",
+        "?FormatString@@YAHPEAD_KPEBDZZ",
+        "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?Function9cf100@@YAXPEBDPEAVIVirtualMachine@BSScript@@@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?g_missingFile198cf80@@3QBDB",
+        "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

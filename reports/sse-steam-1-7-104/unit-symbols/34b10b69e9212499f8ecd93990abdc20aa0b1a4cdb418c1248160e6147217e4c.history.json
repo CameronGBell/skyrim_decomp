@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/34b10b69e9212499f8ecd93990abdc20aa0b1a4cdb418c1248160e6147217e4c.json",
+  "versions": [
+    {
+      "sha256": "34b10b69e9212499f8ecd93990abdc20aa0b1a4cdb418c1248160e6147217e4c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function913fe0@@YAXPEAUItemList_913fe0@@PEAUInventoryChanges_913fe0@@PEAXPEAUFilter_913fe0@@@Z",
+        "??0ArrayAlloc_913fe0@@QEAA@XZ",
+        "??0ArraySize_913fe0@@QEAA@XZ",
+        "?CreateRefHandle@OwnerRef_913fe0@@QEAAPEAUHandle_913fe0@@PEAU2@@Z",
+        "?g_nullHandle_913fe0@@3UHandle_913fe0@@A",
+        "?CollectEntries@InventoryChanges_913fe0@@QEAAXPEAXPEAUEntryArray_913fe0@@@Z",
+        "?Accept@Filter_913fe0@@QEAA_NPEAUInventoryEntry_913fe0@@@Z",
+        "?AddItem@ItemList_913fe0@@QEAAPEAUListItem_913fe0@@PEAUInventoryEntry_913fe0@@AEBUHandle_913fe0@@@Z",
+        "?SetupEntry_913fe0@@YAXPEAUInventoryEntry_913fe0@@PEAX@Z",
+        "??1InventoryEntry_913fe0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Free@ArrayAlloc_913fe0@@QEAAXXZ",
+        "??1ArraySize_913fe0@@QEAA@XZ",
+        "??1ArrayAlloc_913fe0@@QEAA@XZ",
+        "??1EntryArray_913fe0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

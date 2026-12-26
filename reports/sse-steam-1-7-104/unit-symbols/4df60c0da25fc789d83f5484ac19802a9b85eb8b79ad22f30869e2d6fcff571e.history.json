@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4df60c0da25fc789d83f5484ac19802a9b85eb8b79ad22f30869e2d6fcff571e.json",
+  "versions": [
+    {
+      "sha256": "4df60c0da25fc789d83f5484ac19802a9b85eb8b79ad22f30869e2d6fcff571e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function1555140@@YAXPEBUImageSpaceTexture_1555140@@I@Z",
+        "?g_shadowState_1555140@@3UShadowState_1555140@@A",
+        "?g_renderTargets_1555140@@3PAURenderTargetEntry_1555140@@A",
+        "?g_depthTargets_1555140@@3PAUDepthTargetEntry_1555140@@A",
+        "?g_depthDirty_1555140@@3_NA"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9fa39ffb6764b10712e7a4107057ed32a6f588381394ea673f95827485c04345",
+        "object_sha256": "890020787cbd4d1638df86a61477c096969408bed8ada0a5af31d287c0e71c57",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x8e50d0",
     "schema": 2,
-    "source_sha256": "a92c5617e60ebd992e91f31b2482856774d73b9190fd7b16a7fc3de3c0317ccc",
+    "source_sha256": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatPathingRequest@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "fc48e388341cb30aba8acb0ad4231afe29eca5ac34a4aea2818796d632d6d194",
           "code_sections": 4,
-          "object_sha256": "9fa39ffb6764b10712e7a4107057ed32a6f588381394ea673f95827485c04345"
+          "object_sha256": "890020787cbd4d1638df86a61477c096969408bed8ada0a5af31d287c0e71c57"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-          "source_revision": "a92c5617e60ebd992e91f31b2482856774d73b9190fd7b16a7fc3de3c0317ccc"
+          "source_revision": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256"
         },
         "symbol_map_sha256": "182bf6be07f6c9e68ba4a17854cfd7d795a8d46207aaf8a1b579f514889d8a65",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-    "digest": "a92c5617e60ebd992e91f31b2482856774d73b9190fd7b16a7fc3de3c0317ccc",
+    "digest": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",

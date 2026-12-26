@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "73c3c04ca6a0de076f9844a879982d10d422fa0bb76ed968e4ba6f009c2c9ace",
+        "object_sha256": "f273ac548101a2987cc0c3e3ee49309936b7f41589c1b0d7baf3a8f3086424b4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/ActiveMagicEffect_9fbb50.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x9fbb50",
     "schema": 2,
-    "source_sha256": "88949fa96d720a43337f6ee67f3e9839975a16b19e70329b32eb6ce22cc87eeb",
+    "source_sha256": "7d15e088229ab17e73d15ae6c92e8cedb2aeb4ed8869adee2fa72dd169b0f00d",
     "status": "pass",
     "symbols": [
       "?GetCasterActor@ActiveMagicEffect@papyrus@@SAPEAVActor@@PEAVVM@@IPEAVActiveEffect@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "edfc83ca7b1fb9765be5ece735d80e769d82ea71d6a1e2433f31d4cf5e8a5522",
           "code_sections": 2,
-          "object_sha256": "73c3c04ca6a0de076f9844a879982d10d422fa0bb76ed968e4ba6f009c2c9ace"
+          "object_sha256": "f273ac548101a2987cc0c3e3ee49309936b7f41589c1b0d7baf3a8f3086424b4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/ActiveMagicEffect_9fbb50.cpp",
-          "source_revision": "88949fa96d720a43337f6ee67f3e9839975a16b19e70329b32eb6ce22cc87eeb"
+          "source_revision": "7d15e088229ab17e73d15ae6c92e8cedb2aeb4ed8869adee2fa72dd169b0f00d"
         },
         "symbol_map_sha256": "f0fd3bf662832a922c57d877b07a63edf99afdd7d59d8daf2ed69a4610b255c1",
         "target": {
@@ -200,7 +200,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/ActiveMagicEffect_9fbb50.cpp",
-    "digest": "88949fa96d720a43337f6ee67f3e9839975a16b19e70329b32eb6ce22cc87eeb",
+    "digest": "7d15e088229ab17e73d15ae6c92e8cedb2aeb4ed8869adee2fa72dd169b0f00d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/ActiveMagicEffect_9fbb50.cpp",

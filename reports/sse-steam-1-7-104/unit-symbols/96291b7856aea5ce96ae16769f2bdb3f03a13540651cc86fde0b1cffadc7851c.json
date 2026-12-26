@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Hazard@@QEAA@PEAVBGSHazard7ed910@@PEAVTESObjectCELL2d6f80@@AEBUNiPoint3@@PEBI@Z": {
+      "rva": 8313104,
+      "size": 277
+    },
+    "??0TESObjectREFR2dd7d0@@QEAA@XZ": {
+      "rva": 3004368,
+      "size": null
+    },
+    "??_7Hazard@@6BTESForm2dd7d0@@@": {
+      "rva": 26478040,
+      "size": null
+    },
+    "??_7Hazard@@6BBSHandleRefObject2dd7d0@@@": {
+      "rva": 26479368,
+      "size": null
+    },
+    "??_7Hazard@@6BAnimationEventSink2dd7d0@@@": {
+      "rva": 26479392,
+      "size": null
+    },
+    "??_7Hazard@@6BAnimationGraphHolder2dd7d0@@@": {
+      "rva": 26479416,
+      "size": null
+    },
+    "?Function2f0c00@TESObjectREFR2dd7d0@@QEAAXPEAVTESForm2dd7d0@@@Z": {
+      "rva": 3083264,
+      "size": null
+    },
+    "?Function2f0ef0@TESObjectREFR2dd7d0@@QEAAXAEBUNiPoint3@@@Z": {
+      "rva": 3084016,
+      "size": null
+    },
+    "?g_null219e55c@@3IA": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?Function300c90@Hazard@@QEAAXPEBI@Z": {
+      "rva": 3148944,
+      "size": null
+    },
+    "?Function2d6f80@TESObjectCELL2d6f80@@QEAAXPEAVTESObjectREFR2dd7d0@@_N@Z": {
+      "rva": 2977664,
+      "size": null
+    },
+    "??1TESObjectREFR2dd7d0@@UEAA@XZ": {
+      "rva": 3004128,
+      "size": null
+    },
+    "??1Handle19adc0@@QEAA@XZ": {
+      "rva": 1682880,
+      "size": null
+    },
+    "??1Pointer2f8070@@QEAA@XZ": {
+      "rva": 3113072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Hazard@@QEAA@PEAVBGSHazard7ed910@@PEAVTESObjectCELL2d6f80@@AEBUNiPoint3@@PEBI@Z",
+        "rva": "0x7ed910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TESObjectREFR2dd7d0@@QEAA@XZ",
+        "rva": "0x2dd7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Hazard@@6BTESForm2dd7d0@@@",
+        "rva": "0x19405d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Hazard@@6BBSHandleRefObject2dd7d0@@@",
+        "rva": "0x1940b08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Hazard@@6BAnimationEventSink2dd7d0@@@",
+        "rva": "0x1940b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Hazard@@6BAnimationGraphHolder2dd7d0@@@",
+        "rva": "0x1940b38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2f0c00@TESObjectREFR2dd7d0@@QEAAXPEAVTESForm2dd7d0@@@Z",
+        "rva": "0x2f0c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2f0ef0@TESObjectREFR2dd7d0@@QEAAXAEBUNiPoint3@@@Z",
+        "rva": "0x2f0ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_null219e55c@@3IA",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function300c90@Hazard@@QEAAXPEBI@Z",
+        "rva": "0x300c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2d6f80@TESObjectCELL2d6f80@@QEAAXPEAVTESObjectREFR2dd7d0@@_N@Z",
+        "rva": "0x2d6f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESObjectREFR2dd7d0@@UEAA@XZ",
+        "rva": "0x2dd6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Handle19adc0@@QEAA@XZ",
+        "rva": "0x19adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Pointer2f8070@@QEAA@XZ",
+        "rva": "0x2f8070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

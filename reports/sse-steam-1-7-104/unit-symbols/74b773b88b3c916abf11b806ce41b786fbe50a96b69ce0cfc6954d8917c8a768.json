@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1420330@@YA?AV?$FixedVectorOf@UHeaderView1420330@@$06@@AEBUHeaders1420330@@@Z": {
+      "rva": 21103408,
+      "size": 194
+    },
+    "?push_back@?$FixedVectorOf@UHeaderView1420330@@$06@@QEAAXAEBUHeaderView1420330@@@Z": {
+      "rva": 21105664,
+      "size": null
+    },
+    "??1?$FixedVectorOf@UHeaderView1420330@@$06@@QEAA@XZ": {
+      "rva": 21091808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1420330@@YA?AV?$FixedVectorOf@UHeaderView1420330@@$06@@AEBUHeaders1420330@@@Z",
+        "rva": "0x1420330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?push_back@?$FixedVectorOf@UHeaderView1420330@@$06@@QEAAXAEBUHeaderView1420330@@@Z",
+        "rva": "0x1420c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$FixedVectorOf@UHeaderView1420330@@$06@@QEAA@XZ",
+        "rva": "0x141d5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

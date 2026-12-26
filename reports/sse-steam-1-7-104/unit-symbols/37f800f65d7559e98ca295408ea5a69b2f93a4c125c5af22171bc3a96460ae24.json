@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?_Destroy@?$vector@UObj13e4fb0@@V?$StdAllocator@UObj13e4fb0@@@impl@bnet@@@std@@AEAAXPEAUObj13e4fb0@@0@Z": {
+      "rva": 20860848,
+      "size": 69
+    },
+    "??1Part13d2cf0@@QEAA@XZ": {
+      "rva": 20786416,
+      "size": null
+    },
+    "??1DualBufferHolder12f9f40@@QEAA@XZ": {
+      "rva": 19898176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?_Destroy@?$vector@UObj13e4fb0@@V?$StdAllocator@UObj13e4fb0@@@impl@bnet@@@std@@AEAAXPEAUObj13e4fb0@@0@Z",
+        "rva": "0x13e4fb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Part13d2cf0@@QEAA@XZ",
+        "rva": "0x13d2cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DualBufferHolder12f9f40@@QEAA@XZ",
+        "rva": "0x12f9f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

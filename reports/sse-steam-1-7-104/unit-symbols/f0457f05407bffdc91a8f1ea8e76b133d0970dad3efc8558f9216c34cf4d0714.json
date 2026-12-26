@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearIslands@World_b2bd30@@QEAAXPEAX@Z": {
+      "rva": 11713840,
+      "size": 183
+    },
+    "?RemoveReference@RefObj_b2bd30@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?Cleanup@Island_b2bd30@@QEAAXPEAX@Z": {
+      "rva": 11713008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearIslands@World_b2bd30@@QEAAXPEAX@Z",
+        "rva": "0xb2bd30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@RefObj_b2bd30@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Island_b2bd30@@QEAAXPEAX@Z",
+        "rva": "0xb2b9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

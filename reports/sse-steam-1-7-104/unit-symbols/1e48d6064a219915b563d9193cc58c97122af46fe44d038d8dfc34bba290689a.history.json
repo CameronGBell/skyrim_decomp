@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e48d6064a219915b563d9193cc58c97122af46fe44d038d8dfc34bba290689a.json",
+  "versions": [
+    {
+      "sha256": "1e48d6064a219915b563d9193cc58c97122af46fe44d038d8dfc34bba290689a",
+      "base": null,
+      "added": [
+        "__imp_timeGetDevCaps",
+        "?scePadInit2@@YAHPEBUUnit_e7b3c0@@@Z",
+        "?g_padInitialized_e7b3c0@@3_NA",
+        "?SetAllocFn_e7b3c0@@YAXPEAX@Z",
+        "?SetFreeFn_e7b3c0@@YAXPEAX@Z",
+        "?setTimerResolution@@YAXI@Z",
+        "?InitPadBackend_e7b3c0@@YA_NXZ"
+      ]
+    }
+  ]
+}

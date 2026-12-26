@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e959702c04d83b54c7a41317892b9a335df18561f1fb4db60deffcb937267d0b.json",
+  "versions": [
+    {
+      "sha256": "e959702c04d83b54c7a41317892b9a335df18561f1fb4db60deffcb937267d0b",
+      "base": null,
+      "added": [
+        "?RemoveAtImpl@ModelLoaderScatterTable@@QEAA?AUIterator@1@AEBU21@@Z",
+        "?GenerateCRC_2a1950@@YAXAEAII@Z"
+      ]
+    }
+  ]
+}
