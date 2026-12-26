@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0ad0ea3223d072ea4021854fdc7c2bff5cf9579fc2485a0aca8026eec9d59f3c",
+        "object_sha256": "6c0418c01e2b5fe422ea28187a19b8a0d6dcded491adf02ba1b40f6ca295f199",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/MovementTweenerAgentAnimationDriven_7aac20.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f5ef55c9566e1c594f0f359360a00c8f7a07c810",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "fd1b0adf2eaa6d568d1411c9c7e8296e632eb15b",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51834334680,
+    "run_id": 51858399867,
     "rva": "0x7aac20",
     "schema": 2,
-    "source_sha256": "0de43e87b362522eb8496b1069838b12cebbe4cbd291928736848957b1e1e5b8",
+    "source_sha256": "16c83b2493c7f8ad310eebe40c2eb9a37dc5eafeb9ba52d8994e419d2ad9a9f4",
     "status": "pass",
     "symbols": [
       "?Reset@MovementTweenerAgentAnimationDriven@@UEAAXXZ"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "77df352a8d96e0eec4fda5ea3006451f9310b0ee7826d6f5a47203924cb66f86",
           "code_sections": 3,
-          "object_sha256": "0ad0ea3223d072ea4021854fdc7c2bff5cf9579fc2485a0aca8026eec9d59f3c"
+          "object_sha256": "6c0418c01e2b5fe422ea28187a19b8a0d6dcded491adf02ba1b40f6ca295f199"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/MovementTweenerAgentAnimationDriven_7aac20.cpp",
-          "source_revision": "0de43e87b362522eb8496b1069838b12cebbe4cbd291928736848957b1e1e5b8"
+          "source_revision": "16c83b2493c7f8ad310eebe40c2eb9a37dc5eafeb9ba52d8994e419d2ad9a9f4"
         },
         "symbol_map_sha256": "11eb5390a2538e1b4a632fd527ee416686d340587d0732d35f1e4b87fe475217",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/MovementTweenerAgentAnimationDriven_7aac20.cpp",
-    "digest": "0de43e87b362522eb8496b1069838b12cebbe4cbd291928736848957b1e1e5b8",
+    "digest": "16c83b2493c7f8ad310eebe40c2eb9a37dc5eafeb9ba52d8994e419d2ad9a9f4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/MovementTweenerAgentAnimationDriven_7aac20.cpp",

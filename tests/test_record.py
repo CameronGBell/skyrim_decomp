@@ -379,6 +379,27 @@ class PushRetryTests(unittest.TestCase):
                 record.record_and_push(Path('.'), 'x', [1], b'', 'Record', model='m', task_id='t')
         self.assertEqual([call.args[1] for call in commands.call_args_list], ['add', 'commit', 'push'])
 
+    def test_a_push_refused_for_the_lock_of_the_ref_is_a_lost_race_and_tried_again(self):
+        from unittest import mock
+        pushes = []
+
+        def git(root, *args, **kwargs):
+            if args[0] == 'push':
+                pushes.append(args)
+                if len(pushes) == 1:
+                    return subprocess.CompletedProcess(
+                        args, 1, "!\tHEAD:refs/heads/main\t[remote rejected] (cannot lock ref 'refs/heads/main': is at "
+                        '1 but expected 2)\nDone\n', 'error: failed to push some refs\n')
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        with (mock.patch.object(record, 'apply', return_value={'recorded': [1], 'files': ['h']}),
+              mock.patch.object(record.giveup, 'retire', return_value=[]),
+              mock.patch.object(record, 'git', side_effect=git) as commands):
+            done = record.record_and_push(Path('.'), 'x', [1], b'', 'Record', model='m', task_id='t')
+        self.assertTrue(done['pushed'])
+        self.assertEqual([call.args[1] for call in commands.call_args_list],
+                         ['add', 'commit', 'push', 'fetch', 'rebase', 'push'])
+
     def test_non_fast_forward_is_fetched_rebased_and_pushed(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

@@ -4,7 +4,7 @@
 // hkpCollisionCallbackUtil, hkpEndOfStepCallbackUtil: EXE_RTTI STANDIN; partial views with the bases that the type information gives them; only what the code uses is declared
 // unk28: GUESS(low)
 // hkReferencedObject, hkpConstraintListener: from bshavok/hkReferencedObject.h and bshavok/hkpConstrainedSystemFilter_ba56a0.h, labelled there
-// hkpWorldPostSimulationListener: from skyrim/ai/NavmeshMovementPostPhysicsListener_66f8f0.h, labelled there
+// hkpWorldPostSimulationListener, postSimulationCallback, hkpWorld: from skyrim/ai/NavmeshMovementPostPhysicsListener_66f8f0.h, labelled there
 // hkpWorldExtension, Unk_03, a_world: from unmapped/support/hkpWorld_b597b0.h, labelled there
 // Ownerb58d80, Functionb58d80, Ownerb59140, Functionb59140: from bshavok/Ownerb58d80.h and bshavok/Ownerb59140.h, labelled there (included by the .cpp)
 #pragma once
@@ -18,6 +18,8 @@
 
 class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpWorldPostSimulationListener
 {
+public:
+    void postSimulationCallback(hkpWorld* a_world) override;  // declared only
 };
 
 class hkpCollisionCallbackUtil : public hkpWorldExtension, public hkpConstraintListener
