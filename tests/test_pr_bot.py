@@ -277,6 +277,53 @@ class MainRedTests(unittest.TestCase):
         with mock.patch.object(bot, 'run', answer):
             self.assertEqual(pr_bot.Bot.fetch_main_red(bot), 'abc')
 
+    @staticmethod
+    def history(*rows):
+        """First parents, newest first: (minutes ago, subject[, committer])."""
+        return ''.join(f'{100_000 - 60 * ago}\t{who[0] if who else "bot@example.com"}\t{subject}\n'
+                       for ago, subject, *who in rows)
+
+    GITHUB = 'noreply@github.com'
+    SQUASH = 'Reconstruct 2 functions (0x10, 0x20) (#7)'
+
+    def test_a_commit_pushed_before_the_record_of_an_earlier_squash_is_unsettled(self):
+        squash = (3, self.SQUASH, self.GITHUB)
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Add 1 near-miss file (#8)', self.GITHUB), squash)))
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Record 0x30'), squash)))
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Other'), (1, 'Record 0x100, 0x200'), squash)))
+
+    def test_recorded_atomic_old_or_unrelated_commits_leave_a_failure_standing(self):
+        squash = (3, self.SQUASH, self.GITHUB)
+        for rows in ([(0, 'Record 0x10, 0x20'), squash],
+                     [(0, 'Fix a tool (#9)', self.GITHUB), (1, 'Record 0x20'), squash],
+                     [(0, 'Merge contributor PR #7 from someone'), (0, self.SQUASH)],
+                     [(0, 'Fix a tool (#9)', self.GITHUB), (31, self.SQUASH, self.GITHUB)],
+                     [(0, 'Reconstruct the poll loop (#9)', self.GITHUB)],
+                     []):
+            self.assertFalse(pr_bot.awaits_records(self.history(*rows)), rows)
+
+    def test_an_unsettled_failure_leaves_the_verdict_to_the_run_before_it(self):
+        run = lambda c, sha='s': {'conclusion': c, 'head_sha': sha}
+        waiting = {'gap', 'gap2'}.__contains__
+        self.assertIsNone(pr_bot.red_run([run('failure', 'gap'), run('failure', 'gap2'), run('success')], waiting))
+        self.assertEqual(pr_bot.red_run([run('failure', 'gap'), run('failure', 'abc'), run('success')], waiting), 'abc')
+        self.assertEqual(pr_bot.red_run([run('failure', 'abc'), run('failure', 'gap')], waiting), 'abc')
+
+    def test_the_real_subject_is_recognised_and_an_unreadable_commit_keeps_its_failure(self):
+        subject = pr_bot.squash_message(7, 'a', 1, [0x10, 0x20])[0]
+        self.assertTrue(pr_bot.SQUASH_SUBJECT.fullmatch(subject))
+        bot = FakeBot(self.work)
+        for code, out, expected in ((0, self.history((1, subject, self.GITHUB)).encode(), None), (128, b'', 'a' * 40)):
+            def answer(argv, **_kwargs):
+                if argv[0] == 'gh':
+                    rows = dict(workflow_runs=[dict(conclusion='failure', head_sha='a' * 40),
+                                               dict(conclusion='success', head_sha='b' * 40)])
+                    return subprocess.CompletedProcess(argv, 0, json.dumps(rows).encode(), b'')
+                return subprocess.CompletedProcess(argv, code, out if argv[1] == 'log' else b'', b'')
+
+            with mock.patch.object(bot, 'run', answer):
+                self.assertEqual(pr_bot.Bot.fetch_main_red(bot), expected)
+
     def test_lookup_is_cached_for_the_ttl(self):
         now, calls = [1000.0], []
         watch = pr_bot.MainWatch(lambda: calls.append(1) or 'abc', clock=lambda: now[0], ttl=120)

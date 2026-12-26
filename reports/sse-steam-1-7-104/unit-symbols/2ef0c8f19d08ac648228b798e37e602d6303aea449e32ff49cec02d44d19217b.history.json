@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ef0c8f19d08ac648228b798e37e602d6303aea449e32ff49cec02d44d19217b.json",
+  "versions": [
+    {
+      "sha256": "2ef0c8f19d08ac648228b798e37e602d6303aea449e32ff49cec02d44d19217b",
+      "base": null,
+      "added": [
+        "?Function11018e0@@YAHPEAX00@Z",
+        "?g_alloc_11018e0@@3UAlloc_11018e0@@A",
+        "Functionaa3780",
+        "Function11019a0"
+      ]
+    }
+  ]
+}
