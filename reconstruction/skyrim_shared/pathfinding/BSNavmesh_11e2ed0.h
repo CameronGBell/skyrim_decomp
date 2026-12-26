@@ -5,6 +5,8 @@
 // BSNavmesh::Function11e2ed0, unk00, unk30: GUESS(low)
 // BSNavmeshPoint, BSNavmeshFilter, BSNavmeshCandidates, BSNavmeshLookup, find, indices, unk08, count, BSNavmeshTolerance, BSNavmeshMeasure, BSNavmeshTestBit, a_point, a_filter, a_flags, a_bit: GUESS(low) STANDIN; the names the merged unmapped/support/BSNavmesh_11e3050.h uses
 // best, minimum, candidates, close, candidateCount, i, index, delta: GUESS(low)
+// BSNavmesh::FindCrossedEdge11e5450, vertexData, unk18, NavmeshEdgeHit11e5450, a_hit, a_triangleIndex, a_skippedEdge, a_start, a_end: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -12,6 +14,8 @@
 
 struct BSNavmeshPoint;
 struct BSNavmeshFilter;
+struct NavmeshEdgeHit11e5450;
+class NiPoint3;
 
 // The triangles that share a grid cell.
 struct BSNavmeshCandidates
@@ -55,11 +59,17 @@ public:
     // Returns the triangle nearest to a point, or 0xFFFF when there is none.
     unsigned short Function11e2ed0(const BSNavmeshPoint* a_point, const BSNavmeshFilter* a_filter);  // compared: 0x11e2ed0
 
+    // Finds the edge of a triangle that the line from a_start to a_end crosses; see NavmeshEdgeHit11e5450.
+    void FindCrossedEdge11e5450(NavmeshEdgeHit11e5450& a_hit, std::uint16_t a_triangleIndex, std::int32_t a_skippedEdge,
+                                const NiPoint3& a_start, const NiPoint3& a_end) const;  // compared: 0x11e5450
+
 private:
     // Presumably measures how far a point is from a triangle.
     bool BSNavmeshMeasure(unsigned short, const BSNavmeshPoint*, const BSNavmeshFilter*, float*);  // callee at 0x11e38d0
 
-    std::uint8_t       unk00[0x28];  // 00
+    std::uint8_t       unk00[0x10];  // 00
+    const NiPoint3*    vertexData;   // 10
+    std::uint8_t       unk18[0x10];  // 18
     BSNavmeshTriangle* triangles;    // 28
     std::uint8_t       unk30[0x70];  // 30
     BSNavmeshLookup    meshGrid;     // A0

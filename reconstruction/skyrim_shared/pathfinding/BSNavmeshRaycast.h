@@ -2,8 +2,9 @@
 // Code origin: adapted from the public sibling; the second exit-edge search, the steps toward the centre of the triangle and the edge information follow the pinned image listing; the operators of NiPoint3 are plain member-by-member arithmetic written for this unit, independently of the point classes listed below as similar (only the names are the community ones).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:268
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:241 is the source of FindMatchingEdgeFunctorUseHandles::operator() (adapted; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410b0000_b_o2.cpp:669
-// Adapted bodies: BSNavmeshRaycast::Cast, BSFastNavmeshTriHandle (copy constructor, and BSFastNavmeshTriHandle::operator= with the helper Set it goes through), FindMatchingEdgeFunctorUseHandles, NullEdgeTraversalFunctor and BSNavmesh::GetCenter from the first sibling source; CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter from the second (CC0-1.0).
+// Adapted bodies: BSNavmeshRaycast::Cast, BSFastNavmeshTriHandle (copy constructor, and BSFastNavmeshTriHandle::operator= with the helper Set it goes through), FindMatchingEdgeFunctorUseHandles::operator(), NullEdgeTraversalFunctor and BSNavmesh::GetCenter from the first sibling source; CheckNavmeshLineOfSightFilter and CheckPathingLineOfSightFilter from the second (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:6952 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)

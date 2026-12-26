@@ -1,8 +1,10 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; momusdigital/f4_decomp@ac7151ed cited for a resemblance only).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // bnet::impl::FixedString: EXE_RTTI; the type information names the narrow string
 // WideString1349f30: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426c0000_3_gs.cpp:68 resembles FixedString::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports FixedString::operator= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426c0000_3_gs.cpp:68 (CC0-1.0)
 // Char, Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
 #pragma once
 
@@ -46,6 +48,14 @@ public:
             append(other.data(), other.size());
         }
         other.clear();
+        return *this;
+    }
+
+    // Takes over the other string's text and keeps the other string as it is.
+    FixedString& operator=(const FixedString& other)  // compared: 0x1264400
+    {
+        clear();
+        append(other.data(), other.size());
         return *this;
     }
 
