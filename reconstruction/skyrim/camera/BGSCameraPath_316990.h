@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header).
 // Code origin: declarations follow the pinned image listing and the cited sibling body.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_f_f4.cpp:139
 // BGSCameraPath, InitParents, CreateChildArray, FixNextPaths, pChildPaths, pParentPath, pPrevPath, NiFormArray, GetIndexForForm, InsertFormAt, BGSCameraPathManager, GetRootPathArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetFormFile, AddFormCompileIndex, LookupFormByID: GUESS(low); the names of the accepted unit skyrim/interface/BGSMenuDisplayObject_1d8ff0.h for these functions

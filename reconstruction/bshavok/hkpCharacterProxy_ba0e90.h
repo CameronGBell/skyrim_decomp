@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkClass_b05680.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCharacterProxy, manifold, bodies, phantoms, listeners, hkpRigidBody, hkpPhantom, hkpCharacterProxyListener: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what this function needs is declared
 // CalcContentStatistics, a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of hkReferencedObject's slot 02 and its parameters, as hkpCdBody_b3fce0.h declares them
 // unk10, unk50, g_str_19faed0, g_str_19faee0, g_str_19faef0, Slot01: GUESS(low); offsets and sizes are from the listing
