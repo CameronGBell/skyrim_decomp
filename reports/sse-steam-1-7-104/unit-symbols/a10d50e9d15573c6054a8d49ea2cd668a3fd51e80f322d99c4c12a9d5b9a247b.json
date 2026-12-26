@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaScrapAlloc@@$0CA@@@@Z": {
+      "rva": 4253872,
+      "size": 262
+    },
+    "?g_calendar21a05d0@@3PEAVCalendar@@EA": {
+      "rva": 35259856,
+      "size": null
+    },
+    "?GetDaysPassed@Calendar@@QEBAIXZ": {
+      "rva": 6578176,
+      "size": null
+    },
+    "?EMPTY@BSStringT@@2QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Allocate@BSTObjectArenaScrapAlloc@@QEAAPEAX_K@Z": {
+      "rva": 13516656,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
+        "rva": "0x40e8b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "rva": "0x21a05d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDaysPassed@Calendar@@QEBAIXZ",
+        "rva": "0x646000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EMPTY@BSStringT@@2QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@BSTObjectArenaScrapAlloc@@QEAAPEAX_K@Z",
+        "rva": "0xce3f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

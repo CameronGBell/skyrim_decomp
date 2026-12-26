@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/492c11e15b89e22cddd93ce93f32ebd61205ba5e45b850afbba28dcfd61f3f69.json",
+  "versions": [
+    {
+      "sha256": "492c11e15b89e22cddd93ce93f32ebd61205ba5e45b850afbba28dcfd61f3f69",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ResetExpirationTimer@FlameProjectile@@QEAAXXZ",
+        "??1ImpactData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?SpawnMuzzleFlash@Projectile@@QEAAXXZ"
+      ]
+    }
+  ]
+}

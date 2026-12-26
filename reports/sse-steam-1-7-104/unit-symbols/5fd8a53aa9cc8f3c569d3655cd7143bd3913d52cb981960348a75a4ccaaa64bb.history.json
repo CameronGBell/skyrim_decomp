@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5fd8a53aa9cc8f3c569d3655cd7143bd3913d52cb981960348a75a4ccaaa64bb.json",
+  "versions": [
+    {
+      "sha256": "5fd8a53aa9cc8f3c569d3655cd7143bd3913d52cb981960348a75a4ccaaa64bb",
+      "base": null,
+      "added": [
+        "?GetTargetPos@BGSCameraShot@@QEAA?AUNiPoint3@@XZ",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?GetTargetPercentagePos@VATS@@QEAA?AUNiPoint3@@M@Z",
+        "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
+        "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA",
+        "?Function8f9310@PlayerCamera@@QEAAXMMM@Z"
+      ]
+    }
+  ]
+}
