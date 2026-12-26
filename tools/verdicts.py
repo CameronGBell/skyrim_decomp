@@ -50,9 +50,11 @@ KINDS = {
         'none',
         'Read the notes under the function, fix the ground they name and push.'),
     'debt': (
-        'The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment.',
+        'The function already failed to match before this PR; it does not block, is not recorded and is not named in '
+        'the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, '
+        'named by the PR or not, and the comment lists it.',
         'none',
-        'Nothing is asked of this PR.'),
+        'Nothing is asked of this PR, unless the comment lists the function as holding it.'),
     'held': (
         'The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged.',
         'none',

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/099b1aa2a19b1313755c48e8e64d192f885cff1cfde14cf161363bf21186c7ba.json",
+  "versions": [
+    {
+      "sha256": "099b1aa2a19b1313755c48e8e64d192f885cff1cfde14cf161363bf21186c7ba",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveGame@CombatPathState8dc6a0@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?SaveReference@BGSSaveGameBuffer@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@I@Z",
+        "?SaveGame@AreaLocation@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?SaveGame@AITimer@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SaveForm@BGSSaveGameBuffer@@QEAAXPEAVTESForm@@I@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

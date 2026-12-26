@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4e7a1398f93f7ce261a22249e2937873e7ee752c8bd05d49105e589c1195e94.json",
+  "versions": [
+    {
+      "sha256": "a4e7a1398f93f7ce261a22249e2937873e7ee752c8bd05d49105e589c1195e94",
+      "base": null,
+      "added": [
+        "?isValid@hkbPoweredRagdollControlsModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?g_poseMatchingBone0Path19e4b58@@3QBDB",
+        "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "?g_poseMatchingBone1Path19e4b88@@3QBDB",
+        "?g_poseMatchingBone2Path19e4bb8@@3QBDB",
+        "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB",
+        "?g_bonesPath19d7e68@@3QBDB",
+        "?g_boneWeightsPath19d35c8@@3QBDB",
+        "?g_bonesAndBoneWeightsError19e4bf0@@3QBDB"
+      ]
+    }
+  ]
+}

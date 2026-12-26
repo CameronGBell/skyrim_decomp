@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e67bb4d0879a863254313b32693e49c493e0a11c99938fbbe776612d7bfe62fd.json",
+  "versions": [
+    {
+      "sha256": "e67bb4d0879a863254313b32693e49c493e0a11c99938fbbe776612d7bfe62fd",
+      "base": null,
+      "added": [
+        "?isValid@hkbPoseMatchingGenerator@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?isValid@hkbBlenderGenerator@@QEBA_NAEAVhkStringPtr@@@Z",
+        "?g_rootBoneIndexPath19dd2e0@@3QBDB",
+        "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "?g_otherBoneIndexPath19d0958@@3QBDB",
+        "?g_anotherBoneIndexPath19d0968@@3QBDB",
+        "?g_pelvisIndexPath19d0a38@@3QBDB",
+        "?g_missingBoneIndicesError19e43d0@@3QBDB",
+        "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "?g_repeatedBoneIndicesError19e4400@@3QBDB"
+      ]
+    }
+  ]
+}

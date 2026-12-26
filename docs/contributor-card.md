@@ -268,6 +268,8 @@ The bot's one sticky comment on your PR ends with a table that names a verdict p
 accepted, so you can see whose move it is. Accepted functions and ones that already failed before your PR are
 not named. A strike is recorded only by a maintainer, from a completed CI hash comparison that contradicts a
 function your PR explicitly claims; three active strikes stop automatic intake (`tools/contributor_standing.py`).
+An accepted function in a unit or header your PR changes is different, whether your PR names it or not: it has to
+match on both hosts with your version, and holds the PR when it does not, even if it already failed before.
 The table below is generated from `tools/verdicts.py`.
 
 <!-- verdicts:start -->
@@ -280,7 +282,7 @@ The table below is generated from `tools/verdicts.py`.
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
 | `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents, R41 a loop that null-tests its own iterator) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |
-| `debt` | The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment. | none | Nothing is asked of this PR. |
+| `debt` | The function already failed to match before this PR; it does not block, is not recorded and is not named in the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, named by the PR or not, and the comment lists it. | none | Nothing is asked of this PR, unless the comment lists the function as holding it. |
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 
