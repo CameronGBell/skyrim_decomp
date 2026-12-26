@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functionf869a0@Ownerf869a0@@QEAAXPEAVNiRotKey@@IW4KeyType@@@Z": {
+      "rva": 16279968,
+      "size": 134
+    },
+    "?g_keyDeleteTable@@3PAY05P6AXPEAX@ZA": {
+      "rva": 53602048,
+      "size": null
+    },
+    "?g_keySizeTable@@3PAY05EA": {
+      "rva": 53603200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf869a0@Ownerf869a0@@QEAAXPEAVNiRotKey@@IW4KeyType@@@Z",
+        "rva": "0xf869a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_keyDeleteTable@@3PAY05P6AXPEAX@ZA",
+        "rva": "0x331e700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_keySizeTable@@3PAY05EA",
+        "rva": "0x331eb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

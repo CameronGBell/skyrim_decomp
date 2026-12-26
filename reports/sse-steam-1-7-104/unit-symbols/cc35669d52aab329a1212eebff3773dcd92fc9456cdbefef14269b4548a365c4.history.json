@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc35669d52aab329a1212eebff3773dcd92fc9456cdbefef14269b4548a365c4.json",
+  "versions": [
+    {
+      "sha256": "cc35669d52aab329a1212eebff3773dcd92fc9456cdbefef14269b4548a365c4",
+      "base": null,
+      "added": [
+        "?LoadGame@SavedObjectTime8bb2c0@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ",
+        "?LoadGame@AITimer@@QEAAXPEAVBGSLoadGameBuffer@@@Z"
+      ]
+    }
+  ]
+}

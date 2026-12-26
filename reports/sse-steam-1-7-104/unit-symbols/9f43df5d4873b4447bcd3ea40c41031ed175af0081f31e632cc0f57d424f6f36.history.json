@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f43df5d4873b4447bcd3ea40c41031ed175af0081f31e632cc0f57d424f6f36.json",
+  "versions": [
+    {
+      "sha256": "9f43df5d4873b4447bcd3ea40c41031ed175af0081f31e632cc0f57d424f6f36",
+      "base": null,
+      "added": [
+        "?Functionf82170@NiPathController_f82170@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?Functionef7cf0@NiTimeController_f82170@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?Functionf841c0@NiPathController_f82170@@QEAAXXZ",
+        "?Allocate_eac790@@YAPEAX_K@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

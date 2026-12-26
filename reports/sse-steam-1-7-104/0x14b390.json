@@ -1,0 +1,195 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "5bcfb724116fa4876bfcaef83bd4f9ff146f34cd9b8dfbe20d36588da5da44ab",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/magic/EffectSetting.h",
+          "reconstruction/skyrim_shared/magic/EffectSetting_14b390.cpp",
+          "reconstruction/skyrim_shared/magic/EffectSetting_14b390.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e74046898644909b3b2045bd7903fe0198cd1f86",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "a091dc258f4200a4eeb43d01f45eb5c5130a985a",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "68aef1d04c2d91186d9d777ab5629125dab895ced94a777d2118bf4eab37fbab",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "bcdd968789600aabce7b8e58ea510bffe4fe28f498169d9af7d9da0d4087d10e",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51961268805,
+    "rva": "0x14b390",
+    "schema": 2,
+    "source_sha256": "4bbdd500d5cb9660db597bc172fc9c631b5dd7a5fc55e9aa25bc849d11a5aa6a",
+    "status": "pass",
+    "symbols": [
+      "?MatchesFilter@EffectSetting_14b390@@QEAA_NPEBVEffectSetting@@_NI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "68aef1d04c2d91186d9d777ab5629125dab895ced94a777d2118bf4eab37fbab",
+      "normalized_sha256": "bcdd968789600aabce7b8e58ea510bffe4fe28f498169d9af7d9da0d4087d10e",
+      "rva": 1356688,
+      "size": 171
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/magic/EffectSetting_14b390.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x14b390",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "7eeb51847b461d65ced322169658c2ee085b0d05ff09b73c4c383b56db4be1ee",
+          "code_sections": 1,
+          "object_sha256": "5bcfb724116fa4876bfcaef83bd4f9ff146f34cd9b8dfbe20d36588da5da44ab"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 171,
+          "code_bytes_total": 171,
+          "eh": {
+            "bytes": 20,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1356688,
+          "size": 171,
+          "symbol": "?MatchesFilter@EffectSetting_14b390@@QEAA_NPEBVEffectSetting@@_NI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/magic/EffectSetting_14b390.cpp",
+          "source_revision": "4bbdd500d5cb9660db597bc172fc9c631b5dd7a5fc55e9aa25bc849d11a5aa6a"
+        },
+        "symbol_map_sha256": "b7825ecfe184da89c8d6e6d6dd24bc41548e2ee7747c06714e47fc55121f8d60",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14b390"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/magic/EffectSetting_14b390.cpp",
+    "digest": "4bbdd500d5cb9660db597bc172fc9c631b5dd7a5fc55e9aa25bc849d11a5aa6a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/magic/EffectSetting.h",
+      "reconstruction/skyrim_shared/magic/EffectSetting_14b390.cpp",
+      "reconstruction/skyrim_shared/magic/EffectSetting_14b390.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b7825ecfe184da89c8d6e6d6dd24bc41548e2ee7747c06714e47fc55121f8d60.json",
+    "sha256": "b7825ecfe184da89c8d6e6d6dd24bc41548e2ee7747c06714e47fc55121f8d60"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

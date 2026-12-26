@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7825ecfe184da89c8d6e6d6dd24bc41548e2ee7747c06714e47fc55121f8d60.json",
+  "versions": [
+    {
+      "sha256": "b7825ecfe184da89c8d6e6d6dd24bc41548e2ee7747c06714e47fc55121f8d60",
+      "base": null,
+      "added": [
+        "?MatchesFilter@EffectSetting_14b390@@QEAA_NPEBVEffectSetting@@_NI@Z"
+      ]
+    }
+  ]
+}

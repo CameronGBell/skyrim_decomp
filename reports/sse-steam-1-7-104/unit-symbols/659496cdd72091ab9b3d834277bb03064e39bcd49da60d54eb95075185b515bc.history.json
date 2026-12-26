@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/659496cdd72091ab9b3d834277bb03064e39bcd49da60d54eb95075185b515bc.json",
+  "versions": [
+    {
+      "sha256": "659496cdd72091ab9b3d834277bb03064e39bcd49da60d54eb95075185b515bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadEffectChunk@EnchantmentItem_150880@@QEAAXPEAVTESFile@@PEAX@Z",
+        "?GetTESChunkID_1cdc10@@YAIPEAVTESFile@@@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "?AddCompileIndex_1e6d00@@YAXPEAIPEAVTESFile@@@Z",
+        "?LookupByID_1e5860@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVEffectSetting@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Effect_150880@@QEAA@PEAVEffectSetting@@MII@Z",
+        "?SeekNextSubrecord_1cdc60@@YA_NPEAVTESFile@@@Z",
+        "?Load_1483b0@Effect_150880@@QEAA_NPEAVTESFile@@PEAX@Z",
+        "?AddEffect_151140@EnchantmentItem_150880@@QEAAXPEAVEffect_150880@@@Z",
+        "?g_loadingEffect219def8@@3PEAVEffect_150880@@EA",
+        "??1Effect_150880@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?IsHostile_1489c0@Effect_150880@@QEAA_NXZ"
+      ]
+    }
+  ]
+}
