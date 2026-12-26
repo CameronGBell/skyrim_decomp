@@ -1,4 +1,4 @@
-// Source exposure: binary-only (names and declarations from the pinned image listing).
+// Source exposure: binary-analysis (names and declarations from the pinned image listing).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
