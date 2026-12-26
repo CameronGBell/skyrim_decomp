@@ -1,14 +1,15 @@
 // Source exposure: mixed (the pinned image listing; declarations of bscore/BSTScatterTable.h and bscore/BSFixedString.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the table code is the shared template in bscore/BSTScatterTable.h.
 // SPDX-License-Identifier: CC0-1.0
-// ScatterTableTraits_45b1a0: GUESS(low)
+// ScatterTableTraits_45b1a0: GUESS(low); stand-in, the original key and value types are not known
 // KeyType, ValueType, EntryType, HashPolicy, StorageType, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableFixedStorage: from bscore/BSTScatterTable.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
 
-// The table of 0x45b1a0: from a pooled string to a pointer. Its 16 entries lie inside the table itself.
+// The table of 0x45b1a0. That it goes from a pooled string to a pointer is a guess: the function only shows a key and a
+// value of eight bytes each. Its 16 entries lie inside the table itself.
 struct ScatterTableTraits_45b1a0
 {
     typedef BSFixedString KeyType;

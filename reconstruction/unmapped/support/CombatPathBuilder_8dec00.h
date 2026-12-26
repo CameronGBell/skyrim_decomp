@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathBuilder, CombatPathBuilder::ctor, IPathBuilder, IPathBuilder::~IPathBuilder, FindTriangleForLocationWaterFilter: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPathPoint, CombatPathRequest, CombatPathController, PathRequestPtr, PathControllerPtr, CombatPathLocation, PathWaterQuery, PathingManagerBase, PathingManager, g_pathingManager, request, controller, currentLocation, startPoint, ptr, refCount, waterHeight, unk00, unk08, unk0C, unk48, unk4C, FindTriangle, SetFromPoint, GetWaterHeight, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low)
-// Origin note: PathRequestPtr::operator= resembles the intrusive smart pointer in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 
 #include <cstddef>
@@ -29,8 +28,7 @@ struct CombatPathPoint
 class CombatPathRequest
 {
 public:
-    virtual ~CombatPathRequest();  // 00
-
+    std::uint8_t unk00[0x08];    // 00
     long refCount;               // 08
     std::uint32_t unk0C;         // 0C
     CombatPathPoint startPoint;  // 10
@@ -56,25 +54,6 @@ struct PathRequestPtr
         }
     }
     ~PathRequestPtr();
-
-    // Shares the other holder's request; the reference that was held is given up and the last one deletes.
-    inline PathRequestPtr& operator=(const PathRequestPtr& a_rhs)
-    {
-        CombatPathRequest* const source = a_rhs.ptr;
-        CombatPathRequest* const old = ptr;
-        if (source != old) {
-            if (source != nullptr) {
-                // The count is shared between threads, so it is bumped atomically.
-                _InterlockedIncrement(&source->refCount);
-            }
-            ptr = source;
-            // The count is shared between threads; the last release deletes the request.
-            if (old != nullptr && _InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
 
     CombatPathRequest* ptr;  // 00
 };
@@ -146,7 +125,6 @@ class CombatPathBuilder : public IPathBuilder
 {
 public:
     CombatPathBuilder(const PathRequestPtr& a_request, const PathControllerPtr& a_controller);  // compared: 0x8dec00
-    ~CombatPathBuilder() override;
 
     PathRequestPtr request;              // 08
     PathControllerPtr controller;        // 10

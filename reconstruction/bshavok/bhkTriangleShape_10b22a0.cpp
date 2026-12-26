@@ -1,5 +1,5 @@
 // Source exposure: mixed (the sibling decompilation momusdigital/fnv_decomp; the pinned image listing; declarations of bshavok/bhkTriangleShape_10b21a0.h, bshavok/bhkRigidBody.h and bshavok/bhkConvexTransformShape_10acb20.h, labelled there).
-// Code origin: the byte swapping of the twelve values is adapted from the sibling decompilation listed below; class, members and calls are those of bshavok/bhkTriangleShape_10b21a0.h. Stamped as a twin of exemplar 0x109f750 (unmapped/support/Function_109f750).
+// Code origin: the byte swapping of the twelve values is adapted from the sibling decompilation listed below; class, members and calls are those of bshavok/bhkTriangleShape_10b21a0.h.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:2963
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:3021
 // SPDX-License-Identifier: CC0-1.0
