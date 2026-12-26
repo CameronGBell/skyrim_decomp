@@ -191,7 +191,9 @@ public:
     LockFreeQueueNode* head;                                                   // 08
     LockFreeQueueNode* tail;                                                   // 10
     std::uint32_t deleteBatchSize;                                             // 18
-    // volatile: every thread goes through this list without a lock when it looks for nodes that it may free (0x19e980), while the queue is shared; as in the merged SynchronizedQueue_19a310.h
+    // That this pointer itself is volatile is inferred: AllocateInterface (0x19c630) reads it anew for each of the two
+    // entries it hands out, and the merged SynchronizedQueue_19c630.h, _19a310.h and _19e980.h declare it so.
+    // volatile: threads share the queue without a lock; 0x19cf80 takes a node off with an interlocked compare-exchange
     HazardPointer* volatile hazardPointers;                                    // 20
     ThreadSpecificInterfaceManager<LockFreeQueueInterface>* interfaceManager;  // 28
     std::uint32_t count;                                                       // 30

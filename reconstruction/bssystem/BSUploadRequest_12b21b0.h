@@ -59,7 +59,7 @@ struct RequestBlock12b2560
     void* block;  // 00
 };
 
-// An owned object with a virtual destructor.
+// An owned object.
 struct RequestObject12b2560
 {
     // Starts without an object.

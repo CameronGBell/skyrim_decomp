@@ -58,7 +58,7 @@ namespace BSPlatform
         a_other.unk98 = 0;
     }
 
-    // Stores a pointer of unknown meaning; the number and the flag beside it start at zero and false.
+    // Takes over the result and the callback and stores a pointer of unknown meaning; the number and the flag beside it start at zero and false.
     BSUploadWithProgressRequest::BSUploadWithProgressRequest(void* a_unk88, RequestResult12b3440&& a_result, UploadCallback&& a_callback) :
         BSAsyncRequest(std::move(a_result), std::move(a_callback)),
         unk88(a_unk88),

@@ -71,7 +71,7 @@ public:
         }
     };
 
-    // Starts empty, with a pointer to the first array.
+    // Starts empty, with a pointer to the first array. The last member is not set.
     Obj3de840() :
         unk38(nullptr),
         unk40(),
