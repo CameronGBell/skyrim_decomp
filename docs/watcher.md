@@ -20,9 +20,9 @@ Run one bot process per GitHub login. The bot self-assigns when it starts work o
 For manual work, self-assign in GitHub before writing to the PR. After 6 hours without activity from you on the PR, that
 assignment is removed too; a comment keeps it.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The bot works on up to three PRs at a time, with two more waiting for CI or a review ([service setup](pr-bot-service.md)).
+The bot works on up to three PRs at a time, or the number its operator set, with two more waiting for CI or a review ([service setup](pr-bot-service.md)).
 Separately, an operator holds at most 5 open
-claims, those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
+claims (two more than the PRs at a time when that is above three), those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:

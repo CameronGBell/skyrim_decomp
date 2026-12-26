@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc63f6947ca1cdfc3382592efb6360b9f250246fcf5f1eaff0b08f116c2a76cd.json",
+  "versions": [
+    {
+      "sha256": "bc63f6947ca1cdfc3382592efb6360b9f250246fcf5f1eaff0b08f116c2a76cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?FadeInSPG@BSTempEffectSPG@@SAXPEAVBGSShaderParticleGeometryData@@M@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?AllEffectsMap@BSTempEffectSPG@@2U?$BSTHashMap@PEAVBGSShaderParticleGeometryData@@PEAVBSTempEffectSPG@@@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z",
+        "??_7BSTempEffectSPG@@6B@",
+        "?CreateGeometry@BSTempEffectSPG@@QEAAXXZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$PointerMapTraits@PEAVBGSShaderParticleGeometryData@@PEAVBSTempEffectSPG@@@@@@QEAA_NAEBQEAVBGSShaderParticleGeometryData@@AEBQEAVBSTempEffectSPG@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?Function784ad0@ProcessLists@@QEAAXPEAVBSTempEffect@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

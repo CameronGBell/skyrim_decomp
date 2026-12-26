@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ActivatedReference@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z": {
+      "rva": 6977472,
+      "size": 318
+    },
+    "?ActivatedReference@CombatController@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z": {
+      "rva": 5640032,
+      "size": null
+    },
+    "?IsOnMount@Actor@@QEBA_NXZ": {
+      "rva": 2644528,
+      "size": null
+    },
+    "?GetMountInteraction@Actor@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@@@@Z": {
+      "rva": 3041040,
+      "size": null
+    },
+    "?IsInteractionTarget@RefrInteraction@@QEBA_NPEBVTESObjectREFR@@@Z": {
+      "rva": 7915120,
+      "size": null
+    },
+    "?g_actor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?IsOnFlyingMount@Actor@@QEBA_NXZ": {
+      "rva": 6994704,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?Function75dc90@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7724176,
+      "size": null
+    },
+    "?Dismount@Actor@@QEAA_NXZ": {
+      "rva": 6996576,
+      "size": null
+    },
+    "?InitiateClearMountPosition@Actor@@QEAAXXZ": {
+      "rva": 6997808,
+      "size": null
+    },
+    "?Function6be200@Actor@@QEAA_NXZ": {
+      "rva": 7070208,
+      "size": null
+    },
+    "?Function6abe40@Actor@@QEAA_NPEAV1@@Z": {
+      "rva": 6995520,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VRefrInteraction@@@@QEAA@XZ": {
+      "rva": 1555552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ActivatedReference@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z",
+        "rva": "0x6a77c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ActivatedReference@CombatController@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z",
+        "rva": "0x560f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOnMount@Actor@@QEBA_NXZ",
+        "rva": "0x285a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMountInteraction@Actor@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@@@@Z",
+        "rva": "0x2e6710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInteractionTarget@RefrInteraction@@QEBA_NPEBVTESObjectREFR@@@Z",
+        "rva": "0x78c670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOnFlyingMount@Actor@@QEBA_NXZ",
+        "rva": "0x6abb10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function75dc90@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x75dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Dismount@Actor@@QEAA_NXZ",
+        "rva": "0x6ac260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitiateClearMountPosition@Actor@@QEAAXXZ",
+        "rva": "0x6ac730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6be200@Actor@@QEAA_NXZ",
+        "rva": "0x6be200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6abe40@Actor@@QEAA_NPEAV1@@Z",
+        "rva": "0x6abe40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VRefrInteraction@@@@QEAA@XZ",
+        "rva": "0x17bc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

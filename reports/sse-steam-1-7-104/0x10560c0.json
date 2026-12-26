@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0b375fa509d6c149362e3a80fc32ba2743c254fbee00c355cca4b43dd21db236",
+        "object_sha256": "3325d60e7645677c7ffd41fed1f4012b631aa0f22306d42c165f870ba52bd229",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -36,10 +36,12 @@
           "reconstruction/bshavok/bhkRigidBody.h",
           "reconstruction/bshavok/bhkRigidBody_10568d0.h",
           "reconstruction/bshavok/bhkRigidBody_10572a0.h",
+          "reconstruction/bshavok/hkAabb.h",
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
@@ -50,7 +52,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "754e1172a6deb67a927911dcc56cd78ed68732ab",
+    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +63,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "71f2dc229c442a1a4ad49cbe8683e9825859bd01",
+    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +76,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51814016611,
+    "run_id": 51887779028,
     "rva": "0x10560c0",
     "schema": 2,
-    "source_sha256": "acfcdd28e1ff22fed04a9a1fe9805a6ffc3a91c6dcba3a5c340cf1491d795448",
+    "source_sha256": "29b6aec72369c99982ae031202b03db1a31719d3fdc3d8e77fa75b2dcdbf32ac",
     "status": "pass",
     "symbols": [
       "?ConvertCinfo@@YAAEAUbhkRigidBodyCinfo@@AEAU1@AEBUbhkRigidBodyCinfoBefore59@@@Z"
@@ -113,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "a764592ad9ef7022d9729a7bc7f667b8666c243750ba034beed38c9cab6a9f4c",
           "code_sections": 1,
-          "object_sha256": "0b375fa509d6c149362e3a80fc32ba2743c254fbee00c355cca4b43dd21db236"
+          "object_sha256": "3325d60e7645677c7ffd41fed1f4012b631aa0f22306d42c165f870ba52bd229"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -174,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_1055e40.cpp",
-          "source_revision": "acfcdd28e1ff22fed04a9a1fe9805a6ffc3a91c6dcba3a5c340cf1491d795448"
+          "source_revision": "29b6aec72369c99982ae031202b03db1a31719d3fdc3d8e77fa75b2dcdbf32ac"
         },
         "symbol_map_sha256": "d5b4ecc98eb9a5b2a73b31a790ec762670ed19baf85e812565ef332ae35081cb",
         "target": {
@@ -187,7 +189,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_1055e40.cpp",
-    "digest": "acfcdd28e1ff22fed04a9a1fe9805a6ffc3a91c6dcba3a5c340cf1491d795448",
+    "digest": "29b6aec72369c99982ae031202b03db1a31719d3fdc3d8e77fa75b2dcdbf32ac",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -197,10 +199,12 @@
       "reconstruction/bshavok/bhkRigidBody.h",
       "reconstruction/bshavok/bhkRigidBody_10568d0.h",
       "reconstruction/bshavok/bhkRigidBody_10572a0.h",
+      "reconstruction/bshavok/hkAabb.h",
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Add@ConstraintQueue@@QEAAXPEAVhkReferencedObject@@0HH@Z": {
+      "rva": 12059248,
+      "size": 164
+    },
+    "?Lock@ConstraintQueue@@SAXXZ": {
+      "rva": 11152112,
+      "size": null
+    },
+    "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?AddReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?Unlock@ConstraintQueue@@SAXXZ": {
+      "rva": 11152208,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Add@ConstraintQueue@@QEAAXPEAVhkReferencedObject@@0HH@Z",
+        "rva": "0xb80270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lock@ConstraintQueue@@SAXXZ",
+        "rva": "0xaa2af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unlock@ConstraintQueue@@SAXXZ",
+        "rva": "0xaa2b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

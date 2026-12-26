@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85e77f0d36c5e697c973e85837d399b49f28892f3f63d541803122ae81e5c50d.json",
+  "versions": [
+    {
+      "sha256": "85e77f0d36c5e697c973e85837d399b49f28892f3f63d541803122ae81e5c50d",
+      "base": null,
+      "added": [
+        "?CalcKeepInstance@TESQuest@@QEAAXXZ",
+        "??0BGSInstancedQuestObjective@@QEAA@PEAVBGSQuestObjective@@I@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??8@YA_NAEBVBGSInstancedQuestObjective@@0@Z"
+      ]
+    }
+  ]
+}

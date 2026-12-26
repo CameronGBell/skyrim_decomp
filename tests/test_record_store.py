@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from pathlib import Path
 import sys
@@ -90,6 +91,68 @@ class RecordStoreTests(unittest.TestCase):
             self.assertEqual(dict(rs.read_many(self.root, paths[:6])), {p: expected[p] for p in paths[:4]})
         self.assertEqual(len(calls), 2)
         self.assertEqual(dict(rs.read_many(self.root, paths)), expected)
+
+    def test_unit_index_tracks_the_shard_contents_and_live_loose_files(self):
+        names = ['0x1000.json', '0x1001.json']
+        paths = [f'reports/b1/{n}' for n in names]
+        pack = rs.pack_path(self.build, names[0])
+
+        def record(unit):
+            return json.dumps({'source': {'compiled': unit}, 'unused': 'full record'})
+
+        def scan(wanted=paths):
+            return {p: json.loads(t)['source']['compiled'] for p, t in
+                    rs.read_many(self.root, wanted, unit_fields=True)}
+
+        first = self.build / names[0]
+        first.write_text(record('A.cpp'))
+        rs.pack_build(self.build)
+        self.assertEqual(scan(), {paths[0]: 'A.cpp'})
+        # Same inode, length and timestamp as the first checkout.
+        before = pack.stat()
+        pack.write_bytes(rs.encode({names[0]: record('B.cpp')}))
+        self.assertEqual(pack.stat().st_size, before.st_size)
+        os.utime(pack, ns=(before.st_atime_ns, before.st_mtime_ns))
+        self.assertEqual(scan(), {paths[0]: 'B.cpp'})
+        first.write_text(record('C.cpp'))
+        (self.build / names[1]).write_text(record('D.cpp'))
+        self.assertEqual(scan(), {paths[0]: 'C.cpp', paths[1]: 'D.cpp'})
+        first.unlink()
+        self.assertEqual(scan(), {paths[0]: 'B.cpp', paths[1]: 'D.cpp'})
+        rs.pack_build(self.build)
+        self.assertEqual(scan(paths[:1]), {paths[0]: 'B.cpp'})
+        with mock.patch.object(rs.lzma, 'decompress', side_effect=AssertionError('cache miss')):
+            self.assertEqual(scan(), {paths[0]: 'B.cpp', paths[1]: 'D.cpp'})
+        self.assertEqual(dict(rs.read_many(self.root, paths))[paths[0]], record('B.cpp'))
+        pack.unlink()
+        self.assertEqual(scan(), {})
+
+    def test_unit_index_recovers_from_corruption_and_failed_publication(self):
+        rs.pack_build(self.build)
+        path = 'reports/b1/0x1000.json'
+
+        def scan():
+            return dict(rs.read_many(self.root, [path], unit_fields=True))
+
+        expected = scan()
+        directory = self.root / '.local/record-units-v1'
+        cached, = directory.iterdir()
+        good = cached.read_bytes()
+        for damaged in (good[:20], good[:-1] + bytes([good[-1] ^ 1])):
+            cached.write_bytes(damaged)
+            self.assertEqual(scan(), expected)
+            self.assertEqual(cached.read_bytes(), good)
+        cached.unlink()
+        with mock.patch.object(rs.os, 'replace', side_effect=OSError('disk full')):
+            self.assertEqual(scan(), expected)
+        self.assertEqual(list(directory.iterdir()), [])
+        self.assertEqual(scan(), expected)
+        pack = rs.pack_path(self.build, '0x1000.json')
+        pack.write_bytes(rs.lzma.compress(b'[]'))
+        self.assertEqual(scan(), dict(rs.read_many(self.root, [path])))
+        pack.write_bytes(b'bad shard')
+        with self.assertRaises(rs.lzma.LZMAError):
+            scan()
 
     def test_folding_many_shards_equals_packing_them_one_by_one(self):
         for n in range(40):

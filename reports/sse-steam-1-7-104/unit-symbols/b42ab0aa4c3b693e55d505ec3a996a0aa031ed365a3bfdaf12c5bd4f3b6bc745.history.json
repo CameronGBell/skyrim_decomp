@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b42ab0aa4c3b693e55d505ec3a996a0aa031ed365a3bfdaf12c5bd4f3b6bc745.json",
+  "versions": [
+    {
+      "sha256": "b42ab0aa4c3b693e55d505ec3a996a0aa031ed365a3bfdaf12c5bd4f3b6bc745",
+      "base": null,
+      "added": [
+        "?findKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_JUPairFilterKey@@@Z",
+        "?findOrInsertKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z",
+        "?getWithDefault@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_KUPairFilterKey@@_K@Z",
+        "?insert@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z",
+        "?remove@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAX_J@Z",
+        "?remove@?$hkMapBase@UHandleKey@@U1@UHandleKeyOperations@@@@QEAAX_J@Z",
+        "?findOrInsertKey@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@_KH@Z",
+        "?insert@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@IUTempTraceTotals@@@Z",
+        "?insert@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_KH@Z",
+        "?remove@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAX_J@Z",
+        "?remove@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAX_J@Z",
+        "?remove@?$hkMapBase@_KUTempAllocation@@UPointerKeyOperations@@@@QEAAX_J@Z",
+        "?resizeTable@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "?resizeTable@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "?resizeTable@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b2f22c37a9d5f1090453f0a13a02a99aff7a031cf228f45c3bf353d3eca3876.json",
+  "versions": [
+    {
+      "sha256": "9b2f22c37a9d5f1090453f0a13a02a99aff7a031cf228f45c3bf353d3eca3876",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SyncOpen@BSXAudio2GameSound_cd9220@@UEAA_NXZ",
+        "?HandleExternalOpen@BSXAudio2GameSound_cd9220@@UEAA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSXAudio2DataSrc_cd9220@@QEAA@XZ",
+        "?Open@BSXAudio2DataSrc_cd9220@@QEAA_NAEBVID@BSResource@@@Z",
+        "?g_audioWarnings@@3_NA",
+        "?GetName@BSXAudio2GameSound_cd9220@@AEBAAEBUSoundName@@XZ",
+        "?g_openFailedText@@3QBDB",
+        "?Function1c9850@@YAXHPEBDZZ",
+        "?OpenResult@BSXAudio2GameSound_cd9220@@AEAA_N_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "?InitWithExternalData@BSXAudio2DataSrc_cd9220@@QEAA_NPEAUExternalLoad@BSExternalAudioIO@@@Z",
+        "?g_externalAudioOffText@@3QBDB"
+      ]
+    }
+  ]
+}

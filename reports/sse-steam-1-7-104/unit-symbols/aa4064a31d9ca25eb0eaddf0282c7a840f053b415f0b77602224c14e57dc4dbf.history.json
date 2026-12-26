@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aa4064a31d9ca25eb0eaddf0282c7a840f053b415f0b77602224c14e57dc4dbf.json",
+  "versions": [
+    {
+      "sha256": "aa4064a31d9ca25eb0eaddf0282c7a840f053b415f0b77602224c14e57dc4dbf",
+      "base": null,
+      "added": [
+        "?Function6dc980@ActorEquipManager@@QEAAXPEAVActor@@PEAVInventoryEntryData@@PEBVBGSEquipSlot@@@Z",
+        "?GetWornExtraDataList@InventoryEntryData@@QEBAPEAVExtraDataList@@_N@Z",
+        "?Function228e80@InventoryEntryData@@QEAAHXZ",
+        "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "?UnequipObject@ActorEquipManager@@QEAA_NPEAVActor@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N4443@Z",
+        "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ"
+      ]
+    }
+  ]
+}

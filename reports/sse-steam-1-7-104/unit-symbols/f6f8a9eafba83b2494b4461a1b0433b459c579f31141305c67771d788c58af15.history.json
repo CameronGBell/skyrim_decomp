@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f6f8a9eafba83b2494b4461a1b0433b459c579f31141305c67771d788c58af15.json",
+  "versions": [
+    {
+      "sha256": "f6f8a9eafba83b2494b4461a1b0433b459c579f31141305c67771d788c58af15",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddTorch@CombatInventory@@QEAA_NPEAVTESForm@@@Z",
+        "?Function1d7470@TESForm@@QEAAPEAVBGSEquipSlot@@XZ",
+        "?CheckSlot@CombatInventory@@QEAA_NPEAVBGSEquipSlot@@@Z",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CalculateScore@CombatInventoryItemTorch@@SAMPEAVCombatController@@PEAVTESForm@@@Z",
+        "?CalculateItemMaxRange@CombatUtilities@@SAMPEAVActor@@PEAVTESForm@@1@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatInventoryItemTorch@@QEAA@PEAVTESForm@@MM@Z",
+        "?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItem@@PEAVBGSEquipSlot@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

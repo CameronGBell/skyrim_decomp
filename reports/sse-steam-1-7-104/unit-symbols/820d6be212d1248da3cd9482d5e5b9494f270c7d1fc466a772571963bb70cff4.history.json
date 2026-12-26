@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/820d6be212d1248da3cd9482d5e5b9494f270c7d1fc466a772571963bb70cff4.json",
+  "versions": [
+    {
+      "sha256": "820d6be212d1248da3cd9482d5e5b9494f270c7d1fc466a772571963bb70cff4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddFleeAvoidNodes@CombatBehaviorContextFlee@@SAXPEAVCombatPath@@M@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetWorldLocation@TESObjectREFR@@QEBA?AUBGSWorldLocation@@XZ",
+        "?fCombatFleeTargetGatherRadius@@3VSetting@@A",
+        "?Function86a770@TESObjectREFR@@QEBAMAEBUBGSWorldLocation@@@Z",
+        "?fCombatFleeTargetAvoidRadius@@3VSetting@@A",
+        "?GetBoundRadius@Actor@@QEAAMXZ",
+        "?AddAvoidNode@CombatPath@@QEAAXAEBVBSPathingAvoidNode@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$HandleLock@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

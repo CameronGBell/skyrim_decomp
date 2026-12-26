@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/902662280076e84c58168cbedc6ee886488c4a7c67c7bb59792d83ce197bad56.json",
+  "versions": [
+    {
+      "sha256": "902662280076e84c58168cbedc6ee886488c4a7c67c7bb59792d83ce197bad56",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearGoal@MovementPathManagerArbiter_11d4470@@UEAAXXZ",
+        "?LoadGame@MovementPathManagerArbiter_11d4470@@UEAAXPEAVBSPathingStreamRead@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0SmallArrayCount11d5690@@QEAA@XZ",
+        "??1SmallArray11d5690@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?ClearPath@MovementPathManagerArbiter_11d4470@@AEAAX_N@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "?IsValid@BSPathingSolution@@QEBA_NXZ",
+        "?GetSingleton@BSPathManager@@SAPEAV1@XZ",
+        "?BuildPath@BSPathManager@@QEAA_NAEBV?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$PathingObjectPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z"
+      ]
+    }
+  ]
+}

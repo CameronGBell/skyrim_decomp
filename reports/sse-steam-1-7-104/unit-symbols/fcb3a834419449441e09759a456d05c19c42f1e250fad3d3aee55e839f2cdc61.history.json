@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fcb3a834419449441e09759a456d05c19c42f1e250fad3d3aee55e839f2cdc61.json",
+  "versions": [
+    {
+      "sha256": "fcb3a834419449441e09759a456d05c19c42f1e250fad3d3aee55e839f2cdc61",
+      "base": null,
+      "added": [
+        "?ClampToGround@TESObjectREFR@@QEAA_NXZ",
+        "?GetLandHeight@TESObjectCELL@@QEAA_NAEBUNiPoint3@@AEAM@Z",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

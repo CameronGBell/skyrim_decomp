@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateSelectedDownwardPass@BSFadeNode@@UEAAXAEAVNiUpdateData@@I@Z": {
+      "rva": 21915728,
+      "size": 152
+    },
+    "?g_flag20d663c@@3_NA": {
+      "rva": 34432572,
+      "size": null
+    },
+    "?g_callback33d3c20@@3P6AHPEAVBSFadeNode@@@ZEA": {
+      "rva": 54344736,
+      "size": null
+    },
+    "?g_rtti331dd58@@3VNiRTTI@@B": {
+      "rva": 53599576,
+      "size": null
+    },
+    "?DynamicCast2163f0@@YAPEAVNiObject@@PEBVNiRTTI@@PEAV1@@Z": {
+      "rva": 2188272,
+      "size": null
+    },
+    "?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z": {
+      "rva": 15607424,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateSelectedDownwardPass@BSFadeNode@@UEAAXAEAVNiUpdateData@@I@Z",
+        "rva": "0x14e6850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag20d663c@@3_NA",
+        "rva": "0x20d663c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_callback33d3c20@@3P6AHPEAVBSFadeNode@@@ZEA",
+        "rva": "0x33d3c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rtti331dd58@@3VNiRTTI@@B",
+        "rva": "0x331dd58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DynamicCast2163f0@@YAPEAVNiObject@@PEBVNiRTTI@@PEAV1@@Z",
+        "rva": "0x2163f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z",
+        "rva": "0xee2680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

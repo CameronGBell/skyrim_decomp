@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c30bf3316a801f74d5d23ce47a6cddfeecc2f343897d52b7a385651b98e30cd7.json",
+  "versions": [
+    {
+      "sha256": "c30bf3316a801f74d5d23ce47a6cddfeecc2f343897d52b7a385651b98e30cd7",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@3f800000",
+        "__real@3fc90fdb",
+        "__real@bfc90fdb",
+        "__xmm@80000000800000008000000080000000",
+        "?Sync3DWithReference@Projectile@@QEAAX_N0PEAVNiAVObject@@@Z",
+        "?SetEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z",
+        "?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z",
+        "asinf"
+      ]
+    }
+  ]
+}

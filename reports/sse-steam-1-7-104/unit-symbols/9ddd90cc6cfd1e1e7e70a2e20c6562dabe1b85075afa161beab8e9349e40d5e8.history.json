@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ddd90cc6cfd1e1e7e70a2e20c6562dabe1b85075afa161beab8e9349e40d5e8.json",
+  "versions": [
+    {
+      "sha256": "9ddd90cc6cfd1e1e7e70a2e20c6562dabe1b85075afa161beab8e9349e40d5e8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InsertChild@BGSCameraPath@@QEAAXPEAV1@0@Z",
+        "?GetIndexForForm@NiFormArray@@QEBAIPEAVTESForm@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7NiFormArray@@6B@",
+        "?GetFormAt@NiFormArray@@QEAAPEAVTESForm@@I@Z",
+        "??_R0?AVBGSCameraPath@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?InsertFormAt@NiFormArray@@QEAAXIPEAVTESForm@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cdcc208506e049ba842913cedb3ed228531172cc01b7e1c95bf4bdd6225e5d73.json",
+  "versions": [
+    {
+      "sha256": "cdcc208506e049ba842913cedb3ed228531172cc01b7e1c95bf4bdd6225e5d73",
+      "base": null,
+      "added": [
+        "?IterateOverNextNodes@MovementAgentPathFollowerStandard@@UEBA_NAEAVINodeVisitor@IMovementQueryPathFollowing@@@Z",
+        "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z"
+      ]
+    }
+  ]
+}

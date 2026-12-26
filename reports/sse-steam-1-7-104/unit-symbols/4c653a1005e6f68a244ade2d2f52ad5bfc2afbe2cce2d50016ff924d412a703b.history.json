@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c653a1005e6f68a244ade2d2f52ad5bfc2afbe2cce2d50016ff924d412a703b.json",
+  "versions": [
+    {
+      "sha256": "4c653a1005e6f68a244ade2d2f52ad5bfc2afbe2cce2d50016ff924d412a703b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function658700@Main@@QEAAX_N@Z",
+        "?g_firstPersonCuller3436040@@3PEAVBSGeometryListCullingProcess@@EA",
+        "?ClearCollectedGeometry@BSCullingProcess@@QEAAXXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??0CullDescriptor@@QEAA@XZ",
+        "?g_camera3436220@@3V?$NiPointer@VNiCamera@@@@A",
+        "?DispatchCullAndAccumulate@CullDescriptor@@QEAAXII@Z",
+        "??1CullDescriptor@@QEAA@XZ"
+      ]
+    }
+  ]
+}

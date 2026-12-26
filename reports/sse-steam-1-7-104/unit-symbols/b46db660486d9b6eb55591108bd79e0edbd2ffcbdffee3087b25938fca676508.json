@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?insert@hkSerializeMultiMap_c674f0@@QEAAHUHandleKey@@AEBUPointerPatch@@@Z": {
+      "rva": 13006064,
+      "size": 154
+    },
+    "?remove@hkSerializeMultiMap_c674f0@@QEAAXUHandleKey@@@Z": {
+      "rva": 13007824,
+      "size": 154
+    },
+    "?getWithDefault@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEBAHUHandleKey@@H@Z": {
+      "rva": 13004976,
+      "size": null
+    },
+    "?takeElement@hkSerializeMultiMap_c674f0@@QEAAHXZ": {
+      "rva": 13004592,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?insert@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UHandleKey@@H@Z": {
+      "rva": 13005440,
+      "size": null
+    },
+    "?findKey@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEBA_JUHandleKey@@@Z": {
+      "rva": 13003184,
+      "size": null
+    },
+    "?remove@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 13007200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?insert@hkSerializeMultiMap_c674f0@@QEAAHUHandleKey@@AEBUPointerPatch@@@Z",
+        "rva": "0xc674f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@hkSerializeMultiMap_c674f0@@QEAAXUHandleKey@@@Z",
+        "rva": "0xc67bd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getWithDefault@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEBAHUHandleKey@@H@Z",
+        "rva": "0xc670b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?takeElement@hkSerializeMultiMap_c674f0@@QEAAHXZ",
+        "rva": "0xc66f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UHandleKey@@H@Z",
+        "rva": "0xc67280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findKey@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEBA_JUHandleKey@@@Z",
+        "rva": "0xc669b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@UHandleKey@@HUHandleKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xc67960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

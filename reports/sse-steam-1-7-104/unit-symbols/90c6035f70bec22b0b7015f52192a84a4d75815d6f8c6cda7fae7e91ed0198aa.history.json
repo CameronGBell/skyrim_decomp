@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90c6035f70bec22b0b7015f52192a84a4d75815d6f8c6cda7fae7e91ed0198aa.json",
+  "versions": [
+    {
+      "sha256": "90c6035f70bec22b0b7015f52192a84a4d75815d6f8c6cda7fae7e91ed0198aa",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@42c80000",
+        "__real@3c23d70a",
+        "?Function3aff20@TESNPC@@SAMPEAV1@PEAVTESForm@@@Z",
+        "??_R0?AVTESAmmo@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESObjectWEAP@@@8",
+        "?Function41e980@ActorValueOwner@@SAMPEAV1@PEAVTESBoundObject@@MM_N@Z",
+        "??_R0?AVTESObjectARMO@@@8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Append@GeometryUtil@@SAXPEAXAEAUhkGeometry@@AEBU2@@Z": {
+      "rva": 17733200,
+      "size": 163
+    },
+    "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?AppendTrianglesTo@@YAXAEAU?$hkArray@UTriangle@@@@AEAVhkMemoryAllocator@@PEBUTriangle@@H@Z": {
+      "rva": 17743312,
+      "size": null
+    },
+    "?AppendVerticesTo@@YAXAEAU?$hkArray@UVector4@@@@AEAVhkMemoryAllocator@@PEBUVector4@@H@Z": {
+      "rva": 17743648,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Append@GeometryUtil@@SAXPEAXAEAUhkGeometry@@AEBU2@@Z",
+        "rva": "0x10e9650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendTrianglesTo@@YAXAEAU?$hkArray@UTriangle@@@@AEAVhkMemoryAllocator@@PEBUTriangle@@H@Z",
+        "rva": "0x10ebdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendVerticesTo@@YAXAEAU?$hkArray@UVector4@@@@AEAVhkMemoryAllocator@@PEBUVector4@@H@Z",
+        "rva": "0x10ebf20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00d6817c3251205fc26de5072c34b95b0fe3e19ffbc7d857aef96511ef9ab6f6.json",
+  "versions": [
+    {
+      "sha256": "00d6817c3251205fc26de5072c34b95b0fe3e19ffbc7d857aef96511ef9ab6f6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3020c0@TESObjectREFR@@QEAAXXZ",
+        "?CompactChildArray@NiNode@@QEAAXXZ",
+        "?g_nodeName182a490@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QEAAXXZ"
+      ]
+    }
+  ]
+}

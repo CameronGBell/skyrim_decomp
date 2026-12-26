@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea37a8d41a5877abf417f3c66e4ce9d8c33b314d32da4f7ade72d9bff8076898.json",
+  "versions": [
+    {
+      "sha256": "ea37a8d41a5877abf417f3c66e4ce9d8c33b314d32da4f7ade72d9bff8076898",
+      "base": null,
+      "added": [
+        "?Process@BGSProcedureUseIdleMarker@@UEAAXAEAVBGSProcessContext@@@Z",
+        "?g_handleTable@@3PAUHandleEntry@@A",
+        "?GetProcessLevel@Actor@@QEAAHXZ",
+        "?ProcessLow@BGSProcedureUseIdleMarkerExecState@@QEAAXAEAVBGSProcessContext@@@Z",
+        "?ProcessHigh@BGSProcedureUseIdleMarkerExecState@@QEAAXAEAVBGSProcessContext@@@Z",
+        "?StartMoving@BGSProcedureUseIdleMarkerExecState@@QEAAXAEAVBGSProcessContext@@@Z",
+        "?SetNodeFailed@BGSProcessContext@@QEAAXXZ"
+      ]
+    }
+  ]
+}

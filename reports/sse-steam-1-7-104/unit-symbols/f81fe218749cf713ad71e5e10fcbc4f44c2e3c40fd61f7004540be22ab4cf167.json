@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Update@NiLightColorController@@UEAAXAEBUNiUpdateData@@@Z": {
+      "rva": 16246864,
+      "size": 550
+    },
+    "?g_invalidTime@@3MB": {
+      "rva": 27603344,
+      "size": null
+    },
+    "?g_niLightRTTI@@3VNiRTTI@@A": {
+      "rva": 53593696,
+      "size": null
+    },
+    "?g_color331d6f0@@3UNiColor@@B": {
+      "rva": 53597936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@NiLightColorController@@UEAAXAEBUNiUpdateData@@@Z",
+        "rva": "0xf7e850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidTime@@3MB",
+        "rva": "0x1a53190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_niLightRTTI@@3VNiRTTI@@A",
+        "rva": "0x331c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_color331d6f0@@3UNiColor@@B",
+        "rva": "0x331d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

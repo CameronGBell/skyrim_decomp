@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetEditorLocation2@TESObjectREFR@@UEAA_NAEAUNiPoint3@@0AEAPEAVTESForm@@PEAV3@@Z": {
+      "rva": 3013216,
+      "size": 333
+    },
+    "?GetStartingWorldOrCell@ExtraDataList@@QEAAPEAVTESForm@@XZ": {
+      "rva": 1509584,
+      "size": null
+    },
+    "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z": {
+      "rva": 1566784,
+      "size": null
+    },
+    "?CanBeMoved@TESObjectREFR@@QEAA_NXZ": {
+      "rva": 3044256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetEditorLocation2@TESObjectREFR@@UEAA_NAEAUNiPoint3@@0AEAPEAVTESForm@@PEAV3@@Z",
+        "rva": "0x2dfa60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStartingWorldOrCell@ExtraDataList@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x1708d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "rva": "0x17e840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanBeMoved@TESObjectREFR@@QEAA_NXZ",
+        "rva": "0x2e73a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

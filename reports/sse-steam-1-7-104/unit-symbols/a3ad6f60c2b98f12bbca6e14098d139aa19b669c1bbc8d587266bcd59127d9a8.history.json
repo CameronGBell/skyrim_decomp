@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3ad6f60c2b98f12bbca6e14098d139aa19b669c1bbc8d587266bcd59127d9a8.json",
+  "versions": [
+    {
+      "sha256": "a3ad6f60c2b98f12bbca6e14098d139aa19b669c1bbc8d587266bcd59127d9a8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitFromLeveledItemBase@TESObjectREFR@@QEAAXXZ",
+        "?GetLeveledItemBase@ExtraDataList@@QEAAPEAVTESLevItem@@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?CalculateCurrentFormListForRef@TESLeveledList@@QEAAXPEAVTESObjectREFR@@AEAV?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@@Z",
+        "?IsDefault@ContainerItemExtra@@QEBA_NXZ",
+        "?AddToExtraDataList@ContainerItemExtra@@QEBAXPEAVExtraDataList@@PEAVTESBoundObject@@@Z",
+        "?InitScripts@TESObjectREFR@@QEAAXXZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArray@UCALCED_OBJECT@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

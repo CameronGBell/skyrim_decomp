@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c5c268debcc3fd7c2c8b23edcd6ece4473a24d04ff6881438e9aa1d695cf76af.json",
+  "versions": [
+    {
+      "sha256": "c5c268debcc3fd7c2c8b23edcd6ece4473a24d04ff6881438e9aa1d695cf76af",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?IsGoalNode@NavMeshSearchFitSphere@@UEAA_NPEBUAStarNode@@@Z",
+        "??0BSPathingLocation@@QEAA@AEBUBSFastNavmeshTriLocation@@@Z",
+        "?GetCostForPoint@BSPathingAvoidNodeArray@@QEBAMAEBUNiPoint3@@@Z",
+        "?g_instance31ec8d8@@3PEAVPathing@@EA",
+        "?Function11be010@Pathing@@QEAA_NAEBUNiPoint3@@M@Z",
+        "?Function11be080@Pathing@@QEAA_NAEBUNiPoint3@@M@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function75d8a0@PlayerCharacter@@QEAA_NPEAVTESObjectREFR@@UNiPoint3@@@Z",
+        "??1BSPathingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

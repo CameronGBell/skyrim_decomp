@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8b654eac24f35af325d1efb2cca584f236e40525c6d9852245616c982a87f79.json",
+  "versions": [
+    {
+      "sha256": "e8b654eac24f35af325d1efb2cca584f236e40525c6d9852245616c982a87f79",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateDefaultEffect@EffectSettingCollection@@SAPEAVEffectSetting@@IPEBD0HMHHMIHHHH@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0EffectSetting@@QEAA@XZ",
+        "?Function14b150@EffectSetting@@QEAAXPEBD@Z",
+        "?g_dataHandler@@3PEAVTESDataHandler@@EA",
+        "?AddForm@TESDataHandler@@QEAA_NPEAVTESForm@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

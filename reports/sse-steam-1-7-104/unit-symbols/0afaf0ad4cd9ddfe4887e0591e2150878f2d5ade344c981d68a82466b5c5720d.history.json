@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0afaf0ad4cd9ddfe4887e0591e2150878f2d5ade344c981d68a82466b5c5720d.json",
+  "versions": [
+    {
+      "sha256": "0afaf0ad4cd9ddfe4887e0591e2150878f2d5ade344c981d68a82466b5c5720d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "?Clear@BSPathingSolution@@QEAAXXZ",
+        "??_GBSPathingSolution@@QEAAPEAXI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??1BSVirtualPathingNode@@QEAA@XZ",
+        "?Free@VirtualNodeArray@@QEAAXXZ",
+        "??1BSPathingNode@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1PathingNodeArray@@QEAA@XZ",
+        "??1VirtualNodeArray@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

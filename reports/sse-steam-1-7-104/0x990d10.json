@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,30 +28,39 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1a9b9fe97f77078dd37cfbebe073adb5c5c561a1dfe6e89190ceb564df10b2b1",
+        "object_sha256": "942c4c28951ae17cd935110243b232125568291631e5f47bb1c624eb0b98154d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTHashMap_1200650.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/BSThread.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/interface/UISaveLoadManager990d10.cpp",
           "reconstruction/skyrim/interface/UISaveLoadManager990d10.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_625850.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "19412b441e19008e0ed4a97e23f712a92bf4c984",
+    "base_sha": "7926fe151d735e5820227e15c3fb1638341f485d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b86c29e8dfd53be048db29a51d37de3c11e6176c",
+    "head_sha": "1c38bc2bcb008573bc73a9dbc53977fc6a8a0698",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +73,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51809645901,
+    "run_id": 51877815240,
     "rva": "0x990d10",
     "schema": 2,
-    "source_sha256": "1f232b59cc3d983d39a249aedf671626e17e99f8e4e89abaee8d56c6c69098b6",
+    "source_sha256": "8632770de499d7c0519e903806340403cf777777d2eba9c888b3748f2ec59a62",
     "status": "pass",
     "symbols": [
       "?LoadSave@UISaveLoadManager990d10@@QEAAXPEAVBGSSaveLoadFileEntry@@@Z"
@@ -96,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "eb83123e95e7f2744df7fec4e0ae0c49976c6989bb31e1ecd767f5c25d3e3e34",
           "code_sections": 1,
-          "object_sha256": "1a9b9fe97f77078dd37cfbebe073adb5c5c561a1dfe6e89190ceb564df10b2b1"
+          "object_sha256": "942c4c28951ae17cd935110243b232125568291631e5f47bb1c624eb0b98154d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/UISaveLoadManager990d10.cpp",
-          "source_revision": "1f232b59cc3d983d39a249aedf671626e17e99f8e4e89abaee8d56c6c69098b6"
+          "source_revision": "8632770de499d7c0519e903806340403cf777777d2eba9c888b3748f2ec59a62"
         },
         "symbol_map_sha256": "1248d5ba5b20e0127eb400deda82c613b0526376793c42bac2a346d38808afb0",
         "target": {
@@ -181,12 +190,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/UISaveLoadManager990d10.cpp",
-    "digest": "1f232b59cc3d983d39a249aedf671626e17e99f8e4e89abaee8d56c6c69098b6",
+    "digest": "8632770de499d7c0519e903806340403cf777777d2eba9c888b3748f2ec59a62",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTHashMap_1200650.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/BSThread.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/interface/UISaveLoadManager990d10.cpp",
       "reconstruction/skyrim/interface/UISaveLoadManager990d10.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_625850.h"
     ]
   },

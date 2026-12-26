@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9deb0fecf6c4972d727395926496170c526aa59dd7f53800de4cd8ce6214add5.json",
+  "versions": [
+    {
+      "sha256": "9deb0fecf6c4972d727395926496170c526aa59dd7f53800de4cd8ce6214add5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@CombatAreaHoldPosition@@UEAAXXZ",
+        "?g_clock324430c@@3MA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetReferencePositionInSpace@TESObjectREFR@@SAAEAUReferencePositionInSpace@@AEBV1@AEAU2@@Z",
+        "?IsFleeing@CombatController@@QEBA_NXZ",
+        "?g_fallbackDistance20a1f40@@3VSetting@@A",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

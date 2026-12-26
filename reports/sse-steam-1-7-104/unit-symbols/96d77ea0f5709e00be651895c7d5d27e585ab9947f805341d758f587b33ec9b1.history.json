@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96d77ea0f5709e00be651895c7d5d27e585ab9947f805341d758f587b33ec9b1.json",
+  "versions": [
+    {
+      "sha256": "96d77ea0f5709e00be651895c7d5d27e585ab9947f805341d758f587b33ec9b1",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?Function95f9d0@MenuControls@@QEAAXXZ",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?Function1169d20@UI@@QEAAXXZ",
+        "?Function116aa10@UI@@QEAAXXZ",
+        "?GetSingleton@EventSource992740@@SAPEAV1@XZ",
+        "?Function9928f0@EventSource992740@@QEAAXXZ",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z",
+        "??_7ButtonEvent@@6B@",
+        "?Functioncfb060@ButtonEvent@@QEAAXW4INPUT_DEVICE@@HMM@Z",
+        "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?Function9acff0@@YAX_N@Z",
+        "??1ButtonEvent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

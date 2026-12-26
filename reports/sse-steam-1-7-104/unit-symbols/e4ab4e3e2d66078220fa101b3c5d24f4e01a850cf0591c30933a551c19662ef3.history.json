@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4ab4e3e2d66078220fa101b3c5d24f4e01a850cf0591c30933a551c19662ef3.json",
+  "versions": [
+    {
+      "sha256": "e4ab4e3e2d66078220fa101b3c5d24f4e01a850cf0591c30933a551c19662ef3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0AudioPrefSetting@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_section207e3b0@@3PEBDEB",
+        "?ms_count31df740@AudioPrefSetting@@0IA",
+        "?g_idKey207e3a0@@3PEBDEB",
+        "?g_nameFormat1834be0@@3QBDB",
+        "sprintf_s",
+        "??_7?$SettingT@VINIPrefSettingCollection@@@@6B@",
+        "?CreateINIPrefSettingCollection@@YAPEAVINIPrefSettingCollection@@XZ",
+        "?g_valueKey207e3a8@@3PEBDEB",
+        "??1?$SettingT@VINIPrefSettingCollection@@@@UEAA@XZ",
+        "??1Setting@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

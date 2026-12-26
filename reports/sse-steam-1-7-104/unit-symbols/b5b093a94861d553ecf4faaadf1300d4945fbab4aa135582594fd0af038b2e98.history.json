@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5b093a94861d553ecf4faaadf1300d4945fbab4aa135582594fd0af038b2e98.json",
+  "versions": [
+    {
+      "sha256": "b5b093a94861d553ecf4faaadf1300d4945fbab4aa135582594fd0af038b2e98",
+      "base": null,
+      "added": [
+        "?StartFurnitureMode@PlayerCamera@@QEAAXPEBVTESFurniture@@@Z",
+        "?HasFurnitureCameraStateNowOrQueued@PlayerCamera@@QEBA_NXZ",
+        "?SetCameraState@PlayerCamera@@QEAAPEAVTESCameraState@@W4CameraState@@@Z",
+        "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "?Function7af580@PlayerControls@@QEAAXPEAVPlayerInputHandler@@@Z",
+        "?GetDefaultObject@@YAPEAVTESForm@@H@Z",
+        "?gTargetHandle3230774@@3IA",
+        "?Function8fb750@PlayerCamera@@QEAAXXZ",
+        "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?CallPlayer748d10@PlayerCharacter@@QEAAX_N@Z",
+        "?Function8f69b0@FurnitureCameraState@@QEAAXPEBVTESFurniture@@@Z"
+      ]
+    }
+  ]
+}

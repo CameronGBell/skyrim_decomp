@@ -26,18 +26,25 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fcabdbc34dda241beb670cdf4372731cba745f6297a5c03b7efe199dfe28ff7c",
+        "object_sha256": "656b1cf9b0e15de6cdadd7dfbd0e2be8433e40d04044ab36a7dc3d0e3011c613",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/Request1373ed0.cpp",
           "reconstruction/bssystem/Request1373ed0.h",
-          "reconstruction/bssystem/WebRequest_1353b50.h"
+          "reconstruction/bssystem/WebRequest_1353b50.h",
+          "reconstruction/leaves/RecordUpdates.h",
+          "reconstruction/unmapped/buffers/CheckedCopy13b9020.h",
+          "reconstruction/unmapped/support/FixedVector1281c90.h",
+          "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+          "reconstruction/unmapped/support/ServiceRequest.h",
+          "reconstruction/unmapped/wrappers/GuardedLogEmitters3.h",
+          "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "754e1172a6deb67a927911dcc56cd78ed68732ab",
+    "base_sha": "abfff242c2ba5796ead8382141a8f8230e36e80f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "71f2dc229c442a1a4ad49cbe8683e9825859bd01",
+    "head_sha": "c1fd2594aeb5c56c398b14334546632936ba1fbb",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51814016611,
+    "run_id": 51863372139,
     "rva": "0x13bb4f0",
     "schema": 2,
-    "source_sha256": "9082af79ebf2d3f0e4da8615037eb21b744bc1493542f9cc0705e82102d07877",
+    "source_sha256": "1ef395db89ec940d524730bc3b2aaf88a0e70755fe52d9be9da68b2d72038863",
     "status": "pass",
     "symbols": [
       "??0Request13bb4f0@@QEAA@PEBD$$QEAU?$RequestCallback@UReply1362720@@@@@Z"
@@ -100,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "56e62da934bb714380d3f7989f4a95d2f7f802cc6b409ed2f1a1d015d2e69786",
           "code_sections": 5,
-          "object_sha256": "fcabdbc34dda241beb670cdf4372731cba745f6297a5c03b7efe199dfe28ff7c"
+          "object_sha256": "656b1cf9b0e15de6cdadd7dfbd0e2be8433e40d04044ab36a7dc3d0e3011c613"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/Request1373ed0.cpp",
-          "source_revision": "9082af79ebf2d3f0e4da8615037eb21b744bc1493542f9cc0705e82102d07877"
+          "source_revision": "1ef395db89ec940d524730bc3b2aaf88a0e70755fe52d9be9da68b2d72038863"
         },
         "symbol_map_sha256": "305cd35a412173845e4a99da4ad23c3699acea3b397c06d787fe704858bee5ae",
         "target": {
@@ -201,12 +208,19 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/Request1373ed0.cpp",
-    "digest": "9082af79ebf2d3f0e4da8615037eb21b744bc1493542f9cc0705e82102d07877",
+    "digest": "1ef395db89ec940d524730bc3b2aaf88a0e70755fe52d9be9da68b2d72038863",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/Request1373ed0.cpp",
       "reconstruction/bssystem/Request1373ed0.h",
-      "reconstruction/bssystem/WebRequest_1353b50.h"
+      "reconstruction/bssystem/WebRequest_1353b50.h",
+      "reconstruction/leaves/RecordUpdates.h",
+      "reconstruction/unmapped/buffers/CheckedCopy13b9020.h",
+      "reconstruction/unmapped/support/FixedVector1281c90.h",
+      "reconstruction/unmapped/support/FreeFunction_14261c0.h",
+      "reconstruction/unmapped/support/ServiceRequest.h",
+      "reconstruction/unmapped/wrappers/GuardedLogEmitters3.h",
+      "reconstruction/unmapped/wrappers/NullCheckedLogForwarders.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf699f05d1cbbfba01dc97e8dc52fb9f7d297d5680df58e49e187eb3bb92932b.json",
+  "versions": [
+    {
+      "sha256": "cf699f05d1cbbfba01dc97e8dc52fb9f7d297d5680df58e49e187eb3bb92932b",
+      "base": null,
+      "added": [
+        "?Function5c08e0@ActorMagicCaster@@QEAAXXZ",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?AttachNodes@RefAttachTechniqueInput@@QEAA_NXZ",
+        "?GetCurrentProcessType@Actor@@QEBAHXZ",
+        "?GetAVEffect@MagicItem@@QEBAPEAVEffectSetting@@XZ",
+        "?GenDynamic@TESObjectLIGH@@QEAAPEAVNiLight@@PEAVActor@@PEAVNiNode@@_N22@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?FindQueuedAddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@@Z",
+        "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z",
+        "?Function5c0cd0@ActorMagicCaster@@QEAAXXZ"
+      ]
+    }
+  ]
+}

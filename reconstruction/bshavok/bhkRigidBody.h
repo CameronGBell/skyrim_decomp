@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layout; sibling-build symbol names; the pinned image listing and its RTTI; sibling sources through the included shared headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layout; sibling-build symbol names; a sibling body named below, found by the origin check after drafting; the pinned image listing and its RTTI; sibling sources through the included shared headers).
 // Code origin: original, from the pinned image listing and its virtual tables; declarations cut down from the community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 (similar body: CFilter::GetLayer, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // bhkRigidBody, bhkRigidBody::SetLinearVelocity, bhkRigidBody::SetAngularVelocity, bhkRigidBody::SetLinearImpulse, bhkRigidBody::SetAngularImpulse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, hkpMotion, hkpRigidBody: EXE_RTTI
 // bhkRigidBody::GetPosition, bhkRigidBody::GetRotation, bhkRigidBody::SetPosition, bhkRigidBody::SetRotation, bhkRigidBody::SetPositionAndRotation, bhkRigidBody::GetCenterOfMassLocal, bhkRigidBody::GetCenterOfMassWorld, bhkRigidBody::GetTransform, bhkRigidBody::GetAabbWorldspace, bhkRigidBody::Unk_30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,9 +20,9 @@
 // bhkRigidBody::LoadBinary, bhkRigidBody::LinkObject, bhkRigidBody::SaveBinary, bhkRigidBody::CreateClone, bhkRigidBody::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRigidBody::AddActCon, bhkSerializable::CloneCritLock, bhkSerializable::CloneCritUnlock, bhkWorldObject::CopyMembers, bhkWorldObject::CopyCinfo: SYMBOLS(tesv-2013-map)
 // bhkWorldObject::UpdateCollisionFilter, bhkWorldObject::SetCollisionFilter, CFilter::IsBit13Set, CFilter::SetBit13, bhkRigidBodyCinfo::ApplyScale, bhkRigidBodyCinfo::SwapEndian: GUESS(low)
-// hkpMotion::GetMass: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
+// hkpMotion::GetMass, hkpEntity::RemoveContactListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpShape::userData, hkpShape::type, hkpShapeContainer, hkpShapeContainer::GetNumChildShapes, hkpShapeCollection, hkpEntity::localFrame, hkpEntity::contactListeners, hkpContactListener, hkpEntityListener, NiStream::SaveLinkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpEntity::GetEntityListeners, hkpEntity::RemoveEntityListener, a_listener, hkpEntity::unkDC, hkpEntity::unk2A0, hkpEntity::unk2B8, hkpRigidBody::SetMass, hkpRigidBody::GetCinfo, NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID, NiStream::Functionee51a0, saveLittleEndian, sourceIsLittleEndian, ReadValue, WriteValue: GUESS(low)
 // bhkRigidBody::Unk_2B, bhkRigidBody::Unk_2D, bhkRigidBody::Unk_2E, bhkRigidBody::MoveToWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject::bhkRefObject, bhkSerializable::bhkSerializable, bhkConstraint::bhkConstraint, bhkConstraint::CopyMembers, bhkConstraint::CopyConstraintCinfo, bhkConstraint::objectCount: GUESS(low)
 // bhkCinfoArray, bhkCinfoArray::Release, bhkCinfoArray::FreeElements, hkByteEnum, bhkCinfo, bhkCinfoProperty, bhkWorldObjectCinfo, bhkEntityCinfo, bhkRigidBodyCinfo, HavokBodySettings: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
@@ -53,8 +54,10 @@
 #include "../gamebryo/nimain/NiObject.h"
 #include "../leaves/VectorTransforms.h"
 #include "../unmapped/support/NiPointer.h"
+#include "hkAabb.h"
 #include "hkContainerHeapAllocator.h"
 #include "hkArray.h"
+#include "hkSmallArray.h"
 #include "hkVector4.h"
 #include "hkpWorldObject_b5dc00.h"
 
@@ -84,13 +87,6 @@ struct hkTransform : TransformData::Frame
 {
 };
 static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
-
-struct hkAabb
-{
-    __m128 min;  // 00
-    __m128 max;  // 10
-};
-static_assert(sizeof(hkAabb) == 0x20, "hkAabb size");
 
 class hkpShape : public hkReferencedObject
 {
@@ -406,17 +402,26 @@ public:
 };
 static_assert(sizeof(hkpMaterial) == 0xC, "hkpMaterial size");
 
+class hkpContactListener;
+class hkpEntityListener;
+
 // A partial view of hkpEntity: only the members the bodies use are named.
 class hkpEntity : public hkpWorldObject
 {
 public:
-    hkpMaterial  material;      // 0D0
-    std::uint8_t unkDC[0x74];   // 0DC
-    hkpMotion    motion;        // 150
-    std::uint8_t unk290[0x20];  // 290
-    void*        localFrame;    // 2B0
-    std::uint8_t unk2B8[0x18];  // 2B8
+    hkSmallArray<hkpEntityListener*>& GetEntityListeners();      // callee at 0x4041b0
+    void RemoveEntityListener(hkpEntityListener* a_listener);    // callee at 0xb4aca0
+    void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
+
+    hkpMaterial                       material;          // 0D0
+    std::uint8_t                      unkDC[0x74];       // 0DC
+    hkpMotion                         motion;            // 150
+    hkSmallArray<hkpContactListener*> contactListeners;  // 290
+    std::uint8_t                      unk2A0[0x10];      // 2A0
+    void*                             localFrame;        // 2B0
+    std::uint8_t                      unk2B8[0x18];      // 2B8
 };
+static_assert(offsetof(hkpEntity, contactListeners) == 0x290, "hkpEntity contactListeners offset");
 static_assert(offsetof(hkpEntity, localFrame) == 0x2B0, "hkpEntity localFrame offset");
 static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 
