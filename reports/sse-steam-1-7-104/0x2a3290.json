@@ -1,0 +1,210 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "deb6e4cbcd6e79166e12e9565d8b557116e6570fe881740c0af5b8cb92dad822",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/world/CellLoaderTask_2a12e0.h",
+          "reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h",
+          "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp",
+          "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.h",
+          "reconstruction/skyrim_shared/world/WorldGlobals.h",
+          "reconstruction/unmapped/support/TESObjectLAND_19edb0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "48f6552100c35665fae02e5ba0dd9feda2ba735d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "82c92299a7fef53ae5405a5a5292a7280971696b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2bd104f1a45f1c42fbb684fe6027df3bb98c261db1f5b755d75ff7622b5c28fd",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "4e72abcf785a09bfaa0365b77680dd8f2800956fbf16ece84632e6d7891f8bd6",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51961125692,
+    "rva": "0x2a3290",
+    "schema": 2,
+    "source_sha256": "6dc3a7e4c4a7816a45736ced4411585e9d04ee94108b1e6e40e486e4558d15cb",
+    "status": "pass",
+    "symbols": [
+      "?RemoveAtImpl@ExteriorCellScatterTable@@QEAA?AUIterator@1@AEBU21@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2bd104f1a45f1c42fbb684fe6027df3bb98c261db1f5b755d75ff7622b5c28fd",
+      "normalized_sha256": "4e72abcf785a09bfaa0365b77680dd8f2800956fbf16ece84632e6d7891f8bd6",
+      "rva": 2765456,
+      "size": 340
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x2a3290",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "484c4432b091abc29417172278c802e3c320930bb9b243f65f2d8cca9abc720c",
+          "code_sections": 1,
+          "object_sha256": "deb6e4cbcd6e79166e12e9565d8b557116e6570fe881740c0af5b8cb92dad822"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 336,
+          "code_bytes_total": 340,
+          "eh": {
+            "bytes": 112,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 15,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 52,
+          "unwind_chained_entries": 5,
+          "unwind_entries": 6
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2765456,
+          "size": 340,
+          "symbol": "?RemoveAtImpl@ExteriorCellScatterTable@@QEAA?AUIterator@1@AEBU21@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp",
+          "source_revision": "6dc3a7e4c4a7816a45736ced4411585e9d04ee94108b1e6e40e486e4558d15cb"
+        },
+        "symbol_map_sha256": "2825917370450ff83b9c7a67e6b7eb59d85ca558e5b19acd456f18a8975fbfcb",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x2a3290"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp",
+    "digest": "6dc3a7e4c4a7816a45736ced4411585e9d04ee94108b1e6e40e486e4558d15cb",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/world/CellLoaderTask_2a12e0.h",
+      "reconstruction/skyrim_shared/world/ExteriorCellLoader_2a1aa0.h",
+      "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp",
+      "reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.h",
+      "reconstruction/skyrim_shared/world/WorldGlobals.h",
+      "reconstruction/unmapped/support/TESObjectLAND_19edb0.h"
+    ]
+  },
+  "submitter": "camerongbell",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2825917370450ff83b9c7a67e6b7eb59d85ca558e5b19acd456f18a8975fbfcb.json",
+    "sha256": "2825917370450ff83b9c7a67e6b7eb59d85ca558e5b19acd456f18a8975fbfcb"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

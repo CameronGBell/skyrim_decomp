@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1826ecc2ec301393b44628d5a0d4036bada5fccab9267627cdf76e86bfb6792d.json",
+  "versions": [
+    {
+      "sha256": "1826ecc2ec301393b44628d5a0d4036bada5fccab9267627cdf76e86bfb6792d",
+      "base": null,
+      "added": [
+        "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BGSBtrDB@@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVBGSTerrainChunk@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtrDB@@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@BSResource@@@2@I@Z",
+        "?Function510650@@YA_NPEAX0@Z",
+        "?g_tombstone20b3360@@3IA",
+        "??1BGSTerrainChunk@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function514ca0@@YAXPEAX0I@Z"
+      ]
+    }
+  ]
+}
