@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0b711de348218b102200ee8b240797d6ca46ab1a7d810c06bc226f21461c129.json",
+  "versions": [
+    {
+      "sha256": "b0b711de348218b102200ee8b240797d6ca46ab1a7d810c06bc226f21461c129",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?FindFreeSize@BitSet1_1185020@HeapPT@Scaleform@@SA_KPEBK_K@Z",
+        "?HeadFreeTable@BitSet1_1185020@HeapPT@Scaleform@@0QBKB",
+        "?LastFreeBlock@BitSet1_1185020@HeapPT@Scaleform@@0QBEB"
+      ]
+    }
+  ]
+}
