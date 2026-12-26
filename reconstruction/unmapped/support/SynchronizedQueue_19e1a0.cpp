@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
 // Code origin: reconstruction from the pinned image listing; the queue layout follows the merged unit 0x19e980 (unmapped/support/SynchronizedQueue_19e980) and the teardown of the interface table the merged unit 0x19b200 (unmapped/support/HazardTable_19b200).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x19e1a0 SynchronizedQueue<NiPointer<AttachDistant3DTask>>::Reset
