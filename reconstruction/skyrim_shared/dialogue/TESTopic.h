@@ -1,6 +1,6 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Layout beyond TESForm is not claimed. Adapted bodies: none declared.
+// Of the layout beyond TESForm only the info count at 0x50 is claimed. Adapted bodies: none declared.
 // TESTopic, TESTopic::IsFormTypeChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopic::numTopicInfos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopic::unk20: GUESS(low)

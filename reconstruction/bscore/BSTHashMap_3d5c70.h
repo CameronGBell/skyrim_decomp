@@ -52,8 +52,8 @@ public:
     // The place that ends every chain of the table.
     static EntryType* QTerminatorAddr();
 
-    // Calls a_functor with the key and the value of each used entry; out of line, once per functor (0x3dca70 is the one
-    // for the branch maps of a quest).
+    // Calls a_functor for each used entry. Declared only: the image calls it out of line, once per functor (0x3dca70 is
+    // the one for the branch maps of a quest). guess: the functor gets the key and the value of the entry.
     template <class F>
     void ForEach(const F& a_functor);
 };
