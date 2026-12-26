@@ -9,7 +9,7 @@
 #include "Obj51caf0.h"
 #include "Obj51cb20.h"
 
-// Keeps the source and the place, and loads the two textures whose paths are made from the name of the form.
+// Keeps the source and the two numbers, and loads the two textures whose paths are made from the name of the form.
 Obj5046c0::Obj5046c0(Source5046c0** a_source, std::int16_t a_x, std::int16_t a_y) :
     source(a_source),
     x(a_x),

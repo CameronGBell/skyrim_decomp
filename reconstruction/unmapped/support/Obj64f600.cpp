@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Obj64f600.h"
 
-// Gives back the last item. When that was the only one, the array's room is set to fifty. Returns 0 when there was no item, 1
+// Removes the last item. When that was the only one, the array's room is set to fifty. Returns 0 when there was no item, 1
 // otherwise.
 std::int32_t Obj64f600::RemoveLast()
 {

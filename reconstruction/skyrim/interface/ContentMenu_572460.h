@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ContentMenu: declared and labelled in the included header
+// ContentMenu::Function572460: the owner is a guess; the function uses the script value at 0x68 as 0x5736c0 does
 // g_string18eece8: GUESS(low)
 #pragma once
 

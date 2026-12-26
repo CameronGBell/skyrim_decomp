@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_6040c0.h"
 
-// Makes the name of a file from a piece of content and a number, and deletes the file when the game's folders have it.
+// Makes the name of a file from a_content and a_first, and deletes the file when the game's folders have it. a_second is not used.
 void Function6040c0(BSPlatform::TextPairKey a_content, IdText_97f40 a_first, IdText_97f40 a_second)
 {
     Name6040c0 name;

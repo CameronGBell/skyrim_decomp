@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of other repo units; the public Fallout 4 sibling, named by the origin check only; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; declarations of other repo units; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NavMesh, BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; guess: these two fit the second base at 0x28 with its count
+// BSNavmesh::IncRef, BSNavmesh::DecRef, BSNavmesh::refCount: GUESS(low)
+// NavMeshForm: STANDIN
 // BSNavmesh::GetID, NavMeshForm, NavMeshForm::formFlags, NavMeshForm::IsDeleted, NavMeshForm::unk08, NavMeshForm::unk14: GUESS(low); the names follow the community BSNavmesh and TESForm
 // NavMeshTable, NavMeshTable::KeyType, NavMeshTable::ValueType, NavMeshTable::EntryType, NavMeshTable::HashPolicy, NavMeshTable::StorageType: GUESS(low)
 // CellNavigation, PathingEvent: declared in reconstruction/skyrim/ai/Pathing_4d6dc0.h
@@ -63,10 +65,10 @@ struct NavMeshTable
     typedef ScatterTableScrapStorage<EntryType> StorageType;
 };
 
-// The lock over the meshes of all cells.
+// The lock that is held while a cell's meshes are read.
 extern BSReadWriteLock g_navMeshLock31ecc68;  // data at 0x31ecc68
 
-// Collects the meshes of cells, among other things.
+// Collects the meshes of a cell.
 class PathingEvent
 {
 public:

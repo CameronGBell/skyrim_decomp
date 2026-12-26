@@ -83,7 +83,7 @@ struct Source5046c0
     Form5046c0* form;  // 08
 };
 
-// Two textures for one place of a form's grid.
+// Two textures of a form, with two numbers that the caller gives.
 class Obj5046c0
 {
 public:
