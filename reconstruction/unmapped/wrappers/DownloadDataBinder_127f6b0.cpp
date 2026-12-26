@@ -4,6 +4,7 @@
 // 0x127f6b0 DownloadDataBinder::Bind
 // CI hash: 0x127f6b0 ?Bind@DownloadDataBinder@@SA?AV?$ReleasingPtr@VDownloadCallable127f6b0@@@@$$QEAUDownloadDataClosure127f6b0@@PEAX_K@Z
 // Adapted bodies: Bind from SboPayloadBinders1::Bind (unmapped/wrappers/SboPayloadBinders1.cpp); the constructors of the callables from unmapped/wrappers/CopyableCallable.h
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "DownloadDataBinder_127f6b0.h"
 
 #include <new>

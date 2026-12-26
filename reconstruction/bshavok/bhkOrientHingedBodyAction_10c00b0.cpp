@@ -5,6 +5,7 @@
 // CI hash: 0x10c00b0 ??0bhkOrientHingedBodyAction_10c00b0@@QEAA@PEAUbhkOrientHingedBodyActionCinfo@@@Z
 // context, info: GUESS(low)
 // Adapted bodies: Unk_2E from bhkOrientHingedBodyAction::Unk_2E (reconstruction/bshavok/bhkOrientHingedBodyAction_10c0430.cpp, merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkOrientHingedBodyAction_10c00b0.h"
 
 // Builds the Havok hinged body action from the wrapper's settings.

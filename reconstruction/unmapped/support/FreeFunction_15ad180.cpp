@@ -113,7 +113,7 @@ size_t LZ4F_compressBegin(LZ4F_compressionContext_t compressionContext, void* ds
     return (dstPtr - dstStart);
 }
 
-/* Decompresses as much as the input and the output buffer allow; works in stages and can go on later. */
+// Decompresses as much of an LZ4 frame as the input and output buffers allow, keeping its stage so that a later call goes on.
 // lz4frame.c:1044
 size_t LZ4F_decompress(LZ4F_decompressionContext_t decompressionContext,
                        void* dstBuffer, size_t* dstSizePtr,

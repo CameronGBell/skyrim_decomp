@@ -4,7 +4,8 @@
 // hkpCollisionCallbackUtil: EXE_RTTI
 // hkpWorldExtension, hkpConstraintListener, hkpPhysicsSystem, hkpWorldCinfo, hkpEndOfStepCallbackUtil: EXE_RTTI
 // hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// unk20, unk30, unk40, getCinfo, getPhysicsSystems, a_cinfo, a_systems, requireCollisionCallbackUtil, findWorldExtension, addWorldExtension, kCollisionCallback, a_world, a_id, a_extension, extension, unk10, unk18, unk1C, unk28: GUESS(low); members are named by their offset, which with the size is from the listing
+// Element18_b5c710, Element20_b5c710: STANDIN GUESS(low); the sizes are those that the destructor of the arrays frees
+// unk00, unk20, unk30, unk40, getCinfo, getPhysicsSystems, a_cinfo, a_systems, requireCollisionCallbackUtil, findWorldExtension, addWorldExtension, kCollisionCallback, a_world, a_id, a_extension, extension, unk10, unk18, unk1C, unk28: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
 #include <cstddef>
@@ -48,18 +49,30 @@ public:
     void               addWorldExtension(hkpWorldExtension* a_extension);               // callee at 0xb59680
 };
 
-// Collects the contacts whose callbacks wait for the end of a step.
+// Array elements of which only the size is known.
+struct Element18_b5c710
+{
+    std::uint64_t unk00[3];  // 00
+};
+static_assert(sizeof(Element18_b5c710) == 0x18, "Element18_b5c710 size");
+
+struct Element20_b5c710
+{
+    std::uint64_t unk00[4];  // 00
+};
+static_assert(sizeof(Element20_b5c710) == 0x20, "Element20_b5c710 size");
+
+// Collects the contacts whose callbacks wait for the end of a step. Compared: 0xb5c710, the destructor that the compiler writes for it.
 class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpWorldPostSimulationListener
 {
 public:
     hkpEndOfStepCallbackUtil();  // callee at 0xb810b0
-    ~hkpEndOfStepCallbackUtil() override;
 
-    std::int32_t   unk18;  // 18
-    hkBool         unk1C;  // 1C
-    hkArray<void*> unk20;  // 20
-    hkArray<void*> unk30;  // 30
-    hkArray<void*> unk40;  // 40
+    std::int32_t              unk18;  // 18
+    hkBool                    unk1C;  // 1C
+    hkArray<Element18_b5c710> unk20;  // 20
+    hkArray<Element20_b5c710> unk30;  // 30
+    hkArray<Element18_b5c710> unk40;  // 40
 };
 static_assert(sizeof(hkpEndOfStepCallbackUtil) == 0x50, "hkpEndOfStepCallbackUtil size");
 

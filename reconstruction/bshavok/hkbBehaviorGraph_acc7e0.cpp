@@ -8,6 +8,7 @@
 // 0xad1460 hkbBehaviorGraph_acc7e0::Functionad1460
 // CI hash: 0xad1460 ?Functionad1460@hkbBehaviorGraph_acc7e0@@QEAAXXZ
 // Adapted bodies: ~OwnedArray_acc7e0, ~PointerMap_acc7e0 and HeapObject_acc7e0::operator delete, from ~OwnedArray_af1980, ~StateIndexMap_af1980 and its operator delete (bshavok/hkbStateMachine_af1980.h in open pull request 4577 at 5a0fb00bf7, same contributor, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbBehaviorGraph_acc7e0.h"
 
 // Deletes the list and the table of every record, then every list in the fourth container; the containers release themselves.

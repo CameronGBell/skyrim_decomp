@@ -63,6 +63,11 @@ table or bulk list, used only by address, a placeholder or spelled another way, 
 function does not show. A `static_assert` message, an `#include` path and the `"C"` of `extern "C"` are not
 literals under this rule (`tools/literal_policy.py` exempts them): do not count them there. Game text or a
 description of target instructions in one is still a blocking finding.
+A table a function fills: references only, any length; values of the game's data, at most 8
+entries in one table, not split (`docs/authorizations.md`, #5173). A longer table of such values, or one split
+to stay within 8, is a blocking finding. A code from the program's own enum (a result or kind number the code computes
+or tests, not a form ID or other identifier taken from the game's data) is an enumerator value, not a code of the game's
+data; a default-object slot number the code looks up at run time is an enumerator value.
 
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes
@@ -71,6 +76,8 @@ SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. An inlin
 `// noexcept:` comment citing a terminate state in the target's exception data and a GUESS(low)
 helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Check any target-instruction
 descriptions, game-derived names in drafts and unsupported claims against the allowed sources.
+A `// Update 1:` line says why a unit is Havok code and how the usual compiler, 19.00.23918, differed. Count it as blocking
+when either statement is false, unsupported or names only a register difference (docs/authorizations.md).
 
 Read every function listed under Coverage. Give each one a status: ok (read, no finding), advisory,
 blocking, or unchanged (allowed only where the list says so: the unit already had it on main and the

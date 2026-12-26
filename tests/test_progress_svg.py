@@ -7,6 +7,7 @@ import re
 import sys
 import unittest
 from unittest import mock
+from xml.dom import minidom
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import build_progress_svg as gen
@@ -68,10 +69,14 @@ class ProgressSvgTests(unittest.TestCase):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
         inside = sum(n for b, n in per_area.items() if b not in gen.OUTSIDE_DENOMINATOR)
         self.assertEqual(inside, den['functions'])
-        # Every inventory function falls in a run. A function the table lacks would take the previous run's
-        # bucket; the inventory is built from the same table, so that is not checked here.
-        find = gen.bucket_of(smap)
-        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
+
+    def test_a_function_below_the_first_run_is_drawn_as_unattributed(self):
+        # The inventory can hold a function that the private function table lacks (0x100c, #5474). Above the
+        # first run it takes the previous run's bucket; below it there is none, and it counts as unattributed.
+        fn = dict(rva=0x10, size=13, status='matched', name='Function10')
+        with mock.patch.object(gen, 'units_of', return_value=[('unknown', None)]):
+            st = gen.stats(dict(functions=[fn]), ROOT, dict(buckets=['thunk'], runs=[[0x20, 0]]))
+        self.assertEqual((st['matched_in'], dict(st['by_bucket'])), (1, {'unattributed': 1}))
 
     def test_bucket_of_reads_the_runs(self):
         find = gen.bucket_of(dict(buckets=['a', 'static-initializer', 'forms/TESNPC'], runs=[[16, 0], [16, 1], [8, 2]]))
@@ -234,7 +239,7 @@ class ProgressSvgTests(unittest.TestCase):
         for label, accepted, mapped, functions, _ in rows:
             # label, then its own share, then its own counts, in that order with nothing between.
             i = texts.index(escape(label))
-            self.assertEqual(texts[i + 1:i + 3], [gen.share(accepted, functions), f'{accepted:,} / {functions:,}'],
+            self.assertEqual(texts[i + 1:i + 3], [escape(gen.share(accepted, functions)), f'{accepted:,} / {functions:,}'],
                              label)
             self.assertLessEqual(accepted + mapped, functions, label)
         # Area rows carry their own mapped functions; together they are the game segment's.
@@ -387,6 +392,11 @@ class ProgressSvgTests(unittest.TestCase):
             self.assertIn(c['basis'], ('measured', 'estimated'))
             self.assertTrue(c['method'])
 
+    def test_both_pictures_are_well_formed_xml(self):
+        # A share under 1% is written '<1%': unescaped, the whole picture does not open.
+        for svg in (self.svg, self.map):
+            minidom.parseString(svg)
+
     def test_percentages_name_a_measured_denominator(self):
         texts = re.findall(r'<text[^>]*>([^<]*)</text>', self.svg)
         with_pct = [t for t in texts if '%' in t]
@@ -395,7 +405,7 @@ class ProgressSvgTests(unittest.TestCase):
         # each is drawn right before that row's own "accepted / functions" (checked by the row test below).
         self.assertIn(escape(gen.ROW_SHARE_NOTE), texts)
         rows = len(gen.work_rows(self.scope, self.stats))
-        bare = [t for t in with_pct if re.fullmatch(r'(<1|\d+)%', t)]
+        bare = [t for t in with_pct if re.fullmatch(r'(&lt;1|\d+)%', t)]
         self.assertEqual(len(bare), rows)
         for t in with_pct:
             self.assertTrue(t in bare or t == escape(gen.ROW_SHARE_NOTE), t)

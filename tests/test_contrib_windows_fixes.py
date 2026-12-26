@@ -75,6 +75,16 @@ class RefusedSource(unittest.TestCase):
             self.assertEqual(contrib.refused_headers(tmp, names), [])
             [line] = contrib.refused_source(tmp, names)
             self.assertIn('Toy.cpp:1: deterministic screen: include-outside-roots', line)
+            # One disallowed angle include is one warning: the header line, which has the right advice.
+            write(tmp, 'reconstruction/area/Toy.cpp', '#include <chrono>\n// see ../other/Unit.h\nint value;\n')
+            headers = contrib.refused_headers(tmp, names)
+            [line] = contrib.refused_source(tmp, names, headers)
+            self.assertIn('path-or-encoded-escape', line)
+            # Another include that the screen refuses still gets its own line.
+            write(tmp, 'reconstruction/area/Toy.cpp', '#include <chrono>\n#include "Toy.inl"\nint value;\n')
+            headers = contrib.refused_headers(tmp, names)
+            [line] = contrib.refused_source(tmp, names, headers)
+            self.assertIn('Toy.cpp:2: deterministic screen: include-outside-roots', line)
             write(tmp, 'reconstruction/area/Toy.cpp', 'int value;\n')
             self.assertEqual(contrib.refused_source(tmp, names), [])
 

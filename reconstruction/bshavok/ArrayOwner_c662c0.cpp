@@ -5,6 +5,7 @@
 // 0xc662c0 ArrayOwner_c662c0::~ArrayOwner_c662c0
 // CI hash: 0xc662c0 ??1ArrayOwner_c662c0@@QEAA@XZ
 // Adapted bodies: the owner, the array and the pointer class, from ArrayOwner_c45090, OwningArray_b7f410 and OwningRef_c45090 in the open pull request 4108 at 37670cbba4 (same contributor, MIT).
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "ArrayOwner_c662c0.h"
 
 // The members destroy themselves, last one first.

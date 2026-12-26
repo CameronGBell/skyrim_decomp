@@ -40,7 +40,7 @@ struct ProviderList_1216f00
 {
     void Remove(std::uint32_t a_index, std::uint32_t a_count);
 
-    ProviderEntry_1216f00* Items() { return local < 0 ? reinterpret_cast<ProviderEntry_1216f00*>(inlineItems) : static_cast<ProviderEntry_1216f00*>(heapItems); }
+    ProviderEntry_1216f00* Items() { return local < 0 ? inlineItems : heapItems; }
 
     // Destroys every entry.
     void Clear()
@@ -54,8 +54,8 @@ struct ProviderList_1216f00
     std::int32_t local;  // 00; negative while the entries are inside
     union
     {
-        void*         heapItems;        // 08
-        std::uint64_t inlineItems[22];  // 08
+        ProviderEntry_1216f00* heapItems;        // 08
+        ProviderEntry_1216f00  inlineItems[11];  // 08
     };
     ProviderSize_1216f00 count;  // B8
 };

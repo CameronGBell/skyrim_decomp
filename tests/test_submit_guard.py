@@ -421,6 +421,16 @@ class SubmitGuardTests(unittest.TestCase):
             self.submit('toy-2', '--base', 'HEAD')
         self.assertFalse(self.writes())
 
+    def test_a_base_narrower_than_main_releases_no_earlier_unit(self):
+        earlier = [('A', 'reconstruction/test/Toy1.cpp')]
+        with patch('contrib.changed_files', side_effect=lambda _ctx, base, head='HEAD', **_kw:
+                   earlier if base == 'origin/main' else []), \
+                patch('contrib.git_blob', side_effect=lambda _c, _r, name:
+                      b'// 0x1 Toy::One\n' if name.endswith('Toy1.cpp') else None), \
+                self.assertRaisesRegex(contrib.Stop, r'repeat --task .*: 0x1$'):
+            self.submit('toy-2', '--base', 'HEAD~1')
+        self.assertFalse(self.writes())
+
     def test_submit_warns_about_a_left_out_header(self):
         with patch('contrib.left_out_headers', return_value=['Shared.h stays out']):
             self.assertIn('Shared.h stays out', self.submit('toy-1', '--dry-run')[1]['warnings'])

@@ -37,7 +37,7 @@ inline void SetHidden(NiAVObject* a_object, bool a_hide)
 inline BSVisitControl VisitNamedObject(NiAVObject* a_object)
 {
     BSVisitControl visit = BSVisitControl::kContinue;
-    const char* const text = a_object->name._data;
+    const char* const text = a_object->name.value;
     if (text && _stricmp(text, g_string1803838) == 0) {
         if (g_idleShowMarkers) {
             SetHidden(a_object, !g_furnitureCloneFlag);

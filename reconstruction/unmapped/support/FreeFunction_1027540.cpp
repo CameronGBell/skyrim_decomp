@@ -22,7 +22,7 @@ inline void CopyBytes( void* a_target, const void* a_source, std::size_t a_size 
     std::memcpy( a_target, a_source, a_size );
 }
 
-// Picks the texture format for an imaging format, and the format to convert to when there is no direct counterpart.
+// Returns the DXGI format for a WIC pixel format; without a direct one, pConvert also gets the format to convert to first.
 DXGI_FORMAT _DetermineFormat( const WICPixelFormatGUID& pixelFormat, std::uint32_t flags, WICPixelFormatGUID* pConvert )
 {
     if ( pConvert )

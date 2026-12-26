@@ -51,7 +51,7 @@ static void inline FloatToSNorm( float fVal, std::int8_t *piSNorm )
     *piSNorm = (std::int8_t) (fVal);
 }
 
-// Picks the two end values of an unsigned block from its 16 texels, with the six-step form when a texel is 0 or 1.
+// Picks the two end values of an unsigned BC4 block from 16 texels, ordered for the six-value form when a texel is 0 or 1.
 void FindEndPointsBC4U( const float theTexelsU[], std::uint8_t &endpointU_0, std::uint8_t &endpointU_1)
 {
     // The boundary of codec for signed/unsigned format

@@ -6,6 +6,7 @@
 // Recipe reason: Havok was built with the older compiler and without exception handling; the functions match only that way.
 // 0xbac890 hkpConstraintInstance::Functionbac890
 // CI hash: 0xbac890 ?Functionbac890@hkpConstraintInstance@@QEBAPEAV1@PEAVhkpConstraintMotor@@UhkBool@@@Z
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpConstraintInstance_bac890.h"
 
 // Makes a constraint between the same two bodies that has the same data as this one, driven by the given motor. Only limited

@@ -154,7 +154,7 @@ inline bool IsPacked(DXGI_FORMAT fmt)
     }
 }
 
-// Works out the bytes of one row and of the whole picture from its format, its size and how its rows are rounded.
+// Returns in rowPitch and slicePitch the byte size of one row and of a whole picture; the flags say how rows are rounded.
 // NOTE: original knows two packed formats and no planar ones, and rounds rows to whole bytes or to four bytes only.
 void ComputePitch(DXGI_FORMAT fmt, std::size_t width, std::size_t height, std::size_t& rowPitch, std::size_t& slicePitch, std::uint32_t flags)
 {

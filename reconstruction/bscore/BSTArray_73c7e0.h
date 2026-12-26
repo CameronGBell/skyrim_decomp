@@ -1,10 +1,12 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original declarations; the constructors are written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_b_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:196 (similar body: BSTArray::BSTArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor: EXE_RTTI STANDIN
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
+// AppendIndex: GUESS(medium); named as in the merged BSTArrayAppendBase.h
 // _allocator, a_allocator, a_functor, a_count, functor, Allocator: GUESS(low)
 #pragma once
 
@@ -46,6 +48,9 @@ public:
 
     // Presumably reserves room for the elements through the functor.
     bool InitialReserve(IAllocatorFunctor& a_functor, std::uint32_t a_count, std::uint32_t a_elemSize);  // callee at 0xce09f0
+
+    // Makes room for one more element; returns its index, or -1 when that fails.
+    std::uint32_t AppendIndex(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elemSize);  // callee at 0xce0a20
 
     std::uint32_t _size;  // 00
 };

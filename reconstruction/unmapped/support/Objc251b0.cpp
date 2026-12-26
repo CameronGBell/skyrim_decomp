@@ -1,9 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; one community declaration; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; the assignment of hkHalf follows the merged bshavok/hkpMotion.h (marked MIT for its community declarations; the body followed here is original there); names as labelled in the header.
+// Code origin: reconstruction from the pinned image listing; hkHalf comes from the shared bshavok/hkHalf.h; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc251b0 Objc251b0::Functionc251b0
-// Adapted bodies: hkHalf::operator=, from reconstruction/bshavok/hkpMotion.h (merged)
+// Adapted bodies: none
 #include "Objc251b0.h"
 
 // Sets the two integers and the two half-precision numbers to zero.

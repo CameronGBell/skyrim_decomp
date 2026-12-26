@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source f3_decomp, cited for a resemblance only; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; GetHeightSteps and MaxHeightGrid follow the merged skyrim_shared/world/TESObjectCELL_2c02b0.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, EXTERIOR_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members up to the cell data are declared
@@ -7,6 +7,8 @@
 // MaxHeightGrid, floorHeight, steps: STANDIN GUESS(low); as in the merged skyrim_shared/world/TESObjectCELL_2c02b0.h, which is not included because its TESObjectCELL has no TESForm base and no land flags
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from skyrim_shared/forms/TESForm.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:5789 resembles SetFlag (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:487 resembles SetFlag (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

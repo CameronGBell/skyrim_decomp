@@ -6,6 +6,7 @@
 // 0x10935d0 bhkTriSampledHeightFieldBvTreeShape::Unk_2F
 // CI hash: 0x10935d0 ?Unk_2F@bhkTriSampledHeightFieldBvTreeShape@@UEAAPEAUbhkCinfo@@AEA_N@Z
 // Adapted bodies: Unk_2F, after the merged 0x10b2b60 (bshavok/bhkMoppBvTreeShape_10b2b60.cpp)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkTriSampledHeightFieldBvTreeShape_10935d0.h"
 
 // The height field under the Havok tree, or null when a step on the way is missing.

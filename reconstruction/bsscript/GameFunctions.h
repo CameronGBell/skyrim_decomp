@@ -38,6 +38,7 @@
 // BSAnimationGraphEventSink, BSAnimationGraphEventSink::~BSAnimationGraphEventSink: GUESS(low); an event sink of BSAnimationGraphEvent in CommonLibSSE-NG
 // TESActorBase::actorBaseData, TESActorBase::actorValueOwner, Actor::actorValueOwner: GUESS(low); base classes in CommonLibSSE-NG, declared as members here
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
+// ConsoleLog::GetSingleton: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there; the body is that of skyrim_shared/conditions/Script.h, which cannot be included here (both declare class Script)
 // Actor::BoolBits: GUESS(low); named BOOL_BITS in CommonLibSSE-NG
 // TESObjectWEAP::Flags2: GUESS(low); named Flag2 in CommonLibSSE-NG
 // BSTHashMap::Entry, BSTHashMap::Entry::second, BSTHashMap::iterator::operator*, BSTHashMap::iterator::operator!=, BSTHashMap::iterator::operator++, BSTHashMap::iterator::current, BSTHashMap::iterator::last, BSTHashMap::capacity: GUESS(low); reduced from the BSTScatterTable of CommonLibSSE-NG
@@ -46,6 +47,7 @@
 // SetFormResult345810: GUESS(low); the name the merged unit for 0x345810 uses
 // AIProcess::GetTarget: GUESS(low); the name the merged unit for 0x6e9700 uses
 // BSTArraySize, BSTArraySize::size, BSTArray::count: GUESS(low); the size word is a member of BSTArrayBase in CommonLibSSE-NG
+// NiAVObject::Function14e81f0, a_layer, a_add, a_flag: GUESS(low); a member the console command unit of 0x3803a0 calls
 #pragma once
 
 #include <cstddef>
@@ -478,6 +480,9 @@ public:
     virtual void Slot01();
     virtual void Slot02();
     virtual NiObjectNET* AsNode();  // 03
+
+    // guess: puts a rendering effect on the object and all below it, or takes it off.
+    void Function14e81f0(std::uint32_t a_layer, bool a_add, bool a_flag);  // callee at 0x14e81f0, declared only
 };
 
 class InventoryChanges
@@ -944,6 +949,12 @@ inline Actor* AsActor(TESObjectREFR* a_ref)
 
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*             g_31dfb70;
+
+// The console log that commands print to.
+inline ConsoleLog* ConsoleLog::GetSingleton()
+{
+    return g_31dfb70;
+}
 
 // A hash table; an entry is in use when its next pointer is set.
 template <class Key, class Value>

@@ -323,7 +323,7 @@ inline static HRESULT _CopyImageInPlace( std::uint32_t convFlags, const ScratchI
     return S_OK;
 }
 
-// Loads a texture from a DDS file.
+// Reads a DDS file from disk into a scratch image as the flags ask and, when metadata is not null, returns its metadata.
 HRESULT LoadFromDDSFile( LPCWSTR szFile, std::uint32_t flags, TexMetadata* metadata, ScratchImage& image )
 {
     if ( !szFile )

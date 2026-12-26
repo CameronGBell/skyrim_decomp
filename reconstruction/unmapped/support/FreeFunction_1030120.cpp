@@ -46,7 +46,7 @@ inline XMVECTOR EncodeByTable(FXMVECTOR v)
     return XMLoadFloat4(&channel);
 }
 
-// Changes a row of loaded values from the source format's range, channels and colour space to those of the target format.
+// Converts a row of loaded float vectors in place from the source format's range, channels and colour space to the target's.
 // NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it has no depth or stencil branches,
 // takes the sRGB flags from IsSRGB and clears them for SNORM formats where 8fe9c87 switches over the formats, reads the two
 // curves from tables where 8fe9c87 calls DirectXMath, and searches a table of 73 rows, where 8fe9c87 has more.

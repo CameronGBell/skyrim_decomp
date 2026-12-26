@@ -69,7 +69,7 @@ inline static void DecodeBC1( XMVECTOR *pColor, const D3DX_BC1 *pBC )
 }
 }  // namespace
 
-// Decodes a BC2 block: the colour block, then four alpha bits for each pixel.
+// Decodes a BC2 block into 16 colours: the colour block first, then a 4-bit alpha value for each pixel.
 void D3DXDecodeBC2(XMVECTOR *pColor, const std::uint8_t *pBC)
 {
     static_assert( sizeof(D3DX_BC2) == 16, "D3DX_BC2 should be 16 bytes" );

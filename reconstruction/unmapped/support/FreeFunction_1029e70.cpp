@@ -12,7 +12,7 @@
 
 namespace DirectX
 {
-// Makes a texture and the view through which a shader reads it.
+// Creates a texture from the given pictures and returns a shader resource view of it through ppSRV.
 HRESULT CreateShaderResourceView( ID3D11Device* pDevice, const Image* srcImages, std::size_t nimages, const TexMetadata& metadata,
                                   ID3D11ShaderResourceView** ppSRV )
 {

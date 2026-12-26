@@ -5,6 +5,7 @@
 // CI hash: 0x10c8c10 ?Unk_2E@bhkCharControllerShape@@UEAAXPEAUbhkCinfo@@@Z
 // context, info, points: GUESS(low)
 // Adapted bodies: Unk_2E from bhkConvexVerticesShape::Unk_2E (reconstruction/bshavok/bhkConvexVerticesShape_10ae460.cpp, merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkCharControllerShape_10c8c10.h"
 
 // Builds the character hull from the wrapper's settings.

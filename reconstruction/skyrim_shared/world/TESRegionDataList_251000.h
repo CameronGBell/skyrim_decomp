@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the list type and its helpers are taken from pull request 4148, commit 45c50e6b17, skyrim_shared/world/TESRegionObjectList_2588d0.h (same contributor, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove, from pull request 4148, commit 45c50e6b17, skyrim_shared/world/TESRegionObjectList_2588d0.h (same contributor, MIT); BSSimpleList::~BSSimpleList (fo4-private@1b765c70 src/BSCore/BSSimpleList.h:66), through the same header
@@ -14,6 +14,7 @@
 // ownsRegionData: GUESS(low); when set, the list deletes what it drops
 // TESRegionDataList::Function251000, TESRegionDataList::Function251130: GUESS(low); placeholder names, the owner follows from the layout, the call to Find and the place among the functions of the class
 // a_regionData, a_type, found, entry: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:162 resembles BSSimpleList::RemoveHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

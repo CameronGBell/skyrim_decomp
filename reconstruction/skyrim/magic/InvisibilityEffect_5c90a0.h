@@ -9,6 +9,7 @@
 // Actor::SetRefraction, Actor::SetAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here in the base, which stands for the part of Actor before ActorValueOwner
 // GetInvisibilityMaxRefraction_1535c0, GetInvisibilityMinRefraction_1535d0: GUESS(low); GetInvisibilityMaxRefraction and GetInvisibilityMinRefraction in the Fallout 4 body, the addresses are added here
 // MagicTarget::GetTargetAsActor: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActiveEffect::Finish, ValueModifierEffect::Finish, InvisibilityEffect::Finish: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x15 of the effect table
 // BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a forward declaration only
 // Max, Min, Slot00 to SlotE0, unk08 to unk58: GUESS(low); placeholders for the parts not used here and local names
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -302,6 +303,7 @@ public:
     virtual void Slot12();  // 12
     virtual void Slot13();  // 13
     virtual void Start();  // 14
+    virtual void Finish();  // 15
 
     std::uint8_t unk08[0x48];  // 08
     MagicTarget* target;       // 50
@@ -314,6 +316,7 @@ class ValueModifierEffect : public ActiveEffect
 {
 public:
     void Start() override;  // 14; callee at 0x5e72b0, declared only
+    void Finish() override;  // 15; callee at 0x5e7570, declared only
 
     ActorValue actorValue;  // 90
 };
@@ -323,7 +326,20 @@ class InvisibilityEffect : public ValueModifierEffect
 {
 public:
     void Start() override;  // 14; compared: 0x5c90a0
+    void Finish() override;  // 15; compared: 0x5c9180 (skyrim/magic/InvisibilityEffect_5c9180.cpp)
 };
 
 float GetInvisibilityMaxRefraction_1535c0();  // callee at 0x1535c0, declared only
 float GetInvisibilityMinRefraction_1535d0();  // callee at 0x1535d0, declared only
+
+// The larger of the two values.
+inline float Max(float a_left, float a_right)
+{
+    return a_left > a_right ? a_left : a_right;
+}
+
+// The smaller of the two values.
+inline float Min(float a_left, float a_right)
+{
+    return a_left < a_right ? a_left : a_right;
+}

@@ -32,7 +32,7 @@ inline std::size_t ComputeIndex( const TexMetadata& metadata, std::size_t mip, s
     return Function1020650( reinterpret_cast<const Layout_1020650*>( &metadata ), mip, item, slice );
 }
 
-// Makes a texture resource with all its pictures as first content.
+// Creates a texture resource of the dimension named in metadata, with the given pictures as its initial data.
 HRESULT CreateTexture( ID3D11Device* pDevice, const Image* srcImages, std::size_t nimages, const TexMetadata& metadata,
                        ID3D11Resource** ppResource )
 {

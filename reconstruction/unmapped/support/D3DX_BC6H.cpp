@@ -91,7 +91,7 @@ inline static int NBits(int n, bool bIsSigned)
     }
 }
 
-// Packs 16 colours into the block, trying every mode and its likeliest shapes.
+// Encodes 16 HDR colours into this BC6H block, signed or unsigned, trying every mode with its likeliest shapes.
 void D3DX_BC6H::Encode(bool bSigned, const HDRColorA* const pIn)
 {
     EncodeParams EP(pIn, bSigned);

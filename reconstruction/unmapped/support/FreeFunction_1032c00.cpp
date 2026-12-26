@@ -89,7 +89,7 @@ HRESULT _Setup3DMips( const Image* baseImages, std::size_t depth, std::size_t le
     return S_OK;
 }
 
-// Makes each level from the one above by averaging blocks of 2x2x2 pixels, or 2x2 once the depth is one.
+// Builds the mip levels of a volume texture, each by averaging 2x2x2 blocks of the level above, or 2x2 once the depth is one.
 HRESULT _Generate3DMipsBoxFilter( std::size_t depth, std::size_t levels, const ScratchImage& mipChain )
 {
     if ( !depth || !mipChain.GetImages() )

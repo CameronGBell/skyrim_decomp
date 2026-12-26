@@ -12,8 +12,8 @@
 // Reports the array of loaded data, then every entry as a block of 16 bytes.
 void hkLoader::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    a_collector->AddArray("loadedDataArr", loadedData);
+    a_collector->AddArray(g_loadedDataArrayName, loadedData);
     for (std::int32_t i = 0; i < loadedData._size; ++i) {
-        a_collector->AddMemory(hkStatisticsCollector::kObjectMemory, "loadedData", loadedData._data[i], 16, 0);
+        a_collector->AddMemory(hkStatisticsCollector::kObjectMemory, g_loadedDataName, loadedData._data[i], 16, 0);
     }
 }

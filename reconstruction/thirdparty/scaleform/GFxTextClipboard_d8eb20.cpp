@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd8eb20 GFxTextClipboard::~GFxTextClipboard
 // CI hash: 0xd8eb20 ??_GGFxTextClipboard@@UEAAPEAXI@Z
+// 0xd8e3b0 GFxTextClipboard::~GFxTextClipboard
+// CI hash: 0xd8e3b0 ??1GFxTextClipboard@@UEAA@XZ
 // 0xd8ec90 GFxTextKeyMap::~GFxTextKeyMap
 // CI hash: 0xd8ec90 ??_GGFxTextKeyMap@@UEAAPEAXI@Z
 // 0xe6e020 GFxFontCacheManager::~GFxFontCacheManager

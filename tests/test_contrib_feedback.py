@@ -710,6 +710,7 @@ class GhTests(unittest.TestCase):
                     self.assertEqual(got, code, data)
                     self.assertEqual('brief' in data, code == contrib.OK)
                     self.assertEqual('this branch is ahead at' in (data.get('error') or ''), code == contrib.FAILED)
+                    self.assertEqual(f'git checkout --detach {HEAD}' in json.dumps(data), code == contrib.FAILED)
 
     def test_self_review_post_head_mismatch_stops_before_files_or_blobs(self):
         path = Path(self.tmp.name) / 'self-review.txt'

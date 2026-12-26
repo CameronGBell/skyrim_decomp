@@ -194,7 +194,7 @@ void Function102abd0()
     }
 }
 
-// Creates the depth-stencil states: one per depth mode and stencil mode.
+// Fills the table of depth-stencil states with one new state for each pair of depth mode and stencil mode.
 void Function102b120()
 {
     D3D11_DEPTH_STENCIL_DESC desc;

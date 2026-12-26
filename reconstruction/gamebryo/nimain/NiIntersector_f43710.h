@@ -7,6 +7,7 @@
 // Test, Find, Pseudodistance, ComputeContactInformation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_fMaxTime, m_fDerivativeTimeStep, m_fInvDerivativeTimeStep, m_fPseudodistanceThreshold, m_iMaxIterations: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_eIntersectionType, m_fContactTime, m_kContactPoint, m_kContactNormal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiIntersector::NiIntersector: GUESS(low); declared only, the address of its body is not identified
 #pragma once
 
 #include <cfloat>
@@ -25,6 +26,7 @@ public:
         IT_OVERLAP = 3
     };
 
+    NiIntersector();                                                                                      // declared only; address not identified
     virtual ~NiIntersector();                                                                             // 00
     virtual void  Test(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1);                         // 01
     virtual void  Find(const NiPoint3& a_velocity0, const NiPoint3& a_velocity1);                         // 02

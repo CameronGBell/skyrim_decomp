@@ -8,6 +8,8 @@
 // CI hash: 0xd86240 ?NotifyLoadStart@MovieClipLoaderd85f20@@UEAAXPEAUEnvironmentd85f20@@PEAVCharacterd0bc90@@@Z
 // 0xd883f0 DataLoaderd883f0::NotifyLoad
 // CI hash: 0xd883f0 ?NotifyLoad@DataLoaderd883f0@@QEAAXPEAUEnvironmentd85f20@@_N@Z
+// 0xd882f0 DataLoaderd883f0::NotifyHttpStatus
+// CI hash: 0xd882f0 ?NotifyHttpStatus@DataLoaderd883f0@@QEAAXPEAUEnvironmentd85f20@@N@Z
 // 0xe56100 DataLoadere56100::NotifyLoad
 // CI hash: 0xe56100 ?NotifyLoad@DataLoadere56100@@QEAAXPEAUEnvironmentd85f20@@_N@Z
 // Adapted bodies: none.
@@ -50,5 +52,13 @@ void DataLoadere56100::NotifyLoad(Environmentd85f20* a_environment, bool a_succe
 {
     new (a_environment->stack.Push()) GASValuecf69d0(a_success);
     BroadcastEvent(a_environment, this, a_environment->CreateString(g_text1a2d870, 6), a_environment->stack.TopIndex());
+    a_environment->stack.Pop();
+}
+
+// guess: the server has answered with a status number.
+void DataLoaderd883f0::NotifyHttpStatus(Environmentd85f20* a_environment, double a_status)
+{
+    new (a_environment->stack.Push()) NumberValued882f0(a_status);
+    BroadcastEvent(a_environment, this, a_environment->CreateString(g_text1a2ed38, 12), a_environment->stack.TopIndex());
     a_environment->stack.Pop();
 }

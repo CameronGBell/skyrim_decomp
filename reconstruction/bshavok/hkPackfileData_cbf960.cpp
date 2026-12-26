@@ -6,6 +6,7 @@
 // 0xcbf960 hkPackfileData::Functioncbf960
 // CI hash: 0xcbf960 ?Functioncbf960@hkPackfileData@@QEBAXAEAU?$AssignableArray_cbf960@UEntry88_cbf960@@@@AEAU?$AssignableArray_cbf960@UEntry78_cbf960@@@@@Z
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkPackfileData_cbf960.h"
 
 // Copies two arrays of the file over the caller's arrays. Storage that is already there is used again when it is large enough.

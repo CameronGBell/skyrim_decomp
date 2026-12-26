@@ -22,7 +22,7 @@ struct SmallItemArray_11dd000
     bool Reserve(std::uint32_t a_count) { return ReserveStorage(a_count, sizeof(Object1203690), sizeof(inlineItems)); }
     bool Grow(std::uint32_t a_minimum) { return GrowStorage(a_minimum, size, 0, 0, sizeof(Object1203690), sizeof(inlineItems)); }
 
-    Object1203690* Items() { return local < 0 ? reinterpret_cast<Object1203690*>(inlineItems) : static_cast<Object1203690*>(heapItems); }
+    Object1203690* Items() { return local < 0 ? inlineItems : heapItems; }
     std::uint32_t Capacity() const { return local & 0x7FFFFFFF; }
 
     // Destroys every item.
@@ -45,8 +45,8 @@ struct SmallItemArray_11dd000
     std::int32_t local;  // 00; negative while the items are inside
     union
     {
-        void*         heapItems;                              // 08
-        std::uint64_t inlineItems[2 * sizeof(Object1203690) / 8];  // 08
+        Object1203690* heapItems;       // 08
+        Object1203690  inlineItems[2];  // 08
     };
     std::uint32_t size;  // 78
 };

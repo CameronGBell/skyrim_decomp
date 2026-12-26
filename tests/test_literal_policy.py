@@ -61,6 +61,23 @@ class Limits(unittest.TestCase):
         self.assertIn('more than 8 distinct', check(function(*calls))[0])
         self.assertEqual(check('namespace n {\n' + function(*calls[:5]) + function(*calls[5:]) + '}\n'), [])
 
+    def test_approved_function(self):
+        def unit(count, *rvas):
+            markers = ''.join(f'// 0x{r} Made::Up\n' for r in rvas)
+            return markers + function(*[f'{NOTE}\ng("k{i}");' for i in range(count)])
+        for rva in ('3803a0', '9cfa60', '009CFA60'):
+            self.assertEqual(check(unit(9, rva)), [])
+            self.assertIn('more than 9 distinct', check(unit(10, rva))[0])
+        for rvas in ((), ('9cfa70',), ('9cfa60', '9cfa70'), ('3803a0', '9cfa60')):
+            self.assertIn('more than 8 distinct', check(unit(9, *rvas))[0], rvas)
+        # A claim counts as the bot reads it: a size record, a compared label, any spacing; prose is none.
+        for second in ('// RVA 0x1234, 40 bytes', '// compared at RVA 0x1234', '//  0x1234 Made::Other'):
+            self.assertIn('more than 8 distinct', check(second + '\n' + unit(9, '9cfa60'))[0], second)
+        self.assertEqual(check(unit(9, '9cfa60') + '// 0x1234 is a made up remark\n'), [])
+        self.assertEqual(check('\ufeff' + unit(9, '9cfa60')), [])
+        # The marker block stands in the .cpp; the literals may be in its header.
+        self.assertEqual(lp.check_text('u.h', unit(9), partner='// 0x9cfa60 Made::Up\n'), [])
+
     def test_total(self):
         calls = [f'{NOTE}\ng("{c * 30}");' for c in 'abcde']
         self.assertEqual(check(function(*calls[:4])), [])

@@ -79,7 +79,7 @@ public:
     // Takes a reference to the other task and drops the one held before.
     TaskPtr11f3dd0& operator=(const TaskPtr11f3dd0& a_other)
     {
-        if (object != a_other.object) {
+        if (a_other.object != object) {
             Task11f3dd0* const old = object;
             Task11f3dd0* const added = a_other.object;
             if (added) {

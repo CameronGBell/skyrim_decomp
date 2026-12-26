@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_2_f2.cpp:6
 // NiBound, Merge, TestIntersect, GetCenter, GetRadius, m_kCenter, m_fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_boundTolerance20cf074, Difference: GUESS(low) STANDIN
+// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
+// NiBound::FindIntersect, a_intersectTime, a_intersectPoint, a_calcNormals, a_normal0, a_normal1: GUESS(low); named like the function for volumes at 0xf25c60
 // Adapted bodies: Difference is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:95
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:109
@@ -25,6 +27,11 @@ public:
     // Whether two moving spheres touch within the time span.
     static bool TestIntersect(float a_time, const NiBound& a_bound0, const NiPoint3& a_velocity0, const NiBound& a_bound1,
         const NiPoint3& a_velocity1);
+
+    // Whether two moving spheres touch within the time span; fills in the contact when they do.
+    static bool FindIntersect(float a_time, const NiBound& a_bound0, const NiPoint3& a_velocity0, const NiBound& a_bound1,
+        const NiPoint3& a_velocity1, float& a_intersectTime, NiPoint3& a_intersectPoint, bool a_calcNormals, NiPoint3& a_normal0,
+        NiPoint3& a_normal1);  // callee at 0xefefc0, declared only
 
     NiPoint3 m_kCenter;  // 00
     float    m_fRadius;  // 0C

@@ -115,7 +115,7 @@ inline bool _DetermineEncoderSettings( DXGI_FORMAT format, BC_ENCODE& pfEncode, 
     return true;
 }
 
-// Compresses a picture block by block; partial says that a side is shorter than a block and its pixels are to be repeated.
+// Compresses a picture block by block into result; partial says that a side is shorter than a block and its pixels are to be repeated.
 HRESULT _CompressBC( const Image& image, const Image& result, std::uint32_t bcflags, float alphaRef, bool partial )
 {
     if ( !image.pixels || !result.pixels )

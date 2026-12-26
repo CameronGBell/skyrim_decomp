@@ -1,9 +1,7 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT, here and through unmapped/support/Reader.h and unmapped/support/Value_a7b1d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
 // Code origin: adapted from JsonCpp src/lib_json/json_reader.cpp.
-// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
 // 0xa78fc0 std::vector<Json::OurReader::StructuredError>::_Emplace_reallocate<>
 // 0xa79240 std::vector<Json::Reader::StructuredError>::_Emplace_reallocate<>
 // 0xa7a6a0 std::_Tree<>::_Insert_nohint<>
@@ -102,6 +100,8 @@
 // CI hash: 0xa79240 ??$_Emplace_reallocate@AEBUStructuredError@Reader@Json@@@?$vector@UStructuredError@Reader@Json@@V?$allocator@UStructuredError@Reader@Json@@@std@@@std@@QEAAPEAUStructuredError@Reader@Json@@QEAU234@AEBU234@@Z
 // CI hash: 0xa7a6a0 ??$_Insert_nohint@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U_Not_a_node_tag@2@@?$_Tree@V?$_Tset_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@_N@1@_N$$QEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@U_Not_a_node_tag@1@@Z
 // CI hash: 0xa86380 ?getValidReaderKeys@Json@@YAXPEAV?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
+// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
+// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // The std functions: templates of the standard headers; the code here makes the instances.
 // std::vector, _Emplace_reallocate, std::_Tree, _Insert_nohint: OBSERVED; names of the standard headers
 // containsNewLine, sin, tokenStart, badTokenType, OurCharReader, getValidReaderKeys, valid_keys, fact, stackLimit_g, stackDepth_g, doc, successful, v, ok, commentBegin, normalized, p, tokenName, init, initialTokenOk, numberName, colon, comma, finalizeTokenOk, endArray, isNegative, maxIntegerValue, threshold, digit, bufferSize: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)

@@ -287,7 +287,7 @@ def where_table(rows, y):
         base = y + h - 4
         out.append(f'<text x="{x}" y="{base}" class="{cls}">{escape(label)}</text>'
                    + look.bar(BAR_X, y, BAR_W, h, accepted, functions)
-                   + f'<text x="{PCT_X}" y="{base}" class="{cls} e">{share(accepted, functions)}</text>'
+                   + f'<text x="{PCT_X}" y="{base}" class="{cls} e">{escape(share(accepted, functions))}</text>'
                    f'<text x="{COUNT_X}" y="{base}" class="h e">{thousands(accepted)} / {thousands(functions)}</text>')
         y += h + (8 if indented else 12)
     return ''.join(out), y

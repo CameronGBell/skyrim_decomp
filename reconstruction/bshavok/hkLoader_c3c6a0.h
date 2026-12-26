@@ -4,6 +4,7 @@
 // hkLoader: EXE_RTTI; the slots after CalcContentStatistics are not declared
 // hkReferencedObject::CalcContentStatistics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // loadedData, hkResource, a_collector, a_class, i: GUESS(low)
+// g_loadedDataArrayName, g_loadedDataName: GUESS(low); labels in the report
 #pragma once
 
 #include <cstdint>
@@ -13,7 +14,10 @@
 
 class hkResource;
 
-// Keeps what it loaded until it is destroyed itself.
+// The labels under which the array and each entry are reported.
+extern const char g_loadedDataArrayName[];  // data at 0x1a12018
+extern const char g_loadedDataName[];       // data at 0x1a12028
+
 class hkLoader : public hkReferencedObject
 {
 public:

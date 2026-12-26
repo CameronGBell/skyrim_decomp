@@ -41,8 +41,8 @@ inline void AddArray(hkStatisticsCollector* a_collector, const char* a_name, con
 {
     const std::int32_t& capacityAndFlags = a_array._capacityAndFlags;
     if (capacityAndFlags >= 0 || a_collector->countBorrowed) {
-        const std::int32_t numBytes = (capacityAndFlags & 0x3FFFFFFF) * static_cast<std::int32_t>(sizeof(T));
-        const std::int32_t allocated = GetAllocatedSize(a_array._data, numBytes);
-        a_collector->AddChunk(3, a_name, a_array._data, a_array._size * static_cast<std::int32_t>(sizeof(T)), allocated);
+        const std::int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
+        const std::int32_t allocated = GetAllocatedSize(a_array._data, static_cast<std::int32_t>(capacity * sizeof(T)));
+        a_collector->AddChunk(3, a_name, a_array._data, static_cast<std::int32_t>(a_array._size * sizeof(T)), allocated);
     }
 }

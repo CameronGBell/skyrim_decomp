@@ -11,7 +11,7 @@
 
 namespace DirectX
 {
-// Writes one picture as an image file into a stream.
+// Encodes one picture in the given container format and writes the image file into the stream.
 HRESULT _EncodeSingleFrame( const Image& image, std::uint32_t flags, const GUID& containerFormat, IStream* stream )
 {
     if ( !stream )
