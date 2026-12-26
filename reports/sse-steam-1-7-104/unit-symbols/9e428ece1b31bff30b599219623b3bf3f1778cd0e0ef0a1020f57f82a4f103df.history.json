@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e428ece1b31bff30b599219623b3bf3f1778cd0e0ef0a1020f57f82a4f103df.json",
+  "versions": [
+    {
+      "sha256": "9e428ece1b31bff30b599219623b3bf3f1778cd0e0ef0a1020f57f82a4f103df",
+      "base": null,
+      "added": [
+        "?Draw@UIRenderer@@SAXPEBX@Z",
+        "?g_batchKind@@3HA",
+        "?g_batch@@3PEAUUIBatch@@EA",
+        "?End@UIBatch@@QEAAXXZ",
+        "?g_device@@3PEAVUIDevice@@EA"
+      ]
+    }
+  ]
+}

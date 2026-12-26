@@ -1993,6 +1993,79 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
+    def refresh(self):
+        return self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7))
+
+    def test_clean_refresh_needs_no_checkout_and_survives_a_restart_after_push(self):
+        with mock.patch.object(self.bot, 'carry_review', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            self.refresh()
+        self.assertFalse((self.bot.work / 'merge-scratch').exists())
+        head = self.branch()
+        self.assertNotEqual(head, self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', head), 'Merge main into pr7')
+        restarted = self.w.bot()
+        self.assertEqual(restarted.self_review_status(self.w.github.view(7))[0], 'ready')
+        log = self.w.poll(restarted)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(self.w.compiled, [(7, head[:8])])
+        self.assertEqual(self.branch(), head)
+
+    def test_a_push_during_a_clean_refresh_wins(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'push' in argv:
+                self.w.push_to_pr(7, {unit_path(0x2000): unit(0x2000)})
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7^'), self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', 'pr7'), 'more work')
+
+    def test_a_clean_refresh_requires_the_claim_at_push_and_propagates_github_failures(self):
+        self.bot.pr_claims = mock.Mock()
+        self.bot.active_claim = (7, 'claim')
+        for error in (pr_bot.pr_claims.ClaimError('lost'), pr_bot.GhFailure('offline', 'network')):
+            self.bot.pr_claims.require.side_effect = error
+            with self.assertRaises(type(error)):
+                self.refresh()
+            self.bot.pr_claims.require.assert_called_with(7, 'claim')
+            self.assertEqual(self.branch(), self.old)
+
+    def test_a_refresh_conflict_still_needs_the_scratch_merge_to_resolve_it(self):
+        self.w.move_main({unit_path(0x1000): 'int conflict;\n'})
+        self.assertIsNone(self.refresh())
+        self.assertEqual(self.branch(), self.old)
+        self.assertFalse((self.bot.work / 'merge-scratch/pr7').exists())
+
+    def test_signed_refresh_uses_git_commit(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit.gpgSign' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'true\n', b'')
+            self.assertNotIn('commit-tree', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run), self.assertRaises(pr_bot.HeadMoved):
+            self.refresh()
+        self.assertTrue((self.bot.work / 'merge-scratch').is_dir())
+
+    def test_a_missing_commit_id_cannot_turn_a_push_into_a_branch_deletion(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit-tree' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
+            self.assertNotIn('push', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(self.branch(), self.old)
+
     def record_refused(self, why, stale=(0x1000,)):
         self.bot.precheck = lambda *args, **kw: {}
         self.w.stale = list(stale)
@@ -2107,7 +2180,7 @@ class OldBaseTests(Replay):
         plain = self.bot.run
 
         def run(argv, **kw):
-            if 'merge' in argv and '--no-commit' in argv:
+            if 'merge-tree' in argv or ('merge' in argv and '--no-commit' in argv):
                 return subprocess.CompletedProcess(argv, 128, b'', b'fatal')
             return plain(argv, **kw)
         with mock.patch.object(self.bot, 'run', run):

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CopyTo@?$BSTHashMap@_KG@@QEBAXAEAV1@@Z": {
+      "rva": 4205488,
+      "size": 278
+    },
+    "?NoOpFunctor@?$BSTScatterTable@_KG@@SAXAEB_KAEBG@Z": {
+      "rva": 4207952,
+      "size": null
+    },
+    "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@_KG@@QEAA_NAEB_KAEBGAEAUNoOpPreviousValueFunctor@@@Z": {
+      "rva": 4205776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CopyTo@?$BSTHashMap@_KG@@QEBAXAEAV1@@Z",
+        "rva": "0x402bb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NoOpFunctor@?$BSTScatterTable@_KG@@SAXAEB_KAEBG@Z",
+        "rva": "0x403550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@_KG@@QEAA_NAEB_KAEBGAEAUNoOpPreviousValueFunctor@@@Z",
+        "rva": "0x402cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

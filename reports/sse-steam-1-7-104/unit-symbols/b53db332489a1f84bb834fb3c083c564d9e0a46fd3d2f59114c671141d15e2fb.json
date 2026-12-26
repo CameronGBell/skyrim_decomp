@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@00000003000000020000000100000000": {
+      "rva": 25300560,
+      "size": null
+    },
+    "?GenerateConvexHull2D@BSUtilities_fde930@@SAXPEAVScrapHeap_fde930@@IPEBV?$BSTPoint2_fde930@HV?$BSTPointDefaultOps_fde930@H@@@@AEAIPEAI@Z": {
+      "rva": 16640304,
+      "size": 1405
+    },
+    "?Allocate@ScrapHeap_fde930@@QEAAPEAX_K0@Z": {
+      "rva": 13497952,
+      "size": null
+    },
+    "?QuickHull2D_fde930@@YAXPEAVScrapHeap_fde930@@IPEBV?$BSTPoint2_fde930@HV?$BSTPointDefaultOps_fde930@H@@@@AEAIPEAUQuickHullList_fde930@@IIAEBV?$BSTPoint3_fde930@MV?$BSTPointDefaultOps_fde930@M@@@@2PEAI@Z": {
+      "rva": 16643296,
+      "size": null
+    },
+    "?Deallocate@ScrapHeap_fde930@@QEAAXPEAX@Z": {
+      "rva": 13499488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@00000003000000020000000100000000",
+        "rva": "0x1820e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateConvexHull2D@BSUtilities_fde930@@SAXPEAVScrapHeap_fde930@@IPEBV?$BSTPoint2_fde930@HV?$BSTPointDefaultOps_fde930@H@@@@AEAIPEAI@Z",
+        "rva": "0xfde930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@ScrapHeap_fde930@@QEAAPEAX_K0@Z",
+        "rva": "0xcdf660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuickHull2D_fde930@@YAXPEAVScrapHeap_fde930@@IPEBV?$BSTPoint2_fde930@HV?$BSTPointDefaultOps_fde930@H@@@@AEAIPEAUQuickHullList_fde930@@IIAEBV?$BSTPoint3_fde930@MV?$BSTPointDefaultOps_fde930@M@@@@2PEAI@Z",
+        "rva": "0xfdf4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@ScrapHeap_fde930@@QEAAXPEAX@Z",
+        "rva": "0xcdfc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

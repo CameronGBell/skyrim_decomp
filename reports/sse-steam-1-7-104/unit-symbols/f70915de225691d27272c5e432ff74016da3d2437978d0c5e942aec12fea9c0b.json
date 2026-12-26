@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetImage@GTextureView@@QEAAXPEAVGRefCountNTSImpl@@HH@Z": {
+      "rva": 15125568,
+      "size": 95
+    },
+    "?SetTexture@GTextureView@@QEAAXPEAVGTexture@@@Z": {
+      "rva": 15125664,
+      "size": 160
+    },
+    "?SetTextureSize@GTextureView@@QEAAXPEAVGTexture@@HH@Z": {
+      "rva": 15125824,
+      "size": 168
+    },
+    "?Release@GRefCountNTSImpl@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetImage@GTextureView@@QEAAXPEAVGRefCountNTSImpl@@HH@Z",
+        "rva": "0xe6cc40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTexture@GTextureView@@QEAAXPEAVGTexture@@@Z",
+        "rva": "0xe6cca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTextureSize@GTextureView@@QEAAXPEAVGTexture@@HH@Z",
+        "rva": "0xe6cd40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

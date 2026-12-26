@@ -4155,11 +4155,27 @@ def refused_headers(root, names):
     return out
 
 
-def refused_source(root, names):
-    """The findings of the source screen that `submit` applies to these files."""
+def refused_source(root, names, header_lines=()):
+    """The findings of the source screen that `submit` applies to these files.
+
+    An include that `header_lines` (from refused_headers) already names gets no second line: the screen's advice
+    there is for a path that leaves reconstruction/. Other includes of the same file are still reported.
+    """
     from contrib_validation import screen_diagnostics
-    return [line for name in names if (Path(root) / name).is_file()
-            for line in screen_diagnostics((Path(root) / name).read_bytes(), name)]
+    include, out = 'deterministic screen: include-outside-roots;', []
+    for name in names:
+        if not (Path(root) / name).is_file():
+            continue
+        blob = (Path(root) / name).read_bytes()
+        lines, rest = screen_diagnostics(blob, name), blob
+        for header in header_lines:
+            if m := re.match(re.escape(name) + r': <([^>]+)>', header):
+                rest = re.sub(rb'(?m)^[ \t]*#[ \t]*include[ \t]*<' + re.escape(m[1].encode()) + rb'>', b'', rest)
+        if rest != blob:  # the screen gives one line per code, so ask again without the named includes
+            lines = ([line for line in lines if include not in line]
+                     + [line for line in screen_diagnostics(rest, name) if include in line])
+        out += lines
+    return out
 
 
 def stale_ci_hashes(root, task, candidate):
@@ -4178,7 +4194,12 @@ def stale_ci_hashes(root, task, candidate):
     for rva, symbol in REQUEST.findall(text):
         rva = int(rva, 16)
         if rva in bound and symbol not in defined and '<lambda_' not in symbol:
-            fix = f'write {bound[rva]}' if bound[rva] in defined else 'write the decorated name of the function, or drop the line'
+            if '<lambda_' in bound[rva] or '?A0x' in bound[rva]:  # the CI job's compile path gives another name
+                fix = 'drop the line'
+            elif bound[rva] in defined:
+                fix = f'write {bound[rva]}'
+            else:
+                fix = 'write the decorated name of the function, or drop the line'
             out.append(f'{task["compiled"]}: the CI hash line of {rva:#x} names a symbol the compiled unit does not '
                        f'define, so the CI hash job can fail the function; fix: {fix}')
     return out
@@ -4219,7 +4240,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     own_files = sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())})
     refused = refused_headers(root, own_files)
     own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
-    refused_code = refused_source(root, own_files) if own_unit else []
+    refused_code = refused_source(root, own_files, refused) if own_unit else []
     for line in refused + [f'submit refuses {line}' for line in refused_code]:
         say('warning: ' + line)
     recipe = unit_recipe(root, task['compiled'], task['recipe'])
@@ -5437,9 +5458,12 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     data['pr_action'] = action[0]
     if pr:
         data['pr_number'] = pr['number']
-        # Without a base, `files` lacks what the branch committed earlier, so what it gave up is unknown.
+        # What the branch gave up is read against main, not --base: a narrower base leaves earlier units out. Without
+        # a base, nothing may be left out.
+        main = preflight_base(ctx, None)
         merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'),
-                              None if base == 'HEAD' else lambda: branch_claims(ctx, files, unit))
+                              None if 'HEAD' in (base, main) else
+                              lambda: branch_claims(ctx, submission_files(ctx, main, unit), unit))
         ctx.say(f"PR #{pr['number']}: replace the title and generated section; keep surrounding notes and checklist.")
     if data['dry_run']:
         plan = [f'git push --dry-run {push or "<your fork remote>"} {refspec}']
@@ -5723,7 +5747,8 @@ def cmd_self_review(ctx, args):
             # A review of the older head cannot be posted once GitHub shows the newer one.
             raise Stop(FAILED, f'GitHub reports PR head {head[:12]}, but this branch is ahead at {local[:12]}',
                        f'push the branch; if you just did, wait a few seconds, then run {ctx.cli} self-review '
-                       f'{args.pr} again')
+                       f'{args.pr} again. To review the published head and keep the other commits unpushed, run '
+                       f'git checkout --detach {head} first')
         expected = self_review_expected(reader, args.pr, pull, head, root=ctx.repo, run=ctx.run)
         if args.post is None:
             brief = self_review.brief(reader.repo, args.pr, head, expected)

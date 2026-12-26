@@ -6,6 +6,7 @@
 // 0xafe680 Ownerafe680::Functionafe680
 // CI hash: 0xafe680 ?Functionafe680@Ownerafe680@@QEAAXPEAPEAVItemaff070@@HM@Z
 // Adapted bodies: hkTimerBeginList, from bshavok/hkpWorld_b5a190.h (project code, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "Ownerafe680_afe680.h"
 
 // Has the graph of every character in the table generate its pose, then passes the items on to the inherited function, which

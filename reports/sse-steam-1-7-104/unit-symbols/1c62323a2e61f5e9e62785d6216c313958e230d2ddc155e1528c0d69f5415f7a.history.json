@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c62323a2e61f5e9e62785d6216c313958e230d2ddc155e1528c0d69f5415f7a.json",
+  "versions": [
+    {
+      "sha256": "1c62323a2e61f5e9e62785d6216c313958e230d2ddc155e1528c0d69f5415f7a",
+      "base": null,
+      "added": [
+        "?Function3f2f20@TESTopicInfo@@QEAAXPEAV1@@Z",
+        "?Function3f4a40@TESTopicInfo@@QEBAPEAV?$BSSimpleList@PEAVTESTopicInfo@@@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_infoLists209df38@@3V?$BSTHashMap@PEBVTESTopicInfo@@PEAV?$BSSimpleList@PEAVTESTopicInfo@@@@@@A",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@PEBVTESTopicInfo@@PEAV?$BSSimpleList@PEAVTESTopicInfo@@@@@@QEAA_NAEBQEBVTESTopicInfo@@AEBQEAV?$BSSimpleList@PEAVTESTopicInfo@@@@AEAUNoOpPreviousValueFunctor@@@Z"
+      ]
+    }
+  ]
+}

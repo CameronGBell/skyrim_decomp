@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a93b6b27161876d8df683ac0fa2be8e31ed3732c1a7f3a3b1162e82a9ac65763.json",
+  "versions": [
+    {
+      "sha256": "a93b6b27161876d8df683ac0fa2be8e31ed3732c1a7f3a3b1162e82a9ac65763",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BehaviorThreadArray@@QEAA@XZ",
+        "??1CombatBehaviorThread@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Free@ThreadStorage8701a0@@QEAAXXZ",
+        "??1ThreadCount8701a0@@QEAA@XZ",
+        "??1ThreadStorage8701a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

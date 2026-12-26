@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a567e6bddb3dd3778688ae4eb3d31b7754537a7b53d1d9096e6d3b2e9832131.json",
+  "versions": [
+    {
+      "sha256": "9a567e6bddb3dd3778688ae4eb3d31b7754537a7b53d1d9096e6d3b2e9832131",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1FormGuard_36d550@@QEAA@XZ",
+        "?IsTemporaryFormID@TESForm@@QEBA_NXZ",
+        "?g_manager219e588@@3PEAVManager_36d550@@EA",
+        "?Discard63f650@Manager_36d550@@QEAAXPEAVTESForm@@@Z",
+        "__std_terminate",
+        "?Destroy@GuardedItems@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

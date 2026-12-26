@@ -6,6 +6,7 @@
 // Recipe reason: Havok was built with the older compiler and without exception handling; the functions match only that way.
 // 0x10d5be0 hkpContinuousSimulation::Function10d5be0
 // CI hash: 0x10d5be0 ?Function10d5be0@hkpContinuousSimulation@@QEAAXAEBUhkpProcessCollisionData_10d5be0@@AEBUhkpAgentNnEntry_10d5be0@@@Z
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpContinuousSimulation_10d5be0.h"
 
 // Adds an event for the time of impact that a collision check has found; gives a warning and drops it when the queue is full.

@@ -6,6 +6,7 @@
 // 0xb17580 hkbSenseHandleModifier_b17580::hkbSenseHandleModifier_b17580 (copy)
 // CI hash: 0xb17580 ??0hkbSenseHandleModifier_b17580@@QEAA@AEBV0@@Z
 // Adapted bodies: RefPtr_b17580, CopiedArray_b17580::DestroyElements, CopiedArray_b17580::Reserve and the array steps of the constructor, from RefPtr_ae7370, CopiedArray_ae7370 and the constructors there (bshavok/hkbClipTriggerArray_ae7370.h and .cpp in open pull request 4603 at b1d25081d4, same contributor, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbSenseHandleModifier_b17580.h"
 
 // Copies the settings, the names and the ranges; the event payloads are shared. The results of the last search start empty.
