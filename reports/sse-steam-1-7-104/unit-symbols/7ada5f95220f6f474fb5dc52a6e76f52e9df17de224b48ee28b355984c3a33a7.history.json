@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ada5f95220f6f474fb5dc52a6e76f52e9df17de224b48ee28b355984c3a33a7.json",
+  "versions": [
+    {
+      "sha256": "7ada5f95220f6f474fb5dc52a6e76f52e9df17de224b48ee28b355984c3a33a7",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function555160@@YA_NPEBUHolder_555160@@PEBXPEAM@Z",
+        "?g_memContext_555160_tls_0x768@@3IA",
+        "??0LockGuard_555160@@QEAA@PEAUSpinLock_555160@@@Z",
+        "?GetGraphVariableFloat@AnimGraph_555160@@QEAA_NPEBXPEAM@Z",
+        "??1ManagerPtr_555160@@QEAA@XZ",
+        "??1MemContextScope_555160@@QEAA@XZ",
+        "??1LockGuard_555160@@QEAA@XZ"
+      ]
+    }
+  ]
+}

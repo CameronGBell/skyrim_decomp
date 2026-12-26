@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37f800f65d7559e98ca295408ea5a69b2f93a4c125c5af22171bc3a96460ae24.json",
+  "versions": [
+    {
+      "sha256": "37f800f65d7559e98ca295408ea5a69b2f93a4c125c5af22171bc3a96460ae24",
+      "base": null,
+      "added": [
+        "?_Destroy@?$vector@UObj13e4fb0@@V?$StdAllocator@UObj13e4fb0@@@impl@bnet@@@std@@AEAAXPEAUObj13e4fb0@@0@Z",
+        "??1Part13d2cf0@@QEAA@XZ",
+        "??1DualBufferHolder12f9f40@@QEAA@XZ"
+      ]
+    }
+  ]
+}

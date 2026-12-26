@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/043920259cbcfdcf73bfaeff0d54e43febbca3258842fc03098044358b5273fa.json",
+  "versions": [
+    {
+      "sha256": "043920259cbcfdcf73bfaeff0d54e43febbca3258842fc03098044358b5273fa",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0TESImageSpaceModifier@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0TESForm@@QEAA@XZ",
+        "??_7TESImageSpaceModifier@@6B@",
+        "??1?$NiPointer@VNiFloatInterpolator@@@@QEAA@XZ",
+        "??0?$NiPointer@VNiFloatInterpolator@@@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "memset",
+        "?g_defaultGetHitIMod@@3VTESImageSpaceModifier@@A",
+        "?MakeTemporary@TESForm@@QEAAXXZ",
+        "??1TESForm@@UEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$NiPointer@VNiColorInterpolator@@@@QEAA@XZ",
+        "??1?$BSStringT@D@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

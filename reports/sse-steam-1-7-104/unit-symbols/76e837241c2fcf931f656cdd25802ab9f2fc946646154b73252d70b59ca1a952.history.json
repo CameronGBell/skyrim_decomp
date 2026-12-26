@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76e837241c2fcf931f656cdd25802ab9f2fc946646154b73252d70b59ca1a952.json",
+  "versions": [
+    {
+      "sha256": "76e837241c2fcf931f656cdd25802ab9f2fc946646154b73252d70b59ca1a952",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkillIncreaseToMiscStatHandler_66d520@@UEAAHPEBUSkillIncreaseEvent66d520@@PEAX@Z",
+        "?g_player31df300@@3PEAVPlayerCharacter24a2a0@@EA",
+        "?g_skillIncreases31a5058@@3VMiscStat24a2a0@@A",
+        "?Function24a2a0@MiscStat24a2a0@@QEAAH_N@Z",
+        "??0StringEntryeb1100@@QEAA@AEBV0@@Z",
+        "?Function1da8f0@ScriptEventSourceHolder1da8f0@@SAPEAV1@XZ",
+        "?Function24aa30@TrackedStatsSource24aa30@@QEAAXAEBUTrackedStatsEvent24aa30@@@Z",
+        "??1StringEntryeb1100@@QEAA@XZ",
+        "??1BSFixedString24a2a0@@QEAA@XZ",
+        "??1TrackedStatsEvent24aa30@@QEAA@XZ"
+      ]
+    }
+  ]
+}

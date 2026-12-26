@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b8dd1328d877698cb38c6f7f612f7bcefed468c9cd62311ab20546ccb78c725.json",
+  "versions": [
+    {
+      "sha256": "5b8dd1328d877698cb38c6f7f612f7bcefed468c9cd62311ab20546ccb78c725",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateGrassLoadTaskForCell@AddCellGrassTask@@SAXAEAVTESObjectCELL@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function173800@ExtraDataList@@QEAAXAEAV?$BSTSmartPointer@VAddCellGrassTask@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0QueuedFile@@QEAA@I_N@Z",
+        "??_7AddCellGrassTask@@6B@",
+        "?GetDataXandY@TESObjectCELL@@QEBAXAEAH0@Z",
+        "?Function2cb6d0@TESObjectCELL@@QEAAXPEAVAddCellGrassTask@@@Z",
+        "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+        "?Function2af750@TESObjectLAND@@QEAAXPEAVAddCellGrassTask@@@Z",
+        "?singleton@IOManager@@2PEAV1@EA",
+        "??1?$BSTSmartPointer@VAddCellGrassTask@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1QueuedFile@@UEAA@XZ"
+      ]
+    }
+  ]
+}

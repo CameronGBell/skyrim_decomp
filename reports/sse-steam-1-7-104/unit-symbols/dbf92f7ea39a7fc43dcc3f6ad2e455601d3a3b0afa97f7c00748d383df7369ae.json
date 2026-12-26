@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond79730@@YAPEADPEAUBitStream_d79730@@PEAUHeap_d79730@@@Z": {
+      "rva": 14128944,
+      "size": 224
+    },
+    "?PopulateBuffer@BitStream_d79730@@QEAA_NH@Z": {
+      "rva": 14124352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond79730@@YAPEADPEAUBitStream_d79730@@PEAUHeap_d79730@@@Z",
+        "rva": "0xd79730",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateBuffer@BitStream_d79730@@QEAA_NH@Z",
+        "rva": "0xd78540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

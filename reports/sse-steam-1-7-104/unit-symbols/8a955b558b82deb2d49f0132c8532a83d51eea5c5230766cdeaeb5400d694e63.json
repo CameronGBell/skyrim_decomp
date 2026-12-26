@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$TraverseScenegraphObjects@URagdollOwnershipVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAURagdollOwnershipVisitor@@@Z": {
+      "rva": 17277264,
+      "size": 323
+    },
+    "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ": {
+      "rva": 3121552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$TraverseScenegraphObjects@URagdollOwnershipVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAURagdollOwnershipVisitor@@@Z",
+        "rva": "0x107a150",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "rva": "0x2fa190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

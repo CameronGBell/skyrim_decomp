@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b8213b50ae0fa0a4960e7e4509faa3a95a7661582fdfeacb1902acd85d0563a7.json",
+  "versions": [
+    {
+      "sha256": "b8213b50ae0fa0a4960e7e4509faa3a95a7661582fdfeacb1902acd85d0563a7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FinishLoadGame@SummonPlacementEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?FinishLoadGame@ReferenceEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "??0SummonLoadBufBase@@QEAA@XZ",
+        "??0SummonLoadSubBuf@@QEAA@XZ",
+        "??_7SummonLoadBuf@@6B@",
+        "?ReadIntoBuffer@SummonLoadSlot@@QEAAXPEAUSummonLoadBuf@@I@Z",
+        "??_7SummonLoadVisitor@@6B@",
+        "?VisitTarget@@YA_NAEAVIAnimationGraphManagerHolder@@PEAUSummonLoadVisitor@@@Z",
+        "?g_summonApplyScale@@3MA",
+        "?ApplyLoadBuffer@@YAXPEAXPEAUSummonLoadBuf@@M@Z",
+        "??1SummonLoadVisitor@@UEAA@XZ",
+        "??1SummonLoadBufBase@@UEAA@XZ",
+        "?g_summonMemState@@3IA",
+        "?g_summonMemMgr@@3USummonMemMgr@@A",
+        "?InitSingleton@SummonMemMgr@@QEAAXPEAI@Z",
+        "?FreeBlock@SummonMemMgr@@QEAAXPEAX_N@Z",
+        "??1SummonLoadBuf@@UEAA@XZ"
+      ]
+    }
+  ]
+}

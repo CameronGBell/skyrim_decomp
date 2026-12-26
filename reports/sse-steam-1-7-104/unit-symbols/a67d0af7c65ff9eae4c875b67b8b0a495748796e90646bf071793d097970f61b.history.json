@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a67d0af7c65ff9eae4c875b67b8b0a495748796e90646bf071793d097970f61b.json",
+  "versions": [
+    {
+      "sha256": "a67d0af7c65ff9eae4c875b67b8b0a495748796e90646bf071793d097970f61b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AttachAmmo@TESObjectREFR@@QEAAXPEAVTESAmmo@@@Z",
+        "?g_clonedReference_tls_0x5f8@@3PEBVTESObjectREFR@@EB",
+        "?g_cloned3D_tls_0x5f0@@3PEAVNiAVObject@@EA",
+        "?LockAcousticSpace@TESAudio@@YAX_N@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?AttachBipedAmmo@BipedAnim@@QEAAXPEAVTESAmmo@@@Z",
+        "?AdjustArrowsInQuiver@Actor@@QEAAXAEBV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@PEAVNiNode@@@Z",
+        "?Function672750@Actor@@QEAAXPEAVNiAVObject@@@Z",
+        "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1AcousticSpaceLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}

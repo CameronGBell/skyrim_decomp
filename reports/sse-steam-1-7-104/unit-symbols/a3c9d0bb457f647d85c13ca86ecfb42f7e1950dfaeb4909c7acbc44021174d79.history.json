@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3c9d0bb457f647d85c13ca86ecfb42f7e1950dfaeb4909c7acbc44021174d79.json",
+  "versions": [
+    {
+      "sha256": "a3c9d0bb457f647d85c13ca86ecfb42f7e1950dfaeb4909c7acbc44021174d79",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?UpdateCullingFrustum@Main_659ad0@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_scene3230740@@3PEAUScene659ad0@@EA",
+        "?g_process34362a0@@3PEAPEAVCullingProcess659ad0@@EA",
+        "?g_tes32303b8@@3PEAVTES659ad0@@EA",
+        "?Function1a9df0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@_N1@Z",
+        "?g_shadowScene20d68b0@@3PEAVShadowSceneNode1510b60@@EA",
+        "?Function1510b60@ShadowSceneNode1510b60@@QEAAXPEAVNiCamera659ad0@@@Z",
+        "?Functionf04850@CullingProcess659ad0@@QEAAXAEBUFrustum659ad0@@@Z",
+        "?g_process3436048@@3PEAVCullingProcess659ad0@@EA",
+        "?g_updating332e470@@3_NA",
+        "?Function1a97b0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1UpdateScope659ad0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

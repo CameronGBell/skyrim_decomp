@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b7aef83d56324971853dafe28fea4b991caa100e05e1ee85fe6c07c55b1c314.json",
+  "versions": [
+    {
+      "sha256": "5b7aef83d56324971853dafe28fea4b991caa100e05e1ee85fe6c07c55b1c314",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "?Function4af850@BSTempEffectParticle@@QEAAMPEAUNiAVObject@@@Z"
+      ]
+    }
+  ]
+}

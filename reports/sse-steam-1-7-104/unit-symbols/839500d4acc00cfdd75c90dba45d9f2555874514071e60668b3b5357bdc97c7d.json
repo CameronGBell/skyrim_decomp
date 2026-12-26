@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?SetShapeVector_b884a0@@YAXPEAUShapeVector_b884a0@@PEBT__m128@@H@Z": {
+      "rva": 12092576,
+      "size": 212
+    },
+    "?ReadChildShape_b884a0@@YAPEAUShapeVector_b884a0@@PEAU1@@Z": {
+      "rva": 12032960,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetShapeVector_b884a0@@YAXPEAUShapeVector_b884a0@@PEBT__m128@@H@Z",
+        "rva": "0xb884a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadChildShape_b884a0@@YAPEAUShapeVector_b884a0@@PEAU1@@Z",
+        "rva": "0xb79bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

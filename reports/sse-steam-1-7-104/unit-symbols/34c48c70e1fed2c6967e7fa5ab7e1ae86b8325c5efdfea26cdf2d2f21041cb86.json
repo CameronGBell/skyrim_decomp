@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Collect@ClassCollector_aefb90@@QEAAXPEAUContext_aefb90@@PEAUNode_aefb90@@IPEAX@Z": {
+      "rva": 11467664,
+      "size": 175
+    },
+    "?CollectParents@ClassCollector_aefb90@@QEAAXPEAUItemArray_aefb90@@PEAX@Z": {
+      "rva": 11475120,
+      "size": null
+    },
+    "?BuildItems_aefb90@@YAXPEAUContext_aefb90@@PEAUNode_aefb90@@IPEAUItemArray_aefb90@@PEAX@Z": {
+      "rva": 11466528,
+      "size": null
+    },
+    "?g_allocator_aefb90@@3VAllocator_aefb90@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Collect@ClassCollector_aefb90@@QEAAXPEAUContext_aefb90@@PEAUNode_aefb90@@IPEAX@Z",
+        "rva": "0xaefb90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectParents@ClassCollector_aefb90@@QEAAXPEAUItemArray_aefb90@@PEAX@Z",
+        "rva": "0xaf18b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildItems_aefb90@@YAXPEAUContext_aefb90@@PEAUNode_aefb90@@IPEAUItemArray_aefb90@@PEAX@Z",
+        "rva": "0xaef720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_aefb90@@3VAllocator_aefb90@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

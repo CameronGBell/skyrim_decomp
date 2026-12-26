@@ -5,11 +5,20 @@
   "normalization_version": "relocation-masked-sha256-v1",
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
-  "normalizer_sha256": "f14c868ff3835ff824215ef633cfa81365f136881bb503042633d6b84f78ea3d",
-  "inventory_sha256": "ec4790b70aee0eed1c776f2a451ee9a78df954ac49dcec01b0c825c368de30d1",
+  "normalizer_sha256": "d65543ffdc345a3ff149661a4cbdc2b5cbf49fe3b2cb5e7f2896c7109eeed620",
+  "inventory_sha256": "62926bada1296da689d09a67b5b03ce1983ddb08adb82676bba13cef5db46a43",
   "offered_inventory_sha256": "2d9ecd254a2aaa59dca396e525a4dfceadb1c9f4d5e28604c9e9533e4326df8c",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
+    "reconstruction/recipes/msvc-14.00.50727-o1-gs-reconstruction.json": "21aacf12d67eeadd949ffd796772bafbea27d32a3cfaa7afe43ea492f76d69af",
+    "reconstruction/recipes/msvc-14.00.50727-o1-gs-root-includes.json": "540ae1c6bc24bc5aa0c06ee6024abb87f6335eda66c695e11c0edb0e38b479da",
+    "reconstruction/recipes/msvc-14.00.50727-o1-gs.json": "d7f9372edef7c897df9c653e553e8d726364eb635f1e1d8b63229781fd95fe6c",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c-reconstruction.json": "9786d3b6da3baaa527f35445382a15385a1c22e148c0dc688d2b94677485897b",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c-root-includes.json": "ae259bcd5f3579bed0c6e79c688069fb0e4d5732f891526fe72d8db50fa5d9bc",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-c.json": "f9528cfbfa31e8147115429f955d4ff07351a1ffdd179e017adaf5f6f211b1af",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-reconstruction.json": "ad08b6214df332d5115394b99d360068f1c80ea9640558cb11534cd118b71afd",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs-root-includes.json": "8ddfcc1ff5d551cd0ed44d690c1a59a891f80d47317a7dc8294f2ff198bbcce2",
+    "reconstruction/recipes/msvc-19.00.23506-o2-gs.json": "5ac3864e65676608c7dd19b6f7d796430fed5369eb3ff391b01173156989815c",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs-reconstruction.json": "a54815c479a9400c976315a1499c808bc0cf77c3e3b01deaa537f2ccc0bc5996",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs-root-includes.json": "0ac520adebae1471c29856546ce7316c49e204c5a43d99185c898af9b45c6da9",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs.json": "cb70d81a3ff87c6e7619d59f7796c05be9ab351bd4049fd3a739a850184705c2",
@@ -19,6 +28,9 @@
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json": "c563bcb9b557d2293710a3a62df8972be42f84ef45dd8e50e437206e4a3b982b",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-root-includes.json": "237f4081e5fd01a141f072a8ae26783468cda90249b41a782e2ff56b67d1a200",
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast.json": "5983c1358bf627a59e29c52c007a1c99444ba1d36e7e728c2019a0497f65386d",
+    "reconstruction/recipes/msvc-19.00.23918-o2-gs-c-reconstruction.json": "cfd66ff2d9fd3ed9909f379edea180994811af1bb3ea5d5cff9d024fe89a01c1",
+    "reconstruction/recipes/msvc-19.00.23918-o2-gs-c-root-includes.json": "9e1429d1ef5cd0b8155ebc65b69720c08cc07e313c8d22f896b4a7d33f25e243",
+    "reconstruction/recipes/msvc-19.00.23918-o2-gs-c.json": "7c1f4d1b2af2a7f0607157e6472eb8e1e838d5e06d569533563bd2241b09b5d8",
     "reconstruction/recipes/msvc-19.00.23918-o2-gs-reconstruction.json": "72b746523e7ea42a353b3f00cbae7092f71c2451e74f2d8ea793c42577e47841",
     "reconstruction/recipes/msvc-19.00.23918-o2-gs-root-includes.json": "42b9c02acfb2af3418a1fb05755de4e0cdf5d0ae906b71dfb00d0be04e58e9e4",
     "reconstruction/recipes/msvc-19.00.23918-o2-gs.json": "a4d11c629163a1e64c5b913c38e91c3ba5379915d7840a92b2454273d23ab542",
@@ -102,7 +114,7 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-003.thb",
-      "sha256": "1bd60614990b4101f672084e617ab21375702ec996d7c8edde31c46f82fb23d0",
+      "sha256": "5ddb1154771384d6439205b5de98d4be160bac5dd17f640654fec60b79deb20e",
       "count": 5925
     },
     {
@@ -112,7 +124,7 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-005.thb",
-      "sha256": "5ae35994ee4d15a828ef0570a369ab6b5941105926696f596e9885ba94d8dade",
+      "sha256": "06b8c64c589497490af6f1c3be686d27b1e8d62acac183fdcba0fd6c4eddb3dc",
       "count": 4761
     },
     {
@@ -162,12 +174,12 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-015.thb",
-      "sha256": "41a0da67d2b31ca86339f1bcc0da499845913ff94f80f493e5c89e5dc651487d",
+      "sha256": "0b76819cc79dcacd5dc2cdee1cfdba8a04db2bf6960e64c1ac0f5624487b63ce",
       "count": 5836
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-016.thb",
-      "sha256": "58a10f87a05c2314b80e861722ea88464652c75f96b35e180e5478d3afeb6bc8",
+      "sha256": "4401af5926d6edccafc25b9598523236434b5e69386ba52dfe38db420b6df785",
       "count": 3959
     },
     {

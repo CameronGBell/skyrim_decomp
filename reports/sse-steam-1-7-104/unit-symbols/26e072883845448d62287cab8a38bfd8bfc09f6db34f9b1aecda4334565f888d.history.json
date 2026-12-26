@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26e072883845448d62287cab8a38bfd8bfc09f6db34f9b1aecda4334565f888d.json",
+  "versions": [
+    {
+      "sha256": "26e072883845448d62287cab8a38bfd8bfc09f6db34f9b1aecda4334565f888d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1884a0@ExtraAliasInstanceArray@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?CreateRefHandleByAliasID@TESQuest@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?RemoveFromRef@BGSRefAlias@@QEBAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f58c3dbf3d229c666fad332f474069499813b72f30bbda4e399e41f017eb066.json",
+  "versions": [
+    {
+      "sha256": "2f58c3dbf3d229c666fad332f474069499813b72f30bbda4e399e41f017eb066",
+      "base": null,
+      "added": [
+        "??$_Med3_unchecked@PEAUExternalIdAccountInfo@bnet@@UByExternalId13c0d20@@@std@@YAXPEAUExternalIdAccountInfo@bnet@@00UByExternalId13c0d20@@@Z",
+        "?CompareText128ec10@@YAHPEBD0@Z",
+        "?swap@bnet@@YAXAEAUExternalIdAccountInfo@1@0@Z"
+      ]
+    }
+  ]
+}

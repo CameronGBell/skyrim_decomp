@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Manage the intake bot's GitHub PR assignments."""
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import re
+import subprocess
+import sys
 import threading
 
 from claims import CLAIM_LAPSE, stamp
+import repo_slug
 
 
+# An assignment whose holder did nothing on the PR for this long is removed (`remove_idle`). A working bot posts its
+# step every STEP_POST_EVERY seconds (tools/pr_bot.py), so this meets one that is stopped or stuck, or that only waits:
+# short retries post no step, nor does a head first tried over a day ago. Such a bot takes the PR again on its next try.
+IDLE_LIMIT = timedelta(hours=6)
 STICKY = '<!-- pr-bot -->'
 STICKY_MARKER = re.compile(r'\A\s*<!-- pr-bot(?: sha=([0-9a-f]{7,40}))? -->')
 LAPSED_COMMENT = 'Claim lapsed after 24 hours without activity, per the PR claims policy.'
@@ -26,6 +33,10 @@ class ClaimError(Exception):
 
 class ClaimLimit(ClaimError):
     pass
+
+
+class ClaimHeld(ClaimError):
+    """A live claim prevented a take, as distinct from a lookup or assignment race."""
 
 
 @dataclass(frozen=True)
@@ -119,10 +130,17 @@ class Claims:
         return self.github('api', '-X', method, f'{self.issue_path(number)}/assignees',
                            *(arg for who in logins for arg in ('-f', f'assignees[]={who}')))
 
-    def take(self, number, *, steal=False):
+    def take(self, number, *, steal=False, check_pull=None, over_cap=False):
         """Return the assignment and whether a previous claim lapsed. A refusal changes no live claim."""
         with self.lock:
-            issue, claims = self.inspect(number)
+            if check_pull is None:
+                issue, claims = self.inspect(number)
+            else:
+                # A queued head needs a fresh look. The pull itself carries the same assignees and
+                # state as the issue, so this replaces the initial read under the claim lock.
+                issue = self.github('api', f'repos/{self.repo}/pulls/{number}')
+                check_pull(issue)
+                claims = self.claims(issue)
             if issue['state'] != 'open':
                 raise ClaimError(f'PR #{number} is closed')
             active = [claim for claim in claims if claim.expires > self.clock()]
@@ -130,11 +148,15 @@ class Claims:
                 return active[0], False
             if active and not steal:
                 holders = ', '.join(claim.holder for claim in active)
-                raise ClaimError(f'PR #{number} claimed by {holders}')
-            count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in existing)
-                        for pr, existing in self.list(self.operator) if pr != number)
-            if count >= self.cap:
-                raise ClaimLimit(f'{self.operator} holds {count} PR claims (limit {self.cap})')
+                raise ClaimHeld(f'PR #{number} claimed by {holders}')
+            # Each other assigned PR counts at most once. Only expiry can bring a full list below the cap.
+            assigned = self.assigned_pull_requests(self.operator)
+            assigned.pop(number, None)
+            if not over_cap and len(assigned) >= self.cap:
+                count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in self.claims(row))
+                            for row in assigned.values())
+                if count >= self.cap:
+                    raise ClaimLimit(f'{self.operator} holds {count} PR claims (limit {self.cap})')
             if claims:
                 # Count/lookups can take time. Check again before removing the old assignments.
                 if self.inspect(number)[1] != claims:
@@ -177,7 +199,48 @@ class Claims:
                 yield number
 
 
+def gh_json(*args):
+    done = subprocess.run(['gh', *args], capture_output=True, timeout=120, check=False)
+    if done.returncode:
+        said = done.stderr.decode(errors='replace').strip().splitlines()
+        raise RuntimeError(said[-1] if said else f'gh exited {done.returncode}')
+    return json.loads(done.stdout)
+
+
+def remove_idle(github, repo, clock=lambda: datetime.now(timezone.utc)):
+    """Remove every assignment on an open PR whose holder did nothing on it for IDLE_LIMIT. Returns an exit code.
+
+    An hourly GitHub job runs this (.github/workflows/bot-status.yml): a bot that is switched off cannot give its own
+    PRs back. Everyone assigned counts, not only maintainers, whose list the job's token may not read.
+    """
+    everyone = Claims(github, repo, '', frozenset(), clock=clock)
+    rows = {row['number']: row for row in everyone.pages(f'repos/{repo}/issues?state=open&assignee=*&per_page=100')
+            if 'pull_request' in row}
+    everyone.maintainers = frozenset(login(who) for row in rows.values() for who in row['assignees'])
+    failed = 0
+    for number, row in rows.items():
+        try:
+            if all(claim.activity + IDLE_LIMIT > clock() for claim in everyone.claims(row)):
+                continue
+            # Read again right before the write: the holder may be back, or the PR closed or handed over.
+            issue, claims = everyone.inspect(number)
+            claims = everyone.recent_pushes(number, claims) if issue['state'] == 'open' else []
+            idle = [claim for claim in claims if claim.activity + IDLE_LIMIT <= clock()]
+            if idle:
+                everyone.assign(number, 'DELETE', [claim.holder for claim in idle])
+                for claim in idle:
+                    print(f'PR #{number}: removed the assignment of {claim.holder}, idle since {claim.activity:%F %R} UTC')
+        except ClaimError as exc:  # it changed while it was read: the next hourly run looks again
+            print(f'PR #{number}: left alone: {exc}')
+        except (RuntimeError, OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
+            failed += 1
+            print(f'PR #{number}: could not be checked: {exc}', file=sys.stderr)
+    return 1 if failed else 0
+
+
 def main(argv=None):
+    if (sys.argv[1:] if argv is None else argv) == ['remove-idle']:
+        return remove_idle(gh_json, repo_slug.current_slug())
     # Share the bot's token pin, maintainer resolution and sticky handling.
     from pr_bot import claims_cli
     return claims_cli(argv)

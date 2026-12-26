@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function5b3e10@@YA_NPEBD@Z": {
+      "rva": 5979664,
+      "size": 298
+    },
+    "??0FileStorage_5b3e10@@QEAA@PEBDI_N@Z": {
+      "rva": 15479392,
+      "size": null
+    },
+    "?IsGood@FileStorage_5b3e10@@QEAA_NXZ": {
+      "rva": 15479584,
+      "size": null
+    },
+    "??0ArrayBase_5b3e10@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?ReadLines@FileStorage_5b3e10@@QEAAXAEAUScrapStringArray_5b3e10@@@Z": {
+      "rva": 6584560,
+      "size": null
+    },
+    "?g_dataHandler_5b3e10@@3PEAUDataHandler_5b3e10@@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?LookupFile@DataHandler_5b3e10@@QEAAPEAUFileEntry_5b3e10@@PEBD@Z": {
+      "rva": 1824560,
+      "size": null
+    },
+    "?SetChecked@FileEntry_5b3e10@@QEAAX_N@Z": {
+      "rva": 1893600,
+      "size": null
+    },
+    "??1FixedString_5b3e10@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?Free@ScrapAlloc_5b3e10@@QEAAXXZ": {
+      "rva": 13505008,
+      "size": null
+    },
+    "??1ArrayBase_5b3e10@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1FileStorage_5b3e10@@QEAA@XZ": {
+      "rva": 15479536,
+      "size": null
+    },
+    "??1ScrapStringArray_5b3e10@@QEAA@XZ": {
+      "rva": 1681792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b3e10@@YA_NPEBD@Z",
+        "rva": "0x5b3e10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FileStorage_5b3e10@@QEAA@PEBDI_N@Z",
+        "rva": "0xec3260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsGood@FileStorage_5b3e10@@QEAA_NXZ",
+        "rva": "0xec3320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArrayBase_5b3e10@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadLines@FileStorage_5b3e10@@QEAAXAEAUScrapStringArray_5b3e10@@@Z",
+        "rva": "0x6478f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataHandler_5b3e10@@3PEAUDataHandler_5b3e10@@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupFile@DataHandler_5b3e10@@QEAAPEAUFileEntry_5b3e10@@PEBD@Z",
+        "rva": "0x1bd730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetChecked@FileEntry_5b3e10@@QEAAX_N@Z",
+        "rva": "0x1ce4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FixedString_5b3e10@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@ScrapAlloc_5b3e10@@QEAAXXZ",
+        "rva": "0xce11f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArrayBase_5b3e10@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FileStorage_5b3e10@@QEAA@XZ",
+        "rva": "0xec32f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScrapStringArray_5b3e10@@QEAA@XZ",
+        "rva": "0x19a980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

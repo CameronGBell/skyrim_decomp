@@ -19,6 +19,7 @@ CHECKS = ('String literals', 'Attributes justified only by bytes', 'Provenance l
 CHECK_RESULT = re.compile(r'(?i:none found)|[0-9]+(?: \S.*)?')
 VERDICTS = {'ready', 'not-ready'}
 BRIEF = Path(__file__).resolve().parents[1] / 'docs/self-review.md'
+RUNBOOK = BRIEF.with_name('reviewer-runbook.md')
 MAX_LENGTH = 60000
 # A ready verdict vouches for each function only when its result names it, so the Coverage section lists every
 # function the changed units claim. `unchanged` is allowed only for one the unit already claimed on the base.
@@ -39,10 +40,18 @@ class FormatError(ValueError):
     """A result that cannot be posted as a v2 self-review."""
 
 
+def plausible_source():
+    """The reviewer runbook's "Plausible source" rule, which the project's own review rejects by."""
+    found = re.search(r'^1\. (\*\*Plausible source\.\*\*.*?)\n(?=2\. )', RUNBOOK.read_text(encoding='utf-8'), re.M | re.S)
+    if not found:
+        raise ValueError(f'{RUNBOOK.name} has no "1. **Plausible source.**" item to quote in the self-review brief')
+    return found[1].rstrip()
+
+
 def brief(repo, number, head, expected=None):
     """The pinned brief, with one Coverage line per changed unit listing each function it claims."""
     return BRIEF.read_text(encoding='utf-8').split('~~~text\n', 1)[1].split('\n~~~', 1)[0].format(
-        repo=repo, pr=number, head=head, coverage=coverage_template(expected or {}))
+        repo=repo, pr=number, head=head, plausible=plausible_source(), coverage=coverage_template(expected or {}))
 
 
 def changed_units(files):
@@ -140,38 +149,69 @@ def split_coverage(lines):
     return lines[:at], lines[at + 1:]
 
 
-def report(lines):
-    """Validate the shared v2 report, with either a full or a short head in its metadata."""
+def coverage_fault(lines):
+    """Why `coverage` rejects these lines."""
+    for number in range(1, len(lines) + 1):
+        if coverage(lines[:number]) is None:
+            return (f'Coverage line {number} must read `- reconstruction/<path>.cpp: 0x<rva> <status>, ...`, with a '
+                    f'status of {", ".join(STATUSES)} and no function listed twice; `- None.` stands alone')
+    return 'Coverage is empty'
+
+
+def read_report(lines):
+    """The Review in the shared v2 report, with either a full or a short head in its metadata.
+
+    Raises FormatError naming the first line that is wrong and the form it needs, never the line's own text:
+    that has not been scanned for leaks yet.
+    """
     end = 3 + len(CHECKS)
     lines, covered = split_coverage(lines)
-    if covered is not None:
-        found = coverage(covered)
-        if found is None or (any(state == 'blocking' for state in found.values())
-                             and lines[1:2] == ['Verdict: ready']):
-            return None
-    if len(lines) < end + 2 or lines[2] != 'Checked' or lines[end] != 'Findings':
-        return None
-    metadata = METADATA.fullmatch(lines[0])
-    verdict = lines[1].removeprefix('Verdict: ')
-    if not metadata or not valid_model(metadata[1]) or lines[1] != f'Verdict: {verdict}' or verdict not in VERDICTS:
-        return None
-    for label, line in zip(CHECKS, lines[3:end]):
-        prefix = f'- {label}: '
+    metadata = METADATA.fullmatch(lines[0]) if lines else None
+    if not metadata:
+        raise FormatError(f'the first line must read `Model: <exact model ID> · {CONTEXT} · Head: <full head>`')
+    if not valid_model(metadata[1]):
+        raise FormatError('the first line needs an exact, non-placeholder model ID')
+    verdict = lines[1].removeprefix('Verdict: ') if len(lines) > 1 else ''
+    if verdict not in VERDICTS or lines[1] != f'Verdict: {verdict}':
+        raise FormatError('the second line must be `Verdict: ready` or `Verdict: not-ready`')
+    if lines[2:3] != ['Checked']:
+        raise FormatError('a line `Checked` must follow the verdict')
+    for number, label in enumerate(CHECKS, 1):
+        line, prefix = ''.join(lines[2 + number:3 + number]), f'- {label}: '
         if not line.startswith(prefix) or not CHECK_RESULT.fullmatch(line[len(prefix):]):
-            return None
+            raise FormatError(f'Checked item {number} must be `{prefix}none found`, or `{prefix}<count>` with any '
+                              'details after the count')
+    if lines[end:end + 1] != ['Findings']:
+        raise FormatError(f'a line `Findings` must follow the {len(CHECKS)} Checked items')
     findings = lines[end + 1:]
-    if findings == ['- None.']:
-        return Review(metadata[2], verdict, metadata[1]) if verdict == 'ready' else None
+    if not findings:
+        raise FormatError('Findings needs `- None.` or at least one finding')
     advisory = False
-    for finding in findings:
+    for number, finding in enumerate([] if findings == ['- None.'] else findings, 1):
         if finding.startswith('- Advisory: ') and finding[len('- Advisory: '):].strip():
             advisory = True
         elif (verdict != 'not-ready' or advisory or not finding.startswith('- Blocking: ')
               or not finding[len('- Blocking: '):].strip()):
-            return None
+            raise FormatError(f'Findings line {number} must be '
+                              + ('`- Advisory: <text>`, or `- None.` alone, under a ready verdict' if verdict == 'ready' else
+                                 '`- Blocking: <text>` or `- Advisory: <text>`, one line each, blocking ones first'))
     if verdict == 'not-ready' and not findings[0].startswith('- Blocking: '):
-        return None
+        raise FormatError('a not-ready verdict needs a `- Blocking: <text>` finding')
+    if covered is not None:
+        found = coverage(covered)
+        if found is None:
+            raise FormatError(coverage_fault(covered))
+        if verdict == 'ready' and 'blocking' in found.values():
+            raise FormatError('Coverage marks a function blocking, so the verdict cannot be ready')
     return Review(metadata[2], verdict, metadata[1])
+
+
+def report(lines):
+    """`read_report`, or None for a report that does not fit the format."""
+    try:
+        return read_report(lines)
+    except FormatError:
+        return None
 
 
 def check_coverage(body, expected):
@@ -190,10 +230,12 @@ def build_comment(result, expected_model=None, expected=None):
     if expected_model is not None and not valid_model(expected_model):
         raise FormatError('--model must be an exact, non-placeholder model ID')
     lines = [line for line in result.strip().splitlines() if line.strip()]
-    review = report(lines)
-    if not review or len(review.head) != 40:
-        raise FormatError('invalid self-review format; use the model, full head, verdict, Checked, Findings '
-                          'and Coverage in the brief')
+    try:
+        review = read_report(lines)
+    except FormatError as exc:
+        raise FormatError(f'invalid self-review format: {exc}') from None
+    if len(review.head) != 40:
+        raise FormatError('invalid self-review format: the first line needs the full 40-character head')
     if expected_model is not None and expected_model != review.model:
         raise FormatError('--model differs from the subagent’s self-reported model ID')
     lines, covered = split_coverage(lines)

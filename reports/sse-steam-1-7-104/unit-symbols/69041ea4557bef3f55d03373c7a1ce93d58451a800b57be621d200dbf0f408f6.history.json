@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/69041ea4557bef3f55d03373c7a1ce93d58451a800b57be621d200dbf0f408f6.json",
+  "versions": [
+    {
+      "sha256": "69041ea4557bef3f55d03373c7a1ce93d58451a800b57be621d200dbf0f408f6",
+      "base": null,
+      "added": [
+        "?Func1_140635D60@SumHostileEffectsFunctor@@QEAAIPEAUHostileActiveEffect@@@Z",
+        "?IsHostile@HostileActiveEffect@@QEAA_NXZ",
+        "?GetCost@HostileActiveEffect@@QEAAM_N@Z",
+        "?CheckConditions@HostileEffectSetting@@QEAA_NPEAX0@Z",
+        "?GetMagnitude@HostileActiveEffect@@QEAAMXZ"
+      ]
+    }
+  ]
+}

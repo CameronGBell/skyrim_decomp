@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1dc52ef6e9250dbc0a9f9656a6a76528e037e39798972e76668dca64b93e4ba3.json",
+  "versions": [
+    {
+      "sha256": "1dc52ef6e9250dbc0a9f9656a6a76528e037e39798972e76668dca64b93e4ba3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@CombatPathingRequestMultiGoal_8e5be0@@QEAAXPEAVLoadBuffer8e5be0@@@Z",
+        "?Function8e51e0@PathingRequest8e51e0@@QEAAXPEAVLoadBuffer8e5be0@@@Z",
+        "??0PathingStreamLoad7abae0@@QEAA@PEAVLoadBuffer8e5be0@@@Z",
+        "?Function637e10@LoadBuffer8e5be0@@QEAAIXZ",
+        "?Function8e8a90@GoalArray8e8a90@@QEAAXI@Z",
+        "?Function11b81e0@PathingLocation11b81e0@@QEAAXPEAVPathingStreamLoad7abae0@@@Z",
+        "?Function637e70@LoadBuffer8e5be0@@QEAAXPEAXII@Z",
+        "??1PathingStreamLoad7abae0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da2b23d2f7305c8180290cf317def834e2444fc97a427274a4e70b7ac5f4feed.json",
+  "versions": [
+    {
+      "sha256": "da2b23d2f7305c8180290cf317def834e2444fc97a427274a4e70b7ac5f4feed",
+      "base": null,
+      "added": [
+        "?AddBodyToWorld@bhkBlendCollisionObject@@QEAAXXZ",
+        "?NiRTTI_bhkRigidBody@@3UNiRTTILink@@B"
+      ]
+    }
+  ]
+}

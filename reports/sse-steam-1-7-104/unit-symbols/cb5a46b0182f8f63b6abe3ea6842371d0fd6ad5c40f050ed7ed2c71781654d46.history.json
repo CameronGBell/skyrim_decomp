@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb5a46b0182f8f63b6abe3ea6842371d0fd6ad5c40f050ed7ed2c71781654d46.json",
+  "versions": [
+    {
+      "sha256": "cb5a46b0182f8f63b6abe3ea6842371d0fd6ad5c40f050ed7ed2c71781654d46",
+      "base": null,
+      "added": [
+        "?TryMoveToMiddleLow@Actor@@QEAAXXZ",
+        "?processLists@@3PEAVProcessLists@@EA",
+        "?AddActorToTempChangeList@ProcessLists@@QEAAXPEAVActor@@@Z"
+      ]
+    }
+  ]
+}

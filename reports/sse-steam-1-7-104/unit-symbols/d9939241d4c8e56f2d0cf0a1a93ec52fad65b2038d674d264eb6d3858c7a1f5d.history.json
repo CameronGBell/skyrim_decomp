@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9939241d4c8e56f2d0cf0a1a93ec52fad65b2038d674d264eb6d3858c7a1f5d.json",
+  "versions": [
+    {
+      "sha256": "d9939241d4c8e56f2d0cf0a1a93ec52fad65b2038d674d264eb6d3858c7a1f5d",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetDescription@PackageLocation@@QEAAXAEAVBSString@@PEAVTESForm@@@Z",
+        "?kNullHandle@@3V?$BSPointerHandle@VTESObjectREFR@@@@A",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?kText_18c5708@@3QBDB",
+        "?kText_18d6190@@3QBDB",
+        "?Function127190@BSString@@QEAAHPEBDZZ",
+        "?kText_18d61a8@@3QBDB",
+        "?kText_18d61b8@@3QBDB",
+        "?kText_18d61e0@@3QBDB",
+        "?kText_18d6200@@3QBDB",
+        "?kText_18d6228@@3QBDB",
+        "?kText_18d6248@@3QBDB",
+        "?GetAlias@TESQuest@@QEAAPEAVBGSBaseAlias@@I@Z",
+        "?kText_18d6260@@3QBDB",
+        "?kText_18d6268@@3QBDB",
+        "?g_packageTargetNames@@3PAPEBDA",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "?kText_18d6280@@3QBDB",
+        "?GetCustomPackageData@TESPackage@@QEBAPEAVTESPackageData@@XZ",
+        "?GetByUID@BGSPackageDataList@@QEBAPEAVIPackageData@@E@Z",
+        "?GetName@TESCustomPackageData@@QEBAPEBDPEBVIPackageData@@@Z",
+        "?kText_18d6290@@3QBDB",
+        "?kText_18d62a8@@3QBDB",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78fb8d2c31ba440638c9708056f7037b74a9de0850055b13d5781789ddf45182.json",
+  "versions": [
+    {
+      "sha256": "78fb8d2c31ba440638c9708056f7037b74a9de0850055b13d5781789ddf45182",
+      "base": null,
+      "added": [
+        "?AdvanceAnimations@LockpickingMenu_94f380@@QEAAXXZ",
+        "?OnAnimationFinished@LockpickingMenu_94f380@@QEAAXPEAVSequence_94f380@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?g_frameSeconds327560c@@3MA"
+      ]
+    }
+  ]
+}

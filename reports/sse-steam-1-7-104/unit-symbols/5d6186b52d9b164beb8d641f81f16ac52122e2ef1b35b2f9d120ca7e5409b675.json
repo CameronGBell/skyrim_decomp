@@ -1,0 +1,683 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??0ActorMovementMessageHandlers@@QEAA@XZ": {
+      "rva": 7049120,
+      "size": 3880
+    },
+    "??_7?$BSTStaticFreeList@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@$0BA@@@6B@": {
+      "rva": 26330592,
+      "size": null
+    },
+    "??1?$BSTFreeListElem@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@QEAA@XZ": {
+      "rva": 7055552,
+      "size": null
+    },
+    "??0?$BSTFreeListElem@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@QEAA@XZ": {
+      "rva": 7049104,
+      "size": null
+    },
+    "??_L@YAXPEAX_K1P6AX0@Z2@Z": {
+      "rva": 22708164,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?kEndMark_20b6e1c@@3PAUEntry6b8770@@A": {
+      "rva": 34303516,
+      "size": null
+    },
+    "?s_singleton@?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@2PEAVActorMovementMessageHandlers@@EA": {
+      "rva": 52704040,
+      "size": null
+    },
+    "?Function6a7fb0@Actor@@QEAAIPEAUWarpEntry@@@Z": {
+      "rva": 6979504,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageWarpToLocation@@@@SAIXZ": {
+      "rva": 18971856,
+      "size": null
+    },
+    "?Function6c24d0@@YA_NPEAVTable6c24d0@@AEBIPEA_K@Z": {
+      "rva": 7087312,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageWarpToLocation@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330672,
+      "size": null
+    },
+    "?Function6b8770@Function_6b8770@@QEAA_NAEBIAEB_KPEA_N@Z": {
+      "rva": 7047024,
+      "size": null
+    },
+    "?Function6a81d0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageActivateDoor@@@Z": {
+      "rva": 6980048,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageActivateDoor@@@@SAIXZ": {
+      "rva": 18969968,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageActivateDoor@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330696,
+      "size": null
+    },
+    "?Function6a8460@Actor@@QEAAHXZ": {
+      "rva": 6980704,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageBlocked@@@@SAIXZ": {
+      "rva": 18974576,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageBlocked@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330720,
+      "size": null
+    },
+    "?Function6a8490@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessagePlayIdle@@@Z": {
+      "rva": 6980752,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessagePlayIdle@@@@SAIXZ": {
+      "rva": 18983360,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessagePlayIdle@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330744,
+      "size": null
+    },
+    "?Function6a8620@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageActorCollision@@@Z": {
+      "rva": 6981152,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageActorCollision@@@@SAIXZ": {
+      "rva": 8022816,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageActorCollision@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330768,
+      "size": null
+    },
+    "?Function6a88b0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageNewPath@@@Z": {
+      "rva": 6981808,
+      "size": null
+    },
+    "?s_typeID_3242fc4@?$MessageType@VMovementMessageNewPath@@@@2IA": {
+      "rva": 52703172,
+      "size": null
+    },
+    "?kText_191c128@@3QBDB": {
+      "rva": 26329384,
+      "size": null
+    },
+    "?HashTextce2240@@YAXPEAIPEBDI@Z": {
+      "rva": 13509184,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageNewPath@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330792,
+      "size": null
+    },
+    "?Function6a8d40@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessagePathComplete@@@Z": {
+      "rva": 6982976,
+      "size": null
+    },
+    "?s_typeID_3242fc8@?$MessageType@VMovementMessagePathComplete@@@@2IA": {
+      "rva": 52703176,
+      "size": null
+    },
+    "?kText_191c140@@3QBDB": {
+      "rva": 26329408,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessagePathComplete@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330816,
+      "size": null
+    },
+    "?Function6a9240@Actor@@QEAAHPEAURequest6a9240@@@Z": {
+      "rva": 6984256,
+      "size": null
+    },
+    "?s_typeID_3242fcc@?$MessageType@VMovementMessagePathFailed@@@@2IA": {
+      "rva": 52703180,
+      "size": null
+    },
+    "?kText_191c160@@3QBDB": {
+      "rva": 26329440,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessagePathFailed@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330840,
+      "size": null
+    },
+    "?Function6a92a0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageFreezeDirection@@@Z": {
+      "rva": 6984352,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageFreezeDirection@@@@SAIXZ": {
+      "rva": 18984400,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageFreezeDirection@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330864,
+      "size": null
+    },
+    "?OnSetStaticPath@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageSetStaticPath@@@Z": {
+      "rva": 6985072,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageSetStaticPath@@@@SAIXZ": {
+      "rva": 18985104,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageSetStaticPath@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330888,
+      "size": null
+    },
+    "?Function6a95a0@Actor@@QEAAHPEBUChange6a95a0@@@Z": {
+      "rva": 6985120,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageMovementTypeChange@@@@SAIXZ": {
+      "rva": 8025072,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageMovementTypeChange@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330912,
+      "size": null
+    },
+    "?Function6a9600@Actor@@QEAAHPEAUArg6a9600@@@Z": {
+      "rva": 6985216,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageJump@@@@SAIXZ": {
+      "rva": 18985824,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageJump@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330936,
+      "size": null
+    },
+    "?Function6a9700@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageApproachingDoor@@@Z": {
+      "rva": 6985472,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageApproachingDoor@@@@SAIXZ": {
+      "rva": 18969600,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageApproachingDoor@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330960,
+      "size": null
+    },
+    "?OnWarpActorMultiple@Actor@@QEAAXPEAUWarpList@@@Z": {
+      "rva": 6985696,
+      "size": null
+    },
+    "?Id@?$MessageType@VMovementMessageWarpToMultiple@@@@SAIXZ": {
+      "rva": 18972816,
+      "size": null
+    },
+    "??_7?$MessageHandlerWrapper@VMovementMessageWarpToMultiple@@@?$ActorMovementMessageMap@$0BA@@@6B@": {
+      "rva": 26330984,
+      "size": null
+    },
+    "??1?$ActorMovementMessageMap@$0BA@@@QEAA@XZ": {
+      "rva": 7053408,
+      "size": null
+    },
+    "??1?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@QEAA@XZ": {
+      "rva": 7055968,
+      "size": null
+    },
+    "??1?$BSTFreeList@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@UEAA@XZ": {
+      "rva": 7055536,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ActorMovementMessageHandlers@@QEAA@XZ",
+        "rva": "0x6b8fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTStaticFreeList@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@$0BA@@@6B@",
+        "rva": "0x191c5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTFreeListElem@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@QEAA@XZ",
+        "rva": "0x6ba8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$BSTFreeListElem@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@QEAA@XZ",
+        "rva": "0x6b8f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "rva": "0x15a7fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kEndMark_20b6e1c@@3PAUEntry6b8770@@A",
+        "rva": "0x20b6e1c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_singleton@?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@2PEAVActorMovementMessageHandlers@@EA",
+        "rva": "0x3243328",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a7fb0@Actor@@QEAAIPEAUWarpEntry@@@Z",
+        "rva": "0x6a7fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageWarpToLocation@@@@SAIXZ",
+        "rva": "0x1217cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6c24d0@@YA_NPEAVTable6c24d0@@AEBIPEA_K@Z",
+        "rva": "0x6c24d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageWarpToLocation@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6b8770@Function_6b8770@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "rva": "0x6b8770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a81d0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageActivateDoor@@@Z",
+        "rva": "0x6a81d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageActivateDoor@@@@SAIXZ",
+        "rva": "0x1217570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageActivateDoor@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a8460@Actor@@QEAAHXZ",
+        "rva": "0x6a8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageBlocked@@@@SAIXZ",
+        "rva": "0x1218770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageBlocked@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a8490@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessagePlayIdle@@@Z",
+        "rva": "0x6a8490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessagePlayIdle@@@@SAIXZ",
+        "rva": "0x121a9c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessagePlayIdle@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a8620@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageActorCollision@@@Z",
+        "rva": "0x6a8620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageActorCollision@@@@SAIXZ",
+        "rva": "0x7a6b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageActorCollision@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a88b0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageNewPath@@@Z",
+        "rva": "0x6a88b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_typeID_3242fc4@?$MessageType@VMovementMessageNewPath@@@@2IA",
+        "rva": "0x3242fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c128@@3QBDB",
+        "rva": "0x191c128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashTextce2240@@YAXPEAIPEBDI@Z",
+        "rva": "0xce2240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageNewPath@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a8d40@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessagePathComplete@@@Z",
+        "rva": "0x6a8d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_typeID_3242fc8@?$MessageType@VMovementMessagePathComplete@@@@2IA",
+        "rva": "0x3242fc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c140@@3QBDB",
+        "rva": "0x191c140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessagePathComplete@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a9240@Actor@@QEAAHPEAURequest6a9240@@@Z",
+        "rva": "0x6a9240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_typeID_3242fcc@?$MessageType@VMovementMessagePathFailed@@@@2IA",
+        "rva": "0x3242fcc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c160@@3QBDB",
+        "rva": "0x191c160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessagePathFailed@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c6d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a92a0@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageFreezeDirection@@@Z",
+        "rva": "0x6a92a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageFreezeDirection@@@@SAIXZ",
+        "rva": "0x121add0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageFreezeDirection@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnSetStaticPath@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageSetStaticPath@@@Z",
+        "rva": "0x6a9570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageSetStaticPath@@@@SAIXZ",
+        "rva": "0x121b090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageSetStaticPath@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c708",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a95a0@Actor@@QEAAHPEBUChange6a95a0@@@Z",
+        "rva": "0x6a95a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageMovementTypeChange@@@@SAIXZ",
+        "rva": "0x7a73f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageMovementTypeChange@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a9600@Actor@@QEAAHPEAUArg6a9600@@@Z",
+        "rva": "0x6a9600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageJump@@@@SAIXZ",
+        "rva": "0x121b360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageJump@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c738",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a9700@Actor@@QEAA?AW4MovementMessageResult@@AEBVMovementMessageApproachingDoor@@@Z",
+        "rva": "0x6a9700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageApproachingDoor@@@@SAIXZ",
+        "rva": "0x1217400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageApproachingDoor@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnWarpActorMultiple@Actor@@QEAAXPEAUWarpList@@@Z",
+        "rva": "0x6a97e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Id@?$MessageType@VMovementMessageWarpToMultiple@@@@SAIXZ",
+        "rva": "0x1218090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MessageHandlerWrapper@VMovementMessageWarpToMultiple@@@?$ActorMovementMessageMap@$0BA@@@6B@",
+        "rva": "0x191c768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ActorMovementMessageMap@$0BA@@@QEAA@XZ",
+        "rva": "0x6ba060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSingletonExplicit@VActorMovementMessageHandlers@@@@QEAA@XZ",
+        "rva": "0x6baa60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTFreeList@VRawMessageHandlerWrapperType@?$ActorMovementMessageMap@$0BA@@@@@UEAA@XZ",
+        "rva": "0x6ba8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

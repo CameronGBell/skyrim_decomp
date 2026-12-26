@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/738958531cf63a9d281b96788130a6d3e3a63eb9b3d58c634343d7479d3669ab.json",
+  "versions": [
+    {
+      "sha256": "738958531cf63a9d281b96788130a6d3e3a63eb9b3d58c634343d7479d3669ab",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?RemoveTask@BGSDynamicPersistenceManager_204fd0@@QEAAXPEAVIOTask@@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

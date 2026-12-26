@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function24bca0@@YAXPEAUHolder_24bca0@@PEAUActor_24bca0@@@Z": {
+      "rva": 2407584,
+      "size": 298
+    },
+    "?g_memMgrState_24bca0@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memMgr_24bca0@@3UMemMgr_24bca0@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?EnsureMemMgr_24bca0@@YAXPEAUMemMgr_24bca0@@PEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?FreeMemMgr_24bca0@@YAXPEAUMemMgr_24bca0@@PEAX_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "?CountNodes_24bca0@@YAEPEAX@Z": {
+      "rva": 2407392,
+      "size": null
+    },
+    "??_UElem_24bca0@@SAPEAX_K@Z": {
+      "rva": 1096240,
+      "size": null
+    },
+    "?FillNodes_24bca0@@YAXPEAUHolder_24bca0@@PEAXPEAI_N@Z": {
+      "rva": 2407888,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function24bca0@@YAXPEAUHolder_24bca0@@PEAUActor_24bca0@@@Z",
+        "rva": "0x24bca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgrState_24bca0@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgr_24bca0@@3UMemMgr_24bca0@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureMemMgr_24bca0@@YAXPEAUMemMgr_24bca0@@PEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeMemMgr_24bca0@@YAXPEAUMemMgr_24bca0@@PEAX_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountNodes_24bca0@@YAEPEAX@Z",
+        "rva": "0x24bbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_UElem_24bca0@@SAPEAX_K@Z",
+        "rva": "0x10ba30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillNodes_24bca0@@YAXPEAUHolder_24bca0@@PEAXPEAI_N@Z",
+        "rva": "0x24bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

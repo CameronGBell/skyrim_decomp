@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d35800188bda08c4bc089b4c4aae2f3b58964aa530a3cea3e8360c3bbca9a071.json",
+  "versions": [
+    {
+      "sha256": "d35800188bda08c4bc089b4c4aae2f3b58964aa530a3cea3e8360c3bbca9a071",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessLow@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@@Z",
+        "?SetNodeFailed@BGSProcessContext@@QEAAXXZ",
+        "?GetParam@ParameterArray@@QEBAPEBVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?GetTimeDelta@AIProcess@@QEBAMXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?IsSleepingorResting@PlayerCharacter@@QEBA_NXZ",
+        "?AtRefLow@BGSProcedurePatrol@@QEBAMAEAVBGSProcessContext@@_NM@Z",
+        "?TravelingToNextRefLow@BGSProcedurePatrol@@QEBAMAEAVBGSProcessContext@@_NM@Z",
+        "?QHasPatrolPoints@PatrolActorPackageData@@QEBA_NXZ",
+        "?StartTravelToRefLow@BGSProcedurePatrol@@QEBAXAEAVBGSProcessContext@@_N@Z",
+        "?Function7bc520@PatrolActorPackageData@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?StartFlight@Actor@@QEAAXW4FLY_STATE@@@Z",
+        "?StopFlight@Actor@@QEAAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

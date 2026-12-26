@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GeneratePaletteUnquantized@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@_KQEAVINTColor@2@@Z": {
+      "rva": 17030752,
+      "size": 265
+    },
+    "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B": {
+      "rva": 34411792,
+      "size": null
+    },
+    "?g_aWeights4@DirectX@@3QBHB": {
+      "rva": 27762128,
+      "size": null
+    },
+    "?g_aWeights3@DirectX@@3QBHB": {
+      "rva": 27762096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GeneratePaletteUnquantized@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@_KQEAVINTColor@2@@Z",
+        "rva": "0x103de60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "rva": "0x20d1510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aWeights4@DirectX@@3QBHB",
+        "rva": "0x1a79dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aWeights3@DirectX@@3QBHB",
+        "rva": "0x1a79db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

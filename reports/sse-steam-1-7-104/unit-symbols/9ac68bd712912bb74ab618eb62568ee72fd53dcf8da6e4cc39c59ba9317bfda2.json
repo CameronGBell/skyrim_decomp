@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetKey@GFxMovieDefImpld80770@@UEAA?AVResourceKeyd80770@@XZ": {
+      "rva": 14157680,
+      "size": 183
+    },
+    "?g_scaleformHeap3275ae0@@3PEAVScaleformHeape43af0@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??_7CountedCored3d990@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7MovieKeyDatad80770@@6B@": {
+      "rva": 27452128,
+      "size": null
+    },
+    "?AddRef@GFxResource@@QEAAHXZ": {
+      "rva": 13662160,
+      "size": null
+    },
+    "?AddRef@GRefCountImpl@@QEAAHXZ": {
+      "rva": 13578720,
+      "size": null
+    },
+    "?g_movieKeyInterface20cdd90@@3UKeyInterface_d068f0@@A": {
+      "rva": 34397584,
+      "size": null
+    },
+    "??0ResourceKeyd80770@@QEAA@PEAUKeyInterface_d068f0@@PEAX@Z": {
+      "rva": 13658416,
+      "size": null
+    },
+    "?Release@MovieKeyDatad80770@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetKey@GFxMovieDefImpld80770@@UEAA?AVResourceKeyd80770@@XZ",
+        "rva": "0xd80770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scaleformHeap3275ae0@@3PEAVScaleformHeape43af0@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CountedCored3d990@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MovieKeyDatad80770@@6B@",
+        "rva": "0x1a2e2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef@GFxResource@@QEAAHXZ",
+        "rva": "0xd077d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRef@GRefCountImpl@@QEAAHXZ",
+        "rva": "0xcf31e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movieKeyInterface20cdd90@@3UKeyInterface_d068f0@@A",
+        "rva": "0x20cdd90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ResourceKeyd80770@@QEAA@PEAUKeyInterface_d068f0@@PEAX@Z",
+        "rva": "0xd06930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@MovieKeyDatad80770@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

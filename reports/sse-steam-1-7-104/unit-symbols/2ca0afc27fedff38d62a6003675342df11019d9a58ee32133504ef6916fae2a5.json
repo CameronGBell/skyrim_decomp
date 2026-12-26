@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Equals@RecordSet_ab3f20@@QEBA?AUBool_ab3f20@@AEBV1@@Z": {
+      "rva": 11222816,
+      "size": 214
+    },
+    "?EqualA_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z": {
+      "rva": 11226656,
+      "size": null
+    },
+    "?EqualB_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z": {
+      "rva": 11226784,
+      "size": null
+    },
+    "?EqualC_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z": {
+      "rva": 11226592,
+      "size": null
+    },
+    "?EqualD_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z": {
+      "rva": 11226528,
+      "size": null
+    },
+    "?EqualE_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z": {
+      "rva": 11226928,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Equals@RecordSet_ab3f20@@QEBA?AUBool_ab3f20@@AEBV1@@Z",
+        "rva": "0xab3f20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EqualA_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "rva": "0xab4e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EqualB_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "rva": "0xab4ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EqualC_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "rva": "0xab4de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EqualD_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "rva": "0xab4da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EqualE_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "rva": "0xab4f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/003a2362cc3fe821115b42dc0935a3f09f55bc595cb939f34e7fd3525afb78fd.json",
+  "versions": [
+    {
+      "sha256": "003a2362cc3fe821115b42dc0935a3f09f55bc595cb939f34e7fd3525afb78fd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterFormListNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7?$NativeFunction1@VBGSListForm@@XPEAVTESForm@@@BSScript@@6B@",
+        "?Data_1831cd8@@3QBDB",
+        "?kAddFormName_19a2500@@3QBDB",
+        "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "?Functiona300b0@@YAXPEAVNativeVMa300b0@@IPEAVNativeTargeta300b0@@PEAVNativeArga300b0@@@Z",
+        "?Get@?$ScriptTypeOf@PEAVTESForm@@@BSScript@@SA?AVScriptType_a30a20@2@PEAVIVirtualMachine@2@@Z",
+        "?kFindName_18c8868@@3QBDB",
+        "??_7?$NativeFunction1@VBGSListForm@@HPEAVTESForm@@@BSScript@@6B@",
+        "?FormListFind_a2f580@@YAXXZ",
+        "?kGetAtName_19a2508@@3QBDB",
+        "??_7?$NativeFunction1@VBGSListForm@@PEAVTESForm@@I@BSScript@@6B@",
+        "?Functiona300c0@@YAXPEAVNativeVMa300c0@@IPEAVNativeTargeta300c0@@I@Z",
+        "?kGetSizeName_19a2510@@3QBDB",
+        "??_7?$NativeFunction0@VBGSListForm@@I@BSScript@@6B@",
+        "?mem_FormList_GetSize@@YAHPEAX0PEAUFormListA2f5d0@@@Z",
+        "?kHasFormName_19a2518@@3QBDB",
+        "??_7?$NativeFunction1@VBGSListForm@@_NPEAVTESForm@@@BSScript@@6B@",
+        "?Functiona300d0@@YA_NPEAX000@Z",
+        "?kRemoveAddedFormName_19a2520@@3QBDB",
+        "?Functiona300f0@@YAXPEAVNativeVMa300f0@@IPEAVNativeTargeta300f0@@PEAVNativeArga300f0@@@Z",
+        "?kRevertName_19a2530@@3QBDB",
+        "??_7?$NativeFunction0@VBGSListForm@@X@BSScript@@6B@",
+        "?FormListRevert_a30100@@YAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5c6cec51fb1b1684ffebe36afbb4b180d42aeea0b20dc1b20f83d7ac7684335.json",
+  "versions": [
+    {
+      "sha256": "f5c6cec51fb1b1684ffebe36afbb4b180d42aeea0b20dc1b20f83d7ac7684335",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12ee950@@YAXPEAUVec_12ee950@@_KAEBUTag_12ee950@@@Z",
+        "?g_alloc_12ee950@@3P6APEAX_K@ZEA",
+        "memset",
+        "?ChangeArray_12ee950@@YAXPEAUVec_12ee950@@PEAE_K2@Z",
+        "?ThrowLength_12ee950@@YAXXZ",
+        "?GetAlloc_12ee950@@YAPEAXPEAUVec_12ee950@@@Z",
+        "?Deallocate_12ee950@@YAXPEAXPEAE_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

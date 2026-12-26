@@ -154,7 +154,9 @@ class Credits(unittest.TestCase):
             (notes / '1de5e0-first.md').write_text(good())
             (notes / 'README.md').write_text('x')
             git('add', '.')
-            git('commit', '-q', '-m', 'merge', '-m', 'Co-authored-by: Alice <12+Alice@users.noreply.github.com>')
+            git('commit', '-q', '-m', 'merge', '-m', 'Small fix by Bob: 0x1de5e0',
+                '-m', 'Co-authored-by: Alice <12+Alice@users.noreply.github.com>\n'
+                      'Co-authored-by: Bob <13+Bob@users.noreply.github.com>')
             (notes / '2de5e0-second.md').write_text(good())
             git('add', '.')
             git('commit', '-q', '-m', 'merge', '-m', 'no trailer here')
@@ -193,6 +195,11 @@ class StickyLine(unittest.TestCase):
 
     def test_a_review_rejection_is_not_a_near_miss(self):
         decision = dict(blocked=None, merge=True, verdicts={0x10: 'matched', 0x20: 'fail:review'}, lesson_note=False)
+        self.assertNotIn('Lesson note:', pr_bot.comment_body(self.HEAD, decision))
+
+    def test_a_header_the_host_did_not_recognise_is_not_a_near_miss(self):
+        decision = dict(blocked=None, merge=True, verdicts={0x10: 'matched', 0x20: 'fail:host2'}, lesson_note=False,
+                        host_why={0x20: {'host2': 'host-include'}})
         self.assertNotIn('Lesson note:', pr_bot.comment_body(self.HEAD, decision))
 
     def test_a_blocked_pr_gets_no_thanks_and_no_ask(self):

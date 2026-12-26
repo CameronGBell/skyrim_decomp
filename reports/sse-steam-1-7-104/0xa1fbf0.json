@@ -1,0 +1,371 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "ee73f48262aad9f1e39ae73f45c520764c9708081083eb51fb6631825580d165",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/NativeFunctionBase.h",
+          "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
+          "reconstruction/bsscript/SkyrimVM_9d8e40.h",
+          "reconstruction/skyrim/papyrus/FreeFunction_a1ef60.h",
+          "reconstruction/skyrim/papyrus/FreeFunction_a1faa0.h",
+          "reconstruction/unmapped/support/FreeFunction_a1fbf0.cpp",
+          "reconstruction/unmapped/support/FreeFunction_a1fbf0.h",
+          "reconstruction/unmapped/support/NativeFunctionBase_a30a20.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a1f600.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a1f670.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a1f680.h",
+          "reconstruction/unmapped/wrappers/FreeFunction_a1f9e0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "110eac9633932294fd9ace836abeb7a0c141564920db3151f92e070d3da54aa0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "635fb573662fafee6bbbe3ecafb88d8540a1f06341bf8c922d816640403b5120",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51941327158,
+    "rva": "0xa1fbf0",
+    "schema": 2,
+    "source_sha256": "e479e5a7ab6a6cc7e38311367ec2aa0b29471eb9b23d4f299c66726592345a62",
+    "status": "pass",
+    "symbols": [
+      "?RegisterDebugNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "110eac9633932294fd9ace836abeb7a0c141564920db3151f92e070d3da54aa0",
+      "normalized_sha256": "635fb573662fafee6bbbe3ecafb88d8540a1f06341bf8c922d816640403b5120",
+      "rva": 10615792,
+      "size": 5708
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_a1fbf0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0xa1fbf0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "f30565631ce7f32aeecdb0a60eb93f749a61dc6985314ebe62287c12bb585f62",
+          "code_sections": 35,
+          "object_sha256": "ee73f48262aad9f1e39ae73f45c520764c9708081083eb51fb6631825580d165"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 1304,
+          "code_bytes_exact": 4404,
+          "code_bytes_total": 5708,
+          "eh": {
+            "bytes": 1040,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 100,
+            "ref_fields": 100,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 60,
+              "unwind_map_entry": 34
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 136,
+          "funclet_bytes_exact": 812,
+          "funclet_bytes_total": 948,
+          "funclet_end_evidence": {
+            "compared-code": 4,
+            "pdata-end": 27,
+            "pdata-start": 3
+          },
+          "funclet_ranges": [
+            [
+              23928715,
+              12
+            ],
+            [
+              23928727,
+              32
+            ],
+            [
+              23928759,
+              32
+            ],
+            [
+              23928791,
+              32
+            ],
+            [
+              23928823,
+              32
+            ],
+            [
+              23928855,
+              32
+            ],
+            [
+              23928887,
+              32
+            ],
+            [
+              23928919,
+              12
+            ],
+            [
+              23928931,
+              12
+            ],
+            [
+              23928943,
+              12
+            ],
+            [
+              23928955,
+              32
+            ],
+            [
+              23928987,
+              32
+            ],
+            [
+              23929019,
+              32
+            ],
+            [
+              23929051,
+              32
+            ],
+            [
+              23929083,
+              32
+            ],
+            [
+              23929115,
+              32
+            ],
+            [
+              23929147,
+              32
+            ],
+            [
+              23929179,
+              32
+            ],
+            [
+              23929211,
+              12
+            ],
+            [
+              23929223,
+              12
+            ],
+            [
+              23929235,
+              12
+            ],
+            [
+              23929247,
+              32
+            ],
+            [
+              23929279,
+              32
+            ],
+            [
+              23929311,
+              32
+            ],
+            [
+              23929343,
+              32
+            ],
+            [
+              23929375,
+              32
+            ],
+            [
+              23929407,
+              32
+            ],
+            [
+              23929439,
+              32
+            ],
+            [
+              23929471,
+              32
+            ],
+            [
+              23929503,
+              32
+            ],
+            [
+              23929535,
+              32
+            ],
+            [
+              23929567,
+              32
+            ],
+            [
+              23929599,
+              32
+            ],
+            [
+              23929631,
+              32
+            ]
+          ],
+          "funclet_sections": 34,
+          "relocations_by_type": {
+            "REL32": 322,
+            "REL32_1": 27,
+            "SECREL": 11
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 240,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 28
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10615792,
+          "size": 5708,
+          "symbol": "?RegisterDebugNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_a1fbf0.cpp",
+          "source_revision": "e479e5a7ab6a6cc7e38311367ec2aa0b29471eb9b23d4f299c66726592345a62"
+        },
+        "symbol_map_sha256": "dfe65728eeab79097cc0e06e11a5c446377e2aa7247ef94c80022e2a0219d90c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xa1fbf0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_a1fbf0.cpp",
+    "digest": "e479e5a7ab6a6cc7e38311367ec2aa0b29471eb9b23d4f299c66726592345a62",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/NativeFunctionBase.h",
+      "reconstruction/bsscript/NativeFunctionBase_14aa340.h",
+      "reconstruction/bsscript/SkyrimVM_9d8e40.h",
+      "reconstruction/skyrim/papyrus/FreeFunction_a1ef60.h",
+      "reconstruction/skyrim/papyrus/FreeFunction_a1faa0.h",
+      "reconstruction/unmapped/support/FreeFunction_a1fbf0.cpp",
+      "reconstruction/unmapped/support/FreeFunction_a1fbf0.h",
+      "reconstruction/unmapped/support/NativeFunctionBase_a30a20.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a1f600.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a1f670.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a1f680.h",
+      "reconstruction/unmapped/wrappers/FreeFunction_a1f9e0.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/dfe65728eeab79097cc0e06e11a5c446377e2aa7247ef94c80022e2a0219d90c.json",
+    "sha256": "dfe65728eeab79097cc0e06e11a5c446377e2aa7247ef94c80022e2a0219d90c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

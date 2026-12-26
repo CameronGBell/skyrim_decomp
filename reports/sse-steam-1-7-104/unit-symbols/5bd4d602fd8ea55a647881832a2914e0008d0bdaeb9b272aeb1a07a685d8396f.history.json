@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5bd4d602fd8ea55a647881832a2914e0008d0bdaeb9b272aeb1a07a685d8396f.json",
+  "versions": [
+    {
+      "sha256": "5bd4d602fd8ea55a647881832a2914e0008d0bdaeb9b272aeb1a07a685d8396f",
+      "base": null,
+      "added": [
+        "__imp_ReleaseMutex",
+        "__imp_WaitForSingleObject",
+        "?CopyStream@CacheDriveTask_eda0f0@@QEAA?AW4ErrorCode@BSResource@@AEAUCacheContext_eda0f0@@AEBV?$BSTSmartPointer@VStreamView_eda0f0@@@@AEBVAsyncFunctor_eda0f0@@AEBV?$BSTSmartPointer@VCacheDriveOp_eda0f0@@@@@Z",
+        "?kText_1a45a68@@3QBDB",
+        "?Functioned7e40@Objed7e40@@SAXPEBDZZ",
+        "?kText_1a45ab8@@3QBDB",
+        "?Invoke@Leafedbc10@@QEAAXXZ"
+      ]
+    }
+  ]
+}

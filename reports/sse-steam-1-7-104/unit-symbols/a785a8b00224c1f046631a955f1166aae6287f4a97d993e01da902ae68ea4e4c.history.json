@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a785a8b00224c1f046631a955f1166aae6287f4a97d993e01da902ae68ea4e4c.json",
+  "versions": [
+    {
+      "sha256": "a785a8b00224c1f046631a955f1166aae6287f4a97d993e01da902ae68ea4e4c",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Function5f77a0@@YA_NPEAUList_5f77a0@@PEAUKey_5f77a0@@@Z",
+        "?CheckKey_5f77a0@@YA_NPEAUKey_5f77a0@@@Z",
+        "?NotifyKey_5f77a0@@YAXPEAUKey_5f77a0@@UPayload_5f77a0@@PEA_K@Z",
+        "?g_mgr_5f77a0@@3PEAUGlobalMgr_5f77a0@@EA",
+        "?NotifyMgr_5f77a0@@YAXPEAUGlobalMgr_5f77a0@@PEAUKey_5f77a0@@@Z",
+        "?DeleteNode_5f77a0@@YAXPEAUNode_5f77a0@@I@Z",
+        "??1LockGuard_5f77a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

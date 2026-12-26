@@ -42,13 +42,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from line_numbers import line_numbers
 from local_paths import local_dir, local_path, no_sibling_names as hide_sibling_names
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fo4_verbatim  # noqa: E402
-from lint_reconstruction import LABEL_LINE, label_grammar_applies, SIBLING_HEADER, SIBLING_SOURCES, SIBLING_LEGACY_PINS, SIBLING_ID  # noqa: E402
+from lint_reconstruction import LABEL_LINE, label_grammar_applies, SIBLING_HEADER, SIBLING_SOURCES, SIBLING_LEGACY_PINS, SIBLING_ID, REVISION  # noqa: E402
 from build_fnv_index import split_symbol  # noqa: E402
 import pdb_types  # noqa: E402
 
@@ -69,7 +70,7 @@ SIBLING_DIRS = ('include',)
 NAME_LISTS = ('skyrimae.rename',)
 UNITS_LIST = 'build/units.json'
 UNITS_DIR = 'build/units'  # f4_decomp splits the same list over numbered files here
-COMMUNITY = re.compile(r'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{7,40}), [^)]*\)')
+COMMUNITY = re.compile(rf'COMMUNITY\(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@({REVISION}), [^)]*\)')
 SIBLING = re.compile(rf'SIBLING\(({SIBLING_ID})@([0-9a-f]{{7,40}}), [^)]*\)')
 NAME = re.compile(r'~?[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*')
 IDENT = re.compile(r'[A-Za-z_]\w*')
@@ -250,6 +251,7 @@ class Index:
 
     def add(self, text, rel=None):
         match = braces(text)
+        line_of = line_numbers(text) if rel is not None else None
         self.tokens.update(IDENT.findall(text))
         self.declared.update(DECLARED.findall(text))
         for m in scope_matches(text):
@@ -265,7 +267,7 @@ class Index:
             entry['bases'].update(b.split('::')[-1] for b in BASE.findall(m.group(3)))
             if rel is not None:
                 self.where.setdefault(name, []).append(
-                    (rel, text.count('\n', 0, m.start()) + 1, text.count('\n', 0, match.get(open_at, open_at)) + 1))
+                    (rel, line_of(m.start()), line_of(match.get(open_at, open_at))))
             if m.group(1).startswith('enum'):
                 values = self.enums.setdefault(name, {})
                 for name, value in enumerators(body):
@@ -345,10 +347,11 @@ def unit_scopes(text):
     """[(start line, end line, kind, name)] of the class/struct/enum/namespace bodies in a unit."""
     clean = strip(text)
     match = braces(clean)
+    line_of = line_numbers(clean)
     out = []
     for m in scope_matches(clean):
         open_at = m.end() - 1
-        out.append((clean.count('\n', 0, open_at) + 1, clean.count('\n', 0, match.get(open_at, open_at)) + 1,
+        out.append((line_of(open_at), line_of(match.get(open_at, open_at)),
                     m.group(1).split()[0], m.group(2), clean[open_at + 1:match.get(open_at, open_at)]))
     return out
 

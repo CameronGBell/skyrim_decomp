@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1d78f415dc96490e374dce07d1ded5555500564bb486113e2aa63b1cac5da3b4.json",
+  "versions": [
+    {
+      "sha256": "1d78f415dc96490e374dce07d1ded5555500564bb486113e2aa63b1cac5da3b4",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@49afc800",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckForClosestConversation@PlayerCharacter@@QEAAXPEAVActor@@0PEAVDialoguePackage@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?Function7b9430@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function7b9450@DialoguePackage@@QEBA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

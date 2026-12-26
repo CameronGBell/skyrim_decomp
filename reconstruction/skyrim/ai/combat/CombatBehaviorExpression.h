@@ -1,10 +1,14 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FLY_STATE, GameSettingCollection, SettingT, CastingType, TYPE, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes
-// TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatInventory, CombatState, CombatPath, MagicSystem, CombatInventoryItem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410d0000_2_f4.cpp:292 resembles CombatBehaviorMemberFunc::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_8_o2.cpp:217 resembles CombatBehaviorBinaryExpression::operator() (the body was on main before; this change did not open that file, and nothing was adapted from it here; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_6_o2.cpp:179 resembles CombatBehaviorExpression::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// FLY_STATE, GameSettingCollection, SettingT, CastingType, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes; the enumeration is declared with the type int
+// TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatPath, MagicSystem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
+// IMovementState::Function11d69f0, ActorState::Function8b0db0, ActorState::Function8b0dc0, Actor::Function673bb0, a_expression: GUESS(low)
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
@@ -20,38 +24,39 @@ public:
     std::uint8_t unk08[0xB8];  // 08
 };
 
+enum FLY_STATE : int;
+
 class IMovementState
 {
 public:
     virtual ~IMovementState();
+
+    bool Function11d69f0() const;  // callee at 0x11d69f0, declared only
 };
 
 class ActorState : public IMovementState
 {
 public:
     std::uint32_t unk08[2];  // 08
+
+    FLY_STATE Function8b0db0() const;  // callee at 0x8b0db0, declared only
+    bool      Function8b0dc0() const;  // callee at 0x8b0dc0, declared only
 };
 
 // Only the place of the actor's states matters here. The storage in front of them stands in for whatever precedes them
 // in the real class; which bases own it is not shown.
 class Actor : public TESObjectREFR, public ActorState
 {
+public:
+
+    bool Function673bb0();  // callee at 0x673bb0, declared only
 };
 
-// Complete, so that pointers to their member functions have the compact form the image stores.
+// Complete, so that a pointer to a member function of one of them has its final size.
 class CombatGroup
 {
 };
 
-class CombatInventory
-{
-};
-
-class CombatState
-{
-};
-
-enum FLY_STATE : int;
 class GameSettingCollection;
 template <class T>
 class SettingT;
@@ -64,12 +69,6 @@ class MagicSystem
 {
 public:
     enum CastingType : int;
-};
-
-class CombatInventoryItem
-{
-public:
-    enum TYPE : int;
 };
 
 class CombatBehaviorTree
@@ -102,6 +101,8 @@ template <> inline CombatInventory* GetCurrentObject<CombatInventory>() { return
 template <> inline CombatGroup* GetCurrentObject<CombatGroup>() { return CombatBehaviorController::GetCurrentCombatGroup(); }
 template <> inline CombatController* GetCurrentObject<CombatController>() { return CombatBehaviorController::GetCurrentCombatController(); }
 
+template <> inline CombatBehaviorThread* GetCurrentObject<CombatBehaviorThread>() { return g_currentThread_tls_0x6a0; }
+
 // An operand is either an expression, which is evaluated, or a plain value.
 template <class T>
 inline auto EvaluateOperand(const T& a_operand, int) -> decltype(a_operand())
@@ -119,7 +120,7 @@ template <class FUNCTION>
 class CombatBehaviorFunc
 {
 public:
-    auto operator()() const { return function(); }
+    decltype(auto) operator()() const { return function(); }
 
     FUNCTION function;
 };
@@ -128,7 +129,7 @@ template <class FUNCTION, class ARG0>
 class CombatBehaviorFunc1
 {
 public:
-    auto operator()() const { return function(EvaluateOperand(arg0, 0)); }
+    decltype(auto) operator()() const { return function(EvaluateOperand(arg0, 0)); }
 
     FUNCTION function;
     ARG0     arg0;
@@ -138,7 +139,7 @@ template <class FUNCTION, class ARG0, class ARG1>
 class CombatBehaviorFunc2
 {
 public:
-    auto operator()() const { return function(arg0(), arg1()); }
+    decltype(auto) operator()() const { return function(arg0(), arg1()); }
 
     FUNCTION function;
     ARG0     arg0;
@@ -149,7 +150,7 @@ template <class T, class FUNCTION>
 class CombatBehaviorMemberFunc
 {
 public:
-    auto operator()() const { return (GetCurrentObject<T>()->*function)(); }
+    decltype(auto) operator()() const { return (GetCurrentObject<T>()->*function)(); }
 
     FUNCTION function;
 };
@@ -158,7 +159,7 @@ template <class T, class FUNCTION, class ARG0>
 class CombatBehaviorMemberFunc1
 {
 public:
-    auto operator()() const
+    decltype(auto) operator()() const
     {
         T* const object = GetCurrentObject<T>();
         return (object->*function)(EvaluateOperand(arg0, 0));
@@ -244,7 +245,11 @@ class CombatBehaviorExpression
 public:
     using Result = typename std::decay<decltype(std::declval<const T&>()())>::type;
 
-    Result operator()() const { return expression(); }
+    CombatBehaviorExpression() = default;
+    // Keeps a copy of what computes the value.
+    explicit CombatBehaviorExpression(const T& a_expression) : expression(a_expression) {}
+
+    decltype(auto) operator()() const { return expression(); }
     operator Result() const { return expression(); }
 
     T expression;

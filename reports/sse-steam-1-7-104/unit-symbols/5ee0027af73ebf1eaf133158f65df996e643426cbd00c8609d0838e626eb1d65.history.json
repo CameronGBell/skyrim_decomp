@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ee0027af73ebf1eaf133158f65df996e643426cbd00c8609d0838e626eb1d65.json",
+  "versions": [
+    {
+      "sha256": "5ee0027af73ebf1eaf133158f65df996e643426cbd00c8609d0838e626eb1d65",
+      "base": null,
+      "added": [
+        "?SwitchRace@Actor@@QEAAXPEAVTESRace@@_N@Z",
+        "?Function727f20@AIProcess@@QEBA_NXZ",
+        "?Function6d61e0@Actor@@QEAAX_N000@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?IsSpecialRace3e8a20@TESRace@@QEAA_NXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function75d0a0@PlayerCharacter@@QEAAXXZ",
+        "?SwitchRace@TESNPC@@QEAA_NPEAVTESRace@@@Z",
+        "?Function75d370@PlayerCharacter@@QEAAPEAVTESRace@@XZ",
+        "?Function75d1d0@PlayerCharacter@@QEAAXXZ",
+        "?Set3DUpdateFlag@AIProcess@@QEAAXW4RESET_3D_FLAGS@@@Z",
+        "?Function6e1ab0@ActorState@@QEAAX_N@Z",
+        "?SetSneaking@Actor@@QEAAX_N@Z",
+        "?Function756950@PlayerCharacter@@QEAAXM@Z",
+        "?Function6ad910@Actor@@QEAAXXZ",
+        "?StopInteractingQuick@Actor@@QEAAX_N@Z",
+        "?Function6c5860@Actor@@QEAAXXZ",
+        "?Function6d6020@Actor@@QEAAX_N000@Z",
+        "?Function6d7850@Actor@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

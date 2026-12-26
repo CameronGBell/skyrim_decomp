@@ -146,6 +146,25 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNone(feedback.parse_sticky('Please fix this.'))
         self.assertIsNone(feedback.parse_sticky('<!-- contrib-autopilot:1:' + HEAD + ':feedback -->'))
 
+    def test_a_cancelled_run_with_a_newer_run_of_the_same_check_is_not_a_failure(self):
+        earlier = '2026-01-02T12:00:00Z'
+
+        def run(conclusion, started, app=1, name='hash'):
+            return dict(name=name, app=dict(id=app), conclusion=conclusion, started_at=started, html_url=URL)
+
+        def states(*checks):
+            return [c['state'] for c in summary(checks=checks)['failing_checks']]
+
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW)), [])
+        self.assertEqual(states(run('success', NEW), run('cancelled', earlier)), [])
+        self.assertEqual(states(run('cancelled', earlier), run(None, NEW)), [])
+        self.assertEqual(states(run('cancelled', earlier), run('failure', NEW)), ['failure'])
+        # Still reported: the newest run itself was cancelled, only another app has a newer one, or an older run really failed.
+        self.assertEqual(states(run('success', earlier), run('cancelled', NEW)), ['cancelled'])
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW, app=2)), ['cancelled'])
+        self.assertEqual(states(run('cancelled', earlier), run('success', NEW, name='scope')), ['cancelled'])
+        self.assertEqual(states(run('failure', earlier), run('success', NEW)), ['failure'])
+
     def test_checks_and_legacy_status_failures_are_both_reported(self):
         checks = [dict(name=c, conclusion=c, completed_at=NEW, html_url=URL)
                   for c in ('failure', 'timed_out', 'cancelled', 'action_required', 'success', 'neutral', 'skipped', None)]
@@ -337,7 +356,7 @@ class GhTests(unittest.TestCase):
         runner = self.run_gh
 
         def moved(argv, **kw):
-            if argv[1:] == ['api', 'repos/example/project/pulls/1']:
+            if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
                 value = pr()
                 value['head']['sha'] = OLD
                 return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
@@ -409,6 +428,31 @@ class GhTests(unittest.TestCase):
             self.assertIn(f'- {check}: <result>', data['brief'])
         self.assertIn('The posting tool adds the v2 header', data['brief'])
         self.assertIn('Do not edit code', data['brief'])
+
+    def test_self_review_is_posted_with_gh_pr_comment_only_when_the_rest_quota_is_used_up(self):
+        path = Path(self.tmp.name) / 'self-review.txt'
+        checks = '\n'.join(f'- {label}: none found' for label in self_review.CHECKS)
+        path.write_text(f'Model: provider/example-model-2026 · {self_review.CONTEXT} · Head: {HEAD}\n\n'
+                        f'Verdict: ready\n\nChecked\n\n{checks}\n\nFindings\n\n- None.\n')
+        for error, code, posted in (('gh: API rate limit exceeded for user ID 1. (HTTP 403)', contrib.OK, 1),
+                                    ('gh: You have exceeded a secondary rate limit. (HTTP 403)', contrib.NETWORK, 0)):
+            comments = []
+
+            def posting(argv, **kw):
+                if argv[1:4] == ['api', '-X', 'POST']:
+                    return subprocess.CompletedProcess(argv, 1, '', error)
+                if argv[1:3] == ['pr', 'comment']:
+                    comments.append((argv[3:], kw['input']))
+                    return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
+                return self.run_gh(argv, **kw)
+
+            self.ctx.runner = posting
+            with self.subTest(error=error):
+                self.assertEqual(self.invoke(('self-review', '1', '--post', str(path), '--json'))[0], code)
+                self.assertEqual(len(comments), posted)
+                for argv, body in comments:
+                    self.assertEqual(argv, ['1', '--repo', 'example/project', '--body-file', '-'])
+                    self.assertTrue(body.startswith('<!-- self-review v2 '))
 
     def test_self_review_post_validates_and_scans_without_disclosing_rejected_content(self):
         path = Path(self.tmp.name) / 'self-review.txt'
@@ -549,6 +593,19 @@ class GhTests(unittest.TestCase):
         self.assertIn('Coverage\n\n- None.', data['brief'])
         self.assertEqual(data['functions'], 0)
 
+    def test_self_review_brief_judges_by_the_reviewers_own_rule(self):
+        self.coverage_fixture()
+        runbook = Path(self.tmp.name) / 'runbook.md'
+        runbook.write_text('## Order\n\n1. **Plausible source.** A rule\n   - with a {brace} part.\n2. **Provenance.** Other.\n')
+        with patch.object(self_review, 'RUNBOOK', runbook):
+            _code, data = self.invoke(('self-review', '1', '--json'))
+        self.assertIn('**Plausible source.** A rule\n   - with a {brace} part.\n\nUse ready', data['brief'])
+        self.assertNotIn('**Provenance.**', data['brief'])
+        runbook.write_text('## Order\n')
+        with patch.object(self_review, 'RUNBOOK', runbook), self.assertRaisesRegex(ValueError, 'runbook.md has no'):
+            self_review.plausible_source()
+        self.assertIn('hidden in opaque storage', self_review.plausible_source())
+
     def test_self_review_post_refuses_incomplete_coverage(self):
         unit = self.coverage_fixture()
         path = Path(self.tmp.name) / 'self-review.txt'
@@ -597,6 +654,63 @@ class GhTests(unittest.TestCase):
         self.assertEqual(code, contrib.USAGE)
         self.assertIn('invalid self-review format', data['error'])
         self.assertEqual(self.calls, [])
+
+    def test_an_invalid_self_review_names_the_wrong_line_and_not_its_text(self):
+        checks = [f'- {label}: none found' for label in self_review.CHECKS]
+        good = [f'Model: test-model · {self_review.CONTEXT} · Head: {HEAD}', 'Verdict: ready', 'Checked', *checks,
+                'Findings', '- None.']
+        self_review.build_comment('\n'.join(good))
+        secret, coverage = 'FUN_12345678', '- reconstruction/a/B.cpp: 0x10 ok'
+        for changes, error in (
+                ({0: secret}, 'the first line must read'),
+                ({0: good[0].replace(HEAD, HEAD[:8])}, 'full 40-character head'),
+                ({0: good[0].replace('test-model', 'unknown')}, 'non-placeholder model ID'),
+                ({1: 'Verdict: ' + secret}, 'the second line must be'),
+                ({2: secret}, 'a line `Checked`'),
+                ({4: f'{checks[1]} {secret}'}, f'Checked item 2 must be `- {self_review.CHECKS[1]}: none found`'),
+                ({9: secret}, 'a line `Findings`'),
+                ({10: '- Advisory: fine\n' + secret}, 'Findings line 2 must be'),
+                ({1: 'Verdict: not-ready'}, 'needs a `- Blocking: <text>` finding'),
+                ({10: '- None.\nCoverage\n' + coverage + '\n- ' + secret}, 'Coverage line 2 must read'),
+                ({10: secret + '\nCoverage\n' + secret}, 'Findings line 1 must be'),
+                ({10: '- None.\nCoverage\n' + coverage + '\n' + coverage}, 'Coverage line 2 must read'),
+                ({10: '- None.\nCoverage\n' + coverage.replace('ok', 'blocking')}, 'the verdict cannot be ready')):
+            text = '\n'.join(changes.get(at, line) for at, line in enumerate(good))
+            with self.subTest(error=error), self.assertRaises(self_review.FormatError) as caught:
+                self_review.build_comment(text)
+            self.assertIn('invalid self-review format: ', str(caught.exception))
+            self.assertIn(error, str(caught.exception))
+            self.assertNotIn(secret, str(caught.exception))
+        for short in range(len(good)):
+            with self.subTest(short=short), self.assertRaises(self_review.FormatError):
+                self_review.build_comment('\n'.join(good[:short]))
+
+    def test_no_brief_for_a_head_older_than_the_checked_out_branch(self):
+        ahead, branch = 'd' * 40, 'contrib/toy'
+
+        def fake_git(argv, **kw):
+            text = {'symbolic-ref': self.local_branch, 'rev-parse': self.local_head}.get(argv[1])
+            code = 0 if text or argv[1] == 'merge-base' and argv[-2:] == [HEAD, ahead] else 1
+            return subprocess.CompletedProcess(argv, code, (text or '') if kw.get('text') else b'', '')
+
+        self.git_handler = fake_git
+        real = feedback.Reader.read
+
+        def read(reader, path):
+            value = real(reader, path)
+            return dict(value, head=dict(value['head'], ref=branch)) if path.endswith('/pulls/1') else value
+
+        with patch.object(feedback.Reader, 'read', read):
+            # In turn: ahead of GitHub, up to date, on another branch, and behind or beside the PR's head.
+            for self.local_branch, self.local_head, code in (
+                    (branch, ahead, contrib.FAILED), (branch, HEAD, contrib.OK), ('main', ahead, contrib.OK),
+                    (branch, OLD, contrib.OK)):
+                with self.subTest(branch=self.local_branch, head=self.local_head):
+                    got, data = self.invoke(('self-review', '1', '--json'))
+                    self.assertEqual(got, code, data)
+                    self.assertEqual('brief' in data, code == contrib.OK)
+                    self.assertEqual('this branch is ahead at' in (data.get('error') or ''), code == contrib.FAILED)
+                    self.assertEqual(f'git checkout --detach {HEAD}' in json.dumps(data), code == contrib.FAILED)
 
     def test_self_review_post_head_mismatch_stops_before_files_or_blobs(self):
         path = Path(self.tmp.name) / 'self-review.txt'

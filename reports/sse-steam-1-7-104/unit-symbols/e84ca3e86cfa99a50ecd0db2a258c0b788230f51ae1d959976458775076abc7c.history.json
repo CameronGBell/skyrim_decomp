@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e84ca3e86cfa99a50ecd0db2a258c0b788230f51ae1d959976458775076abc7c.json",
+  "versions": [
+    {
+      "sha256": "e84ca3e86cfa99a50ecd0db2a258c0b788230f51ae1d959976458775076abc7c",
+      "base": null,
+      "added": [
+        "__real@30000000",
+        "__real@42800000",
+        "?FindRandomPointWithinRadius@BSNavmesh@@QEAA_NAEBUNiPoint3@@MPEAU2@@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?GetSingleton@RandomGenerator@@SAPEAV1@XZ",
+        "?GetRandomNumber@RandomGenerator@@QEAAII@Z",
+        "?g_pathing31ec8d8@@3PEAVBSPathing@@EA",
+        "?Function11e2ed0@BSNavmesh@@QEAAGAEBUNiPoint3@@AEBUFindTriangleForLocationFilter@@@Z",
+        "?MoveAwayFromEdge@BSNavmesh@@QEAA?AUNiPoint3@@AEBU2@M@Z"
+      ]
+    }
+  ]
+}

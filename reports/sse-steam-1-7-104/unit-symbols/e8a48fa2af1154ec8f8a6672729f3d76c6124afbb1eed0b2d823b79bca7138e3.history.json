@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8a48fa2af1154ec8f8a6672729f3d76c6124afbb1eed0b2d823b79bca7138e3.json",
+  "versions": [
+    {
+      "sha256": "e8a48fa2af1154ec8f8a6672729f3d76c6124afbb1eed0b2d823b79bca7138e3",
+      "base": null,
+      "added": [
+        "??1Owner_e64100@@UEAA@XZ",
+        "??_7Owner_e64100@@6B@",
+        "?g_heap_e64100@@3PEAUMemoryHeap_e64100@@EA",
+        "??1Sub50_e64100@@QEAA@XZ",
+        "?DestroyArray38_e64100@@YAXPEAX_K@Z",
+        "?DestroyArray20_e64100@@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

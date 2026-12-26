@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c1562fc492c48868aaa7ea3b146c79ffd2380d605917ef983335670b3948918.json",
+  "versions": [
+    {
+      "sha256": "3c1562fc492c48868aaa7ea3b146c79ffd2380d605917ef983335670b3948918",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?GetHeight@BSNavmesh@@QEBA_NAEBVNiPoint3@@AEBVNavmeshHeightFilter11e3cc0@@AEAM@Z",
+        "?GetTriangleData@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@G@@@Z",
+        "?TriangleContains@@YA_NAEBVNiPoint3@@000AEAMMM@Z"
+      ]
+    }
+  ]
+}

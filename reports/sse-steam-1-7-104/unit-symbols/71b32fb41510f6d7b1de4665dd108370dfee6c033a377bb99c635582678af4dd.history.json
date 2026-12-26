@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/71b32fb41510f6d7b1de4665dd108370dfee6c033a377bb99c635582678af4dd.json",
+  "versions": [
+    {
+      "sha256": "71b32fb41510f6d7b1de4665dd108370dfee6c033a377bb99c635582678af4dd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$vector@UItem12888f0@@V?$allocator@UItem12888f0@@@std@@@std@@QEAA@AEBV01@@Z",
+        "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@Text12888f0@@QEAA_NPEBDI@Z",
+        "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z",
+        "??$_Destroy_range@V?$allocator@UItem12888f0@@@std@@@std@@YAXPEAUItem12888f0@@0AEAV?$allocator@UItem12888f0@@@0@@Z",
+        "?_Xlength@?$vector@UItem12888f0@@V?$allocator@UItem12888f0@@@std@@@std@@CAXXZ",
+        "?_Tidy@?$vector@UItem12888f0@@V?$allocator@UItem12888f0@@@std@@@std@@AEAAXXZ",
+        "_CxxThrowException",
+        "??1?$_Uninitialized_backout_al@PEAUItem12888f0@@V?$allocator@UItem12888f0@@@std@@@std@@QEAA@XZ",
+        "??1Text12888f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

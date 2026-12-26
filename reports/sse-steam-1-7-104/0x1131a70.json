@@ -1,0 +1,192 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a11cd14a09070cdddd32d872a147c12ad6091588b9b2a6bffc71fe394cd8586b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/TreeInsert_1131a70.cpp",
+          "reconstruction/bshavok/TreeInsert_1131a70.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "4e89446e96bc262cfe4946284747b14c4d1a53b6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "0f78c27dbfa6f2befa70d7645838f9ebb0abb9b4",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "72a19277327fc6f1f1eb1756552fc8a6088d6dee32db374e1dc305081b6d3394",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "10558f523bd8d1eff8bc3967467b6b6eeafcad4526a0f7234f7358320f77b560",
+    "os": "windows",
+    "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51920911474,
+    "rva": "0x1131a70",
+    "schema": 2,
+    "source_sha256": "397e2e5e85f85a90fb636d4a81a64007cb3cd06c2a334a52dc31693dc0691fc5",
+    "status": "pass",
+    "symbols": [
+      "?Insert@TreeInsert_1131a70@@QEAAGAEBUAabb_1131a70@@_K@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "72a19277327fc6f1f1eb1756552fc8a6088d6dee32db374e1dc305081b6d3394",
+      "normalized_sha256": "10558f523bd8d1eff8bc3967467b6b6eeafcad4526a0f7234f7358320f77b560",
+      "rva": 18029168,
+      "size": 201
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/TreeInsert_1131a70.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon",
+  "function_id": "sse-steam-1-7-104-0x1131a70",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh.json",
+    "sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b2b1eccf69e42b116c08d7815c6e9fa86f83c8637de0d8a22ec75100fe13b142",
+          "code_sections": 1,
+          "object_sha256": "a11cd14a09070cdddd32d872a147c12ad6091588b9b2a6bffc71fe394cd8586b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 185,
+          "code_bytes_total": 201,
+          "eh": {
+            "bytes": 24,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18029168,
+          "size": 201,
+          "symbol": "?Insert@TreeInsert_1131a70@@QEAAGAEBUAabb_1131a70@@_K@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/TreeInsert_1131a70.cpp",
+          "source_revision": "397e2e5e85f85a90fb636d4a81a64007cb3cd06c2a334a52dc31693dc0691fc5"
+        },
+        "symbol_map_sha256": "765a41d44dfb8ba93b4dcf10a72bfc2544e823d96965851ccdc541392f8850c9",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1131a70"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/TreeInsert_1131a70.cpp",
+    "digest": "397e2e5e85f85a90fb636d4a81a64007cb3cd06c2a334a52dc31693dc0691fc5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/TreeInsert_1131a70.cpp",
+      "reconstruction/bshavok/TreeInsert_1131a70.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/765a41d44dfb8ba93b4dcf10a72bfc2544e823d96965851ccdc541392f8850c9.json",
+    "sha256": "765a41d44dfb8ba93b4dcf10a72bfc2544e823d96965851ccdc541392f8850c9"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

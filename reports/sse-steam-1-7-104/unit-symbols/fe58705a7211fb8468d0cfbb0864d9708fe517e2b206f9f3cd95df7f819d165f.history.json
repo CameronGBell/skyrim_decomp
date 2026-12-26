@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe58705a7211fb8468d0cfbb0864d9708fe517e2b206f9f3cd95df7f819d165f.json",
+  "versions": [
+    {
+      "sha256": "fe58705a7211fb8468d0cfbb0864d9708fe517e2b206f9f3cd95df7f819d165f",
+      "base": null,
+      "added": [
+        "?GetMusicType@BGSLocation@@QEBAPEAVBGSMusicType@@XZ"
+      ]
+    }
+  ]
+}

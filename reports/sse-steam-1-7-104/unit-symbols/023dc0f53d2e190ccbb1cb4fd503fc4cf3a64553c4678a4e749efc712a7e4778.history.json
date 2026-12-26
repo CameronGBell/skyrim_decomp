@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/023dc0f53d2e190ccbb1cb4fd503fc4cf3a64553c4678a4e749efc712a7e4778.json",
+  "versions": [
+    {
+      "sha256": "023dc0f53d2e190ccbb1cb4fd503fc4cf3a64553c4678a4e749efc712a7e4778",
+      "base": null,
+      "added": [
+        "?Request@?$EntryDatabase_42f9c0@UEntryKindA_42f9c0@@@@QEAA?AW4RequestResult@@PEBDAEAVEntryHandle_bc8c30@@_NIAEBVRequestArguments_bc8c30@@@Z",
+        "?Request@?$EntryDatabase_42f9c0@UEntryKindB_42fa60@@@@QEAA?AW4RequestResult@@PEBDAEAVEntryHandle_bc8c30@@_NIAEBVRequestArguments_bc8c30@@@Z",
+        "??0ResourceID_ed3e80@@QEAA@PEBD@Z",
+        "?Find@?$EntryTable_42f9c0@UEntryKindA_42f9c0@@@@QEAA_NAEBUResourceID_ed3e80@@AEAPEAVFoundEntry_42f9c0@@_N@Z",
+        "?Request@?$EntryTable_42f9c0@UEntryKindA_42f9c0@@@@QEAA?AW4RequestResult@@PEBDPEAVFoundEntry_42f9c0@@AEAVEntryHandle_bc8c30@@IAEBVRequestArguments_bc8c30@@@Z",
+        "?g_waitForRequest2079500@@3P6AXXZEA",
+        "?Find@?$EntryTable_42f9c0@UEntryKindB_42fa60@@@@QEAA_NAEBUResourceID_ed3e80@@AEAPEAVFoundEntry_42f9c0@@_N@Z",
+        "?Request@?$EntryTable_42f9c0@UEntryKindB_42fa60@@@@QEAA?AW4RequestResult@@PEBDPEAVFoundEntry_42f9c0@@AEAVEntryHandle_bc8c30@@IAEBVRequestArguments_bc8c30@@@Z"
+      ]
+    }
+  ]
+}

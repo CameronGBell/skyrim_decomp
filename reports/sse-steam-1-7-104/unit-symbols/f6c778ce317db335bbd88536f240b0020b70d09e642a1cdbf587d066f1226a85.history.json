@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f6c778ce317db335bbd88536f240b0020b70d09e642a1cdbf587d066f1226a85.json",
+  "versions": [
+    {
+      "sha256": "f6c778ce317db335bbd88536f240b0020b70d09e642a1cdbf587d066f1226a85",
+      "base": null,
+      "added": [
+        "?ShiftInertia_c39770@@YAXAEBUVec3_c39770@@MAEAUInertiaMatrix_c39770@@@Z"
+      ]
+    }
+  ]
+}

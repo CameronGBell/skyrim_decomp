@@ -1,6 +1,7 @@
 import json
 import multiprocessing
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -96,6 +97,46 @@ class BackgroundChecks(unittest.TestCase):
         self.assertNotEqual(run.returncode, 0)
         self.assertIn('ended without a result', run.stderr)
 
+    def test_a_failing_body_leaves_no_lint_worker_behind(self):
+        # A worker that outlives the stopped lint keeps the captured output open, so reading it would never end.
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'orphans.py'
+            script.write_text(
+                'import os, sys, time\n'
+                'from pathlib import Path\n'
+                f'sys.path.insert(0, {str(Path(check.__file__).parent)!r})\n'
+                'import check, lint_reconstruction as lint\n'
+                f'ROOT, SEEN = Path({str(Path(check.__file__).parents[1])!r}), Path({tmp!r})\n'
+                'def slow(*args):\n'
+                "    (SEEN / f'{os.getpid()}.pid').touch()\n"
+                '    time.sleep(150)\n'
+                '    return [], set()\n'
+                'lint._lint_names, lint.LINT_CHUNK = slow, 1\n'
+                "if __name__ == '__main__':\n"
+                "    check._start_method = lambda: 'spawn'\n"
+                "    with check.background([(lint.lint_tree, (ROOT, ['a', 'b'], (), (), 2))], spawn=True):\n"
+                '        deadline = time.monotonic() + 60\n'
+                "        while len(list(SEEN.glob('*.pid'))) < 2 and time.monotonic() < deadline:\n"
+                '            time.sleep(0.05)\n'
+                "        raise ValueError('body failed' if len(list(SEEN.glob('*.pid'))) == 2 else 'no worker started')\n", encoding='utf-8')
+            env = dict(os.environ, SR_CHECK_JOBS='3', SR_LOCAL_MAX_HEAVY='off')
+            run = subprocess.Popen([sys.executable, str(script)], env=env, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True)
+            try:
+                output = run.communicate(timeout=100)[0]
+            except subprocess.TimeoutExpired:
+                # subprocess.run would wait for the same pipe again, so the workers are ended here first.
+                run.kill()
+                for left in Path(tmp).glob('*.pid'):
+                    try:
+                        os.kill(int(left.stem), signal.SIGTERM)
+                    except OSError:
+                        pass
+                run.communicate()
+                self.fail('the lint workers outlived the failed check')
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('body failed', output)
+
     def test_a_spawned_child_opens_the_scopes_a_forked_one_inherits(self):
         with mock.patch.object(check, '_start_method', return_value='spawn'), \
                 mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3', 'SR_LOCAL_MAX_HEAVY': 'off'}):
@@ -113,7 +154,7 @@ class BackgroundChecks(unittest.TestCase):
                         mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
                     with check.background([(seen.append, ('call',))], spawn=spawn):
                         with check.local_load.heavy('check', want=24, foreground=False) as granted:
-                            self.assertEqual(granted, 24 if cap == 'off' else 8)
+                            self.assertEqual(granted, 24 if cap == 'off' else 7)  # one slot is left to foreground work
                         seen.append('body')
                     self.assertEqual(seen, ['body', 'call'])
 

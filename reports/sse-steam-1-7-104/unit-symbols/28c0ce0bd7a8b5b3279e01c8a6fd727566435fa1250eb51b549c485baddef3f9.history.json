@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28c0ce0bd7a8b5b3279e01c8a6fd727566435fa1250eb51b549c485baddef3f9.json",
+  "versions": [
+    {
+      "sha256": "28c0ce0bd7a8b5b3279e01c8a6fd727566435fa1250eb51b549c485baddef3f9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0InventoryMenu@@QEAA@XZ",
+        "??0InventoryMenuBase@@QEAA@XZ",
+        "??_7InventoryMenu@@6B@",
+        "??0InventoryMenuStorage@@QEAA@XZ",
+        "??0InventoryMenuCount@@QEAA@XZ",
+        "?g_InventoryMenuName@@3QBDB",
+        "?g_InventoryMenuLoader@@3PEAUInventoryMenuLoader@@EA",
+        "?Load@InventoryMenuLoader@@QEAA_NPEAVInventoryMenu@@PEAPEAUInventoryMenuMovie@@PEBDHM@Z",
+        "?g_InventoryMenuRoot@@3QBDB",
+        "?g_InventoryMenuProperty@@3QBDB",
+        "?GetMember@InventoryMenuValue@@SA_NPEAX0PEBDPEAU1@_N@Z",
+        "?g_InventoryMenuControls@@3PEAUInventoryMenuControls@@EA",
+        "?Push@InventoryMenuControls@@QEAAXI@Z",
+        "?g_InventoryMenuBlur@@3PEAUInventoryMenuBlur@@EA",
+        "?Increment@InventoryMenuBlur@@QEAAXXZ",
+        "?g_InventoryMenuEvent@@3QBDB",
+        "?InventoryMenuNotify@@YAXPEBD@Z",
+        "?InventoryMenuRefresh@@YAXXZ",
+        "?ReleaseValue@InventoryMenuValue@@SAXPEAXPEAU1@0@Z",
+        "??1InventoryMenuBase@@UEAA@XZ",
+        "??1InventoryMenuValue@@QEAA@XZ",
+        "??1InventoryMenuArray@@QEAA@XZ",
+        "??1InventoryMenuStorage@@QEAA@XZ",
+        "??$CreateMenu@VInventoryMenu@@@@YAPEAVInventoryMenu@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3InventoryMenu@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

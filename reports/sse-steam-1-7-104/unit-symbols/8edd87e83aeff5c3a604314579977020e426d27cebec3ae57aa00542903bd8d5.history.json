@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8edd87e83aeff5c3a604314579977020e426d27cebec3ae57aa00542903bd8d5.json",
+  "versions": [
+    {
+      "sha256": "8edd87e83aeff5c3a604314579977020e426d27cebec3ae57aa00542903bd8d5",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_GetCurrentThreadId",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?AddThread@ThreadRouters_10508e0@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_routerName@@3VBSFixedString@@B",
+        "??0bhkThreadMemoryRouter@@QEAA@AEBVBSFixedString@@I_NH@Z",
+        "?Initialize@bhkThreadMemoryRouter@@QEAAXXZ",
+        "??1SectionGuard_10508e0@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

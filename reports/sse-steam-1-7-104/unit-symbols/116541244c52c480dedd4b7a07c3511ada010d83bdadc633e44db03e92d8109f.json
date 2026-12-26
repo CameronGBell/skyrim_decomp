@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@43f0000000000000": {
+      "rva": 28688288,
+      "size": null
+    },
+    "__real@408f400000000000": {
+      "rva": 27461584,
+      "size": null
+    },
+    "?Functiond8f0a0@GFxEditTextCharacter_d8f0a0@@QEAAX_N@Z": {
+      "rva": 14217376,
+      "size": 437
+    },
+    "?FindRangeIndex@RangeArray_d8f0a0@@QEBA_J_J@Z": {
+      "rva": 14227408,
+      "size": 236
+    },
+    "?Release@State_d8f0a0@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?Functiond8be70@GFxEditTextCharacter_d8f0a0@@QEAAXPEAVGFxMovieRoot_d8f0a0@@@Z": {
+      "rva": 14204528,
+      "size": null
+    },
+    "?Functiond9e210@GFxEditTextCharacter_d8f0a0@@QEAAXXZ": {
+      "rva": 14279184,
+      "size": null
+    },
+    "?Functiond4b5c0@GFxMovieRoot_d8f0a0@@QEAA_NPEAVGFxEditTextCharacter_d8f0a0@@@Z": {
+      "rva": 13940160,
+      "size": null
+    },
+    "?Functione50d20@TextLayout_d8f0a0@@QEAAXN@Z": {
+      "rva": 15011104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@43f0000000000000",
+        "rva": "0x1b5bfa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@408f400000000000",
+        "rva": "0x1a307d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond8f0a0@GFxEditTextCharacter_d8f0a0@@QEAAX_N@Z",
+        "rva": "0xd8f0a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindRangeIndex@RangeArray_d8f0a0@@QEBA_J_J@Z",
+        "rva": "0xd917d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@State_d8f0a0@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond8be70@GFxEditTextCharacter_d8f0a0@@QEAAXPEAVGFxMovieRoot_d8f0a0@@@Z",
+        "rva": "0xd8be70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond9e210@GFxEditTextCharacter_d8f0a0@@QEAAXXZ",
+        "rva": "0xd9e210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond4b5c0@GFxMovieRoot_d8f0a0@@QEAA_NPEAVGFxEditTextCharacter_d8f0a0@@@Z",
+        "rva": "0xd4b5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione50d20@TextLayout_d8f0a0@@QEAAXN@Z",
+        "rva": "0xe50d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/42b7fb4540989be4d5971ce8dee1c227b469549af4cbedf8f886f4711cd84e4c.json",
+  "versions": [
+    {
+      "sha256": "42b7fb4540989be4d5971ce8dee1c227b469549af4cbedf8f886f4711cd84e4c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function120a0b0@@YAXPEAUOutputList120a0b0@@PEAUSource120a0b0@@PEAXPEBUFilterMap120a0b0@@@Z",
+        "??0ArrayBase120a0b0@@QEAA@XZ",
+        "??_7ScrapFunctor120a0b0@@6B@",
+        "?InitialReserve@ArrayBase120a0b0@@QEAA_NAEAVAllocatorFunctorBase120a0b0@@II@Z",
+        "??_7AllocatorFunctorBase120a0b0@@6B@",
+        "?g_provider31eccb8@@3PEAVProvider120a0b0@@EA",
+        "?g_collector31ecc58@@3PEAVCollector120a0b0@@EA",
+        "?Collect@Collector120a0b0@@QEAAXPEAUSource120a0b0@@PEAXMAEAV?$ScrapArray120a0b0@PEAUItem120a0b0@@@@@Z",
+        "?HashKeyce2570@@YAXAEAII@Z",
+        "?Add@OutputList120a0b0@@QEAAXAEBQEAUItem120a0b0@@@Z",
+        "?Deallocate@ScrapAllocator120a0b0@@QEAAXXZ",
+        "??1ArrayBase120a0b0@@QEAA@XZ",
+        "??1?$ScrapArray120a0b0@PEAUItem120a0b0@@@@QEAA@XZ",
+        "??1ScrapFunctor120a0b0@@UEAA@XZ"
+      ]
+    }
+  ]
+}
