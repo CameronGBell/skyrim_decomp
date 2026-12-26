@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd23431f92b0364f312b268ff7376b48e6e0cbcbd6c88fb0d6080a6f38845554.json",
+  "versions": [
+    {
+      "sha256": "fd23431f92b0364f312b268ff7376b48e6e0cbcbd6c88fb0d6080a6f38845554",
+      "base": null,
+      "added": [
+        "?SaveBinary@bhkPlaneShape@@UEAAXAEAVNiStream@@@Z",
+        "?SaveBinary@bhkShape@@UEAAXAEAVNiStream@@@Z"
+      ]
+    }
+  ]
+}

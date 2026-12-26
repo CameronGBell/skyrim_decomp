@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9676628a29d5c5426b7f2f3299c1db483e7bd965a3d8f49cf7832aeb7ee68b49",
+        "object_sha256": "58531317190b08b42c0613686b8eff18deb6d3f64cda82876c8c888c4cdc9a54",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/AccountsPostRequest145a330.h",
@@ -47,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b0e47852db942b6610a7835593b4d506955bda89",
+    "base_sha": "7936834b964349f344312cce85355bf8f09edf13",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bece22cae933b98332b39a43339029e8b052947c",
+    "head_sha": "d5a4ef5ba40b691da088568e9c331bdd77dddcbc",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +71,10 @@
     "recipe_sha256": "0d6aa0c72602e066978398b5b7842a3b8c398c4aa5b8c0ebe18d3692b3c6927f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912897430,
+    "run_id": 51952313957,
     "rva": "0x1434be0",
     "schema": 2,
-    "source_sha256": "1c2c4137eeb6fe657b1b26236f880b461556bc3614695202a98fe80e61e19ea3",
+    "source_sha256": "a1b17ea6998d44b0cd9ac77fbc597e5f90af12918f7fda43a22a01a148368736",
     "status": "pass",
     "symbols": [
       "??0CreateQuickAccountRequest1434be0@@QEAA@V?$shared_ptr@VSession@@@std@@AEBUQuickAccountParams1434be0@@$$QEAU?$RequestCallback@UReply145a690@@@@@Z"
@@ -110,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "be2b16c44b98bb693726b4e713fc3ed2380eb41da72260f6985005300c7bc668",
           "code_sections": 5,
-          "object_sha256": "9676628a29d5c5426b7f2f3299c1db483e7bd965a3d8f49cf7832aeb7ee68b49"
+          "object_sha256": "58531317190b08b42c0613686b8eff18deb6d3f64cda82876c8c888c4cdc9a54"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -210,7 +210,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/CreateQuickAccountRequest1434be0.cpp",
-          "source_revision": "1c2c4137eeb6fe657b1b26236f880b461556bc3614695202a98fe80e61e19ea3"
+          "source_revision": "a1b17ea6998d44b0cd9ac77fbc597e5f90af12918f7fda43a22a01a148368736"
         },
         "symbol_map_sha256": "5086c1c43fbb8e0ca647a746471161467fd730479fc82c2dea1b8f94f386dfe7",
         "target": {
@@ -223,7 +223,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/CreateQuickAccountRequest1434be0.cpp",
-    "digest": "1c2c4137eeb6fe657b1b26236f880b461556bc3614695202a98fe80e61e19ea3",
+    "digest": "a1b17ea6998d44b0cd9ac77fbc597e5f90af12918f7fda43a22a01a148368736",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/AccountsPostRequest145a330.h",

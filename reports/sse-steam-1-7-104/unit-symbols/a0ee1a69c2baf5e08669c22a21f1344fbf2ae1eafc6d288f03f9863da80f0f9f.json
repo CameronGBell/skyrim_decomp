@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function1423a40@Service_1423a40@@QEAA?AVAsyncOperationProxy_1423a40@bnet_1423a40@@AEBUArg_1423a40@@@Z": {
+      "rva": 21117504,
+      "size": 172
+    },
+    "?MakeOp_14236a0@@YAPEAVOperation_1423a40@@PEAUService_1423a40@@AEBUArg_1423a40@@@Z": {
+      "rva": 21116576,
+      "size": null
+    },
+    "?ConditionalCallAt12eded0@@YAXPEAVOperation_1423a40@@@Z": {
+      "rva": 19848912,
+      "size": null
+    },
+    "?ReadStatic12fc5f0@@YAPEAUOnlineContext_1423a40@@XZ": {
+      "rva": 19908080,
+      "size": null
+    },
+    "??0AsyncOperationProxy_1423a40@bnet_1423a40@@QEAA@PEAVAsyncOperationBase_1423a40@1@@Z": {
+      "rva": 19846320,
+      "size": null
+    },
+    "??1?$UniquePtr_1423a40@VOperation_1423a40@@@bnet_1423a40@@QEAA@XZ": {
+      "rva": 19852112,
+      "size": null
+    },
+    "??1AsyncOperationProxy_1423a40@bnet_1423a40@@UEAA@XZ": {
+      "rva": 19406720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1423a40@Service_1423a40@@QEAA?AVAsyncOperationProxy_1423a40@bnet_1423a40@@AEBUArg_1423a40@@@Z",
+        "rva": "0x1423a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeOp_14236a0@@YAPEAVOperation_1423a40@@PEAUService_1423a40@@AEBUArg_1423a40@@@Z",
+        "rva": "0x14236a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConditionalCallAt12eded0@@YAXPEAVOperation_1423a40@@@Z",
+        "rva": "0x12eded0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadStatic12fc5f0@@YAPEAUOnlineContext_1423a40@@XZ",
+        "rva": "0x12fc5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AsyncOperationProxy_1423a40@bnet_1423a40@@QEAA@PEAVAsyncOperationBase_1423a40@1@@Z",
+        "rva": "0x12ed4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr_1423a40@VOperation_1423a40@@@bnet_1423a40@@QEAA@XZ",
+        "rva": "0x12eeb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AsyncOperationProxy_1423a40@bnet_1423a40@@UEAA@XZ",
+        "rva": "0x1281f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
