@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2074273994c6239168bb1d398492c081da68923757fc786794d436e4a3e37eb4.json",
+  "versions": [
+    {
+      "sha256": "2074273994c6239168bb1d398492c081da68923757fc786794d436e4a3e37eb4",
+      "base": null,
+      "added": [
+        "??0?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA@AEBV0@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z"
+      ]
+    }
+  ]
+}

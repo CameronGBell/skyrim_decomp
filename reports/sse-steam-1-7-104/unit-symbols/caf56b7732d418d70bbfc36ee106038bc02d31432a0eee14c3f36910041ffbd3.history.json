@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/caf56b7732d418d70bbfc36ee106038bc02d31432a0eee14c3f36910041ffbd3.json",
+  "versions": [
+    {
+      "sha256": "caf56b7732d418d70bbfc36ee106038bc02d31432a0eee14c3f36910041ffbd3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CopySecondText588950@@YAXUCapture584b00@@PEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "??1Capture584b00@@QEAA@XZ",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z"
+      ]
+    }
+  ]
+}
