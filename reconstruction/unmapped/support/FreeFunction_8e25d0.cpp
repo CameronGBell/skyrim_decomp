@@ -5,6 +5,7 @@
 // 0x8e25d0 ArrayPartitionRecursive_8e25d0
 // CI hash: 0x8e25d0 ?ArrayPartitionRecursive_8e25d0@@YAIAEAU?$Array_8e25d0@U?$SmartPtr_8e25d0@UNavmesh_8e25d0@@@@@@AEBU?$SortFunctor_8e25d0@U?$SmartPtr_8e25d0@UNavmesh_8e25d0@@@@@@II@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_8_o2.cpp:332
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411e0000_8_o2.cpp:1 resembles ArraySwap (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: ArrayPartitionRecursive_8e25d0.
 #include "FreeFunction_8e25d0.h"
 
