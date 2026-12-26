@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AdvanceAnimations@LockpickingMenu_94f380@@QEAAXXZ": {
+      "rva": 9761664,
+      "size": 413
+    },
+    "?OnAnimationFinished@LockpickingMenu_94f380@@QEAAXPEAVSequence_94f380@@@Z": {
+      "rva": 9762096,
+      "size": null
+    },
+    "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "?g_frameSeconds327560c@@3MA": {
+      "rva": 52909580,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AdvanceAnimations@LockpickingMenu_94f380@@QEAAXXZ",
+        "rva": "0x94f380",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnAnimationFinished@LockpickingMenu_94f380@@QEAAXPEAVSequence_94f380@@@Z",
+        "rva": "0x94f530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameSeconds327560c@@3MA",
+        "rva": "0x327560c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

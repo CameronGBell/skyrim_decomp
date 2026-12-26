@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7fd73edf286eed3739aa22162e1ed96eb42577df37e05579bac93137e13c3064.json",
+  "versions": [
+    {
+      "sha256": "7fd73edf286eed3739aa22162e1ed96eb42577df37e05579bac93137e13c3064",
+      "base": null,
+      "added": [
+        "?SetChildPartitionsVisible@BGSBodyPartData_38bf90@@QEAAXPEAVSceneObject_38bf90@@0I0_N@Z",
+        "?FindBone_fddac0@SceneObject_38bf90@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?g_dismemberSkinType_331d760@@3UTypeInfo_38bf90@@B",
+        "?SetSlotVisible@DismemberSkin_38bf90@@QEAAXG_N@Z"
+      ]
+    }
+  ]
+}
