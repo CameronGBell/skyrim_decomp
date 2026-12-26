@@ -8,6 +8,7 @@
 #include "GASValueD0_d0cd70.h"
 
 // Releases the reference-counted payload held by this value according to its type tag.
+// GASValueD0 is an address-suffixed stand-in for GASValue to avoid colliding with partial views in other units.
 void GASValueD0::DropRefs()
 {
     switch (m_type) {
