@@ -4,10 +4,10 @@
 // hkbContext_aef3c0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of hkbContext (gamebryo/nianimation/BSLimbIKModifierUtility_5527d0.h), whose behaviour graph lacks the flag that is set here
 // hkbCharacter_aef3c0: GUESS(low) EXE_RTTI STANDIN; partial view of hkbCharacter (unmapped/support/hkbCharacter_ad7c90.h), which lacks the behaviour graph
 // hkbBehaviorGraph_aef3c0: GUESS(low) EXE_RTTI STANDIN; partial view of hkbBehaviorGraph (bshavok/hkbBehaviorGraph.h), which does not name the flag
-// hkbNode_aef3c0: GUESS(low) EXE_RTTI STANDIN; partial view of hkbNode (bshavok/hkbNode.h), which declares no virtual function but the destructor
+// hkbNode_aef3c0: GUESS(low) EXE_RTTI STANDIN; partial view of hkbNode (bshavok/hkbNode.h), which declares only the slots 00 to 02
 // character, behaviorGraph, updateActiveNodes: CRASHLOGGER_PDB(59818@2026.10.24)
 // Activate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 04 of hkbNode there
-// ActivateNodeaef3c0, NodeRecordaef3c0, activated, unk000, unk128, unk12C, unk00, unk70, unk74, Unk_01, Unk_02, Unk_03, a_context, a_node, a_record, graph: GUESS(low)
+// ActivateNodeaef3c0, NodeRecordaef3c0, activated, unk000, unk128, unk12C, unk00, unk70, unk74, Unk_03, a_context, a_node, a_record, graph: GUESS(low)
 // hkBool: from bshavok/hkBool.h, labelled there
 // hkbNode: from bshavok/hkbNode.h, labelled there
 // std::int32_t, std::uint16_t, std::uint32_t, std::uint64_t: the standard library's own names
@@ -50,8 +50,6 @@ public:
 class hkbNode_aef3c0 : public hkbNode
 {
 public:
-    virtual void Unk_01();                                      // 01
-    virtual void Unk_02();                                      // 02
     virtual void Unk_03();                                      // 03
     virtual void Activate(const hkbContext_aef3c0& a_context);  // 04
 };
