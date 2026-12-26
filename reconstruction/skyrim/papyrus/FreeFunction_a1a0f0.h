@@ -6,11 +6,7 @@
 // papyrus, papyrus::Message, papyrus::Message::Show: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the class declares only the registered callback that no accepted unit has
 // NativeFunction4_a1a0f0, NativeFunction9_a1a0f0, NativeLatentFunction9_a1a0f0: GUESS(low) STANDIN; views of BSScript::NativeFunction4, NativeFunction9 and NativeLatentFunction9 with their constructors
 // NativeType_a2ebd0, NativeFunctionBase_a2ebd0, NativeFunction1_a2ebd0, TypeInfo_a2ebd0, VM, StaticFunctionTag, kIsStatic_a2ebd0, GetSource_a2ebd0, Find, Source, returnType, descTable, Entry, type, isLatent, context: from skyrim/papyrus/FreeFunction_a2ebd0.h, labelled there
-// IVirtualMachine, TypeInfo, kInt, kString: from bsscript/SkyrimVM_9d8e40.h and bsscript/NativeFunctionBase.h, labelled there
-// BindNativeMethod, AutoMemContext, ScriptRegistryContext: from bsscript/SkyrimVM_9d8e40.h, labelled there
-// kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-// BSTSmartPointer, ptr: from bscore/BSTSmartPointer.h, labelled there
+// IVirtualMachine, TypeInfo, kInt, kString, BindNativeMethod, AutoMemContext, ScriptRegistryContext: from bsscript/SkyrimVM_9d8e40.h and bsscript/NativeFunctionBase.h, labelled there; kNativeRegistrationContext: from unmapped/support/FreeFunction_a135b0.h, labelled there; BSFixedString, BSTSmartPointer, ptr: from bscore/BSFixedString.h and bscore/BSTSmartPointer.h, labelled there
 // RegisterMessageNatives, Functiona19ff0, Functiona1b010, Data_1845cc4, Data_199bab0, Data_199bac8, Stub, stub, Base, R, A0, A1, A2, A3, A4, A5, A6, A7, A8, a_name, a_className, a_stub, a_vm, a_stackId, a_self, a_arg0, a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7, a_arg8: GUESS(low)
 #pragma once
 
