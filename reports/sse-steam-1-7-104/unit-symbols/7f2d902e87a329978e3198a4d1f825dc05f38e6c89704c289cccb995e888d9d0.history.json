@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7f2d902e87a329978e3198a4d1f825dc05f38e6c89704c289cccb995e888d9d0.json",
+  "versions": [
+    {
+      "sha256": "7f2d902e87a329978e3198a4d1f825dc05f38e6c89704c289cccb995e888d9d0",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?fireContactPoint@hkpEntityCallbackUtil@@SAXPEAUhkpEntity@@AEBUhkpContactPointEvent@@@Z",
+        "?g_timerEnd@@3QBDB",
+        "?g_timerContactPoint@@3QBDB",
+        "?g_hkMonitorStreamTlsIndex@@3IA"
+      ]
+    }
+  ]
+}

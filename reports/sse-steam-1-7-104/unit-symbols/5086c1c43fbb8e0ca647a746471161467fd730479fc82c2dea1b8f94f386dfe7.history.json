@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5086c1c43fbb8e0ca647a746471161467fd730479fc82c2dea1b8f94f386dfe7.json",
+  "versions": [
+    {
+      "sha256": "5086c1c43fbb8e0ca647a746471161467fd730479fc82c2dea1b8f94f386dfe7",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "??0CreateQuickAccountRequest1434be0@@QEAA@V?$shared_ptr@VSession@@@std@@AEBUQuickAccountParams1434be0@@$$QEAU?$RequestCallback@UReply145a690@@@@@Z",
+        "__security_cookie",
+        "?g_path1b15f30@@3QBDB",
+        "??0AccountsPostRequest145a330@@QEAA@PEBD_N$$QEAU?$RequestCallback@UReply145a690@@@@I@Z",
+        "??_7CreateQuickAccountRequest1434be0@@6B@",
+        "?g_name1b04038@@3QBDB",
+        "?HideRequestFieldValue@WebRequestBase@@QEAAXPEBD@Z",
+        "?g_name1b04048@@3QBDB",
+        "?GetUnk1305380@Session@@QEAA_KXZ",
+        "?SetUnk13d70e0@WebRequestBase@@QEAAX_K@Z",
+        "?BeginObject@WebRequestResult@@QEAAXXZ",
+        "?Add@WebRequestResult@@QEAAXPEBD0@Z",
+        "?GetCountry@Session@@QEAAIXZ",
+        "?GetCountryName@@YAPEBDI@Z",
+        "?g_name1b08608@@3QBDB",
+        "?GetSecondLanguage1305850@Session@@QEAAIXZ",
+        "?GetLanguageName@@YAPEBDH@Z",
+        "?g_name1a398c0@@3QBDB",
+        "?g_name1b08628@@3QBDB",
+        "?Add@WebRequestResult@@QEAAXPEBD_N@Z",
+        "?g_name1b08640@@3QBDB",
+        "?BeginArray@WebRequestResult@@QEAAXPEBD@Z",
+        "?Separate@WebRequestResult@@QEAAXXZ",
+        "??0ValueText@@QEAA@I@Z",
+        "?Append@WebRequestResult@@QEAAXPEBD@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?EndArray@WebRequestResult@@QEAAXXZ",
+        "?g_name1b08658@@3QBDB",
+        "?AddName@WebRequestResult@@QEAAXPEBD@Z",
+        "??0ValueText@@QEAA@_N@Z",
+        "?EndObject@WebRequestResult@@QEAAXXZ",
+        "__security_check_cookie",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1AccountsPostRequest145a330@@UEAA@XZ",
+        "??1ValueText@@QEAA@XZ"
+      ]
+    }
+  ]
+}
