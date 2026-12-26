@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9a8e2cedc7cf75075f6a80831bb32b6d1587b685a443e9033fd973229a1a3a7.json",
+  "versions": [
+    {
+      "sha256": "c9a8e2cedc7cf75075f6a80831bb32b6d1587b685a443e9033fd973229a1a3a7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Owner_1212f50@@QEAA@I@Z",
+        "_Init_thread_epoch",
+        "??_7Owner_1212f50@@6B@",
+        "??0ArrayBase_1212f50@@QEAA@XZ",
+        "?InitLock_1212f50@@YAXPEAUSpinState_1212f50@@@Z",
+        "?$TSS0@?1??GetSingleton@DefaultPolicy_1212f50@@SAPEAU2@XZ@4HA",
+        "?s_defaultPolicy@?1??GetSingleton@DefaultPolicy_1212f50@@SAPEAU2@XZ@4U2@A",
+        "_Init_thread_header",
+        "??_7DefaultPolicy_1212f50@@6B@",
+        "??__Fs_defaultPolicy@?1??GetSingleton@DefaultPolicy_1212f50@@SAPEAU1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1Base_1212f50@@UEAA@XZ",
+        "??1?$SmallArray_1212f50@$01@@QEAA@XZ",
+        "??1?$SmallArray_1212f50@$00@@QEAA@XZ",
+        "??1?$SmallArray_1212f50@$0BG@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

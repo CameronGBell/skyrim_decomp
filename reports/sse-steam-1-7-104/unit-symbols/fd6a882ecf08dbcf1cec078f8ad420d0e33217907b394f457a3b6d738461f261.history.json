@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd6a882ecf08dbcf1cec078f8ad420d0e33217907b394f457a3b6d738461f261.json",
+  "versions": [
+    {
+      "sha256": "fd6a882ecf08dbcf1cec078f8ad420d0e33217907b394f457a3b6d738461f261",
+      "base": null,
+      "added": [
+        "?Write@?$hkCrcStreamWriter@I$0ONLIIDCA@@@UEAAHPEBXH@Z"
+      ]
+    }
+  ]
+}

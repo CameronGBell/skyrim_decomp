@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a00aeae2d337ab0e4a3712cf4ed82722a2abd590feb93c1956043b9ed973bf43.json",
+  "versions": [
+    {
+      "sha256": "a00aeae2d337ab0e4a3712cf4ed82722a2abd590feb93c1956043b9ed973bf43",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9a77c0@@YAXXZ",
+        "?g_memCtx_9a77c0_tls_0x768@@3IA",
+        "?g_targetB_9a77c0@@3PEAUTargetB_9a77c0@@EA",
+        "?g_targetA_9a77c0@@3PEAUTargetA_9a77c0@@EA",
+        "?Register@TargetA_9a77c0@@QEAAXPEAXII@Z",
+        "?Notify@Sub178@TargetB_9a77c0@@QEAAXI_N@Z",
+        "??_7DerivedObj_9a77c0@@6B@",
+        "??1Elem_9a77c0@@QEAA@XZ",
+        "??0Elem_9a77c0@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_mgr_9a77c0@@3PEAUMgr_9a77c0@@EA",
+        "?g_name_9a77c0@@3QBDB",
+        "?Dispatch@SubMgr_9a77c0@@QEAAXPEBDPEAUBaseObj_9a77c0@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1MemCtxScope_9a77c0@@QEAA@XZ",
+        "??1DerivedObj_9a77c0@@UEAA@XZ",
+        "??1BaseObj_9a77c0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

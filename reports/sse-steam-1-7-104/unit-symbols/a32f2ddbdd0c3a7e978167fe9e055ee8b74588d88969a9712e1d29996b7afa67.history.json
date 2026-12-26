@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a32f2ddbdd0c3a7e978167fe9e055ee8b74588d88969a9712e1d29996b7afa67.json",
+  "versions": [
+    {
+      "sha256": "a32f2ddbdd0c3a7e978167fe9e055ee8b74588d88969a9712e1d29996b7afa67",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ForEachPlayerEnemy@UActorHandleCollector@@@CombatManager@@QEAAXAEBUActorHandleCollector@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function818c50@CombatGroup@@QEAA_NPEAVActor@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function687400@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

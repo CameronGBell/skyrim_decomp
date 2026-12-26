@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "13098648f62a1ec05fa98a34e8f4d4d9d031df09c4517974d4d9c3550df06b8a",
+        "object_sha256": "c5b2839bf6016cd6cb2f92a1c4664d68dfd5c61be9e464e166830052c92cba6d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.cpp",
@@ -34,25 +34,27 @@
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkRefPtr.h",
+          "reconstruction/bshavok/hkbEventQueue.h",
           "reconstruction/bshavok/hkbModifier.h",
-          "reconstruction/bshavok/hkbNode.h"
+          "reconstruction/bshavok/hkbNode.h",
+          "reconstruction/bshavok/hkbSymbolIdMap.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51871423515,
+    "run_id": 51889973957,
     "rva": "0xbb1f50",
     "schema": 2,
-    "source_sha256": "61164de3d940461b9202d264cec726c40fae8fa4e4baceb60b0d26e914fde5f5",
+    "source_sha256": "a77113bf8e768ae3a43a5e548bd842aa6c79a672f7dc8c8a12f91e17b9d2ca6f",
     "status": "pass",
     "symbols": [
       "?Clone@BSRagdollContactListenerModifier@@QEBAPEAV1@XZ"
@@ -97,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2d5e9d6cec481f56f6460d4e8f2c11f4740c4b3b312877f2beee57245319fea5",
           "code_sections": 1,
-          "object_sha256": "13098648f62a1ec05fa98a34e8f4d4d9d031df09c4517974d4d9c3550df06b8a"
+          "object_sha256": "c5b2839bf6016cd6cb2f92a1c4664d68dfd5c61be9e464e166830052c92cba6d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.cpp",
-          "source_revision": "61164de3d940461b9202d264cec726c40fae8fa4e4baceb60b0d26e914fde5f5"
+          "source_revision": "a77113bf8e768ae3a43a5e548bd842aa6c79a672f7dc8c8a12f91e17b9d2ca6f"
         },
         "symbol_map_sha256": "c730a8a3718d25619fb2f197eb0d6c8fe0e3e3b1f8b6c0a29e937de4545da5f6",
         "target": {
@@ -180,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.cpp",
-    "digest": "61164de3d940461b9202d264cec726c40fae8fa4e4baceb60b0d26e914fde5f5",
+    "digest": "a77113bf8e768ae3a43a5e548bd842aa6c79a672f7dc8c8a12f91e17b9d2ca6f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSRagdollContactListenerModifier_bb1f50.cpp",
@@ -188,8 +190,10 @@
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkRefPtr.h",
+      "reconstruction/bshavok/hkbEventQueue.h",
       "reconstruction/bshavok/hkbModifier.h",
-      "reconstruction/bshavok/hkbNode.h"
+      "reconstruction/bshavok/hkbNode.h",
+      "reconstruction/bshavok/hkbSymbolIdMap.h"
     ]
   },
   "submitter": "staff-member",

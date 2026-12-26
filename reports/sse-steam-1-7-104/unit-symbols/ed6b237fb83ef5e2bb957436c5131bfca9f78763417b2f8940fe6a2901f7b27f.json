@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function672710@Actor_672710@@QEBA_NXZ": {
+      "rva": 6760208,
+      "size": 19
+    },
+    "?Function701de0@@YA_NPEAVActorProcess@@@Z": {
+      "rva": 7347680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function672710@Actor_672710@@QEBA_NXZ",
+        "rva": "0x672710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function701de0@@YA_NPEAVActorProcess@@@Z",
+        "rva": "0x701de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

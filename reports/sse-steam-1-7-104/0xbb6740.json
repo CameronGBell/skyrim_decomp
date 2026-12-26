@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,33 +26,37 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3220a225b9b201d715a8b7fadd95144e85a11d78b14a8c6c408cd16b9c5ee73f",
+        "object_sha256": "682677271923d42957f1f34be5c2aafff24517e2c129fa9229f932d97d349471",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/BSDirectAtModifier_bb6740.cpp",
           "reconstruction/bshavok/BSDirectAtModifier_bb6740.h",
           "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkBool.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkRefPtr.h",
           "reconstruction/bshavok/hkVector4.h",
+          "reconstruction/bshavok/hkbEventQueue.h",
           "reconstruction/bshavok/hkbModifier.h",
-          "reconstruction/bshavok/hkbNode.h"
+          "reconstruction/bshavok/hkbNode.h",
+          "reconstruction/bshavok/hkbSymbolIdMap.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +69,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51871423515,
+    "run_id": 51889973957,
     "rva": "0xbb6740",
     "schema": 2,
-    "source_sha256": "75fb507400a28156653d0d2dcdabaf28439fbf456480950ee23b51aeaeeecb5f",
+    "source_sha256": "99273c02118e555873bfc94f5ad8bbbcaa8ffad7ffab2efef9f8976797c5b000",
     "status": "pass",
     "symbols": [
       "?Clone@BSDirectAtModifier@@QEBAPEAV1@XZ"
@@ -97,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "71a3311d8af5882b342da4c3527a92ce5fdec4e4258355ca1606fbfaf7948fe7",
           "code_sections": 1,
-          "object_sha256": "3220a225b9b201d715a8b7fadd95144e85a11d78b14a8c6c408cd16b9c5ee73f"
+          "object_sha256": "682677271923d42957f1f34be5c2aafff24517e2c129fa9229f932d97d349471"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/BSDirectAtModifier_bb6740.cpp",
-          "source_revision": "75fb507400a28156653d0d2dcdabaf28439fbf456480950ee23b51aeaeeecb5f"
+          "source_revision": "99273c02118e555873bfc94f5ad8bbbcaa8ffad7ffab2efef9f8976797c5b000"
         },
         "symbol_map_sha256": "e1e7fb3235159cf3b497ab0477bd1601b361694069bd3ddf9bbbc434e0a2b14e",
         "target": {
@@ -180,16 +184,20 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/BSDirectAtModifier_bb6740.cpp",
-    "digest": "75fb507400a28156653d0d2dcdabaf28439fbf456480950ee23b51aeaeeecb5f",
+    "digest": "99273c02118e555873bfc94f5ad8bbbcaa8ffad7ffab2efef9f8976797c5b000",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/BSDirectAtModifier_bb6740.cpp",
       "reconstruction/bshavok/BSDirectAtModifier_bb6740.h",
       "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkBool.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkRefPtr.h",
       "reconstruction/bshavok/hkVector4.h",
+      "reconstruction/bshavok/hkbEventQueue.h",
       "reconstruction/bshavok/hkbModifier.h",
-      "reconstruction/bshavok/hkbNode.h"
+      "reconstruction/bshavok/hkbNode.h",
+      "reconstruction/bshavok/hkbSymbolIdMap.h"
     ]
   },
   "submitter": "staff-member",

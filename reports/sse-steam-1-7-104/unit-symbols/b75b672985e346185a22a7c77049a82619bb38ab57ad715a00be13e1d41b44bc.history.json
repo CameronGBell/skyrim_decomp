@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b75b672985e346185a22a7c77049a82619bb38ab57ad715a00be13e1d41b44bc.json",
+  "versions": [
+    {
+      "sha256": "b75b672985e346185a22a7c77049a82619bb38ab57ad715a00be13e1d41b44bc",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_sig_cmp@@YAHPEAE_K1@Z",
+        "__security_cookie",
+        "memcmp",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7b6ca37b35b0e7fd3e8ce791425e59795a3e796bac4c38f8fb0d6e5259e4a9d.json",
+  "versions": [
+    {
+      "sha256": "c7b6ca37b35b0e7fd3e8ce791425e59795a3e796bac4c38f8fb0d6e5259e4a9d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5957b0@@YAXPEAXUParam_5957b0@@@Z",
+        "?g_mgrA_5957b0@@3PEAUMgrA_5957b0@@EA",
+        "?GetName@MgrA_5957b0@@QEAA_NPEAUFixedString_5957b0@@@Z",
+        "?g_mgrB_5957b0@@3PEAUMgrB_5957b0@@EA",
+        "?Dispatch@MgrB_5957b0@@QEAAXIPEBDI@Z",
+        "??0ArrayAlloc_5957b0@@QEAA@XZ",
+        "??0ArrayBase_5957b0@@QEAA@XZ",
+        "?Query_5957b0@@YAXIPEAUElemArray_5957b0@@I_N@Z",
+        "?Deallocate@ArrayAlloc_5957b0@@QEAAXXZ",
+        "??1ArrayBase_5957b0@@QEAA@XZ",
+        "??1ArrayAlloc_5957b0@@QEAA@XZ",
+        "??1FixedString_5957b0@@QEAA@XZ",
+        "??1Payload_5957b0@@QEAA@XZ",
+        "??1Param_5957b0@@QEAA@XZ",
+        "??1ElemArray_5957b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

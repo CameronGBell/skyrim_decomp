@@ -186,6 +186,13 @@ Its recipes are `msvc-19.00.23506-o2-gs*` and, compiled as C, `-o2-gs-c*`. Nothi
 below are the same with `vs2015u1` in place of `havok` and Update 1's own image, packages and pin file. The PR check
 and the CI confirm workflow install it when a unit's recipe names it.
 
+x64 Visual Studio 2005 (`cl` 14.00.50727.762) is admitted for the functions of the XAPOBase range 0x1000 to 0x7870,
+and for no other (`docs/authorizations.md`; that the range was built with VS 2005 is an inference). Its recipes are
+`msvc-14.00.50727-o1-gs*`, which optimize for size (`/O1`). Use `vs2005` in place of `havok` below, with
+`--accept-vs2005-license`: the licence is `License/License.htm` of Microsoft's Windows SDK Update for Windows Vista
+image, which `setup` names. It reads about 11 MB of that image and needs `cabextract` on macOS/Linux. This compiler is
+C++03: no `<cstdint>`, `nullptr`, `override`, `static_assert` or `enum class`.
+
 1. Install the compiler once: `./sr --json --yes setup --toolchain havok --accept-vs2015-license`. A person must
    read and accept Microsoft's [Visual Studio Community 2015 licence terms](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/)
    first; never pass the flag for them. It reads only the compiler packages (about 16 MB) from Microsoft's own
@@ -212,7 +219,8 @@ Ask when the helper reports these decisions; account, fork and sign-in steps als
 1. The path to their `SkyrimSE.exe`, if `setup` cannot find it (exit 5).
 2. Microsoft's licence for the Visual Studio 2017 Build Tools (exit 7, `licence` field). Show
    the link; pass `--accept-microsoft-license` only after they accept. Never accept it yourself. The two
-   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`), asked the same way.
+   VS 2015 compilers have their own licence (Visual Studio Community 2015, `--accept-vs2015-license`) and VS 2005 the
+   Windows SDK's (`--accept-vs2005-license`), asked the same way.
 3. System prompts such as Rosetta 2, a `sudo` password or winget source terms. Package installs
    themselves need no decision: pass `--yes`.
 

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1add08303060347c59fc2afab50afe7823e2bd37a134d3651829ec247526007.json",
+  "versions": [
+    {
+      "sha256": "c1add08303060347c59fc2afab50afe7823e2bd37a134d3651829ec247526007",
+      "base": null,
+      "added": [
+        "?Function1446cc0@@YAXPEAUHolder_1446cc0@@PEAUEntry_1446cc0@@@Z",
+        "?Lock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z",
+        "??$_Emplace_reallocate@UEntry_1446cc0@@@?$vector@UEntry_1446cc0@@V?$HookedVectorAllocator@UEntry_1446cc0@@@@@std@@QEAAPEAUEntry_1446cc0@@QEAU2@$$QEAU2@@Z",
+        "?Unlock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z"
+      ]
+    }
+  ]
+}

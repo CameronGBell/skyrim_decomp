@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2aa77ea36fe14464bcbb4c71997e22423b86d114c917189d30cb944ac00242cd.json",
+  "versions": [
+    {
+      "sha256": "2aa77ea36fe14464bcbb4c71997e22423b86d114c917189d30cb944ac00242cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetLocation4485f0@BGSAIWorldLocationRefRadius@@QEBA_NAEAUWorldPlace@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetPlace2f0b70@TESObjectREFR@@QEBA?AUWorldPlace@@XZ",
+        "?g_noPoint20ced88@@3UNiPoint3@@B",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

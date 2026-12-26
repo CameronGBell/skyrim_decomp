@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0TempEffect_4b06a0@@QEAA@XZ": {
+      "rva": 4916896,
+      "size": 596
+    },
+    "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z": {
+      "rva": 4888672,
+      "size": null
+    },
+    "??_7TempEffect_4b06a0@@6B@": {
+      "rva": 26049008,
+      "size": null
+    },
+    "?g_zeroPoint_331c458@@3UPoint3_4b06a0@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?g_point_20ced48@@3UPoint3_4b06a0@@B": {
+      "rva": 34401608,
+      "size": null
+    },
+    "??0Objectef7430@@QEAA@XZ": {
+      "rva": 15692848,
+      "size": null
+    },
+    "??0BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?g_identityMatrix_20ced98@@3UMatrix3_4b06a0@@B": {
+      "rva": 34401688,
+      "size": null
+    },
+    "?g_color_331d6f0@@3UColor_4b06a0@@B": {
+      "rva": 53597936,
+      "size": null
+    },
+    "??1BSTempEffect@@UEAA@XZ": {
+      "rva": 4888800,
+      "size": null
+    },
+    "??1?$RefPointer_4b06a0@VRefCounted_4b06a0@@@@QEAA@XZ": {
+      "rva": 1384496,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TempEffect_4b06a0@@QEAA@XZ",
+        "rva": "0x4b06a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTempEffect@@QEAA@PEAVTESObjectCELL@@M@Z",
+        "rva": "0x4a9860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TempEffect_4b06a0@@6B@",
+        "rva": "0x18d79f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint_331c458@@3UPoint3_4b06a0@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_point_20ced48@@3UPoint3_4b06a0@@B",
+        "rva": "0x20ced48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Objectef7430@@QEAA@XZ",
+        "rva": "0xef7430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityMatrix_20ced98@@3UMatrix3_4b06a0@@B",
+        "rva": "0x20ced98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_color_331d6f0@@3UColor_4b06a0@@B",
+        "rva": "0x331d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTempEffect@@UEAA@XZ",
+        "rva": "0x4a98e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$RefPointer_4b06a0@VRefCounted_4b06a0@@@@QEAA@XZ",
+        "rva": "0x152030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

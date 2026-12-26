@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77d1fa1ac7d5a1d2bdbc8e13ee67f488ae73a845f7c61dd3a02b3197e718ba3a.json",
+  "versions": [
+    {
+      "sha256": "77d1fa1ac7d5a1d2bdbc8e13ee67f488ae73a845f7c61dd3a02b3197e718ba3a",
+      "base": null,
+      "added": [
+        "?Process3D@MissileProjectile@@UEAAXXZ",
+        "?NiRTTI_NiNode@@3VNiRTTI@@B",
+        "?Function7ffa80@Projectile@@QEAAXAEBUNiPoint3@@@Z",
+        "?sub_140752ED0@Projectile@@QEAAX_N00@Z"
+      ]
+    }
+  ]
+}

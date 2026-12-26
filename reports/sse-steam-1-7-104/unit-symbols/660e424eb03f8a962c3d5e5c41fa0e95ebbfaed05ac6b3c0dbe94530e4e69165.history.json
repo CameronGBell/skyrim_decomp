@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/660e424eb03f8a962c3d5e5c41fa0e95ebbfaed05ac6b3c0dbe94530e4e69165.json",
+  "versions": [
+    {
+      "sha256": "660e424eb03f8a962c3d5e5c41fa0e95ebbfaed05ac6b3c0dbe94530e4e69165",
+      "base": null,
+      "added": [
+        "local-fpzefiz4-bo62gtcg-s2zhkzha-yjydgzx6-el5obmbm-v7fhto7k-5ccq",
+        "?hkxVertexFloatDataChannelVertexFloatDimensionsEnum@@3PEBUhkClassEnum@@EB",
+        "?hkxVertexFloatDataChannelMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9bb044dde8deb3346e0e6ea5cbe669d23405403764d97cb0882e24ff003551b.json",
+  "versions": [
+    {
+      "sha256": "e9bb044dde8deb3346e0e6ea5cbe669d23405403764d97cb0882e24ff003551b",
+      "base": null,
+      "added": [
+        "?Function423010@BSFaceGenAnimationData@@QEAA_NM@Z",
+        "?Function4230e0@BSFaceGenAnimationData@@QEAA_NM@Z",
+        "?Function243790@LipSynchAnim@@QEAA_NMPEAM@Z",
+        "?SetTimer@BSFaceGenKeyframe@@QEAA_NM@Z",
+        "?Function243af0@LipSynchAnim@@QEAA_NMPEAM@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?copy@hkxVertexBuffer_ca3b70@@QEAAXAEBV1@_N@Z": {
+      "rva": 13253488,
+      "size": 291
+    },
+    "?AreSameElementsca3710@@YA_NAEBU?$hkArray@UVertexElementca3710@@@@0@Z": {
+      "rva": 13252368,
+      "size": null
+    },
+    "?setNumVertices@hkxVertexBuffer_ca3b70@@QEAAXHAEBU?$hkArray@UVertexElementca3710@@@@@Z": {
+      "rva": 13252528,
+      "size": null
+    },
+    "?Functionaa5f70@Owneraa5f70@@SAXPEAXPEBXI@Z": {
+      "rva": 11165552,
+      "size": null
+    },
+    "?copyVertex@hkxVertexBuffer_ca3b70@@QEAAXAEBV1@HH@Z": {
+      "rva": 13253792,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?copy@hkxVertexBuffer_ca3b70@@QEAAXAEBV1@_N@Z",
+        "rva": "0xca3b70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AreSameElementsca3710@@YA_NAEBU?$hkArray@UVertexElementca3710@@@@0@Z",
+        "rva": "0xca3710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?setNumVertices@hkxVertexBuffer_ca3b70@@QEAAXHAEBU?$hkArray@UVertexElementca3710@@@@@Z",
+        "rva": "0xca37b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa5f70@Owneraa5f70@@SAXPEAXPEBXI@Z",
+        "rva": "0xaa5f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?copyVertex@hkxVertexBuffer_ca3b70@@QEAAXAEBV1@HH@Z",
+        "rva": "0xca3ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

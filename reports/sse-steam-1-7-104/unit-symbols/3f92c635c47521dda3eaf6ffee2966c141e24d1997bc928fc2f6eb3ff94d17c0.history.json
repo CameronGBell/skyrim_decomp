@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f92c635c47521dda3eaf6ffee2966c141e24d1997bc928fc2f6eb3ff94d17c0.json",
+  "versions": [
+    {
+      "sha256": "3f92c635c47521dda3eaf6ffee2966c141e24d1997bc928fc2f6eb3ff94d17c0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@NavMeshObstacleManager@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_obstacleLock31ecc80@@3VBSReadWriteLock@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?g_frameTime3275608@@3MA",
+        "?QInstance@BSPathManager@@SAPEAV1@XZ",
+        "?QPaused@BSPathManager@@QEAA_NXZ",
+        "?Function4d4510@NavMeshObstacleManager@@QEAAIXZ",
+        "?Function4d3f50@NavMeshObstacleManager@@QEAAIXZ",
+        "?Function4cbce0@NavMeshObstacleManager@@QEAAXXZ",
+        "?Function4cd090@NavMeshObstacleManager@@QEAAXXZ",
+        "?Function4cbc60@NavMeshObstacleManager@@QEAAXXZ",
+        "?ReleaseQueues@NavMeshObstacleManager@@QEAA_NXZ",
+        "?QueueTasks@NavMeshObstacleManager@@QEAAXXZ",
+        "?Resume@BSPathManager@@QEAAXXZ",
+        "?ProcessRemovedReferences@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessNewReferences@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessOpenDoors@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessClosedDoors@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessRemovedDoors@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessAllObstacles@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessDeactivatedObstacles@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessActivatedObstacles@NavMeshObstacleManager@@QEAAXXZ",
+        "?ProcessMovingReferences@NavMeshObstacleManager@@QEAAXXZ",
+        "?RequestPause@BSPathManager@@QEAAXXZ",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

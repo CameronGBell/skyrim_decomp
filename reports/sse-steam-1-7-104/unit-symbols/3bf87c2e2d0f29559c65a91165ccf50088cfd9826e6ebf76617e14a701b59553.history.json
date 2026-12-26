@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3bf87c2e2d0f29559c65a91165ccf50088cfd9826e6ebf76617e14a701b59553.json",
+  "versions": [
+    {
+      "sha256": "3bf87c2e2d0f29559c65a91165ccf50088cfd9826e6ebf76617e14a701b59553",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Slot03@Obj_1484220@@UEAAXXZ",
+        "?Slot03@Base_1484220@@UEAAXXZ",
+        "?EnqueueCallback_1484220@@YAXPEAUQueue_1484220@@$$QEAU?$UniquePtr_1484220@VBaseCallback_1484220@@@@@Z",
+        "??1?$UniquePtr_1484220@VBaseCallback_1484220@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

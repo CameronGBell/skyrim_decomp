@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ec913dc09f0af2bc55f1e76add53f89d3c705a56a334a1799aecd990f5d3c8b.json",
+  "versions": [
+    {
+      "sha256": "6ec913dc09f0af2bc55f1e76add53f89d3c705a56a334a1799aecd990f5d3c8b",
+      "base": null,
+      "added": [
+        "?inflateCopy@@YAHPEAUz_stream@@0@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

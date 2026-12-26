@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b8c56a2dae0f2060e6b6adf1cc0a4f959dba7e06b04fabd3ac69f3dbb3b7499.json",
+  "versions": [
+    {
+      "sha256": "2b8c56a2dae0f2060e6b6adf1cc0a4f959dba7e06b04fabd3ac69f3dbb3b7499",
+      "base": null,
+      "added": [
+        "__real@34000000",
+        "?Functionc24340@@YAXAEBUhkVector4@@IAEAPEAURecordc24340@@@Z"
+      ]
+    }
+  ]
+}

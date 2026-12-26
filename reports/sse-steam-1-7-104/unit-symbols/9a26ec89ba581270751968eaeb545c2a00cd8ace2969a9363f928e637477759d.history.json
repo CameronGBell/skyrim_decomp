@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a26ec89ba581270751968eaeb545c2a00cd8ace2969a9363f928e637477759d.json",
+  "versions": [
+    {
+      "sha256": "9a26ec89ba581270751968eaeb545c2a00cd8ace2969a9363f928e637477759d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function96b7d0@RaceSexMenu@@QEAAXXZ",
+        "??_7?$FxResponseArgs@$0A@@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_string1976e88@@3QBDB",
+        "?Invoke2@FxDelegate@@SAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "?g_cameraPlace3258540@@3UCameraPlace@@A",
+        "?g_cameraMove20bb890@@3VCameraMove@@A",
+        "?Function9737c0@CameraMove@@QEBAXAEAUCameraPlace@@@Z",
+        "?g_cameraPlace3258560@@3UCameraPlace@@A",
+        "??GNiQuaternion@@QEBA?AU0@XZ",
+        "?g_cameraTurn3258478@@3UCameraTurn@@A",
+        "?g_cameraMoveTime20bb828@@3V?$SettingT@VINISettingCollection@@@@A",
+        "?Function96ada0@@YAXXZ",
+        "?g_global219e5e0@@3PEAUGlobal219e5e0@@EA",
+        "?Function4327b0@Global219e5e0@@QEAAXXZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$FxResponseArgs@$0A@@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

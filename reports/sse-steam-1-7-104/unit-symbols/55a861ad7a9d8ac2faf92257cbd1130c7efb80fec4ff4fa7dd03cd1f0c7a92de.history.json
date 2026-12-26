@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55a861ad7a9d8ac2faf92257cbd1130c7efb80fec4ff4fa7dd03cd1f0c7a92de.json",
+  "versions": [
+    {
+      "sha256": "55a861ad7a9d8ac2faf92257cbd1130c7efb80fec4ff4fa7dd03cd1f0c7a92de",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8d9000@CombatPath@@QEAAXXZ",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?QMovementControllerNPC@Actor@@QEBAAEBV?$BSTSmartPointer@VMovementControllerNPC@@@@XZ",
+        "?g_combatPathManager3254a80@@3PEAVCombatPathManager@@EA",
+        "?GetPath@CombatPathManager@@QEAA_NPEBVCombatPath@@AEAV?$BSTSmartPointer@VBSPathingRequest@@@@AEAV?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "?g_movementInterfaceKey3350980@@3UMovementInterfaceKey@@B",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingSolution@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

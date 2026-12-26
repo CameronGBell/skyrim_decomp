@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5df79420877e205a89119f7cef8e5e36e2443fa64f0d1799181dfbbeb27ec676.json",
+  "versions": [
+    {
+      "sha256": "5df79420877e205a89119f7cef8e5e36e2443fa64f0d1799181dfbbeb27ec676",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3b000000",
+        "?CanCrossEdge@BSNavmeshSearchHideFilter@@UEAA_NAEBUNavmeshSearchTraversalData@@AEAM@Z",
+        "?CanCrossEdge@BSNavmeshSearchFilters@@UEAA_NAEBUNavmeshSearchTraversalData@@AEAM@Z"
+      ]
+    }
+  ]
+}

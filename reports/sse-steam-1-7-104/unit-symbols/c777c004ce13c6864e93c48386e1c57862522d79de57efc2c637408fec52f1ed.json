@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function140bb60@@YAPEAUScopeTimer140bb60@@PEAU1@PEAUTransferTimes140bb60@@I@Z": {
+      "rva": 21019488,
+      "size": 259
+    },
+    "_Query_perf_frequency": {
+      "rva": 22703850,
+      "size": null
+    },
+    "_Query_perf_counter": {
+      "rva": 22703844,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function140bb60@@YAPEAUScopeTimer140bb60@@PEAU1@PEAUTransferTimes140bb60@@I@Z",
+        "rva": "0x140bb60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_frequency",
+        "rva": "0x15a6eea",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_counter",
+        "rva": "0x15a6ee4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

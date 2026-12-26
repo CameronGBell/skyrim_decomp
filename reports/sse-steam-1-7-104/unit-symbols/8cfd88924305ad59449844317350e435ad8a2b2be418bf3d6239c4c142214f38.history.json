@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cfd88924305ad59449844317350e435ad8a2b2be418bf3d6239c4c142214f38.json",
+  "versions": [
+    {
+      "sha256": "8cfd88924305ad59449844317350e435ad8a2b2be418bf3d6239c4c142214f38",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?compress_block@@YAXPEAUinternal_state@@PEAUct_data_s@@1@Z",
+        "?_length_code@@3QBEB",
+        "?extra_lbits@@3QBHB",
+        "?base_length@@3QBHB",
+        "?_dist_code@@3QBEB",
+        "?extra_dbits@@3QBHB",
+        "?base_dist@@3QBHB"
+      ]
+    }
+  ]
+}

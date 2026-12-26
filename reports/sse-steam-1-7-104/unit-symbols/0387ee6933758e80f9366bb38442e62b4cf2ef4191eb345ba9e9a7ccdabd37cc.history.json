@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0387ee6933758e80f9366bb38442e62b4cf2ef4191eb345ba9e9a7ccdabd37cc.json",
+  "versions": [
+    {
+      "sha256": "0387ee6933758e80f9366bb38442e62b4cf2ef4191eb345ba9e9a7ccdabd37cc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function852730@@YA_NPEAVOwner_852730@@PEBXPEAVSubject_852730@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_852730@@@@SA_NAEBV?$BSPointerHandle@VActor_852730@@@@AEAV?$NiPointer@VActor_852730@@@@@Z",
+        "?CheckEntry_852730@@YA_NPEAVOwner_852730@@PEBXPEAVActor_852730@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor_852730@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor_852730@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/372d9813cc43e8c422daefc561d042538fca8cfc325bf9fa200b0277ef7b0819.json",
+  "versions": [
+    {
+      "sha256": "372d9813cc43e8c422daefc561d042538fca8cfc325bf9fa200b0277ef7b0819",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveReferenceMuzzleFlash@ProcessLists@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?RemoveAll@?$BSSimpleList@PEAVMuzzleFlash@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1MuzzleFlash@@QEAA@XZ"
+      ]
+    }
+  ]
+}

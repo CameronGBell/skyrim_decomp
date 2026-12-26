@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a8e623a1a507f9e2dc09c1465827f8875986231a0eb8eb3a382d5e0885cff80.json",
+  "versions": [
+    {
+      "sha256": "5a8e623a1a507f9e2dc09c1465827f8875986231a0eb8eb3a382d5e0885cff80",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@PEAVTESObjectREFR@@MI@Z",
+        "??0CombatPathDestinationRef@@QEAA@PEAVTESObjectREFR@@M@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPath@@QEAA@PEAVActor@@@Z",
+        "??0CombatPathRequestFlight@@QEAA@XZ",
+        "??_7?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@6B@",
+        "??_7?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@6B@",
+        "?Function8da190@CombatPath@@QEAAXXZ",
+        "?Function8d95e0@CombatPath@@QEAAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1CombatPath@@UEAA@XZ"
+      ]
+    }
+  ]
+}

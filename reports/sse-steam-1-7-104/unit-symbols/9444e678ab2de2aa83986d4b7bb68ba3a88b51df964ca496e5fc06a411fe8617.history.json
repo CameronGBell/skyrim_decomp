@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9444e678ab2de2aa83986d4b7bb68ba3a88b51df964ca496e5fc06a411fe8617.json",
+  "versions": [
+    {
+      "sha256": "9444e678ab2de2aa83986d4b7bb68ba3a88b51df964ca496e5fc06a411fe8617",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6a4840@Actor@@QEAAXXZ",
+        "?GetActorMover@Actor@@QEAAPEAVActorMover@@XZ",
+        "?Function792040@ActorMover@@QEAAXAEAV?$BSTSmartPointer@VPathingRequest@@@@@Z",
+        "?PathingRequestFlyActionType_4f5b00@@YAIXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "??0ActionInput@@QEAA@W4ACTIONPRIORITY@0@PEAVTESObjectREFR@@PEAVBGSAction@@1@Z",
+        "??0ActionOutput@@QEAA@XZ",
+        "??_7TESActionData@@6B@",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?g_3230a38@@3PEAVActorMediator@@EA",
+        "?DoAction@ActorMediator@@QEAA_NAEAVBGSActionData@@@Z",
+        "??_7BGSActionData@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ActionInput@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VPathingRequest@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1TESActionData@@UEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9592863498dde216e6e6f1df58e835edeaea513082011964ba968311f65e50ec.json",
+  "versions": [
+    {
+      "sha256": "9592863498dde216e6e6f1df58e835edeaea513082011964ba968311f65e50ec",
+      "base": null,
+      "added": [
+        "?Unk_2A@BSMultiBoundOBB@@UEAA_NAEBUBSMultiBoundPlanes@@@Z",
+        "?Unk_2A@BSMultiBoundAABB@@UEAA_NAEBUBSMultiBoundPlanes@@@Z",
+        "?Functionfcf840@BSMultiBoundOBB@@QEBAXPEAVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

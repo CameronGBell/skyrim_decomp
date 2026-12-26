@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62e0860b6dc71a0556b10aee78bced56ed4e4ab01473abb4846b5edd123ede8b.json",
+  "versions": [
+    {
+      "sha256": "62e0860b6dc71a0556b10aee78bced56ed4e4ab01473abb4846b5edd123ede8b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateDeferredHideDismemberedLimbs@ActorProcess@@QEAAXPEAVActor@@M@Z",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?g_hideLimbDelayKillCam20a6c90@@3VSetting@@A",
+        "?g_hideLimbDelay20a6c78@@3VSetting@@A",
+        "?Function697450@Actor@@QEAAXPEAVNiNode@@_N@Z",
+        "?HideDismemberedLimb@Actor@@QEAAXIPEAVNiNode@@0_N@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

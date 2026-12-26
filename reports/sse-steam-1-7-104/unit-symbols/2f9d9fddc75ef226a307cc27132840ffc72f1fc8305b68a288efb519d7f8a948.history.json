@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f9d9fddc75ef226a307cc27132840ffc72f1fc8305b68a288efb519d7f8a948.json",
+  "versions": [
+    {
+      "sha256": "2f9d9fddc75ef226a307cc27132840ffc72f1fc8305b68a288efb519d7f8a948",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3e19999a",
+        "__real@3e6147ae",
+        "__real@3c75c290",
+        "?SetFocus@UI_listEntry@@UEAAX_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4bf7c5ffa2e540d2dd80940c3d006e8c5f128e0f0d199d850cad88b6e6c85f85.json",
+  "versions": [
+    {
+      "sha256": "4bf7c5ffa2e540d2dd80940c3d006e8c5f128e0f0d199d850cad88b6e6c85f85",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?stbi__parse_huffman_block@StbImageC@@YAHPEAUstbi__zbuf@@@Z",
+        "?DecodeSlow@Owner57b270@@QEAAHAEBUCodeTable57b270@@@Z",
+        "?stbi__zexpand@StbImageC@@YAHPEAUstbi__zbuf@@PEADH@Z",
+        "?stbi__zlength_extra@StbImageC@@3QBHB",
+        "?stbi__zlength_base@StbImageC@@3QBHB",
+        "?stbi__zdist_extra@StbImageC@@3QBHB",
+        "?stbi__zdist_base@StbImageC@@3QBHB",
+        "?stbi__text_bad_dist@StbImageC@@3QBDB",
+        "?stbi__g_failure_reason@StbImageC@@3PEBDEB",
+        "?stbi__text_bad_huffman_code@StbImageC@@3QBDB"
+      ]
+    }
+  ]
+}

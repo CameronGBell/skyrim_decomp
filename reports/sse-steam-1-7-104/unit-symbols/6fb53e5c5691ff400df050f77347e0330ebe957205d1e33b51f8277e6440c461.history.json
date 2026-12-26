@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6fb53e5c5691ff400df050f77347e0330ebe957205d1e33b51f8277e6440c461.json",
+  "versions": [
+    {
+      "sha256": "6fb53e5c5691ff400df050f77347e0330ebe957205d1e33b51f8277e6440c461",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?PlayIdle@MovementControllerNPC_795c60@@UEAAXAEBUIdleName_795c60@@AEBUIdleData_795c60@@AEBUIdleTarget_795c60@@@Z",
+        "?StopIdle@MovementControllerNPC_795c60@@UEAAXXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0PlayIdleMessage_795c60@@QEAA@AEBUIdleName_795c60@@AEBUIdleData_795c60@@AEBUIdleTarget_795c60@@@Z",
+        "?Function798c30@MovementControllerNPC_795c60@@QEAAXXZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Helper_6bd610@@YAXPEAV?$BSTArray@PEAXVBSTArrayHeapAllocator@@@@_N@Z",
+        "?QClassType_121a9c0@PlayIdleMessage_795c60@@SAIXZ",
+        "?Helper_799de0@@YAXPEAV?$BSTArray@PEAVMovementMessage_795c60@@VBSTArrayHeapAllocator@@@@IPEAV?$BSTArray@UQueuedMessage_795c60@@VBSTArrayHeapAllocator@@@@@Z",
+        "?g_animationFiles_31e0b30@@3PEAVAnimationFiles_795c60@@EA",
+        "?Functionbe7920@AnimationFiles_795c60@@QEAAXPEAX@Z",
+        "?g_unk_3350a38@@3UMovementTypeKey_795c60@@B"
+      ]
+    }
+  ]
+}

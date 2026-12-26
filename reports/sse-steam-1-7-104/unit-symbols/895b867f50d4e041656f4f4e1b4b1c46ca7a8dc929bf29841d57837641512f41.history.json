@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/895b867f50d4e041656f4f4e1b4b1c46ca7a8dc929bf29841d57837641512f41.json",
+  "versions": [
+    {
+      "sha256": "895b867f50d4e041656f4f4e1b4b1c46ca7a8dc929bf29841d57837641512f41",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveWornItem@Actor@@QEAA_NPEAVTESBoundObject@@HPEAVExtraDataList@@_N@Z",
+        "?GetEnchantment@TESForm@@QEAAPEAVEnchantmentItem@@PEAVExtraDataList@@@Z",
+        "?Function150df0@EnchantmentItem@@QEAAX_N@Z",
+        "?GetInventoryChanges@ExtraDataList@@QEBAPEAVInventoryChanges@@XZ",
+        "?GetUniqueIDs@ExtraDataList@@QEAAXPEAGPEAI@Z",
+        "?GetReferenceHandle@ExtraDataList@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?Function6c2af0@ScriptEventSourceHolder@@QEAAXPEBV?$NiPointer@VTESObjectREFR@@@@IGI_N@Z",
+        "?Function232330@InventoryChanges@@QEAA_NPEA_NPEAVTESBoundObject@@HPEAVActor@@PEAVExtraDataList@@_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4385b865502f3d42c9f933f185fbaeca2384fc0a0e7c7508a1ce42cef12436d3.json",
+  "versions": [
+    {
+      "sha256": "4385b865502f3d42c9f933f185fbaeca2384fc0a0e7c7508a1ce42cef12436d3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5956a0@@YAXPEAXUArg_5956a0@@@Z",
+        "?g_lookupManager_5956a0@@3PEAULookupManager_5956a0@@EA",
+        "?Lookup@LookupManager_5956a0@@QEAA_NPEAUFixedString_5956a0@@@Z",
+        "?g_dispatchManager_5956a0@@3PEAUDispatchManager_5956a0@@EA",
+        "?Dispatch@DispatchManager_5956a0@@QEAAXIPEBDI@Z",
+        "??0HeapStorage_5956a0@@QEAA@XZ",
+        "??0ArrayBase_5956a0@@QEAA@XZ",
+        "?CollectItems_5956a0@@YAXIPEAUItemArray_5956a0@@II@Z",
+        "?Deallocate@HeapStorage_5956a0@@QEAAXXZ",
+        "??1ArrayBase_5956a0@@QEAA@XZ",
+        "??1HeapStorage_5956a0@@QEAA@XZ",
+        "??1FixedString_5956a0@@QEAA@XZ",
+        "??1OwnedBuffer_5956a0@@QEAA@XZ",
+        "??1Arg_5956a0@@QEAA@XZ",
+        "??1ItemArray_5956a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

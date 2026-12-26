@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b231f50cccb31227f5d8b38b6509383ebe022411799cffabfb8265b58178d56.json",
+  "versions": [
+    {
+      "sha256": "6b231f50cccb31227f5d8b38b6509383ebe022411799cffabfb8265b58178d56",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1254950@ContentPlatform1254950@@QEAA?AW4BNetResult@BSPlatform@@VKey1257860@@AEAUTarget125a980@@@Z",
+        "?Function1254b80@ContentPlatform1254950@@QEAA?AW4BNetResult@BSPlatform@@VKey1257860@@AEAUTarget125a980@@@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_d3ee08b6c0d25ec0792a3c428d93588d>@@XW4BNetResult@BSPlatform@@_KAEBVBSUserContent@3@@std@@6B@",
+        "??0Key1257860@@QEAA@AEBV0@@Z",
+        "?Function12bfa00@ContentClient1254950@@QEAA_KVKey1257860@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@_N@Z",
+        "??1Key1257860@@QEAA@XZ",
+        "?Wait_12b2be0@@YAH_K@Z",
+        "??1?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@QEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@std@@QEAA@XZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_aba61d9c625aefcb89930d1401fef63d>@@XW4BNetResult@BSPlatform@@_KAEBVBSUserContent@3@@std@@6B@"
+      ]
+    }
+  ]
+}

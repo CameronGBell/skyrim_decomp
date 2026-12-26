@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df7e109aec6f3216cbf11802fc2f4e1d912c57ce9381b9b9d978f2202dc88777.json",
+  "versions": [
+    {
+      "sha256": "df7e109aec6f3216cbf11802fc2f4e1d912c57ce9381b9b9d978f2202dc88777",
+      "base": null,
+      "added": [
+        "__real@7f7fffee",
+        "__real@3f800000",
+        "?GetCenter@VertexCloud10f8960@@QEAAAEBUhkVector4@@XZ",
+        "?zeroVector19ba670@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

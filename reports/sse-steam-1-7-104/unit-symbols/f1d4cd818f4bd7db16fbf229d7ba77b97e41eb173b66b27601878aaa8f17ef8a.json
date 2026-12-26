@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function15a4020@@YAXAEAV?$vector@DV?$allocator@D@std@@@std@@PEBDII@Z": {
+      "rva": 22691872,
+      "size": 397
+    },
+    "?Function15a4240@@YA_NPEADIIAEAPEBDPEBD@Z": {
+      "rva": 22692416,
+      "size": 163
+    },
+    "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z": {
+      "rva": 1109072,
+      "size": null
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    },
+    "?_Change_array@?$vector@DV?$allocator@D@std@@@std@@AEAAXQEAD_K1@Z": {
+      "rva": 22691536,
+      "size": null
+    },
+    "?_Xlength@?$vector@DV?$allocator@D@std@@@std@@CAXXZ": {
+      "rva": 4356496,
+      "size": null
+    },
+    "?kBufferTooShort@@3QBDB": {
+      "rva": 28653256,
+      "size": null
+    },
+    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z": {
+      "rva": 1102256,
+      "size": null
+    },
+    "?Function159f770@@YAXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": {
+      "rva": 22673264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function15a4020@@YAXAEAV?$vector@DV?$allocator@D@std@@@std@@PEBDII@Z",
+        "rva": "0x15a4020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15a4240@@YA_NPEADIIAEAPEBDPEBD@Z",
+        "rva": "0x15a4240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z",
+        "rva": "0x10ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@DV?$allocator@D@std@@@std@@AEAAXQEAD_K1@Z",
+        "rva": "0x15a3ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@DV?$allocator@D@std@@@std@@CAXXZ",
+        "rva": "0x427990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kBufferTooShort@@3QBDB",
+        "rva": "0x1b536c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "rva": "0x10d1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function159f770@@YAXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "rva": "0x159f770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

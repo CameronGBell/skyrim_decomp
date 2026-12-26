@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "82bd8b52fbd49713eb631edffa56288a9a3660bcd8bd98d7c67318bedb525102",
+        "object_sha256": "a46f343cb8235fd52f431ca58a0e5a67dc3fd9620dba6bd5856a55d372ae5dc7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -39,6 +39,7 @@
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
@@ -51,18 +52,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
+    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
+    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51871423515,
+    "run_id": 51887779028,
     "rva": "0x105a3e0",
     "schema": 2,
-    "source_sha256": "e5a37fb5b2d3887b3d8a02f3d13f1def47d5a92840968b87077b8555edbc8119",
+    "source_sha256": "8f2f8491e34a81826e5aabd5f12d57a59a24e901ebea238095dcc30479dfe8ae",
     "status": "pass",
     "symbols": [
       "?Function105a3e0@Owner105a3e0@@QEAAXXZ"
@@ -107,14 +108,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ef431d52471c1a0324f846f0833fb564e10d01c4c4f3a5905b60623e5e451303",
           "code_sections": 2,
-          "object_sha256": "82bd8b52fbd49713eb631edffa56288a9a3660bcd8bd98d7c67318bedb525102"
+          "object_sha256": "a46f343cb8235fd52f431ca58a0e5a67dc3fd9620dba6bd5856a55d372ae5dc7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Owner105a3e0_105a3e0.cpp",
-          "source_revision": "e5a37fb5b2d3887b3d8a02f3d13f1def47d5a92840968b87077b8555edbc8119"
+          "source_revision": "8f2f8491e34a81826e5aabd5f12d57a59a24e901ebea238095dcc30479dfe8ae"
         },
         "symbol_map_sha256": "d936c5bd119fb8e7411f1f8c6164c3371ed8c383f56a9c89d7f652fa4e58c2f6",
         "target": {
@@ -215,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Owner105a3e0_105a3e0.cpp",
-    "digest": "e5a37fb5b2d3887b3d8a02f3d13f1def47d5a92840968b87077b8555edbc8119",
+    "digest": "8f2f8491e34a81826e5aabd5f12d57a59a24e901ebea238095dcc30479dfe8ae",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -227,6 +228,7 @@
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",

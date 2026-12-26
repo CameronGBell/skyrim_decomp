@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-l6onnhra-fylwccw6-gz5w44ha-urnuems6-hakoggbp-h23kbiqw-qika": {
+      "rva": 837952,
+      "size": 29
+    },
+    "?hkbProxyModifierPhantomTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34333328,
+      "size": null
+    },
+    "?hkbProxyModifierMembers@@3PAUhkClassMember@@A": {
+      "rva": 34343152,
+      "size": null
+    },
+    "?hkbProxyModifierLinearVelocityModeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34333320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-l6onnhra-fylwccw6-gz5w44ha-urnuems6-hakoggbp-h23kbiqw-qika",
+        "rva": "0xcc940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbProxyModifierPhantomTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20be290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbProxyModifierMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20c08f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbProxyModifierLinearVelocityModeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20be288",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d4c7ae3fbbad63733c6186c95110d314a4850619062e9f29dc36773d092c2f5c.json",
+  "versions": [
+    {
+      "sha256": "d4c7ae3fbbad63733c6186c95110d314a4850619062e9f29dc36773d092c2f5c",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?BuildStraightPathUsingRayCasts@BSPathBuilder@@QEAA?AW4RAYCASTPATH_RESULT@@AEBVBSPathingLocation@@0AEAV?$BSScrapArray@VBSPathingLocation@@@@@Z",
+        "?g_useRayCasts20d4270@@3VSetting@@A",
+        "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "?QInstance@BSPathManager@@SAPEAV1@XZ",
+        "?GetRayCastPath@BSPathManager@@QEAA?AW4RAYCASTPATH_RESULT@@AEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBVBSPathingLocation@@1AEAV?$BSScrapArray@VBSPathingLocation@@@@@Z",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??0BSPathingSearchRayCast@@QEAA@XZ",
+        "?BuildPath@BSPathingSearchRayCast@@QEAA?AW4RAYCASTPATH_RESULT@@AEAUBSRayCastPathRequest@@AEAUBSRayCastPath@@@Z",
+        "?CopyTo@?$BSTArray@VBSPathingLocation@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV?$BSScrapArray@VBSPathingLocation@@@@@Z",
+        "??1BSPathingSearchRayCast@@UEAA@XZ",
+        "??1?$BSTArray@VBSPathingLocation@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSRayCastPathRequest@@QEAA@XZ",
+        "??1BSRayCastPath@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

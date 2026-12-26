@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b606ccf5f76427238721ff52ff960863ad04f16eacf17ddae9f77cb164271de.json",
+  "versions": [
+    {
+      "sha256": "5b606ccf5f76427238721ff52ff960863ad04f16eacf17ddae9f77cb164271de",
+      "base": null,
+      "added": [
+        "__imp_fread",
+        "__imp_feof",
+        "__imp_fclose",
+        "?Function1388d30@@YA_KPEAUFileReader_1388d30@@PEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98ab8f2c15a261c4df7d4316f1eadc597985a6ce188c78fccd68243722af550a.json",
+  "versions": [
+    {
+      "sha256": "98ab8f2c15a261c4df7d4316f1eadc597985a6ce188c78fccd68243722af550a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CanBeReanimated@MagicUtilities@@SA_NAEAVActor@@@Z",
+        "?GetAshPileRef@ExtraDataList@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?IsLimbGone@Actor@@QEAA_NI@Z",
+        "?TestFlags172810@ExtraDataList@@QEBA_NI@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

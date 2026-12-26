@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReleaseNodes@BGSCameraShot_319370@@QEAAXXZ": {
+      "rva": 3249008,
+      "size": 316
+    },
+    "?g_unk_219e55c@@3IA": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?ReleaseModelEntry_20c650@@YAXPEAUModelEntry_319370@@@Z": {
+      "rva": 2147920,
+      "size": null
+    },
+    "?g_shotSoundPlaying_31df561@@3_NA": {
+      "rva": 52295009,
+      "size": null
+    },
+    "?g_vats_31a5720@@3PEAUVATS_319370@@EA": {
+      "rva": 52057888,
+      "size": null
+    },
+    "?GetAudioManager_cca610@@YAPEAVAudioManager_319370@@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?g_str_182d5d0@@3QBDB": {
+      "rva": 25351632,
+      "size": null
+    },
+    "?GetSoundHandleByName_ccb290@AudioManager_319370@@QEAAXPEAUSoundHandle_319370@@PEBDI@Z": {
+      "rva": 13415056,
+      "size": null
+    },
+    "?Play@SoundHandle_319370@@QEAA_NXZ": {
+      "rva": 13407696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReleaseNodes@BGSCameraShot_319370@@QEAAXXZ",
+        "rva": "0x319370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk_219e55c@@3IA",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseModelEntry_20c650@@YAXPEAUModelEntry_319370@@@Z",
+        "rva": "0x20c650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shotSoundPlaying_31df561@@3_NA",
+        "rva": "0x31df561",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vats_31a5720@@3PEAUVATS_319370@@EA",
+        "rva": "0x31a5720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAudioManager_cca610@@YAPEAVAudioManager_319370@@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_str_182d5d0@@3QBDB",
+        "rva": "0x182d5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSoundHandleByName_ccb290@AudioManager_319370@@QEAAXPEAUSoundHandle_319370@@PEBDI@Z",
+        "rva": "0xccb290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Play@SoundHandle_319370@@QEAA_NXZ",
+        "rva": "0xcc95d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

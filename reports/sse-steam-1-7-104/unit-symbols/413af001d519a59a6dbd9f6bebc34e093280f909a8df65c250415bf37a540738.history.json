@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/413af001d519a59a6dbd9f6bebc34e093280f909a8df65c250415bf37a540738.json",
+  "versions": [
+    {
+      "sha256": "413af001d519a59a6dbd9f6bebc34e093280f909a8df65c250415bf37a540738",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?SetPosition@BSXAudio2AudioListener@@QEAAXAEBUPointcd8c90@@@Z",
+        "__imp_timeGetTime"
+      ]
+    }
+  ]
+}

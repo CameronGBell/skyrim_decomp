@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f18eb50313340655fc4df41696cf4cec602b1d5a001391c494d0e4ea324329d0.json",
+  "versions": [
+    {
+      "sha256": "f18eb50313340655fc4df41696cf4cec602b1d5a001391c494d0e4ea324329d0",
+      "base": null,
+      "added": [
+        "__imp_rand",
+        "__real@38000100",
+        "__ImageBase",
+        "__real@3c800100",
+        "__real@3f000000",
+        "?ComputeVolumeInitialPositionAndVelocity@NiPSysCylinderEmitter@@UEAAXAEAUNiTransform@@AEAUNiPoint3@@1@Z",
+        "?g_sineTable331c6f0@@3PAMA",
+        "?g_cosineTable331cef0@@3PAMA"
+      ]
+    }
+  ]
+}

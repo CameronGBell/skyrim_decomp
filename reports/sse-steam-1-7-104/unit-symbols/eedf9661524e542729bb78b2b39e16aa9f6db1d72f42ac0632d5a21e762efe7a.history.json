@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eedf9661524e542729bb78b2b39e16aa9f6db1d72f42ac0632d5a21e762efe7a.json",
+  "versions": [
+    {
+      "sha256": "eedf9661524e542729bb78b2b39e16aa9f6db1d72f42ac0632d5a21e762efe7a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function24db10@@YAPEAUStaticHolder_24db10@@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Function24db10@@YAPEAUStaticHolder_24db10@@XZ@4HA",
+        "?s_instance@?1??Function24db10@@YAPEAUStaticHolder_24db10@@XZ@4U2@A",
+        "??__Fs_instance@?1??Function24db10@@YAPEAUStaticHolder_24db10@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_header",
+        "??1SmartPtr_24db10@@QEAA@XZ",
+        "??0SmartPtr_24db10@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??1Item_24db10@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

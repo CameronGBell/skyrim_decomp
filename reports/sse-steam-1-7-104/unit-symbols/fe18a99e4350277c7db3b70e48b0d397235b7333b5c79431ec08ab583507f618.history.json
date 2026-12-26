@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe18a99e4350277c7db3b70e48b0d397235b7333b5c79431ec08ab583507f618.json",
+  "versions": [
+    {
+      "sha256": "fe18a99e4350277c7db3b70e48b0d397235b7333b5c79431ec08ab583507f618",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DoWritePathingRequest@PathingStreamSaveGame@@UEAA_NAEBV?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?DoWritePathingSolution@PathingStreamSaveGame@@UEAA_NAEBV?$PathingObjectPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?DoWritePlayIdleResult@PathingStreamSaveGame@@UEAA_NAEBV?$PathingObjectPointer@VIMovementPlayIdleResult@@UPlayIdleResultRefCount@@@@@Z",
+        "?Set@?$BSTPathingSmartPointerMap@V?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@@@@@AEAAXAEB_KAEBV?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "??1?$PathingObjectPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "?GetType@BSPathingSolution@@QEBAIXZ",
+        "?Write@BSPathingSolution@@QEAAXPEAVBSPathingStreamWrite@@@Z",
+        "?Set@?$BSTPathingSmartPointerMap@V?$PathingObjectPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingSolution@@@@@@AEAAXAEB_KAEBV?$PathingObjectPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "??1BSPathingSolution@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$PathingObjectPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "?Set@?$BSTPathingSmartPointerMap@V?$PathingObjectPointer@VIMovementPlayIdleResult@@UPlayIdleResultRefCount@@@@VIMovementPlayIdleResultDummyFactory@@@@AEAAXAEB_KAEBV?$PathingObjectPointer@VIMovementPlayIdleResult@@UPlayIdleResultRefCount@@@@@Z",
+        "??1?$PathingObjectPointer@VIMovementPlayIdleResult@@UPlayIdleResultRefCount@@@@QEAA@XZ",
+        "?g_pathingObjectMaps@@3PEAUPathingObjectMaps@@EA"
+      ]
+    }
+  ]
+}

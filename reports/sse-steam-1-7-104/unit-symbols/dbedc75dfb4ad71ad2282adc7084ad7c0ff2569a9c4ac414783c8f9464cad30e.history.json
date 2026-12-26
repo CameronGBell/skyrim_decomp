@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbedc75dfb4ad71ad2282adc7084ad7c0ff2569a9c4ac414783c8f9464cad30e.json",
+  "versions": [
+    {
+      "sha256": "dbedc75dfb4ad71ad2282adc7084ad7c0ff2569a9c4ac414783c8f9464cad30e",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function423250@BSFaceGenAnimationData_423250@@QEAAXM@Z",
+        "?g_faceGenState_219e5e0@@3PEAUFaceGenState_423250@@EA",
+        "?g_blinkDownTime_20b0348@@3MA",
+        "?g_blinkUpTime_20b0360@@3MA",
+        "?g_blinkDelayMin_20b0378@@3MA",
+        "?g_blinkDelayMax_20b0390@@3MA",
+        "?g_lookDownThreshold_20b04b0@@3MA",
+        "?Function1d6e40@@YAMMM@Z"
+      ]
+    }
+  ]
+}

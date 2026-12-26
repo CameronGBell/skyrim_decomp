@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function6675a0@TaskQueueInterface_6675a0@@QEAAXIPEAVTESObjectREFR@@ZZ": {
+      "rva": 6714784,
+      "size": 253
+    },
+    "?g_consoleCommands207ea90@@3PAUSCRIPT_FUNCTION@@A": {
+      "rva": 34073232,
+      "size": null
+    },
+    "?QueueIfActive@TaskQueueInterface@@QEAAXAEAUBSPackedTask@@@Z": {
+      "rva": 6733760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function6675a0@TaskQueueInterface_6675a0@@QEAAXIPEAVTESObjectREFR@@ZZ",
+        "rva": "0x6675a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_consoleCommands207ea90@@3PAUSCRIPT_FUNCTION@@A",
+        "rva": "0x207ea90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueIfActive@TaskQueueInterface@@QEAAXAEAUBSPackedTask@@@Z",
+        "rva": "0x66bfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

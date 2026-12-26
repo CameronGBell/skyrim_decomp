@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bdee8f83f334a8bbf0b7c1434d37b8bfb2d013a2e18638d663d498a0b3528b69.json",
+  "versions": [
+    {
+      "sha256": "bdee8f83f334a8bbf0b7c1434d37b8bfb2d013a2e18638d663d498a0b3528b69",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2ff700@TESObjectREFR@@QEAAIPEBVActor@@_N@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetExtraDataUnsafe@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?ForEachEnabledMarkerIndex@TESFurniture@@QEAAXAEAVCalculateFirstFreeMarkerFunctor@@@Z",
+        "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?GetMarkerUser@ExtraUsedMarkers@@QEBA?AV?$BSPointerHandle@VActor@@@@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetMarkerReserver@ExtraReservedMarkers@@QEBA?AV?$BSPointerHandle@VActor@@@@I@Z",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

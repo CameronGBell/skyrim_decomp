@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca022fa423cf8dbb65b2af1d177e503bb6af382e95ebf8152bd1281ed8669f37.json",
+  "versions": [
+    {
+      "sha256": "ca022fa423cf8dbb65b2af1d177e503bb6af382e95ebf8152bd1281ed8669f37",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?BackgroundClone@QueuedReference@@UEAA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?CanAttach3D@TES@@QEBA_NPEAVTESObjectREFR@@@Z",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?CreateAnimationGraph@QueuedReference@@IEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??4?$NiPointer@VNiAVObject@@@@QEAAAEAV0@PEAVNiAVObject@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

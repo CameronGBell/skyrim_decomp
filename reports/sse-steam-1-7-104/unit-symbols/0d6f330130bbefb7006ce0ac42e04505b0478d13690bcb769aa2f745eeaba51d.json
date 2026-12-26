@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetWithDefault@hkMapBase_c67130@@QEBA?AUhkDataObjectHandle_c67130@@U2@0@Z": {
+      "rva": 13005104,
+      "size": 142
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetWithDefault@hkMapBase_c67130@@QEBA?AUhkDataObjectHandle_c67130@@U2@0@Z",
+        "rva": "0xc67130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

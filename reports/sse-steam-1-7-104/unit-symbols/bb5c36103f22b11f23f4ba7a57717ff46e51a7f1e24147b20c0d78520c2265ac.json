@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function5c3d60@BoundItemEffect@@QEAAXPEAVActor@@@Z": {
+      "rva": 6045024,
+      "size": 324
+    },
+    "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ": {
+      "rva": 6008976,
+      "size": null
+    },
+    "?Function1d7470@TESForm@@QEAAPEAVBGSEquipSlot@@XZ": {
+      "rva": 1930352,
+      "size": null
+    },
+    "?Function38fa50@BGSDefaultObjectManager@@SAPEAVTESForm@@XZ": {
+      "rva": 3734096,
+      "size": null
+    },
+    "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734080,
+      "size": null
+    },
+    "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734064,
+      "size": null
+    },
+    "?g_equipMgr31a42f8@@3PEAVActorEquipManager@@EA": {
+      "rva": 52052728,
+      "size": null
+    },
+    "?Function6dc610@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESObjectWEAP@@AEAV?$BSTArray@PEAVSpellItem@@VBSTArrayHeapAllocator@@@@PEAVBGSEquipSlot@@@Z": {
+      "rva": 7194128,
+      "size": null
+    },
+    "?Function5c3eb0@BoundItemEffect@@QEAAXPEAVActor@@@Z": {
+      "rva": 6045360,
+      "size": null
+    },
+    "?Function728520@AIProcess@@QEAAXPEAV?$BSTEventSink@UActorInventoryEvent@@@@@Z": {
+      "rva": 7505184,
+      "size": null
+    },
+    "?Function726fa0@AIProcess@@QEAAXPEAVTESObjectWEAP@@@Z": {
+      "rva": 7499680,
+      "size": null
+    },
+    "?Dispel@MagicTarget@@QEAA_NPEAVMagicItem@@AEAV?$BSPointerHandle@VActor@@@@PEAVActiveEffect@@@Z": {
+      "rva": 6098640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function5c3d60@BoundItemEffect@@QEAAXPEAVActor@@@Z",
+        "rva": "0x5c3d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ",
+        "rva": "0x5bb090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1d7470@TESForm@@QEAAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x1d7470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function38fa50@BGSDefaultObjectManager@@SAPEAVTESForm@@XZ",
+        "rva": "0x38fa50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_equipMgr31a42f8@@3PEAVActorEquipManager@@EA",
+        "rva": "0x31a42f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6dc610@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESObjectWEAP@@AEAV?$BSTArray@PEAVSpellItem@@VBSTArrayHeapAllocator@@@@PEAVBGSEquipSlot@@@Z",
+        "rva": "0x6dc610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5c3eb0@BoundItemEffect@@QEAAXPEAVActor@@@Z",
+        "rva": "0x5c3eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function728520@AIProcess@@QEAAXPEAV?$BSTEventSink@UActorInventoryEvent@@@@@Z",
+        "rva": "0x728520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function726fa0@AIProcess@@QEAAXPEAVTESObjectWEAP@@@Z",
+        "rva": "0x726fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Dispel@MagicTarget@@QEAA_NPEAVMagicItem@@AEAV?$BSPointerHandle@VActor@@@@PEAVActiveEffect@@@Z",
+        "rva": "0x5d0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

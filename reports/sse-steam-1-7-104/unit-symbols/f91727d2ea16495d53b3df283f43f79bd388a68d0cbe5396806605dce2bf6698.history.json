@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f91727d2ea16495d53b3df283f43f79bd388a68d0cbe5396806605dce2bf6698.json",
+  "versions": [
+    {
+      "sha256": "f91727d2ea16495d53b3df283f43f79bd388a68d0cbe5396806605dce2bf6698",
+      "base": null,
+      "added": [
+        "?Partition@BoneLodPartition_65fc10@@QEAAIPEBXII@Z"
+      ]
+    }
+  ]
+}

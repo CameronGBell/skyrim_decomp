@@ -1,0 +1,199 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "29bd5c1ee8f211b2c1ba4a4e9749e54a3d471dd94016e94101a29ceeb59b7c44",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/std/GameAllocation_10ec50.h",
+          "reconstruction/std/StdStringGrow_115710.cpp",
+          "reconstruction/std/StdStringGrow_115710.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e5950daff275912f3db64dbf820aa37deb63d54c",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "88e6a016c52fdb7699355ede87d2c5c96ec77cbd",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d176a658c60ff7390fbc2363907246981f431d9b395b8b6df33f96509f3c6cbf",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "2de9673069a2b4a9ac20994efb7a9ea3b3549b39886d260a6bd348a73953ec36",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51863246285,
+    "rva": "0x13ff80",
+    "schema": 2,
+    "source_sha256": "7ac876ac0e630b5d852e26f5e46dce1b2a2ecd22a6b2f66213c15f957bb00ab5",
+    "status": "pass",
+    "symbols": [
+      "??$_Reallocate_grow_by@V<lambda_f3a66ab6a0570788f31503db83886f49>@@_KPEBD_K@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV01@_KV<lambda_f3a66ab6a0570788f31503db83886f49>@@_KPEBD2@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d176a658c60ff7390fbc2363907246981f431d9b395b8b6df33f96509f3c6cbf",
+      "normalized_sha256": "2de9673069a2b4a9ac20994efb7a9ea3b3549b39886d260a6bd348a73953ec36",
+      "rva": 1310592,
+      "size": 346
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/std/StdStringGrow_115710.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x13ff80",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "6ffe92083ae0b219c8d9b3e6c18c5ef645a5160829edb05969f64fb455fa8ec8",
+          "code_sections": 1,
+          "object_sha256": "29bd5c1ee8f211b2c1ba4a4e9749e54a3d471dd94016e94101a29ceeb59b7c44"
+        },
+        "comparator": {
+          "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
+          "version": "0.6.3-lambda-names"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 40,
+          "code_bytes_exact": 306,
+          "code_bytes_total": 346,
+          "eh": {
+            "bytes": 64,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "lambda_names": 1,
+          "relocations_by_type": {
+            "REL32": 10
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 40,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1310592,
+          "size": 346,
+          "symbol": "??$_Reallocate_grow_by@V<lambda_f3a66ab6a0570788f31503db83886f49>@@_KPEBD_K@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV01@_KV<lambda_f3a66ab6a0570788f31503db83886f49>@@_KPEBD2@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/std/StdStringGrow_115710.cpp",
+          "source_revision": "7ac876ac0e630b5d852e26f5e46dce1b2a2ecd22a6b2f66213c15f957bb00ab5"
+        },
+        "symbol_map_sha256": "c6054e63f60ef58938c55a74120b04ee2ded7ee7d11917816613308e9d2cb3d7",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x13ff80"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/std/StdStringGrow_115710.cpp",
+    "digest": "7ac876ac0e630b5d852e26f5e46dce1b2a2ecd22a6b2f66213c15f957bb00ab5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/std/GameAllocation_10ec50.h",
+      "reconstruction/std/StdStringGrow_115710.cpp",
+      "reconstruction/std/StdStringGrow_115710.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c6054e63f60ef58938c55a74120b04ee2ded7ee7d11917816613308e9d2cb3d7.json",
+    "sha256": "c6054e63f60ef58938c55a74120b04ee2ded7ee7d11917816613308e9d2cb3d7"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

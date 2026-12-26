@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3255c0bdd2168c5fb959a6eb8b12988faaf1f861ac618ff9f57e852e48b97569.json",
+  "versions": [
+    {
+      "sha256": "3255c0bdd2168c5fb959a6eb8b12988faaf1f861ac618ff9f57e852e48b97569",
+      "base": null,
+      "added": [
+        "?CheckStraightLine@CombatAreaRadius@@UEBA_NAEBUNiPoint3@@AEAU2@@Z",
+        "?g_value32049a0@@3IA",
+        "?Set@LineSegment@CombatMathUtilities@@QEAAXAEBUNiPoint3@@0@Z",
+        "?CalculateIntersection@CombatMathUtilities@@YA_NAEBULineSegment@1@AEBUSphere@1@AEAM2@Z"
+      ]
+    }
+  ]
+}

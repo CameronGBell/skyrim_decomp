@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/253db7f14f9f4ecb5420d4c2d348f4c327572318c448820cdf14a056268a4721.json",
+  "versions": [
+    {
+      "sha256": "253db7f14f9f4ecb5420d4c2d348f4c327572318c448820cdf14a056268a4721",
+      "base": null,
+      "added": [
+        "__real@30000000",
+        "__real@2f800000",
+        "__real@3f000000",
+        "__real@42800000",
+        "?FindRandomLocation_11e4190@NavMesh_11e4190@@QEAA_NAEBVNiPoint3@@MAEAV2@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "__xmm@80000000800000008000000080000000",
+        "?GetRandom_1ea850@@YAAEAVRandom_11e4190@@XZ",
+        "?Next_ce44e0@Random_11e4190@@QEAAII@Z",
+        "?g_pathing_31ec8d8@@3PEAVPathing_11e4190@@EA",
+        "?FindTriangle_11e2ed0@NavMesh_11e4190@@QEAAGAEBVNiPoint3@@PEAULocationFilter_11e4190@@@Z",
+        "?SnapToTriangle_11e45d0@NavMesh_11e4190@@QEAA?AVNiPoint3@@AEBV2@M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2c7e20737ec3cdca9c6bdfd46cbf8e130bf8f247e9b3dc075b50b95cfb6b4cb6.json",
+  "versions": [
+    {
+      "sha256": "2c7e20737ec3cdca9c6bdfd46cbf8e130bf8f247e9b3dc075b50b95cfb6b4cb6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?WritePapyrusLog2@@YAXPEAVBGSBaseAlias@@PEBDPEAVIVirtualMachine@BSScript@@II@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??WritePapyrusLog2@@YAXPEAVBGSBaseAlias@@PEBDPEAVIVirtualMachine@BSScript@@II@Z@4HA",
+        "?noneName@?1??WritePapyrusLog2@@YAXPEAVBGSBaseAlias@@PEBDPEAVIVirtualMachine@BSScript@@II@Z@4VBSFixedString@@A",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?WriteLogLineFormatted@Papyrus@@YAXPEBD0PEAVIVirtualMachine@BSScript@@II@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "_Init_thread_header",
+        "?g_string17e3be0@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FnoneName@?1??WritePapyrusLog2@@YAXPEAVBGSBaseAlias@@PEBDPEAVIVirtualMachine@BSScript@@II@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1AutoMemContext@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

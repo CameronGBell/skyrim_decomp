@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3cb6edc9d89f248c1d53c44c89e665da149a30751b425b3b5efbbaab46bfec34.json",
+  "versions": [
+    {
+      "sha256": "3cb6edc9d89f248c1d53c44c89e665da149a30751b425b3b5efbbaab46bfec34",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6c7e50@Character@@QEAAI_NH@Z",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function668c80@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?FindCollisionObjectRecursive@NiAVObject@@SAPEAVbhkNiCollisionObject@@PEAV1@@Z",
+        "?SetBody@bhkNiCollisionObject@@QEAAXPEAVbhkWorldObject@@@Z",
+        "??2bhkBlendCollisionObject@@SAPEAX_K@Z",
+        "??0bhkAttachmentCollisionObject@@QEAA@XZ",
+        "??1?$NiPointer@VbhkWorldObject@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -806,7 +806,7 @@ class GhFailureTests(WorkDir):
     def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
-                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', 'reset', '--hard'], ['git', 'read-tree', '-m', '-u', 'HEAD', 'x'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
                 ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
                 ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
                 ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])

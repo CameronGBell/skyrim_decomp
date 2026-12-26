@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c999e0f7b00a022efe9ccb8fdd6d879b2738a3144fc49096715548fd07784a61.json",
+  "versions": [
+    {
+      "sha256": "c999e0f7b00a022efe9ccb8fdd6d879b2738a3144fc49096715548fd07784a61",
+      "base": null,
+      "added": [
+        "?HandleRightAttackEvent@AttackBlockHandler@@QEAAXPEBVButtonEvent@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?HasCastableSpell@Actor@@QEAA_NW4CastingSource@MagicSystem@@@Z",
+        "?HandleMagicEvent@AttackBlockHandler@@QEAAXPEBVButtonEvent@@W4CastingSource@MagicSystem@@@Z",
+        "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "?DoAction@PlayerControls@@QEAA_NW4DEFAULT_OBJECT@@W4ACTIONPRIORITY@ActionInput@@@Z",
+        "?g_powerAttackSubsequentDelay20b8368@@3VSetting@@A",
+        "?g_powerBashInitialDelay20b8380@@3VSetting@@A",
+        "?g_powerBashSubsequentDelay20b8398@@3VSetting@@A",
+        "?g_powerAttackInitialDelay20b8350@@3VSetting@@A",
+        "?Function7513d0@PlayerCharacter@@QEAAXXZ",
+        "?HandlePowerAttacks@AttackBlockHandler@@QEAAXM@Z",
+        "?Function751460@PlayerCharacter@@QEAAXM@Z",
+        "?Function7514f0@PlayerCharacter@@QEAAXXZ"
+      ]
+    }
+  ]
+}

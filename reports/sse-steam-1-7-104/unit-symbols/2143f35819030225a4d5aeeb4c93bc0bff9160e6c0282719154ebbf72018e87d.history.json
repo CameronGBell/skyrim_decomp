@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2143f35819030225a4d5aeeb4c93bc0bff9160e6c0282719154ebbf72018e87d.json",
+  "versions": [
+    {
+      "sha256": "2143f35819030225a4d5aeeb4c93bc0bff9160e6c0282719154ebbf72018e87d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetUpStorage@BSMultiTargetTreadTransfController_f5f380@@QEAAXGG@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1BSBlendTreadTransfInterpolator_f5f380@@UEAA@XZ",
+        "??0BSBlendTreadTransfInterpolator_f5f380@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?NiMallocEac790@@YAPEAX_K@Z",
+        "memset",
+        "??_V@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

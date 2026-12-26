@@ -19,6 +19,8 @@ PIN_DIR = 'tools/verifier/pinned'
 HAVOK = '19.00.23918'
 # VS2015 Update 1, admitted for units of the libraries recorded in PROVENANCE.md (docs/authorizations.md).
 VS2015_U1 = '19.00.23506'
+# VS2005 (cl 14.00.50727.762), admitted for units of the XAPOBase range only (docs/authorizations.md).
+VS2005 = '14.00.50727'
 
 
 class ToolsetError(ValueError):

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7de0f0a93131285c6cbfd9511738c922a92f85dd51261119d1fe4d805264d704.json",
+  "versions": [
+    {
+      "sha256": "7de0f0a93131285c6cbfd9511738c922a92f85dd51261119d1fe4d805264d704",
+      "base": null,
+      "added": [
+        "?resizeTable@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "?insert@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z"
+      ]
+    }
+  ]
+}

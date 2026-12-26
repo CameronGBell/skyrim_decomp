@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-aphm7n6c-kvrco3wr-v4wzkzin-ouh234y2-cfu74qxh-64hpsobf-fgxq": {
+      "rva": 863952,
+      "size": 29
+    },
+    "?hkbRoleAttributeRoleEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34333048,
+      "size": null
+    },
+    "?hkbRoleAttributeMembers@@3PAUhkClassMember@@A": {
+      "rva": 34333776,
+      "size": null
+    },
+    "?hkbRoleAttributeRoleFlagsEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34333056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-aphm7n6c-kvrco3wr-v4wzkzin-ouh234y2-cfu74qxh-64hpsobf-fgxq",
+        "rva": "0xd2ed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbRoleAttributeRoleEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20be178",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbRoleAttributeMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20be450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbRoleAttributeRoleFlagsEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20be180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

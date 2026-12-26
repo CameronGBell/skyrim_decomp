@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c4ede5a8cfc1013c38c5c384f8a1785c35f68e9f8ec926eb4b10f4aedfec3cd.json",
+  "versions": [
+    {
+      "sha256": "0c4ede5a8cfc1013c38c5c384f8a1785c35f68e9f8ec926eb4b10f4aedfec3cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetupGeometry@BSEffectShaderProperty@@UEAA_NPEAVBSGeometry@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?SetFlags@BSShaderProperty@@QEAAXW4ShaderFlagBit@@_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSShaderPropertyLightData@@QEAA@XZ",
+        "?NotEqualeb12c0@@YA_NAEBVBSFixedString@@PEBD@Z",
+        "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/542ace70ba093a4f372ce94dbc3af2d9118e95f907026360ad11f590bc05a92c.json",
+  "versions": [
+    {
+      "sha256": "542ace70ba093a4f372ce94dbc3af2d9118e95f907026360ad11f590bc05a92c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0BuiltStyledStreamWriter@Json@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4Enum@CommentStyle@1@000@Z",
+        "?valueToString@Json@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z",
+        "?write@StyledWriter@Json@@UEAA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBVValue@2@@Z",
+        "?writeIndent@BuiltStyledStreamWriter@Json@@AEAAXXZ",
+        "?writeIndent@StyledStreamWriter@Json@@AEAAXXZ",
+        "?writeWithIndent@StyledWriter@Json@@AEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??_7BuiltStyledStreamWriter@Json@@6B@",
+        "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z",
+        "??1StreamWriter@Json@@UEAA@XZ",
+        "??1?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QEAA@XZ",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ",
+        "??_C@_05LAPONLG@false@",
+        "??_C@_04LOAJBDKD@true@",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?writeCommentBeforeValue@StyledWriter@Json@@AEAAXAEBVValue@2@@Z",
+        "?writeValue@StyledWriter@Json@@AEAAXAEBVValue@2@@Z",
+        "?writeCommentAfterValueOnSameLine@StyledWriter@Json@@AEAAXAEBVValue@2@@Z",
+        "??_C@_01EEMJAFIK@?6@",
+        "memmove",
+        "??$_Reallocate_grow_by@V<lambda_65e615be2a453ca0576c979606f46740>@@PEBD_K@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV01@_KV<lambda_65e615be2a453ca0576c979606f46740>@@PEBD_K@Z",
+        "??$?6U?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@D@Z",
+        "??$_Insert_string@DU?$char_traits@D@std@@_K@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@QEBD_K@Z",
+        "?writeIndent@StyledWriter@Json@@AEAAXXZ",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z"
+      ]
+    }
+  ]
+}

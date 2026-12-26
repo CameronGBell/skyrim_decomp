@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e12b420dc80fa3e51a32629fbaf6fc2a004278fb70d7935e468cd1d527085154.json",
+  "versions": [
+    {
+      "sha256": "e12b420dc80fa3e51a32629fbaf6fc2a004278fb70d7935e468cd1d527085154",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PreDisplay@BookMenu@@UEAAXXZ",
+        "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "?Function14ee590@ImageSpaceManager@@QEAAXW4ImageSpaceEffectEnum@1@PEAVNiSourceTexture@@IPEAVImageSpaceEffectParam@@@Z",
+        "?g_setPageMethod196ff60@@3QBDB",
+        "?InvokeNoReturn@GFxMovieView@@QEAAXPEBDPEBVGFxValue@@I@Z",
+        "?g_rtManager3335600@@3VRenderTargetManager@@A",
+        "?SetRenderTarget@RenderTargetManager@@QEAAXIII_N@Z",
+        "?SetDepthStencilRenderTarget@RenderTargetManager@@QEAAXIII_N@Z",
+        "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "?UpdateRenderTargetsAndStates@Renderer@BSGraphics@@QEAAXH@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

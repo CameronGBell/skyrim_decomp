@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-vsu6eip2-a4gti7ze-xfgx6q3a-2ridoozv-jxscwnjo-foc53dra-ft3q": {
+      "rva": 902368,
+      "size": 15
+    },
+    "?hkbBlendCurveUtilsBlendCurveEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34333200,
+      "size": null
+    },
+    "?BSCyclicBlendTransitionGeneratorMembers@@3PAUhkClassMember@@A": {
+      "rva": 34362528,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-vsu6eip2-a4gti7ze-xfgx6q3a-2ridoozv-jxscwnjo-foc53dra-ft3q",
+        "rva": "0xdc4e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkbBlendCurveUtilsBlendCurveEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20be210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BSCyclicBlendTransitionGeneratorMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20c54a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

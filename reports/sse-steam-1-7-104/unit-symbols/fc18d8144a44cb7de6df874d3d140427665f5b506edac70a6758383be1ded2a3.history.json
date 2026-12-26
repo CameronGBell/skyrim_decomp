@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc18d8144a44cb7de6df874d3d140427665f5b506edac70a6758383be1ded2a3.json",
+  "versions": [
+    {
+      "sha256": "fc18d8144a44cb7de6df874d3d140427665f5b506edac70a6758383be1ded2a3",
+      "base": null,
+      "added": [
+        "?AppendBlocks@hkTrackerArrayLayoutHandler@@UEAAXAEBVhkTrackerTypeLayout@@AEAVhkTrackerLayoutCalculator@@PEAXPEBXAEAU?$hkTrackerArray@UhkTrackerBlock@@@@@Z",
+        "?Functionabce30@@YAPEAUEntryabce30@@PEAXPEBX@Z",
+        "?g_name19bf378@@3QBDB",
+        "??8hkSubString@@QEBA?AUhkBool@@PEBD@Z",
+        "?g_havokHeap20bce08@@3VhkMemoryAllocator@@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?SizeOf@hkTrackerLayoutCalculator@@QEAA_JPEBVhkTrackerTypeTreeNode@@@Z"
+      ]
+    }
+  ]
+}

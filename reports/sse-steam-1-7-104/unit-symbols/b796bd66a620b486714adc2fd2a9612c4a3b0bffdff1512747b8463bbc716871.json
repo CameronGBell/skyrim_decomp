@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetTypeDefinitions@hkDefaultMemoryTracker_abea30@@UEAA_KPEAPEBUTypeDefinition_abea30@@@Z": {
+      "rva": 11266608,
+      "size": 193
+    },
+    "?GetFirst@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@XZ": {
+      "rva": 11269120,
+      "size": null
+    },
+    "?IsValid@TypeMap_abea30@@QEBA?AVhkBool_abea30@@PEAUTypeMapPosition_abea30@@@Z": {
+      "rva": 11269952,
+      "size": null
+    },
+    "?GetValue@TypeMap_abea30@@QEBAPEBUTypeDefinition_abea30@@PEAUTypeMapPosition_abea30@@@Z": {
+      "rva": 11269376,
+      "size": null
+    },
+    "?GetNext@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@PEAU2@@Z": {
+      "rva": 11269184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetTypeDefinitions@hkDefaultMemoryTracker_abea30@@UEAA_KPEAPEBUTypeDefinition_abea30@@@Z",
+        "rva": "0xabea30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFirst@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@XZ",
+        "rva": "0xabf400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@TypeMap_abea30@@QEBA?AVhkBool_abea30@@PEAUTypeMapPosition_abea30@@@Z",
+        "rva": "0xabf740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetValue@TypeMap_abea30@@QEBAPEBUTypeDefinition_abea30@@PEAUTypeMapPosition_abea30@@@Z",
+        "rva": "0xabf500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNext@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@PEAU2@@Z",
+        "rva": "0xabf440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

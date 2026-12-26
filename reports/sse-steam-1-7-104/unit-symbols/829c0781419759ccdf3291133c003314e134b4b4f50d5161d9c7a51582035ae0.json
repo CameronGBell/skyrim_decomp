@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?inflate_fast@@YAXPEAUz_stream@@I@Z": {
+      "rva": 11123088,
+      "size": 1286
+    },
+    "?kBadLiteral@@3QBDB": {
+      "rva": 26964944,
+      "size": null
+    },
+    "?kBadDistance@@3QBDB": {
+      "rva": 26964976,
+      "size": null
+    },
+    "?kTooFarBack@@3QBDB": {
+      "rva": 26965000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?inflate_fast@@YAXPEAUz_stream@@I@Z",
+        "rva": "0xa9b990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kBadLiteral@@3QBDB",
+        "rva": "0x19b73d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kBadDistance@@3QBDB",
+        "rva": "0x19b73f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTooFarBack@@3QBDB",
+        "rva": "0x19b7408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

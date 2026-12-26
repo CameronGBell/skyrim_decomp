@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4c03dbddcfd314565290861cb73d813218a43499824c6a164d476bf04fc8594.json",
+  "versions": [
+    {
+      "sha256": "a4c03dbddcfd314565290861cb73d813218a43499824c6a164d476bf04fc8594",
+      "base": null,
+      "added": [
+        "?CheckTargetLevelMagnitude@ActiveEffectFactory@@YA_NHAEAUCheckTargetArgs5ba950@1@@Z",
+        "?GetOwnerActor@MagicTarget5ba950@@QEAAPEAVActor5ba950@@XZ",
+        "?HandleEntryPoint@BGSEntryPoint5ba950@@SAXIPEAVActor5ba950@@ZZ",
+        "?CalculateCost@MagicItem5ba950@@QEAAMPEAVActor5ba950@@@Z",
+        "?Function4221a0@ActorValueOwner5ba950@@QEAAMM@Z"
+      ]
+    }
+  ]
+}

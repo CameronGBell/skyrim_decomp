@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9cc19029ab1966eef3bf1fd5485d655385c708f77a158a4a2a179f3ec7f8d5dd.json",
+  "versions": [
+    {
+      "sha256": "9cc19029ab1966eef3bf1fd5485d655385c708f77a158a4a2a179f3ec7f8d5dd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Enter@CombatBehaviorEquipShout@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetEquippedItem@AIProcess@@QEAAPEAVTESForm@@PEAVBGSEquipSlot@@@Z",
+        "?g_actorEquipManager@@3PEAVActorEquipManager@@EA",
+        "?EquipShout@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESForm@@@Z",
+        "?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

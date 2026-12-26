@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d81ce6a2114116320f1df5b0b37c639365b0974a77dcd2ab80752c444ceb47c2.json",
+  "versions": [
+    {
+      "sha256": "d81ce6a2114116320f1df5b0b37c639365b0974a77dcd2ab80752c444ceb47c2",
+      "base": null,
+      "added": [
+        "?Function140bc70@@YAPEAUTimerScope140bc70@@PEAU1@PEAUTimerTarget140bc70@@H_K@Z",
+        "?Callee15a6eea@@YA_JXZ",
+        "?Callee15a6ee4@@YA_JXZ"
+      ]
+    }
+  ]
+}

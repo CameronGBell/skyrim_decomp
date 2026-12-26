@@ -6,6 +6,7 @@
 // CI hash: 0x10196f0 ?CreateTangentSpace_10196f0@@YAXIPEAGIPEAUNiPoint3_10196f0@@PEAUNiPoint2_10196f0@@111@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d287c0.cpp:1
 // Adapted bodies: CreateTangentSpace_10196f0, from src/f4global/f4g_141d287c0.cpp (0x141d287c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Code origin unchanged; recorded again: a shared header became reachable from the includes after the earlier record was written.
 #include "FreeFunction_10196f0.h"
 
 // Sums a tangent from each triangle with three different indices into its vertices, then for every vertex makes the sum

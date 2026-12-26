@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a8ee750bd1dece54378f829d9613a6d402c5ffce574c47f7cac1c6f331dd42a.json",
+  "versions": [
+    {
+      "sha256": "1a8ee750bd1dece54378f829d9613a6d402c5ffce574c47f7cac1c6f331dd42a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function285cf0@@YAXPEBUEventData_285cf0@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VRefObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VRefObject_285cf0@@@@AEAV?$NiPointer@VRefObject_285cf0@@@@@Z",
+        "?g_player_285cf0@@3PEAVPlayerObject_285cf0@@EA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VActorObject_285cf0@@@@AEAV?$NiPointer@VActorObject_285cf0@@@@@Z",
+        "?SetTarget_285cf0@PlayerObject_285cf0@@QEAAXPEAVActorObject_285cf0@@@Z",
+        "?g_nullHandle_285cf0@@3V?$BSPointerHandle@VRefObject_285cf0@@@@A",
+        "?CreateRefHandle_285cf0@@YAXPEAV?$BSPointerHandle@VRefObject_285cf0@@@@PEAVRefObject_285cf0@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRefObject_285cf0@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VRefObject_285cf0@@@@QEAA@XZ",
+        "??1?$NiPointer@VActorObject_285cf0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

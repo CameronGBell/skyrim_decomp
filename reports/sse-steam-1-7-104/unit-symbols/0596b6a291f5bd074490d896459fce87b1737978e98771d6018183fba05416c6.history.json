@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0596b6a291f5bd074490d896459fce87b1737978e98771d6018183fba05416c6.json",
+  "versions": [
+    {
+      "sha256": "0596b6a291f5bd074490d896459fce87b1737978e98771d6018183fba05416c6",
+      "base": null,
+      "added": [
+        "?ShouldSplit@BGSTerrainNode519cf0@@QEAA_NAEBVNiPoint3@@@Z",
+        "?g_tes@@3PEAVTES@@EA",
+        "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
+        "?Function51a6e0@BGSTerrainNode519cf0@@QEAAMAEBVNiPoint3@@@Z",
+        "?gCache3203570@@3UCache519a80@@A"
+      ]
+    }
+  ]
+}

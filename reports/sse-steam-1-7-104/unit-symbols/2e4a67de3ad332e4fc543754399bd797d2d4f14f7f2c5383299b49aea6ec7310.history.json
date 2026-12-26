@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e4a67de3ad332e4fc543754399bd797d2d4f14f7f2c5383299b49aea6ec7310.json",
+  "versions": [
+    {
+      "sha256": "2e4a67de3ad332e4fc543754399bd797d2d4f14f7f2c5383299b49aea6ec7310",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function874bc0@@YAPEAUArenaRef_874bc0@@PEAUArena_874bc0@@PEAU1@@Z",
+        "?g_memMgrInit_874bc0@@3IA",
+        "?g_memMgr_874bc0@@3UMemMgr_874bc0@@A",
+        "?InitMemMgr_874bc0@@YAXPEAUMemMgr_874bc0@@PEAI@Z",
+        "?Allocate@MemMgr_874bc0@@QEAAPEAX_KI_N@Z",
+        "?CopyMemory_874bc0@@YAXPEAX_KPEBX1@Z",
+        "?Deallocate@MemMgr_874bc0@@QEAAXPEAX_N@Z",
+        "??0ArrayAlloc_874bc0@@QEAA@XZ",
+        "??0ArrayBase_874bc0@@QEAA@XZ",
+        "??1ArrayAlloc_874bc0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

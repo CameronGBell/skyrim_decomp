@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0bhkCharacterPointCollector@@QEAA@PEAV0@@Z": {
+      "rva": 17683408,
+      "size": 132
+    },
+    "??_7bhkCharacterPointCollector@@6B@": {
+      "rva": 27879216,
+      "size": null
+    },
+    "??0CollectorStorage10dd3d0@@QEAA@XZ": {
+      "rva": 13505072,
+      "size": null
+    },
+    "??0BSTArrayBase_ce0970@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??1hkpAllCdPointCollector_10dd3d0@@UEAA@XZ": {
+      "rva": 4193248,
+      "size": null
+    },
+    "??1CollectorStorage10dd3d0@@QEAA@XZ": {
+      "rva": 17686128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0bhkCharacterPointCollector@@QEAA@PEAV0@@Z",
+        "rva": "0x10dd3d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkCharacterPointCollector@@6B@",
+        "rva": "0x1a96730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CollectorStorage10dd3d0@@QEAA@XZ",
+        "rva": "0xce1230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase_ce0970@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpAllCdPointCollector_10dd3d0@@UEAA@XZ",
+        "rva": "0x3ffbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CollectorStorage10dd3d0@@QEAA@XZ",
+        "rva": "0x10dde70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

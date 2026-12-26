@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10751217b2dfb2b4a08c8586747e99c1981cb696cb1bd91e5da33ed0013d4948.json",
+  "versions": [
+    {
+      "sha256": "10751217b2dfb2b4a08c8586747e99c1981cb696cb1bd91e5da33ed0013d4948",
+      "base": null,
+      "added": [
+        "?Function3c2940@TESNPC@@QEAAXPEAVTESObjectREFR@@PEAVNiAVObject@@@Z",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "?GetWornMask@InventoryChanges@@QEAAIXZ",
+        "?g_namePrefix185f378@@3QBDB",
+        "?ShowPartitionsOutsidePrefix@@YAXPEAVNiAVObject@@PEBD@Z",
+        "?IsFemale@TESNPC@@QEAAHXZ",
+        "?Function3e6620@TESRace@@QEBAPEAVBGSHeadPart@@HW4HeadPartType@2@@Z",
+        "?Function3cc770@@YAXPEAVNiAVObject@@PEAVTESRace@@_N@Z",
+        "?Function3ca230@BGSHeadPart@@QEAAXAEBUHeadPartVisitor3ca230@@@Z"
+      ]
+    }
+  ]
+}

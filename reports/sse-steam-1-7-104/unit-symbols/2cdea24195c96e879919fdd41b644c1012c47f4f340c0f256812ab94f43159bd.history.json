@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2cdea24195c96e879919fdd41b644c1012c47f4f340c0f256812ab94f43159bd.json",
+  "versions": [
+    {
+      "sha256": "2cdea24195c96e879919fdd41b644c1012c47f4f340c0f256812ab94f43159bd",
+      "base": null,
+      "added": [
+        "?Functione1a890@@YAXPEAUTableOwner_e1a890@@IPEAUReader_e1a890@@@Z",
+        "?SeekReader_e1a890@@YAXPEAUReader_e1a890@@I@Z",
+        "?AdvanceReader_e1a890@@YAXPEAUReader_e1a890@@@Z"
+      ]
+    }
+  ]
+}

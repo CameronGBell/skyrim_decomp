@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-6d6d4onf-wwvl5jyh-u2mohupp-un7gq3gl-ck2jz5qm-b5h43qaw-liua": {
+      "rva": 920944,
+      "size": 29
+    },
+    "?hkpMeshShapeMeshShapeIndexStridingTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34369408,
+      "size": null
+    },
+    "?hkpMeshShapeSubpartMembers@@3PAUhkClassMember@@A": {
+      "rva": 34369712,
+      "size": null
+    },
+    "?hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34369416,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-6d6d4onf-wwvl5jyh-u2mohupp-un7gq3gl-ck2jz5qm-b5h43qaw-liua",
+        "rva": "0xe0d70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpMeshShapeMeshShapeIndexStridingTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20c6f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpMeshShapeSubpartMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20c70b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20c6f88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

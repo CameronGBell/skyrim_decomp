@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2320ace10afcfb7358a84c87918cecb76114ce7ee1e671d424a5547d9d135cc8",
+        "object_sha256": "43eb7d937da2c33954b82111993302ba4604b0aa176c09355ce9d022935b49c4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
@@ -35,6 +35,7 @@
           "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
           "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
           "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
         ]
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "910aafab9b14f35f251b40925783fd4993c2bfe0",
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "a3bddca0fc5150b9f144391b5eb5f35fc62b784a",
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863554946,
+    "run_id": 51889973957,
     "rva": "0x8d91d0",
     "schema": 2,
-    "source_sha256": "971dc039cb04bd36d7462290ee4c8275e92a25d82a9183e5985c94e713cb9d44",
+    "source_sha256": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67",
     "status": "pass",
     "symbols": [
       "?Stop@CombatPath_8d91d0@@QEAAXXZ"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "1509f97c008b2cff8195eec47d184163658cb96115f8bfb07d62a6e9a88e4b80",
           "code_sections": 3,
-          "object_sha256": "2320ace10afcfb7358a84c87918cecb76114ce7ee1e671d424a5547d9d135cc8"
+          "object_sha256": "43eb7d937da2c33954b82111993302ba4604b0aa176c09355ce9d022935b49c4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
-          "source_revision": "971dc039cb04bd36d7462290ee4c8275e92a25d82a9183e5985c94e713cb9d44"
+          "source_revision": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67"
         },
         "symbol_map_sha256": "b9ed2725109f0a149ecc358651898bc0e9872f7125e6e9e50828681d42399968",
         "target": {
@@ -210,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
-    "digest": "971dc039cb04bd36d7462290ee4c8275e92a25d82a9183e5985c94e713cb9d44",
+    "digest": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",
@@ -218,6 +219,7 @@
       "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
       "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
       "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
     ]

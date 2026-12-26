@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85e462a4e34e926d07324a15d55ecc2d07bf625619db61dd1688f3a23136814b.json",
+  "versions": [
+    {
+      "sha256": "85e462a4e34e926d07324a15d55ecc2d07bf625619db61dd1688f3a23136814b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Initialize@BGSUnloadedFormBuffer@@QEAAXPEBULoadBuffer63aee0@@@Z",
+        "__chkstk",
+        "?GetFormType@BGSSaveLoadFormInfo@@QEBA?AW4ENUM_FORM_ID@@XZ",
+        "?GetSizeTypeForSize@@YA?AW4SIZE_TYPE@@I@Z",
+        "?GetSizeTypeSize@@YAIW4SIZE_TYPE@@@Z",
+        "?g_memoryManagerState63aee0@@3IA",
+        "?g_memoryManager63aee0@@3VMemoryManager63aee0@@A",
+        "?SetUpOnce@MemoryManager63aee0@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@MemoryManager63aee0@@QEAAPEAVScrapHeap63aee0@@I@Z",
+        "?Allocate@ScrapHeap63aee0@@QEAAPEAX_K0@Z",
+        "?CompressBuffer@BGSSaveLoadUtilities@@YAIPEAXI0I@Z",
+        "?AllocateBuffer@BGSSaveLoadBuffer@@QEAAXI@Z",
+        "?SetFormType@BGSSaveLoadFormInfo@@QEAAXW4ENUM_FORM_ID@@@Z",
+        "?SaveGameSizeToBuffer@@YAXPEADIW4SIZE_TYPE@@@Z",
+        "memcpy",
+        "?Deallocate@ScrapHeap63aee0@@QEAAXPEAX@Z",
+        "??1?$ScrapBuffer@$0BAAA@@BGSSaveLoadUtilities@@QEAA@XZ"
+      ]
+    }
+  ]
+}

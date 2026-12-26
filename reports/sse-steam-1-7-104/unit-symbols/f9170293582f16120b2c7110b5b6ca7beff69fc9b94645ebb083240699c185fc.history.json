@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9170293582f16120b2c7110b5b6ca7beff69fc9b94645ebb083240699c185fc.json",
+  "versions": [
+    {
+      "sha256": "f9170293582f16120b2c7110b5b6ca7beff69fc9b94645ebb083240699c185fc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$RemoveIf@VUpdateEffectPredicate@@@BSTempEffectArray@@QEAAXAEBVUpdateEffectPredicate@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?PopStackableEffects@ProcessLists@@QEAAXAEBQEAVBSTempEffect@@@Z",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?Add@GarbageCollector@@QEAAXAEBQEAVBSTempEffect@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

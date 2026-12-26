@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c6a161e": {
+      "rva": 25157212,
+      "size": null
+    },
+    "?Unk_2C@bhkSPCollisionObject@@UEAAXXZ": {
+      "rva": 17428080,
+      "size": 321
+    },
+    "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ": {
+      "rva": 15647136,
+      "size": null
+    },
+    "?sub_140DE09A0@bhkSimpleShapePhantom@@QEAAXPEBUhkTransform@@@Z": {
+      "rva": 17331184,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c6a161e",
+        "rva": "0x17fde5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_2C@bhkSPCollisionObject@@UEAAXXZ",
+        "rva": "0x109ee70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ",
+        "rva": "0xeec1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_140DE09A0@bhkSimpleShapePhantom@@QEAAXPEBUhkTransform@@@Z",
+        "rva": "0x10873f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

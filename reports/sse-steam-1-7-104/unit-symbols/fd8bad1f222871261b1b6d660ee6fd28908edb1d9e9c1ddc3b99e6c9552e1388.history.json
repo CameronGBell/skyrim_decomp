@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd8bad1f222871261b1b6d660ee6fd28908edb1d9e9c1ddc3b99e6c9552e1388.json",
+  "versions": [
+    {
+      "sha256": "fd8bad1f222871261b1b6d660ee6fd28908edb1d9e9c1ddc3b99e6c9552e1388",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8354c0@CombatMagicCasterRestore@@QEAAXPEAVCombatController@@M@Z",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CalcRestorePercentage@CombatAIFormulas@@SAMPEAVActor@@W4ActorValue@@@Z",
+        "?fCombatRestoreStopCastThreshold@@3VSetting@@A",
+        "?CalcRestoreRestrictTime@CombatAIFormulas@@SAMW4ActorValue@@@Z",
+        "?g_clock324430c@@3MA",
+        "?g_key3254a10@@3V?$CombatBlackboardKey@UAITimer@@@@B",
+        "?Function84a5b0@CombatBlackboard@@QEAAXPEBV?$CombatBlackboardKey@UAITimer@@@@AEBUAITimer@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

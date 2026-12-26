@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/688fd0b9f1dcb30f763f952ee3f72a2a4de41e0971af58502b1a32c8b2df8a60.json",
+  "versions": [
+    {
+      "sha256": "688fd0b9f1dcb30f763f952ee3f72a2a4de41e0971af58502b1a32c8b2df8a60",
+      "base": null,
+      "added": [
+        "local-pkoefis7-m5y2rn56-izx4t4zd-hkqcjci3-namitquv-2tkbjfz2-qxjq",
+        "?hkpWeldingUtilityWeldingTypeEnum@@3PEBUhkClassEnum@@EB",
+        "?hkpExtendedMeshShapeMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

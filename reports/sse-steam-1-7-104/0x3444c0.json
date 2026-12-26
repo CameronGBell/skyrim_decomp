@@ -1,0 +1,217 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "ae58d99df541cd9c0c87328e70352c0ea917ab958748a6d97f998b74523c09d4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsscript/Owner3444c0.cpp",
+          "reconstruction/bsscript/Owner3444c0.h",
+          "reconstruction/bsscript/Script_344620.h",
+          "reconstruction/skyrim_shared/world/TESRegionDataLandscape.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ee20634752abb9e1232c2393daf00499a9895dcf",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "264d11447d1254350762a94509ca85f7149d4514",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6b791dc01e047b1b005125df799e36622ceeff123d05b3c88657fa118e982dc5",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "679dfa219efc722f56eb0a5f7dc9672c4a15e42d77dbf0bb79d1968d649a8a31",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51894661036,
+    "rva": "0x3444c0",
+    "schema": 2,
+    "source_sha256": "778d09f2d4efe77c0d051414be7aae14f566a26a0f787f4eeba506c19edab3a7",
+    "status": "pass",
+    "symbols": [
+      "?Function3444c0@Owner3444c0@@SAXPEAV?$BSSimpleList@PEAURecord3444c0@@@@0PEAV1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6b791dc01e047b1b005125df799e36622ceeff123d05b3c88657fa118e982dc5",
+      "normalized_sha256": "679dfa219efc722f56eb0a5f7dc9672c4a15e42d77dbf0bb79d1968d649a8a31",
+      "rva": 3425472,
+      "size": 345
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/Owner3444c0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x3444c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "f2d3cb86ec3dc137348738d94c58647214ef8875c415362ba12575d8988d7ecb",
+          "code_sections": 3,
+          "object_sha256": "ae58d99df541cd9c0c87328e70352c0ea917ab958748a6d97f998b74523c09d4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 56,
+          "code_bytes_exact": 289,
+          "code_bytes_total": 345,
+          "eh": {
+            "bytes": 124,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 33,
+          "funclet_bytes_total": 41,
+          "funclet_end_evidence": {
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              23361161,
+              29
+            ],
+            [
+              23361190,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 14,
+            "REL32_1": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3425472,
+          "size": 345,
+          "symbol": "?Function3444c0@Owner3444c0@@SAXPEAV?$BSSimpleList@PEAURecord3444c0@@@@0PEAV1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/Owner3444c0.cpp",
+          "source_revision": "778d09f2d4efe77c0d051414be7aae14f566a26a0f787f4eeba506c19edab3a7"
+        },
+        "symbol_map_sha256": "ee29886a3205bf2e06bd4375e55481f679aa31d24b962ccd93c954be54949023",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x3444c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/Owner3444c0.cpp",
+    "digest": "778d09f2d4efe77c0d051414be7aae14f566a26a0f787f4eeba506c19edab3a7",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsscript/Owner3444c0.cpp",
+      "reconstruction/bsscript/Owner3444c0.h",
+      "reconstruction/bsscript/Script_344620.h",
+      "reconstruction/skyrim_shared/world/TESRegionDataLandscape.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ee29886a3205bf2e06bd4375e55481f679aa31d24b962ccd93c954be54949023.json",
+    "sha256": "ee29886a3205bf2e06bd4375e55481f679aa31d24b962ccd93c954be54949023"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

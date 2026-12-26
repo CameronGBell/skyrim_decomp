@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f777ac414d6ab130dc417ec2e430b26ad11112ac562a48bd410d27fd5a148ee5.json",
+  "versions": [
+    {
+      "sha256": "f777ac414d6ab130dc417ec2e430b26ad11112ac562a48bd410d27fd5a148ee5",
+      "base": null,
+      "added": [
+        "?inflate_table@@YAHW4codetype@@PEAGIPEAPEAUcode@@PEAI1@Z",
+        "?dbase@@3QBGB",
+        "?dext@@3QBGB",
+        "?lbase@@3QBGB",
+        "?lext@@3QBGB"
+      ]
+    }
+  ]
+}

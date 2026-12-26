@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/617b07c26775e209679f578790cd3cb67ad66bf6d50536181492fbcfaeb02284.json",
+  "versions": [
+    {
+      "sha256": "617b07c26775e209679f578790cd3cb67ad66bf6d50536181492fbcfaeb02284",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Function107c70@@YAXXZ",
+        "?g_renderPassPool_107c70@@3URenderPassPool_107c70@@A",
+        "memset"
+      ]
+    }
+  ]
+}

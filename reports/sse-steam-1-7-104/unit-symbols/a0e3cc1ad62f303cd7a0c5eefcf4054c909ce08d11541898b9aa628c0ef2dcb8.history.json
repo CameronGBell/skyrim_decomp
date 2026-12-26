@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0e3cc1ad62f303cd7a0c5eefcf4054c909ce08d11541898b9aa628c0ef2dcb8.json",
+  "versions": [
+    {
+      "sha256": "a0e3cc1ad62f303cd7a0c5eefcf4054c909ce08d11541898b9aa628c0ef2dcb8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateFollowerTempList@ProcessLists@@QEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?GetCurrentPackageTarget@Actor@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function6e9350@AIProcess@@QEAAXPEAVActor@@PEAVTESPackage@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetPackageRadiusActorToRefTarget@TESPackage@@QEAAMPEAVActor@@_N@Z",
+        "?Function69fea0@Actor@@QEAAXPEAV1@M@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

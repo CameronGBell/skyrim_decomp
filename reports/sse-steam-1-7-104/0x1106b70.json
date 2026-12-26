@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "486821862803c83d65c2bc8c764387923692231e39f26a7f1b600e827a5cb90f",
+        "object_sha256": "3a1c0d4b25644595fa035167b462302e8f3bd4d51170664f1e74c97c128b2e3a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -37,6 +37,7 @@
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkRefPtr.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
           "reconstruction/bshavok/hkbBehaviorClient_1105bd0.h",
@@ -51,18 +52,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "45073f0644bc95122ded1fcde56c27cb42fd4e45",
+    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "50fde3b2647b37b4622e24e47bd6267019769ff1",
+    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +76,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51886561043,
+    "run_id": 51887779028,
     "rva": "0x1106b70",
     "schema": 2,
-    "source_sha256": "2c5a9bf09c3a318f48c1ada09fafff66aefbd944b562210c3f84b13394044bed",
+    "source_sha256": "f8517fa29222c9486456de8a052535188542b7e7db0d9fa506e20fc7006d6f02",
     "status": "pass",
     "symbols": [
       "?Function1106b70@hkbBehaviorClient_1105bd0@@QEAAXPEBVhkbBehaviorEventsInfo_1105bd0@@@Z"
@@ -107,14 +108,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f417027ff8e5264450c633693940918511d8e45e8897e3a35097041590826a07",
           "code_sections": 1,
-          "object_sha256": "486821862803c83d65c2bc8c764387923692231e39f26a7f1b600e827a5cb90f"
+          "object_sha256": "3a1c0d4b25644595fa035167b462302e8f3bd4d51170664f1e74c97c128b2e3a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -176,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
-          "source_revision": "2c5a9bf09c3a318f48c1ada09fafff66aefbd944b562210c3f84b13394044bed"
+          "source_revision": "f8517fa29222c9486456de8a052535188542b7e7db0d9fa506e20fc7006d6f02"
         },
         "symbol_map_sha256": "ba43ac0abd1e06f1d1ce50c260f38c6c83918aac4843e4039d2adb5ae23a7446",
         "target": {
@@ -189,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
-    "digest": "2c5a9bf09c3a318f48c1ada09fafff66aefbd944b562210c3f84b13394044bed",
+    "digest": "f8517fa29222c9486456de8a052535188542b7e7db0d9fa506e20fc7006d6f02",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -201,6 +202,7 @@
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkRefPtr.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkbBehaviorClient_1105bd0.cpp",
       "reconstruction/bshavok/hkbBehaviorClient_1105bd0.h",

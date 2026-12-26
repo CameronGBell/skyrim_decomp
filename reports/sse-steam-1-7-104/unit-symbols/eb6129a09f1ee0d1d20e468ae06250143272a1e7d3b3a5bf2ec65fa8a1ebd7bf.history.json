@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb6129a09f1ee0d1d20e468ae06250143272a1e7d3b3a5bf2ec65fa8a1ebd7bf.json",
+  "versions": [
+    {
+      "sha256": "eb6129a09f1ee0d1d20e468ae06250143272a1e7d3b3a5bf2ec65fa8a1ebd7bf",
+      "base": null,
+      "added": [
+        "?InitLoadGame@BGSProcedureEscortExecState@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?GetActor@BGSLoadFormData@@QEAAPEAVActor@@XZ",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?SetEscortingPlayer@ActorProcess@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

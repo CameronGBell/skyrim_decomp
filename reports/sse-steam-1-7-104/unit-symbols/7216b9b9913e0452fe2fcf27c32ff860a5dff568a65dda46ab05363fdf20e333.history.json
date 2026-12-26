@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7216b9b9913e0452fe2fcf27c32ff860a5dff568a65dda46ab05363fdf20e333.json",
+  "versions": [
+    {
+      "sha256": "7216b9b9913e0452fe2fcf27c32ff860a5dff568a65dda46ab05363fdf20e333",
+      "base": null,
+      "added": [
+        "__real@4000c152382d7366",
+        "__real@3ff0c152382d7366",
+        "__real@3ff0000000000000",
+        "__real@4008000000000000",
+        "__real@3ff8000000000000",
+        "__real@3fe0000000000000",
+        "__real@4010c152382d7366",
+        "__real@400921fb54442d18",
+        "__real@4014f1a6c638d03f",
+        "?ConvertHsiToRgb@@YAXNNNAEAN00@Z",
+        "tan",
+        "sqrt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4ece137c12fee23e77213e3b4974c94391dd2e78e4d744e547b8daffff488a3d.json",
+  "versions": [
+    {
+      "sha256": "4ece137c12fee23e77213e3b4974c94391dd2e78e4d744e547b8daffff488a3d",
+      "base": null,
+      "added": [
+        "?Function1011620@@YAXPEBUPixelShader1011620@@PEAUShaderFile1011620@@@Z",
+        "?Write@BSIOStreamTraits@@QEAA_KPEBXI@Z",
+        "?g_constantBuffers3331dc0@@3PAPEAUID3D11Buffer@@A",
+        "?g_constantBuffers3331d20@@3PAPEAUID3D11Buffer@@A",
+        "?g_constantBuffers3331c80@@3PAPEAUID3D11Buffer@@A"
+      ]
+    }
+  ]
+}

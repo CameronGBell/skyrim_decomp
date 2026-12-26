@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/523b85a902f193efd6db59888c872003afa40f8a1a4dcb86a9f83452e233bf34.json",
+  "versions": [
+    {
+      "sha256": "523b85a902f193efd6db59888c872003afa40f8a1a4dcb86a9f83452e233bf34",
+      "base": null,
+      "added": [
+        "??0MovementArbiter_12207f0@@QEAA@XZ",
+        "_Init_thread_epoch",
+        "??_7MovementArbiter_12207f0@@6B@",
+        "?$TSS0@?1??GetNullMovementState12207f0@@YAPEAVMovementState12207f0@@XZ@4HA",
+        "?state@?1??GetNullMovementState12207f0@@YAPEAVMovementState12207f0@@XZ@4VNullMovementState12207f0@@A",
+        "_Init_thread_header",
+        "??_7NullMovementState12207f0@@6B@",
+        "??__Fstate@?1??GetNullMovementState12207f0@@YAPEAVMovementState12207f0@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

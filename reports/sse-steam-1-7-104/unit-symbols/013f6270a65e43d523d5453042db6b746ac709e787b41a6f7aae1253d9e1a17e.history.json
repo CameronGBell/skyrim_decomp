@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/013f6270a65e43d523d5453042db6b746ac709e787b41a6f7aae1253d9e1a17e.json",
+  "versions": [
+    {
+      "sha256": "013f6270a65e43d523d5453042db6b746ac709e787b41a6f7aae1253d9e1a17e",
+      "base": null,
+      "added": [
+        "?GetAllMatchingInfos@TESQuest@@QEAA_NW4DIALOGUE_TYPE@@W4DIALOGUE_SUBTYPE@@PEAVTESObjectREFR@@2PEAV?$BSTArray@PEAVTESTopicInfo@@VBSTArrayHeapAllocator@@@@_NPEAVTESTopic@@PEAVBGSDialogueBranch@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?Find@BranchTopicMap@@QEBA_NAEBQEAVBGSDialogueBranch@@AEAPEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@@Z",
+        "??$ForEach@VGetAllMatchingInfosFunctor@TESQuest@@@?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@QEAAXAEAVGetAllMatchingInfosFunctor@TESQuest@@@Z"
+      ]
+    }
+  ]
+}

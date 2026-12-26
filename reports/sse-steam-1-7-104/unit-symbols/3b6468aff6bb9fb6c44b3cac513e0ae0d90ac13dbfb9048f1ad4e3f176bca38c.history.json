@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b6468aff6bb9fb6c44b3cac513e0ae0d90ac13dbfb9048f1ad4e3f176bca38c.json",
+  "versions": [
+    {
+      "sha256": "3b6468aff6bb9fb6c44b3cac513e0ae0d90ac13dbfb9048f1ad4e3f176bca38c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0CombatBehaviorContextMagic@@QEAA@PEAVCombatInventoryItemMagic@@@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function1536e0@BGSEquipSlot@@QEBAIXZ",
+        "?GetAVEffect@MagicItem@@QEAAPEAVEffectSetting@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatProjectileAimController@@QEAA@PEAVCombatController@@PEAVTESForm@@PEAVMagicItem@@PEAVNiNode@@MI@Z",
+        "?fCombatMagicConcentrationAimVariance@@3VSetting@@A",
+        "?fCombatMagicImmediateAimVariance@@3VSetting@@A",
+        "??1?$NiPointer@VCombatMagicCaster@@@@QEAA@XZ",
+        "??1?$NiPointer@VCombatProjectileAimController@@@@QEAA@XZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

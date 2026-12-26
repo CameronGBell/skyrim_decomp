@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function1a8ce0@TES_1a8ce0@@QEAAXXZ": {
+      "rva": 1740000,
+      "size": 393
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?g_modelsPreloaded_219f204@@3_NA": {
+      "rva": 35254788,
+      "size": null
+    },
+    "?$TSS0@?1??Function1a8ce0@TES_1a8ce0@@QEAAXXZ@4HA": {
+      "rva": 35254848,
+      "size": null
+    },
+    "?paths@?1??Function1a8ce0@TES_1a8ce0@@QEAAXXZ@4QBQEBDB": {
+      "rva": 35254792,
+      "size": null
+    },
+    "?DemandModel_fc92c0@@YAHPEBDAEAV?$NiPointer@VNiAVObject1a8e70@@@@AEBUModelArgs_1a8ce0@@@Z": {
+      "rva": 16552640,
+      "size": null
+    },
+    "?AddTemporaryParticleObjectToCache@TES@@QEAAXPEAVNiAVObject1a8e70@@@Z": {
+      "rva": 1740400,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "?g_modelPath_20a66c8@@3PEBDEB": {
+      "rva": 34236104,
+      "size": null
+    },
+    "?g_modelPath_20a66e0@@3PEBDEB": {
+      "rva": 34236128,
+      "size": null
+    },
+    "?g_modelPath_20a94e8@@3PEBDEB": {
+      "rva": 34247912,
+      "size": null
+    },
+    "?g_modelPath_20a6710@@3PEBDEB": {
+      "rva": 34236176,
+      "size": null
+    },
+    "?g_modelPath_20a6758@@3PEBDEB": {
+      "rva": 34236248,
+      "size": null
+    },
+    "?g_modelPath_20a6728@@3PEBDEB": {
+      "rva": 34236200,
+      "size": null
+    },
+    "?g_modelPath_20a66b0@@3PEBDEB": {
+      "rva": 34236080,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1?$NiPointer@VNiAVObject1a8e70@@@@QEAA@XZ": {
+      "rva": 1340400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a8ce0@TES_1a8ce0@@QEAAXXZ",
+        "rva": "0x1a8ce0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelsPreloaded_219f204@@3_NA",
+        "rva": "0x219f204",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??Function1a8ce0@TES_1a8ce0@@QEAAXXZ@4HA",
+        "rva": "0x219f240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?paths@?1??Function1a8ce0@TES_1a8ce0@@QEAAXXZ@4QBQEBDB",
+        "rva": "0x219f208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DemandModel_fc92c0@@YAHPEBDAEAV?$NiPointer@VNiAVObject1a8e70@@@@AEBUModelArgs_1a8ce0@@@Z",
+        "rva": "0xfc92c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddTemporaryParticleObjectToCache@TES@@QEAAXPEAVNiAVObject1a8e70@@@Z",
+        "rva": "0x1a8e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a66c8@@3PEBDEB",
+        "rva": "0x20a66c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a66e0@@3PEBDEB",
+        "rva": "0x20a66e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a94e8@@3PEBDEB",
+        "rva": "0x20a94e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a6710@@3PEBDEB",
+        "rva": "0x20a6710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a6758@@3PEBDEB",
+        "rva": "0x20a6758",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a6728@@3PEBDEB",
+        "rva": "0x20a6728",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modelPath_20a66b0@@3PEBDEB",
+        "rva": "0x20a66b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiAVObject1a8e70@@@@QEAA@XZ",
+        "rva": "0x1473f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

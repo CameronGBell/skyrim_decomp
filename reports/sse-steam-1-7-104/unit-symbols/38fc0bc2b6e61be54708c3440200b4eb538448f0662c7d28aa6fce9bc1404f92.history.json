@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/38fc0bc2b6e61be54708c3440200b4eb538448f0662c7d28aa6fce9bc1404f92.json",
+  "versions": [
+    {
+      "sha256": "38fc0bc2b6e61be54708c3440200b4eb538448f0662c7d28aa6fce9bc1404f92",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateHighActors@ProcessLists@@QEAAXM_NPEAVJobList@@@Z",
+        "?g_operationsMeter31e7768@@3PEAVBGSAIOperationsMeter@@EA",
+        "?NewFrame@BGSAIOperationsMeter@@QEAAXXZ",
+        "?Function6f0090@@YAXXZ",
+        "?g_actorJobs3245528@@3VActorUpdateJobArray@@A",
+        "?g_activeHalf3245504@@3JA",
+        "?g_closeActorCounts3245508@@3PAIA",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?UpdateActor@@YAXPEAX@Z",
+        "?QueueJob@JobList@@QEAAXP6AXPEAX@Z0PEBD@Z",
+        "??1ScopedMemoryContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?g_tlsMemoryContext@@3IA"
+      ]
+    }
+  ]
+}

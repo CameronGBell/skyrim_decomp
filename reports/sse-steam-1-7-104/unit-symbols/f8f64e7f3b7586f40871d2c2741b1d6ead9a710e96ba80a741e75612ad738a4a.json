@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RegisterWithJobQueue@hkbBehaviorJobQueueUtils_10e4b50@@SAXPEAVhkJobQueue_10e4b50@@@Z": {
+      "rva": 17714000,
+      "size": 130
+    },
+    "?PopBehaviorJob_10e4b50@@YAXXZ": {
+      "rva": 17714144,
+      "size": null
+    },
+    "?FinishBehaviorJob_10e4b50@@YAXXZ": {
+      "rva": 17714256,
+      "size": null
+    },
+    "?g_behaviorProcessFuncs_10e4b50@@3PAPEAXA": {
+      "rva": 53713544,
+      "size": null
+    },
+    "?ProcessGenerateBehaviorGraphJob_10e4b50@@YAXXZ": {
+      "rva": 12850816,
+      "size": null
+    },
+    "?ProcessFinishJob_10e4b50@@YAXXZ": {
+      "rva": 12851184,
+      "size": null
+    },
+    "?ProcessUpdateCharacterJob_10e4b50@@YAXXZ": {
+      "rva": 12851200,
+      "size": null
+    },
+    "?RegisterJobHandler@hkJobQueue_10e4b50@@QEAAXHUJobHandlers_10e4b50@@@Z": {
+      "rva": 12555904,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RegisterWithJobQueue@hkbBehaviorJobQueueUtils_10e4b50@@SAXPEAVhkJobQueue_10e4b50@@@Z",
+        "rva": "0x10e4b50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopBehaviorJob_10e4b50@@YAXXZ",
+        "rva": "0x10e4be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishBehaviorJob_10e4b50@@YAXXZ",
+        "rva": "0x10e4c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_behaviorProcessFuncs_10e4b50@@3PAPEAXA",
+        "rva": "0x3339a88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessGenerateBehaviorGraphJob_10e4b50@@YAXXZ",
+        "rva": "0xc41680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessFinishJob_10e4b50@@YAXXZ",
+        "rva": "0xc417f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessUpdateCharacterJob_10e4b50@@YAXXZ",
+        "rva": "0xc41800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterJobHandler@hkJobQueue_10e4b50@@QEAAXHUJobHandlers_10e4b50@@@Z",
+        "rva": "0xbf9680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

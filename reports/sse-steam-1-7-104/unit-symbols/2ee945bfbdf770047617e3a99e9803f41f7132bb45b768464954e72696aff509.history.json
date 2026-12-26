@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ee945bfbdf770047617e3a99e9803f41f7132bb45b768464954e72696aff509.json",
+  "versions": [
+    {
+      "sha256": "2ee945bfbdf770047617e3a99e9803f41f7132bb45b768464954e72696aff509",
+      "base": null,
+      "added": [
+        "?Function15c70b0@@YAXPEAUObj15c70b0@@_N@Z",
+        "?Helper_15c51c0@@YAXPEAUScroller15c70b0@@H@Z"
+      ]
+    }
+  ]
+}

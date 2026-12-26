@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cdebf01e901d35ca2391bf1b453439d97c1f8c8491fab214677d4e20df8c3f8c.json",
+  "versions": [
+    {
+      "sha256": "cdebf01e901d35ca2391bf1b453439d97c1f8c8491fab214677d4e20df8c3f8c",
+      "base": null,
+      "added": [
+        "?SetSize@?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@@QEAA_NI@Z",
+        "?SetSize@?$BSTArray@HV?$BSTSmallArrayHeapAllocator@$03@@@@QEAA_NI@Z",
+        "?AllocateBlock@BSTSmallArrayHeapAllocatorBase@@QEAA_NIII@Z",
+        "?ReallocateBlock@BSTSmallArrayHeapAllocatorBase@@QEAA_NIIIIII@Z"
+      ]
+    }
+  ]
+}

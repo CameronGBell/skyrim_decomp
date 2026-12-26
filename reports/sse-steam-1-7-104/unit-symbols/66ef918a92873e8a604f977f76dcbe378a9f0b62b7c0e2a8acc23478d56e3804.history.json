@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66ef918a92873e8a604f977f76dcbe378a9f0b62b7c0e2a8acc23478d56e3804.json",
+  "versions": [
+    {
+      "sha256": "66ef918a92873e8a604f977f76dcbe378a9f0b62b7c0e2a8acc23478d56e3804",
+      "base": null,
+      "added": [
+        "?Functione34760@@YAXPEAUTableOwner_e34760@@@Z",
+        "?Cleanup@SubObj_e34760@@QEAAXXZ",
+        "?Destroy@Item_e34760@@QEAAXXZ",
+        "?g_globalHeap_e34760@@3PEAVHeap_e34760@@EA",
+        "?ClearTable@TableOwner_e34760@@QEAAXXZ",
+        "?CleanupBase@TableOwner_e34760@@QEAAXXZ"
+      ]
+    }
+  ]
+}

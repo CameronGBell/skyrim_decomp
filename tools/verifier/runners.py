@@ -71,7 +71,7 @@ BACKENDS = ('boat', 'local', 'ssh', 'ci-hash')
 # either name addresses the same hash job.
 LOADERS = ('wine', 'native')
 HOST_ID = re.compile(r'[a-z0-9][a-z0-9-]{1,39}')
-TOOLSET_ID = re.compile(r'19\.\d+\.\d+')
+TOOLSET_ID = re.compile(r'(?:19|14)\.\d+\.\d+')
 # Everything on an ssh command line must survive PowerShell, cmd and POSIX shells unquoted.
 SAFE_TOKEN = re.compile(r'[A-Za-z0-9_:/\\.+=@-]+')
 RUN_NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,80}-[0-9a-f]{12}')

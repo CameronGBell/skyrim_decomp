@@ -1,0 +1,193 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "5bde8cfacd31d9fea5100f805bd2a581da605d46cd4f36afb02b30bbee7368cb",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/TriangleShape_1153cc0.cpp",
+          "reconstruction/bshavok/TriangleShape_1153cc0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "fea93f25f70228d4c9c00aedac38f5ef2d88a29f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "dba0f252f8ff323775dc8b0b2b05df58c265ab29",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b55ecaaade0c25beeaeb57368506bd329f44062e9ce2c5e78dd0e18e3670742a",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "024002be735c4c338d7c862099b701988db2306094e6e83adb90ac61f9b91938",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51900982217,
+    "rva": "0x1153cc0",
+    "schema": 2,
+    "source_sha256": "62e0a158ef5039f424be56ec1652a13807ff5e4244bde38ff0788570d50c2232",
+    "status": "pass",
+    "symbols": [
+      "?GetBoundingBox@TriangleShape_1153cc0@@UEBA?AUhkAabb_1153cc0@@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b55ecaaade0c25beeaeb57368506bd329f44062e9ce2c5e78dd0e18e3670742a",
+      "normalized_sha256": "024002be735c4c338d7c862099b701988db2306094e6e83adb90ac61f9b91938",
+      "rva": 18169024,
+      "size": 79
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/TriangleShape_1153cc0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x1153cc0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "f975001a8f0e9ab69438aef7f6e481c899f831bf77229a4d0e3dbf6d89465758",
+          "code_sections": 1,
+          "object_sha256": "5bde8cfacd31d9fea5100f805bd2a581da605d46cd4f36afb02b30bbee7368cb"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 75,
+          "code_bytes_total": 79,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18169024,
+          "size": 79,
+          "symbol": "?GetBoundingBox@TriangleShape_1153cc0@@UEBA?AUhkAabb_1153cc0@@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/TriangleShape_1153cc0.cpp",
+          "source_revision": "62e0a158ef5039f424be56ec1652a13807ff5e4244bde38ff0788570d50c2232"
+        },
+        "symbol_map_sha256": "c3a255a89eab057c0307f6d61d82214723229b84d2f874e338d0fa46d8060729",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1153cc0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/TriangleShape_1153cc0.cpp",
+    "digest": "62e0a158ef5039f424be56ec1652a13807ff5e4244bde38ff0788570d50c2232",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/TriangleShape_1153cc0.cpp",
+      "reconstruction/bshavok/TriangleShape_1153cc0.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c3a255a89eab057c0307f6d61d82214723229b84d2f874e338d0fa46d8060729.json",
+    "sha256": "c3a255a89eab057c0307f6d61d82214723229b84d2f874e338d0fa46d8060729"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4200d9763db77bf796c55a363ba8476c818f2177695d75b684f25d78088b932a.json",
+  "versions": [
+    {
+      "sha256": "4200d9763db77bf796c55a363ba8476c818f2177695d75b684f25d78088b932a",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__real@3f800000",
+        "__GSHandlerCheck",
+        "?Function1188340@@YAXPEAURendererState_1188340@@PEBUColorBGRA_1188340@@@Z",
+        "__security_cookie",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

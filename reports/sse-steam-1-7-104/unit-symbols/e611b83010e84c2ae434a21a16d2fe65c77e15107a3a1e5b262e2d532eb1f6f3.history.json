@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e611b83010e84c2ae434a21a16d2fe65c77e15107a3a1e5b262e2d532eb1f6f3.json",
+  "versions": [
+    {
+      "sha256": "e611b83010e84c2ae434a21a16d2fe65c77e15107a3a1e5b262e2d532eb1f6f3",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddActorToInitPackageLocationsQueue@ProcessLists@@QEAAXV?$BSPointerHandle@VActor@@@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetCurrentPackage@AIProcess@@QEAAPEAVActorPackage@@XZ",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?PushActorHandle78bb20@@YAXAEAV?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@AEBV?$BSPointerHandle@VActor@@@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1ScopedMemoryContext@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?g_tlsMemoryContext@@3IA"
+      ]
+    }
+  ]
+}

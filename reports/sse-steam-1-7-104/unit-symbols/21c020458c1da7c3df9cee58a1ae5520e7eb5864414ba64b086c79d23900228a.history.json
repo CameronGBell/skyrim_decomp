@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21c020458c1da7c3df9cee58a1ae5520e7eb5864414ba64b086c79d23900228a.json",
+  "versions": [
+    {
+      "sha256": "21c020458c1da7c3df9cee58a1ae5520e7eb5864414ba64b086c79d23900228a",
+      "base": null,
+      "added": [
+        "?CopyMembers@NiPathInterpolator_f64680@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?CopyMembers@NiKeyBasedInterpolator_f64680@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?UpdateCurve_f66a40@NiPathInterpolator_f64680@@QEAAXXZ",
+        "?NiMalloc_eac790@@YAPEAX_K@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

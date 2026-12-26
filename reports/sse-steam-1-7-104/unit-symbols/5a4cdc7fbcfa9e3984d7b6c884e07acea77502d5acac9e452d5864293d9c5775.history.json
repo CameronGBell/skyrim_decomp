@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a4cdc7fbcfa9e3984d7b6c884e07acea77502d5acac9e452d5864293d9c5775.json",
+  "versions": [
+    {
+      "sha256": "5a4cdc7fbcfa9e3984d7b6c884e07acea77502d5acac9e452d5864293d9c5775",
+      "base": null,
+      "added": [
+        "?ParseType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@PEBDAEAVhkTrackerTypeTreeCache_ab9aa0@@@Z",
+        "?GetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEBA?AVhkBool_ab9aa0@@PEBDPEAPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z",
+        "?Functionaa5a90@hkString@@SA_KPEBD@Z",
+        "?ParseNewType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@AEBUhkSubString_ab9aa0@@AEAVhkTrackerTypeTreeCache_ab9aa0@@@Z",
+        "?SetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEAAXPEBDPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z"
+      ]
+    }
+  ]
+}

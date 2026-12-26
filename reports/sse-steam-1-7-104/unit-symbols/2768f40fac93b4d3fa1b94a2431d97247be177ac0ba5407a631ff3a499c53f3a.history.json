@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2768f40fac93b4d3fa1b94a2431d97247be177ac0ba5407a631ff3a499c53f3a.json",
+  "versions": [
+    {
+      "sha256": "2768f40fac93b4d3fa1b94a2431d97247be177ac0ba5407a631ff3a499c53f3a",
+      "base": null,
+      "added": [
+        "__imp_rand",
+        "?MakeId@CreationsRequest@@SAHXZ",
+        "?all@CreationsRequest@@2V?$BSTArray@PEAVCreationsRequest@@VBSTArrayHeapAllocator@@@@A"
+      ]
+    }
+  ]
+}

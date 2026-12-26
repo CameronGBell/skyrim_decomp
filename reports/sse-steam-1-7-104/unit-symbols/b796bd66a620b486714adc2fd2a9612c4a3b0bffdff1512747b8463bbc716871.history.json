@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b796bd66a620b486714adc2fd2a9612c4a3b0bffdff1512747b8463bbc716871.json",
+  "versions": [
+    {
+      "sha256": "b796bd66a620b486714adc2fd2a9612c4a3b0bffdff1512747b8463bbc716871",
+      "base": null,
+      "added": [
+        "?GetTypeDefinitions@hkDefaultMemoryTracker_abea30@@UEAA_KPEAPEBUTypeDefinition_abea30@@@Z",
+        "?GetFirst@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@XZ",
+        "?IsValid@TypeMap_abea30@@QEBA?AVhkBool_abea30@@PEAUTypeMapPosition_abea30@@@Z",
+        "?GetValue@TypeMap_abea30@@QEBAPEBUTypeDefinition_abea30@@PEAUTypeMapPosition_abea30@@@Z",
+        "?GetNext@TypeMap_abea30@@QEBAPEAUTypeMapPosition_abea30@@PEAU2@@Z"
+      ]
+    }
+  ]
+}

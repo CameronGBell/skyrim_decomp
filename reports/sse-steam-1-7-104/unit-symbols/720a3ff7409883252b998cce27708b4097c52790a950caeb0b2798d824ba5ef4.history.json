@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/720a3ff7409883252b998cce27708b4097c52790a950caeb0b2798d824ba5ef4.json",
+  "versions": [
+    {
+      "sha256": "720a3ff7409883252b998cce27708b4097c52790a950caeb0b2798d824ba5ef4",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Enter@CombatBehaviorPursueTarget@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@PEAVTESObjectREFR@@MI@Z",
+        "?Start@CombatPath@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

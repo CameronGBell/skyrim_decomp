@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessMessage@LoadWaitSpinner@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z": {
+      "rva": 6000208,
+      "size": 452
+    },
+    "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z": {
+      "rva": 18279904,
+      "size": null
+    },
+    "?g_fadeOutMethod18f51e0@@3QBDB": {
+      "rva": 26169824,
+      "size": null
+    },
+    "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z": {
+      "rva": 13590880,
+      "size": null
+    },
+    "?g_fadeInMethod18f51d0@@3QBDB": {
+      "rva": 26169808,
+      "size": null
+    },
+    "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA": {
+      "rva": 52575840,
+      "size": null
+    },
+    "?AddEventSink@?$BSTEventSource@UBGSSaveLoadManagerEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSSaveLoadManagerEvent@@@@@Z": {
+      "rva": 6002304,
+      "size": null
+    },
+    "?Function5b91b0@LoadWaitSpinner@@QEAAXXZ": {
+      "rva": 6001072,
+      "size": null
+    },
+    "?Function5b9170@LoadWaitSpinner@@QEAAXXZ": {
+      "rva": 6001008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessMessage@LoadWaitSpinner@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z",
+        "rva": "0x5b8e50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z",
+        "rva": "0x116ede0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeOutMethod18f51e0@@3QBDB",
+        "rva": "0x18f51e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "rva": "0xcf6160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeInMethod18f51d0@@3QBDB",
+        "rva": "0x18f51d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "rva": "0x3223e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEventSink@?$BSTEventSource@UBGSSaveLoadManagerEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSSaveLoadManagerEvent@@@@@Z",
+        "rva": "0x5b9680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b91b0@LoadWaitSpinner@@QEAAXXZ",
+        "rva": "0x5b91b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b9170@LoadWaitSpinner@@QEAAXXZ",
+        "rva": "0x5b9170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

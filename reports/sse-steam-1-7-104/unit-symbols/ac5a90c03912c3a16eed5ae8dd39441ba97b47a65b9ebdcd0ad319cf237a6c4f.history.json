@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac5a90c03912c3a16eed5ae8dd39441ba97b47a65b9ebdcd0ad319cf237a6c4f.json",
+  "versions": [
+    {
+      "sha256": "ac5a90c03912c3a16eed5ae8dd39441ba97b47a65b9ebdcd0ad319cf237a6c4f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Run@LoadGameMissingContentCallBack@@UEAAXW4Message@IMessageBoxCallback@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Request_62b950@@QEAA@AEAPEAXI_N1@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?sub_14058C2E0@Thread@BGSSaveLoadManager@@QEAAXPEAV?$BSTSmartPointer@VRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z",
+        "?Function9a77c0@@YAXXZ",
+        "?g_shownProgress20baf10@@3UShownProgress20baf10@@A",
+        "?Function62e6a0@@YAPEAVBSUIMessageData@@AEBVBSFixedString@@@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

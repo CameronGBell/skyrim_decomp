@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06b4e84efe8f99050093b20f98ae9830702ae0605c6e8f4a46fdcf1e950b7cad.json",
+  "versions": [
+    {
+      "sha256": "06b4e84efe8f99050093b20f98ae9830702ae0605c6e8f4a46fdcf1e950b7cad",
+      "base": null,
+      "added": [
+        "__real@3c008081",
+        "__real@3f800000",
+        "?UnpackSkinnedVertices@BSTempEffectGeometryDecal_4ad230@@SAXPEBEPEAUFloat4_4ad230@@11PEAEI_KPEA_N@Z",
+        "?Functionfde8b0@@YAMG@Z"
+      ]
+    }
+  ]
+}

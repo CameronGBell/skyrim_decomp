@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@5f800000": {
+      "rva": 28688528,
+      "size": null
+    },
+    "__real@3f317218": {
+      "rva": 27425356,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?SetRawCapacity@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAX_K@Z": {
+      "rva": 14706336,
+      "size": 425
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "logf": {
+      "rva": 22714684,
+      "size": null
+    },
+    "??RHashe066a0@@QEBA_KAEBVKeye066a0@@@Z": {
+      "rva": 14695888,
+      "size": null
+    },
+    "??$Add@VKeye066a0@@@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAXAEBVKeye066a0@@_K@Z": {
+      "rva": 14693840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@5f800000",
+        "rva": "0x1b5c090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f317218",
+        "rva": "0x1a27a4c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xe066a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "logf",
+        "rva": "0x15a993c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??RHashe066a0@@QEBA_KAEBVKeye066a0@@@Z",
+        "rva": "0xe03dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$Add@VKeye066a0@@@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAXAEBVKeye066a0@@_K@Z",
+        "rva": "0xe035d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

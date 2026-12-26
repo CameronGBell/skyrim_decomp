@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?NewNode@hkTrackerTypeTreeCache_abe170@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z": {
+      "rva": 11264368,
+      "size": 101
+    },
+    "?AddSpace@hkFreeList_abe170@@IEAAPEAXXZ": {
+      "rva": 11255632,
+      "size": null
+    },
+    "??0hkTrackerTypeTreeNode@@QEAA@H@Z": {
+      "rva": 11254096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?NewNode@hkTrackerTypeTreeCache_abe170@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z",
+        "rva": "0xabe170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddSpace@hkFreeList_abe170@@IEAAPEAXXZ",
+        "rva": "0xabbf50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkTrackerTypeTreeNode@@QEAA@H@Z",
+        "rva": "0xabb950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1396d1ded578a2a3052d419ed03ad057e6c691db6b053292d7af9bc67144a67f.json",
+  "versions": [
+    {
+      "sha256": "1396d1ded578a2a3052d419ed03ad057e6c691db6b053292d7af9bc67144a67f",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ContactPointAddedCallback@BGSAcousticSpaceListener@@UEAA_NAEAUhkpRootCdPoint@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?spSingleton@?$BSTSingletonSDM@VPlayerCamera@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVPlayerCamera@@EA",
+        "?FindCollidableRef@TESHavokUtilities@@SAPEAVTESObjectREFR@@PEBVhkpCollidable@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?Activate@BGSAcousticSpace@@QEAAXXZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

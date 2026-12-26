@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8353fd593bae62c5da90448ae91840a9dcb563cdd39ae68f5ba48432103725e9.json",
+  "versions": [
+    {
+      "sha256": "8353fd593bae62c5da90448ae91840a9dcb563cdd39ae68f5ba48432103725e9",
+      "base": null,
+      "added": [
+        "__real@2f800000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Enter@CombatBehaviorBlockAttack@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetCurrentAttackData@Actor@@QEAAAEAV?$NiPointer@VBGSAttackData@@@@XZ",
+        "?fCombatBlockAttackStrikeAngleMult@@3VSetting@@A",
+        "?IsTargetWithinStrikeAngle@CombatUtilities@@SA_NPEAVActor@@0AEBUNiPoint3@@1PEAVBGSAttackData@@MPEAM_N@Z",
+        "?fCombatBlockAttackReachMult@@3VSetting@@A",
+        "?GetWeapon@Actor@@QEAAPEAVTESObjectWEAP@@_N@Z",
+        "?GetWeaponReach@CombatUtilities@@SAMPEAVTESObjectREFR@@PEAVTESObjectWEAP@@@Z",
+        "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@0@Z",
+        "?fCombatAnticipateTime@@3VSetting@@A",
+        "?CalculateAnticipatedDistanceSquared@CombatUtilities@@SAMPEAVActor@@0M@Z",
+        "?Execute@CombatAnimation@@SA_NPEAVActor@@I@Z",
+        "?Op1ea850@StaticSingleton@@SAPEAVSingle_1ea850@@XZ",
+        "?GetRandomNumber@@YAIPEAVSingle_1ea850@@I@Z",
+        "?g_clock324430c@@3MA",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

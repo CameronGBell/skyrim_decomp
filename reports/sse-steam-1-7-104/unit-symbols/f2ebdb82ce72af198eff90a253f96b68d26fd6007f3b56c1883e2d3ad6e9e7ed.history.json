@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f2ebdb82ce72af198eff90a253f96b68d26fd6007f3b56c1883e2d3ad6e9e7ed.json",
+  "versions": [
+    {
+      "sha256": "f2ebdb82ce72af198eff90a253f96b68d26fd6007f3b56c1883e2d3ad6e9e7ed",
+      "base": null,
+      "added": [
+        "__imp_GetLastError",
+        "__imp_FormatMessageA",
+        "__imp_LocalFree",
+        "__imp_GetCurrentThreadId",
+        "?OpenTES@TESFile@@QEAA_NW4OpenMode@NiFile@@_N@Z",
+        "?OpenInternal@TESFile@@AEAA_NPEAD0W4OpenMode@NiFile@@_N@Z",
+        "?GetFormType@TESFile@@QEAA?AW4FormType@@XZ",
+        "?Seek@TESFile@@QEAA_NI@Z",
+        "?GetCurrentSubRecordType@TESFile@@QEAAIXZ",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "?Duplicate@TESFile@@QEAAPEAV1@I@Z",
+        "?ReadFormHeader@TESFile@@AEAA_NXZ",
+        "?ReadChunkHeader@TESFile@@AEAA_NXZ",
+        "?DuplicateForThread@TESFile@@AEAAPEAV1@II@Z",
+        "?SeekRaw@TESFile@@AEAAXII@Z",
+        "?ConvertFormType@@YA?AW4FormType@@I@Z",
+        "?g_seekOrigin@@3IB",
+        "?g_threadSafeFiles@@3_NA",
+        "?g_tes4RecordType@@3IA",
+        "?singleton@Main@@2PEAV1@EA",
+        "?CopyBytes@@YAXPEAX_KPEBX1@Z",
+        "?Read@BSFile@@QEAAIPEAXI@Z",
+        "?g_secondRecordType@@3IA",
+        "?IsReservedFormID@@YA_NI@Z",
+        "?Function1cdf30@TESFile@@QEAAXI@Z",
+        "?Function1cdd10Stub@@YAXPEAVTESFile@@II@Z",
+        "?GetReadPart@TESFile@@QEAAMXZ"
+      ]
+    }
+  ]
+}

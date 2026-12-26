@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdd04fd41c38260cf292af897799edd1cd625178e81e912f90d00c9a9b27d112.json",
+  "versions": [
+    {
+      "sha256": "fdd04fd41c38260cf292af897799edd1cd625178e81e912f90d00c9a9b27d112",
+      "base": null,
+      "added": [
+        "??1SingletonObject_10c35e0@@UEAA@XZ",
+        "??_7SingletonBase10c35e0@@6B@",
+        "?instance@InstanceHolder10c35e0@@2PEAVSingletonObject_10c35e0@@EA"
+      ]
+    }
+  ]
+}

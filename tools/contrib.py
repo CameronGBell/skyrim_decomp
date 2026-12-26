@@ -889,7 +889,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         if not same_file(wrapper['BINDIR'], tool['bin']):
             second = SECOND_TOOLCHAINS.get(recipe_toolset(root, recipe_rel))
             raise Stop(MISSING, 'the compiler wrapper selects a different toolset from the recipe pin',
-                       f'{ctx.cli} setup --toolchain {second["alias"]} --accept-vs2015-license   '
+                       f'{ctx.cli} setup --toolchain {second["alias"]} {second["flag"]}   '
                        '(reinstalls it; a person accepts the licence first)' if second else f'{ctx.cli} doctor')
         problem = unit_build.include_problem(wrapper['INCLUDE'], wrapper['BASE'])
         if problem:
@@ -918,7 +918,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
-    problem = object_problem(obj.read_bytes())
+    problem = object_problem(obj.read_bytes(), vs2005=recipe_toolset(root, recipe_rel) == '14.00.50727')
     if problem:
         obj.unlink()
         raise Stop(COMPILE, f'the compiled object has {problem}',
@@ -1740,7 +1740,7 @@ def cmd_doctor(ctx, args):
         add(f'compiler {tid} ({info["alias"]})', second['status'] == 'ok',
             f'cl {tid} at {second.get("bin")} matches its pin file' if second['status'] == 'ok'
             else f'not installed; only units whose Recipe: line names msvc-{tid}-* need it',
-            f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (a person accepts the licence first)',
+            f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   (a person accepts the licence first)',
             required=False)
     objdump = find_objdump(ctx)
     add('llvm-objdump (readable listing)', bool(objdump), objdump or 'not found; byte listing only',
@@ -2193,15 +2193,22 @@ def install_toolchain(ctx, accept):
 
 
 # Compilers other than the default one that a recipe may name: toolset id -> alias, the recipe a new unit gets,
-# what it builds, and the licence of the packages (tools/verifier/vs2015_u2.py installs both from Microsoft's
-# own images).
+# what it builds, the licence of the packages and the setup flag that accepts it, and the installer under
+# tools/verifier/ (each reads Microsoft's own image) with what it reads and what unpacks it outside Windows.
+VS2015_LICENCE = 'https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'
+# Microsoft gives no web page for these terms: they are on the image the compiler comes from.
+VISTA_SDK_LICENCE = ('License/License.htm on https://download.microsoft.com/download/4/2/6/'
+                     '42684501-9ec5-43dd-9dfe-c8c9dfa6a66f/6.1.6000.16384.10.WindowsSDK_Vista_Feb2007Update_rtm.DVD.Rel.iso')
 SECOND_TOOLCHAINS = {
     '19.00.23918': dict(alias='havok', recipe='reconstruction/recipes/msvc-19.00.23918-o2.json',
                         what='the Visual Studio 2015 Update 2 compiler (Havok code)',
-                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+                        licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
                         what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
-                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+                        licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
+    '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
+                        what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
+                        licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
 }
 
 
@@ -2227,7 +2234,7 @@ def second_toolchain_missing(ctx, repo, recipe):
         return None
     return Stop(MISSING, f'toolset {toolset} not installed: the unit\'s recipe {recipe} names a compiler that is not '
                 'installed here', f'{ctx.cli} setup --toolchain {SECOND_TOOLCHAINS[toolset]["alias"]} '
-                '--accept-vs2015-license   (a person accepts the licence first)', toolset=toolset)
+                f'{SECOND_TOOLCHAINS[toolset]["flag"]}   (a person accepts the licence first)', toolset=toolset)
 
 
 def install_second_toolchain(ctx, toolset, accept):
@@ -2244,27 +2251,31 @@ def install_second_toolchain(ctx, toolset, accept):
     if not accept:
         if not ctx.interactive:
             raise Stop(CONSENT, f'installing {info["what"]} accepts Microsoft\'s licence ({info["licence"]})',
-                       f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   '
+                       f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   '
                        '(only after a person has read and accepted it)', licence=info['licence'])
         if input('Do you accept this licence? Type "yes": ').strip().lower() != 'yes':
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
-    if not ctx.windows and not ctx.which('msiextract'):
-        raise Stop(MISSING, 'msiextract (msitools) is needed to unpack the compiler packages',
-                   'install msitools (brew install msitools, or apt install msitools) and rerun')
+    sdk = info['installer'] == 'vs2005_sdk.py'
+    unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if not ctx.windows and not ctx.which(unpacker):
+        raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
+                   f'install {package} (brew install {package}, or apt install {package}) and rerun')
     dest = ctx.shared_local / 'toolchains' / f'msvc-{toolset}'
     if dest.exists():
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier/vs2015_u2.py'), 'install', '--accept-license',
-           '--toolset', toolset, '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
+    cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier' / info['installer']), 'install', '--accept-license',
+           *([] if sdk else ['--toolset', toolset]), '--root', str(dest), '--sdk-from', pinned['root'],
+           '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about 16 MB read, about 1.5 GB on disk)')
+    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
+            'about 1.5 GB on disk)')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
         raise Stop(FAILED, 'the compiler install failed: ' + (proc.stderr or proc.stdout).strip()[-200:],
-                   f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (resumes)')
+                   f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   (resumes)')
     return check_toolchain(ctx, ctx.repo, info['recipe'])
 
 
@@ -2404,11 +2415,12 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
-            second = install_second_toolchain(ctx, wanted_second, getattr(args, 'accept_vs2015_license', False))
+            flag = SECOND_TOOLCHAINS[wanted_second]['flag']
+            second = install_second_toolchain(ctx, wanted_second, getattr(args, flag[2:].replace('-', '_'), False))
         if second['status'] != 'ok':
             raise Stop(MISSING, f'toolchain {wanted_second} after install: {second["status"]} '
                        f'{second.get("differing", "")}', f'{ctx.cli} doctor', steps=steps)
@@ -3549,7 +3561,7 @@ def start(ctx, args, quiet=False):
         second = second_toolchain_id(args.toolchain)
         if second is None:
             raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                       '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+                       '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
     recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
     sibling = sibling_section(ctx, cls, sorted(functions)) if cls and hints else []
@@ -5829,7 +5841,8 @@ def cmd_go(ctx, args):
                                     steamcmd=False, no_sibling=args.no_sibling, decompiler=getattr(args, 'decompiler', True),
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
-                                    accept_vs2015_license=getattr(args, 'accept_vs2015_license', False))
+                                    accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -5980,9 +5993,13 @@ def parser():
     s.add_argument('--accept-microsoft-license', action='store_true',
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
-                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*) or `vs2015u1` (Update 1, msvc-19.00.23506-*)')
+                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
+                   'or `vs2005` (msvc-14.00.50727-*)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
+    s.add_argument('--accept-vs2005-license', action='store_true',
+                   help='a person has read and accepted the Windows SDK Update for Windows Vista licence '
+                   '(for --toolchain vs2005)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
     s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
@@ -6027,7 +6044,7 @@ def parser():
                    help='use this owner for members or Function<rva> placeholders (label inferred names GUESS)')
     s.add_argument('--recipe')
     s.add_argument('--toolchain', help='build the unit with a second compiler: `havok` (VS 2015 Update 2) or '
-                   '`vs2015u1` (Update 1); writes its recipe on the unit\'s Recipe: line')
+                   '`vs2015u1` (Update 1) or `vs2005`; writes its recipe on the unit\'s Recipe: line')
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
@@ -6092,8 +6109,10 @@ def parser():
     s.add_argument('--exe')
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
-    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2) or `vs2015u1` (Update 1)')
+    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
+                   'or `vs2005`')
     s.add_argument('--accept-vs2015-license', action='store_true')
+    s.add_argument('--accept-vs2005-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

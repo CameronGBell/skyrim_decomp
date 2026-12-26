@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f501309cba8679aa3183b1977f126dd5ad6889e4cea3373390ccc5174723960b.json",
+  "versions": [
+    {
+      "sha256": "f501309cba8679aa3183b1977f126dd5ad6889e4cea3373390ccc5174723960b",
+      "base": null,
+      "added": [
+        "?CallPostFinish@ObjectList_c67780@@QEAAXXZ",
+        "?g_postFinishText_c67780@@3QBDB",
+        "?GetAttribute@Class_c67780@@QEBAPEBUVariant_c67780@@PEBD@Z"
+      ]
+    }
+  ]
+}

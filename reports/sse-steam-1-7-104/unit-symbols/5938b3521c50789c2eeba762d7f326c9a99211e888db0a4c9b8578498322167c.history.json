@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5938b3521c50789c2eeba762d7f326c9a99211e888db0a4c9b8578498322167c.json",
+  "versions": [
+    {
+      "sha256": "5938b3521c50789c2eeba762d7f326c9a99211e888db0a4c9b8578498322167c",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?AllocateFromPool@BSSmallBlockAllocator@@QEAAPEAXAEAUPool@BSSmallBlockAllocatorUtil@@_N@Z",
+        "?AllocBlockPage@BSSmallBlockAllocator@@QEAAPEAUBlockPage@BSSmallBlockAllocatorUtil@@AEAPEAD_N@Z",
+        "?AddPage@Pool@BSSmallBlockAllocatorUtil@@QEAAXPEAUBlockPage@2@PEAD@Z"
+      ]
+    }
+  ]
+}

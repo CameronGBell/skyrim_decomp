@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Pseudodistance@NiCapsuleTriIntersector_f46890@@UEBAMAEBUNiPoint3_f46890@@0M@Z": {
+      "rva": 16017552,
+      "size": 269
+    },
+    "?SqrDistance_f46890@@YAMAEBUNiSegment_f46890@@AEBUNiTrigon_f46890@@AEAM22@Z": {
+      "rva": 16020624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pseudodistance@NiCapsuleTriIntersector_f46890@@UEBAMAEBUNiPoint3_f46890@@0M@Z",
+        "rva": "0xf46890",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SqrDistance_f46890@@YAMAEBUNiSegment_f46890@@AEBUNiTrigon_f46890@@AEAM22@Z",
+        "rva": "0xf47490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

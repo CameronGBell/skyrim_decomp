@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1446cc0@@YAXPEAUHolder_1446cc0@@PEAUEntry_1446cc0@@@Z": {
+      "rva": 21261504,
+      "size": 249
+    },
+    "?Lock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z": {
+      "rva": 19846288,
+      "size": null
+    },
+    "??$_Emplace_reallocate@UEntry_1446cc0@@@?$vector@UEntry_1446cc0@@V?$HookedVectorAllocator@UEntry_1446cc0@@@@@std@@QEAAPEAUEntry_1446cc0@@QEAU2@$$QEAU2@@Z": {
+      "rva": 19774480,
+      "size": null
+    },
+    "?Unlock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z": {
+      "rva": 19846304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1446cc0@@YAXPEAUHolder_1446cc0@@PEAUEntry_1446cc0@@@Z",
+        "rva": "0x1446cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z",
+        "rva": "0x12ed490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@UEntry_1446cc0@@@?$vector@UEntry_1446cc0@@V?$HookedVectorAllocator@UEntry_1446cc0@@@@@std@@QEAAPEAUEntry_1446cc0@@QEAU2@$$QEAU2@@Z",
+        "rva": "0x12dbc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unlock_1446cc0@@YAXPEAULockObj_1446cc0@@@Z",
+        "rva": "0x12ed4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/537ce2d17b5f4084d2ba10071c0b742d8c9a3c49c8cbb61a0b91773858e351df.json",
+  "versions": [
+    {
+      "sha256": "537ce2d17b5f4084d2ba10071c0b742d8c9a3c49c8cbb61a0b91773858e351df",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindHorsetoRideOnLoad@Actor@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsOnMount@Actor@@QEBA_NXZ",
+        "?GetHorse@ExtraDataList@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function6b5f30@Actor@@QEAAPEAV1@_N@Z",
+        "?Function6d3720@Actor@@QEAA_NPEAV1@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MountInteraction@@QEAA@PEAVActor@@0@Z",
+        "?Function78cf30@@YAXAEBV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

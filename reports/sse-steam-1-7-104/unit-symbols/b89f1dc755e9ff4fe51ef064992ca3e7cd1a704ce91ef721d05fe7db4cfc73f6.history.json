@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b89f1dc755e9ff4fe51ef064992ca3e7cd1a704ce91ef721d05fe7db4cfc73f6.json",
+  "versions": [
+    {
+      "sha256": "b89f1dc755e9ff4fe51ef064992ca3e7cd1a704ce91ef721d05fe7db4cfc73f6",
+      "base": null,
+      "added": [
+        "?SetLost@CombatTarget@@QEAAX_N@Z",
+        "?g_time324430c@@3MA",
+        "__real@ff7fffff"
+      ]
+    }
+  ]
+}

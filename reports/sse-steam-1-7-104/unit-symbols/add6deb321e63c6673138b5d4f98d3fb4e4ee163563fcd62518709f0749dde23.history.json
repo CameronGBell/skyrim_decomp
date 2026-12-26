@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/add6deb321e63c6673138b5d4f98d3fb4e4ee163563fcd62518709f0749dde23.json",
+  "versions": [
+    {
+      "sha256": "add6deb321e63c6673138b5d4f98d3fb4e4ee163563fcd62518709f0749dde23",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?KillSDM@BGSTerrainManager@@SAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_object3203520@@3V?$NiPointer@VNiNode@@@@A",
+        "?g_object3203528@@3V?$NiPointer@VNiNode@@@@A",
+        "?g_object3203538@@3V?$NiPointer@VNiNode@@@@A",
+        "?g_object3203540@@3V?$NiPointer@VNiNode@@@@A",
+        "?g_object3203530@@3V?$NiPointer@VNiNode@@@@A",
+        "?spLODLandRootPerLevel@@3PAV?$NiPointer@VNiNode@@@@A",
+        "?DeallocateStaticData@BGSDistantTreeBlock@@SAXXZ",
+        "?DeallocateStaticData@BGSTerrainChunk@@SAX_N@Z",
+        "?g_updateManager3203350@@3PEAVBGSTerrainUpdateManager@@EA",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

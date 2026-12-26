@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7b38c23a3c01726faed058b109ce0fad098caf7b6f812bb540e2199e8ec741a.json",
+  "versions": [
+    {
+      "sha256": "f7b38c23a3c01726faed058b109ce0fad098caf7b6f812bb540e2199e8ec741a",
+      "base": null,
+      "added": [
+        "?GetHash@NameKeyHash_e16310@@QEBA_KAEBUNameKeye16310@@@Z",
+        "?BernsteinHashFunctionCIS@GString@@SA_KPEBX_K1@Z"
+      ]
+    }
+  ]
+}

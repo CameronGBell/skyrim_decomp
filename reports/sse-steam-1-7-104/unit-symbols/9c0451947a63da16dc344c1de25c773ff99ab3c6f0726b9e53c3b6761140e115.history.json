@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c0451947a63da16dc344c1de25c773ff99ab3c6f0726b9e53c3b6761140e115.json",
+  "versions": [
+    {
+      "sha256": "9c0451947a63da16dc344c1de25c773ff99ab3c6f0726b9e53c3b6761140e115",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function11cee90@MovementAgentPathFollowerStandard@@UEAA_NAEAM@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

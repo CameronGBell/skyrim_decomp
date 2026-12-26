@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__access": {
+      "rva": 24939784,
+      "size": null
+    },
+    "__imp__strnicmp": {
+      "rva": 24940912,
+      "size": null
+    },
+    "__imp_strcpy_s": {
+      "rva": 24941040,
+      "size": null
+    },
+    "__imp_strcat_s": {
+      "rva": 24941016,
+      "size": null
+    },
+    "?LookForFile@FileFinder_eb3e80@@QEAA?AW4FILE_LOCATION@1@PEADII@Z": {
+      "rva": 15416960,
+      "size": 352
+    },
+    "?FindFile@ArchiveManager_eb3e80@@SA_NPEBDI@Z": {
+      "rva": 15423504,
+      "size": null
+    },
+    "?g_flag20ce980@@3_NA": {
+      "rva": 34400641,
+      "size": null
+    },
+    "?g_flag20ce981@@3_NA": {
+      "rva": 34400640,
+      "size": null
+    },
+    "?SearchCWD@FileFinder_eb3e80@@QEAA_NII@Z": {
+      "rva": 15482736,
+      "size": null
+    },
+    "?SearchAlternateSubdirectories@FileFinder_eb3e80@@QEAA_NII@Z": {
+      "rva": 15482768,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__access",
+        "rva": "0x17c8d08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp__strnicmp",
+        "rva": "0x17c9170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_strcpy_s",
+        "rva": "0x17c91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_strcat_s",
+        "rva": "0x17c91d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookForFile@FileFinder_eb3e80@@QEAA?AW4FILE_LOCATION@1@PEADII@Z",
+        "rva": "0xeb3e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFile@ArchiveManager_eb3e80@@SA_NPEBDI@Z",
+        "rva": "0xeb5810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag20ce980@@3_NA",
+        "rva": "0x20ce981",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag20ce981@@3_NA",
+        "rva": "0x20ce980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SearchCWD@FileFinder_eb3e80@@QEAA_NII@Z",
+        "rva": "0xec3f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SearchAlternateSubdirectories@FileFinder_eb3e80@@QEAA_NII@Z",
+        "rva": "0xec3f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

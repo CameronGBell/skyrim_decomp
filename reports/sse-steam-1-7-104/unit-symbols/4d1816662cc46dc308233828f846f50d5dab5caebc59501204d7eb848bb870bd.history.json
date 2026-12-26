@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d1816662cc46dc308233828f846f50d5dab5caebc59501204d7eb848bb870bd.json",
+  "versions": [
+    {
+      "sha256": "4d1816662cc46dc308233828f846f50d5dab5caebc59501204d7eb848bb870bd",
+      "base": null,
+      "added": [
+        "__real@40000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MeasureTextWidth@UI_Text3_15e8680@@QEAAMXZ",
+        "??0HeapString@@QEAA@AEBV0@@Z",
+        "?g_drawTextManager369ade0@@3PEAVDrawTextManager15e8680@@EA",
+        "?GetTextExtent@DrawTextManager15e8680@@QEAA?AUTextExtent15e8680@@PEBDMPEBUTextParams15e8680@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "??1TextParams15e8680@@QEAA@XZ"
+      ]
+    }
+  ]
+}

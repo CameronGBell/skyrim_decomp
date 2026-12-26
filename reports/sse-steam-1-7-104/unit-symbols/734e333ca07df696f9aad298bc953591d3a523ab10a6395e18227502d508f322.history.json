@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/734e333ca07df696f9aad298bc953591d3a523ab10a6395e18227502d508f322.json",
+  "versions": [
+    {
+      "sha256": "734e333ca07df696f9aad298bc953591d3a523ab10a6395e18227502d508f322",
+      "base": null,
+      "added": [
+        "?Functione7e200@@YAXPEAUContainer_e7e200@@II_N@Z",
+        "?Grow_e7e200@@YAXPEAUContainer_e7e200@@_N@Z",
+        "?AddKey_e7e200@@YAXPEAUHashSet_e7e200@@PEAXPEBG@Z"
+      ]
+    }
+  ]
+}

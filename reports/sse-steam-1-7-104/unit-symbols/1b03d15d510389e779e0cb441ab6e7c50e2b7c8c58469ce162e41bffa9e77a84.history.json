@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b03d15d510389e779e0cb441ab6e7c50e2b7c8c58469ce162e41bffa9e77a84.json",
+  "versions": [
+    {
+      "sha256": "1b03d15d510389e779e0cb441ab6e7c50e2b7c8c58469ce162e41bffa9e77a84",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1393c30@@YAXPEAUStruct1393c30@@UParam1393c30@@@Z",
+        "__security_cookie",
+        "?AcquireSRWLockShared@@YAXPEAULock13052c0@@@Z",
+        "?Call1421990@Sink1393c30@@QEAAXUArg1393c30@@@Z",
+        "?ReleaseSRWLockShared@@YAXPEAULock13052c0@@@Z",
+        "??1Buffer1390cc0@@QEAA@XZ",
+        "__security_check_cookie",
+        "??1Param1393c30@@QEAA@XZ",
+        "??1SharedLockGuard13052c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

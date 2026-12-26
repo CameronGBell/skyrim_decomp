@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3274403dddf4940e28ac2ce62e9a92933012bc8f605b98662102a731ecf36da.json",
+  "versions": [
+    {
+      "sha256": "b3274403dddf4940e28ac2ce62e9a92933012bc8f605b98662102a731ecf36da",
+      "base": null,
+      "added": [
+        "?FreeFunction_284d60@@YA_NPEBVTESForm@@@Z",
+        "?FreeFunction_2a1150@@YA_NPEBVTESForm@@@Z"
+      ]
+    }
+  ]
+}

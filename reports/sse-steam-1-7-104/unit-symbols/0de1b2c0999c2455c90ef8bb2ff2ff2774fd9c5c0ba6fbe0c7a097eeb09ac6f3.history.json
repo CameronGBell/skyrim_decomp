@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0de1b2c0999c2455c90ef8bb2ff2ff2774fd9c5c0ba6fbe0c7a097eeb09ac6f3.json",
+  "versions": [
+    {
+      "sha256": "0de1b2c0999c2455c90ef8bb2ff2ff2774fd9c5c0ba6fbe0c7a097eeb09ac6f3",
+      "base": null,
+      "added": [
+        "?ProcessMessage@LoadWaitSpinner@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?ProcessMessage@IMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z",
+        "?g_fadeOutMethod18f51e0@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?g_fadeInMethod18f51d0@@3QBDB",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?AddEventSink@?$BSTEventSource@UBGSSaveLoadManagerEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSSaveLoadManagerEvent@@@@@Z",
+        "?Function5b91b0@LoadWaitSpinner@@QEAAXXZ",
+        "?Function5b9170@LoadWaitSpinner@@QEAAXXZ"
+      ]
+    }
+  ]
+}

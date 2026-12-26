@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91a3eab17eba82a2d33bae4d6c4acd93b8eb1ae9d8bf98a6e60ff0b3fa9d5cb8.json",
+  "versions": [
+    {
+      "sha256": "91a3eab17eba82a2d33bae4d6c4acd93b8eb1ae9d8bf98a6e60ff0b3fa9d5cb8",
+      "base": null,
+      "added": [
+        "local-32zn5zri-iitczfjl-hr6hphmk-her3jv5t-73r76oqk-ormol2kn-5e2q",
+        "?hkpFirstPersonGunKeyboardKeyEnum@@3PEBUhkClassEnum@@EB",
+        "?hkpFirstPersonGunMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

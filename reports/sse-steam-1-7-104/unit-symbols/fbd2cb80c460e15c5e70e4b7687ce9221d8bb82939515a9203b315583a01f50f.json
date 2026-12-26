@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function94e2d0@LockpickingMenu@@QEAAXXZ": {
+      "rva": 9757392,
+      "size": 249
+    },
+    "?g_val20baf5c_94e2d0@@3IA": {
+      "rva": 34320220,
+      "size": null
+    },
+    "?Calleecee410@@YAXIM@Z": {
+      "rva": 13558800,
+      "size": null
+    },
+    "?g_val20baf58_94e2d0@@3IA": {
+      "rva": 34320216,
+      "size": null
+    },
+    "?kModeName_94e2d0@@3QBDB": {
+      "rva": 26670200,
+      "size": null
+    },
+    "?Callee9350a0@@YAXPEBD@Z": {
+      "rva": 9654432,
+      "size": null
+    },
+    "?Calleecc9dd0@@YAXPEAX@Z": {
+      "rva": 13409744,
+      "size": null
+    },
+    "?g_sceneMgr_94e2d0@@3PEAXEA": {
+      "rva": 52627968,
+      "size": null
+    },
+    "?Callee98abb0@@YAXPEAX0@Z": {
+      "rva": 10005424,
+      "size": null
+    },
+    "?g_menuMgr_94e2d0@@3PEAXEA": {
+      "rva": 52297080,
+      "size": null
+    },
+    "?Callee95f580@@YAXPEAX0@Z": {
+      "rva": 9827712,
+      "size": null
+    },
+    "?Callee98adc0@@YAXPEAXI@Z": {
+      "rva": 10005952,
+      "size": null
+    },
+    "?g_blurMgr_94e2d0@@3PEAXEA": {
+      "rva": 52625432,
+      "size": null
+    },
+    "?Callee98caa0@@YAXPEAX@Z": {
+      "rva": 10013344,
+      "size": null
+    },
+    "?g_val20baf50_94e2d0@@3IA": {
+      "rva": 34320208,
+      "size": null
+    },
+    "?Callee20c650@@YAXPEAUModel_94e2d0@@@Z": {
+      "rva": 2147920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function94e2d0@LockpickingMenu@@QEAAXXZ",
+        "rva": "0x94e2d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_val20baf5c_94e2d0@@3IA",
+        "rva": "0x20baf5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleecee410@@YAXIM@Z",
+        "rva": "0xcee410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_val20baf58_94e2d0@@3IA",
+        "rva": "0x20baf58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kModeName_94e2d0@@3QBDB",
+        "rva": "0x196f478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee9350a0@@YAXPEBD@Z",
+        "rva": "0x9350a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Calleecc9dd0@@YAXPEAX@Z",
+        "rva": "0xcc9dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sceneMgr_94e2d0@@3PEAXEA",
+        "rva": "0x3230a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee98abb0@@YAXPEAX0@Z",
+        "rva": "0x98abb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_menuMgr_94e2d0@@3PEAXEA",
+        "rva": "0x31dfd78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee95f580@@YAXPEAX0@Z",
+        "rva": "0x95f580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee98adc0@@YAXPEAXI@Z",
+        "rva": "0x98adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blurMgr_94e2d0@@3PEAXEA",
+        "rva": "0x3230018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee98caa0@@YAXPEAX@Z",
+        "rva": "0x98caa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_val20baf50_94e2d0@@3IA",
+        "rva": "0x20baf50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee20c650@@YAXPEAUModel_94e2d0@@@Z",
+        "rva": "0x20c650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

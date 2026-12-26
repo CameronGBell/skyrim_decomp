@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CallMethodFormatted@GFxMovieRoot_d51eb0@@QEAA_NPEBDPEAUGFxMovieRoot_d4b2e0Target@@PEAUGFxMovieRoot_d4b2e0Value@@0PEAD@Z": {
+      "rva": 13939424,
+      "size": 334
+    },
+    "?SetKeyboardFocusTo@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@I@Z": {
+      "rva": 13967024,
+      "size": 388
+    },
+    "?MoveFocus@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@IH@Z": {
+      "rva": 13973856,
+      "size": 450
+    },
+    "?ResolveCharacter_d37030@@YAPEAVGFxMovieRoot_d4b2e0Character@@PEAUGFxMovieRoot_d51eb0Handle@@PEAVGFxMovieRoot_d51eb0@@@Z": {
+      "rva": 13856816,
+      "size": null
+    },
+    "??0GFxMovieRoot_d4b2e0Value@@QEAA@AEBU0@@Z": {
+      "rva": 13679264,
+      "size": null
+    },
+    "?CallFormatted_d26aa0@@YA_NAEBUGFxMovieRoot_d4b2e0Value@@PEAU1@PEAVGASObjectInterface@@PEAUGFxMovieRoot_d51eb0Environment@@PEBDPEAD4@Z": {
+      "rva": 13789856,
+      "size": null
+    },
+    "??1GFxMovieRoot_d4b2e0Value@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?Release@GRefCountNTSImpl@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?Release@GASObject_d116d0Collectable@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    },
+    "?g_globalHeap@@3PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?ResolveFocus_dd4cc0@GFxMovieRoot_d51eb0FocusHandler@@QEAAPEAVGFxMovieRoot_d51eb0Character@@PEAVGFxMovieRoot_d51eb0@@PEAV2@1PEAX@Z": {
+      "rva": 14503104,
+      "size": null
+    },
+    "?TransferKeyboardFocus@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@I@Z": {
+      "rva": 13966608,
+      "size": null
+    },
+    "?Release@GRefCountImpl@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?GetWeakProxy_cf31f0@GFxMovieRoot_d51eb0Character@@QEAAPEAUGFxMovieRoot_d51eb0WeakProxy@@XZ": {
+      "rva": 13578736,
+      "size": null
+    },
+    "?OnFocusChanged_dc40f0@GFxMovieRoot_d51eb0Environment@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@0I@Z": {
+      "rva": 14434544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CallMethodFormatted@GFxMovieRoot_d51eb0@@QEAA_NPEBDPEAUGFxMovieRoot_d4b2e0Target@@PEAUGFxMovieRoot_d4b2e0Value@@0PEAD@Z",
+        "rva": "0xd4b2e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetKeyboardFocusTo@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@I@Z",
+        "rva": "0xd51eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveFocus@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@IH@Z",
+        "rva": "0xd53960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveCharacter_d37030@@YAPEAVGFxMovieRoot_d4b2e0Character@@PEAUGFxMovieRoot_d51eb0Handle@@PEAVGFxMovieRoot_d51eb0@@@Z",
+        "rva": "0xd37030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GFxMovieRoot_d4b2e0Value@@QEAA@AEBU0@@Z",
+        "rva": "0xd0baa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CallFormatted_d26aa0@@YA_NAEBUGFxMovieRoot_d4b2e0Value@@PEAU1@PEAVGASObjectInterface@@PEAUGFxMovieRoot_d51eb0Environment@@PEBDPEAD4@Z",
+        "rva": "0xd26aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxMovieRoot_d4b2e0Value@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GASObject_d116d0Collectable@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveFocus_dd4cc0@GFxMovieRoot_d51eb0FocusHandler@@QEAAPEAVGFxMovieRoot_d51eb0Character@@PEAVGFxMovieRoot_d51eb0@@PEAV2@1PEAX@Z",
+        "rva": "0xdd4cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransferKeyboardFocus@GFxMovieRoot_d51eb0@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@I@Z",
+        "rva": "0xd51d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountImpl@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWeakProxy_cf31f0@GFxMovieRoot_d51eb0Character@@QEAAPEAUGFxMovieRoot_d51eb0WeakProxy@@XZ",
+        "rva": "0xcf31f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnFocusChanged_dc40f0@GFxMovieRoot_d51eb0Environment@@QEAAXPEAVGFxMovieRoot_d51eb0Character@@0I@Z",
+        "rva": "0xdc40f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

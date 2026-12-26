@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc8eec89c7369ea7de3396a2759c2cafc877322d8fd94d85b86937cffcdebec8.json",
+  "versions": [
+    {
+      "sha256": "fc8eec89c7369ea7de3396a2759c2cafc877322d8fd94d85b86937cffcdebec8",
+      "base": null,
+      "added": [
+        "?Get@Tablecc7090@@QEAA?AVhkRefVariantcc7090@@PEBD@Z",
+        "?Functioncc7010@Tablecc7090@@QEAAHPEBD@Z",
+        "??0hkRefVariantcc7090@@QEAA@AEBUhkVariant@@@Z",
+        "?AddReference@hkReferencedObject@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ"
+      ]
+    }
+  ]
+}

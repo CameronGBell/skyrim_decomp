@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b3719307a9bdbcba454ded90c7bb101d4a15f465e61a45252ae1e9fc787c114a",
+        "object_sha256": "903c14af6703727134a4e330baea06088802ede28239fb6fc321218b2941a497",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/MagicCaster_5cd440.h",
           "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.cpp",
           "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
           "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
         ]
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51889973957,
     "rva": "0x5d9020",
     "schema": 2,
-    "source_sha256": "1637e63eeb8fef9ab69444a181e2d1ee28ee5609b6991b4dfd22f938fff5a480",
+    "source_sha256": "eed28999583cf12b0e16e1f967f7fc69fb4255ed9816a15b283902281e584d81",
     "status": "pass",
     "symbols": [
       "?SaveGame@NonActorMagicCaster@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "171d112d2fa15ef89163c8841a633b25ddf82f8c8a2a826c74f1c6815c66f12a",
           "code_sections": 3,
-          "object_sha256": "b3719307a9bdbcba454ded90c7bb101d4a15f465e61a45252ae1e9fc787c114a"
+          "object_sha256": "903c14af6703727134a4e330baea06088802ede28239fb6fc321218b2941a497"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.cpp",
-          "source_revision": "1637e63eeb8fef9ab69444a181e2d1ee28ee5609b6991b4dfd22f938fff5a480"
+          "source_revision": "eed28999583cf12b0e16e1f967f7fc69fb4255ed9816a15b283902281e584d81"
         },
         "symbol_map_sha256": "2be16f656ef3f81b17722320151a6831c34f4eb32ddb18b52fca825e600d7b9e",
         "target": {
@@ -207,13 +208,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.cpp",
-    "digest": "1637e63eeb8fef9ab69444a181e2d1ee28ee5609b6991b4dfd22f938fff5a480",
+    "digest": "eed28999583cf12b0e16e1f967f7fc69fb4255ed9816a15b283902281e584d81",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/MagicCaster_5cd440.h",
       "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.cpp",
       "reconstruction/skyrim/magic/NonActorMagicCaster_5d9020.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h",
       "reconstruction/skyrim_shared/saveload/HandleManager18ff80_442be0.h"
     ]

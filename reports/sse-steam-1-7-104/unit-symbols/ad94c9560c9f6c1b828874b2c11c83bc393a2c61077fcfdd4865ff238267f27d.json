@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Functionfea1d0@BSTriShape@@QEAA_NPEAXM@Z": {
+      "rva": 16687568,
+      "size": 356
+    },
+    "?CreateDeepCopy@NiObject@@QEAAXAEAV?$NiPointer@VNiObject@@@@@Z": {
+      "rva": 15583808,
+      "size": null
+    },
+    "?Clone@NiObject@@QEAAPEAV1@XZ": {
+      "rva": 15583312,
+      "size": null
+    },
+    "?Functionfea5d0@BSTriShape@@QEAA_NPEAXMI@Z": {
+      "rva": 16688592,
+      "size": null
+    },
+    "?Functionfea340@BSTriShape@@QEAA_NPEAXM@Z": {
+      "rva": 16687936,
+      "size": null
+    },
+    "??1?$NiPointer@VNiObject@@@@QEAA@XZ": {
+      "rva": 1683184,
+      "size": null
+    },
+    "??1?$NiPointer@VNiSkinPartition@@@@QEAA@XZ": {
+      "rva": 2223232,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfea1d0@BSTriShape@@QEAA_NPEAXM@Z",
+        "rva": "0xfea1d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateDeepCopy@NiObject@@QEAAXAEAV?$NiPointer@VNiObject@@@@@Z",
+        "rva": "0xedca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@NiObject@@QEAAPEAV1@XZ",
+        "rva": "0xedc850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfea5d0@BSTriShape@@QEAA_NPEAXMI@Z",
+        "rva": "0xfea5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfea340@BSTriShape@@QEAA_NPEAXM@Z",
+        "rva": "0xfea340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiObject@@@@QEAA@XZ",
+        "rva": "0x19aef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiSkinPartition@@@@QEAA@XZ",
+        "rva": "0x21ec80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

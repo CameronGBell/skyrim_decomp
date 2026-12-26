@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e944696761539b70877a42f6ea99153fc8eeea04cde086d16fbf7e9b9ecd234.json",
+  "versions": [
+    {
+      "sha256": "9e944696761539b70877a42f6ea99153fc8eeea04cde086d16fbf7e9b9ecd234",
+      "base": null,
+      "added": [
+        "?LoadGame@IntSeenData_6669c0@@UEAAXPEAVBGSLoadFormBuffer_6669c0@@@Z",
+        "?LoadCount@BGSLoadFormBuffer_6669c0@@QEAAIXZ",
+        "??_7IntSeenData_6669c0@@6B@",
+        "?LoadData@BGSLoadFormBuffer_6669c0@@QEAAXPEAXII@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

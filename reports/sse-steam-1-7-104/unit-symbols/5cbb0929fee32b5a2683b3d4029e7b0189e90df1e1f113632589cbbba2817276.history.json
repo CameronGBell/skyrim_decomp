@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cbb0929fee32b5a2683b3d4029e7b0189e90df1e1f113632589cbbba2817276.json",
+  "versions": [
+    {
+      "sha256": "5cbb0929fee32b5a2683b3d4029e7b0189e90df1e1f113632589cbbba2817276",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?LinkObject@bhkTransformShape@@UEAAXAEAVNiStream@@@Z",
+        "?GetObjectFromLinkID@NiStream@@QEAAPEAVNiObject@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0bhkRefObject@@QEAA@XZ",
+        "??_7bhkShape@@6B@",
+        "?objectCount@bhkShape@@2IA",
+        "??_7bhkSphereRepShape@@6B@",
+        "?objectCount@bhkSphereRepShape@@2IA",
+        "??_7bhkConvexShape@@6B@",
+        "?objectCount@bhkConvexShape@@2IA",
+        "??_7bhkSphereShape@@6B@",
+        "?Unk_2E@bhkSphereShape@@UEAAXPEAUbhkCinfo@@@Z",
+        "?objectCount@bhkSphereShape@@2IA",
+        "?LinkObject@bhkShape@@UEAAXAEAVNiStream@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1bhkConvexShape@@UEAA@XZ"
+      ]
+    }
+  ]
+}

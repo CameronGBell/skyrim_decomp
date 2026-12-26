@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UnloadAll@BGSTerrainManager@@QEAAX_N0@Z": {
+      "rva": 5335536,
+      "size": 392
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?UnloadDataRecurse@BGSTerrainNode@@QEAAXI@Z": {
+      "rva": 5343408,
+      "size": null
+    },
+    "?g_updateManager3203350@@3PEAVBGSTerrainUpdateManager@@EA": {
+      "rva": 52441936,
+      "size": null
+    },
+    "?CancelAllUpdates@BGSTerrainUpdateManager@@QEAAXXZ": {
+      "rva": 5355120,
+      "size": null
+    },
+    "?g_queuedTaskManager31fd0e8@@3PEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@EA": {
+      "rva": 52416744,
+      "size": null
+    },
+    "?g_queuedTaskManager31eeb80@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@EA": {
+      "rva": 52358016,
+      "size": null
+    },
+    "?g_subsystemC31f4e38@@3PEAV?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@EA": {
+      "rva": 52383288,
+      "size": null
+    },
+    "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@QEAAX_N@Z": {
+      "rva": 5324544,
+      "size": null
+    },
+    "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@QEAAX_N@Z": {
+      "rva": 5276656,
+      "size": null
+    },
+    "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@QEAAX_N@Z": {
+      "rva": 5301584,
+      "size": null
+    },
+    "?DeallocateStaticData@BGSTerrainChunk@@SAX_N@Z": {
+      "rva": 5314656,
+      "size": null
+    },
+    "?DeallocateStaticData@BGSDistantTreeBlock@@SAXXZ": {
+      "rva": 5291936,
+      "size": null
+    },
+    "?g_object3203520@@3V?$NiPointer@VNiNode@@@@A": {
+      "rva": 52442400,
+      "size": null
+    },
+    "?DetachAllChildren@NiNode@@QEAAXXZ": {
+      "rva": 15605808,
+      "size": null
+    },
+    "?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QEAAXXZ": {
+      "rva": 2226720,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnloadAll@BGSTerrainManager@@QEAAX_N0@Z",
+        "rva": "0x5169f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnloadDataRecurse@BGSTerrainNode@@QEAAXI@Z",
+        "rva": "0x5188b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updateManager3203350@@3PEAVBGSTerrainUpdateManager@@EA",
+        "rva": "0x3203350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CancelAllUpdates@BGSTerrainUpdateManager@@QEAAXXZ",
+        "rva": "0x51b670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queuedTaskManager31fd0e8@@3PEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@EA",
+        "rva": "0x31fd0e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_queuedTaskManager31eeb80@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@EA",
+        "rva": "0x31eeb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_subsystemC31f4e38@@3PEAV?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@EA",
+        "rva": "0x31f4e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@QEAAX_N@Z",
+        "rva": "0x513f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@QEAAX_N@Z",
+        "rva": "0x5083f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@QEAAX_N@Z",
+        "rva": "0x50e550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeallocateStaticData@BGSTerrainChunk@@SAX_N@Z",
+        "rva": "0x511860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeallocateStaticData@BGSDistantTreeBlock@@SAXXZ",
+        "rva": "0x50bfa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object3203520@@3V?$NiPointer@VNiNode@@@@A",
+        "rva": "0x3203520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DetachAllChildren@NiNode@@QEAAXXZ",
+        "rva": "0xee2030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QEAAXXZ",
+        "rva": "0x21fa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

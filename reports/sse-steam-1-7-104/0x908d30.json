@@ -1,0 +1,200 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "0435b4959ddd872b203a4903a665e506ebb5307cf482d4df5485cea158793a4c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/actors/ActorValueOwner_447180.h",
+          "reconstruction/unmapped/support/Fade908d30.cpp",
+          "reconstruction/unmapped/support/Fade908d30.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "90b927271d0637c5ed4bfd3fd1df557ffb55cb0d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "f04a40c1f5aa70ddcd2bd8c0d6b3abedda34a8f0",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1b5f01927a9c564399ffb723df7d0089ba433129aae22797e60e37729937066e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "268b91052ef7c8ec8dd591c338bea99e0194fd1f8765b2d6c94f6e49579f9a34",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51897447077,
+    "rva": "0x908d30",
+    "schema": 2,
+    "source_sha256": "25b12aa4932cfe8fd451ec01217d3daf943b4b538b05faab1ac0fcd5779ed152",
+    "status": "pass",
+    "symbols": [
+      "?GetLevel@Fade908d30@@QEAAMXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1b5f01927a9c564399ffb723df7d0089ba433129aae22797e60e37729937066e",
+      "normalized_sha256": "268b91052ef7c8ec8dd591c338bea99e0194fd1f8765b2d6c94f6e49579f9a34",
+      "rva": 9473328,
+      "size": 182
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/Fade908d30.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x908d30",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d81e6fe08835bf95eb5f9107dac7c80804d51a88e77676e551a8c323b1210bf2",
+          "code_sections": 1,
+          "object_sha256": "0435b4959ddd872b203a4903a665e506ebb5307cf482d4df5485cea158793a4c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 138,
+          "code_bytes_total": 182,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 11
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9473328,
+          "size": 182,
+          "symbol": "?GetLevel@Fade908d30@@QEAAMXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/Fade908d30.cpp",
+          "source_revision": "25b12aa4932cfe8fd451ec01217d3daf943b4b538b05faab1ac0fcd5779ed152"
+        },
+        "symbol_map_sha256": "62edd3c00fd84032fdd9648c4106da71a5fde66ce31b3035a2b9302279474f0a",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x908d30"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/Fade908d30.cpp",
+    "digest": "25b12aa4932cfe8fd451ec01217d3daf943b4b538b05faab1ac0fcd5779ed152",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/actors/ActorValueOwner_447180.h",
+      "reconstruction/unmapped/support/Fade908d30.cpp",
+      "reconstruction/unmapped/support/Fade908d30.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/62edd3c00fd84032fdd9648c4106da71a5fde66ce31b3035a2b9302279474f0a.json",
+    "sha256": "62edd3c00fd84032fdd9648c4106da71a5fde66ce31b3035a2b9302279474f0a"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
