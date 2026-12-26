@@ -31,6 +31,7 @@ public:
 class ThreadArray8701a0 : public ThreadStorage8701a0, public ThreadCount8701a0
 {
 public:
+    // Gives the first item.
     CombatBehaviorThread** begin() { return items; }
 
     // Frees the storage and empties the array.

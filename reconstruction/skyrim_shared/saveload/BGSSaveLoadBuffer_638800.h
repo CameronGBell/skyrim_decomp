@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BGSSaveLoadBuffer, AllocateBuffer, pBuffer: from BGSUnloadedFormBuffer_63b0a0.h, labelled there
-// SavedBuffer638800, FormBuffer638800, Copy, a_source, data, place, size, sizeLength, unk00, unk10, unk18, version, kSaveContext: GUESS(low)
+// SavedBuffer638800, FormBuffer638800, Copy, a_source, data, place, scope, size, sizeLength, unk00, unk10, unk18, version, kSaveContext: GUESS(low)
 // Function6143c0, SaveVariableSizedValueToBuffer, MemoryContextScope: from the included headers, labelled there
 #pragma once
 

@@ -13,6 +13,7 @@ class OrderedItems
 public:
     struct Node
     {
+        // Whether this is an empty place at the end: it has no item and nothing follows it.
         bool IsEmpty() const { return !next && !item; }
 
         // Takes the item of another node, unless that has none.

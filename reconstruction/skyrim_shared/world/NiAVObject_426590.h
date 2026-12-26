@@ -45,6 +45,6 @@ static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset")
 class NodeSearch426590
 {
 public:
-    // Gives the first object, from this one upwards, that has a certain fixed name, or null.
+    // Gives the first object, starting at a_object and going up through its parents, that has a certain fixed name, or null.
     NiAVObject* FindParentWithName(NiAVObject* a_object);  // compared: 0x426590
 };
