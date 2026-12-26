@@ -7,4 +7,3 @@
 
 #include "../../skyrim_shared/forms/BGSCreatedObjectManager_63f320.h"
 
-class BGSCreatedObjectManager;

@@ -7,4 +7,3 @@
 
 #include "Obj8eed80.h"
 
-class Obj8eed80;

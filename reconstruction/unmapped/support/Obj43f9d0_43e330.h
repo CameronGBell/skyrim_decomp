@@ -10,4 +10,3 @@
 
 #include "Obj43f9d0.h"
 
-class Obj43f9d0;

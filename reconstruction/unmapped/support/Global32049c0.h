@@ -44,7 +44,7 @@ class Global32049c0
 public:
     static Global32049c0* unk;
 
-    // The merged unmapped/leaves/LeafForward5f3ce0.cpp has this function on a stand-in class of its own.
+    // Also declared on a stand-in class of its own, in unmapped/leaves/LeafForward5f3ce0.h.
     void Function5f3ce0();  // callee at 0x5f3ce0
 
     std::uint64_t unk00;  // 00
