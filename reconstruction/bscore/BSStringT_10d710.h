@@ -53,8 +53,8 @@ inline bool BSStringT<T, N, Pol>::Set(const T* apString, unsigned int aiMaxLen)
     const unsigned int count = size <= length ? size - 1 : length;
     if (pString) {
         if (apString) {
-            if (sMaxLen >= 1) {  // false only for a block whose noted size is zero
-                // Only a text that starts before the block and reaches into it is copied with memmove_s.
+            if (sMaxLen >= 1) {  // false when the noted size is zero, although there is a block
+                // memmove_s is used only when the text starts before the block and the copied part ends at the block's start or later.
                 // BUG: original; a text that starts inside the block can overlap the copy too, and goes to memcpy_s.
                 if (pString > apString && pString <= apString + count) {
                     memmove_s(pString, sMaxLen, apString, count);
