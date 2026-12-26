@@ -1173,6 +1173,18 @@ class PoolTests(WorkDir):
         with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
             self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: block})[0], [])
 
+    def test_a_fault_holds_others_for_half_an_hour_only(self):
+        blocked = dict(bot_error=dict(signature='KeyError: x', count=3, code='unknown'), blocked='bot-error')
+        self.work.mkdir(parents=True, exist_ok=True)
+        path = self.work / 'fault-holds.json'
+        with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
+            self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: blocked})[0], [])
+            key = f'2 {self.prs(2)[0]["headRefOid"]}'
+            self.assertIn(key, json.loads(path.read_text()))
+            path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD, '9 gone': 1}))
+            self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: blocked})[0], [1])
+        self.assertEqual(list(json.loads(path.read_text())), [key])  # a head that is gone is forgotten
+
     def test_what_is_not_this_bots_open_fault_holds_nothing(self):
         fault = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
         for name, saved in (('author', dict(failure=fault, summary=dict(blocked='self-review'))),
