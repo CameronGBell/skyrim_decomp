@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d3ea5ba460db7d21d6898c32ae2a6630885667a1dd9e086063ee2085897c6ec1.json",
+  "versions": [
+    {
+      "sha256": "d3ea5ba460db7d21d6898c32ae2a6630885667a1dd9e086063ee2085897c6ec1",
+      "base": null,
+      "added": [
+        "?SetProjectedUV1517ec0@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUProjectedUVData1517ec0@@@Z",
+        "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B",
+        "?rtti@BSGrassShaderProperty@@2VNiRTTI@@B",
+        "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z"
+      ]
+    }
+  ]
+}

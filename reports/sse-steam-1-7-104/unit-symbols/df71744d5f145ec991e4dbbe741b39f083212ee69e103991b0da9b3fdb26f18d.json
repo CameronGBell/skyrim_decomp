@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CopyCinfo@bhkAngularDashpotAction@@QEAAXPEAUbhkAngularDashpotActionCinfo@@@Z": {
+      "rva": 17551072,
+      "size": 139
+    },
+    "?CopyCinfo@bhkBinaryAction@@QEAAXPEAUbhkBinaryActionCinfo@@@Z": {
+      "rva": 17751584,
+      "size": null
+    },
+    "?g_identityQuaternion@@3UhkQuaternion@@B": {
+      "rva": 26978320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CopyCinfo@bhkAngularDashpotAction@@QEAAXPEAUbhkAngularDashpotActionCinfo@@@Z",
+        "rva": "0x10bcee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyCinfo@bhkBinaryAction@@QEAAXPEAUbhkBinaryActionCinfo@@@Z",
+        "rva": "0x10ede20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identityQuaternion@@3UhkQuaternion@@B",
+        "rva": "0x19ba810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

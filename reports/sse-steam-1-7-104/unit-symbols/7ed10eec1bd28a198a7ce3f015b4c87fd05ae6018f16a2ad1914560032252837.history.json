@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ed10eec1bd28a198a7ce3f015b4c87fd05ae6018f16a2ad1914560032252837.json",
+  "versions": [
+    {
+      "sha256": "7ed10eec1bd28a198a7ce3f015b4c87fd05ae6018f16a2ad1914560032252837",
+      "base": null,
+      "added": [
+        "?MarkBonesBelow@@YAXAEBUSkeletonbf2a30@@HPEA_N_N@Z"
+      ]
+    }
+  ]
+}

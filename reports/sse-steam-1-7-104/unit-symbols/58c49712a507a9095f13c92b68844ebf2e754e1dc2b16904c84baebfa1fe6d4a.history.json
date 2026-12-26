@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58c49712a507a9095f13c92b68844ebf2e754e1dc2b16904c84baebfa1fe6d4a.json",
+  "versions": [
+    {
+      "sha256": "58c49712a507a9095f13c92b68844ebf2e754e1dc2b16904c84baebfa1fe6d4a",
+      "base": null,
+      "added": [
+        "?MakeNamesRequest@Account13951a0@@QEBA?AV?$OwningPointer131b370@VServiceRequestBase@@@@AEAVResponseFactory13951a0@@@Z",
+        "?GetRoot_12fc5f0@@YAPEAUServiceRoot13951a0@@XZ",
+        "?g_names1afe630@@3QBQEBDB",
+        "?MakeRequest141b470@RequestMaker13951a0@@QEAA?AV?$OwningPointer131b370@VServiceRequestBase@@@@PEAVServiceSession13951a0@@UNameList13951a0@@AEBURequestContext13951a0@@AEAVResponseFactory13951a0@@@Z"
+      ]
+    }
+  ]
+}

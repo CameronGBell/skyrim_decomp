@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PopLightListFence@BSShaderPropertyLightData_1569470@@QEAAXPEAVBSGeometry1569cc0@@@Z": {
+      "rva": 22451312,
+      "size": 218
+    },
+    "?Function1569cc0@LightGeometry1569cc0@@QEAAXPEAVBSGeometry1569cc0@@_N@Z": {
+      "rva": 22453440,
+      "size": null
+    },
+    "?Functionce0980@ArraySizece0980@@QEAAXPEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PopLightListFence@BSShaderPropertyLightData_1569470@@QEAAXPEAVBSGeometry1569cc0@@@Z",
+        "rva": "0x1569470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1569cc0@LightGeometry1569cc0@@QEAAXPEAVBSGeometry1569cc0@@_N@Z",
+        "rva": "0x1569cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0980@ArraySizece0980@@QEAAXPEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

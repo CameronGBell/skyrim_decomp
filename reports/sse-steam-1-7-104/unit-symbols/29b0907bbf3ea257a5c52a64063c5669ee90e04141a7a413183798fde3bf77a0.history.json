@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29b0907bbf3ea257a5c52a64063c5669ee90e04141a7a413183798fde3bf77a0.json",
+  "versions": [
+    {
+      "sha256": "29b0907bbf3ea257a5c52a64063c5669ee90e04141a7a413183798fde3bf77a0",
+      "base": null,
+      "added": [
+        "?DoCreateAsync@LooseFileStream@BSResource@@UEBA?AW4ErrorCode@2@AEAV?$BSTSmartPointer@VAsyncStream@BSResource@@@@@Z",
+        "?Functioned44c0@BSResource@@YA?AW4ErrorCode@1@PEAVLooseFileLocation@1@PEBD1AEAV?$BSTSmartPointer@VAsyncStream@BSResource@@@@AEAPEAVLocation@1@_N@Z"
+      ]
+    }
+  ]
+}

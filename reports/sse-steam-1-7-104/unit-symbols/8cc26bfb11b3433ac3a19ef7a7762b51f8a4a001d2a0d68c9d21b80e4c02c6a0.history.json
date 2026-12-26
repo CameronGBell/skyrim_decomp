@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cc26bfb11b3433ac3a19ef7a7762b51f8a4a001d2a0d68c9d21b80e4c02c6a0.json",
+  "versions": [
+    {
+      "sha256": "8cc26bfb11b3433ac3a19ef7a7762b51f8a4a001d2a0d68c9d21b80e4c02c6a0",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Update@BSTempEffectWeaponBlood_4b60a0@@QEAA_NM@Z",
+        "?Function4a9910@BSTempEffect4a9910@@QEAA_NM@Z",
+        "?g_unk20b2fe0@@3MA",
+        "?g_unk20b2fc8@@3MA",
+        "?Function1558820@@YAXMM@Z",
+        "?g_fadeTime20b2fb0@@3MA",
+        "?Function15153e0@NiObject15153e0@@QEAAXM@Z",
+        "?g_bloodyWeapons20b2f60@@3VBloodyWeapons20b2f60@@A",
+        "?Function4b6800@BloodyWeapons20b2f60@@QEAAXAEBQEAVNiObject15153e0@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7564fd5e543a38eda4015a2dc38439e54877f6753c8c1977ebfb7a080167bb7c.json",
+  "versions": [
+    {
+      "sha256": "7564fd5e543a38eda4015a2dc38439e54877f6753c8c1977ebfb7a080167bb7c",
+      "base": null,
+      "added": [
+        "__real@34000000",
+        "?AddJacobianPair@@YAXAEBUJacobianc24370@@0AEAPEAUJacobianPairc24370@@@Z"
+      ]
+    }
+  ]
+}

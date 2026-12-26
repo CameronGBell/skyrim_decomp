@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d1629a668c54c93f2148cffefbfe96bf1de6fb0650c580e9e9552221e78cafaf.json",
+  "versions": [
+    {
+      "sha256": "d1629a668c54c93f2148cffefbfe96bf1de6fb0650c580e9e9552221e78cafaf",
+      "base": null,
+      "added": [
+        "__imp_OutputDebugStringA",
+        "__GSHandlerCheck",
+        "?LogMessageVarg@GFxLog_e739f0@@UEAAXIPEBDPEAD@Z",
+        "__security_cookie",
+        "__local_stdio_printf_options",
+        "__stdio_common_vsnprintf_s",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

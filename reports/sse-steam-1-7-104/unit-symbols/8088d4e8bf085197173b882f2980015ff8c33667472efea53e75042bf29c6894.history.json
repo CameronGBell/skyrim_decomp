@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8088d4e8bf085197173b882f2980015ff8c33667472efea53e75042bf29c6894.json",
+  "versions": [
+    {
+      "sha256": "8088d4e8bf085197173b882f2980015ff8c33667472efea53e75042bf29c6894",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?DetachHavok@Projectile_7fa360@@QEAAXXZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?Function1047f70@@YAXPEAVbhkWorldObject7fa360@@PEAX_N@Z",
+        "?Function2e9340@TESObjectREFR2dd7d0@@QEAAXXZ",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

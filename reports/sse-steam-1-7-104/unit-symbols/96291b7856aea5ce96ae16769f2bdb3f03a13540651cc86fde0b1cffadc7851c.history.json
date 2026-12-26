@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96291b7856aea5ce96ae16769f2bdb3f03a13540651cc86fde0b1cffadc7851c.json",
+  "versions": [
+    {
+      "sha256": "96291b7856aea5ce96ae16769f2bdb3f03a13540651cc86fde0b1cffadc7851c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Hazard@@QEAA@PEAVBGSHazard7ed910@@PEAVTESObjectCELL2d6f80@@AEBUNiPoint3@@PEBI@Z",
+        "??0TESObjectREFR2dd7d0@@QEAA@XZ",
+        "??_7Hazard@@6BTESForm2dd7d0@@@",
+        "??_7Hazard@@6BBSHandleRefObject2dd7d0@@@",
+        "??_7Hazard@@6BAnimationEventSink2dd7d0@@@",
+        "??_7Hazard@@6BAnimationGraphHolder2dd7d0@@@",
+        "?Function2f0c00@TESObjectREFR2dd7d0@@QEAAXPEAVTESForm2dd7d0@@@Z",
+        "?Function2f0ef0@TESObjectREFR2dd7d0@@QEAAXAEBUNiPoint3@@@Z",
+        "?g_null219e55c@@3IA",
+        "?Function300c90@Hazard@@QEAAXPEBI@Z",
+        "?Function2d6f80@TESObjectCELL2d6f80@@QEAAXPEAVTESObjectREFR2dd7d0@@_N@Z",
+        "??1TESObjectREFR2dd7d0@@UEAA@XZ",
+        "??1Handle19adc0@@QEAA@XZ",
+        "??1Pointer2f8070@@QEAA@XZ"
+      ]
+    }
+  ]
+}

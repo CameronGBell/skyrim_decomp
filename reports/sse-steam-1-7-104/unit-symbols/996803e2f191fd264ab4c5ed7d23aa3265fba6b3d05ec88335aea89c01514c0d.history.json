@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/996803e2f191fd264ab4c5ed7d23aa3265fba6b3d05ec88335aea89c01514c0d.json",
+  "versions": [
+    {
+      "sha256": "996803e2f191fd264ab4c5ed7d23aa3265fba6b3d05ec88335aea89c01514c0d",
+      "base": null,
+      "added": [
+        "?Function1514c80@@YAXPEAVNiAVObject@@@Z",
+        "?CollectShadowUse1518110@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUShadowUse1514c80@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df71744d5f145ec991e4dbbe741b39f083212ee69e103991b0da9b3fdb26f18d.json",
+  "versions": [
+    {
+      "sha256": "df71744d5f145ec991e4dbbe741b39f083212ee69e103991b0da9b3fdb26f18d",
+      "base": null,
+      "added": [
+        "?CopyCinfo@bhkAngularDashpotAction@@QEAAXPEAUbhkAngularDashpotActionCinfo@@@Z",
+        "?CopyCinfo@bhkBinaryAction@@QEAAXPEAUbhkBinaryActionCinfo@@@Z",
+        "?g_identityQuaternion@@3UhkQuaternion@@B"
+      ]
+    }
+  ]
+}

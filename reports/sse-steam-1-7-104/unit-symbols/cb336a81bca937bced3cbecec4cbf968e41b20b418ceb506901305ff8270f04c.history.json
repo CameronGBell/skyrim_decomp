@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb336a81bca937bced3cbecec4cbf968e41b20b418ceb506901305ff8270f04c.json",
+  "versions": [
+    {
+      "sha256": "cb336a81bca937bced3cbecec4cbf968e41b20b418ceb506901305ff8270f04c",
+      "base": null,
+      "added": [
+        "??0KeyboardState_dece90@@QEAA@XZ",
+        "??_7RefCounted_dece90@@6B@",
+        "??_7KeyboardState_dece90@@6B@",
+        "memset"
+      ]
+    }
+  ]
+}

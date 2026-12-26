@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48344ea47c0b173b8482f9f7a429b06f426485000683a85795a3e1819f096144.json",
+  "versions": [
+    {
+      "sha256": "48344ea47c0b173b8482f9f7a429b06f426485000683a85795a3e1819f096144",
+      "base": null,
+      "added": [
+        "?SetTaskKey@IOManager_fc3390@@QEAA_NPEAVIOTask_fc3390@@_K@Z",
+        "?sub_140D29580@IOManager_fc3390@@AEAA_NPEAVIOTask_fc3390@@@Z"
+      ]
+    }
+  ]
+}

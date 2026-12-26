@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a14799b8b68bd3638b171f026d907f85c0a1047c0122211597c030d23a7f606.json",
+  "versions": [
+    {
+      "sha256": "8a14799b8b68bd3638b171f026d907f85c0a1047c0122211597c030d23a7f606",
+      "base": null,
+      "added": [
+        "?stbi__do_png@StbImageB@@YAPEAEPEIAUstbi__png@@PEAH11@Z",
+        "?stbi__expand_png_palette@StbImageB@@YAHPEAUstbi__png@@PEIAEHH@Z",
+        "?stbi__compute_transparency@StbImageB@@YAHPEAUstbi__png@@PEIAEH@Z",
+        "?stbi__do_zlib@StbImageB@@YAHPEAUstbi__zbuf@@PEADHHH@Z",
+        "?stbi__zexpand@StbImageB@@YAHPEAUstbi__zbuf@@PEADH@Z",
+        "?stbi__parse_png_file@StbImageB@@YAHPEAUstbi__png@@@Z",
+        "?Unk_14369ac98@@3IA",
+        "?Unk_14369a810@@3DA",
+        "?Unk_cde810@@YAXPEAXPEAI@Z",
+        "?Unk_cde6a0@@YAXPEAX0_N@Z",
+        "?Unk_cde250@@YAPEAXPEAX_KI_N@Z",
+        "?stbi__parse_zlib@StbImageB@@YAHPEAUstbi__zbuf@@H@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Reallocate@MemoryManager_eafb80@@QEAAPEAXPEAX_KI_N@Z"
+      ]
+    }
+  ]
+}

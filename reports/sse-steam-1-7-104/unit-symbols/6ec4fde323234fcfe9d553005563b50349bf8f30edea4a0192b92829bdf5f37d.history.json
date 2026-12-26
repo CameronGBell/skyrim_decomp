@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ec4fde323234fcfe9d553005563b50349bf8f30edea4a0192b92829bdf5f37d.json",
+  "versions": [
+    {
+      "sha256": "6ec4fde323234fcfe9d553005563b50349bf8f30edea4a0192b92829bdf5f37d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatBehaviorSearchLocation@@QEAA@W4COMBAT_SEARCH_PRIORITY@@@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??1?$NiPointer@VCombatObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

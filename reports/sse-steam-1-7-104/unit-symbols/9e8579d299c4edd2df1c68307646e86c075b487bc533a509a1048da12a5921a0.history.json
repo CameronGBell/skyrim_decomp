@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e8579d299c4edd2df1c68307646e86c075b487bc533a509a1048da12a5921a0.json",
+  "versions": [
+    {
+      "sha256": "9e8579d299c4edd2df1c68307646e86c075b487bc533a509a1048da12a5921a0",
+      "base": null,
+      "added": [
+        "__imp_WaitForSingleObject",
+        "?StopCaching@CacheDrive_ed82a0@@QEAAXXZ",
+        "?Resume@Impl@CacheDrive_ed82a0@@QEAAXXZ",
+        "?Join@BSThread_ed82a0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

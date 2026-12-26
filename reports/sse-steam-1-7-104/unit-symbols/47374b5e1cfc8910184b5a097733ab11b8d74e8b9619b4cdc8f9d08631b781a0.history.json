@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47374b5e1cfc8910184b5a097733ab11b8d74e8b9619b4cdc8f9d08631b781a0.json",
+  "versions": [
+    {
+      "sha256": "47374b5e1cfc8910184b5a097733ab11b8d74e8b9619b4cdc8f9d08631b781a0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?ReleaseLock@HeldLockOwnerbea380@@QEAAXXZ"
+      ]
+    }
+  ]
+}

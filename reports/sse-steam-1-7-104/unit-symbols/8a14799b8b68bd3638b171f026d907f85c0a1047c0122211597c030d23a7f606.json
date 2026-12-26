@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?stbi__do_png@StbImageB@@YAPEAEPEIAUstbi__png@@PEAH11@Z": {
+      "rva": 22896384,
+      "size": 271
+    },
+    "?stbi__expand_png_palette@StbImageB@@YAHPEAUstbi__png@@PEIAEHH@Z": {
+      "rva": 22900096,
+      "size": 321
+    },
+    "?stbi__compute_transparency@StbImageB@@YAHPEAUstbi__png@@PEIAEH@Z": {
+      "rva": 22900432,
+      "size": 129
+    },
+    "?stbi__do_zlib@StbImageB@@YAHPEAUstbi__zbuf@@PEADHHH@Z": {
+      "rva": 22906320,
+      "size": 34
+    },
+    "?stbi__zexpand@StbImageB@@YAHPEAUstbi__zbuf@@PEADH@Z": {
+      "rva": 22909680,
+      "size": 201
+    },
+    "?stbi__parse_png_file@StbImageB@@YAHPEAUstbi__png@@@Z": {
+      "rva": 22896672,
+      "size": null
+    },
+    "?Unk_14369ac98@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?Unk_14369a810@@3DA": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?Unk_cde810@@YAXPEAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Unk_cde6a0@@YAXPEAX0_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "?Unk_cde250@@YAPEAXPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "?stbi__parse_zlib@StbImageB@@YAHPEAUstbi__zbuf@@H@Z": {
+      "rva": 22906368,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Reallocate@MemoryManager_eafb80@@QEAAPEAXPEAX_KI_N@Z": {
+      "rva": 13493408,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?Unk_14369ac98@@3IA",
+      "?g_memoryManagerState@@3IA"
+    ],
+    [
+      "?Unk_14369a810@@3DA",
+      "?g_memoryManager@@3VMemoryManager@@A"
+    ],
+    [
+      "?Unk_cde810@@YAXPEAXPEAI@Z",
+      "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?stbi__do_png@StbImageB@@YAPEAEPEIAUstbi__png@@PEAH11@Z",
+        "rva": "0x15d5f00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__expand_png_palette@StbImageB@@YAHPEAUstbi__png@@PEIAEHH@Z",
+        "rva": "0x15d6d80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__compute_transparency@StbImageB@@YAHPEAUstbi__png@@PEIAEH@Z",
+        "rva": "0x15d6ed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__do_zlib@StbImageB@@YAHPEAUstbi__zbuf@@PEADHHH@Z",
+        "rva": "0x15d85d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__zexpand@StbImageB@@YAHPEAUstbi__zbuf@@PEADH@Z",
+        "rva": "0x15d92f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__parse_png_file@StbImageB@@YAHPEAUstbi__png@@@Z",
+        "rva": "0x15d6020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_14369ac98@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_14369a810@@3DA",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde810@@YAXPEAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde6a0@@YAXPEAX0_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_cde250@@YAPEAXPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__parse_zlib@StbImageB@@YAHPEAUstbi__zbuf@@H@Z",
+        "rva": "0x15d8600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reallocate@MemoryManager_eafb80@@QEAAPEAXPEAX_KI_N@Z",
+        "rva": "0xcde4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

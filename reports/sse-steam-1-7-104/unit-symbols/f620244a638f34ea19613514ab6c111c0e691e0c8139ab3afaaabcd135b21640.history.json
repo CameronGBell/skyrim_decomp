@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f620244a638f34ea19613514ab6c111c0e691e0c8139ab3afaaabcd135b21640.json",
+  "versions": [
+    {
+      "sha256": "f620244a638f34ea19613514ab6c111c0e691e0c8139ab3afaaabcd135b21640",
+      "base": null,
+      "added": [
+        "?DoGetMovementSpeed@MovementStateTweener1233870@@UEAAMXZ",
+        "?gOffsetInterfaceName@@3UInterfaceName@@B",
+        "?SetMatrixFromAngles120e350@@YAXMMMPEAUNiMatrix3@@@Z",
+        "?gOffsetOrigin@@3UNiPoint3@@B",
+        "?g_forward20ced58@@3UNiPoint3@@B"
+      ]
+    }
+  ]
+}

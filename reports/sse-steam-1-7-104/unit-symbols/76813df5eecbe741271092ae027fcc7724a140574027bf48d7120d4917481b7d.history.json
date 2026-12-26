@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76813df5eecbe741271092ae027fcc7724a140574027bf48d7120d4917481b7d.json",
+  "versions": [
+    {
+      "sha256": "76813df5eecbe741271092ae027fcc7724a140574027bf48d7120d4917481b7d",
+      "base": null,
+      "added": [
+        "?PopLightListFence@BSShaderPropertyLightData_1569470@@QEAAXPEAVBSGeometry1569cc0@@@Z",
+        "?Function1569cc0@LightGeometry1569cc0@@QEAAXPEAVBSGeometry1569cc0@@_N@Z",
+        "?Functionce0980@ArraySizece0980@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}
