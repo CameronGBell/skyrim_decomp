@@ -10,7 +10,7 @@
 #include "CreationsRequest.h"
 #include "HostValue.h"
 
-// The events that a new request can be made for.
+// The two events that the Create with two arguments makes requests for.
 constexpr std::int32_t kNewEvent_3B = 0x3B;
 constexpr std::int32_t kNewEvent_3C = 0x3C;
 

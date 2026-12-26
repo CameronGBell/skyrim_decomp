@@ -83,7 +83,7 @@ public:
     // True when the text is this request's name, whatever the case of its letters.
     bool HasName(const char* a_name) const;  // compared: 0x15d0d10
 
-    // Gives a random number that no request has yet.
+    // Gives a number that no request has yet; the search starts at a random one.
     static std::int32_t MakeId();  // compared: 0x15cff60
 
     // Forgets the content; the rest of what it does is not known here.

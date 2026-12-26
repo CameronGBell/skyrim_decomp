@@ -67,7 +67,8 @@ CreationsRequest* CreationsRequest::FindByName(const char* a_name)
     return nullptr;
 }
 
-// Restarts the request with the number 6 and gives it the content of the second detail, if that has any.
+// Restarts the request with the number 6 and gives it the content of the second detail, if that has a list.
+// NOTE: the second detail is read without a test of how many there are. The original does it too.
 void CreationsRequest::OnContents15cf220(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_event,
     std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result)
 {
