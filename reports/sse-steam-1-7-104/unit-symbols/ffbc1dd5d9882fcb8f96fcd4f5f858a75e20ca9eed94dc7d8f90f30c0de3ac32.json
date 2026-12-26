@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_timeGetDevCaps": {
+      "rva": 24939280,
+      "size": null
+    },
+    "?scePadInit@@YAHXZ": {
+      "rva": 15184672,
+      "size": 150
+    },
+    "?gPadInitialized_e7b320@@3_NA": {
+      "rva": 52914422,
+      "size": null
+    },
+    "__imp_ImportAlloc_e7b320": {
+      "rva": 24939864,
+      "size": null
+    },
+    "__imp_ImportFree_e7b320": {
+      "rva": 24939872,
+      "size": null
+    },
+    "?RegisterImportB_ea9b00@@YAXPEAX@Z": {
+      "rva": 15375104,
+      "size": null
+    },
+    "?RegisterImportA_ea9ae0@@YAXPEAX@Z": {
+      "rva": 15375072,
+      "size": null
+    },
+    "?setTimerResolution@@YAXI@Z": {
+      "rva": 15375648,
+      "size": null
+    },
+    "?InitPadState_ea5c00@@YA_NXZ": {
+      "rva": 15358976,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_timeGetDevCaps",
+        "rva": "0x17c8b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?scePadInit@@YAHXZ",
+        "rva": "0xe7b320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPadInitialized_e7b320@@3_NA",
+        "rva": "0x32768f6",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ImportAlloc_e7b320",
+        "rva": "0x17c8d58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ImportFree_e7b320",
+        "rva": "0x17c8d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterImportB_ea9b00@@YAXPEAX@Z",
+        "rva": "0xea9b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterImportA_ea9ae0@@YAXPEAX@Z",
+        "rva": "0xea9ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?setTimerResolution@@YAXI@Z",
+        "rva": "0xea9d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitPadState_ea5c00@@YA_NXZ",
+        "rva": "0xea5c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

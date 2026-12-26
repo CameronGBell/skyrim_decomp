@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ecc3768dc140475925838c6dfcbb3667b7a4a78acc123dcedcb6652f559ca9a3.json",
+  "versions": [
+    {
+      "sha256": "ecc3768dc140475925838c6dfcbb3667b7a4a78acc123dcedcb6652f559ca9a3",
+      "base": null,
+      "added": [
+        "?IsLessThan@FixedWideString@@QEBA_NPEBUWideStringSlice@@@Z"
+      ]
+    }
+  ]
+}

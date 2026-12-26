@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b245531f40433ad448e8a91b1dd08cf8e0aac7a5fb2949e98c101b6c4f24d46.json",
+  "versions": [
+    {
+      "sha256": "9b245531f40433ad448e8a91b1dd08cf8e0aac7a5fb2949e98c101b6c4f24d46",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Add@CallList@@QEAAX$$QEAVCall1274be0@@@Z",
+        "?MoveFrom@Call1274be0@@QEAAXPEAUStorage1274be0@@PEAX@Z",
+        "?Grow@CallList@@QEAAXPEAVCall1274be0@@$$QEAV2@@Z"
+      ]
+    }
+  ]
+}

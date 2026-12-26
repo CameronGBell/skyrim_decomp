@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function11c4ee0@@YAHPEAUVisitor_11c4ee0@@PEAUNavmesh_11c4ee0@@GI@Z": {
+      "rva": 18632416,
+      "size": 295
+    },
+    "?GetEdgeVertices@Navmesh_11c4ee0@@QEAA_NGIAEAUVec3_11c4ee0@@0@Z": {
+      "rva": 18741232,
+      "size": null
+    },
+    "?ClosestPointOnSegment_11f8f00@@YAXAEBUVec3_11c4ee0@@00AEAU1@@Z": {
+      "rva": 18845440,
+      "size": null
+    },
+    "?GetHandle@Navmesh_11c4ee0@@QEAA_KXZ": {
+      "rva": 18738848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function11c4ee0@@YAHPEAUVisitor_11c4ee0@@PEAUNavmesh_11c4ee0@@GI@Z",
+        "rva": "0x11c4ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEdgeVertices@Navmesh_11c4ee0@@QEAA_NGIAEAUVec3_11c4ee0@@0@Z",
+        "rva": "0x11df7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClosestPointOnSegment_11f8f00@@YAXAEBUVec3_11c4ee0@@00AEAU1@@Z",
+        "rva": "0x11f8f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle@Navmesh_11c4ee0@@QEAA_KXZ",
+        "rva": "0x11deea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bda65f9ac167a7dc42de571772b8426423762bd43c2f640a0983ecf9d4cf4952.json",
+  "versions": [
+    {
+      "sha256": "bda65f9ac167a7dc42de571772b8426423762bd43c2f640a0983ecf9d4cf4952",
+      "base": null,
+      "added": [
+        "?Function1319010@@YA?AV?$UniquePtr@VAcceptOperation13a8170@@@bnet@@AEBV?$shared_ptr@VSession@@@std@@AEBUDocumentIds@@AEBVCallbackQueues@@AEAV?$UniquePtr@V?$Callback@V?$UniquePtr@V?$FixedVector@VDocumentResult@Legal@bnet@@$04$00$00V?$StdAllocator@VDocumentResult@Legal@bnet@@@impl@3@@impl@bnet@@@bnet@@VAcceptDocumentsStatus@Legal@2@@bnet@@@2@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0AcceptOperation13a8170@@QEAA@V?$shared_ptr@VSession@@@std@@UDocumentIds@@AEBVCallbackQueues@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@V?$FixedVector@VDocumentResult@Legal@bnet@@$04$00$00V?$StdAllocator@VDocumentResult@Legal@bnet@@@impl@3@@impl@bnet@@@bnet@@VAcceptDocumentsStatus@Legal@2@@bnet@@@bnet@@@Z",
+        "?DeleteOperation_1319370@@YAXPEAVAcceptOperation13a8170@@@Z"
+      ]
+    }
+  ]
+}

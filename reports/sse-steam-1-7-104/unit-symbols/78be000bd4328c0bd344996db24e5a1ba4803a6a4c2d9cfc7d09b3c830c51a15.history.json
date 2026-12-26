@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78be000bd4328c0bd344996db24e5a1ba4803a6a4c2d9cfc7d09b3c830c51a15.json",
+  "versions": [
+    {
+      "sha256": "78be000bd4328c0bd344996db24e5a1ba4803a6a4c2d9cfc7d09b3c830c51a15",
+      "base": null,
+      "added": [
+        "?Functionaaaa50@HavokObj_aaaa50@@QEBA?AUBoolResult_aaaa50@@AEBV1@M@Z",
+        "?kAbsMask_aaaa50@@3T__m128@@B"
+      ]
+    }
+  ]
+}

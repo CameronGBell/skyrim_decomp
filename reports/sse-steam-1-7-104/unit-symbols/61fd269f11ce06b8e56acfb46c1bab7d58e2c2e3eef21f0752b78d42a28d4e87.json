@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionc59b30@HavokObj_c59b30@@SAXPEAX00UBool_c59b30@@@Z": {
+      "rva": 12950320,
+      "size": 153
+    },
+    "??0Layout_c59b30@@QEAA@XZ": {
+      "rva": 11727920,
+      "size": null
+    },
+    "??0ObjectWriter_c59b30@@QEAA@PEAULayout_c59b30@@PEAXH@Z": {
+      "rva": 13344752,
+      "size": null
+    },
+    "??0StreamWriter_c59b30@@QEAA@XZ": {
+      "rva": 13343872,
+      "size": null
+    },
+    "?WriteObject@ObjectWriter_c59b30@@QEAAXPEAVStreamWriter_c59b30@@PEAX11@Z": {
+      "rva": 13345104,
+      "size": null
+    },
+    "??_7BaseObj_c59b30@@6B@": {
+      "rva": 25299864,
+      "size": null
+    },
+    "??1ObjectWriter_c59b30@@QEAA@XZ": {
+      "rva": 13345040,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionc59b30@HavokObj_c59b30@@SAXPEAX00UBool_c59b30@@@Z",
+        "rva": "0xc59b30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Layout_c59b30@@QEAA@XZ",
+        "rva": "0xb2f430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ObjectWriter_c59b30@@QEAA@PEAULayout_c59b30@@PEAXH@Z",
+        "rva": "0xcb9ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StreamWriter_c59b30@@QEAA@XZ",
+        "rva": "0xcb9c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteObject@ObjectWriter_c59b30@@QEAAXPEAVStreamWriter_c59b30@@PEAX11@Z",
+        "rva": "0xcba150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BaseObj_c59b30@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectWriter_c59b30@@QEAA@XZ",
+        "rva": "0xcba110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

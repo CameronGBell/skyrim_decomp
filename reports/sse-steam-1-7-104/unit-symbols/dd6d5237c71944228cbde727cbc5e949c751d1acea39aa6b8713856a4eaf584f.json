@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond30c00@@YAXPEAUHashSet_d30c00@@AEBU1@@Z": {
+      "rva": 13831168,
+      "size": 292
+    },
+    "?ClearSet_d30c00@@YAXPEAUHashSet_d30c00@@@Z": {
+      "rva": 13833232,
+      "size": null
+    },
+    "?SetRawCapacity_d30c00@@YAXPEAUHashSet_d30c00@@PEAX_K@Z": {
+      "rva": 13869808,
+      "size": null
+    },
+    "?AddValue_d30c00@@YAXPEAUHashSet_d30c00@@PEAXAEBUValue_d30c00@@_K@Z": {
+      "rva": 13827104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond30c00@@YAXPEAUHashSet_d30c00@@AEBU1@@Z",
+        "rva": "0xd30c00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearSet_d30c00@@YAXPEAUHashSet_d30c00@@@Z",
+        "rva": "0xd31410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity_d30c00@@YAXPEAUHashSet_d30c00@@PEAX_K@Z",
+        "rva": "0xd3a2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddValue_d30c00@@YAXPEAUHashSet_d30c00@@PEAXAEBUValue_d30c00@@_K@Z",
+        "rva": "0xd2fc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5752ea59ae7f4ed7ecf339987cda7c858cc4dd179202e8cf1a69d857eb8b555.json",
+  "versions": [
+    {
+      "sha256": "f5752ea59ae7f4ed7ecf339987cda7c858cc4dd179202e8cf1a69d857eb8b555",
+      "base": null,
+      "added": [
+        "?Update@?$CombatBehaviorDynamicSelector_8b2560@VConditionalChildSelector_8aff80@@@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?StartChildThread@CombatBehavior8b2560@@QEAAXPEAVCombatBehaviorThread@@I_N@Z",
+        "?g_clock324430c@@3MA",
+        "?Fail@CombatBehavior8b2560@@SAXXZ",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "?Select@ConditionalChildSelector_8aff80@@QEAAHPEBVCombatBehaviorTreeNode@@H@Z",
+        "?Abort@CombatBehaviorThread_8afc70@@QEAAXXZ"
+      ]
+    }
+  ]
+}

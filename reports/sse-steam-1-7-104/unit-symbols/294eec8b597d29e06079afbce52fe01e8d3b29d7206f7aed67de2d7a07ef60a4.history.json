@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/294eec8b597d29e06079afbce52fe01e8d3b29d7206f7aed67de2d7a07ef60a4.json",
+  "versions": [
+    {
+      "sha256": "294eec8b597d29e06079afbce52fe01e8d3b29d7206f7aed67de2d7a07ef60a4",
+      "base": null,
+      "added": [
+        "??$SubdivideQuadCurve_e234d0@UQuadCoordType_e234d0@@@@YAXMMMMMMMPEAUQuadCoordType_e234d0@@0@Z"
+      ]
+    }
+  ]
+}

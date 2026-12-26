@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11fdbca3b31659865ff05d8aa437cc1c4e942c0fa949f74cd2da9abaf5b9b4dc.json",
+  "versions": [
+    {
+      "sha256": "11fdbca3b31659865ff05d8aa437cc1c4e942c0fa949f74cd2da9abaf5b9b4dc",
+      "base": null,
+      "added": [
+        "?Function511680@BGSTerrainManager_511680@@QEBAIXZ",
+        "?unk@Global31fd0e8@@2PEAXEA",
+        "?g_removedEntry20b3360@@3VTerrainChunkEntry511680@@A",
+        "?Function514ca0@Queue514e00@@QEAAXPEAVEntry514e00@@H@Z"
+      ]
+    }
+  ]
+}

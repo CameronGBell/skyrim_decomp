@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ComputeAxisAngle@HavokObj_b797b0@@SAMHPEBUBasisPair_b797b0@@@Z": {
+      "rva": 12031920,
+      "size": 133
+    },
+    "?g_nextAxis_b797b0@@3QBHB": {
+      "rva": 34358872,
+      "size": null
+    },
+    "?Atan2_b797b0@@YAMMM@Z": {
+      "rva": 11189136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ComputeAxisAngle@HavokObj_b797b0@@SAMHPEBUBasisPair_b797b0@@@Z",
+        "rva": "0xb797b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nextAxis_b797b0@@3QBHB",
+        "rva": "0x20c4658",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Atan2_b797b0@@YAMMM@Z",
+        "rva": "0xaabb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

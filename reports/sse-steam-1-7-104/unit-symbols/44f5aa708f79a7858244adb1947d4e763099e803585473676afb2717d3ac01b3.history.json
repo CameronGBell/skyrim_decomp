@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44f5aa708f79a7858244adb1947d4e763099e803585473676afb2717d3ac01b3.json",
+  "versions": [
+    {
+      "sha256": "44f5aa708f79a7858244adb1947d4e763099e803585473676afb2717d3ac01b3",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function11d8990@@YAMPEBUPathingSolution_11d8990@@M@Z",
+        "?ComputeDetailedLength@PathingSolution_11d8990@@QEBAMXZ",
+        "??0Spline_11d8990@@QEAA@XZ",
+        "?InitSegment@Spline_11d8990@@QEAAXPEBUPoint3_11d8990@@000@Z",
+        "?ComputeArcLength@Spline_11d8990@@QEBAMMMH@Z"
+      ]
+    }
+  ]
+}

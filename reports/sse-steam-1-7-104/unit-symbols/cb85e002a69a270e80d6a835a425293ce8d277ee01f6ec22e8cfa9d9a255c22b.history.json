@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb85e002a69a270e80d6a835a425293ce8d277ee01f6ec22e8cfa9d9a255c22b.json",
+  "versions": [
+    {
+      "sha256": "cb85e002a69a270e80d6a835a425293ce8d277ee01f6ec22e8cfa9d9a255c22b",
+      "base": null,
+      "added": [
+        "?AsyncSlot00@OnlineTask_1482d20@@UEAAXXZ",
+        "?AsyncSlot00@OnlineOperation_1482d20@@UEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/69c4ae52e3e0029d463703c015281393a2e95b3f786441ba590779282c0deda6.json",
+  "versions": [
+    {
+      "sha256": "69c4ae52e3e0029d463703c015281393a2e95b3f786441ba590779282c0deda6",
+      "base": null,
+      "added": [
+        "?ReadAnimationMotion799110@@YA_NPEAVTESObjectREFR@@AEBVBSFixedString@@PEAUList_5481b0@@PEAUAnimationMotion799110@@@Z",
+        "?Function548ec0@@YA_NPEAVTESObjectREFR@@PEAUList_5481b0@@PEAUNiPoint3@ResearchLayouts@@2PEAM2222@Z",
+        "?Copy@BSFixedString@@QEAAAEAV1@AEBV1@@Z",
+        "GetKeys799230",
+        "?Function5481b0@@YA_NPEAUList_5481b0@@PEAXPEAM@Z",
+        "margin799230"
+      ]
+    }
+  ]
+}

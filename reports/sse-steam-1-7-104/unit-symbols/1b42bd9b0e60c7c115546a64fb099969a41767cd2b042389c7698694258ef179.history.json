@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b42bd9b0e60c7c115546a64fb099969a41767cd2b042389c7698694258ef179.json",
+  "versions": [
+    {
+      "sha256": "1b42bd9b0e60c7c115546a64fb099969a41767cd2b042389c7698694258ef179",
+      "base": null,
+      "added": [
+        "??A?$vector@VCreationsString@@V?$allocator@VCreationsString@@@std@@@std@@QEAAAEAVCreationsString@@_K@Z"
+      ]
+    }
+  ]
+}

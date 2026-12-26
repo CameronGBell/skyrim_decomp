@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReadValue@XmlReader_c6f1d0@@QEAAHPEBDPEAX@Z": {
+      "rva": 13038032,
+      "size": 173
+    },
+    "?GetBlockName@XmlReader_c6f1d0@@QEBA?AUSubString_c6f1d0@@XZ": {
+      "rva": 13372720,
+      "size": null
+    },
+    "?Equal@SubString_c6f1d0@@QEBA?AUBool_c6f1d0@@PEBD@Z": {
+      "rva": 11252880,
+      "size": null
+    },
+    "?PrepareBlock@XmlReader_c6f1d0@@QEAAXXZ": {
+      "rva": 13039472,
+      "size": null
+    },
+    "?Advance@XmlReader_c6f1d0@@QEAAXXZ": {
+      "rva": 13372528,
+      "size": null
+    },
+    "?SkipWhiteSpace@XmlReader_c6f1d0@@QEAAHXZ": {
+      "rva": 13039792,
+      "size": null
+    },
+    "?GetLexeme@XmlReader_c6f1d0@@QEBA?AUSubString_c6f1d0@@XZ": {
+      "rva": 13373184,
+      "size": null
+    },
+    "?Decode_c6f1d0@@YAHAEBUSubString_c6f1d0@@PEAX@Z": {
+      "rva": 13374416,
+      "size": null
+    },
+    "?FinishBlock@XmlReader_c6f1d0@@QEAAHXZ": {
+      "rva": 13039360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReadValue@XmlReader_c6f1d0@@QEAAHPEBDPEAX@Z",
+        "rva": "0xc6f1d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBlockName@XmlReader_c6f1d0@@QEBA?AUSubString_c6f1d0@@XZ",
+        "rva": "0xcc0d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Equal@SubString_c6f1d0@@QEBA?AUBool_c6f1d0@@PEBD@Z",
+        "rva": "0xabb490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareBlock@XmlReader_c6f1d0@@QEAAXXZ",
+        "rva": "0xc6f770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Advance@XmlReader_c6f1d0@@QEAAXXZ",
+        "rva": "0xcc0c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SkipWhiteSpace@XmlReader_c6f1d0@@QEAAHXZ",
+        "rva": "0xc6f8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLexeme@XmlReader_c6f1d0@@QEBA?AUSubString_c6f1d0@@XZ",
+        "rva": "0xcc0f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Decode_c6f1d0@@YAHAEBUSubString_c6f1d0@@PEAX@Z",
+        "rva": "0xcc13d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishBlock@XmlReader_c6f1d0@@QEAAHXZ",
+        "rva": "0xc6f700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac68f1143a1af34bdfb12ee38fe353d34f066e263409f5492e8a2b3bb720b5f2.json",
+  "versions": [
+    {
+      "sha256": "ac68f1143a1af34bdfb12ee38fe353d34f066e263409f5492e8a2b3bb720b5f2",
+      "base": null,
+      "added": [
+        "?VisitPerkNodes981530@@YA?AW4VisitResult9812b0@@PEAVBGSSkillPerkTreeNode@@AEAUPerkNodeVisitor981530@@@Z",
+        "?GenerateCRC_446780@@YAXAEAI_K@Z",
+        "?Function9824d0@PerkNodeVisitor981530@@QEAA?AW4VisitResult9812b0@@PEAVBGSSkillPerkTreeNode@@@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor_446780@@@ScatterTable_446780@@QEAA_NAEB_KAEBEAEAUNoOpPreviousValueFunctor_446780@@@Z"
+      ]
+    }
+  ]
+}

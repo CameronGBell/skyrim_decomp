@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Begin@GlyphLinee087c0@@QEAA?AVGlyphIteratore087c0@@XZ": {
+      "rva": 14714816,
+      "size": 185
+    },
+    "?Functione331c0@@YAPEAXPEAUHeaderE331c0@@@Z": {
+      "rva": 14889408,
+      "size": null
+    },
+    "?ReadFormat@GlyphIteratore087c0@@QEAAXXZ": {
+      "rva": 14892864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Begin@GlyphLinee087c0@@QEAA?AVGlyphIteratore087c0@@XZ",
+        "rva": "0xe087c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione331c0@@YAPEAXPEAUHeaderE331c0@@@Z",
+        "rva": "0xe331c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadFormat@GlyphIteratore087c0@@QEAAXXZ",
+        "rva": "0xe33f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

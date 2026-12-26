@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dcafddd17d222231debc5393e9d65e8572bd01d886703dccff62c86cd8b441d6.json",
+  "versions": [
+    {
+      "sha256": "dcafddd17d222231debc5393e9d65e8572bd01d886703dccff62c86cd8b441d6",
+      "base": null,
+      "added": [
+        "?FlushPending@HavokObj_bf9e60@@QEAAXPEAUPendingState_bf9e60@@@Z",
+        "?Step@Item_bf9e60@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

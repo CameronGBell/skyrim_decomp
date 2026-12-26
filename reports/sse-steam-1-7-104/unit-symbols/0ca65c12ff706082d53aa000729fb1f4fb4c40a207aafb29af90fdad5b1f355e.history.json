@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ca65c12ff706082d53aa000729fb1f4fb4c40a207aafb29af90fdad5b1f355e.json",
+  "versions": [
+    {
+      "sha256": "0ca65c12ff706082d53aa000729fb1f4fb4c40a207aafb29af90fdad5b1f355e",
+      "base": null,
+      "added": [
+        "?_requireReferenceInfo@Reader_c6f7e0@@QEAAPEAURefInfo_c6f7e0@@PEAX@Z",
+        "?Find@RefMap_c6f7e0@@QEAAPEAURefInfo_c6f7e0@@PEAXPEAU2@@Z",
+        "g_routerTlsSlot_c6f7e0",
+        "g_tlsGetValue_c6f7e0",
+        "?Insert@RefMap_c6f7e0@@QEAAXPEAXPEAURefInfo_c6f7e0@@@Z"
+      ]
+    }
+  ]
+}

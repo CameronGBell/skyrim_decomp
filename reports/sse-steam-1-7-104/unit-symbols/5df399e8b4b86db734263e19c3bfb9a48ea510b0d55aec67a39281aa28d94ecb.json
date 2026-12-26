@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionab88b0@HavokObj_ab88b0@@QEAAPEAX_K@Z": {
+      "rva": 11241648,
+      "size": 150
+    },
+    "?Get@PtrMap_ab88b0@@QEAAPEAX_KPEAX@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?Find@RangeMap_ab88b0@@QEAAPEAURangeNode_ab88b0@@_K@Z": {
+      "rva": 11261872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionab88b0@HavokObj_ab88b0@@QEAAPEAX_K@Z",
+        "rva": "0xab88b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get@PtrMap_ab88b0@@QEAAPEAX_KPEAX@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@RangeMap_ab88b0@@QEAAPEAURangeNode_ab88b0@@_K@Z",
+        "rva": "0xabd7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55082f20af92033fcebe7b8795f93cc479ad8041034b033c106c171b607b8163.json",
+  "versions": [
+    {
+      "sha256": "55082f20af92033fcebe7b8795f93cc479ad8041034b033c106c171b607b8163",
+      "base": null,
+      "added": [
+        "?ResolveAnnotation@EventLookup_bbc570@@QEAAHPEBDPEAUPayloadOut_bbc570@@@Z",
+        "?Clear@PayloadOut_bbc570@@QEAAXXZ",
+        "?SplitAnnotation_bbc570@@YAHPEBDPEAUStringBuf_bbc570@@PEAUPayloadOut_bbc570@@@Z",
+        "?g_stringAllocator_bbc570@@3UStringAllocator_bbc570@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e2e06f0f57d866aaee15e8a8842f530ed2db82378d06c1fa652f67d1d325683.json",
+  "versions": [
+    {
+      "sha256": "2e2e06f0f57d866aaee15e8a8842f530ed2db82378d06c1fa652f67d1d325683",
+      "base": null,
+      "added": [
+        "?CollectChildren@BoneSwitchGen_bb3280@@QEAAXPEAXPEAUOutWrapper_bb3280@@@Z",
+        "?g_allocator_bb3280@@3UAllocator_bb3280@@A",
+        "?Reserve_bb3280@@YAXPEAUAllocator_bb3280@@PEAUOutArray_bb3280@@HH@Z"
+      ]
+    }
+  ]
+}

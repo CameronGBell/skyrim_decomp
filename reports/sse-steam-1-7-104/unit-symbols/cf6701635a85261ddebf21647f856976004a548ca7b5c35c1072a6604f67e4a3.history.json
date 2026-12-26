@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf6701635a85261ddebf21647f856976004a548ca7b5c35c1072a6604f67e4a3.json",
+  "versions": [
+    {
+      "sha256": "cf6701635a85261ddebf21647f856976004a548ca7b5c35c1072a6604f67e4a3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function147fb60@@YAPEAUObj_147fb60@@PEAX000AEBUPair16_147fb60@@AEB_KPEAUFactory_147fb60@@@Z",
+        "?g_alloc_147fb60@@3P6APEAX_K@ZEA",
+        "??_7Base00_147fb60@@6B@",
+        "??0Base18_147fb60@@QEAA@XZ",
+        "??_7Obj_147fb60@@6BBase00_147fb60@@@",
+        "??_7Obj_147fb60@@6BBase18_147fb60@@@",
+        "??0Sub10A8_147fb60@@QEAA@XZ",
+        "??1Base00_147fb60@@UEAA@XZ",
+        "??1Base18_147fb60@@UEAA@XZ",
+        "??1ByteQueue_147fb60@@QEAA@XZ",
+        "??1Holder_147fb60@@QEAA@XZ"
+      ]
+    }
+  ]
+}

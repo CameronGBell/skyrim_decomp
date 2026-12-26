@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ParseType_aba580@@YAPEAUTypeNode_aba580@@AEAUTokenStream_aba580@@AEAVTypeCache_aba580@@@Z": {
+      "rva": 11249024,
+      "size": 214
+    },
+    "?ParseBase_aba580@@YAPEAUTypeNode_aba580@@AEAUTokenStream_aba580@@AEAVTypeCache_aba580@@@Z": {
+      "rva": 11249248,
+      "size": null
+    },
+    "?NewNode@TypeCache_aba580@@QEAAPEAUTypeNode_aba580@@H@Z": {
+      "rva": 11264368,
+      "size": null
+    },
+    "?GetInt@SubString_aba580@@QEBAHXZ": {
+      "rva": 11252656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ParseType_aba580@@YAPEAUTypeNode_aba580@@AEAUTokenStream_aba580@@AEAVTypeCache_aba580@@@Z",
+        "rva": "0xaba580",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ParseBase_aba580@@YAPEAUTypeNode_aba580@@AEAUTokenStream_aba580@@AEAVTypeCache_aba580@@@Z",
+        "rva": "0xaba660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NewNode@TypeCache_aba580@@QEAAPEAUTypeNode_aba580@@H@Z",
+        "rva": "0xabe170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInt@SubString_aba580@@QEBAHXZ",
+        "rva": "0xabb3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

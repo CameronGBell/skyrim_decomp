@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2489f0c3594e2caad859b5bbd2525e93313b301eee4f55ddc57a9b0d41043c77.json",
+  "versions": [
+    {
+      "sha256": "2489f0c3594e2caad859b5bbd2525e93313b301eee4f55ddc57a9b0d41043c77",
+      "base": null,
+      "added": [
+        "?ReadBounds@?$GlyphPathIterator_e1d6e0@V?$ArrayUnsafeLH_POD_e1d6e0@E$0BAF@@@@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

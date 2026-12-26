@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Activate@CyclicBlendGen_bb3b60@@QEAAXAEBUContext_bb3b60@@@Z": {
+      "rva": 12270432,
+      "size": 180
+    },
+    "?GetExpectedClass_bb3b60@@YAPEAXXZ": {
+      "rva": 11392608,
+      "size": null
+    },
+    "?gTlsIndex_bb3b60@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?gTlsGetValue_bb3b60@@3P6APEAUTlsData_bb3b60@@I@ZEA": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Construct@BlendEffect_bb3b60@@QEAAPEAU1@XZ": {
+      "rva": 11646416,
+      "size": null
+    },
+    "?CloneNode@Graph_bb3b60@@QEAAPEAUClonedNode_bb3b60@@PEAVGenerator_bb3b60@@@Z": {
+      "rva": 11330544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Activate@CyclicBlendGen_bb3b60@@QEAAXAEBUContext_bb3b60@@@Z",
+        "rva": "0xbb3b60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExpectedClass_bb3b60@@YAPEAXXZ",
+        "rva": "0xadd660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTlsIndex_bb3b60@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTlsGetValue_bb3b60@@3P6APEAUTlsData_bb3b60@@I@ZEA",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Construct@BlendEffect_bb3b60@@QEAAPEAU1@XZ",
+        "rva": "0xb1b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloneNode@Graph_bb3b60@@QEAAPEAUClonedNode_bb3b60@@PEAVGenerator_bb3b60@@@Z",
+        "rva": "0xace3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

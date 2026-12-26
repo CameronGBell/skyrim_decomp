@@ -1,9 +1,14 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the BSSimpleList bodies adapted from the FNV sibling listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operator new (operatornew in the origin check) (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d828f0.cpp:316 resembles Crime::operator new (operatornew in the origin check) (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSSimpleList::~BSSimpleList, BSSimpleList::RemoveAll, BSSimpleList::AddHead, BSSimpleList::RemoveHead and BSSimpleList::IsEmpty follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:20-120 (CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:51 (adapted body: BSSimpleList::IsEmpty; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:59 (adapted body: BSSimpleList::RemoveAll; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:74 (adapted body: BSSimpleList::~BSSimpleList; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:80 (adapted body: BSSimpleList::AddHead; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:97 (adapted body: BSSimpleList::RemoveHead; CC0-1.0)
+// Adapted bodies: BSSimpleList::IsEmpty, BSSimpleList::RemoveAll, BSSimpleList::~BSSimpleList, BSSimpleList::AddHead and BSSimpleList::RemoveHead follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:51-109 (CC0-1.0).
 // MemoryManager, MemoryManager::GetSingleton, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::kReady, MemoryManager::g_memoryManager369a810, MemoryManager::g_memoryManagerState369ac98: GUESS(low)
