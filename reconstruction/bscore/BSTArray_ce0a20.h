@@ -237,6 +237,8 @@ public:
     using Iterator = BSTArrayIterator<T>;
     using Functor = BSTArrayAllocatorFunctor<A>;
 
+    BSTArray() = default;
+
     // Copies the elements of another array.
     BSTArray(const BSTArray& a_other)
     {
