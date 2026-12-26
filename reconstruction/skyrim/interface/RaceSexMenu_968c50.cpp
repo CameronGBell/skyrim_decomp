@@ -4,7 +4,7 @@
 // 0x968c50 RaceSexMenu::Accept
 // CI hash: 0x968c50 ?Accept@RaceSexMenu@@UEAAXPEAVCallbackProcessor@@@Z
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
-// RaceSexMenu, ZoomPC, ChangeRace, ChangeSex, ChangeWeight, ChangePreset, ChangeHeadPreset, ChangeTintingMask, ConfirmDone, CallbackProcessor, MessageBoxMenu, PlayMenuSound, Process, g_playSoundName184ce08: from skyrim/interface/Console_909ad0.h, labelled there
+// RaceSexMenu, ZoomPC, ChangeRace, ChangeSex, ChangeWeight, ChangePreset, ChangeHeadPreset, ChangeTintingMask, ConfirmDone, CallbackProcessor, Callback, MessageBoxMenu, PlayMenuSound, Process, g_playSoundName184ce08: from skyrim/interface/Console_909ad0.h, labelled there
 // Function969b80: from unmapped/support/FreeFunction_969b80.h, labelled there
 // a_processor: GUESS(low)
 // Adapted bodies: none.
