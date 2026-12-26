@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?removeByValue@hkSerializeMultiMap_c61ce0@@QEAAXPEAXAEBQEAX@Z": {
+      "rva": 12983520,
+      "size": 116
+    },
+    "?FindFirstIndex@hkSerializeMultiMap_c61ce0@@QEBAHPEAX@Z": {
+      "rva": 12978896,
+      "size": null
+    },
+    "?RemoveAt@hkSerializeMultiMap_c61ce0@@QEAAXPEAXH@Z": {
+      "rva": 12982848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?removeByValue@hkSerializeMultiMap_c61ce0@@QEAAXPEAXAEBQEAX@Z",
+        "rva": "0xc61ce0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFirstIndex@hkSerializeMultiMap_c61ce0@@QEBAHPEAX@Z",
+        "rva": "0xc60ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAt@hkSerializeMultiMap_c61ce0@@QEAAXPEAXH@Z",
+        "rva": "0xc61a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

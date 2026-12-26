@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25cd63a8c42e46d0893cf6812b87fc122b8b524e68d9631ddc3a3eab80123886.json",
+  "versions": [
+    {
+      "sha256": "25cd63a8c42e46d0893cf6812b87fc122b8b524e68d9631ddc3a3eab80123886",
+      "base": null,
+      "added": [
+        "?Functionb2e070@HavokObj_b2e070@@SAHPEAX@Z",
+        "g_routerTlsSlot_b2e070",
+        "g_tlsGetValue_b2e070",
+        "?hkGetAllocSize_b2e070@@YA_JPEAX0@Z",
+        "?hkInvokeCleanup_b2e070@@YAXPEAX0@Z",
+        "?hkFreeBuf_b2e070@@YAXPEAX0@Z"
+      ]
+    }
+  ]
+}

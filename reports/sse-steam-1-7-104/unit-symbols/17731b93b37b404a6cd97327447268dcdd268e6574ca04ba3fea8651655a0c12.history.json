@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17731b93b37b404a6cd97327447268dcdd268e6574ca04ba3fea8651655a0c12.json",
+  "versions": [
+    {
+      "sha256": "17731b93b37b404a6cd97327447268dcdd268e6574ca04ba3fea8651655a0c12",
+      "base": null,
+      "added": [
+        "??0HavokObj_cfcea0@@QEAA@PEAVAllocator_cfcea0@@PEBD_K@Z",
+        "?g_emptyString_cfcea0@@3UStringData_cfcea0@@A",
+        "memcpy"
+      ]
+    }
+  ]
+}

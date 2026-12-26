@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1ImageWatcher_d74a60@@UEAA@XZ": {
+      "rva": 14109280,
+      "size": 73
+    },
+    "??_7ImageWatcher_d74a60@@6BGFxSharedImage@@@": {
+      "rva": 27448384,
+      "size": null
+    },
+    "?OnChange@ImageWatcher_d74a60@@SAXPEAV1@@Z": {
+      "rva": 14114576,
+      "size": null
+    },
+    "??_7ImageWatcher_d74a60@@6BImageListener_d74a60@@@": {
+      "rva": 27448424,
+      "size": null
+    },
+    "?Remove@Source_d74a60@@QEAA_NP6AXPEAVImageWatcher_d74a60@@@Z0@Z": {
+      "rva": 14116144,
+      "size": null
+    },
+    "??_7ImageListener_d74a60@@6B@": {
+      "rva": 27448144,
+      "size": null
+    },
+    "??1GFxSharedImage@@UEAA@XZ": {
+      "rva": 14109360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1ImageWatcher_d74a60@@UEAA@XZ",
+        "rva": "0xd74a60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ImageWatcher_d74a60@@6BGFxSharedImage@@@",
+        "rva": "0x1a2d440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnChange@ImageWatcher_d74a60@@SAXPEAV1@@Z",
+        "rva": "0xd75f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ImageWatcher_d74a60@@6BImageListener_d74a60@@@",
+        "rva": "0x1a2d468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@Source_d74a60@@QEAA_NP6AXPEAVImageWatcher_d74a60@@@Z0@Z",
+        "rva": "0xd76530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ImageListener_d74a60@@6B@",
+        "rva": "0x1a2d350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxSharedImage@@UEAA@XZ",
+        "rva": "0xd74ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

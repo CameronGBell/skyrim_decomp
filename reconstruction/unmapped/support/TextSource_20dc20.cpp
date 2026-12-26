@@ -14,7 +14,7 @@ void TextSource::GetText(BSFixedString& a_text, const TextSource& a_source, std:
         a_text.Copy(ClassTypeLeaf17eed0::QClassType());
     } else {
         const BSFixedString key(a_source.name);
-        TextList20dc20* const texts = g_texts2079578.Find(key, g_default2079530, g_flag20795c8);
+        TextList20dc20* const texts = g_texts2079578.Find(key, g_extension2079530, g_flag20795c8);
         texts->GetEntry(a_index, a_text);
     }
 }

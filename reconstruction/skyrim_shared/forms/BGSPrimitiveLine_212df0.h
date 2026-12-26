@@ -16,6 +16,7 @@
 
 struct Color212df0
 {
+    // Starts black.
     Color212df0() : r(0.0f), g(0.0f), b(0.0f) {}
 
     float r;  // 00
@@ -25,6 +26,7 @@ struct Color212df0
 
 struct Size212df0
 {
+    // Takes the three lengths.
     Size212df0(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
 
     float x;  // 00
@@ -38,6 +40,7 @@ class BGSPrimitive
 public:
     static constexpr std::uint32_t kLine = 4;
 
+    // Starts without a type.
     BGSPrimitive() : type(0) {}
     virtual ~BGSPrimitive();                             // 00
     virtual void SetColor(const Color212df0* a_color);  // 01
@@ -54,6 +57,7 @@ static_assert(sizeof(BGSPrimitive) == 0x18, "BGSPrimitive size");
 class BGSPrimitiveLine : public BGSPrimitive
 {
 public:
+    // Sets the type of a line.
     BGSPrimitiveLine() { type = kLine; }
     virtual ~BGSPrimitiveLine();  // 00
 
