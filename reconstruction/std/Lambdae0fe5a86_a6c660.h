@@ -7,7 +7,7 @@
 // BSPlatform::BSContentId: from BSContentId.h, labelled there
 // MemoryManager: from the merged header bscore/MemoryManager.h, labelled there
 // a_size: GUESS(low)
-// Obja6b3e0, owner, capture: GUESS(low); the captured pointer, whose class is defined in Lambdae0fe5a86_a6c840.h, and the captured object
+// Obja6b3e0, owner, capture: GUESS(low); the captured pointer, whose class is not defined here, and the captured object
 // Wrappera6c660: GUESS(low); a short name for the instantiation
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
