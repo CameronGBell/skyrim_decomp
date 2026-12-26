@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image's RTTI, std::function tables and listing; through BSContentId.h, sibling game-code names).
+// Source exposure: mixed (the pinned image's RTTI, std::function tables and listing; through BSContentId.h, community declarations).
 // Code origin: original explicit instantiations of the standard library's std::_Func_impl_no_alloc.
 // std::_Func_impl_no_alloc, _Copy, _Move: the toolchain's own <functional>
 // <parameter types>Callback: GUESS(low); function-pointer callables, named after their parameter types

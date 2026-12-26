@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the compiler's standard <functional>; through BSStringT_10d660.h, sibling game-code names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the compiler's standard <functional>; through BSContentId.h, community declarations).
 // Code origin: explicit instantiation of the compiler's std::_Func_impl_no_alloc; the body of the lambda is written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>
 // Lambda0e231cd8, BSPlatform::BNetResult: from StdCallableCopyMove4.h, labelled there
 // BSPlatform::BSContentId: from BSContentId.h, labelled there

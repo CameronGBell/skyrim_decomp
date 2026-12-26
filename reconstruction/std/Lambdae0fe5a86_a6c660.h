@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through BSStringT_10d660.h, sibling game-code names; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (the pinned image listing and its RTTI; through MemoryManager.h and BSContentId.h, community declarations; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: explicit instantiation of std::_Func_impl_no_alloc, in the form of merged std/Lambda22f0981d_5ae5a0
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Func_impl_no_alloc, _Copy: the toolchain's own <functional>
 // Lambdae0fe5a86: GUESS(low) STANDIN; the lambda of the table at 0x19b36d8, named after the first 8 characters of its RTTI name hash
 // BSPlatform::BNetResult: EXE_RTTI; an argument type, as the RTTI name of the wrapper gives it
@@ -11,7 +11,6 @@
 // Wrappera6c660: GUESS(low); a short name for the instantiation
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 // Builds the standard library without exception handling. The image does not free the new wrapper when copying the

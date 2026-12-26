@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Ref_count_obj, _Destroy: the toolchain's own <memory>
 // BSPlatform::searchResultHandler: EXE_RTTI STANDIN; the type held by the control block, members read from its destruction
-// BSTArray, BSStringT_5f8e60: from bscore/BSTArray.h and unmapped/support/BSUserContent.h, labelled there
+// BSTArray, BSStringT_5f8e60: from bscore/BSTArray.h and unmapped/support/BSStringT_5f8e60.h, labelled there
 // StdRefCountObj12c32a0, ControlBlock: GUESS(low)
 // onResults, unk40, entries, contents, unk90: GUESS(low); the signature of onResults and the element type of entries are not known
 #pragma once

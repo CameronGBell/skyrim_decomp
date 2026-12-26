@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through BSContentId.h, sibling game-code names).
+// Source exposure: mixed (the pinned image listing and its RTTI; through BSContentId.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Invoker_605570, DoCall, Invoke, unk00, lambda: GUESS(low) STANDIN; the call slot of the std::function wrapper that holds the lambda, whose table is at 0x1904bb0
 // Lambdaff9fd72b: GUESS(low) STANDIN; the lambda, named after the first 8 characters of its RTTI name hash
 // BSPlatform::BNetResult: EXE_RTTI; name and kind from the table's type name
