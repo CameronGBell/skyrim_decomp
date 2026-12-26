@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strcpy_s": {
+      "rva": 24941040,
+      "size": null
+    },
+    "?LoadHeader@NiStream@@UEAA_NXZ": {
+      "rva": 15620784,
+      "size": 1042
+    },
+    "?GetLine@NiBinaryStream@@QEAAIPEADI@Z": {
+      "rva": 15393200,
+      "size": null
+    },
+    "?g_headerMark1a47368@@3QBDB": {
+      "rva": 27554664,
+      "size": null
+    },
+    "strstr": {
+      "rva": 22714342,
+      "size": null
+    },
+    "?g_notOurFile1a47378@@3QBDB": {
+      "rva": 27554680,
+      "size": null
+    },
+    "?ms_uiNifMinVersion@NiStream@@2IB": {
+      "rva": 34401760,
+      "size": null
+    },
+    "?g_tooOld1a47388@@3QBDB": {
+      "rva": 27554696,
+      "size": null
+    },
+    "?ms_uiNifMaxVersion@NiStream@@2IB": {
+      "rva": 34401764,
+      "size": null
+    },
+    "?g_tooNew1a473a0@@3QBDB": {
+      "rva": 27554720,
+      "size": null
+    },
+    "?Functioneae2c0@@YA_NXZ": {
+      "rva": 15393472,
+      "size": null
+    },
+    "?g_wrongByteOrder1a473b8@@3QBDB": {
+      "rva": 27554744,
+      "size": null
+    },
+    "?NiStreamLoadBinary@@YAXAEAVNiStream@@AEAI@Z": {
+      "rva": 15584240,
+      "size": null
+    },
+    "?ms_uiNifMinUserDefinedVersion@NiStream@@2IB": {
+      "rva": 53593376,
+      "size": null
+    },
+    "?g_userTooOld1a473d0@@3QBDB": {
+      "rva": 27554768,
+      "size": null
+    },
+    "?ms_uiNifMaxUserDefinedVersion@NiStream@@2IB": {
+      "rva": 34401768,
+      "size": null
+    },
+    "?g_userTooNew1a473f8@@3QBDB": {
+      "rva": 27554808,
+      "size": null
+    },
+    "?SetSize@?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@QEAAXI@Z": {
+      "rva": 15586928,
+      "size": null
+    },
+    "?NiStreamLoadBinary@@YAXAEAVNiStream@@PEADI@Z": {
+      "rva": 15632048,
+      "size": null
+    },
+    "?g_headerTooOld1a47420@@3QBDB": {
+      "rva": 27554848,
+      "size": null
+    },
+    "?g_headerTooNew1a47440@@3QBDB": {
+      "rva": 27554880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strcpy_s",
+        "rva": "0x17c91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadHeader@NiStream@@UEAA_NXZ",
+        "rva": "0xee5ab0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLine@NiBinaryStream@@QEAAIPEADI@Z",
+        "rva": "0xeae1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_headerMark1a47368@@3QBDB",
+        "rva": "0x1a47368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "strstr",
+        "rva": "0x15a97e6",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_notOurFile1a47378@@3QBDB",
+        "rva": "0x1a47378",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_uiNifMinVersion@NiStream@@2IB",
+        "rva": "0x20cede0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tooOld1a47388@@3QBDB",
+        "rva": "0x1a47388",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_uiNifMaxVersion@NiStream@@2IB",
+        "rva": "0x20cede4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tooNew1a473a0@@3QBDB",
+        "rva": "0x1a473a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioneae2c0@@YA_NXZ",
+        "rva": "0xeae2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_wrongByteOrder1a473b8@@3QBDB",
+        "rva": "0x1a473b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiStreamLoadBinary@@YAXAEAVNiStream@@AEAI@Z",
+        "rva": "0xedcbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_uiNifMinUserDefinedVersion@NiStream@@2IB",
+        "rva": "0x331c520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_userTooOld1a473d0@@3QBDB",
+        "rva": "0x1a473d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_uiNifMaxUserDefinedVersion@NiStream@@2IB",
+        "rva": "0x20cede8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_userTooNew1a473f8@@3QBDB",
+        "rva": "0x1a473f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSize@?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@QEAAXI@Z",
+        "rva": "0xedd670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiStreamLoadBinary@@YAXAEAVNiStream@@PEADI@Z",
+        "rva": "0xee86b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_headerTooOld1a47420@@3QBDB",
+        "rva": "0x1a47420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_headerTooNew1a47440@@3QBDB",
+        "rva": "0x1a47440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

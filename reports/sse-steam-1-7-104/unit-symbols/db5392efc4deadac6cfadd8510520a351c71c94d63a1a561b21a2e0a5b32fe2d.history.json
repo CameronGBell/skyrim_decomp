@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db5392efc4deadac6cfadd8510520a351c71c94d63a1a561b21a2e0a5b32fe2d.json",
+  "versions": [
+    {
+      "sha256": "db5392efc4deadac6cfadd8510520a351c71c94d63a1a561b21a2e0a5b32fe2d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1NiStream@@UEAA@XZ",
+        "??_7NiStream@@6B@",
+        "?RemoveAllObjects@NiStream@@QEAAXXZ",
+        "??_7?$NiTPointerMap@PEBVNiObject@@I@@6B@",
+        "?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@QEAAXXZ",
+        "??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@",
+        "?NiFree@@YAXPEAX@Z",
+        "??_7?$NiTLargeArray@VBSFixedString@@V?$NiTNewInterface@VBSFixedString@@@@@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??_7?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@6B@",
+        "??1?$NiPointer@VNiObject@@@@QEAA@XZ",
+        "??_7?$NiTLargeArray@IV?$NiTMallocInterface@I@@@@6B@",
+        "?Deallocate@?$BSTSmallArrayHeapAllocator@$0CA@@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ"
+      ]
+    }
+  ]
+}

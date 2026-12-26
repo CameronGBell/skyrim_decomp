@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93b04a038b4da090a76291ada8ea17a1d42ecea42a73dbdeec44df2d8c76cb2c.json",
+  "versions": [
+    {
+      "sha256": "93b04a038b4da090a76291ada8ea17a1d42ecea42a73dbdeec44df2d8c76cb2c",
+      "base": null,
+      "added": [
+        "?ModifyActiveEffect@PostCreationCallback@MagicCaster@@UEAAXPEAVActiveEffect@@@Z",
+        "?Function5bb990@ActiveEffect@@QEAAX_N@Z",
+        "?g_actor31df300@@3PEAVActor@@EA"
+      ]
+    }
+  ]
+}

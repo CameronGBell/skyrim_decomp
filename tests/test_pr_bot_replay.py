@@ -1672,6 +1672,26 @@ class SquashWithRecordsTests(Replay):
         self.assertEqual(set(squash), {f'reports/{BUILD}/0x1000.json', f'reports/{BUILD}/0x1000.review.json',
                                        unit_path(0x1000)})
 
+    def test_a_conflict_found_while_landing_a_refresh_is_told_to_the_author_not_counted_as_a_bot_fault(self):
+        self.w.move_main({unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000).replace('return 1', 'return 2')})
+        self.w.stale = [0x1000]
+        handle = self.w.reviewers.handle
+
+        def conflict_then_review(names, data):
+            # Main takes the same lines after the poll listed the PR as mergeable.
+            self.w.move_main({unit_path(0x1000): unit(0x1000).replace('return 1', 'return 3')})
+            self.w.github.prs[7]['mergeable'] = 'CONFLICTING'
+            return handle(names, data)
+        with mock.patch.object(self.w.reviewers, 'handle', conflict_then_review):
+            log = self.w.poll(self.bot)
+        self.assertNotIn('could not land refreshed acceptance records', log)
+        self.assertEqual(self.w.github.merges, [], log)
+        self.assertIn('conflicts with main', self.w.sticky(7)[0])
+        state = self.w.state(self.bot, 7)
+        self.assertTrue(state.get('done'))
+        self.assertFalse(state.get('failure') or state.get('bot_error'))
+
     def test_a_merge_commit_needs_a_successful_record_rehearsal_before_the_plain_squash(self):
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
         self.w.stale = [0x1000]

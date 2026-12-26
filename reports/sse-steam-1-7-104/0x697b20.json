@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "02e995613eee173f3bab85432bf6e1c27095ce61748028be6e20bc7978bc91ad",
+        "object_sha256": "a401cd2d128da3d3c80690c5d9dd3a218f5ea40bacc278e21ded8d7c4e221ab7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/FreeFunction_38a660.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
@@ -42,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ebcb99ae6e5afbab95574cd40d909e200d3d2d8e",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ec5321afc5927af4ac41a4b4001ca66345d92d93",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51928066481,
+    "run_id": 51940260264,
     "rva": "0x697b20",
     "schema": 2,
-    "source_sha256": "25ab2b2ff778c51f706f48ed3d837852c6c554401433c8aa355168106346e574",
+    "source_sha256": "48461a05a671341531a1a1ae96bb3dcdbe812fa3fd05b06184e10965b31754ea",
     "status": "pass",
     "symbols": [
       "?ProcessLimbSkin697b20@PlayerCharacter_697b20@@QEAAXIPEAVNiAVObject@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "4960cb0f2c5425b59e548d6e0e52d0f961bb3d99ed00baf91db89a7160a69290",
           "code_sections": 1,
-          "object_sha256": "02e995613eee173f3bab85432bf6e1c27095ce61748028be6e20bc7978bc91ad"
+          "object_sha256": "a401cd2d128da3d3c80690c5d9dd3a218f5ea40bacc278e21ded8d7c4e221ab7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter_697b20.cpp",
-          "source_revision": "25ab2b2ff778c51f706f48ed3d837852c6c554401433c8aa355168106346e574"
+          "source_revision": "48461a05a671341531a1a1ae96bb3dcdbe812fa3fd05b06184e10965b31754ea"
         },
         "symbol_map_sha256": "4d1fe2bc2f1d647e525e95fe0a6ddc3b9cda3b663443104c7ea537f2856a54d2",
         "target": {
@@ -182,9 +183,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter_697b20.cpp",
-    "digest": "25ab2b2ff778c51f706f48ed3d837852c6c554401433c8aa355168106346e574",
+    "digest": "48461a05a671341531a1a1ae96bb3dcdbe812fa3fd05b06184e10965b31754ea",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/FreeFunction_38a660.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
