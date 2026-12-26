@@ -3,14 +3,14 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // IMenu, InterfaceStrings, bookMenu, liveInstance, BSHandleRefObject, NiPointer, reset, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, TESForm, formID, BSString, NiPoint3, NiMatrix3, x, y, z: declared and labelled in the included headers
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
-// UI_MESSAGE_TYPE, kShow, IUIMessageData, ObjectRefHandle, ObjectRefHandlePtr, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UI_MESSAGE_TYPE, kShow, IUIMessageData, ObjectRefHandle, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OpenBookMenu, a_description, a_extraList, a_ref, a_book, a_pos, a_rot, a_scale, a_useDefaultPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BookMenu.h
 // Read, a_reader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/T/TESObjectBOOK.h
 // AddMessage, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/U/UIMessageQueue.h
 // AddMessage, GetExtraTextDisplayData: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraTextDisplayData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/E/ExtraTextDisplayData.h
 // BookMenu_907290, TESObjectREFR_907290, TESObjectBOOK_907290, ExtraDataList_907290, SystemInfo_907290, UIMessageQueue_907290, GetSystemInfo, GetPlatform: GUESS(low) STANDIN
-// g_bookText3255c58, g_bookExtraData3255c30, g_bookExtraList3255c38, g_book3255c40, g_isSpecialNote3255c48, g_bookRef3255c68, g_bookPosition3255c70, g_bookRotation3255c80, g_bookScale20ba7a0, g_player3230778, g_uiMessageQueue21a05c0, kBookContext, kSpecialNoteID, kSpecialPlatform: GUESS(low)
+// g_bookText3255c58, g_bookExtraData3255c30, g_bookExtraList3255c38, g_book3255c40, g_isSpecialNote3255c48, g_bookRef3255c68, g_bookPosition3255c70, g_bookRotation3255c80, g_bookScale20ba7a0, g_player3230778, g_uiMessageQueue21a05c0, kBookContext, kSpecialNoteID, kSpecialPlatform, ObjectRefHandlePtr: GUESS(low)
 #pragma once
 
 #include <cstddef>
