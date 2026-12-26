@@ -67,7 +67,7 @@ enum class RequestResult12571c0 : std::int32_t
     kFailed = 4
 };
 
-// Starts requests about content once the connection is ready.
+// Starts requests about content once its flag is set; guess: the flag tells that it is ready.
 class ContentService12571c0
 {
 public:

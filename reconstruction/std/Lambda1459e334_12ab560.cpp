@@ -6,5 +6,5 @@
 // Adapted bodies: none
 #include "Lambda1459e334_12ab560.h"
 
-// Makes a heap copy of the callable in its holder.
+// Makes a holder on the heap and moves the callable into it.
 template Wrapper12ab560* std::_Global_new<Wrapper12ab560, Lambda1459e334>(Lambda1459e334&&);

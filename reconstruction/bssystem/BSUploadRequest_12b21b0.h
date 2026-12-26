@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; the base class as in the merged bssystem/BSAsyncRequestBase12b2020.h, with bodies in the class because the game has them in place here.
 // SPDX-License-Identifier: CC0-1.0
 // BSPlatform::BSAsyncRequestBase, BSPlatform::BSAsyncRequest, BSPlatform::BSUploadRequest, BSPlatform::BSDownloadRequest, BSPlatform::BSUploadWithProgressRequest, BSPlatform::BNetResult: EXE_RTTI
-// RequestResult12b3440: GUESS(low) STANDIN; as in bssystem/BSAsyncRequestBase12b2020.h
+// RequestResult12b3440: GUESS(low) STANDIN; the name is that of bssystem/BSAsyncRequestBase12b2020.h, the members are what its move constructor 0x12b3440 moves
 // _Xtime_get_ticks: CRASHLOGGER_PDB(59818@2026.10.24)
 // kTicksPerMillisecond, UploadCallback, DownloadCallback: GUESS(high)
 // RequestName12b2560, RequestBlock12b2560, RequestObject12b2560, RequestText12b2560: GUESS(low) STANDIN; members of the requests
 // result, id, name, flag, callback, a_other, a_result, a_callback, a_unk88, a_text, a_length, object, block, data, size, Set, Get: GUESS(low)
-// unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unk00: GUESS(low)
+// unk08, unk10, unk18, unk20, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14257ce00.cpp:290 resembles BSAsyncRequestBase::BSAsyncRequestBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14258fb70.cpp:60 resembles BSAsyncRequestBase::BSAsyncRequestBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -26,10 +26,14 @@ struct RequestResult12b3440
     // Takes over the contents of the other result.
     // noexcept: the exception data of this constructor itself (0x12b3440) marks it as a function that lets no exception out.
     RequestResult12b3440(RequestResult12b3440&& a_other) noexcept;  // callee at 0x12b3440
-    ~RequestResult12b3440();                                        // callee at 0x1281f80
+    virtual ~RequestResult12b3440();                                // callee at 0x1281f80
 
-    std::uint64_t unk00[5];  // 00
+    std::int64_t  unk08;  // 08; -1 in a result that was moved from
+    void*         unk10;  // 10
+    void*         unk18;  // 18
+    std::uint64_t unk20;  // 20
 };
+static_assert(sizeof(RequestResult12b3440) == 0x28, "RequestResult12b3440 size");
 
 // A pooled string.
 struct RequestName12b2560

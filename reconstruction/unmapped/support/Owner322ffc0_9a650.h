@@ -27,7 +27,7 @@ public:
     std::uint32_t unk00;  // 00
 };
 
-// A list. The first two and the third are destroyed by different functions, so they hold different elements.
+// A list. The first two and the third are destroyed by different functions, so (guess) they hold different elements.
 class Array9a650 : public Allocator9a650, public Size9a650
 {
 public:

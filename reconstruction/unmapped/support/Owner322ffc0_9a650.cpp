@@ -6,5 +6,5 @@
 // Adapted bodies: none.
 #include "Owner322ffc0_9a650.h"
 
-// Starts with three empty lists.
+// Constructs its three lists.
 Owner322ffc0 g_owner322ffc0;

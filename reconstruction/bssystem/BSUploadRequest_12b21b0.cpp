@@ -14,7 +14,7 @@
 
 namespace BSPlatform
 {
-    // Takes over the request and leaves the other one empty.
+    // Takes over the request. The other one loses its data, but keeps its number and its flag.
     BSUploadRequest::BSUploadRequest(BSUploadRequest&& a_other) :
         BSAsyncRequest(std::move(a_other)),
         unk88(std::move(a_other.unk88)),
@@ -44,7 +44,7 @@ namespace BSPlatform
     {
     }
 
-    // Takes over the request, copies its texts and leaves the other one without data.
+    // Takes over the request, but copies its two texts. The other one keeps them, its number and its flag.
     BSDownloadRequest::BSDownloadRequest(BSDownloadRequest&& a_other) :
         BSAsyncRequest(std::move(a_other)),
         unk88(std::move(a_other.unk88)),
@@ -58,7 +58,7 @@ namespace BSPlatform
         a_other.unk98 = 0;
     }
 
-    // Starts at the beginning of what is to be sent.
+    // Stores a pointer of unknown meaning; the number and the flag beside it start at zero and false.
     BSUploadWithProgressRequest::BSUploadWithProgressRequest(void* a_unk88, RequestResult12b3440&& a_result, UploadCallback&& a_callback) :
         BSAsyncRequest(std::move(a_result), std::move(a_callback)),
         unk88(a_unk88),

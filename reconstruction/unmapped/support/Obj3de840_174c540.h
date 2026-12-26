@@ -6,7 +6,7 @@
 
 #include "Obj3de840.h"
 
-// The name that the two globals had before the members after the second array moved to Obj3de840.
+// The class of the two globals.
 typedef Obj3de840 Obj3de840_174c540;
 
 extern Obj3de840_174c540 g_unk31e0850;
