@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ConstructAndExecute@CombatAnimation@@SA_NPEAVActor@@W4ANIM@1@@Z": {
+      "rva": 8447168,
+      "size": 251
+    },
+    "??0ActionInput@@QEAA@W4ACTIONPRIORITY@@PEAVTESObjectREFR@@PEAVBGSAction@@1@Z": {
+      "rva": 2046496,
+      "size": null
+    },
+    "?Function1f3330@TESTexture@@SA?AVPooledString@@XZ": {
+      "rva": 2044720,
+      "size": null
+    },
+    "??_7TESActionData@@6B@": {
+      "rva": 25188600,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "?g_animDefaultObjects@@3QBIB": {
+      "rva": 34313912,
+      "size": null
+    },
+    "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z": {
+      "rva": 1393728,
+      "size": null
+    },
+    "??1?$BSTArray@VUtilsClipData@@VBSScrapArrayAllocator@@@@QEAA@XZ": {
+      "rva": 3909616,
+      "size": null
+    },
+    "??_7BGSActionData@@6B@": {
+      "rva": 25188544,
+      "size": null
+    },
+    "?Release@PooledString@@QEAAXXZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1ActionInput@@UEAA@XZ": {
+      "rva": 2046208,
+      "size": null
+    },
+    "??1CombatAnimation@@QEAA@XZ": {
+      "rva": 5631120,
+      "size": null
+    },
+    "??1TESActionData@@UEAA@XZ": {
+      "rva": 2360032,
+      "size": null
+    },
+    "??1?$BSScrapArray@VUtilsClipData@@@@QEAA@XZ": {
+      "rva": 3909584,
+      "size": null
+    },
+    "??1PooledString@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructAndExecute@CombatAnimation@@SA_NPEAVActor@@W4ANIM@1@@Z",
+        "rva": "0x80e4c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ActionInput@@QEAA@W4ACTIONPRIORITY@@PEAVTESObjectREFR@@PEAVBGSAction@@1@Z",
+        "rva": "0x1f3a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1f3330@TESTexture@@SA?AVPooledString@@XZ",
+        "rva": "0x1f3330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7TESActionData@@6B@",
+        "rva": "0x18058f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_animDefaultObjects@@3QBIB",
+        "rva": "0x20b96b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray@VUtilsClipData@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "rva": "0x3ba7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BGSActionData@@6B@",
+        "rva": "0x18058c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@PooledString@@QEAAXXZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ActionInput@@UEAA@XZ",
+        "rva": "0x1f3900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatAnimation@@QEAA@XZ",
+        "rva": "0x55ec90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESActionData@@UEAA@XZ",
+        "rva": "0x2402e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSScrapArray@VUtilsClipData@@@@QEAA@XZ",
+        "rva": "0x3ba7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PooledString@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4879d6667bd24edac2ab1660889d8a6ab4f8275cab2c2ade296dd78b6bc9c096.json",
+  "versions": [
+    {
+      "sha256": "4879d6667bd24edac2ab1660889d8a6ab4f8275cab2c2ade296dd78b6bc9c096",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5582f0@@YAXPEAX@Z",
+        "?g_instance_5582f0@@3PEAUSingleton_5582f0@@EA",
+        "?g_storage_5582f0@@3USingleton_5582f0@@A",
+        "?g_meshName_5582f0@@3QBDB",
+        "?g_pathFmt_5582f0@@3PEBDEB",
+        "FormatPath_5582f0",
+        "?RequestModel_5582f0@@YAHPEBDPEAUModelHandle_5582f0@@PEBULoadParams_5582f0@@@Z",
+        "??0BSFixedString_5582f0@@QEAA@PEBD@Z",
+        "?SetName@NiAVObject_5582f0@@QEAAXAEBUBSFixedString_5582f0@@@Z",
+        "??1BSFixedString_5582f0@@QEAA@XZ",
+        "??1SingletonBase_5582f0@@QEAA@XZ",
+        "??1ModelHandle_5582f0@@QEAA@XZ",
+        "??1NiPointer_5582f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4999fd355634fd1b4ad8d9e64f643685030015fc7ed81dc5398476bde79cd601.json",
+  "versions": [
+    {
+      "sha256": "4999fd355634fd1b4ad8d9e64f643685030015fc7ed81dc5398476bde79cd601",
+      "base": null,
+      "added": [
+        "?Function158f800@@YAXPEAUBuilder_158f800@@PEBUPosArray_158f800@@PEBUColorArray_158f800@@PEBUFlagArray_158f800@@@Z",
+        "?Flush_158f9d0@Builder_158f800@@QEAAPEAUMesh_158f800@@XZ",
+        "?g_renderer_331d7c0@@3PEAURenderer_158f800@@EA"
+      ]
+    }
+  ]
+}

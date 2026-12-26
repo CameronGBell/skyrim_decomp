@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "03c6d9a8c9b3c5a0ada52be20268a72355623572e7885d1bebb1fb0002027f32",
+        "object_sha256": "fec89deb1aab567616796b62fafde9570aaab1379de57dfa3458f14cb00e195b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/extradata/ExtraDataList_172b80.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x172b80",
     "schema": 2,
-    "source_sha256": "ad87da0e3d7e6ebb5626675ac5f2c63765eeb1b675e12fd9dad0c62f9c268daf",
+    "source_sha256": "c9077d4265666958e2738ff4eb26300fc81bd38aa5aa1a826e34f572469741b9",
     "status": "pass",
     "symbols": [
       "?Function172b80@ExtraDataList@@QEBAXAEAVAliasFunctor@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "4aa43a387e1734c3d10ddaf958c564e106caeff25dab4321312195980e96be66",
           "code_sections": 3,
-          "object_sha256": "03c6d9a8c9b3c5a0ada52be20268a72355623572e7885d1bebb1fb0002027f32"
+          "object_sha256": "fec89deb1aab567616796b62fafde9570aaab1379de57dfa3458f14cb00e195b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/extradata/ExtraDataList_172b80.cpp",
-          "source_revision": "ad87da0e3d7e6ebb5626675ac5f2c63765eeb1b675e12fd9dad0c62f9c268daf"
+          "source_revision": "c9077d4265666958e2738ff4eb26300fc81bd38aa5aa1a826e34f572469741b9"
         },
         "symbol_map_sha256": "0a9f70681c18c78a7cb705856323fb0982ee12346a2940cc1d854ca393998368",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/extradata/ExtraDataList_172b80.cpp",
-    "digest": "ad87da0e3d7e6ebb5626675ac5f2c63765eeb1b675e12fd9dad0c62f9c268daf",
+    "digest": "c9077d4265666958e2738ff4eb26300fc81bd38aa5aa1a826e34f572469741b9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/extradata/ExtraDataList_172b80.cpp",

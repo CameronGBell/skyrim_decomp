@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strncpy_s": {
+      "rva": 24941024,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Functionee8320@NiStream@@QEAAXXZ": {
+      "rva": 15631136,
+      "size": 408
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0NiThreadProcedure@@QEAA@XZ": {
+      "rva": 22456048,
+      "size": null
+    },
+    "??_7BackgroundLoadProcedure@NiStream@@6B@": {
+      "rva": 27553936,
+      "size": null
+    },
+    "?Create@NiStreamBackgroundTask@@SAPEAV1@PEAVNiThreadProcedure@@I@Z": {
+      "rva": 15400624,
+      "size": null
+    },
+    "?ApplyAffinity@NiStreamBackgroundTask@@QEAA_NAEBVThreadProcessors@@@Z": {
+      "rva": 15396512,
+      "size": null
+    },
+    "?NiFree@@YAXPEAX@Z": {
+      "rva": 15387184,
+      "size": null
+    },
+    "?NiMalloc@@YAPEAX_K@Z": {
+      "rva": 15386512,
+      "size": null
+    },
+    "?g_shortThreadName1a47078@@3QBDB": {
+      "rva": 27553912,
+      "size": null
+    },
+    "?Functioneaed40@@YAXIPEBD@Z": {
+      "rva": 15396160,
+      "size": null
+    },
+    "?SetPriority@NiStreamBackgroundTask@@QEAA_NH@Z": {
+      "rva": 15400864,
+      "size": null
+    },
+    "?Resume@NiStreamBackgroundTask@@QEAAHXZ": {
+      "rva": 15400896,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strncpy_s",
+        "rva": "0x17c91e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionee8320@NiStream@@QEAAXXZ",
+        "rva": "0xee8320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiThreadProcedure@@QEAA@XZ",
+        "rva": "0x156a6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BackgroundLoadProcedure@NiStream@@6B@",
+        "rva": "0x1a47090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create@NiStreamBackgroundTask@@SAPEAV1@PEAVNiThreadProcedure@@I@Z",
+        "rva": "0xeafeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyAffinity@NiStreamBackgroundTask@@QEAA_NAEBVThreadProcessors@@@Z",
+        "rva": "0xeaeea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiFree@@YAXPEAX@Z",
+        "rva": "0xeaca30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiMalloc@@YAPEAX_K@Z",
+        "rva": "0xeac790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shortThreadName1a47078@@3QBDB",
+        "rva": "0x1a47078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioneaed40@@YAXIPEBD@Z",
+        "rva": "0xeaed40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPriority@NiStreamBackgroundTask@@QEAA_NH@Z",
+        "rva": "0xeaffa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resume@NiStreamBackgroundTask@@QEAAHXZ",
+        "rva": "0xeaffc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

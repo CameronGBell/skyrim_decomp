@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b6d7a2f0c129f466cf86794343896cf86d3246c31134127ce87ef03f4a577ff.json",
+  "versions": [
+    {
+      "sha256": "3b6d7a2f0c129f466cf86794343896cf86d3246c31134127ce87ef03f4a577ff",
+      "base": null,
+      "added": [
+        "?Function100ad40@@YAXPEAURenderer_100ad40@@IPEBDPEBUCubemapSpec_100ad40@@@Z",
+        "?g_d3dDevice_100ad40@@3PEAUD3DDevice_100ad40@@EA"
+      ]
+    }
+  ]
+}

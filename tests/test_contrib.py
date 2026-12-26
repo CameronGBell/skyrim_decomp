@@ -828,6 +828,18 @@ class CompareTests(Base):
             code, data, _ = contrib.run_compare(self.ctx_)
             self.assertEqual((code, len(data['refused_source'])), (contrib.OK, 0 if practice else 1))
 
+    def test_no_ci_hash_line_is_advised_for_a_name_that_depends_on_the_compile_path(self):
+        unit = self.repo / 'reconstruction/area/Toy.cpp'
+        unit.parent.mkdir(parents=True, exist_ok=True)
+        unit.write_text('// CI hash: 0x10 ?Gone@@YAXXZ\n')
+        for bound in ('??R<lambda_1>@@QEAAXXZ', '?f@?A0x1234abcd@@YAXXZ'):
+            obj = unittest.mock.Mock(symbols={0: unittest.mock.Mock(section=1)})
+            obj.symbols[0].name = bound
+            task = {'compiled': 'reconstruction/area/Toy.cpp', 'functions': [{'rva': '0x10', 'symbol': bound}]}
+            with self.subTest(bound=bound), unittest.mock.patch('bind.CoffObject', return_value=obj):
+                [line] = contrib.stale_ci_hashes(self.repo, task, unit)
+                self.assertTrue(line.endswith('fix: drop the line'), line)
+
     def test_a_ci_hash_line_must_name_a_symbol_the_object_defines(self):
         path = self.private / 'tasks/contrib-synthetic/task.json'
         task = json.loads(path.read_text())

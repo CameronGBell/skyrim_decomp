@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27b17fa1aed65c4b40fbc4a7f47e2c211ff97dddf1969d951e6262fefcfe759c.json",
+  "versions": [
+    {
+      "sha256": "27b17fa1aed65c4b40fbc4a7f47e2c211ff97dddf1969d951e6262fefcfe759c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1059220@@YAXPEAUOwner_1059220@@PEAUNiObj_1059220@@@Z",
+        "?g_memContext_1059220_tls_0x768@@3IA",
+        "?g_rttiA_1059220@@3UNiRTTI_1059220@@A",
+        "?g_rttiB_1059220@@3UNiRTTI_1059220@@A",
+        "??_7HeapFunctor_1059220@@6B@",
+        "?Functionce0a20@@YAIPEAIAEBUAllocatorFunctor_1059220@@II@Z",
+        "??1ScopedCtx_1059220@@QEAA@XZ",
+        "??1HeapFunctor_1059220@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ab591562da4ebfdfbfdf5f283238e91f9ef84dfa34f8ac5c42d6f1b33c1cd19.json",
+  "versions": [
+    {
+      "sha256": "2ab591562da4ebfdfbfdf5f283238e91f9ef84dfa34f8ac5c42d6f1b33c1cd19",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__xmm@3f800000000000000000000000000000",
+        "__xmm@0000000000000000000000003f800000",
+        "?Function120e350@@YAXMMMPEAUMatrix33_120e350@@@Z",
+        "__libm_sse2_sincosf_",
+        "??DMatrix33_120e350@@QEBA?AU0@AEBU0@@Z",
+        "?FromEulerAnglesZXY@Matrix33_120e350@@QEAAXMMM@Z"
+      ]
+    }
+  ]
+}

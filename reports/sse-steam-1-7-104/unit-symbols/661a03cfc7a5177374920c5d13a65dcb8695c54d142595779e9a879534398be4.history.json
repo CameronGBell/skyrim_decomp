@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/661a03cfc7a5177374920c5d13a65dcb8695c54d142595779e9a879534398be4.json",
+  "versions": [
+    {
+      "sha256": "661a03cfc7a5177374920c5d13a65dcb8695c54d142595779e9a879534398be4",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3c23d70a",
+        "__real@3f800000",
+        "?Function692800@Actor@@QEAAMHH@Z",
+        "?GetMovementType@TESRace@@QEAAPEAVBGSMovementType@@H@Z",
+        "?Function3e6390@TESRace@@QEAA_NPEAVBGSMovementType@@AEAUMaxSpeeds@Movement@@@Z",
+        "?CanRun@Actor@@QEAA_NXZ",
+        "?Function6bdda0@Actor@@QEAAMXZ",
+        "?GetMovementWeightEffect@Actor@@SAMM_N@Z",
+        "?GetScale@TESObjectREFR@@QEBAMXZ"
+      ]
+    }
+  ]
+}

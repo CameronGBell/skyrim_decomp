@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function15401b0@@YAXPEAUOwner_15401b0@@@Z": {
+      "rva": 22282672,
+      "size": 328
+    },
+    "?g_texPathA_1b44e00@@3QBDB": {
+      "rva": 28593664,
+      "size": null
+    },
+    "?GetTexture_14ec0a0@@YAXPEBD_NAEAVRefPtr_15401b0@@1@Z": {
+      "rva": 21938336,
+      "size": null
+    },
+    "?SetMode_1555120@@YAXPEAUSlot_15401b0@@I@Z": {
+      "rva": 22368544,
+      "size": null
+    },
+    "?SetFilter_1555130@@YAXPEAUSlot_15401b0@@I@Z": {
+      "rva": 22368560,
+      "size": null
+    },
+    "?SetTexture_1554fe0@@YAXPEAUSlot_15401b0@@PEAVRefObj_15401b0@@@Z": {
+      "rva": 22368224,
+      "size": null
+    },
+    "?g_texPathB_1b44e20@@3QBDB": {
+      "rva": 28593696,
+      "size": null
+    },
+    "??1RefPtr_15401b0@@QEAA@XZ": {
+      "rva": 1780176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15401b0@@YAXPEAUOwner_15401b0@@@Z",
+        "rva": "0x15401b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texPathA_1b44e00@@3QBDB",
+        "rva": "0x1b44e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTexture_14ec0a0@@YAXPEBD_NAEAVRefPtr_15401b0@@1@Z",
+        "rva": "0x14ec0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMode_1555120@@YAXPEAUSlot_15401b0@@I@Z",
+        "rva": "0x1555120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFilter_1555130@@YAXPEAUSlot_15401b0@@I@Z",
+        "rva": "0x1555130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTexture_1554fe0@@YAXPEAUSlot_15401b0@@PEAVRefObj_15401b0@@@Z",
+        "rva": "0x1554fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texPathB_1b44e20@@3QBDB",
+        "rva": "0x1b44e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RefPtr_15401b0@@QEAA@XZ",
+        "rva": "0x1b29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

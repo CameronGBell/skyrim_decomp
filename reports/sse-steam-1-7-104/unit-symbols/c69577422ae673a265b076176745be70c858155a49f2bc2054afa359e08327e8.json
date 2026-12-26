@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "?MapColors@D3DX_BC7@DirectX@@AEBAMPEBUEncodeParams@12@QEBVLDRColorA@2@_K2AEBULDREndPntPair@2@M@Z": {
+      "rva": 17051840,
+      "size": 273
+    },
+    "?ms_aInfo@D3DX_BC7@DirectX@@0QBUModeInfo@12@B": {
+      "rva": 34412080,
+      "size": null
+    },
+    "?GeneratePaletteQuantized@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_KAEBULDREndPntPair@2@QEAVLDRColorA@2@@Z": {
+      "rva": 17039424,
+      "size": null
+    },
+    "?ComputeError@DirectX@@YAMAEBVLDRColorA@1@QEBV21@EEPEA_K2@Z": {
+      "rva": 17056144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapColors@D3DX_BC7@DirectX@@AEBAMPEBUEncodeParams@12@QEBVLDRColorA@2@_K2AEBULDREndPntPair@2@M@Z",
+        "rva": "0x10430c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aInfo@D3DX_BC7@DirectX@@0QBUModeInfo@12@B",
+        "rva": "0x20d1630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GeneratePaletteQuantized@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_KAEBULDREndPntPair@2@QEAVLDRColorA@2@@Z",
+        "rva": "0x1040040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeError@DirectX@@YAMAEBVLDRColorA@1@QEBV21@EEPEA_K2@Z",
+        "rva": "0x1044190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

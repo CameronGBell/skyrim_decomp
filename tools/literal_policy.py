@@ -6,7 +6,8 @@
 tools/contrib_gate/unitgate.py runs the same check on the working tree. A literal is the exception, `extern const
 char` the default. Each added literal needs one of the comments in FORMS alone on the line above it (a trailing one would be
 refused by the lint as a label),
-and game text is limited per function (MAX_LENGTH, MAX_DISTINCT, MAX_TOTAL). Text spelled another way is refused.
+and game text is limited per function (MAX_LENGTH, MAX_DISTINCT, MAX_TOTAL; APPROVED_DISTINCT records the functions
+a maintainer approved for more texts). Text spelled another way is refused.
 Output names the file, the line and a length only, never the text. Whether the text is of an allowed kind is the
 reviewer's call: no script can tell a key from a line of dialogue.
 """
@@ -18,8 +19,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lint_reconstruction import COMMUNITY_LABEL, LIBRARY_NOTICES  # noqa: E402
+from rva_headers import claimed_rvas  # noqa: E402
 
 MAX_LENGTH, MAX_DISTINCT, MAX_TOTAL = 32, 8, 128
+# Distinct texts for single functions (docs/authorizations.md, #5173), by RVA. It holds only in a unit that claims that
+# function and no other (rva_headers, as the bot reads claims); the other limits stay.
+APPROVED_DISTINCT = {0x3803a0: 9, 0x9cfa60: 9}
 REASONS = ('length folded', 'compared inline', 'copied inline', 'empty string')
 FORMS = tuple(f'// literal: OBSERVED; {r}' for r in REASONS) + ('// literal: LIBRARY',)
 FORM = re.compile(r'//\s*literal: (?:OBSERVED; (?:' + '|'.join(REASONS) + r')|(LIBRARY))(?![\w-])')
@@ -149,6 +154,8 @@ def check_text(path, text, added=None, partner=''):
     new = (lambda n: True) if added is None else added.__contains__
     out = [(n, message) for n, message in problems if new(n)]
     library_file = cites_library(text + '\n' + partner)
+    claimed = claimed_rvas([text, partner])
+    most = APPROVED_DISTINCT.get(min(claimed), MAX_DISTINCT) if len(claimed) == 1 else MAX_DISTINCT
     counted = {}
     for line, spelling, function in strings:
         if not new(line):
@@ -173,8 +180,8 @@ def check_text(path, text, added=None, partner=''):
         texts = counted.setdefault(function, {})
         if spelling not in texts:
             texts[spelling] = size
-            if len(texts) == MAX_DISTINCT + 1:
-                out.append((line, f'more than {MAX_DISTINCT} distinct literals in one function: needs a maintainer'))
+            if len(texts) == most + 1:
+                out.append((line, f'more than {most} distinct literals in one function: needs a maintainer'))
             total = sum(texts.values())
             if total > MAX_TOTAL >= total - size:
                 out.append((line, f'literals of {total} characters in one function, over {MAX_TOTAL}: '

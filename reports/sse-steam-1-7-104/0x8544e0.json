@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "18707f43d39b5f385d0f96a41e327776f52059bb0e20ead45c45f2f582e871f8",
+        "object_sha256": "5fc4b17d264348ea8f442c4a3a6af41bd0e09c50f2bb2f231c87978064fbf749",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/FreeFunction_8544e0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x8544e0",
     "schema": 2,
-    "source_sha256": "217266ee767ce49069eed5fc3ddf021907554305c4fd014dc2b47b9320842a03",
+    "source_sha256": "171d9d14e307e0a116adb3e8550ad2264ab52daf0f080d9306b774dfe8cabe35",
     "status": "pass",
     "symbols": [
       "?CombatUpdateJob@@YAXV?$BSPointerHandle@VActor@@@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "e3ca77a22421e25eff061a35bca4b7defa80f97d8238181f609a2d3a6acda35c",
           "code_sections": 3,
-          "object_sha256": "18707f43d39b5f385d0f96a41e327776f52059bb0e20ead45c45f2f582e871f8"
+          "object_sha256": "5fc4b17d264348ea8f442c4a3a6af41bd0e09c50f2bb2f231c87978064fbf749"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/FreeFunction_8544e0.cpp",
-          "source_revision": "217266ee767ce49069eed5fc3ddf021907554305c4fd014dc2b47b9320842a03"
+          "source_revision": "171d9d14e307e0a116adb3e8550ad2264ab52daf0f080d9306b774dfe8cabe35"
         },
         "symbol_map_sha256": "d07277e30d304f16a239b41665f4f611a708ecd87b556b276ad777ffdb419d3d",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/FreeFunction_8544e0.cpp",
-    "digest": "217266ee767ce49069eed5fc3ddf021907554305c4fd014dc2b47b9320842a03",
+    "digest": "171d9d14e307e0a116adb3e8550ad2264ab52daf0f080d9306b774dfe8cabe35",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/FreeFunction_8544e0.cpp",

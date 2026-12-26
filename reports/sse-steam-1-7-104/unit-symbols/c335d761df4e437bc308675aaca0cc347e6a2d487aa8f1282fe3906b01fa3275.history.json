@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c335d761df4e437bc308675aaca0cc347e6a2d487aa8f1282fe3906b01fa3275.json",
+  "versions": [
+    {
+      "sha256": "c335d761df4e437bc308675aaca0cc347e6a2d487aa8f1282fe3906b01fa3275",
+      "base": null,
+      "added": [
+        "?AddImpact@BeamProjectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z",
+        "?CheckImpactTarget_8002d0@Projectile_7e0460@@SA_NPEAVTESObjectREFR@@PEAVhkpCollidable@@PEAV1@PEAVTESBoundObject@@@Z",
+        "?SendEvent@?$BSTEventSource@UBeamProjectileImpactEvent_7e0460@@@@QEAAXPEBUBeamProjectileImpactEvent_7e0460@@@Z",
+        "?AddImpact@Projectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z",
+        "?UpdateAfterImpact_802580@Projectile_7e0460@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

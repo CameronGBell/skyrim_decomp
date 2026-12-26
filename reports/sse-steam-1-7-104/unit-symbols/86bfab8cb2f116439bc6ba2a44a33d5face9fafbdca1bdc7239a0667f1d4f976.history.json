@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86bfab8cb2f116439bc6ba2a44a33d5face9fafbdca1bdc7239a0667f1d4f976.json",
+  "versions": [
+    {
+      "sha256": "86bfab8cb2f116439bc6ba2a44a33d5face9fafbdca1bdc7239a0667f1d4f976",
+      "base": null,
+      "added": [
+        "?Function1179b20@@YAXPEAUAVObject_1179b20@@H@Z",
+        "?g_rttiNode_1179b20@@3URTTI_1179b20@@A",
+        "?g_rttiChild_1179b20@@3URTTI_1179b20@@A"
+      ]
+    }
+  ]
+}

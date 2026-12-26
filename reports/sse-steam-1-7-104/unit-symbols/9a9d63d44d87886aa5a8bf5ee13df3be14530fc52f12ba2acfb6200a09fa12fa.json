@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsApplied@EnhanceWeaponEffect@@SA_NPEAVMagicCaster@@PEAVMagicItem@@PEAVTESBoundObject@@PEAH@Z": {
+      "rva": 6608112,
+      "size": 284
+    },
+    "?GetEquippedWeapon@Actor@@QEAAPEAVTESObjectWEAP@@_N@Z": {
+      "rva": 7119168,
+      "size": null
+    },
+    "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z": {
+      "rva": 7119216,
+      "size": null
+    },
+    "?g_noWeaponReason20b5788@@3HA": {
+      "rva": 34297736,
+      "size": null
+    },
+    "?Function64d610@Obj64d610@@SAPEAXXZ": {
+      "rva": 6608400,
+      "size": null
+    },
+    "?GlobalPush_153890@@YAHP6APEAXXZ@Z": {
+      "rva": 1390736,
+      "size": null
+    },
+    "?g_enchantedReason20b578c@@3HA": {
+      "rva": 34297740,
+      "size": null
+    },
+    "?Function64d620@Obj64d620@@SAPEAXXZ": {
+      "rva": 6608416,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsApplied@EnhanceWeaponEffect@@SA_NPEAVMagicCaster@@PEAVMagicItem@@PEAVTESBoundObject@@PEAH@Z",
+        "rva": "0x64d4f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedWeapon@Actor@@QEAAPEAVTESObjectWEAP@@_N@Z",
+        "rva": "0x6ca140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z",
+        "rva": "0x6ca170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noWeaponReason20b5788@@3HA",
+        "rva": "0x20b5788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function64d610@Obj64d610@@SAPEAXXZ",
+        "rva": "0x64d610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GlobalPush_153890@@YAHP6APEAXXZ@Z",
+        "rva": "0x153890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_enchantedReason20b578c@@3HA",
+        "rva": "0x20b578c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function64d620@Obj64d620@@SAPEAXXZ",
+        "rva": "0x64d620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

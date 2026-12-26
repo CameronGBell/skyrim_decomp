@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c363e1386d7569129f0f0f6d266845cc1913682abde0f03c3587786038a9916.json",
+  "versions": [
+    {
+      "sha256": "6c363e1386d7569129f0f0f6d266845cc1913682abde0f03c3587786038a9916",
+      "base": null,
+      "added": [
+        "?SetPadVibration_ea3440@@YAHHEE@Z",
+        "?SetPadColor_ea3700@@YAHHPEBE@Z",
+        "?FindPad_ea47c0@@YAPEAUPadDevice_ea3440@@HH@Z",
+        "?OnPadCommandSent_ea3a10@@YAXXZ",
+        "?SendPadCommand_ea67c0@@YAHIPEAUPadCommand_ea3440@@IPEAX@Z",
+        "?GetPadTime_ea43d0@@YA_KXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b5f281ee460c491e638b7fcb1840f12e4b98a5cc18b2ec339e33b0db95c9be5.json",
+  "versions": [
+    {
+      "sha256": "5b5f281ee460c491e638b7fcb1840f12e4b98a5cc18b2ec339e33b0db95c9be5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function10552b0@@YAIPEAUArena_10552b0@@AEBUEntry_10552b0@@@Z",
+        "?AllocPage@Arena_10552b0@@QEAAPEAX_K@Z",
+        "?AddReference@HkObject_10552b0@@QEAAXXZ",
+        "?RemoveReference@HkObject_10552b0@@QEAAXXZ",
+        "??1SmartPtr_10552b0@@QEAA@XZ",
+        "??1HkRefPtr_10552b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

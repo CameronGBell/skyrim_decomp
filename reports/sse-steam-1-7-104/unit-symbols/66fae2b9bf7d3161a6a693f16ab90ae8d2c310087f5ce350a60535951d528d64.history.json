@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66fae2b9bf7d3161a6a693f16ab90ae8d2c310087f5ce350a60535951d528d64.json",
+  "versions": [
+    {
+      "sha256": "66fae2b9bf7d3161a6a693f16ab90ae8d2c310087f5ce350a60535951d528d64",
+      "base": null,
+      "added": [
+        "?Function12242e0@@YA_NPEAUArchive_12242e0@@PEAUScrapArray_12242e0@@@Z",
+        "??1FixedStr_12242e0@@QEAA@XZ",
+        "?Allocate@ScrapAllocator_12242e0@@QEAA_NII@Z",
+        "?Reallocate@ScrapAllocator_12242e0@@QEAA_NIIIII@Z",
+        "?DestroyRange@ScrapArray_12242e0@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bac0fae3ddaaad5ccbcb6a41fa4ef07fae04857a3093571aa00b573c171f6967.json",
+  "versions": [
+    {
+      "sha256": "bac0fae3ddaaad5ccbcb6a41fa4ef07fae04857a3093571aa00b573c171f6967",
+      "base": null,
+      "added": [
+        "?Functiond651f0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAX@Z",
+        "?GetCharacterSourced7f720@GFxMovieDef@@QEAA?AUCharacterSource@@VGFxResourceID@@@Z",
+        "?GetCharacterHandle@GFxASCharacter@@QEAAPEAVGFxCharacterHandle@@XZ",
+        "?g_format1a2c3f0@@3QBDB",
+        "?Functiond63420@GFxLogBase@@QEAAXPEBDZZ",
+        "?Functiond652c0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAVGFxASCharacter@@PEAX@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

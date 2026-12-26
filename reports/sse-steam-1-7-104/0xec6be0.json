@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2ca0c01e35d7f8b2f44dcf30c2cd10e44790f414160844ec9408d8e3d887d20a",
+        "object_sha256": "e8b41c102ee5919de602a24a86554289eb3083fc7a73292f946e417d7f6f6e10",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTSmartPointer.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "0b853713a23a7baac4ff5192b44b0234987e7dbc",
+    "base_sha": "c4885369f8df1ee06e0fb430e9c0520fe226e951",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "31dbb09f6106d917d70c9fb5667298cec35c4608",
+    "head_sha": "3762ae5874aa97468b1280c28d5636e87ca61cee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51856230974,
+    "run_id": 51934766160,
     "rva": "0xec6be0",
     "schema": 2,
-    "source_sha256": "eebf742ec9d5ab2c31b73c21d16afddfd0aea4a3bb67f4bf8d01075eee2fdb64",
+    "source_sha256": "48da67e4712c15c6ee22d7cfc62a8b16c90e0dbbaebec50b45fb3a1967df2b7f",
     "status": "pass",
     "symbols": [
       "?DoClone@ArchiveStream_ec6be0@@QEBAXAEAUStreamPointer_ec6be0@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "b89451bf5d5c08a1c020b0da2d2c5df3fbee00525f5ea2a693ab70a2b2283baf",
           "code_sections": 2,
-          "object_sha256": "2ca0c01e35d7f8b2f44dcf30c2cd10e44790f414160844ec9408d8e3d887d20a"
+          "object_sha256": "e8b41c102ee5919de602a24a86554289eb3083fc7a73292f946e417d7f6f6e10"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/ArchiveStream_ec6be0.cpp",
-          "source_revision": "eebf742ec9d5ab2c31b73c21d16afddfd0aea4a3bb67f4bf8d01075eee2fdb64"
+          "source_revision": "48da67e4712c15c6ee22d7cfc62a8b16c90e0dbbaebec50b45fb3a1967df2b7f"
         },
         "symbol_map_sha256": "d60016577629c5bb4ccbf88a38bf874f749449fb0fa12c2cc9a68703dd58a725",
         "target": {
@@ -195,7 +195,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/ArchiveStream_ec6be0.cpp",
-    "digest": "eebf742ec9d5ab2c31b73c21d16afddfd0aea4a3bb67f4bf8d01075eee2fdb64",
+    "digest": "48da67e4712c15c6ee22d7cfc62a8b16c90e0dbbaebec50b45fb3a1967df2b7f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTSmartPointer.h",

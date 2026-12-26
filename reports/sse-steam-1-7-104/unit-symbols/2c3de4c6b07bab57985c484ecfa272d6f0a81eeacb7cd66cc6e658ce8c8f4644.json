@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function6dde60@@YAXPEAUEntryArray_6dde60@@PEAXPEAUExtraList_6dde60@@1@Z": {
+      "rva": 7200352,
+      "size": 277
+    },
+    "?IsWorn@ExtraList_6dde60@@QEBA_N_N0@Z": {
+      "rva": 1459760,
+      "size": null
+    },
+    "?LockForRead@ReadWriteLock_6dde60@@QEAAXXZ": {
+      "rva": 13513296,
+      "size": null
+    },
+    "?GetCount@ExtraList_6dde60@@QEBAIXZ": {
+      "rva": 1405872,
+      "size": null
+    },
+    "?UnlockForRead@ReadWriteLock_6dde60@@QEAAXXZ": {
+      "rva": 13514000,
+      "size": null
+    },
+    "??2ExtraList_6dde60@@SAPEAX_K@Z": {
+      "rva": 1096176,
+      "size": null
+    },
+    "??0ExtraList_6dde60@@QEAA@XZ": {
+      "rva": 1405984,
+      "size": null
+    },
+    "?CopyFrom@ExtraList_6dde60@@QEAAXPEAU1@@Z": {
+      "rva": 1418528,
+      "size": null
+    },
+    "?ClearWorn@ExtraList_6dde60@@QEAAX_N0@Z": {
+      "rva": 1442000,
+      "size": null
+    },
+    "??_7ArrayAllocatorFunctor_6dde60@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?AddUninitialized@ArrayBase_6dde60@@QEAAIAEBVIAllocatorFunctor_6dde60@@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "??1ReadLockGuard_6dde60@@QEAA@XZ": {
+      "rva": 1553808,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1ArrayAllocatorFunctor_6dde60@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6dde60@@YAXPEAUEntryArray_6dde60@@PEAXPEAUExtraList_6dde60@@1@Z",
+        "rva": "0x6dde60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsWorn@ExtraList_6dde60@@QEBA_N_N0@Z",
+        "rva": "0x164630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@ReadWriteLock_6dde60@@QEAAXXZ",
+        "rva": "0xce3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCount@ExtraList_6dde60@@QEBAIXZ",
+        "rva": "0x1573b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@ReadWriteLock_6dde60@@QEAAXXZ",
+        "rva": "0xce3510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??2ExtraList_6dde60@@SAPEAX_K@Z",
+        "rva": "0x10b9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ExtraList_6dde60@@QEAA@XZ",
+        "rva": "0x157420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyFrom@ExtraList_6dde60@@QEAAXPEAU1@@Z",
+        "rva": "0x15a520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearWorn@ExtraList_6dde60@@QEAAX_N0@Z",
+        "rva": "0x1600d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ArrayAllocatorFunctor_6dde60@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@ArrayBase_6dde60@@QEAAIAEBVIAllocatorFunctor_6dde60@@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReadLockGuard_6dde60@@QEAA@XZ",
+        "rva": "0x17b590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArrayAllocatorFunctor_6dde60@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

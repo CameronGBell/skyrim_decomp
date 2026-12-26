@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73345604f4eb3a9e18f899dc0c81ca905b7bfb95ae6e4b5300a097c67178fcad.json",
+  "versions": [
+    {
+      "sha256": "73345604f4eb3a9e18f899dc0c81ca905b7bfb95ae6e4b5300a097c67178fcad",
+      "base": null,
+      "added": [
+        "?DeactivateSequence@NiControllerManagerView_f50860@@QEAA_NPEAVNiControllerSequence@@@Z"
+      ]
+    }
+  ]
+}

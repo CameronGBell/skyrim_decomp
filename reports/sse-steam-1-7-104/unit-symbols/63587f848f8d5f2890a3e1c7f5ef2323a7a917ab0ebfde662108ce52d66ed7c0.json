@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??$RemoveDependentManagerHelper@VBSScrapArrayAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z": {
+      "rva": 12331952,
+      "size": 565
+    },
+    "??$RemoveDependentManagerHelper@VBSTArrayHeapAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@@Z": {
+      "rva": 12332528,
+      "size": 565
+    },
+    "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z": {
+      "rva": 1679264,
+      "size": null
+    },
+    "?RemoveItems_bc40b0@@YAXAEAV?$BSTArray@VDependentManager@BSAnimationGraphManager@@VBSTArrayHeapAllocator@@@@II@Z": {
+      "rva": 12337328,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13502960,
+      "size": null
+    },
+    "??_7IAllocatorFunctor@BSTArrayBase@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@AEAV2@@Z": {
+      "rva": 12333456,
+      "size": null
+    },
+    "?FreeStorage@@YAXAEAVBSScrapArrayAllocator@@@Z": {
+      "rva": 13505008,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1BSSpinLockGuard@@QEAA@XZ": {
+      "rva": 1553872,
+      "size": null
+    },
+    "??1?$OwningArray5b6ed0@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@QEAA@XZ": {
+      "rva": 2222448,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    },
+    "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z": {
+      "rva": 12334096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$RemoveDependentManagerHelper@VBSScrapArrayAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z",
+        "rva": "0xbc2bb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$RemoveDependentManagerHelper@VBSTArrayHeapAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@@Z",
+        "rva": "0xbc2df0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "rva": "0x199fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveItems_bc40b0@@YAXAEAV?$BSTArray@VDependentManager@BSAnimationGraphManager@@VBSTArrayHeapAllocator@@@@II@Z",
+        "rva": "0xbc40b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce09f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@AEAV2@@Z",
+        "rva": "0xbc3190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeStorage@@YAXAEAVBSScrapArrayAllocator@@@Z",
+        "rva": "0xce11f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSSpinLockGuard@@QEAA@XZ",
+        "rva": "0x17b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$OwningArray5b6ed0@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "rva": "0x21e970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z",
+        "rva": "0xbc3410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

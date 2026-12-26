@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4193d616f51822eac348b9d159b309de83e12fa39579c087e420adf24e0daab.json",
+  "versions": [
+    {
+      "sha256": "c4193d616f51822eac348b9d159b309de83e12fa39579c087e420adf24e0daab",
+      "base": null,
+      "added": [
+        "?Reserve@?$GArrayDataBase@UElementdeeea0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente2b2d0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente2cd90@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente44b80@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente44c20@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente67c30@@UAutoHeapAllocator@@@@QEAAXPEBX_K@Z",
+        "?Reserve@?$GArrayDataBase@UElemente70300@@U?$OwnerHeapAllocator@$0MC@@@@@QEAAXPEBX_K@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

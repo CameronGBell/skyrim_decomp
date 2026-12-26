@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a136f5945597c512c43e1f99a2915c54d3e41f7c5618dac8df44c4ca36fcd4db.json",
+  "versions": [
+    {
+      "sha256": "a136f5945597c512c43e1f99a2915c54d3e41f7c5618dac8df44c4ca36fcd4db",
+      "base": null,
+      "added": [
+        "?Functionefd7c0@BSDynamicTriShape@@QEAAXPEBUNiPoint3@@_N@Z",
+        "?g_rendererResourceManager331d7c0@@3PEAVIRendererResourceManager_efd7c0@@EA",
+        "?ComputeFromData@NiBound@@QEAAXHPEBUNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

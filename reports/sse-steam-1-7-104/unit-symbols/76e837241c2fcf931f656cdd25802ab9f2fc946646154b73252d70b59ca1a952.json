@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ProcessEvent@SkillIncreaseToMiscStatHandler_66d520@@UEAAHPEBUSkillIncreaseEvent66d520@@PEAX@Z": {
+      "rva": 6739232,
+      "size": 178
+    },
+    "?g_player31df300@@3PEAVPlayerCharacter24a2a0@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?g_skillIncreases31a5058@@3VMiscStat24a2a0@@A": {
+      "rva": 52056152,
+      "size": null
+    },
+    "?Function24a2a0@MiscStat24a2a0@@QEAAH_N@Z": {
+      "rva": 2400928,
+      "size": null
+    },
+    "??0StringEntryeb1100@@QEAA@AEBV0@@Z": {
+      "rva": 15405120,
+      "size": null
+    },
+    "?Function1da8f0@ScriptEventSourceHolder1da8f0@@SAPEAV1@XZ": {
+      "rva": 1943792,
+      "size": null
+    },
+    "?Function24aa30@TrackedStatsSource24aa30@@QEAAXAEBUTrackedStatsEvent24aa30@@@Z": {
+      "rva": 2402864,
+      "size": null
+    },
+    "??1StringEntryeb1100@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1BSFixedString24a2a0@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1TrackedStatsEvent24aa30@@QEAA@XZ": {
+      "rva": 2402016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessEvent@SkillIncreaseToMiscStatHandler_66d520@@UEAAHPEBUSkillIncreaseEvent66d520@@PEAX@Z",
+        "rva": "0x66d520",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player31df300@@3PEAVPlayerCharacter24a2a0@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_skillIncreases31a5058@@3VMiscStat24a2a0@@A",
+        "rva": "0x31a5058",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function24a2a0@MiscStat24a2a0@@QEAAH_N@Z",
+        "rva": "0x24a2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StringEntryeb1100@@QEAA@AEBV0@@Z",
+        "rva": "0xeb1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1da8f0@ScriptEventSourceHolder1da8f0@@SAPEAV1@XZ",
+        "rva": "0x1da8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function24aa30@TrackedStatsSource24aa30@@QEAAXAEBUTrackedStatsEvent24aa30@@@Z",
+        "rva": "0x24aa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StringEntryeb1100@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString24a2a0@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TrackedStatsEvent24aa30@@QEAA@XZ",
+        "rva": "0x24a6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

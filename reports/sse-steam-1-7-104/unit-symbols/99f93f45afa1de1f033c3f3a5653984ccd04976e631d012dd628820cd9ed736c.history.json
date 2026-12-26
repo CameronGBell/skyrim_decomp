@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99f93f45afa1de1f033c3f3a5653984ccd04976e631d012dd628820cd9ed736c.json",
+  "versions": [
+    {
+      "sha256": "99f93f45afa1de1f033c3f3a5653984ccd04976e631d012dd628820cd9ed736c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BGSDecalNode@@QEAA@XZ",
+        "??0NiNode@@QEAA@G@Z",
+        "??_7BGSDecalNode@@6B@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?SetName@NiAVObject@@QEAAXAEBVBSFixedString@@@Z",
+        "??1NiNode@@UEAA@XZ",
+        "??1?$BSTArray@V?$NiPointer@VBSTempEffect@@@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

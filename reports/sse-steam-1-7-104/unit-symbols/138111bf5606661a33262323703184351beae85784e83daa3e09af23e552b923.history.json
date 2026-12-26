@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/138111bf5606661a33262323703184351beae85784e83daa3e09af23e552b923.json",
+  "versions": [
+    {
+      "sha256": "138111bf5606661a33262323703184351beae85784e83daa3e09af23e552b923",
+      "base": null,
+      "added": [
+        "?Function943fb0@@YAXAEBUCallbackArgs_943fb0@@@Z",
+        "?GetSelected@ItemList_943fb0@@QEAAPEAUItemEntry_943fb0@@XZ",
+        "?IsQuestItem@ItemEntry_943fb0@@QEBA_NXZ",
+        "?g_questDropMsg_20ac110@@3PEBDEB",
+        "?ShowNotification_991a30@@YAXPEBD0_N@Z",
+        "?g_shoutDropMsg_20af578@@3PEBDEB",
+        "?g_player_3230778@@3PEAUPlayer_943fb0@@EA",
+        "?TakeExtra@ItemEntry_943fb0@@QEAAPEAUExtraList_943fb0@@H_N@Z",
+        "?g_processLists_219e570@@3PEAUProcessLists_943fb0@@EA",
+        "?Refresh@ProcessLists_943fb0@@QEAAXXZ",
+        "?Update@ItemList_943fb0@@QEAAXPEAUPlayer_943fb0@@@Z"
+      ]
+    }
+  ]
+}

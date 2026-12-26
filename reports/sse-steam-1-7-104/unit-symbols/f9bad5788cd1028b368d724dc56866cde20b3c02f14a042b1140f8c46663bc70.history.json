@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9bad5788cd1028b368d724dc56866cde20b3c02f14a042b1140f8c46663bc70.json",
+  "versions": [
+    {
+      "sha256": "f9bad5788cd1028b368d724dc56866cde20b3c02f14a042b1140f8c46663bc70",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Global_new@V?$_Func_impl_no_alloc@ULambda1459e334@@XW4BNetResult@BSPlatform@@_K@std@@AEBULambda1459e334@@@std@@YAPEAV?$_Func_impl_no_alloc@ULambda1459e334@@XW4BNetResult@BSPlatform@@_K@0@AEBULambda1459e334@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7?$_Func_impl_no_alloc@ULambda1459e334@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z",
+        "_CxxThrowException",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_K@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function12017d0@@YA_NPEBUGrid_12017d0@@AEBULocation_12017d0@@@Z": {
+      "rva": 18880464,
+      "size": 299
+    },
+    "?GetNavMesh_11b6e50@Location_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z": {
+      "rva": 18574928,
+      "size": null
+    },
+    "?GetGridCellIndex_11e7120@Navmesh_12017d0@@QEBAIAEBULocation_12017d0@@@Z": {
+      "rva": 18772256,
+      "size": null
+    },
+    "?GetNavMesh_11eaa10@NavmeshInfo_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z": {
+      "rva": 18786832,
+      "size": null
+    },
+    "?GetTriangles_11e70c0@Navmesh_12017d0@@QEBAPEBUTriList_12017d0@@I@Z": {
+      "rva": 18772160,
+      "size": null
+    },
+    "??1NavmeshPtr_12017d0@@QEAA@XZ": {
+      "rva": 4980912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12017d0@@YA_NPEBUGrid_12017d0@@AEBULocation_12017d0@@@Z",
+        "rva": "0x12017d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavMesh_11b6e50@Location_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z",
+        "rva": "0x11b6e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGridCellIndex_11e7120@Navmesh_12017d0@@QEBAIAEBULocation_12017d0@@@Z",
+        "rva": "0x11e7120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavMesh_11eaa10@NavmeshInfo_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z",
+        "rva": "0x11eaa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTriangles_11e70c0@Navmesh_12017d0@@QEBAPEBUTriList_12017d0@@I@Z",
+        "rva": "0x11e70c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NavmeshPtr_12017d0@@QEAA@XZ",
+        "rva": "0x4c00b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

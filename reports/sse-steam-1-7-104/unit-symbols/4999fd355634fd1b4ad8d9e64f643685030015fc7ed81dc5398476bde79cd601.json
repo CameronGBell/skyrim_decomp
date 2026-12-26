@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function158f800@@YAXPEAUBuilder_158f800@@PEBUPosArray_158f800@@PEBUColorArray_158f800@@PEBUFlagArray_158f800@@@Z": {
+      "rva": 22607872,
+      "size": 307
+    },
+    "?Flush_158f9d0@Builder_158f800@@QEAAPEAUMesh_158f800@@XZ": {
+      "rva": 22608336,
+      "size": null
+    },
+    "?g_renderer_331d7c0@@3PEAURenderer_158f800@@EA": {
+      "rva": 53598144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function158f800@@YAXPEAUBuilder_158f800@@PEBUPosArray_158f800@@PEBUColorArray_158f800@@PEBUFlagArray_158f800@@@Z",
+        "rva": "0x158f800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Flush_158f9d0@Builder_158f800@@QEAAPEAUMesh_158f800@@XZ",
+        "rva": "0x158f9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer_331d7c0@@3PEAURenderer_158f800@@EA",
+        "rva": "0x331d7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bce651d94b8bbad29af3784613e8ed73a0f3fd9df4f61e3044c54cffa3af171e.json",
+  "versions": [
+    {
+      "sha256": "bce651d94b8bbad29af3784613e8ed73a0f3fd9df4f61e3044c54cffa3af171e",
+      "base": null,
+      "added": [
+        "?WriteTaggedOffset@ReverseByteWriter_112eb20@@QEAAXHH@Z",
+        "?Flush@ReverseByteWriter_112eb20@@QEAAXXZ"
+      ]
+    }
+  ]
+}

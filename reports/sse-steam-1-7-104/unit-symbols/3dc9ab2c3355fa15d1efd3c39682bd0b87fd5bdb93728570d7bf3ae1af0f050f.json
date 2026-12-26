@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_CreateFileW": {
+      "rva": 24937600,
+      "size": null
+    },
+    "__imp_WriteFile": {
+      "rva": 24937584,
+      "size": null
+    },
+    "__imp_GetLastError": {
+      "rva": 24937104,
+      "size": null
+    },
+    "__imp_CloseHandle": {
+      "rva": 24937072,
+      "size": null
+    },
+    "?SaveToDDSFile_1022a10@DirectX@@YAJPEBUImage_1022a10@1@_KAEBUTexMetadata_1022a10@1@KPEB_W@Z": {
+      "rva": 16919056,
+      "size": 758
+    },
+    "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022a10@1@KPEAX_KAEA_K@Z": {
+      "rva": 16919824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_CreateFileW",
+        "rva": "0x17c8480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_WriteFile",
+        "rva": "0x17c8470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetLastError",
+        "rva": "0x17c8290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_CloseHandle",
+        "rva": "0x17c8270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveToDDSFile_1022a10@DirectX@@YAJPEBUImage_1022a10@1@_KAEBUTexMetadata_1022a10@1@KPEB_W@Z",
+        "rva": "0x1022a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022a10@1@KPEAX_KAEA_K@Z",
+        "rva": "0x1022d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

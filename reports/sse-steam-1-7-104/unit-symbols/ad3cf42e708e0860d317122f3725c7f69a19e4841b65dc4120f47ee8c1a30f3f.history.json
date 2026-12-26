@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad3cf42e708e0860d317122f3725c7f69a19e4841b65dc4120f47ee8c1a30f3f.json",
+  "versions": [
+    {
+      "sha256": "ad3cf42e708e0860d317122f3725c7f69a19e4841b65dc4120f47ee8c1a30f3f",
+      "base": null,
+      "added": [
+        "??1ArrayOwnerDtor_1128560@@QEAA@XZ",
+        "?gAllocator_1128560@@3VAllocator_1128560@@A",
+        "??_7BaseB_1128560@@6B@",
+        "??_7BaseA_1128560@@6B@"
+      ]
+    }
+  ]
+}

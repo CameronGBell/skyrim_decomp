@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f18a1da8cd44712dce470343cc5a77ce0b6704720d9708437c0d8c19b33d1a66.json",
+  "versions": [
+    {
+      "sha256": "f18a1da8cd44712dce470343cc5a77ce0b6704720d9708437c0d8c19b33d1a66",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?BaseAllocate@BSSmallBlockAllocator_cea730@@AEAAPEAX_KI_N@Z",
+        "?AllocateFromPool@BSSmallBlockAllocator_cea730@@AEAAPEAXAEAUPool@1@_N@Z"
+      ]
+    }
+  ]
+}

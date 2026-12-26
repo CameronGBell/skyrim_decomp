@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6614f031ff50d80f20e74250adebba7a777a292f5ee2f77172f617017af85d57.json",
+  "versions": [
+    {
+      "sha256": "6614f031ff50d80f20e74250adebba7a777a292f5ee2f77172f617017af85d57",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function14359b0@@YA?AVJob_14359b0@@V?$shared_ptr@UTargetOwner_14359b0@@@std@@PEBUArg2_14359b0@@PEAVFactory_14359b0@@@Z",
+        "??_7Base1_14359b0@@6B@",
+        "??0AsyncOpBase_14359b0@@QEAA@XZ",
+        "??_7Node_14359b0@@6B@",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??_7RefMutex_14359b0@@6B@",
+        "??0Mutex_14359b0@@QEAA@XZ",
+        "??_7Job_14359b0@@6BBase1_14359b0@@@",
+        "??_7Job_14359b0@@6BNode_14359b0@@@",
+        "?GetService@TargetOwner_14359b0@@QEAAPEAUService_14359b0@@XZ",
+        "?Register@Service_14359b0@@QEAAXXZ",
+        "??1?$shared_ptr@UTargetOwner_14359b0@@@std@@QEAA@XZ",
+        "??1Base1_14359b0@@UEAA@XZ",
+        "??1Node_14359b0@@QEAA@XZ",
+        "??1CallbackHolder_14359b0@@QEAA@XZ",
+        "??1RefCountBase_14359b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

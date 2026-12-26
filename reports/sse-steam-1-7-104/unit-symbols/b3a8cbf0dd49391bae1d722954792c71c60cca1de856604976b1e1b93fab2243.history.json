@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3a8cbf0dd49391bae1d722954792c71c60cca1de856604976b1e1b93fab2243.json",
+  "versions": [
+    {
+      "sha256": "b3a8cbf0dd49391bae1d722954792c71c60cca1de856604976b1e1b93fab2243",
+      "base": null,
+      "added": [
+        "__imp__splitpath_s",
+        "__imp_strcat_s",
+        "__imp_TlsGetValue",
+        "?enableReport@HavokError_3fedb0@@UEAAXPEBDH@Z",
+        "?CompareIgnoringCase_3fedb0@@YAHPEBD0@Z",
+        "?g_hkMemoryRouterTlsSlot@@3KA",
+        "?BlockFree@hkMemoryAllocator_3fedb0@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

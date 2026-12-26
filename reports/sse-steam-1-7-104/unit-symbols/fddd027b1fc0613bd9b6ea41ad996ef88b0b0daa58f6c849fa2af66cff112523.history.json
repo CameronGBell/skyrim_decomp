@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fddd027b1fc0613bd9b6ea41ad996ef88b0b0daa58f6c849fa2af66cff112523.json",
+  "versions": [
+    {
+      "sha256": "fddd027b1fc0613bd9b6ea41ad996ef88b0b0daa58f6c849fa2af66cff112523",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?BuildDenuvoSearchUrl@@YA?AUUrlBuilder143beb0@@PEBX00@Z",
+        "??0UrlBuilder143beb0@@QEAA@PEBXD@Z",
+        "?AppendFirst@UrlBuilder143beb0@@QEAAXPEBX@Z",
+        "?AppendArg@UrlBuilder143beb0@@QEAAXPEBX@Z",
+        "??1UrlBuilder143beb0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7365ef8e156892c25e9f79eade25a45de3f04b1a9fb4e9adfba82f8af3525d8.json",
+  "versions": [
+    {
+      "sha256": "f7365ef8e156892c25e9f79eade25a45de3f04b1a9fb4e9adfba82f8af3525d8",
+      "base": null,
+      "added": [
+        "?Functiond199d0@@YAXAEBUFnCall_d199d0@@@Z",
+        "?Arg@FnCall_d199d0@@QEBAAEBUValue_d199d0@@H@Z",
+        "?ToStringImpl@Value_d199d0@@QEBA?AUScriptString_d199d0@@PEAUEnv_d199d0@@H_N@Z",
+        "?ReleaseStringNode_d199d0@@YAXPEAUStringNode_d199d0@@@Z",
+        "?ReleaseHandler_d199d0@@YAXPEAUStateHandler_d199d0@@@Z"
+      ]
+    }
+  ]
+}

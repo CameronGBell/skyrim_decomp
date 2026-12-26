@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function448fb0@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBUPointLocationVec3@@PEAUPointLocationCell@@PEAXM@Z": {
+      "rva": 4493232,
+      "size": 171
+    },
+    "?g_pointRadiusAllocator@@3PEAUPointRadiusAllocator@@EA": {
+      "rva": 52328312,
+      "size": null
+    },
+    "?g_minPointRadius@@3MB": {
+      "rva": 34210432,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function448fb0@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBUPointLocationVec3@@PEAUPointLocationCell@@PEAXM@Z",
+        "rva": "0x448fb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointRadiusAllocator@@3PEAUPointRadiusAllocator@@EA",
+        "rva": "0x31e7778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_minPointRadius@@3MB",
+        "rva": "0x20a0280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

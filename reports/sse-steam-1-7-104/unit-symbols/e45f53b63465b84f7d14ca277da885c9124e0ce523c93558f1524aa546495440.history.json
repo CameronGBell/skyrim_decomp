@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e45f53b63465b84f7d14ca277da885c9124e0ce523c93558f1524aa546495440.json",
+  "versions": [
+    {
+      "sha256": "e45f53b63465b84f7d14ca277da885c9124e0ce523c93558f1524aa546495440",
+      "base": null,
+      "added": [
+        "?Function10792c0@@YA_NPEAUOwner_10792c0@@@Z",
+        "?g_boneName0_1a82110@@3QBDB",
+        "?FindBone_bf2450@@YAGPEAURig_10792c0@@PEBDI@Z",
+        "?g_boneName1_1a82128@@3QBDB",
+        "?g_boneName2_1a82138@@3QBDB",
+        "?g_boneName3_1a82148@@3QBDB",
+        "?g_boneName4_1a82160@@3QBDB",
+        "?g_boneName5_1a82170@@3QBDB"
+      ]
+    }
+  ]
+}

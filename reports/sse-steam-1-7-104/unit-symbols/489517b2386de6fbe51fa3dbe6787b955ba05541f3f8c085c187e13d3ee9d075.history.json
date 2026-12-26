@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/489517b2386de6fbe51fa3dbe6787b955ba05541f3f8c085c187e13d3ee9d075.json",
+  "versions": [
+    {
+      "sha256": "489517b2386de6fbe51fa3dbe6787b955ba05541f3f8c085c187e13d3ee9d075",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?Function117c850@@YAXPEAX_K0@Z",
+        "?g_heapRoot_117c850@@3PEAUHeapRoot_117c850@@EA",
+        "?Alloc@Bookkeeper_117c850@@QEAAPEAX_K@Z",
+        "memset",
+        "memcpy",
+        "?Free@Bookkeeper_117c850@@QEAAXPEAX_K@Z",
+        "??0Arena_117c850@@QEAA@PEAX@Z"
+      ]
+    }
+  ]
+}

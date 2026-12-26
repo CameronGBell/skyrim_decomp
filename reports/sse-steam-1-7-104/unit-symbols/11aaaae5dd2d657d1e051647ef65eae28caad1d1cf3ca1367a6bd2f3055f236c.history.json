@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11aaaae5dd2d657d1e051647ef65eae28caad1d1cf3ca1367a6bd2f3055f236c.json",
+  "versions": [
+    {
+      "sha256": "11aaaae5dd2d657d1e051647ef65eae28caad1d1cf3ca1367a6bd2f3055f236c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$ForHighProcessArray@UFindActorsToRespondToCrimeinHighListVisitor@@@ProcessLists@@QEBAXAEAUFindActorsToRespondToCrimeinHighListVisitor@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function6be200@Actor@@QEAA_NXZ",
+        "?Function726eb0@ActorProcess@@QEBAAEAUObjectRefHandle@@AEAU2@@Z",
+        "?g_invalidHandle219e55c@@3UObjectRefHandle@@B",
+        "?Function6a2520@Actor@@QEAAHPEAXH@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

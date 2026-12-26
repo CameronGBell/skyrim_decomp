@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed51d45b143b7f5e592af5f5b9abe4b3ba970078d14a63049fa13fa73beae3cd.json",
+  "versions": [
+    {
+      "sha256": "ed51d45b143b7f5e592af5f5b9abe4b3ba970078d14a63049fa13fa73beae3cd",
+      "base": null,
+      "added": [
+        "__imp_strcat_s",
+        "__imp_FindFirstFileA",
+        "__imp_FindClose",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function95b5e0@MainMenu@@QEAAXXZ",
+        "??_7?$FxResponseArgs@$0P@@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?GetSaveStorageService@@YAPEAVSaveStorageService@@XZ",
+        "?kText_17f5d58@@3QBDB",
+        "?g_saveSuffix@@3PEBDEB",
+        "?g_state3223e10@@3PEAUState_611be0@@EA",
+        "?Function611be0@@YA_NPEAUState_611be0@@@Z",
+        "?Function1598ef0@BSWin32SystemUtility@@SAPEAV1@XZ",
+        "?Invoke@ReturnLeaf1599440@@QEAAEXZ",
+        "?g_setting20bb360@@3_NA",
+        "?GetServiceState6003c0@@YA?AW4ServiceState6003c0@@XZ",
+        "?g_target21a36f8@@3PEAUTarget_a68ac0@@EA",
+        "?Functiona68ac0@@YA_NPEBUTarget_a68ac0@@@Z",
+        "?kText_197ba60@@3QBDB",
+        "?Invoke@FxDelegate@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$FxResponseArgs@$0P@@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

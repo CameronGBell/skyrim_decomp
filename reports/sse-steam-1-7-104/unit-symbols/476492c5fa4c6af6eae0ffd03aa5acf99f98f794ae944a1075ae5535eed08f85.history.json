@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/476492c5fa4c6af6eae0ffd03aa5acf99f98f794ae944a1075ae5535eed08f85.json",
+  "versions": [
+    {
+      "sha256": "476492c5fa4c6af6eae0ffd03aa5acf99f98f794ae944a1075ae5535eed08f85",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functionec8b10@@YA_NPEBUKey_ec8b10@@PEAUOutput_ec8b10@@@Z",
+        "?g_tree_ec8b10@@3PEAUTree_ec8b10@@EA",
+        "??0LockGuard_ec8b10@@QEAA@PEAUTree_ec8b10@@@Z",
+        "memset",
+        "??0CursorBase_ec8b10@@QEAA@XZ",
+        "?Seek_ecb020@Searcher_ec8b10@@QEAA_NPEAVCursorBase_ec8b10@@PEBUKey_ec8b10@@@Z",
+        "?Open_ec87d0@CursorBase_ec8b10@@QEAAXPEAUEntry_ec8b10@@PEAUOutput_ec8b10@@PEAI@Z",
+        "??1PathEntry_ec8b10@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1LockGuard_ec8b10@@QEAA@XZ",
+        "??1LockedCursor_ec8b10@@QEAA@XZ"
+      ]
+    }
+  ]
+}

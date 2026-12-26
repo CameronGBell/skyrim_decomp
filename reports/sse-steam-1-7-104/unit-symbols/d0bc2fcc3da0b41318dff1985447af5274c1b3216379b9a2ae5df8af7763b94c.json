@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@@Z": {
+      "rva": 6110368,
+      "size": 333
+    },
+    "?g_nullHandle_5d3ca0@@3UActorHandle_5d3ca0@@A": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?Compare_5d3ca0@@YAEPEAX0@Z": {
+      "rva": 1345152,
+      "size": null
+    },
+    "?DispelDelayed_5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@PEAUMagicItem_5d3ca0@@PEAUActorHandle_5d3ca0@@PEAUActiveEffect_5d3ca0@@@Z": {
+      "rva": 6110128,
+      "size": null
+    },
+    "?DispelEffect_5d3ca0@@YAXPEAUActiveEffect_5d3ca0@@_N@Z": {
+      "rva": 6009776,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@@Z",
+        "rva": "0x5d3ca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullHandle_5d3ca0@@3UActorHandle_5d3ca0@@A",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compare_5d3ca0@@YAEPEAX0@Z",
+        "rva": "0x148680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DispelDelayed_5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@PEAUMagicItem_5d3ca0@@PEAUActorHandle_5d3ca0@@PEAUActiveEffect_5d3ca0@@@Z",
+        "rva": "0x5d3bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DispelEffect_5d3ca0@@YAXPEAUActiveEffect_5d3ca0@@_N@Z",
+        "rva": "0x5bb3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

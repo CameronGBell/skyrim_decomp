@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffbc1dd5d9882fcb8f96fcd4f5f858a75e20ca9eed94dc7d8f90f30c0de3ac32.json",
+  "versions": [
+    {
+      "sha256": "ffbc1dd5d9882fcb8f96fcd4f5f858a75e20ca9eed94dc7d8f90f30c0de3ac32",
+      "base": null,
+      "added": [
+        "__imp_timeGetDevCaps",
+        "?scePadInit@@YAHXZ",
+        "?gPadInitialized_e7b320@@3_NA",
+        "__imp_ImportAlloc_e7b320",
+        "__imp_ImportFree_e7b320",
+        "?RegisterImportB_ea9b00@@YAXPEAX@Z",
+        "?RegisterImportA_ea9ae0@@YAXPEAX@Z",
+        "?setTimerResolution@@YAXI@Z",
+        "?InitPadState_ea5c00@@YA_NXZ"
+      ]
+    }
+  ]
+}

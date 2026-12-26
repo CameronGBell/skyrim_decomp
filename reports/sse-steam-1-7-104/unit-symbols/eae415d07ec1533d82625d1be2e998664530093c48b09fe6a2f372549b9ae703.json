@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-6kzvcwrp-bqffjetg-t6hn5dlv-4564c6rj-ygfslz4z-l6y45iqf-ffwa": {
+      "rva": 724960,
+      "size": 108
+    },
+    "?Function8f03d0@Obj8f03d0@@SAIXZ": {
+      "rva": 9372624,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@": {
+      "rva": 26645176,
+      "size": null
+    },
+    "local-3ouzf33w-eaot6qzm-auzk3vgr-4kbqeklv-zm3rnbsh-rtfrumut-keeq": {
+      "rva": 52779560,
+      "size": null
+    },
+    "?GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@SAPEAV1@XZ": {
+      "rva": 8445072,
+      "size": null
+    },
+    "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z": {
+      "rva": 8443632,
+      "size": null
+    },
+    "??_7?$AutoRegisterCombatObject_ad750@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@@@6B@": {
+      "rva": 26645240,
+      "size": null
+    },
+    "local-gyskdv7y-6bxly54f-nb7skchw-l4vx46f5-7irebtcb-q3hkduef-cdna": {
+      "rva": 24784272,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@VCombatObject@@@@UEAA@XZ": {
+      "rva": 9368944,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-6kzvcwrp-bqffjetg-t6hn5dlv-4564c6rj-ygfslz4z-l6y45iqf-ffwa",
+        "rva": "0xb0fe0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f03d0@Obj8f03d0@@SAIXZ",
+        "rva": "0x8f03d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "rva": "0x19692b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-3ouzf33w-eaot6qzm-auzk3vgr-4kbqeklv-zm3rnbsh-rtfrumut-keeq",
+        "rva": "0x3255a28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@SAPEAV1@XZ",
+        "rva": "0x80dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "rva": "0x80d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCombatObject_ad750@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@@@6B@",
+        "rva": "0x19692f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-gyskdv7y-6bxly54f-nb7skchw-l4vx46f5-7irebtcb-q3hkduef-cdna",
+        "rva": "0x17a2d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@V?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@VCombatObject@@@@UEAA@XZ",
+        "rva": "0x8ef570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function9ce6d0@@YAXPEAVIVirtualMachine@BSScript@@@Z": {
+      "rva": 10282704,
+      "size": 534
+    },
+    "?g_file198cd38@@3QBDB": {
+      "rva": 26791224,
+      "size": null
+    },
+    "?g_folder198cd20@@3QBDB": {
+      "rva": 26791200,
+      "size": null
+    },
+    "?g_pathFormat17f6b9c@@3QBDB": {
+      "rva": 25127836,
+      "size": null
+    },
+    "?FormatString@@YAHPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z": {
+      "rva": 15527040,
+      "size": null
+    },
+    "??0AutoScrapBuffer@@QEAA@_KI@Z": {
+      "rva": 13492032,
+      "size": null
+    },
+    "?Function9cf100@@YAXPEBDPEAVIVirtualMachine@BSScript@@@Z": {
+      "rva": 10285312,
+      "size": null
+    },
+    "??1AutoScrapBuffer@@QEAA@XZ": {
+      "rva": 13492176,
+      "size": null
+    },
+    "?g_missingFile198cf80@@3QBDB": {
+      "rva": 26791808,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ": {
+      "rva": 1208496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9ce6d0@@YAXPEAVIVirtualMachine@BSScript@@@Z",
+        "rva": "0x9ce6d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_file198cd38@@3QBDB",
+        "rva": "0x198cd38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_folder198cd20@@3QBDB",
+        "rva": "0x198cd20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathFormat17f6b9c@@3QBDB",
+        "rva": "0x17f6b9c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FormatString@@YAHPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOrCreateStream@BSResource@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@@@@_NPEAVLocation@1@@Z",
+        "rva": "0xecec80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "rva": "0xcddf40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9cf100@@YAXPEBDPEAVIVirtualMachine@BSScript@@@Z",
+        "rva": "0x9cf100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoScrapBuffer@@QEAA@XZ",
+        "rva": "0xcddfd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_missingFile198cf80@@3QBDB",
+        "rva": "0x198cf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VStream@BSResource@@@@QEAA@XZ",
+        "rva": "0x1270b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

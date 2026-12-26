@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d0c21ad938706a896e572dab8bac1ac09420b739356ea837c2e3ff191b1d695a",
+        "object_sha256": "4f92b662ecbf5db921eaf1d478fd64a742b497a9838c37fcaf89eaaa46b8682f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray_116c380.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "91c75dd7821a81a40b3315f065b8722c1514a4e7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "5432137bd14e2b411e2a88810186c546f94f4e02",
+    "head_sha": "ba6817ed4140a96eaeace8f0d9b07cb45010e369",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851695763,
+    "run_id": 51921204094,
     "rva": "0x116c380",
     "schema": 2,
-    "source_sha256": "37623e740c0a0bf535fd48726b6ac9331bdd5952258705d9c870bd3530287f30",
+    "source_sha256": "42455ac5773f3f3e6830a39079148fbc55dd8d53b40a39b4ab81da5d5300468b",
     "status": "pass",
     "symbols": [
       "??1?$BSScrapArray@V?$GPtr@VGRefCountImpl@@@@@@QEAA@XZ"
@@ -84,6 +84,14 @@
   "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x116c380",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "bencorbin91"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -94,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "95eb494849f0b4b2678c09b44f8e0dd9a1a15fdebf7a10b3bacd36aa9824acc1",
           "code_sections": 1,
-          "object_sha256": "d0c21ad938706a896e572dab8bac1ac09420b739356ea837c2e3ff191b1d695a"
+          "object_sha256": "4f92b662ecbf5db921eaf1d478fd64a742b497a9838c37fcaf89eaaa46b8682f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bscore/BSScrapArray_116c380.cpp",
-          "source_revision": "37623e740c0a0bf535fd48726b6ac9331bdd5952258705d9c870bd3530287f30"
+          "source_revision": "42455ac5773f3f3e6830a39079148fbc55dd8d53b40a39b4ab81da5d5300468b"
         },
         "symbol_map_sha256": "61ce50cc38291f34d4c17b577058485db8d886c95d334c0d4a13b1274cb324d9",
         "target": {
@@ -193,7 +201,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bscore/BSScrapArray_116c380.cpp",
-    "digest": "37623e740c0a0bf535fd48726b6ac9331bdd5952258705d9c870bd3530287f30",
+    "digest": "42455ac5773f3f3e6830a39079148fbc55dd8d53b40a39b4ab81da5d5300468b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray_116c380.cpp",
@@ -202,7 +210,7 @@
       "reconstruction/skyrim/interface/IMenu.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "bencorbin91",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/61ce50cc38291f34d4c17b577058485db8d886c95d334c0d4a13b1274cb324d9.json",
     "sha256": "61ce50cc38291f34d4c17b577058485db8d886c95d334c0d4a13b1274cb324d9"

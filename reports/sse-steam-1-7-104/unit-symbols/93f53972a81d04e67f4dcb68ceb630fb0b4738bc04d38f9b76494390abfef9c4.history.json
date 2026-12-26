@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93f53972a81d04e67f4dcb68ceb630fb0b4738bc04d38f9b76494390abfef9c4.json",
+  "versions": [
+    {
+      "sha256": "93f53972a81d04e67f4dcb68ceb630fb0b4738bc04d38f9b76494390abfef9c4",
+      "base": null,
+      "added": [
+        "local-opwa3jre-akz6usp5-lpold2di-wjxz74xr-sy7fc2rr-c3ipaltb-4dfq",
+        "_Init_thread_epoch",
+        "?GetCombatPathingDebugDataClassKey_8e7ac0@@YAIXZ",
+        "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VCombatPathingDebugData@@VCombatObject@@@@UCombatObjectManager_aea40@@@@6B@",
+        "local-qtqkx3es-i3sdmpos-ome4gy7f-77pmzcwv-r37fhegy-v6auelxk-easq",
+        "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4V2@A",
+        "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterCombatObject_aea40@VCombatPathingDebugData@@@@6B@",
+        "local-mt6qfuoa-vi4lry5p-vbptrujy-ql3qpqhk-3gjxgrbv-jvuopphz-n53a",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b96b0@@3PAPEAXA",
+        "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1?$BSTDerivedCreator@VCombatPathingDebugData@@VCombatObject@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$TraverseScenegraphObjects@UScaleMassVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUScaleMassVisitor@@@Z": {
+      "rva": 17122928,
+      "size": 368
+    },
+    "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B": {
+      "rva": 53704336,
+      "size": null
+    },
+    "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ": {
+      "rva": 3121552,
+      "size": null
+    },
+    "?GetStoredMotion@hkpRigidBody@@QEAAPEAVhkpMotion@@XZ": {
+      "rva": 11850848,
+      "size": null
+    },
+    "?GetMass@hkpMotion@@QEAAMXZ": {
+      "rva": 11859120,
+      "size": null
+    },
+    "?SetMass@hkpRigidBody@@QEAAXM@Z": {
+      "rva": 11849168,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$TraverseScenegraphObjects@UScaleMassVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUScaleMassVisitor@@@Z",
+        "rva": "0x1054670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B",
+        "rva": "0x3337690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "rva": "0x2fa190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStoredMotion@hkpRigidBody@@QEAAPEAVhkpMotion@@XZ",
+        "rva": "0xb4d460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMass@hkpMotion@@QEAAMXZ",
+        "rva": "0xb4f4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMass@hkpRigidBody@@QEAAXM@Z",
+        "rva": "0xb4cdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

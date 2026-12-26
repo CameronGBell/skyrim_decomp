@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1d25256fdf43cce5e64ed117dabbef1ada752bed735a3af41d178328b6c2f42c.json",
+  "versions": [
+    {
+      "sha256": "1d25256fdf43cce5e64ed117dabbef1ada752bed735a3af41d178328b6c2f42c",
+      "base": null,
+      "added": [
+        "?RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone@BipedAnim@@QEAAXPEAVNiAVObject@@@Z",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z"
+      ]
+    }
+  ]
+}

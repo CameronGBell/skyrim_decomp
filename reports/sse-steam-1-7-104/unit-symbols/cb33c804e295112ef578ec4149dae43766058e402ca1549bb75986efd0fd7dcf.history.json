@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb33c804e295112ef578ec4149dae43766058e402ca1549bb75986efd0fd7dcf.json",
+  "versions": [
+    {
+      "sha256": "cb33c804e295112ef578ec4149dae43766058e402ca1549bb75986efd0fd7dcf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13ea450@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAURecord13ea450@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords13ea450@@_N8@Z",
+        "?JsonReadArray_13f1f30@@YAHPEAXPEBDPEAUItems13e9ed0@@@Z",
+        "?Reallocate_1403360@@YAXPEAURecords13ea450@@_K@Z",
+        "memset",
+        "?Grow_13f5420@@YAXPEAURecords13ea450@@PEAURecord13ea450@@@Z",
+        "Text_1b01720",
+        "JsonFormatErr_13a06d0",
+        "gLogChannel_20d5040",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1b01740",
+        "LogConsole_12d7c70",
+        "LogSinkEn_128c1a0",
+        "LogSink_12d7cb0",
+        "Text_1b01760",
+        "Text_1b01780",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?LengthError_1404200@@YAXXZ",
+        "??1Items13e9ed0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

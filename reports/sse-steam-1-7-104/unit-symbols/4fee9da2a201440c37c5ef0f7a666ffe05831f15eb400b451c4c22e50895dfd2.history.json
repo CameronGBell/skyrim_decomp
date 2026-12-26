@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4fee9da2a201440c37c5ef0f7a666ffe05831f15eb400b451c4c22e50895dfd2.json",
+  "versions": [
+    {
+      "sha256": "4fee9da2a201440c37c5ef0f7a666ffe05831f15eb400b451c4c22e50895dfd2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessThumbstick@ModManagerMenu_5b1170@@UEAA_NPEAVThumbstickEvent5b1170@@@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_rightStickMethod18f4c38@@3QBDB",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z"
+      ]
+    }
+  ]
+}

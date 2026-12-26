@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e10549bd47929caedec8773201e6b2de9beaa917c3eab6da9c643edd2167153c.json",
+  "versions": [
+    {
+      "sha256": "e10549bd47929caedec8773201e6b2de9beaa917c3eab6da9c643edd2167153c",
+      "base": null,
+      "added": [
+        "?Function57c650@@YAXI@Z",
+        "?g_ready_57c650@@3_NA",
+        "?g_seenZero_57c650@@3_NA",
+        "?OnReady_57b9c0@@YAXXZ",
+        "?g_hasPending_57c650@@3_NA",
+        "??_7?$_Func_impl_no_alloc@P6AXXZX$$V@std@@6B@",
+        "?Callback_57c510@@YAXXZ",
+        "?PostCallback_60f560@@YAXV?$function@$$A6AXXZ@std@@H@Z",
+        "?g_hook_57c650@@3P6AXI@ZEA",
+        "?g_flag71_57c650@@3_NA",
+        "?g_menuNames_57c650@@3PEAUMenuNames_57c650@@EA",
+        "?g_uiQueue_57c650@@3PEAUUIQueue_57c650@@EA",
+        "?AddMessage@UIQueue_57c650@@QEAAXAEBUMenuName_57c650@@IPEAX@Z",
+        "?CloseAll_95b410@@YAXXZ",
+        "?g_session_57c650@@3PEAUSession_57c650@@EA",
+        "?IsActive@Session_57c650@@QEAA_NXZ",
+        "?CheckStatus_992430@@YA_NI@Z",
+        "?HandleStatusTrue_57c1b0@@YAXI@Z",
+        "?HandleStatusFalse_57bcb0@@YAXI@Z"
+      ]
+    }
+  ]
+}

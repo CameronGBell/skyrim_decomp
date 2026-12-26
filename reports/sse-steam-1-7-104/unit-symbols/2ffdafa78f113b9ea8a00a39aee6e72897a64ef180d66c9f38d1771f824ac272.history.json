@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ffdafa78f113b9ea8a00a39aee6e72897a64ef180d66c9f38d1771f824ac272.json",
+  "versions": [
+    {
+      "sha256": "2ffdafa78f113b9ea8a00a39aee6e72897a64ef180d66c9f38d1771f824ac272",
+      "base": null,
+      "added": [
+        "?Functione43020@@YAXPEAUParagraph_e43020@@PEAXPEB_W_K3PEAUFormat_e43020@@@Z",
+        "?InsertSpace@Paragraph_e43020@@QEAAPEA_WPEAX_K1@Z",
+        "?ShiftRuns@RunList_e43020@@QEAAX_K0@Z",
+        "memcpy",
+        "?SetFormat@RunList_e43020@@QEAAXAEBURunDesc_e43020@@@Z",
+        "??1Format_e43020@@QEAA@XZ",
+        "?g_heap_e43020@@3PEAUHeap_e43020@@EA",
+        "?OnModified@Paragraph_e43020@@QEAAXXZ"
+      ]
+    }
+  ]
+}

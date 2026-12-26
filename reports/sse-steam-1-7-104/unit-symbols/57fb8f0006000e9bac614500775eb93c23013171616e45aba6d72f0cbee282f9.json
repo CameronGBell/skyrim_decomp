@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CurveDerivs@Nurbs_cb7b90@@SAXHHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@MHQEAVPoint@1@@Z": {
+      "rva": 13335440,
+      "size": 451
+    },
+    "??0Point@Nurbs_cb7b90@@QEAA@MMMM@Z": {
+      "rva": 13311552,
+      "size": null
+    },
+    "??4Point@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 13311600,
+      "size": null
+    },
+    "?FindSpan@Nurbs_cb7b90@@CAHHHMAEBU?$ArrayView_cb7b90@M@@@Z": {
+      "rva": 13316656,
+      "size": null
+    },
+    "?DersBasisFuns@Nurbs_cb7b90@@CAXHMHHAEBU?$ArrayView_cb7b90@M@@QEAY03M@Z": {
+      "rva": 13322464,
+      "size": null
+    },
+    "?Scaled_cb83b0@@YA?AVPoint@Nurbs_cb7b90@@MAEBV12@@Z": {
+      "rva": 13337520,
+      "size": null
+    },
+    "??YPoint@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 13311632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CurveDerivs@Nurbs_cb7b90@@SAXHHAEBU?$ArrayView_cb7b90@M@@AEBU?$ArrayView_cb7b90@VPoint@Nurbs_cb7b90@@@@MHQEAVPoint@1@@Z",
+        "rva": "0xcb7b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Point@Nurbs_cb7b90@@QEAA@MMMM@Z",
+        "rva": "0xcb1e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4Point@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0xcb1e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindSpan@Nurbs_cb7b90@@CAHHHMAEBU?$ArrayView_cb7b90@M@@@Z",
+        "rva": "0xcb3230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DersBasisFuns@Nurbs_cb7b90@@CAXHMHHAEBU?$ArrayView_cb7b90@M@@QEAY03M@Z",
+        "rva": "0xcb48e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scaled_cb83b0@@YA?AVPoint@Nurbs_cb7b90@@MAEBV12@@Z",
+        "rva": "0xcb83b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??YPoint@Nurbs_cb7b90@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0xcb1e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

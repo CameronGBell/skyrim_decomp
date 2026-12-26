@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/237653d5e6f9269fce5f308cac841b898948873b5d7deae5071560f96fd2fd6b.json",
+  "versions": [
+    {
+      "sha256": "237653d5e6f9269fce5f308cac841b898948873b5d7deae5071560f96fd2fd6b",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Step@Stepper_afe840@@SAXPEAX000HM@Z",
+        "?g_monitorStreamSlot_afe840@@3IA",
+        "?g_timerBeginList_afe840@@3QBDB",
+        "?g_timerBeginStep_afe840@@3QBDB",
+        "?GenerateStep_afe840@@YAXPEAX00H@Z",
+        "?g_timerNextStep_afe840@@3QBDB",
+        "?ApplyStep_afe840@@YAXPEAX0HM@Z",
+        "?g_timerEndList_afe840@@3QBDB"
+      ]
+    }
+  ]
+}

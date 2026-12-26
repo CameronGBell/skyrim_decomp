@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@41a00000": {
+      "rva": 28688012,
+      "size": null
+    },
+    "__xmm@40590000000000004059000000000000": {
+      "rva": 25424848,
+      "size": null
+    },
+    "__real@4066800000000000": {
+      "rva": 26768656,
+      "size": null
+    },
+    "__real@400921fb54442d18": {
+      "rva": 27408376,
+      "size": null
+    },
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?SetDisplayMatrix@ObjectInterface@GFxValue@@QEAA_NPEAXAEBVGMatrix2D@@@Z": {
+      "rva": 13598576,
+      "size": 385
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?ResolveCharacter@ObjectInterface@GFxValue@@SAPEAVGFxASCharacter@@PEAXPEAVGFxMovieRoot@@@Z": {
+      "rva": 13856816,
+      "size": null
+    },
+    "?IsValid@GMatrix2D@@QEBA_NXZ": {
+      "rva": 13646192,
+      "size": null
+    },
+    "?SetIdentity@GMatrix2D@@QEAAXXZ": {
+      "rva": 13646496,
+      "size": null
+    },
+    "?GetGeometryd33ab0@GFxASCharacter@@QEBAXAEAUGeometryRecord@@@Z": {
+      "rva": 13843120,
+      "size": null
+    },
+    "?GetXd03900@GMatrix2D@@QEBAMXZ": {
+      "rva": 13646080,
+      "size": null
+    },
+    "?GetYd03930@GMatrix2D@@QEBAMXZ": {
+      "rva": 13646128,
+      "size": null
+    },
+    "?GetXScaled03910@GMatrix2D@@QEBANXZ": {
+      "rva": 13646096,
+      "size": null
+    },
+    "?GetYScaled03940@GMatrix2D@@QEBANXZ": {
+      "rva": 13646144,
+      "size": null
+    },
+    "?GetRotationd038e0@GMatrix2D@@QEBANXZ": {
+      "rva": 13646048,
+      "size": null
+    },
+    "?StoreGeometryd375c0@GFxASCharacter@@QEAAXAEBUGeometryRecord@@@Z": {
+      "rva": 13858240,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@41a00000",
+        "rva": "0x1b5be8c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@40590000000000004059000000000000",
+        "rva": "0x183f3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4066800000000000",
+        "rva": "0x1987510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@400921fb54442d18",
+        "rva": "0x1a237f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDisplayMatrix@ObjectInterface@GFxValue@@QEAA_NPEAXAEBVGMatrix2D@@@Z",
+        "rva": "0xcf7f70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveCharacter@ObjectInterface@GFxValue@@SAPEAVGFxASCharacter@@PEAXPEAVGFxMovieRoot@@@Z",
+        "rva": "0xd37030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@GMatrix2D@@QEBA_NXZ",
+        "rva": "0xd03970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetIdentity@GMatrix2D@@QEAAXXZ",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGeometryd33ab0@GFxASCharacter@@QEBAXAEAUGeometryRecord@@@Z",
+        "rva": "0xd33ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetXd03900@GMatrix2D@@QEBAMXZ",
+        "rva": "0xd03900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetYd03930@GMatrix2D@@QEBAMXZ",
+        "rva": "0xd03930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetXScaled03910@GMatrix2D@@QEBANXZ",
+        "rva": "0xd03910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetYScaled03940@GMatrix2D@@QEBANXZ",
+        "rva": "0xd03940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRotationd038e0@GMatrix2D@@QEBANXZ",
+        "rva": "0xd038e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StoreGeometryd375c0@GFxASCharacter@@QEAAXAEBUGeometryRecord@@@Z",
+        "rva": "0xd375c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

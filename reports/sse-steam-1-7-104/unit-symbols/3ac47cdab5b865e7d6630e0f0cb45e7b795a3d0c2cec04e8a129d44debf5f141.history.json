@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ac47cdab5b865e7d6630e0f0cb45e7b795a3d0c2cec04e8a129d44debf5f141.json",
+  "versions": [
+    {
+      "sha256": "3ac47cdab5b865e7d6630e0f0cb45e7b795a3d0c2cec04e8a129d44debf5f141",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$allocate_shared@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@std@@YA?AV?$shared_ptr@VSharedObject_138fe30@@@0@AEBU?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@Z",
+        "?g_memoryHooks3356368@@3UMemoryHooks@@A",
+        "??_7?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@6B@",
+        "memset",
+        "??_7?$InstanceCounted@UCounted3356648@@@@6B@",
+        "?live@?$InstanceCounted@UCounted3356648@@@@2VInstanceCounter@@A",
+        "??_7SharedObject_138fe30@@6B@",
+        "??0Lock_138fe30@@QEAA@XZ",
+        "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "?deallocate@?$_Normal_allocator_traits@U?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@@std@@SAXAEAU?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@2@_K@Z",
+        "_CxxThrowException",
+        "??1?$InstanceCounted@UCounted3356648@@@@UEAA@XZ",
+        "??1?$enable_shared_from_this@VSharedObject_138fe30@@@std@@IEAA@XZ",
+        "??1Holder_138fe30@@QEAA@XZ",
+        "??1AsyncOperationProxy@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

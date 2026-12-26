@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44e1cc99362176aa397f3ff6786c0d39b754f5971e5d5962453f83e82dd54ac2.json",
+  "versions": [
+    {
+      "sha256": "44e1cc99362176aa397f3ff6786c0d39b754f5971e5d5962453f83e82dd54ac2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12017d0@@YA_NPEBUGrid_12017d0@@AEBULocation_12017d0@@@Z",
+        "?GetNavMesh_11b6e50@Location_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z",
+        "?GetGridCellIndex_11e7120@Navmesh_12017d0@@QEBAIAEBULocation_12017d0@@@Z",
+        "?GetNavMesh_11eaa10@NavmeshInfo_12017d0@@QEBA_NAEAVNavmeshPtr_12017d0@@@Z",
+        "?GetTriangles_11e70c0@Navmesh_12017d0@@QEBAPEBUTriList_12017d0@@I@Z",
+        "??1NavmeshPtr_12017d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

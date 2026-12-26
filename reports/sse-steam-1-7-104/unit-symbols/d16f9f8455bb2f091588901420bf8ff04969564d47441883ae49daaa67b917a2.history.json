@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d16f9f8455bb2f091588901420bf8ff04969564d47441883ae49daaa67b917a2.json",
+  "versions": [
+    {
+      "sha256": "d16f9f8455bb2f091588901420bf8ff04969564d47441883ae49daaa67b917a2",
+      "base": null,
+      "added": [
+        "__imp_isalpha",
+        "__imp_strcpy_s",
+        "?Function34b9f0@@YAIPEAUScriptCompiler_34b9f0@@PEAUScriptCompileData_34b9f0@@PEBUScriptLine_34b9f0@@PEBDPEAD@Z",
+        "?g_table_208d130@@3PAUScriptFunction_34b9f0@@A",
+        "memset",
+        "?Function34bfd0@@YAHPEAUScriptCompileData_34b9f0@@PEAUScriptToken_34b9f0@@PEBDPEAI_N4@Z",
+        "?g_table1_34b9f0@@3PAUScriptFunction_34b9f0@@A",
+        "memcpy",
+        "?Function347400@@YA_NPEAUScriptCompileData_34b9f0@@PEAUScriptToken_34b9f0@@_N2@Z",
+        "?g_text2_34b9f0@@3QBDB",
+        "?Function34a130@@YAXPEAUScriptCompileData_34b9f0@@PEBDZZ",
+        "?g_text1_34b9f0@@3QBDB",
+        "?g_text3_34b9f0@@3QBDB"
+      ]
+    }
+  ]
+}

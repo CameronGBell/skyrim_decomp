@@ -81,6 +81,9 @@ class PollableTests(unittest.TestCase):
         self.assertEqual(pr_bot.pollable([self.pr(owner), self.pr('Second-Maintainer', ['other'])], MAINTAINERS), [])
         opted = self.pr(owner, [pr_bot.OPT_IN_LABEL])
         self.assertEqual(pr_bot.pollable([opted], MAINTAINERS), [opted])
+        urgent = self.pr(owner, [pr_bot.PRIORITY_LABEL])
+        self.assertEqual(pr_bot.pollable([urgent], MAINTAINERS), [])  # not before `mark_priority` saw who added it
+        self.assertEqual(pr_bot.pollable([dict(urgent, priority=True)], MAINTAINERS), [dict(urgent, priority=True)])
 
     def test_an_owner_pr_of_reconstruction_files_only_is_polled_for_its_own_head(self):
         owner = LEGACY_LOGIN
@@ -276,6 +279,53 @@ class MainRedTests(unittest.TestCase):
 
         with mock.patch.object(bot, 'run', answer):
             self.assertEqual(pr_bot.Bot.fetch_main_red(bot), 'abc')
+
+    @staticmethod
+    def history(*rows):
+        """First parents, newest first: (minutes ago, subject[, committer])."""
+        return ''.join(f'{100_000 - 60 * ago}\t{who[0] if who else "bot@example.com"}\t{subject}\n'
+                       for ago, subject, *who in rows)
+
+    GITHUB = 'noreply@github.com'
+    SQUASH = 'Reconstruct 2 functions (0x10, 0x20) (#7)'
+
+    def test_a_commit_pushed_before_the_record_of_an_earlier_squash_is_unsettled(self):
+        squash = (3, self.SQUASH, self.GITHUB)
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Add 1 near-miss file (#8)', self.GITHUB), squash)))
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Record 0x30'), squash)))
+        self.assertTrue(pr_bot.awaits_records(self.history((0, 'Other'), (1, 'Record 0x100, 0x200'), squash)))
+
+    def test_recorded_atomic_old_or_unrelated_commits_leave_a_failure_standing(self):
+        squash = (3, self.SQUASH, self.GITHUB)
+        for rows in ([(0, 'Record 0x10, 0x20'), squash],
+                     [(0, 'Fix a tool (#9)', self.GITHUB), (1, 'Record 0x20'), squash],
+                     [(0, 'Merge contributor PR #7 from someone'), (0, self.SQUASH)],
+                     [(0, 'Fix a tool (#9)', self.GITHUB), (31, self.SQUASH, self.GITHUB)],
+                     [(0, 'Reconstruct the poll loop (#9)', self.GITHUB)],
+                     []):
+            self.assertFalse(pr_bot.awaits_records(self.history(*rows)), rows)
+
+    def test_an_unsettled_failure_leaves_the_verdict_to_the_run_before_it(self):
+        run = lambda c, sha='s': {'conclusion': c, 'head_sha': sha}
+        waiting = {'gap', 'gap2'}.__contains__
+        self.assertIsNone(pr_bot.red_run([run('failure', 'gap'), run('failure', 'gap2'), run('success')], waiting))
+        self.assertEqual(pr_bot.red_run([run('failure', 'gap'), run('failure', 'abc'), run('success')], waiting), 'abc')
+        self.assertEqual(pr_bot.red_run([run('failure', 'abc'), run('failure', 'gap')], waiting), 'abc')
+
+    def test_the_real_subject_is_recognised_and_an_unreadable_commit_keeps_its_failure(self):
+        subject = pr_bot.squash_message(7, 'a', 1, [0x10, 0x20])[0]
+        self.assertTrue(pr_bot.SQUASH_SUBJECT.fullmatch(subject))
+        bot = FakeBot(self.work)
+        for code, out, expected in ((0, self.history((1, subject, self.GITHUB)).encode(), None), (128, b'', 'a' * 40)):
+            def answer(argv, **_kwargs):
+                if argv[0] == 'gh':
+                    rows = dict(workflow_runs=[dict(conclusion='failure', head_sha='a' * 40),
+                                               dict(conclusion='success', head_sha='b' * 40)])
+                    return subprocess.CompletedProcess(argv, 0, json.dumps(rows).encode(), b'')
+                return subprocess.CompletedProcess(argv, code, out if argv[1] == 'log' else b'', b'')
+
+            with mock.patch.object(bot, 'run', answer):
+                self.assertEqual(pr_bot.Bot.fetch_main_red(bot), expected)
 
     def test_lookup_is_cached_for_the_ttl(self):
         now, calls = [1000.0], []
@@ -1041,9 +1091,9 @@ class ProcessTests(unittest.TestCase):
         out = bot.process(PR)
         self.assertFalse(out['merge'])
         self.assertEqual((bot.seen('mac'), bot.seen('review'), bot.seen('gh', 'pr', 'merge')), ([], [], []))
-        merge = bot.seen('git', 'merge', '-s', 'ours', '--no-ff')
+        merge = bot.seen('git', 'commit-tree', '-p', 'HEAD', '-p', HEAD)
         self.assertEqual(len(merge), 1)
-        self.assertEqual(merge[0][-1], HEAD)
+        self.assertEqual(merge[0][-1], 'HEAD^{tree}')  # main's own files
         self.assertIn('Co-authored-by: alice <99+alice@users.noreply.github.com>', merge[0][-2])
         self.assertEqual(len(bot.seen('git', 'push', '--quiet', 'origin', 'HEAD:main')), 1)
         self.assertEqual(len(bot.seen('gh', 'pr', 'comment')), 1)
@@ -2531,6 +2581,52 @@ class HistoryTests(unittest.TestCase):
         self.commit('reconstruction/m.h', 'm\n')
         self.git('merge', '-q', '--no-ff', '-m', 'merge', 'side')
         self.assertEqual(self.bot().history_problem(base, self.git('rev-parse', 'HEAD')), 'merge-commit')
+
+    def behind_branch(self):
+        """A branch with one unit, checked out, and a main that has since changed a tool and a unit; main's head."""
+        self.git('init', '-q', '-b', 'main')
+        self.commit('reconstruction/a.h', 'one\n')
+        self.git('checkout', '-q', '-b', 'side')
+        self.commit('reconstruction/s.h', 's\n')
+        self.git('checkout', '-q', 'main')
+        self.commit('reconstruction/a.h', 'main\n')
+        main = self.commit('tools/x.py', 'x\n')
+        self.git('checkout', '-q', 'side')
+        return main
+
+    def test_main_merged_into_the_branch_passes(self):
+        main = self.behind_branch()
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'main')
+        self.commit('reconstruction/t.h', 't\n')
+        self.assertIsNone(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')))
+
+    def test_the_branch_merged_onto_main_passes(self):
+        main = self.behind_branch()
+        self.git('checkout', '-q', '--detach', 'main')
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'side')
+        self.assertIsNone(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')))
+
+    def test_what_a_merge_of_main_adds_beyond_main_is_still_checked(self):
+        main = self.behind_branch()
+        self.git('merge', '-q', '--no-ff', '-m', 'dirty', 'main')
+        head = self.git('rev-parse', 'HEAD')
+        self.assertEqual(self.bot(hits=('dirty',)).history_problem(main, head), 'leak')
+        seen = []
+        bot = self.bot()
+        bot.leakgrep = lambda before, commit: (seen.append((before, commit)), (False, []))[1]
+        bot.history_problem(main, head)
+        self.assertIn((main, head), seen)
+        self.git('merge', '-q', '--no-commit', '--no-ff', 'main')
+        (self.repo / 'tools/x.py').write_text('changed in the merge\n')
+        self.git('add', 'tools/x.py')
+        self.git('commit', '-q', '--amend', '-m', 'merge')
+        self.assertEqual(self.bot().history_problem(main, self.git('rev-parse', 'HEAD')), 'scope')
+
+    def test_a_merge_of_a_main_newer_than_the_base_is_refused(self):
+        self.behind_branch()
+        base = self.git('merge-base', 'main', 'side')
+        self.git('merge', '-q', '--no-ff', '-m', 'merge', 'main')
+        self.assertEqual(self.bot().history_problem(base, self.git('rev-parse', 'HEAD')), 'scope')
 
 
 class ReviewContextTests(unittest.TestCase):

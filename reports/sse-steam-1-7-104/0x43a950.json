@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c2591381c76ce9c089f67ed7566c8bb3f5a182e50f44b30fdbb7abae034c7d0d",
+        "object_sha256": "3d7db437b56119acff62a00f1b80fc2b281b0aff54b05c21e31eeb7b58d195b9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiAVObject_5d8650.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x43a950",
     "schema": 2,
-    "source_sha256": "d73548bcc7c16d79bf79e021e2cb4ab075c559cdc402e7df6a61031370216d94",
+    "source_sha256": "506040f099dda75cc6124c141eee74bfcf0f0213e2c45939e33725c0188b2a13",
     "status": "pass",
     "symbols": [
       "?IsFaceGenVisible@@YA_NAEBV?$BSPointerHandle@VActor@@@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "e00e4e8c615a34e826a85f661ee9ca4114a7f835299e8710e735d130ef2c097e",
           "code_sections": 3,
-          "object_sha256": "c2591381c76ce9c089f67ed7566c8bb3f5a182e50f44b30fdbb7abae034c7d0d"
+          "object_sha256": "3d7db437b56119acff62a00f1b80fc2b281b0aff54b05c21e31eeb7b58d195b9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/facegen/FreeFunction_43a950.cpp",
-          "source_revision": "d73548bcc7c16d79bf79e021e2cb4ab075c559cdc402e7df6a61031370216d94"
+          "source_revision": "506040f099dda75cc6124c141eee74bfcf0f0213e2c45939e33725c0188b2a13"
         },
         "symbol_map_sha256": "a713afe8eb029a8ccd95a79b577a3cbc7fe47c8e652a72f93093ffa27cc979b6",
         "target": {
@@ -207,7 +207,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/facegen/FreeFunction_43a950.cpp",
-    "digest": "d73548bcc7c16d79bf79e021e2cb4ab075c559cdc402e7df6a61031370216d94",
+    "digest": "506040f099dda75cc6124c141eee74bfcf0f0213e2c45939e33725c0188b2a13",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiAVObject_5d8650.h",

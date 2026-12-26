@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f0dc887596b42b4fa82d655f8907823c7155027e2b9d1e286b3852b3925ce1fe.json",
+  "versions": [
+    {
+      "sha256": "f0dc887596b42b4fa82d655f8907823c7155027e2b9d1e286b3852b3925ce1fe",
+      "base": null,
+      "added": [
+        "?Function6b77a0@ChunkQueue_6b77a0@@QEAAXPEAU1@@Z",
+        "?AllocateChunk_6b77a0@@YAPEAXPEAUChunkQueue_6b77a0@@_K@Z"
+      ]
+    }
+  ]
+}

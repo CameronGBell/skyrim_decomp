@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef8249ea63398d177c1ac01a4497fd9ed446524320096b65bace445d8002e24b.json",
+  "versions": [
+    {
+      "sha256": "ef8249ea63398d177c1ac01a4497fd9ed446524320096b65bace445d8002e24b",
+      "base": null,
+      "added": [
+        "?Function1492310@@YA_NPEBUTaggedStringList@@AEBVBSFixedString@@1_N@Z",
+        "?Callee1496600@@YAPEBUEntry1492310@@PEBUTaggedStringList@@PEBD@Z",
+        "?Function1491ea0@@YAIPEBUTaggedStringList@@AEBVBSFixedString@@_N@Z"
+      ]
+    }
+  ]
+}

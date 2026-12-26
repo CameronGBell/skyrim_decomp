@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ee5b2ace0f5c0edc4ea6608691dcb9a79ad9220dd32f6553c66c1cbb56da998.json",
+  "versions": [
+    {
+      "sha256": "5ee5b2ace0f5c0edc4ea6608691dcb9a79ad9220dd32f6553c66c1cbb56da998",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Shutdown@BSAudioManager_cca730@@SAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?StopAudio_cd6840@@YAXXZ",
+        "?g_audioService_3273938@@3PEAVAudioService_cca730@@EA",
+        "?g_audioManager_3273930@@3PEAVBSAudioManager_cca730@@EA",
+        "?g_messagePool_3273928@@3PEAUMessagePool_cca730@@EA",
+        "??3@YAXPEAX_K@Z",
+        "??1SoundMessageList_cca730@@QEAA@XZ",
+        "??1SoundMessageStack_cca730@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1SoundList_cd2320@@QEAA@XZ",
+        "??1TableBody_cd25a0@@QEAA@XZ",
+        "?DestroyEntry_cd34f0@TableBody_cd1a50@@SAXPEAX@Z",
+        "?Clear_cd1a50@TableBody_cd1a50@@QEAAXP6AXPEAX@Z_N@Z",
+        "??1TableBody_cd24e0@@QEAA@XZ",
+        "??1TableBody_cd2420@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Functionec8b10@@YA_NPEBUKey_ec8b10@@PEAUOutput_ec8b10@@@Z": {
+      "rva": 15502096,
+      "size": 333
+    },
+    "?g_tree_ec8b10@@3PEAUTree_ec8b10@@EA": {
+      "rva": 53589184,
+      "size": null
+    },
+    "??0LockGuard_ec8b10@@QEAA@PEAUTree_ec8b10@@@Z": {
+      "rva": 15562768,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "??0CursorBase_ec8b10@@QEAA@XZ": {
+      "rva": 15506368,
+      "size": null
+    },
+    "?Seek_ecb020@Searcher_ec8b10@@QEAA_NPEAVCursorBase_ec8b10@@PEBUKey_ec8b10@@@Z": {
+      "rva": 15511584,
+      "size": null
+    },
+    "?Open_ec87d0@CursorBase_ec8b10@@QEAAXPEAUEntry_ec8b10@@PEAUOutput_ec8b10@@PEAI@Z": {
+      "rva": 15501264,
+      "size": null
+    },
+    "??1PathEntry_ec8b10@@QEAA@XZ": {
+      "rva": 15507984,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    },
+    "??1LockGuard_ec8b10@@QEAA@XZ": {
+      "rva": 15562816,
+      "size": null
+    },
+    "??1LockedCursor_ec8b10@@QEAA@XZ": {
+      "rva": 15499104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionec8b10@@YA_NPEBUKey_ec8b10@@PEAUOutput_ec8b10@@@Z",
+        "rva": "0xec8b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tree_ec8b10@@3PEAUTree_ec8b10@@EA",
+        "rva": "0x331b4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LockGuard_ec8b10@@QEAA@PEAUTree_ec8b10@@@Z",
+        "rva": "0xed7810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CursorBase_ec8b10@@QEAA@XZ",
+        "rva": "0xec9bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Seek_ecb020@Searcher_ec8b10@@QEAA_NPEAVCursorBase_ec8b10@@PEBUKey_ec8b10@@@Z",
+        "rva": "0xecb020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Open_ec87d0@CursorBase_ec8b10@@QEAAXPEAUEntry_ec8b10@@PEAUOutput_ec8b10@@PEAI@Z",
+        "rva": "0xec87d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathEntry_ec8b10@@QEAA@XZ",
+        "rva": "0xeca210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockGuard_ec8b10@@QEAA@XZ",
+        "rva": "0xed7840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockedCursor_ec8b10@@QEAA@XZ",
+        "rva": "0xec7f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

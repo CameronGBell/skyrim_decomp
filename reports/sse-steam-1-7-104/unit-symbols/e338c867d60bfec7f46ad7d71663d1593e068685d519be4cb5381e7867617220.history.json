@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e338c867d60bfec7f46ad7d71663d1593e068685d519be4cb5381e7867617220.json",
+  "versions": [
+    {
+      "sha256": "e338c867d60bfec7f46ad7d71663d1593e068685d519be4cb5381e7867617220",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?UpdateConstraint_c07140@@YAXPEAUConstraintUpdate_c07140@@MMPEAUUpdateHolder_c07140@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/011ad27c0482bcdb5dcae6308e5424e534c1c7bef3f0a21486cb81300d2aa315.json",
+  "versions": [
+    {
+      "sha256": "011ad27c0482bcdb5dcae6308e5424e534c1c7bef3f0a21486cb81300d2aa315",
+      "base": null,
+      "added": [
+        "?ConvertTriShapes@@YAXPEAVNiAVObject@@_N@Z",
+        "?g_rttiNiControllerManager331dd58@@3UNiRTTILink@@B",
+        "?CollectEmitterMeshes@NiAVObject@@QEAAXPEAUEmitterMeshPair@@PEAI@Z",
+        "?ConvertTriShapesToBSTriShape@NiNode@@QEAAXPEBUEmitterMeshPair@@IPEAVNiDefaultAVObjectPalette@@_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c165b401bec513a4b555dbe8cc47f733d5525eef914742a3ebff02c1be11755a.json",
+  "versions": [
+    {
+      "sha256": "c165b401bec513a4b555dbe8cc47f733d5525eef914742a3ebff02c1be11755a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetOtherSideDoorLoc@PathingDoor_4e1450@@UEAA_NAEAVBSPathingLocation@@@Z",
+        "?kNullHandle@@3IB",
+        "?g_pathing4e1d00@@3PEAVPathing@@EA",
+        "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z",
+        "?CreateRefHandle@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetTeleportData_301090@@YAPEAUDoorTeleportData_4e1450@@PEAVTESObjectREFR@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?Function3010a0@TESObjectREFR@@QEAAAEBVNiPoint3@@XZ",
+        "?MakePathingLocation@Pathing@@QEAA?AVBSPathingLocation@@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

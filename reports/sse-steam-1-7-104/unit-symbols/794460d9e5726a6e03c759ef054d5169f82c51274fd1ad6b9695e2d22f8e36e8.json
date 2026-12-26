@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Function10130f0@@YAXPEAUObj10130f0@@@Z": {
+      "rva": 16855280,
+      "size": 313
+    },
+    "?g_default3334970@@3_KA": {
+      "rva": 53692784,
+      "size": null
+    },
+    "?g_table3331ab0@@3PAPEAXA": {
+      "rva": 53680816,
+      "size": null
+    },
+    "?g_table3331b50@@3PAPEAXA": {
+      "rva": 53680976,
+      "size": null
+    },
+    "?g_table3331ba0@@3PAPEAXA": {
+      "rva": 53681056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10130f0@@YAXPEAUObj10130f0@@@Z",
+        "rva": "0x10130f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_default3334970@@3_KA",
+        "rva": "0x3334970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table3331ab0@@3PAPEAXA",
+        "rva": "0x3331ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table3331b50@@3PAPEAXA",
+        "rva": "0x3331b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table3331ba0@@3PAPEAXA",
+        "rva": "0x3331ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

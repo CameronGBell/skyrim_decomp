@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7911ddf4e9dd089f4d5a3965fb7a2d04ffd56eb700c0cdf1272248f55c85933.json",
+  "versions": [
+    {
+      "sha256": "c7911ddf4e9dd089f4d5a3965fb7a2d04ffd56eb700c0cdf1272248f55c85933",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0DerivedCam_996170@@QEAA@XZ",
+        "_Init_thread_epoch",
+        "??0TESCamera_996170@@QEAA@XZ",
+        "??_7DerivedCam_996170@@6B@",
+        "?g_camVal38_996170@@3MA",
+        "?g_camVal3C_996170@@3MA",
+        "?g_camVal40_996170@@3MA",
+        "?g_camVal44_996170@@3MA",
+        "?g_camVal48_996170@@3MA",
+        "?$TSS0@?1??GetStaticObj_996170@?A0x23f3a2e1@@YAPEAUStaticObj_996170@@XZ@4HA",
+        "?s_instance@?1??GetStaticObj_996170@?A0x23f3a2e1@@YAPEAUStaticObj_996170@@XZ@4U3@A",
+        "??1Elem_996170@@QEAA@XZ",
+        "??0Elem_996170@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?InitDerivedCam_996170@@YAXPEAUDerivedCam_996170@@@Z",
+        "_Init_thread_header",
+        "??_7StaticObj_996170@@6B@",
+        "??__Fs_instance@?1??GetStaticObj_996170@?A0x23f3a2e1@@YAPEAUStaticObj_996170@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1TESCamera_996170@@UEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1PtrA_996170@@QEAA@XZ",
+        "??1PtrB_996170@@QEAA@XZ"
+      ]
+    }
+  ]
+}

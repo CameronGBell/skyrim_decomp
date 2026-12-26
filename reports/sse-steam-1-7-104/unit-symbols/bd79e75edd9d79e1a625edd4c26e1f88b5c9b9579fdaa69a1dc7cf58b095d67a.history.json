@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bd79e75edd9d79e1a625edd4c26e1f88b5c9b9579fdaa69a1dc7cf58b095d67a.json",
+  "versions": [
+    {
+      "sha256": "bd79e75edd9d79e1a625edd4c26e1f88b5c9b9579fdaa69a1dc7cf58b095d67a",
+      "base": null,
+      "added": [
+        "?Function1589d80@BSComputeShader@@QEAAIPEAVShaderFile1589d80@@@Z",
+        "?Read@BSIOStreamTraits@@QEAA_KPEAXI@Z",
+        "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "?Function10102d0@Renderer@BSGraphics@@QEAAPEAVComputeShader@2@PEAVShaderFile1589d80@@PEAVBSComputeShader@@@Z",
+        "?SetAtImpl@?$BSTScatterTableBase@IPEAVComputeShader@BSGraphics@@@@QEAA_NAEBIAEBQEAVComputeShader@BSGraphics@@AEAU?$NoOpPreviousValueFunctor@PEAVComputeShader@BSGraphics@@@@@Z"
+      ]
+    }
+  ]
+}

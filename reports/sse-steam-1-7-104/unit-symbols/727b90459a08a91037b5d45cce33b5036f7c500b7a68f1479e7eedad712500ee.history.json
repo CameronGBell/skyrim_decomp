@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/727b90459a08a91037b5d45cce33b5036f7c500b7a68f1479e7eedad712500ee.json",
+  "versions": [
+    {
+      "sha256": "727b90459a08a91037b5d45cce33b5036f7c500b7a68f1479e7eedad712500ee",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functiona46090@@YA_NPEAXIPEAURef_a46090@@_N@Z",
+        "?IsFurniture@Ref_a46090@@QEAA_NXZ",
+        "?LockForRead@ReadWriteLock_a46090@@QEAAXXZ",
+        "?GetByType@ExtraDataList_a46090@@QEAAPEAUExtraReserved_a46090@@I@Z",
+        "?HasMarker@Furniture_a46090@@QEAA_NI@Z",
+        "?IsMarkerInUse@Ref_a46090@@QEAA_NI_N@Z",
+        "?GetActorHandle@ExtraReserved_a46090@@QEAAPEBURefHandle_a46090@@PEAU2@I@Z",
+        "?LookupActor_a46090@@YAXPEBURefHandle_a46090@@PEAUActorPtr_a46090@@@Z",
+        "?UnlockForRead@ReadWriteLock_a46090@@QEAAXXZ",
+        "??1ReadLockGuard_a46090@@QEAA@XZ",
+        "??1ActorPtr_a46090@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25db00399555c4c93c48622d51198683f5f7a1e7f8059437426586404749c976.json",
+  "versions": [
+    {
+      "sha256": "25db00399555c4c93c48622d51198683f5f7a1e7f8059437426586404749c976",
+      "base": null,
+      "added": [
+        "?Function448fb0@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBUPointLocationVec3@@PEAUPointLocationCell@@PEAXM@Z",
+        "?g_pointRadiusAllocator@@3PEAUPointRadiusAllocator@@EA",
+        "?g_minPointRadius@@3MB"
+      ]
+    }
+  ]
+}

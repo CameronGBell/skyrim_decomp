@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Reserve@?$GArrayDataBase@UElementdeeea0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z": {
+      "rva": 14610080,
+      "size": 154
+    },
+    "?Reserve@?$GArrayDataBase@UElemente2b2d0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z": {
+      "rva": 14856912,
+      "size": 154
+    },
+    "?Reserve@?$GArrayDataBase@UElemente2cd90@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z": {
+      "rva": 14863760,
+      "size": 154
+    },
+    "?Reserve@?$GArrayDataBase@UElemente44b80@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z": {
+      "rva": 14961536,
+      "size": 159
+    },
+    "?Reserve@?$GArrayDataBase@UElemente44c20@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z": {
+      "rva": 14961696,
+      "size": 159
+    },
+    "?Reserve@?$GArrayDataBase@UElemente67c30@@UAutoHeapAllocator@@@@QEAAXPEBX_K@Z": {
+      "rva": 15105072,
+      "size": 154
+    },
+    "?Reserve@?$GArrayDataBase@UElemente70300@@U?$OwnerHeapAllocator@$0MC@@@@@QEAAXPEBX_K@Z": {
+      "rva": 15139584,
+      "size": 154
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElementdeeea0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "rva": "0xdeeea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente2b2d0@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe2b2d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente2cd90@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe2cd90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente44b80@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe44b80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente44c20@@U?$GivenHeapAllocator@$01@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe44c20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente67c30@@UAutoHeapAllocator@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe67c30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@?$GArrayDataBase@UElemente70300@@U?$OwnerHeapAllocator@$0MC@@@@@QEAAXPEBX_K@Z",
+        "rva": "0xe70300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

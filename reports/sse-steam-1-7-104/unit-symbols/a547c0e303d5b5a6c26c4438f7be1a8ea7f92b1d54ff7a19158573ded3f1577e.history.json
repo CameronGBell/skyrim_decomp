@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a547c0e303d5b5a6c26c4438f7be1a8ea7f92b1d54ff7a19158573ded3f1577e.json",
+  "versions": [
+    {
+      "sha256": "a547c0e303d5b5a6c26c4438f7be1a8ea7f92b1d54ff7a19158573ded3f1577e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1CellMopp@@UEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7CellMopp@@6B@",
+        "?ms_count@CellMopp@@2HA",
+        "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "?Functionec3aa0@BSTaskletManager@@QEAAXAEAPEAUTaskEc3aa0@@_N@Z",
+        "??_7?$NiTArray@V?$NiPointer@VbhkRigidBody@@@@V?$NiTNewInterface@V?$NiPointer@VbhkRigidBody@@@@@@@@6B@",
+        "??1?$NiPointer@VbhkRigidBody@@@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "??1HeightFieldWeldingTasklet@CellMopp@@QEAA@XZ",
+        "??_7NiRefObject@@6B@",
+        "?ms_totalObjects@NiRefObject@@2JA"
+      ]
+    }
+  ]
+}

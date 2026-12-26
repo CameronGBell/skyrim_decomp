@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac92f40a6d917347db82e7b8af615de142c8b522cff0e8af37cacd7587855911.json",
+  "versions": [
+    {
+      "sha256": "ac92f40a6d917347db82e7b8af615de142c8b522cff0e8af37cacd7587855911",
+      "base": null,
+      "added": [
+        "?Allocate@PoolAllocator_11946e0@@QEAAPEAX_K0@Z",
+        "?TryAlloc@SubPool_11946e0@@QEAAPEAX_K0PEAPEAUBlockHeader_11946e0@@@Z",
+        "?AcquirePage@PoolAllocator_11946e0@@QEAAPEAXXZ",
+        "?GrowFromPage@PoolAllocator_11946e0@@QEAAPEAX_K0PEAXPEA_N@Z"
+      ]
+    }
+  ]
+}

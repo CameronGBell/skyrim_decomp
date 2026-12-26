@@ -200,7 +200,7 @@ const char* FreeFunction12b6070(ResultCode_12b6070 a_code)
     return FreeFunction1326980(static_cast<std::uint64_t>(a_code));
 }
 
-// The name of a wide error code.
+// Returns the name of a 64-bit error code from a fixed list; a code that is not in the list gets one fallback text.
 const char* FreeFunction1326980(std::uint64_t a_code)
 {
     switch (a_code) {

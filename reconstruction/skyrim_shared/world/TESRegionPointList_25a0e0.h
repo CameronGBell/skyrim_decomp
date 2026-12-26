@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code declarations; through TESRegionDataList_251000.h, a location in the f4_decomp sibling, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the list type comes from the included TESRegionDataList_251000.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header; the list helpers are in the included header, which names their source

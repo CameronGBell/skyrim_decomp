@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef1f053967745789e658d8e1b5d8cb300a8244fc4372ff2f276de5922249010a.json",
+  "versions": [
+    {
+      "sha256": "ef1f053967745789e658d8e1b5d8cb300a8244fc4372ff2f276de5922249010a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function449f20@@YA_NPEAX0PEAMPEAUVec3_449f20@@2@Z",
+        "_Init_thread_epoch",
+        "?g_clipDataSingleton_449f20@@3PEAUClipDataSingleton_449f20@@EA",
+        "?GetClipData@ClipDataSingleton_449f20@@QEAA_NPEAX0AEAUClipPair_449f20@@@Z",
+        "?$TSS0@?1??GetSingleton@FixedStrings_449f20@@SAPEAU2@XZ@4HA",
+        "?singleton@?1??GetSingleton@FixedStrings_449f20@@SAPEAU2@XZ@4U2@A",
+        "?GetEventTime@ClipData_449f20@@QEAA_NAEBUFixedStr_449f20@@AEAM@Z",
+        "?ComputeLastKey@AnimKeyList_449f20@@QEAAPEBUVec3_449f20@@XZ",
+        "?SampleAtTime@AnimKeyList_449f20@@QEAAXMPEAUVec3_449f20@@@Z",
+        "_Init_thread_header",
+        "??0FixedStrings_449f20@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@FixedStrings_449f20@@SAPEAU1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

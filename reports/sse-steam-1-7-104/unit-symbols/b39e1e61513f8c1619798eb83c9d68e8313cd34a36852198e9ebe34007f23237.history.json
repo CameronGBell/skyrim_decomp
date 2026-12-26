@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b39e1e61513f8c1619798eb83c9d68e8313cd34a36852198e9ebe34007f23237.json",
+  "versions": [
+    {
+      "sha256": "b39e1e61513f8c1619798eb83c9d68e8313cd34a36852198e9ebe34007f23237",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveDecal@BGSDecalManager@@QEAA_NI_N@Z",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueRemoveDecal@TaskQueueInterface@@QEAAXI_N@Z",
+        "?Function4a9c90@BSTempEffect@@SA_NPEAV?$NiPointer@VBSTempEffect@@@@I@Z",
+        "?Function4a9be0@BSTempEffect@@SA_NPEAV?$NiPointer@VBSTempEffect@@@@I@Z",
+        "?DetachEffect@BGSDecalNode@@QEAAXPEAVBSTempEffectSimpleDecal@@@Z",
+        "??1?$NiPointer@VBSTempEffect@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

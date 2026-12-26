@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?HandleCall@CodeTasklet_14d2fa0@Internal@BSScript@@QEAA_NAEAVBSBitReader_14d2fa0@@@Z": {
+      "rva": 21835680,
+      "size": 230
+    },
+    "?AttemptFunctionCall@VirtualMachine_14d2fa0@Internal@BSScript@@QEAA?AW4FunctionCallStatus@123@PEAVBSScriptStack_14d2fa0@3@AEBV?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@_N@Z": {
+      "rva": 21734272,
+      "size": null
+    },
+    "?CompleteFunctionCall@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z": {
+      "rva": 21822224,
+      "size": null
+    },
+    "?SetupFromStack@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z": {
+      "rva": 21848880,
+      "size": null
+    },
+    "??1?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@QEAA@XZ": {
+      "rva": 10245312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleCall@CodeTasklet_14d2fa0@Internal@BSScript@@QEAA_NAEAVBSBitReader_14d2fa0@@@Z",
+        "rva": "0x14d2fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AttemptFunctionCall@VirtualMachine_14d2fa0@Internal@BSScript@@QEAA?AW4FunctionCallStatus@123@PEAVBSScriptStack_14d2fa0@3@AEBV?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@_N@Z",
+        "rva": "0x14ba380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompleteFunctionCall@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z",
+        "rva": "0x14cfb10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetupFromStack@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z",
+        "rva": "0x14d6330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@QEAA@XZ",
+        "rva": "0x9c54c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

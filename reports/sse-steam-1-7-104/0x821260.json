@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6f28238bf54ff663a2dfa2d1a9444cd51a9e1c611cd25b119e40896cc2412991",
+        "object_sha256": "8f61adf09a31e241584af5cb30f8ae5d528522e3993511853f98390d6c9633eb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatGroup_821260.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x821260",
     "schema": 2,
-    "source_sha256": "38e35aaf6ad702181710b6e491b4f6bee9f4798ca06358ec5a5955d81bda4f0a",
+    "source_sha256": "602894df63000e63a5fa27e1aa21cfbe95681511e30f9dccc39dca135954aa46",
     "status": "pass",
     "symbols": [
       "?Function821260@CombatGroup@@QEAAXPEAX@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "71913714b14df004e3efa2ff7e25cdeb3d535e749876be87ff5b436b7e9ec69e",
           "code_sections": 3,
-          "object_sha256": "6f28238bf54ff663a2dfa2d1a9444cd51a9e1c611cd25b119e40896cc2412991"
+          "object_sha256": "8f61adf09a31e241584af5cb30f8ae5d528522e3993511853f98390d6c9633eb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatGroup_821260.cpp",
-          "source_revision": "38e35aaf6ad702181710b6e491b4f6bee9f4798ca06358ec5a5955d81bda4f0a"
+          "source_revision": "602894df63000e63a5fa27e1aa21cfbe95681511e30f9dccc39dca135954aa46"
         },
         "symbol_map_sha256": "5b9093bcb69cb9e1fb131d8e8a2427a0b40161fbeffbc4b4152056b7a87e5531",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatGroup_821260.cpp",
-    "digest": "38e35aaf6ad702181710b6e491b4f6bee9f4798ca06358ec5a5955d81bda4f0a",
+    "digest": "602894df63000e63a5fa27e1aa21cfbe95681511e30f9dccc39dca135954aa46",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatGroup_821260.cpp",

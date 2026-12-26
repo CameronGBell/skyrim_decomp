@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c25afda3e75f37c3742d435df2e7d27a9909eb8da795f206c82baa8574f13286.json",
+  "versions": [
+    {
+      "sha256": "c25afda3e75f37c3742d435df2e7d27a9909eb8da795f206c82baa8574f13286",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "?Function1590530@BSOrientedBoxConstructor_1590530@@UEBA_NAEAUCornerPoints_1590530@@PEAXAEAUEdgeFlags_1590530@@@Z",
+        "?ResizeArray_1593c70@@YA_NPEAUArray_1593c70@@I@Z",
+        "ArrayAlloc_ce1010",
+        "ArrayRealloc_ce10a0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9bf19a13da49178b3e5e5fc5f0201ecff98fce24d46b51f9456c36893757ebc.json",
+  "versions": [
+    {
+      "sha256": "e9bf19a13da49178b3e5e5fc5f0201ecff98fce24d46b51f9456c36893757ebc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Owner14de1d0@@QEAA@XZ",
+        "??1SubTable120_14de1d0@@QEAA@XZ",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ScrapVariableTable9bffc0@@QEAA@XZ",
+        "??1SubTable180_14de1d0@@QEAA@XZ",
+        "??1?$ScatterTable_9bff00@UValue_14e33d0@@@@QEAA@XZ",
+        "??1Function_14a1360@@QEAA@XZ",
+        "??1Function_14e3490@@QEAA@XZ",
+        "??1Function_14dc520@@QEAA@XZ",
+        "??1RefObj14de1d0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

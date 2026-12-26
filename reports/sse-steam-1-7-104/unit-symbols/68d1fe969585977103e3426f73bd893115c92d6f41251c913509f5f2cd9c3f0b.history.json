@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/68d1fe969585977103e3426f73bd893115c92d6f41251c913509f5f2cd9c3f0b.json",
+  "versions": [
+    {
+      "sha256": "68d1fe969585977103e3426f73bd893115c92d6f41251c913509f5f2cd9c3f0b",
+      "base": null,
+      "added": [
+        "?Function57c510@@YAXPEAXI@Z",
+        "?g_platform31e0138@@3PEAUPlatform_57c510@@EA",
+        "?Check1253800@Platform_57c510@@QEAA_N_N@Z",
+        "?Call60f890@@YAXXZ",
+        "?g_flag3204d09@@3_NA",
+        "?Tail57d2a0@@YAXI@Z",
+        "?g_callback3204dd0@@3P6AXI@ZEA",
+        "?g_flag3204d0b@@3_NA",
+        "?g_state3204da0@@3UState_57c510@@A",
+        "?g_flag3204d0c@@3_NA",
+        "?Call575e30@@YAXPEAUState_57c510@@_N@Z",
+        "??_7?$_Func_impl_no_alloc@P6AXXZX$$V@std@@6B@",
+        "?Callback57d050@@YAXXZ",
+        "?Add1253d20@Platform_57c510@@QEAA_KV?$function@$$A6AXXZ@std@@@Z",
+        "?Tail57bcb0@@YAXI@Z",
+        "?g_other20bb348@@3PEAUOtherObj_57c510@@EA",
+        "?Tail57d510@@YAXPEAUOtherObj_57c510@@@Z",
+        "?Check992430@@YA_NI@Z",
+        "?Tail57c1b0@@YAXI@Z",
+        "?g_flag3204d0d@@3_NA",
+        "?g_names21a05c8@@3PEAUMenuNames_57c510@@EA",
+        "?g_queue21a05c0@@3PEAUMenuQueue_57c510@@EA",
+        "?AddMessage1b47f0@@YAXPEAUMenuQueue_57c510@@PEB_KIPEAX@Z"
+      ]
+    }
+  ]
+}

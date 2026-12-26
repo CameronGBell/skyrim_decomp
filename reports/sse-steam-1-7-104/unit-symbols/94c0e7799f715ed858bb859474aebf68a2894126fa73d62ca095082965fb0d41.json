@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddTrianglesSubpart@ExtendedMeshShape_c57540@@QEAAHAEBUSubpartDesc_c57540@@@Z": {
+      "rva": 12940608,
+      "size": 184
+    },
+    "?AllocSubpart@ExtendedMeshShape_c57540@@QEAAPEAUSubpartEntry_c57540@@XZ": {
+      "rva": 12945648,
+      "size": null
+    },
+    "?Init@SubpartEntry_c57540@@QEAAXAEBUSubpartDesc_c57540@@@Z": {
+      "rva": 12757072,
+      "size": null
+    },
+    "?CalcAabb@SubpartEntry_c57540@@QEBAXAEAUAabb_c57540@@@Z": {
+      "rva": 12944272,
+      "size": null
+    },
+    "?g_half_c57540@@3T__m128@@A": {
+      "rva": 26977424,
+      "size": null
+    },
+    "?CountTriangles@ExtendedMeshShape_c57540@@QEBAHAEBUSubpartDesc_c57540@@@Z": {
+      "rva": 12946016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddTrianglesSubpart@ExtendedMeshShape_c57540@@QEAAHAEBUSubpartDesc_c57540@@@Z",
+        "rva": "0xc57540",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocSubpart@ExtendedMeshShape_c57540@@QEAAPEAUSubpartEntry_c57540@@XZ",
+        "rva": "0xc588f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@SubpartEntry_c57540@@QEAAXAEBUSubpartDesc_c57540@@@Z",
+        "rva": "0xc2a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalcAabb@SubpartEntry_c57540@@QEBAXAEAUAabb_c57540@@@Z",
+        "rva": "0xc58390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_half_c57540@@3T__m128@@A",
+        "rva": "0x19ba490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountTriangles@ExtendedMeshShape_c57540@@QEBAHAEBUSubpartDesc_c57540@@@Z",
+        "rva": "0xc58a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

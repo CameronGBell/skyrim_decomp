@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/76fe1d7f44c8253a5263bb944cb9048c30ce7597c78dba3f5cc09670216d0f81.json",
+  "versions": [
+    {
+      "sha256": "76fe1d7f44c8253a5263bb944cb9048c30ce7597c78dba3f5cc09670216d0f81",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitializePhysicsMemory10952f0@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?SetUpPhysicsMemory104b780@@YAXXZ",
+        "?instance@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PEAVHavokThreadMemorySink_10952f0@@EA",
+        "?storage@?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@2PADA",
+        "??_7HavokThreadMemorySink_10952f0@@6B@",
+        "?Register@ThreadSink_10952f0@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1ThreadSink_10952f0@@UEAA@XZ",
+        "??1?$Singleton_10952f0@VHavokThreadMemorySink_10952f0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

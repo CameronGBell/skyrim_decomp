@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FindPerkNode9812b0@@YA?AW4VisitResult9812b0@@PEAVBGSSkillPerkTreeNode@@AEAUPerkNodeFinder9812b0@@@Z": {
+      "rva": 9966256,
+      "size": 250
+    },
+    "?GenerateCRC_446780@@YAXAEAI_K@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "??$SetAtImpl@UNoOpPreviousValueFunctor_446780@@@ScatterTable_446780@@QEAA_NAEB_KAEBEAEAUNoOpPreviousValueFunctor_446780@@@Z": {
+      "rva": 4482944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FindPerkNode9812b0@@YA?AW4VisitResult9812b0@@PEAVBGSSkillPerkTreeNode@@AEAUPerkNodeFinder9812b0@@@Z",
+        "rva": "0x9812b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateCRC_446780@@YAXAEAI_K@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$SetAtImpl@UNoOpPreviousValueFunctor_446780@@@ScatterTable_446780@@QEAA_NAEB_KAEBEAEAUNoOpPreviousValueFunctor_446780@@@Z",
+        "rva": "0x446780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

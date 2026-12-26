@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc0ba6d932df4970c00e11ec1cde16bf5497ba62247ee310611fef3302a9195a.json",
+  "versions": [
+    {
+      "sha256": "dc0ba6d932df4970c00e11ec1cde16bf5497ba62247ee310611fef3302a9195a",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1408460@@YA?AUJsonValue_1408460@@PEBUMap_1408460@@@Z",
+        "__chkstk",
+        "__security_cookie",
+        "??0JsonValue_1408460@@QEAA@XZ",
+        "?BeginObject@JsonValue_1408460@@QEAAXXZ",
+        "?SerializeItem_1408460@@YA?AUJsonValue_1408460@@PEBX@Z",
+        "?AddField@JsonValue_1408460@@QEAAXPEBD$$QEAU1@@Z",
+        "??1JsonSub_1408460@@QEAA@XZ",
+        "?g_allocGuard3356368@@3PEAXEA",
+        "?g_freeFn3356370@@3P6AXPEAX@ZEA",
+        "?EndObject@JsonValue_1408460@@QEAAXXZ",
+        "__security_check_cookie",
+        "??1JsonValue_1408460@@QEAA@XZ"
+      ]
+    }
+  ]
+}
