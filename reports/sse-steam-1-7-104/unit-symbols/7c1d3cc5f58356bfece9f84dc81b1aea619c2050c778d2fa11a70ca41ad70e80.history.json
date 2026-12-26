@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c1d3cc5f58356bfece9f84dc81b1aea619c2050c778d2fa11a70ca41ad70e80.json",
+  "versions": [
+    {
+      "sha256": "7c1d3cc5f58356bfece9f84dc81b1aea619c2050c778d2fa11a70ca41ad70e80",
+      "base": null,
+      "added": [
+        "??0GASRefCountCollector@@QEAA@XZ",
+        "??_7CollectorBaseD1c430@@6B@",
+        "??_7CollectorLinkNodeD1c430@@6B@",
+        "??_7GASRefCountCollector@@6B@"
+      ]
+    }
+  ]
+}

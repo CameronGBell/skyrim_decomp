@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ParseType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@PEBDAEAVhkTrackerTypeTreeCache_ab9aa0@@@Z": {
+      "rva": 11246240,
+      "size": 114
+    },
+    "?GetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEBA?AVhkBool_ab9aa0@@PEBDPEAPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z": {
+      "rva": 11264160,
+      "size": null
+    },
+    "?Functionaa5a90@hkString@@SA_KPEBD@Z": {
+      "rva": 11164304,
+      "size": null
+    },
+    "?ParseNewType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@AEBUhkSubString_ab9aa0@@AEAVhkTrackerTypeTreeCache_ab9aa0@@@Z": {
+      "rva": 11246592,
+      "size": null
+    },
+    "?SetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEAAXPEBDPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z": {
+      "rva": 11264336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ParseType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@PEBDAEAVhkTrackerTypeTreeCache_ab9aa0@@@Z",
+        "rva": "0xab9aa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEBA?AVhkBool_ab9aa0@@PEBDPEAPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z",
+        "rva": "0xabe0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa5a90@hkString@@SA_KPEBD@Z",
+        "rva": "0xaa5a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ParseNewType@hkTrackerTypeTreeParser_ab9aa0@@SAPEBUhkTrackerTypeTreeNode_ab9aa0@@AEBUhkSubString_ab9aa0@@AEAVhkTrackerTypeTreeCache_ab9aa0@@@Z",
+        "rva": "0xab9c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTypeExpressionTree@hkTrackerTypeTreeCache_ab9aa0@@QEAAXPEBDPEBUhkTrackerTypeTreeNode_ab9aa0@@@Z",
+        "rva": "0xabe150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

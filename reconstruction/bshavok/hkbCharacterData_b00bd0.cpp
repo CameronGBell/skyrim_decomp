@@ -7,6 +7,7 @@
 // 0xb00d40 hkbCharacterData::~hkbCharacterData
 // CI hash: 0xb00d40 ??1hkbCharacterData@@UEAA@XZ
 // Adapted bodies: the array and the pointer class, from OwningArray_b7f410 and OwningRef_c45090 in the open pull request 4108 at 37670cbba4 (same contributor, MIT).
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbCharacterData_b00bd0.h"
 
 // Sets the three axes of the model, a scale of one and two hands; the members set their own defaults.

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ebca2d53e9a0c1419fd6e6b42426e3a404887b3dd60b07ebfa3d3d6f70120fea.json",
+  "versions": [
+    {
+      "sha256": "ebca2d53e9a0c1419fd6e6b42426e3a404887b3dd60b07ebfa3d3d6f70120fea",
+      "base": null,
+      "added": [
+        "?RegisterSupportedFunctions@NiBoolKey_f8fc20@@SAXW4KeyContent@NiAnimationKey_331de00@@W4KeyType@NiAnimationKey@@@Z",
+        "__ImageBase",
+        "?GetCurvature@NiBoolKey_f8fc20@@KAMPEAVNiAnimationKey@@I@Z",
+        "?curvatureFunctions_331df20@NiAnimationKey_331de00@@0PAP6AMPEAVNiAnimationKey@@I@ZA",
+        "?Interpolate@NiBoolKey_f8fc20@@KAXMPEBX0PEAX@Z",
+        "?interpFunctions_331e040@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?InterpolateD1@NiBoolKey_f8fc20@@KAXMPEBX0PEAX@Z",
+        "?interpD1Functions_331e160@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?InterpolateD2@NiBoolKey_f8fc20@@KAXMPEBX0PEAX@Z",
+        "?interpD2Functions_331e280@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?Equal@NiBoolKey_f8fc20@@KA_NPEBX0@Z",
+        "?equalFunctions_331e3a0@NiAnimationKey_331de00@@0PAP6A_NPEBX0@ZA",
+        "?FillDerivedVals@NiBoolKey_f8fc20@@KAXPEAVNiAnimationKey@@IE@Z",
+        "?fillDerivedValsFunctions_331ea60@NiAnimationKey_331de00@@0PAP6AXPEAVNiAnimationKey@@IE@ZA",
+        "?insertFunctions_331e820@NiAnimationKey_331de00@@0PAP6A_NMPEAPEAVNiAnimationKey@@PEAI@ZA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c991566aa34c77d86758297255407f5b159d7a690d0deb37ee5c71af005feb02.json",
+  "versions": [
+    {
+      "sha256": "c991566aa34c77d86758297255407f5b159d7a690d0deb37ee5c71af005feb02",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ActivatedReference@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z",
+        "?ActivatedReference@CombatController@@QEAAXPEAVTESObjectREFR@@PEAVTESBoundObject@@H_N@Z",
+        "?IsOnMount@Actor@@QEBA_NXZ",
+        "?GetMountInteraction@Actor@@QEBA_NAEAV?$BSTSmartPointer@VRefrInteraction@@@@@Z",
+        "?IsInteractionTarget@RefrInteraction@@QEBA_NPEBVTESObjectREFR@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?IsOnFlyingMount@Actor@@QEBA_NXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function75dc90@PlayerCharacter@@QEAAXXZ",
+        "?Dismount@Actor@@QEAA_NXZ",
+        "?InitiateClearMountPosition@Actor@@QEAAXXZ",
+        "?Function6be200@Actor@@QEAA_NXZ",
+        "?Function6abe40@Actor@@QEAA_NPEAV1@@Z",
+        "??1?$BSTSmartPointer@VRefrInteraction@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

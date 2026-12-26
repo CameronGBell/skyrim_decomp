@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab192922e35562f642490d3a96487b5e86b6539594e556ce5c8a37fb2addce7b.json",
+  "versions": [
+    {
+      "sha256": "ab192922e35562f642490d3a96487b5e86b6539594e556ce5c8a37fb2addce7b",
+      "base": null,
+      "added": [
+        "?longest_match@@YAIPEAUinternal_state@@I@Z"
+      ]
+    }
+  ]
+}

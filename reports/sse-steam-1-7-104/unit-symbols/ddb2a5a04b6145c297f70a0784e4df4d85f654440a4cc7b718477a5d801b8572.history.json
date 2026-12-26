@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ddb2a5a04b6145c297f70a0784e4df4d85f654440a4cc7b718477a5d801b8572.json",
+  "versions": [
+    {
+      "sha256": "ddb2a5a04b6145c297f70a0784e4df4d85f654440a4cc7b718477a5d801b8572",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadAnimation@BGSLoadGameSubBuffer@@QEAAXPEAVTESForm@@@Z",
+        "?LoadHavokData@BGSLoadGameSubBuffer@@QEAAXPEAVTESForm@@@Z",
+        "??0BGSLoadGameBuffer@@QEAA@XZ",
+        "??0BGSLoadFormData@@QEAA@XZ",
+        "??_7BGSLoadFormBuffer@@6B@",
+        "?CreateLoadFormData@BGSLoadGameSubBuffer@@AEAAXAEAVBGSLoadFormBuffer@@PEAVTESForm@@@Z",
+        "?LoadAnimation@TESObjectREFR@@QEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?g_text190c1b0@@3QBDB",
+        "?LogLoadGameError@@YAXPEBDZZ",
+        "??1BGSLoadGameBuffer@@UEAA@XZ",
+        "??1BGSLoadFormBuffer@@UEAA@XZ",
+        "?LoadHavokData@TESObjectREFR@@QEAAXPEAVBGSLoadFormBuffer@@@Z"
+      ]
+    }
+  ]
+}

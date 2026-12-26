@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/575262d028ca421e55cd4559fdb123543bbe43ebb9022e06450324ccfe240b32.json",
+  "versions": [
+    {
+      "sha256": "575262d028ca421e55cd4559fdb123543bbe43ebb9022e06450324ccfe240b32",
+      "base": null,
+      "added": [
+        "__real@42000000",
+        "__real@42c80000",
+        "__CxxFrameHandler3",
+        "?ProcessWanderOneHour_High@AIProcess@@QEAA_NPEAVActor@@@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?AddToProcedureIndexRunning@AIProcess@@QEAAXPEAVActor@@H@Z",
+        "?GetLocationCoord49a190@TESPackage@@QEAA?AUNiPoint3@@PEAVActor@@@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?GetWorldSpace@Actor@@QEBAPEAVTESWorldSpace@@XZ",
+        "?CreateCellAtPosition@TESDataHandler@@QEAAPEAVTESObjectCELL@@MMPEAVTESWorldSpace@@_N@Z",
+        "??0PathingRequestClosePoint@@QEAA@XZ",
+        "??_7?$BSPathfindingTemporary@VPathingRequestClosePoint@@@@6B@",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?MakeLocation4d7300@Pathing@@QEAA?AVBSPathingLocation@@AEBUNiPoint3@@PEAVTESObjectCELL@@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?GetLocationRadius@TESPackage@@QEBAIPEBVActor@@@Z",
+        "?FindClosePoint4d7d70@Pathing@@QEAAXAEBV?$BSTSmartPointer@VPathingRequestClosePoint@@@@AEAUNiPoint3@@@Z",
+        "?StopInteractingIfAllowed722280@AIProcess@@QEAAXPEAVActor@@@Z",
+        "?SetPathfindingGoal6a57e0@Actor@@QEAA_NAEBUNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@MPEAVBSPathingAvoidNodeArray@@@Z",
+        "??1PathingRequest@@UEAA@XZ",
+        "??1?$BSPathfindingTemporary@VPathingRequestClosePoint@@@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VPathingRequestClosePoint@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/95d32120c32826d2359e8390d87f6e2229d7ebb43bd2f44291f2ba8621ac506f.json",
+  "versions": [
+    {
+      "sha256": "95d32120c32826d2359e8390d87f6e2229d7ebb43bd2f44291f2ba8621ac506f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetHeadingTargetRefHandle@ExtraDataList@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function2e4920@TESObjectREFR@@QEAAX_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7ExtraHeadingTarget@@6B@",
+        "?Add@ExtraDataList@@QEAAPEAVBSExtraData@@PEAV2@@Z",
+        "?Remove@ExtraDataList@@QEAAXPEAVBSExtraData@@_N@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

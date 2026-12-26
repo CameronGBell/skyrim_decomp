@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WriteSignature@hkClassEnum_ab7660@@QEBAXPEAVhkStreamWriter_ab7660@@@Z": {
+      "rva": 11236960,
+      "size": 185
+    },
+    "??0hkOArchive_ab7660@@QEAA@PEAVhkStreamWriter_ab7660@@_N@Z": {
+      "rva": 11237168,
+      "size": null
+    },
+    "?StringLength_ab7660@@YAHPEBD@Z": {
+      "rva": 11164304,
+      "size": null
+    },
+    "?WriteRaw@hkOArchive_ab7660@@QEAAXPEBXH@Z": {
+      "rva": 11238960,
+      "size": null
+    },
+    "?Write32@hkOArchive_ab7660@@QEAAXI@Z": {
+      "rva": 11237840,
+      "size": null
+    },
+    "??1hkOArchive_ab7660@@UEAA@XZ": {
+      "rva": 11237584,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WriteSignature@hkClassEnum_ab7660@@QEBAXPEAVhkStreamWriter_ab7660@@@Z",
+        "rva": "0xab7660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkOArchive_ab7660@@QEAA@PEAVhkStreamWriter_ab7660@@_N@Z",
+        "rva": "0xab7730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StringLength_ab7660@@YAHPEBD@Z",
+        "rva": "0xaa5a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteRaw@hkOArchive_ab7660@@QEAAXPEBXH@Z",
+        "rva": "0xab7e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Write32@hkOArchive_ab7660@@QEAAXI@Z",
+        "rva": "0xab79d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkOArchive_ab7660@@UEAA@XZ",
+        "rva": "0xab78d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

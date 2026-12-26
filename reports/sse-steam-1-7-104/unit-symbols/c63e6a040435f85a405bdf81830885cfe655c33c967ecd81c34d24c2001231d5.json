@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CalculateActorRange@CombatUtilities@@SAMPEAVActor@@PEAVTESObjectREFR@@@Z": {
+      "rva": 8827456,
+      "size": 381
+    },
+    "?IsOffensiveItem@CombatUtilities@@SA_NPEAVTESForm@@@Z": {
+      "rva": 8827312,
+      "size": null
+    },
+    "?CalculateItemRanges@CombatUtilities@@SAXPEAVActor@@PEAVTESForm@@PEAM21@Z": {
+      "rva": 8826016,
+      "size": null
+    },
+    "?GetEquippedLeftHand@ActorProcess@@QEAAPEAVTESForm@@XZ": {
+      "rva": 7255200,
+      "size": null
+    },
+    "?GetEquippedRightHand@ActorProcess@@QEAAPEAVTESForm@@XZ": {
+      "rva": 7255216,
+      "size": null
+    },
+    "?GetScale@TESObjectREFR@@QEBAMXZ": {
+      "rva": 3043120,
+      "size": null
+    },
+    "?Function6874a0@Actor@@QEAAMXZ": {
+      "rva": 6845600,
+      "size": null
+    },
+    "?GetAttackerTargetExtents@CombatUtilities@@SAMPEAVTESObjectREFR@@0@Z": {
+      "rva": 8808864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CalculateActorRange@CombatUtilities@@SAMPEAVActor@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x86b240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOffensiveItem@CombatUtilities@@SA_NPEAVTESForm@@@Z",
+        "rva": "0x86b1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateItemRanges@CombatUtilities@@SAXPEAVActor@@PEAVTESForm@@PEAM21@Z",
+        "rva": "0x86aca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedLeftHand@ActorProcess@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x6eb4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEquippedRightHand@ActorProcess@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x6eb4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "rva": "0x2e6f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6874a0@Actor@@QEAAMXZ",
+        "rva": "0x6874a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAttackerTargetExtents@CombatUtilities@@SAMPEAVTESObjectREFR@@0@Z",
+        "rva": "0x8669a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

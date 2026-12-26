@@ -6,6 +6,7 @@
 // 0xb6dcb0 hkpSimulation::Functionb6dcb0
 // CI hash: 0xb6dcb0 ?Functionb6dcb0@hkpSimulation@@QEAAIXZ
 // Adapted bodies: hkStepInfo::Set, from the constructor there, and the timed listener call, from hkpSimulation::Collide (bshavok/hkpSimulation_b6cee0.cpp) in open pull request 4687 at bab1302e4c (contrib/batch-72, same contributor, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpSimulation_b6dcb0.h"
 
 // Goes on with a step that stopped early. Calls 0xb57a30 on the world and passes a time span to slot 0x11: from the current time to the

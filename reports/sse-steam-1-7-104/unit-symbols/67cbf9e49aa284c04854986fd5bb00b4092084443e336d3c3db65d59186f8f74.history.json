@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67cbf9e49aa284c04854986fd5bb00b4092084443e336d3c3db65d59186f8f74.json",
+  "versions": [
+    {
+      "sha256": "67cbf9e49aa284c04854986fd5bb00b4092084443e336d3c3db65d59186f8f74",
+      "base": null,
+      "added": [
+        "?Function15e7f10@@YAXPEAUObj15e7f10@@PEAUInput15e7f10@@@Z",
+        "InvokeItem15e7f10",
+        "SetIndex15e7f10"
+      ]
+    }
+  ]
+}

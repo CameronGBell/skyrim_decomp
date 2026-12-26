@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/395e4b9338d3c82d199129121700aadeb733b54cb7d2e7a0211f971b765f4c66.json",
+  "versions": [
+    {
+      "sha256": "395e4b9338d3c82d199129121700aadeb733b54cb7d2e7a0211f971b765f4c66",
+      "base": null,
+      "added": [
+        "?deflate_stored@@YA?AW4block_state@@PEAUinternal_state@@H@Z",
+        "fill_window",
+        "_tr_flush_block",
+        "_tr_flush_bits",
+        "memcpy",
+        "?flush_pending_inlined@@YAXPEAUz_stream@@@Z"
+      ]
+    }
+  ]
+}

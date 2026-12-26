@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c3ece166e3e2e0681fd91158ded3bcb8535958782b8727115d61dce43e1f0d5.json",
+  "versions": [
+    {
+      "sha256": "0c3ece166e3e2e0681fd91158ded3bcb8535958782b8727115d61dce43e1f0d5",
+      "base": null,
+      "added": [
+        "?UpdatePartitionsForSlot@BSDynamicTriShape_3cc770@@SAXPEAVNiAVObject@@PEBUBipedSlot_3cc770@@_N@Z",
+        "?NiRTTI_BSDismemberSkinInstance@@3UNiRTTILink@@B",
+        "?UpdateDismemberPartion@BSDismemberSkinInstance_ef5eb0@@QEAAXG_N@Z"
+      ]
+    }
+  ]
+}

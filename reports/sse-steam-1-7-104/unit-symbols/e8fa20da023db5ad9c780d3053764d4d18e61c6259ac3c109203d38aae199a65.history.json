@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8fa20da023db5ad9c780d3053764d4d18e61c6259ac3c109203d38aae199a65.json",
+  "versions": [
+    {
+      "sha256": "e8fa20da023db5ad9c780d3053764d4d18e61c6259ac3c109203d38aae199a65",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSPSysArrayEmitter_fe0dd0@@QEAA@PEBDPEAVNiAVObject_fe0dd0@@W4ArrayType@0@MMMMMMUNiColorA_fe0dd0@@MMMM@Z",
+        "??0NiPSysVolumeEmitter_fe0dd0@@QEAA@PEBDPEAVNiAVObject_fe0dd0@@MMMMMMUNiColorA_fe0dd0@@MMMM@Z",
+        "??_7BSPSysArrayEmitter_fe0dd0@@6B@",
+        "??_7ObjectArray_fe0dd0@@6B@",
+        "?SetupArray@BSPSysArrayEmitter_fe0dd0@@QEAAXXZ",
+        "??1NiPSysVolumeEmitter_fe0dd0@@UEAA@XZ",
+        "??1ObjectArray_fe0dd0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

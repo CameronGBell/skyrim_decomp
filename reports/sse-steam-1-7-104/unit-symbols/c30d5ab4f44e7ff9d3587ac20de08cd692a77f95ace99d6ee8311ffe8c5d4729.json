@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function15a84ac@@YA_KXZ": {
+      "rva": 22709420,
+      "size": 44
+    },
+    "?Helper_15a8c10@@YAGXZ": {
+      "rva": 22711312,
+      "size": null
+    },
+    "?Helper_15a9c36@@YAPEBXXZ": {
+      "rva": 22715446,
+      "size": null
+    },
+    "?g_imageBase_15a84ac@@3EB": {
+      "rva": 0,
+      "size": null
+    },
+    "?Helper_651300@@YA_KPEBXI0I@Z": {
+      "rva": 6624000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function15a84ac@@YA_KXZ",
+        "rva": "0x15a84ac",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Helper_15a8c10@@YAGXZ",
+        "rva": "0x15a8c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Helper_15a9c36@@YAPEBXXZ",
+        "rva": "0x15a9c36",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_imageBase_15a84ac@@3EB",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Helper_651300@@YA_KPEBXI0I@Z",
+        "rva": "0x651300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

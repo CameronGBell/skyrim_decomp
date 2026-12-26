@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fde06e4589a885af3a9e46da0a5aacf377f031156f7c9dc023237fb3068a2d9b.json",
+  "versions": [
+    {
+      "sha256": "fde06e4589a885af3a9e46da0a5aacf377f031156f7c9dc023237fb3068a2d9b",
+      "base": null,
+      "added": [
+        "?CheckTextures@ShaderReferenceEffect@@QEAA_NXZ",
+        "?Function26c030@TESEffectShader@@QEAAXPEAVBSParticleShaderObjectEmitter@@@Z",
+        "?Function5e1440@ShaderReferenceEffect@@AEAAPEAVBSParticleShaderObjectEmitter@@PEAVBSParticleShaderProperty@@@Z",
+        "?StartParticleShaders@ShaderReferenceEffect@@AEAAXXZ",
+        "?ClearTextureRequests@ShaderReferenceEffect@@AEAAXXZ",
+        "?GetTextureFromHandle@@YAXAEAV?$NiPointer@VNiSourceTexture@@@@AEAUTextureHandle@@@Z"
+      ]
+    }
+  ]
+}

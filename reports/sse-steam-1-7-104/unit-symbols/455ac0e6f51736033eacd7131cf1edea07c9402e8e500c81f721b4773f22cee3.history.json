@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/455ac0e6f51736033eacd7131cf1edea07c9402e8e500c81f721b4773f22cee3.json",
+  "versions": [
+    {
+      "sha256": "455ac0e6f51736033eacd7131cf1edea07c9402e8e500c81f721b4773f22cee3",
+      "base": null,
+      "added": [
+        "?NewNode@hkTrackerTypeTreeCache_abe170@@QEAAPEAVhkTrackerTypeTreeNode@@H@Z",
+        "?AddSpace@hkFreeList_abe170@@IEAAPEAXXZ",
+        "??0hkTrackerTypeTreeNode@@QEAA@H@Z"
+      ]
+    }
+  ]
+}

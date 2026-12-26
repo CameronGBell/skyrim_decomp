@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60704651d8c2d563497b9f0f9c442efb6084dd89843fa6a1a38f42345f416a9f.json",
+  "versions": [
+    {
+      "sha256": "60704651d8c2d563497b9f0f9c442efb6084dd89843fa6a1a38f42345f416a9f",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "?Update@NiPSysResetOnLoopCtlr@@UEAAXAEAUNiUpdateData_fb8400@@@Z"
+      ]
+    }
+  ]
+}

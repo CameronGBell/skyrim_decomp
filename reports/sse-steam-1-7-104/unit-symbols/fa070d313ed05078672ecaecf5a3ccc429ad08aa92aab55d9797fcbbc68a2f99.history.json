@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa070d313ed05078672ecaecf5a3ccc429ad08aa92aab55d9797fcbbc68a2f99.json",
+  "versions": [
+    {
+      "sha256": "fa070d313ed05078672ecaecf5a3ccc429ad08aa92aab55d9797fcbbc68a2f99",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13dd820@Owner_13dd820@@QEAAX_K@Z",
+        "?Enter_12ed490@QueueLock_13dd820@@QEAAXXZ",
+        "??$_Emplace_reallocate@VResponseHolder_13dd820@@@?$vector@VResponseHolder_13dd820@@V?$StdAllocator12dba20@VResponseHolder_13dd820@@@@@std@@QEAAPEAVResponseHolder_13dd820@@QEAV2@$$QEAV2@@Z",
+        "?Leave_12ed4a0@QueueLock_13dd820@@QEAAXXZ",
+        "??1ResponseHolder_13dd820@@QEAA@XZ"
+      ]
+    }
+  ]
+}

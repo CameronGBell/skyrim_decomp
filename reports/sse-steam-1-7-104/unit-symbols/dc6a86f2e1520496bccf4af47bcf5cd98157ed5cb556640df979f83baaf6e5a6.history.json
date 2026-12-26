@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc6a86f2e1520496bccf4af47bcf5cd98157ed5cb556640df979f83baaf6e5a6.json",
+  "versions": [
+    {
+      "sha256": "dc6a86f2e1520496bccf4af47bcf5cd98157ed5cb556640df979f83baaf6e5a6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?_ResizeSeparateColorAndAlpha@DirectX@@YAHPEAUIWICImagingFactory_1026f80@1@PEAUIWICBitmap_1026f80@1@_K2IPEBUImage@1@@Z",
+        "?GUID_WICPixelFormatUndefined@DirectX@@3UGUID@1@B",
+        "?IID_IWICPixelFormatInfo@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat24bppBGR@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat32bppBGRA@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat128bppRGBFloat@DirectX@@3UGUID@1@B",
+        "?GUID_WICPixelFormat128bppRGBAFloat@DirectX@@3UGUID@1@B",
+        "?_EnsureWicBitmapPixelFormat@DirectX@@YAHPEAUIWICImagingFactory_1026f80@1@PEAUIWICBitmap_1026f80@1@IAEBUGUID@1@PEAPEAU31@@Z",
+        "?Copy@CheckedCopy1033d30@@SAHPEAX_KPEBX1@Z",
+        "??1?$ComPtr@UIWICComponentInfo@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICPixelFormatInfo@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmap_1026f80@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmapScaler@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmapLock@DirectX@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

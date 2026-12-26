@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-utjkoidj-6av55wxe-tpdp25lu-3mk2h2sc-wmkmqisr-i62lcyj7-afsq": {
+      "rva": 973920,
+      "size": 29
+    },
+    "?hkpWeldingUtilityWeldingTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34351256,
+      "size": null
+    },
+    "?hkpCompressedMeshShapeMembers@@3PAUhkClassMember@@A": {
+      "rva": 34416208,
+      "size": null
+    },
+    "?hkpCompressedMeshShapeMaterialTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34416048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-utjkoidj-6av55wxe-tpdp25lu-3mk2h2sc-wmkmqisr-i62lcyj7-afsq",
+        "rva": "0xedc60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpWeldingUtilityWeldingTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20c2898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpCompressedMeshShapeMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20d2650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpCompressedMeshShapeMaterialTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20d25b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

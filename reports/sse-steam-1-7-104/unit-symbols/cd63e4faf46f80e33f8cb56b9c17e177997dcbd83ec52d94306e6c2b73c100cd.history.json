@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cd63e4faf46f80e33f8cb56b9c17e177997dcbd83ec52d94306e6c2b73c100cd.json",
+  "versions": [
+    {
+      "sha256": "cd63e4faf46f80e33f8cb56b9c17e177997dcbd83ec52d94306e6c2b73c100cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12bdab0@Obj12bdab0@@QEAA?AW4BNetResult@BSPlatform@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Function12bdcf0@Obj12bdab0@@QEAA?AW4BNetResult@BSPlatform@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Function12be160@Obj12bdab0@@QEAA?AW4BNetResult@BSPlatform@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Function12be3a0@Obj12bdab0@@QEAA?AW4BNetResult@BSPlatform@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_76e094e2064e99be104c6bad7cdfd439>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Start12c02c0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z",
+        "?Wait_12b2be0@@YAH_K@Z",
+        "??1?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@QEAA@XZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_f3427ddb601231131b0c968e47d0eab8>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Start12c0450@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_ec720bfabe4b453ffdbe354ad292e2d9>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Start12c05e0@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_86c29c8d48da24389a6fe7c2033d6965>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Start12c0760@Obj12bdab0@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z"
+      ]
+    }
+  ]
+}

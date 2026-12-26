@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16e2c7cc5432ba35340c59958f14906db4c5f1e48d9b7b95ad54c7a67f38ae2b.json",
+  "versions": [
+    {
+      "sha256": "16e2c7cc5432ba35340c59958f14906db4c5f1e48d9b7b95ad54c7a67f38ae2b",
+      "base": null,
+      "added": [
+        "local-vsu6eip2-a4gti7ze-xfgx6q3a-2ridoozv-jxscwnjo-foc53dra-ft3q",
+        "?hkbBlendCurveUtilsBlendCurveEnum@@3PEBUhkClassEnum@@EB",
+        "?BSCyclicBlendTransitionGeneratorMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

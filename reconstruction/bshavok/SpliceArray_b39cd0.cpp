@@ -5,6 +5,7 @@
 // 0xb39cd0 SpliceArray_b39cd0::Functionb39cd0
 // CI hash: 0xb39cd0 ?Functionb39cd0@SpliceArray_b39cd0@@QEAAXAEAVhkMemoryAllocator@@HHPEBUElement_b39cd0@@H@Z
 // Adapted bodies: SpliceInto, from SpliceArray_ac1ed0 (reconstruction/bshavok/SpliceArray_ac1ed0.cpp, MIT).
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "SpliceArray_b39cd0.h"
 
 #include <new>

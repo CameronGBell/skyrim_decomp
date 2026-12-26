@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/42cc33cec71be681537cfb5b89166bd1bcc2730da8a6116901a0fc2c873a0abf.json",
+  "versions": [
+    {
+      "sha256": "42cc33cec71be681537cfb5b89166bd1bcc2730da8a6116901a0fc2c873a0abf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CanFireAtTarget@CombatProjectileAimController@@QEAA_NAEBUNiPoint3@@0@Z",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_clock324430c@@3MA",
+        "?NiPoint3AngleFromXAxis@@YAMPEBUNiPoint3@@@Z",
+        "?GetOffsetAimPosition@CombatProjectileAimController@@QEAAXAEBUNiPoint3@@MAEAU2@@Z",
+        "?IsClearToFire@CombatProjectileAimController@@QEAA_NPEAVActor@@0AEBUNiPoint3@@11@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

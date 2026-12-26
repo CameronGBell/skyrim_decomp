@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5c05dea9abce1f4599412259624cf5f0b926b058446f91edd396d96bb66e15de",
+        "object_sha256": "b944cbf30c0181c586a38ff01d483cb9ff6a6ba509801917ceaf7f04aca30ebd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSThread_ce3fe0.h",
@@ -54,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a6cc50fc263ebb1c8a2ab71e2f2388fa1d7d16ba",
+    "base_sha": "45073f0644bc95122ded1fcde56c27cb42fd4e45",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -65,7 +65,7 @@
       "machine": "operator-workstation",
       "os": "windows"
     },
-    "head_sha": "39b744d82a975336c5e73509ceeccd689d0857a8",
+    "head_sha": "50fde3b2647b37b4622e24e47bd6267019769ff1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -78,10 +78,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51876253529,
+    "run_id": 51886561043,
     "rva": "0x1307f30",
     "schema": 2,
-    "source_sha256": "3d366f4ab6f07cc9c6890308f2a49c30fd2aa6130e5f38ea93e21ab153d79bcb",
+    "source_sha256": "5ed8cdaea88b000b9072d3a18513dd61af02d08d4c3aca9d20422ffec4407ccd",
     "status": "pass",
     "symbols": [
       "??1CountedObject1307f30@@UEAA@XZ"
@@ -117,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "58693469ae410504b8c9354382327031d86a3c1e3638ceacdbe4d502790f3efa",
           "code_sections": 1,
-          "object_sha256": "5c05dea9abce1f4599412259624cf5f0b926b058446f91edd396d96bb66e15de"
+          "object_sha256": "b944cbf30c0181c586a38ff01d483cb9ff6a6ba509801917ceaf7f04aca30ebd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CountedObject1307f30.cpp",
-          "source_revision": "3d366f4ab6f07cc9c6890308f2a49c30fd2aa6130e5f38ea93e21ab153d79bcb"
+          "source_revision": "5ed8cdaea88b000b9072d3a18513dd61af02d08d4c3aca9d20422ffec4407ccd"
         },
         "symbol_map_sha256": "8003cdb32d769a7866dd44dff2c7f92198ccc9dd979f91025ad1dae3f5509733",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CountedObject1307f30.cpp",
-    "digest": "3d366f4ab6f07cc9c6890308f2a49c30fd2aa6130e5f38ea93e21ab153d79bcb",
+    "digest": "5ed8cdaea88b000b9072d3a18513dd61af02d08d4c3aca9d20422ffec4407ccd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSThread_ce3fe0.h",

@@ -5,6 +5,7 @@
 // 0x10dbcb0 hkpMultiThreadedSimulation::Function10dbcb0
 // CI hash: 0x10dbcb0 ?Function10dbcb0@hkpMultiThreadedSimulation@@QEAAXAEBUhkpProcessCollisionData_10dbcb0@@AEBUhkpAgentNnEntry_10dbcb0@@PEAUhkCriticalSection@@@Z
 // Adapted bodies: the warning and the filling of the event, from hkpContinuousSimulation::Function10d5be0 (bshavok/hkpContinuousSimulation_10d5be0.cpp) in open pull request 4687 at bab1302e4c (contrib/batch-72, same contributor, MIT); its error report follows hkgpConvexHullImpl::CheckIndices in the merged bshavok/hkgpConvexHull_10f36d0.h
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpMultiThreadedSimulation_10dbcb0.h"
 
 // Adds an event for the time of impact that a collision check has found, under a timer. The place in the queue is taken under the lock

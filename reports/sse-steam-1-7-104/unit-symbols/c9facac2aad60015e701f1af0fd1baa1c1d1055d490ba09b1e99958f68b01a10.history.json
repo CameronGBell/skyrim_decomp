@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9facac2aad60015e701f1af0fd1baa1c1d1055d490ba09b1e99958f68b01a10.json",
+  "versions": [
+    {
+      "sha256": "c9facac2aad60015e701f1af0fd1baa1c1d1055d490ba09b1e99958f68b01a10",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Func10_1409068C0@SkyrimScript__ObjectBindPolicy@@UEAAXPEAX0PEBX@Z",
+        "?kSentinel9bd220@@3QBEB",
+        "?g_memoryManagerState9bd220@@3IA",
+        "?g_memoryManager9bd220@@3UMemoryManager9bd220@@A",
+        "?EnsureInit@MemoryManager9bd220@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@MemoryManager9bd220@@QEAAPEAXI@Z",
+        "??1RecordTail9bd220@@QEAA@XZ",
+        "??1BindRecord9bd220@@QEAA@XZ"
+      ]
+    }
+  ]
+}

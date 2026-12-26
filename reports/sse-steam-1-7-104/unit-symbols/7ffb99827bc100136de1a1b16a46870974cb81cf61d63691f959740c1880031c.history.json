@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ffb99827bc100136de1a1b16a46870974cb81cf61d63691f959740c1880031c.json",
+  "versions": [
+    {
+      "sha256": "7ffb99827bc100136de1a1b16a46870974cb81cf61d63691f959740c1880031c",
+      "base": null,
+      "added": [
+        "?SetCellRange@CellGrid112d530@@QEBAXPEAUCellQuery112d530@@PEBUCell112d530@@@Z",
+        "?FloatToInt@@YAHM@Z"
+      ]
+    }
+  ]
+}

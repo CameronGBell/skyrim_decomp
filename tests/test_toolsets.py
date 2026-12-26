@@ -24,7 +24,8 @@ import runners
 import toolsets
 
 HAVOK_PIN = 'tools/verifier/pinned/19.00.23918.sha256'
-SECOND = (toolsets.HAVOK, toolsets.VS2015_U1)
+VS2015 = (toolsets.HAVOK, toolsets.VS2015_U1)
+SECOND = (*VS2015, toolsets.VS2005)
 
 
 def sha(data):
@@ -91,6 +92,17 @@ class RecipeToolset(unittest.TestCase):
             self.assertEqual(dict(old, compiler=new['compiler']), new)
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
                              toolsets.VS2015_U1)
+
+    def test_the_vs2005_recipes_optimize_for_size_and_name_that_compiler(self):
+        names = sorted(p.name for p in (ROOT / 'reconstruction/recipes').glob('msvc-14.00.50727-*.json'))
+        self.assertEqual(names, sorted(f'msvc-14.00.50727-o1-gs{suffix}.json'
+                                       for suffix in ('', '-reconstruction', '-root-includes')))
+        for name in names:
+            new = json.loads((ROOT / 'reconstruction/recipes' / name).read_text())
+            old = json.loads((ROOT / 'reconstruction/recipes' / name.replace('14.00.50727-o1', '19.16.27054-o2')).read_text())
+            self.assertEqual(new['flags'], ['/O1' if flag == '/O2' else flag for flag in old['flags']])
+            self.assertEqual(toolsets.toolset_of_recipe(ROOT, f'reconstruction/recipes/{name}', strict=True),
+                             toolsets.VS2005)
 
     def test_the_gate_accepts_exactly_the_registered_second_pins(self):
         self.assertEqual(check.SECOND_TOOLCHAIN_PINS, tuple(toolsets.pin_path(toolset) for toolset in SECOND))
@@ -321,13 +333,13 @@ class ContribRouting(unittest.TestCase):
         self.assertIsNone(contrib.second_toolchain_id('other'))
         ctx = contrib.Ctx(repo=ROOT, platform='linux', interactive=False, env={})
         for toolset, info in contrib.SECOND_TOOLCHAINS.items():
-            self.assertTrue(info['licence'].startswith('https://visualstudio.microsoft.com/license-terms/'))
+            self.assertRegex(info['licence'], r'https://(visualstudio|download)\.microsoft\.com/')
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, info['recipe'], strict=True), toolset)
             with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}), \
                     self.assertRaises(contrib.Stop) as caught:
                 contrib.install_second_toolchain(ctx, toolset, accept=False)
             self.assertEqual(caught.exception.code, contrib.CONSENT)
-            self.assertIn(f'--toolchain {info["alias"]} --accept-vs2015-license', caught.exception.next_action)
+            self.assertIn(f'--toolchain {info["alias"]} {info["flag"]}', caught.exception.next_action)
 
     def test_setup_asks_the_installer_for_the_toolset_it_was_given(self):
         for toolset in SECOND:
@@ -337,7 +349,12 @@ class ContribRouting(unittest.TestCase):
                 with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}) as state:
                     contrib.install_second_toolchain(ctx, toolset, accept=True)
                 cmd = ctx.run.call_args.args[0]
-                self.assertEqual(cmd[cmd.index('--toolset') + 1], toolset)
+                installer = contrib.SECOND_TOOLCHAINS[toolset]['installer']
+                self.assertEqual(Path(cmd[2]).name, installer)
+                if toolset in VS2015:
+                    self.assertEqual(cmd[cmd.index('--toolset') + 1], toolset)
+                else:
+                    self.assertNotIn('--toolset', cmd)
                 self.assertEqual(Path(cmd[cmd.index('--root') + 1]).name, f'msvc-{toolset}')
                 self.assertEqual(state.call_args.args[2], contrib.SECOND_TOOLCHAINS[toolset]['recipe'])
 
@@ -353,15 +370,15 @@ class ContribRouting(unittest.TestCase):
                 self.assertEqual(caught.exception.code, contrib.MISSING)
                 self.assertTrue(caught.exception.message.startswith(f'toolset {toolset} not installed: '))
                 self.assertNotIn('mismatch', caught.exception.message)
-                self.assertIn(f'setup --toolchain {contrib.SECOND_TOOLCHAINS[toolset]["alias"]} --accept-vs2015-license',
-                              caught.exception.next_action)
+                info = contrib.SECOND_TOOLCHAINS[toolset]
+                self.assertIn(f'setup --toolchain {info["alias"]} {info["flag"]}', caught.exception.next_action)
             self.assertIsNone(contrib.second_toolchain_missing(ctx, root, 'reconstruction/recipes/default.json'))
 
 
 class InstallerPins(unittest.TestCase):
     def test_the_package_table_covers_the_compiler_packages_and_nothing_else(self):
         import vs2015_u2
-        self.assertEqual(tuple(vs2015_u2.IMAGES), SECOND)
+        self.assertEqual(tuple(vs2015_u2.IMAGES), VS2015)
         for toolset, image in vs2015_u2.IMAGES.items():
             table = json.loads((ROOT / f'tools/verifier/vs2015-u{image.update}-packages.json').read_text())
             self.assertEqual((table['toolset'], table['image_url']), (toolset, image.url))
@@ -403,9 +420,49 @@ class InstallerPins(unittest.TestCase):
     def test_installing_requires_the_licence_flag(self):
         import vs2015_u2
         with tempfile.TemporaryDirectory() as tmp:
-            for toolset in SECOND:
+            for toolset in VS2015:
                 self.assertEqual(vs2015_u2.main(['install', '--toolset', toolset, '--root', tmp,
                                                  '--iso', str(Path(tmp) / 'x')]), 7)
+
+
+class Vs2005Installer(unittest.TestCase):
+    def test_the_table_pins_the_cabinets_and_lays_out_the_compiler_and_its_runtime(self):
+        import vs2005_sdk
+        table = vs2005_sdk.table()
+        self.assertEqual(table['toolset'], toolsets.VS2005)
+        self.assertTrue(table['image_url'].startswith('https://download.microsoft.com/'))
+        for row in table['packages']:
+            self.assertRegex(row['sha256'], r'^[0-9a-f]{64}$')
+            self.assertLessEqual(row['offset'] + row['size'], table['image_size'])
+        files = table['files'].values()
+        self.assertEqual(len(files), len(set(files)))
+        for relative in files:
+            self.assertTrue(relative.startswith(('bin/Hostx64/x64/', 'include/')) and '..' not in relative, relative)
+        for name in (*toolsets.known(ROOT)[toolsets.VS2005], 'c1.dll', 'Microsoft.VC80.CRT/msvcr80.dll'):
+            self.assertIn(f'bin/Hostx64/x64/{name}', files)
+
+    def test_the_layout_adds_the_runtime_manifest_for_the_version_the_binaries_ask_for(self):
+        import vs2005_sdk
+
+        def fake(cab, target):
+            target.mkdir(parents=True, exist_ok=True)
+            (target / 'key.1').write_bytes(b'x')
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vs2005_sdk, 'extract_cab', fake):
+            bindir = vs2005_sdk.assemble(Path(tmp) / 'work', ['a.cab'],
+                                         {'key.1': 'bin/Hostx64/x64/Microsoft.VC80.CRT/msvcr80.dll'}, Path(tmp) / 'root')
+            manifest = (bindir / 'Microsoft.VC80.CRT/Microsoft.VC80.CRT.manifest').read_text()
+            self.assertIn('version="8.0.50608.0"', manifest)
+            self.assertEqual((bindir / 'Microsoft.VC80.CRT/msvcr80.dll').read_bytes(), b'x')
+
+    def test_a_cabinet_that_differs_from_its_pin_and_a_missing_licence_flag_are_refused(self):
+        import vs2005_sdk
+        table = vs2005_sdk.table()
+        source = mock.Mock(size=table['image_size'], stream_to=lambda offset, size, dest: dest.write_bytes(b''))
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(vs2005_sdk.SetupError, 'differs from the pin'):
+                vs2005_sdk.fetch_packages(source, table, tmp)
+            self.assertEqual(vs2005_sdk.main(['install', '--root', tmp, '--iso', str(Path(tmp) / 'x')]), 7)
 
 
 if __name__ == '__main__':

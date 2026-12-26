@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4147a74409c6f83d497445c0d75452bcba5f56f954fc547612fb1650ac86b925.json",
+  "versions": [
+    {
+      "sha256": "4147a74409c6f83d497445c0d75452bcba5f56f954fc547612fb1650ac86b925",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetRenderPasses@BSGrassShaderProperty@@UEAAPEAURenderPassArray@BSShaderProperty@@PEAVBSGeometry@@IPEAVBSShaderAccumulator@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_flag20d6812@@3_NA",
+        "?Clear@RenderPassArray@BSShaderProperty@@QEAAXXZ",
+        "?g_shader33d4c30@@3PEAVBSShader@@EA",
+        "?AppendNew@RenderPassArray@BSShaderProperty@@QEAAPEAVBSRenderPass@@PEAVBSShader@@PEAV2@PEAVBSGeometry@@IEPEAVBSLight@@333@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

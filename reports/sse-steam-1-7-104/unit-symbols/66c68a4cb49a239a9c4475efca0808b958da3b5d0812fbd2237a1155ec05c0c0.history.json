@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66c68a4cb49a239a9c4475efca0808b958da3b5d0812fbd2237a1155ec05c0c0.json",
+  "versions": [
+    {
+      "sha256": "66c68a4cb49a239a9c4475efca0808b958da3b5d0812fbd2237a1155ec05c0c0",
+      "base": null,
+      "added": [
+        "__imp_fflush",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function90bb40@@YAXPEAUConsoleMenu_90bb40@@@Z",
+        "?g_consoleLog_90bb40@@3PEAUConsoleLog_90bb40@@EA",
+        "?g_emptyString_90bb40@@3QBDB",
+        "?g_logFile_90bb40@@3PEAXEA",
+        "?g_format_90bb40@@3QBDB",
+        "LogPrint_90bb40",
+        "?g_methodName_90bb40@@3QBDB",
+        "?ClearLog_90bb40@@YAXPEAUConsoleLog_90bb40@@@Z",
+        "?ObjectRelease@ObjectInterface_90bb40@@QEAAXPEAUScriptValue_90bb40@@PEBD@Z",
+        "??1ScriptValue_90bb40@@QEAA@XZ"
+      ]
+    }
+  ]
+}

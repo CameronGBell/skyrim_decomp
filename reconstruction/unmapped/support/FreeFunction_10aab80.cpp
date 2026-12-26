@@ -5,6 +5,7 @@
 // CI hash: 0x10aab80 ??$LoadArray_10aa910@I@@YAHAEAVBSStream@@AEAU?$hkArray@I@@@Z
 // kLoadContext, context, oldCapacity, count, newSize, capacity, doubled, stream, componentSize: GUESS(low)
 // Adapted bodies: LoadArray_10aa910 from reconstruction/unmapped/support/FreeFunction_10aa910.cpp (merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "FreeFunction_10aab80.h"
 
 #include "../../bscore/AutoMemContext.h"

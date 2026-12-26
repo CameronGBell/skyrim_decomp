@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ed1824bc4d472b98b3af8a3f0ecbabb31326cb93a6f50888780c1748395702f.json",
+  "versions": [
+    {
+      "sha256": "5ed1824bc4d472b98b3af8a3f0ecbabb31326cb93a6f50888780c1748395702f",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "?CheckMonoQuadIntersection@@YA_NMMMMMMMM@Z",
+        "sqrtf"
+      ]
+    }
+  ]
+}

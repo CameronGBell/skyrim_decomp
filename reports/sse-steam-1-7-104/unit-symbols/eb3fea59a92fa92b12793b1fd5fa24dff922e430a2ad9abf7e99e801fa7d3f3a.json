@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveLight@BSShaderPropertyLightData@@QEAAXPEAVBSLight@@@Z": {
+      "rva": 22450784,
+      "size": 164
+    },
+    "?RemoveElements@LightPointerArraySize@@QEAAXPEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    },
+    "?RemoveGeometryFromLights@BSShaderPropertyLightData@@QEAAXPEAVBSGeometry@@@Z": {
+      "rva": 22450064,
+      "size": 209
+    },
+    "?Function1569cc0@@YAXPEAXPEAVBSGeometry@@I@Z": {
+      "rva": 22453440,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveLight@BSShaderPropertyLightData@@QEAAXPEAVBSLight@@@Z",
+        "rva": "0x1569260",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveElements@LightPointerArraySize@@QEAAXPEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveGeometryFromLights@BSShaderPropertyLightData@@QEAAXPEAVBSGeometry@@@Z",
+        "rva": "0x1568f90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1569cc0@@YAXPEAXPEAVBSGeometry@@I@Z",
+        "rva": "0x1569cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

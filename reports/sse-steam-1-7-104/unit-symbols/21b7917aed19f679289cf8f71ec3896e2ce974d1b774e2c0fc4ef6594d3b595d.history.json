@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21b7917aed19f679289cf8f71ec3896e2ce974d1b774e2c0fc4ef6594d3b595d.json",
+  "versions": [
+    {
+      "sha256": "21b7917aed19f679289cf8f71ec3896e2ce974d1b774e2c0fc4ef6594d3b595d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddWaitingStageForQuest@BGSStoryTeller@@QEAAXIII@Z",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?SetAt@?$BSTHashMap53cbd0@PEAVStageItemArray@@@@QEAA_NAEBIAEBQEAVStageItemArray@@PEA_N@Z",
+        "??3StageItemArray@@SAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

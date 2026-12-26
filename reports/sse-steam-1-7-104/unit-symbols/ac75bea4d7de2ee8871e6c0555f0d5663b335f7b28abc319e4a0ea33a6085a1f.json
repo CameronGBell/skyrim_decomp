@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1BGSSaveLoadReferencesMap@@QEAA@XZ": {
+      "rva": 6494016,
+      "size": 298
+    },
+    "?RemoveReference@BGSSaveLoadReferencesMap@@QEAAXIIAEBUNiPoint3@@@Z": {
+      "rva": 6495120,
+      "size": 330
+    },
+    "?DestroyFormIDEntry@@YAXPEAU?$ScatterTableEntry@II@@PEAI@Z": {
+      "rva": 2703952,
+      "size": null
+    },
+    "?Clear@BGSCellFormIDArrayMap@@QEAAXXZ": {
+      "rva": 6493152,
+      "size": null
+    },
+    "??1FormIDArrayTable@@QEAA@XZ": {
+      "rva": 6497424,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1CellMapTable@@QEAA@XZ": {
+      "rva": 6497616,
+      "size": null
+    },
+    "??1?$SaveLoadTable@U?$FormIDTableTraits@I@@@@QEAA@XZ": {
+      "rva": 2702096,
+      "size": null
+    },
+    "?SizeOf32@CRC32Calculator@@SAXAEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "?GetKeyForWorldCoord@TESWorldSpace@@SAIAEBUNiPoint3@@@Z": {
+      "rva": 3205216,
+      "size": null
+    },
+    "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadReferencesMap@@QEAA@XZ",
+        "rva": "0x631740",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@BGSSaveLoadReferencesMap@@QEAAXIIAEBUNiPoint3@@@Z",
+        "rva": "0x631b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyFormIDEntry@@YAXPEAU?$ScatterTableEntry@II@@PEAI@Z",
+        "rva": "0x294250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@BGSCellFormIDArrayMap@@QEAAXXZ",
+        "rva": "0x6313e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FormIDArrayTable@@QEAA@XZ",
+        "rva": "0x632490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CellMapTable@@QEAA@XZ",
+        "rva": "0x632550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SaveLoadTable@U?$FormIDTableTraits@I@@@@QEAA@XZ",
+        "rva": "0x293b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetKeyForWorldCoord@TESWorldSpace@@SAIAEBUNiPoint3@@@Z",
+        "rva": "0x30e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

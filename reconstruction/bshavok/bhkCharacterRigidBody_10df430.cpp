@@ -6,6 +6,7 @@
 // CI hash: 0x10df430 ?Unk_2E@bhkCharacterRigidBody_10df430@@UEAAXPEAUbhkCinfo@@@Z
 // context, info: GUESS(low)
 // Adapted bodies: Unk_2E from bhkOrientHingedBodyAction::Unk_2E (reconstruction/bshavok/bhkOrientHingedBodyAction_10c0430.cpp, merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkCharacterRigidBody_10df430.h"
 
 // Builds the Havok character from the wrapper's settings.

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?ApplyAttackSpells@Actor@@QEAAXPEAVInventoryEntryData@@_NPEAV1@@Z": {
+      "rva": 7166640,
+      "size": 420
+    },
+    "?Function6cba10@Actor@@QEBA_NXZ": {
+      "rva": 7125520,
+      "size": null
+    },
+    "?HandleEntryPoint38cff0@@YAXIPEAVActor@@PEAVTESBoundObject@@0PEAPEAVSpellItem@@@Z": {
+      "rva": 3723248,
+      "size": null
+    },
+    "?sub_140632180@Actor@@QEAAXPEAVSpellItem@@PEAV1@PEAVTESBoundObject@@@Z": {
+      "rva": 7171152,
+      "size": null
+    },
+    "?GetEnchantment@InventoryEntryData@@QEBAPEAVEnchantmentItem@@XZ": {
+      "rva": 2269840,
+      "size": null
+    },
+    "?GetCostActorValue@MagicItem@@QEAA?AW4ActorValue@@W4CastingSource@MagicSystem@@@Z": {
+      "rva": 6115776,
+      "size": null
+    },
+    "?CalculateCost@MagicItem@@QEAAMPEAVActor@@@Z": {
+      "rva": 1382272,
+      "size": null
+    },
+    "?g_actor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?Function755640@PlayerCharacter@@QEAAX_N@Z": {
+      "rva": 7689792,
+      "size": null
+    },
+    "?Function5cab50@MagicCaster@@QEAAXPEAVMagicItem@@PEAVTESObjectREFR@@PEAVTESBoundObject@@_N@Z": {
+      "rva": 6073168,
+      "size": null
+    },
+    "?GetExtraPtr@InventoryEntryData@@QEBAPEAVAlchemyItem@@XZ": {
+      "rva": 2264240,
+      "size": null
+    },
+    "?DecrementPoisonCount@InventoryEntryData@@QEAAXXZ": {
+      "rva": 2264304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyAttackSpells@Actor@@QEAAXPEAVInventoryEntryData@@_NPEAV1@@Z",
+        "rva": "0x6d5ab0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6cba10@Actor@@QEBA_NXZ",
+        "rva": "0x6cba10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleEntryPoint38cff0@@YAXIPEAVActor@@PEAVTESBoundObject@@0PEAPEAVSpellItem@@@Z",
+        "rva": "0x38cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sub_140632180@Actor@@QEAAXPEAVSpellItem@@PEAV1@PEAVTESBoundObject@@@Z",
+        "rva": "0x6d6c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEnchantment@InventoryEntryData@@QEBAPEAVEnchantmentItem@@XZ",
+        "rva": "0x22a290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCostActorValue@MagicItem@@QEAA?AW4ActorValue@@W4CastingSource@MagicSystem@@@Z",
+        "rva": "0x5d51c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateCost@MagicItem@@QEAAMPEAVActor@@@Z",
+        "rva": "0x151780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function755640@PlayerCharacter@@QEAAX_N@Z",
+        "rva": "0x755640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5cab50@MagicCaster@@QEAAXPEAVMagicItem@@PEAVTESObjectREFR@@PEAVTESBoundObject@@_N@Z",
+        "rva": "0x5cab50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraPtr@InventoryEntryData@@QEBAPEAVAlchemyItem@@XZ",
+        "rva": "0x228cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DecrementPoisonCount@InventoryEntryData@@QEAAXXZ",
+        "rva": "0x228cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

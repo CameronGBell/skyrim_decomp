@@ -4,6 +4,7 @@
 // 0x1307f30 CountedObject1307f30::~CountedObject1307f30
 // CI hash: 0x1307f30 ??1CountedObject1307f30@@UEAA@XZ
 // Adapted bodies: the message in the destructor, from Object1303e90 of pull request 4119 at a9ff0c2244 (same contributor, CC0-1.0)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "CountedObject1307f30.h"
 
 #include "../../bssystem/Owner128c340.h"

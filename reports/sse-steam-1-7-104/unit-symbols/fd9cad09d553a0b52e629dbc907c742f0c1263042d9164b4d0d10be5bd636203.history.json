@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd9cad09d553a0b52e629dbc907c742f0c1263042d9164b4d0d10be5bd636203.json",
+  "versions": [
+    {
+      "sha256": "fd9cad09d553a0b52e629dbc907c742f0c1263042d9164b4d0d10be5bd636203",
+      "base": null,
+      "added": [
+        "?GetObjectLabelByType_275ac0@@YAPEBDH@Z",
+        "?FindObjectType_275ac0@@YAPEBUObjectTypeInfo_275ac0@@H@Z",
+        "?kUnknownLabel_275ac0@@3QBDB"
+      ]
+    }
+  ]
+}

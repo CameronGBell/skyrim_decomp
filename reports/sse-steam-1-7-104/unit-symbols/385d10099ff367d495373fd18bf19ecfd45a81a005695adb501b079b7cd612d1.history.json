@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/385d10099ff367d495373fd18bf19ecfd45a81a005695adb501b079b7cd612d1.json",
+  "versions": [
+    {
+      "sha256": "385d10099ff367d495373fd18bf19ecfd45a81a005695adb501b079b7cd612d1",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__CxxFrameHandler3",
+        "?Function6c6cb0@@YAXPEAUActor_6c6cb0@@IMM@Z",
+        "?CheckSpellFlag_6c6cb0@@YA_NPEAVSpellItem_6c6cb0@@I@Z",
+        "?InterruptCast@Caster_6c6cb0@@QEAAX_N@Z",
+        "?GetValueModifier_6c6cb0@@YAMPEAUActor_6c6cb0@@II@Z",
+        "?UpdateState_6c6cb0@@YAXPEAUActor_6c6cb0@@I@Z",
+        "??_7EffectVisitor_6c6cb0@@6B@",
+        "?VisitEffects@MagicTarget_6c6cb0@@QEAAXAEAVEffectVisitor_6c6cb0@@@Z",
+        "??1EffectVisitor_6c6cb0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

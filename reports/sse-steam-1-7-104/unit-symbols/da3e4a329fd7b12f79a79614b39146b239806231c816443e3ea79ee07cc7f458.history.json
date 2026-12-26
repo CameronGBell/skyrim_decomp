@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da3e4a329fd7b12f79a79614b39146b239806231c816443e3ea79ee07cc7f458.json",
+  "versions": [
+    {
+      "sha256": "da3e4a329fd7b12f79a79614b39146b239806231c816443e3ea79ee07cc7f458",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function785670@ProcessLists@@QEAAXXZ",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?DetachTempEffect789510@@YA?AW4ForEachResult@@PEAVBSTempEffect@@@Z",
+        "?Free@BSTempEffectArray@@QEAAXXZ",
+        "?IsTaskPoolRequired@TaskQueueInterface@@SA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function669220@TaskQueueInterface@@QEAAX_N@Z",
+        "?g_object21a3df8@@3PEAVObject21a3df8@@EA",
+        "?Function1ff9d0@Object21a3df8@@QEAAX_N@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

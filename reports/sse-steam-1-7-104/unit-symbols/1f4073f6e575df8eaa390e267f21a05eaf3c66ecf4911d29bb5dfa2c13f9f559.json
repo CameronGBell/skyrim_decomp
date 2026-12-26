@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?build_tree@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z": {
+      "rva": 11126368,
+      "size": 607
+    },
+    "?pqdownheap@@YAXPEAUinternal_state@@PEAUct_data_s@@H@Z": {
+      "rva": 11129424,
+      "size": null
+    },
+    "?gen_bitlen@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z": {
+      "rva": 11128096,
+      "size": null
+    },
+    "?gen_codes@@YAXPEAUct_data_s@@HPEAG@Z": {
+      "rva": 11128624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?build_tree@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z",
+        "rva": "0xa9c660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pqdownheap@@YAXPEAUinternal_state@@PEAUct_data_s@@H@Z",
+        "rva": "0xa9d250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gen_bitlen@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z",
+        "rva": "0xa9cd20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gen_codes@@YAXPEAUct_data_s@@HPEAG@Z",
+        "rva": "0xa9cf30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

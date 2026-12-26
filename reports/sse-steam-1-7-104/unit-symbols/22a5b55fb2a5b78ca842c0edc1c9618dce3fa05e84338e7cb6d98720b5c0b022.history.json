@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22a5b55fb2a5b78ca842c0edc1c9618dce3fa05e84338e7cb6d98720b5c0b022.json",
+  "versions": [
+    {
+      "sha256": "22a5b55fb2a5b78ca842c0edc1c9618dce3fa05e84338e7cb6d98720b5c0b022",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PerformQueuedInitPackageLocations@BGSSaveLoadGame@@QEAAXXZ",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?GetChangeFlags@BGSSaveLoadChangesMap@@QEAA?AUBGSChangeFlags@@I@Z",
+        "?Function6204c0@@YAIPEAXI@Z",
+        "?Function6867d0@Actor@@QEAAX_N@Z",
+        "??1ActorPointer18ff80@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

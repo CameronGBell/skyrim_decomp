@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ee64987007dab968890d1795f6b7da77520739b4d2758e36e32bb636cf63527.json",
+  "versions": [
+    {
+      "sha256": "5ee64987007dab968890d1795f6b7da77520739b4d2758e36e32bb636cf63527",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?Function15a1240@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "?Function15a19e0@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAVFaceGenCoordinates@@@Z",
+        "?kCoordinateMark@@3QBDB",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "??0FutBinaryFileC@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "?CheckSignature@FutBinaryFileC@@QEBA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??1FutBinaryFileC@@UEAA@XZ",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ",
+        "?OpenForReading@FutBinaryFileC@@UEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "?Function15a15c0@@YA_NAEAVFutBinaryFileC@@AEAVFaceGenCoordinates@@@Z"
+      ]
+    }
+  ]
+}

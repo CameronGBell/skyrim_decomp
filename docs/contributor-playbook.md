@@ -261,6 +261,8 @@ explaining it away in a comment.
     such text `extern`.
   - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
     maintainer. Library text has no limit.
+  - A table a function fills: references only, any length; values of the game's data, at most 8
+    entries in one table, not split (`docs/authorizations.md`, #5173).
   - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
     `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
     `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in

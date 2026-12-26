@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function3c5690@TESNPC@@QEAAXPEAV?$BSSimpleList@PEBD@@_N1@Z": {
+      "rva": 3954320,
+      "size": 438
+    },
+    "?FindBestArmor@TESContainer@@QEAAPEAVTESObjectARMO@@PEAVTESNPC@@H@Z": {
+      "rva": 1969824,
+      "size": null
+    },
+    "?Function27eb80@TESObjectARMO@@QEAAXPEAV?$BSSimpleList@PEBD@@W4SEX@@@Z": {
+      "rva": 2616192,
+      "size": null
+    },
+    "?GetBestWeapon@TESContainer@@QEAAPEAVTESObjectWEAP@@PEAVTESNPC@@@Z": {
+      "rva": 1969632,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "?IsFemale@TESNPC@@QEAAHXZ": {
+      "rva": 3866288,
+      "size": null
+    },
+    "?Function3e3650@TESRace@@QEBAPEBDW4SEX@@@Z": {
+      "rva": 4077136,
+      "size": null
+    },
+    "?g_emptyText1b58020@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function3c5690@TESNPC@@QEAAXPEAV?$BSSimpleList@PEBD@@_N1@Z",
+        "rva": "0x3c5690",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindBestArmor@TESContainer@@QEAAPEAVTESObjectARMO@@PEAVTESNPC@@H@Z",
+        "rva": "0x1e0ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function27eb80@TESObjectARMO@@QEAAXPEAV?$BSSimpleList@PEBD@@W4SEX@@@Z",
+        "rva": "0x27eb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBestWeapon@TESContainer@@QEAAPEAVTESObjectWEAP@@PEAVTESNPC@@@Z",
+        "rva": "0x1e0de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsFemale@TESNPC@@QEAAHXZ",
+        "rva": "0x3afeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3e3650@TESRace@@QEBAPEBDW4SEX@@@Z",
+        "rva": "0x3e3650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyText1b58020@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

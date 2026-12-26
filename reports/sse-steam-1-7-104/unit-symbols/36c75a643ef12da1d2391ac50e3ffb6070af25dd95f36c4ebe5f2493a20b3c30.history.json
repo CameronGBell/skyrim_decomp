@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36c75a643ef12da1d2391ac50e3ffb6070af25dd95f36c4ebe5f2493a20b3c30.json",
+  "versions": [
+    {
+      "sha256": "36c75a643ef12da1d2391ac50e3ffb6070af25dd95f36c4ebe5f2493a20b3c30",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitSky@Main@@SAXXZ",
+        "?g_skyFog@@3PEAVBSFogProperty@@EA",
+        "?g_skyRoot@@3PEAVBSMultiBoundNode@@EA",
+        "?g_sky@@3PEAVSky@@EA",
+        "?Function411970@Sky@@QEAAXPEAVBSMultiBoundNode@@PEAVBSFogProperty@@@Z",
+        "?g_weatherRoot@@3PEAVBSMultiBoundNode@@EA",
+        "?g_shadowSceneNode@@3PEAVShadowSceneNode@@EA",
+        "?SetSunLight@ShadowSceneNode@@QEAAXPEAVNiLight@@@Z",
+        "?SetCloudLight@ShadowSceneNode@@QEAAXPEAVNiLight@@@Z",
+        "?UpdateObjectUpwards@BSMultiBoundNode@@QEAAXAEAVNiUpdateData@@@Z",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??1?$NiPointer@VNiLight@@@@QEAA@XZ",
+        "?g_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

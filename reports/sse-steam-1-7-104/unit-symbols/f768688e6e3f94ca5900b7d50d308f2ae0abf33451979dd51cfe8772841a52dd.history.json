@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f768688e6e3f94ca5900b7d50d308f2ae0abf33451979dd51cfe8772841a52dd.json",
+  "versions": [
+    {
+      "sha256": "f768688e6e3f94ca5900b7d50d308f2ae0abf33451979dd51cfe8772841a52dd",
+      "base": null,
+      "added": [
+        "__real@40a00000",
+        "__real@40490fdb",
+        "__real@c0490fdb",
+        "__real@40c90fdb",
+        "__real@3c8efa35",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?UpdateSmallDelta@MovementHandlerAgentStrafing@@UEAAXAEAUMovementHandlerAgentUpdateDataSmallDelta@@@Z",
+        "?CanStrafe@MaxSpeeds@Movement@@QEBA_NXZ",
+        "fmodf",
+        "?g_strafeAngle20d4918@@3VSetting@@A"
+      ]
+    }
+  ]
+}

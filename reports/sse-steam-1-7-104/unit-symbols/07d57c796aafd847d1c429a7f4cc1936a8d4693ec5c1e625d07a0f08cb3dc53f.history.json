@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/07d57c796aafd847d1c429a7f4cc1936a8d4693ec5c1e625d07a0f08cb3dc53f.json",
+  "versions": [
+    {
+      "sha256": "07d57c796aafd847d1c429a7f4cc1936a8d4693ec5c1e625d07a0f08cb3dc53f",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "?PutActorInChairBedQuick@Actor@@QEAA_NPEAVTESObjectREFR@@I@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?IsSleepingorResting@PlayerCharacter@@QEBA_NXZ",
+        "?IsPerch@TESObjectREFR@@QEBA_NXZ",
+        "?InitializeChairBedQuickAnim@Actor@@QEAA_NAEAVTESObjectREFR@@I_N@Z",
+        "?InitializeChairBedQuickPosition@Actor@@QEAA?AW4QUICK_FURN_INIT@@XZ",
+        "?GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "?SetCachedScale@ExtraDataList@@QEAAXMM@Z",
+        "?SetScale@TESObjectREFR@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

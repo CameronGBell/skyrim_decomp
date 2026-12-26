@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetAllMatchingInfos@TESQuest@@QEAA_NW4DIALOGUE_TYPE@@W4DIALOGUE_SUBTYPE@@PEAVTESObjectREFR@@2PEAV?$BSTArray@PEAVTESTopicInfo@@VBSTArrayHeapAllocator@@@@_NPEAVTESTopic@@PEAVBGSDialogueBranch@@@Z": {
+      "rva": 4034272,
+      "size": 439
+    },
+    "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ": {
+      "rva": 3104960,
+      "size": null
+    },
+    "?Find@BranchTopicMap@@QEBA_NAEBQEAVBGSDialogueBranch@@AEAPEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@@Z": {
+      "rva": 4061376,
+      "size": null
+    },
+    "??$ForEach@VGetAllMatchingInfosFunctor@TESQuest@@@?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@QEAAXAEAVGetAllMatchingInfosFunctor@TESQuest@@@Z": {
+      "rva": 4045712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetAllMatchingInfos@TESQuest@@QEAA_NW4DIALOGUE_TYPE@@W4DIALOGUE_SUBTYPE@@PEAVTESObjectREFR@@2PEAV?$BSTArray@PEAVTESTopicInfo@@VBSTArrayHeapAllocator@@@@_NPEAVTESTopic@@PEAVBGSDialogueBranch@@@Z",
+        "rva": "0x3d8ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@BranchTopicMap@@QEBA_NAEBQEAVBGSDialogueBranch@@AEAPEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@@Z",
+        "rva": "0x3df8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ForEach@VGetAllMatchingInfosFunctor@TESQuest@@@?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@QEAAXAEAVGetAllMatchingInfosFunctor@TESQuest@@@Z",
+        "rva": "0x3dbb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a06856792f91fbce916d27cbe7fb7294bf8e30fd0db70c20b0c39f5b71aff282.json",
+  "versions": [
+    {
+      "sha256": "a06856792f91fbce916d27cbe7fb7294bf8e30fd0db70c20b0c39f5b71aff282",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__real@3f800000",
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "?Function78dcb0@PlayerSkills@@QEAAXW4ActorValue@@MPEAVTESForm@@I_N2@Z",
+        "_Init_thread_epoch",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function4454e0@@YA_NW4ActorValue@@PEAM111@Z",
+        "?HandleEntryPoint@@YAXIPEAVActor@@PEAM@Z",
+        "??0SkillIncreaseEvent@@QEAA@W4ActorValue@@@Z",
+        "?$TSS0@?1??GetSingleton@BGSStoryEventManager@@SAPEAV2@XZ@4HA",
+        "?g_skillIncreaseEventIndex20b3a9c@@3IA",
+        "?singleton@?1??GetSingleton@BGSStoryEventManager@@SAPEAV2@XZ@4V2@A",
+        "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z",
+        "?fSkillUseCurve20a8ca0@@3VSetting@@A",
+        "powf",
+        "?fXPPerSkillRank20a8ce8@@3VSetting@@A",
+        "?DispatchCharacterValue@@YAXPEAVActor@@W4ActorValue@@@Z",
+        "?sSkillIncreased20acdc8@@3VSetting@@A",
+        "?GetActorValueName@ActorValueList@@SAPEBDW4ActorValue@@@Z",
+        "?BSsprintf@@YAHPEAD_KPEBDZZ",
+        "?ShowQuestMessage@@YAXHPEBDPEAX1@Z",
+        "_Init_thread_header",
+        "??0BGSStoryEventManager@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

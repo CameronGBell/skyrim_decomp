@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63603c157c9f16e1dff8d242251623eb49f65d05f35542a29c11d295f4e1ed7b.json",
+  "versions": [
+    {
+      "sha256": "63603c157c9f16e1dff8d242251623eb49f65d05f35542a29c11d295f4e1ed7b",
+      "base": null,
+      "added": [
+        "local-npaj2jry-oihf5brw-lgnzcexy-gcagqjom-nrt7zqa5-kvtqivgr-fklq",
+        "?hkbCharacterControllerModifierInitialVelocityCoordinatesEnum@@3PEBUhkClassEnum@@EB",
+        "?hkbCharacterControllerModifierMembers@@3PAUhkClassMember@@A",
+        "?hkbCharacterControllerModifierMotionModeEnum@@3PEBUhkClassEnum@@EB"
+      ]
+    }
+  ]
+}

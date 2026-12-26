@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a031dc542078f11f6558aa4d0af42e7cd26edc2c815be280c7fa0643a1d4f572.json",
+  "versions": [
+    {
+      "sha256": "a031dc542078f11f6558aa4d0af42e7cd26edc2c815be280c7fa0643a1d4f572",
+      "base": null,
+      "added": [
+        "?inflateSetDictionary@@YAHPEAUz_stream@@PEBEI@Z",
+        "?syncsearch@@YAIPEAIPEAEI@Z",
+        "?adler32@@YAKKPEBEI@Z",
+        "?updatewindow@@YAHPEAUz_stream@@I@Z"
+      ]
+    }
+  ]
+}

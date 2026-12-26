@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f70132f8fbf42f391b92dccd30894f85903d5e856dfdc5608d15b1fb21a47640.json",
+  "versions": [
+    {
+      "sha256": "f70132f8fbf42f391b92dccd30894f85903d5e856dfdc5608d15b1fb21a47640",
+      "base": null,
+      "added": [
+        "__real@5f800000",
+        "__real@3f317218",
+        "__real@3f800000",
+        "?SetRawCapacity@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAX_K@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "logf",
+        "??RHashe066a0@@QEBA_KAEBVKeye066a0@@@Z",
+        "??$Add@VKeye066a0@@@?$GHashSetBase_d559e0@VKeye066a0@@UHashe066a0@@U?$AutoHashAllocator_d559e0@$01@@V?$GHashsetCachedEntry_d559e0@VKeye066a0@@UHashe066a0@@@@@@QEAAXPEAXAEBVKeye066a0@@_K@Z"
+      ]
+    }
+  ]
+}

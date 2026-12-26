@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-mrrfb772-2a4bffuh-lilz2mot-2bmkhf2v-sc4v24al-jrumxon7-76fq": {
+      "rva": 902352,
+      "size": 15
+    },
+    "?BGSGamebryoSequenceGeneratorBlendModeFunctionEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34362496,
+      "size": null
+    },
+    "?BGSGamebryoSequenceGeneratorMembers@@3PAUhkClassMember@@A": {
+      "rva": 34362912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-mrrfb772-2a4bffuh-lilz2mot-2bmkhf2v-sc4v24al-jrumxon7-76fq",
+        "rva": "0xdc4d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BGSGamebryoSequenceGeneratorBlendModeFunctionEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20c5480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BGSGamebryoSequenceGeneratorMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20c5620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

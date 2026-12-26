@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02a965f6479694db227bee5c0edd006cd9d88f87a8ed6ccab23f8f19c4f05302.json",
+  "versions": [
+    {
+      "sha256": "02a965f6479694db227bee5c0edd006cd9d88f87a8ed6ccab23f8f19c4f05302",
+      "base": null,
+      "added": [
+        "?deflateSetDictionary@@YAHPEAUz_stream@@PEBEI@Z",
+        "?adler32@@YAKKPEBEI@Z",
+        "memset",
+        "fill_window"
+      ]
+    }
+  ]
+}

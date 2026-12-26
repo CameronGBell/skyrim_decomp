@@ -5,6 +5,7 @@
 // 0x10d59b0 hkpContinuousSimulation::Function10d59b0
 // CI hash: 0x10d59b0 ?Function10d59b0@hkpContinuousSimulation@@QEAAIXZ
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpContinuousSimulation_10d59b0.h"
 
 // Moves the time of the simulation on, under a timer. A step that stopped early is continued first, under a timer of its own; if it

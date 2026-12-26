@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?findKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_JUPairFilterKey@@@Z": {
+      "rva": 11997472,
+      "size": 144
+    },
+    "?findOrInsertKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z": {
+      "rva": 11997664,
+      "size": 223
+    },
+    "?getWithDefault@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_KUPairFilterKey@@_K@Z": {
+      "rva": 11997888,
+      "size": 166
+    },
+    "?insert@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z": {
+      "rva": 11998208,
+      "size": 228
+    },
+    "?remove@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 11998512,
+      "size": 310
+    },
+    "?remove@?$hkMapBase@UHandleKey@@U1@UHandleKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 13007552,
+      "size": 257
+    },
+    "?findOrInsertKey@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@_KH@Z": {
+      "rva": 13074496,
+      "size": 173
+    },
+    "?insert@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@IUTempTraceTotals@@@Z": {
+      "rva": 13075792,
+      "size": 179
+    },
+    "?insert@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_KH@Z": {
+      "rva": 13075984,
+      "size": 168
+    },
+    "?remove@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 13076560,
+      "size": 263
+    },
+    "?remove@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 13076896,
+      "size": 263
+    },
+    "?remove@?$hkMapBase@_KUTempAllocation@@UPointerKeyOperations@@@@QEAAX_J@Z": {
+      "rva": 13077232,
+      "size": 265
+    },
+    "?resizeTable@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z": {
+      "rva": 11998880,
+      "size": null
+    },
+    "?resizeTable@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z": {
+      "rva": 13078032,
+      "size": null
+    },
+    "?resizeTable@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z": {
+      "rva": 13077776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?findKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_JUPairFilterKey@@@Z",
+        "rva": "0xb71120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findOrInsertKey@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z",
+        "rva": "0xb711e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getWithDefault@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEBA_KUPairFilterKey@@_K@Z",
+        "rva": "0xb712c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@UPairFilterKey@@_K@Z",
+        "rva": "0xb71400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xb71530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@UHandleKey@@U1@UHandleKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xc67ac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findOrInsertKey@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAA_JAEAVhkMemoryAllocator@@_KH@Z",
+        "rva": "0xc78040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@IUTempTraceTotals@@@Z",
+        "rva": "0xc78550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?insert@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_KH@Z",
+        "rva": "0xc78610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xc78850",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xc789a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?remove@?$hkMapBase@_KUTempAllocation@@UPointerKeyOperations@@@@QEAAX_J@Z",
+        "rva": "0xc78af0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?resizeTable@?$hkMapBase@UPairFilterKey@@_KUPairFilterKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "rva": "0xb716a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?resizeTable@?$hkMapBase@_KHUPointerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "rva": "0xc78e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?resizeTable@?$hkMapBase@IUTempTraceTotals@@UIntegerKeyOperations@@@@QEAAXAEAVhkMemoryAllocator@@H@Z",
+        "rva": "0xc78d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

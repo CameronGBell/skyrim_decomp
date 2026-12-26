@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3c26deae8d81fbcdbcf8b0fdbca01bf0e0bca41fc509722891430395198ab52.json",
+  "versions": [
+    {
+      "sha256": "a3c26deae8d81fbcdbcf8b0fdbca01bf0e0bca41fc509722891430395198ab52",
+      "base": null,
+      "added": [
+        "__real@447a0000",
+        "?InitActorLocation@BGSProcedureOrbit@@UEBAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z",
+        "?GetParam@ParameterArray@@QEBAPEBVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?SetPositionBase@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function668bd0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@PEBUNiPoint3@@M_N@Z",
+        "?StartFlight@Actor@@QEAAXW4FLY_STATE@@@Z",
+        "?MoveRefToNewSpace@TESObjectREFR@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z"
+      ]
+    }
+  ]
+}

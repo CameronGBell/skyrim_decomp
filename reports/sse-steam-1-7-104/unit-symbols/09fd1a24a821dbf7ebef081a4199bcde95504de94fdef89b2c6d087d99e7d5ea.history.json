@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09fd1a24a821dbf7ebef081a4199bcde95504de94fdef89b2c6d087d99e7d5ea.json",
+  "versions": [
+    {
+      "sha256": "09fd1a24a821dbf7ebef081a4199bcde95504de94fdef89b2c6d087d99e7d5ea",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?NullOutActorsPackage@ProcessLists@@QEAAXPEAVTESPackage@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetPackageThatIsRunning@AIProcess@@QEAAPEAVTESPackage@@XZ",
+        "?Function6af250@Actor@@QEAAHXZ",
+        "?ClearRunOncePackage@AIProcess@@QEAAXPEAVActor@@@Z",
+        "?ClearCurrentPackage@AIProcess@@QEAAXPEAVActor@@@Z",
+        "?g_object3223e18@@3PEAVObject3223e18@@EA",
+        "?CheckforNewPackage@AIProcess@@QEAA_NPEAVActor@@_N@Z",
+        "?GetPackage@ExtraDataList@@QEBAPEAVTESPackage@@XZ",
+        "?g_nullHandle219e55c@@3IB",
+        "?SetPackageExtra@ExtraDataList@@QEAAXPEAVTESPackage@@IAEBV?$BSPointerHandle@VActor@@@@_N22@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

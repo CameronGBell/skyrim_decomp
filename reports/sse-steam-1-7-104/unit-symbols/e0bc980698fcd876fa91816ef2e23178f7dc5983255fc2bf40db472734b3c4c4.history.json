@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0bc980698fcd876fa91816ef2e23178f7dc5983255fc2bf40db472734b3c4c4.json",
+  "versions": [
+    {
+      "sha256": "e0bc980698fcd876fa91816ef2e23178f7dc5983255fc2bf40db472734b3c4c4",
+      "base": null,
+      "added": [
+        "?PreAttachUpdate@NiAVObject@@QEAAXPEAVNiNode@@AEAVNiUpdateData@@@Z"
+      ]
+    }
+  ]
+}

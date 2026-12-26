@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/651210e685a56e89f71bd3cafb693c85e28dae469332258cdd7afd45eaa43543.json",
+  "versions": [
+    {
+      "sha256": "651210e685a56e89f71bd3cafb693c85e28dae469332258cdd7afd45eaa43543",
+      "base": null,
+      "added": [
+        "__imp_WinHttpQueryDataAvailable",
+        "__imp_GetLastError",
+        "?Function13752c0@Connection13752c0@@QEAA_KXZ",
+        "?g_logChannel20d5020@@3IB",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?g_text1afade8@@3QBDB",
+        "?Function1374e30@@YAXIPEBDZZ",
+        "LogSinkEn_128c1a0",
+        "?Function1374e70@@YAXIPEBDZZ",
+        "?Function1375120@Connection13752c0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

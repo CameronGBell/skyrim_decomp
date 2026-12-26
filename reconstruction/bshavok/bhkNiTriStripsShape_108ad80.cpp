@@ -6,6 +6,7 @@
 // CI hash: 0x108ad80 ?Unk_2F@bhkNiTriStripsShape@@UEAAPEAUbhkCinfo@@AEA_N@Z
 // a_created, context, info, newInfo, shape: GUESS(low)
 // Adapted bodies: Unk_2F from bhkBoxShape::Unk_2F (reconstruction/bshavok/bhkBoxShape_10893f0.cpp, merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkNiTriStripsShape_108ad80.h"
 
 // Returns the strips settings, created on first use.

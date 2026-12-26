@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/285b719404f3d11c036ae8f74162236c04c9405450001e7f8a5c80897426f889.json",
+  "versions": [
+    {
+      "sha256": "285b719404f3d11c036ae8f74162236c04c9405450001e7f8a5c80897426f889",
+      "base": null,
+      "added": [
+        "?_ExpandScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBX12I@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c7722ef5c6a58026829f59d638ccb8c5225929b2f4be5105bc3798cf5d0e188.json",
+  "versions": [
+    {
+      "sha256": "6c7722ef5c6a58026829f59d638ccb8c5225929b2f4be5105bc3798cf5d0e188",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveGameStaticData@BGSLocation@@SAXPEAVBGSSaveGameBuffer@@@Z",
+        "?g_lock31a5738@@3VBSReadWriteLock@@A",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?g_table207b720@@3V?$BSTScatterTable@IU?$BSTTuple@II@@@@A",
+        "?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z",
+        "?SaveFormID@BGSSaveGameBuffer@@QEAAXII@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

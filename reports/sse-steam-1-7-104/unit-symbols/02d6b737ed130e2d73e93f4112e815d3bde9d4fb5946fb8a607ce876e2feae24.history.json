@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02d6b737ed130e2d73e93f4112e815d3bde9d4fb5946fb8a607ce876e2feae24.json",
+  "versions": [
+    {
+      "sha256": "02d6b737ed130e2d73e93f4112e815d3bde9d4fb5946fb8a607ce876e2feae24",
+      "base": null,
+      "added": [
+        "?CollectBindable@BoundVariablesCollector_adbf40@@UEAAXPEAUhkbBindable_adbf40@@@Z",
+        "?g_arrayHeap@@3VArrayHeap@@A",
+        "?Insert@hkPointerMap_adbf40@@QEAAXAEAVArrayHeap@@_K1@Z"
+      ]
+    }
+  ]
+}

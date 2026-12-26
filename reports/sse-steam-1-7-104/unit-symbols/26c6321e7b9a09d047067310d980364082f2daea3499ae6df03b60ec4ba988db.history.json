@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26c6321e7b9a09d047067310d980364082f2daea3499ae6df03b60ec4ba988db.json",
+  "versions": [
+    {
+      "sha256": "26c6321e7b9a09d047067310d980364082f2daea3499ae6df03b60ec4ba988db",
+      "base": null,
+      "added": [
+        "?Function9858e0@TrainingMenu@@QEAAXAEBV?$NiPointer@VActor@@@@@Z",
+        "?GetClass@Actor@@QEAAPEAVTESClass@@XZ",
+        "?Function3b2ae0@TESClass@@QEBAIXZ",
+        "?g_trainingMenuObjPath@@3QBDB",
+        "?g_skillNamePath@@3QBDB",
+        "?GetMember@ObjectInterface@GFxValue@@QEBA_NPEAXPEBDPEAV2@_N@Z",
+        "?g_trainerSkillPath@@3QBDB",
+        "?g_skillMeterPath@@3QBDB",
+        "?g_timesTrainedPath@@3QBDB",
+        "?g_trainCostPath@@3QBDB",
+        "?g_currentGoldPath@@3QBDB",
+        "?UpdateText_1408CEA30@TrainingMenu@@QEAAXXZ",
+        "?SetSkillXpPercent_1408CEDF0@TrainingMenu@@QEAAX_N0@Z"
+      ]
+    }
+  ]
+}

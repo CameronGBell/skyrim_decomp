@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function13dd820@Owner_13dd820@@QEAAX_K@Z": {
+      "rva": 20830240,
+      "size": 324
+    },
+    "?Enter_12ed490@QueueLock_13dd820@@QEAAXXZ": {
+      "rva": 19846288,
+      "size": null
+    },
+    "??$_Emplace_reallocate@VResponseHolder_13dd820@@@?$vector@VResponseHolder_13dd820@@V?$StdAllocator12dba20@VResponseHolder_13dd820@@@@@std@@QEAAPEAVResponseHolder_13dd820@@QEAV2@$$QEAV2@@Z": {
+      "rva": 19774480,
+      "size": null
+    },
+    "?Leave_12ed4a0@QueueLock_13dd820@@QEAAXXZ": {
+      "rva": 19846304,
+      "size": null
+    },
+    "??1ResponseHolder_13dd820@@QEAA@XZ": {
+      "rva": 19778112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13dd820@Owner_13dd820@@QEAAX_K@Z",
+        "rva": "0x13dd820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Enter_12ed490@QueueLock_13dd820@@QEAAXXZ",
+        "rva": "0x12ed490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@VResponseHolder_13dd820@@@?$vector@VResponseHolder_13dd820@@V?$StdAllocator12dba20@VResponseHolder_13dd820@@@@@std@@QEAAPEAVResponseHolder_13dd820@@QEAV2@$$QEAV2@@Z",
+        "rva": "0x12dbc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Leave_12ed4a0@QueueLock_13dd820@@QEAAXXZ",
+        "rva": "0x12ed4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ResponseHolder_13dd820@@QEAA@XZ",
+        "rva": "0x12dca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

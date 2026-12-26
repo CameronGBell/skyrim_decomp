@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86318431e1f70ccda8a68e40cd5efc6f04702403fc4328c9baa0c3751565b06d.json",
+  "versions": [
+    {
+      "sha256": "86318431e1f70ccda8a68e40cd5efc6f04702403fc4328c9baa0c3751565b06d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetResult@CombatRayCastPath@@QEAA_NAEAVBSPathingLocation@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Get4d45c0@BSPathManager@@SAAEAV1@XZ",
+        "?GetRayCastPathToNavMesh11f36e0@BSPathManager@@QEAA?AW4RAYCASTPATH_RESULT@@AEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@AEBVBSPathingLocation@@AEAV?$BSScrapArray@VBSPathingLocation@@@@_N@Z",
+        "?CopyNodes4f3240@@YAXAEBV?$BSScrapArray@VBSPathingLocation@@@@AEAV?$BSTArray@VBSPathingLocation@@@@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSScrapArray@UBSNavmeshEdgeLocation@@@@QEAA@XZ",
+        "??1?$BSScrapArray@VBSPathingLocation@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

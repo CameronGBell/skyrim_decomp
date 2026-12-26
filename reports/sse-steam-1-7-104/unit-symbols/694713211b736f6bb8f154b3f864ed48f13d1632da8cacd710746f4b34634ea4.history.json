@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/694713211b736f6bb8f154b3f864ed48f13d1632da8cacd710746f4b34634ea4.json",
+  "versions": [
+    {
+      "sha256": "694713211b736f6bb8f154b3f864ed48f13d1632da8cacd710746f4b34634ea4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?OpenLockpickingMenu@LockpickingMenu@@SAXPEAVTESObjectREFR@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_owner219e5c0@@3PEAVOwner1169700@@EA",
+        "?Function11696e0@Owner1169700@@QEAA_NXZ",
+        "?GetLockData@TESObjectREFR@@QEBAPEAVExtraLock@@XZ",
+        "?GetLock@TESObjectREFR@@QEBAPEAVREFR_LOCK@@XZ",
+        "?GetLockLevel@REFR_LOCK@@QEBA?AW4LOCK_LEVEL@@PEBVTESObjectREFR@@@Z",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "?IsLockBroken@@YA_NPEAVREFR_LOCK@@@Z",
+        "?g_lockedSound1979c60@@3QBDB",
+        "?g_lockedText20ac170@@3PEBDEB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "?g_lockpick31df2b0@@3PEAVTESBoundObject@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetItemCount@PlayerCharacter@@QEAAHPEAVTESBoundObject@@@Z",
+        "?g_noLockpickText20ac1a0@@3PEBDEB",
+        "?g_lockedRef3257ff0@@3PEAVTESObjectREFR@@EA",
+        "?g_lockLevel20baf50@@3W4LOCK_LEVEL@@A",
+        "?g_unk3257ff8@@3_KA",
+        "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA",
+        "?g_messageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

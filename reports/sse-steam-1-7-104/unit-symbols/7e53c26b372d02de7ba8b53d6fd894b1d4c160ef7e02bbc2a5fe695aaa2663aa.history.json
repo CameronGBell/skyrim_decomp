@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7e53c26b372d02de7ba8b53d6fd894b1d4c160ef7e02bbc2a5fe695aaa2663aa.json",
+  "versions": [
+    {
+      "sha256": "7e53c26b372d02de7ba8b53d6fd894b1d4c160ef7e02bbc2a5fe695aaa2663aa",
+      "base": null,
+      "added": [
+        "__real@41200000",
+        "__real@3f000000",
+        "__real@3dcccccd",
+        "?Function228940@@YAMPEAUBarterEntry228940@@@Z",
+        "?GetEntryMultiplier228940@@YAMPEAUBarterEntry228940@@@Z",
+        "?GetItemGoldValue228940@@YAHPEAUBarterItem228940@@@Z",
+        "?ScaleValue228940@@YAMMM@Z"
+      ]
+    }
+  ]
+}

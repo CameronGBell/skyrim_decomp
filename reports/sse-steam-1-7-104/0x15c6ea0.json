@@ -1,0 +1,226 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "4a4e09769a478f4b1e953ae1b11c27e8c597ff1afee812f50e2f0a52827f1d20",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/interface/ArrowScroller.h",
+          "reconstruction/skyrim/interface/DescriptionBox.h",
+          "reconstruction/skyrim/interface/HostValue.h",
+          "reconstruction/skyrim/interface/ImageScroller.h",
+          "reconstruction/skyrim/interface/SizerItem.h",
+          "reconstruction/skyrim/interface/UIAnimation.h",
+          "reconstruction/skyrim/interface/UI_Button3.h",
+          "reconstruction/skyrim/interface/UI_Text.h",
+          "reconstruction/skyrim/interface/UI_bar.h",
+          "reconstruction/skyrim/interface/UI_bottomBar.h",
+          "reconstruction/skyrim/interface/UI_detailsPage.cpp",
+          "reconstruction/skyrim/interface/UI_detailsPage.h",
+          "reconstruction/skyrim/interface/UI_element.h",
+          "reconstruction/skyrim/interface/UI_image.h",
+          "reconstruction/skyrim/interface/UI_page.h",
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea4d921d715dd57d4078597657fb4c18c69588ad",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "ea1e86076113bc2defbbece11c9021c26b87672d",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d54c5a950a1c89fbdf7a8cc33b9c6223b4185a479d8b8e0dff8aee1f72a1365d",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "f8aa98620ffd74177c215ee99fb581c0448663ffb98f032eb14578d930caf5de",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51905774307,
+    "rva": "0x15c6ea0",
+    "schema": 2,
+    "source_sha256": "224774c4a7767276c1c4a0f67a29a34cff0c958c0eb50d16c90a3114afa9f1da",
+    "status": "pass",
+    "symbols": [
+      "?MoveDown@UI_detailsPage@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d54c5a950a1c89fbdf7a8cc33b9c6223b4185a479d8b8e0dff8aee1f72a1365d",
+      "normalized_sha256": "f8aa98620ffd74177c215ee99fb581c0448663ffb98f032eb14578d930caf5de",
+      "rva": 22834848,
+      "size": 218
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/UI_detailsPage.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x15c6ea0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c5b1204aa6d436d1d3f103d31fe8bb8fcd7cb47526810890dc1e335376f998e1",
+          "code_sections": 1,
+          "object_sha256": "4a4e09769a478f4b1e953ae1b11c27e8c597ff1afee812f50e2f0a52827f1d20"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 194,
+          "code_bytes_total": 218,
+          "eh": {
+            "bytes": 88,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 40,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22834848,
+          "size": 218,
+          "symbol": "?MoveDown@UI_detailsPage@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/UI_detailsPage.cpp",
+          "source_revision": "224774c4a7767276c1c4a0f67a29a34cff0c958c0eb50d16c90a3114afa9f1da"
+        },
+        "symbol_map_sha256": "aec32b06f4467d5f050901786e3fd6a74986e7e9dfc0410c8d26e4ce3e0f10b1",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x15c6ea0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/UI_detailsPage.cpp",
+    "digest": "224774c4a7767276c1c4a0f67a29a34cff0c958c0eb50d16c90a3114afa9f1da",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/interface/ArrowScroller.h",
+      "reconstruction/skyrim/interface/DescriptionBox.h",
+      "reconstruction/skyrim/interface/HostValue.h",
+      "reconstruction/skyrim/interface/ImageScroller.h",
+      "reconstruction/skyrim/interface/SizerItem.h",
+      "reconstruction/skyrim/interface/UIAnimation.h",
+      "reconstruction/skyrim/interface/UI_Button3.h",
+      "reconstruction/skyrim/interface/UI_Text.h",
+      "reconstruction/skyrim/interface/UI_bar.h",
+      "reconstruction/skyrim/interface/UI_bottomBar.h",
+      "reconstruction/skyrim/interface/UI_detailsPage.cpp",
+      "reconstruction/skyrim/interface/UI_detailsPage.h",
+      "reconstruction/skyrim/interface/UI_element.h",
+      "reconstruction/skyrim/interface/UI_image.h",
+      "reconstruction/skyrim/interface/UI_page.h",
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/aec32b06f4467d5f050901786e3fd6a74986e7e9dfc0410c8d26e4ce3e0f10b1.json",
+    "sha256": "aec32b06f4467d5f050901786e3fd6a74986e7e9dfc0410c8d26e4ce3e0f10b1"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

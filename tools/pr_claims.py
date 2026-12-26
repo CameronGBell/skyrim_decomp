@@ -130,7 +130,7 @@ class Claims:
         return self.github('api', '-X', method, f'{self.issue_path(number)}/assignees',
                            *(arg for who in logins for arg in ('-f', f'assignees[]={who}')))
 
-    def take(self, number, *, steal=False, check_pull=None):
+    def take(self, number, *, steal=False, check_pull=None, over_cap=False):
         """Return the assignment and whether a previous claim lapsed. A refusal changes no live claim."""
         with self.lock:
             if check_pull is None:
@@ -152,7 +152,7 @@ class Claims:
             # Each other assigned PR counts at most once. Only expiry can bring a full list below the cap.
             assigned = self.assigned_pull_requests(self.operator)
             assigned.pop(number, None)
-            if len(assigned) >= self.cap:
+            if not over_cap and len(assigned) >= self.cap:
                 count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in self.claims(row))
                             for row in assigned.values())
                 if count >= self.cap:

@@ -1,0 +1,222 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "cbff7c57a991bf5f68bd7d0ed6525153393af1813b6e8245bcf82aca5fada294",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.cpp",
+          "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.h",
+          "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a4970.h",
+          "reconstruction/std/GameAllocation_10ec50.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e5950daff275912f3db64dbf820aa37deb63d54c",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "88e6a016c52fdb7699355ede87d2c5c96ec77cbd",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "3c86b8a7912fa41541614f462411fa90bc5e3c81403710d77fe2b3e90155b3f5",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "64465cc6cab74f326cc6f6642eed23d1bb14420de705c4eba82550f1ad5273b4",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51863246285,
+    "rva": "0x15a3980",
+    "schema": 2,
+    "source_sha256": "535f612b6a2a5aa5ed485c230af73cca9363a2ff03281d18dad466bbb4fd3a0c",
+    "status": "pass",
+    "symbols": [
+      "??$AppendRows@M@@YA?AV?$FR2MatrixVTC@M@@AEBV0@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "3c86b8a7912fa41541614f462411fa90bc5e3c81403710d77fe2b3e90155b3f5",
+      "normalized_sha256": "64465cc6cab74f326cc6f6642eed23d1bb14420de705c4eba82550f1ad5273b4",
+      "rva": 22690176,
+      "size": 451
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x15a3980",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ae02870e14aafa7f3c9eeebb3a53e5615b3f4461de4032119bf1327373b59128",
+          "code_sections": 4,
+          "object_sha256": "cbff7c57a991bf5f68bd7d0ed6525153393af1813b6e8245bcf82aca5fada294"
+        },
+        "comparator": {
+          "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
+          "version": "0.6.3-lambda-names"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 407,
+          "code_bytes_total": 451,
+          "eh": {
+            "bytes": 128,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 14,
+            "ref_fields": 14,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 5,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 12,
+          "funclet_bytes_exact": 24,
+          "funclet_bytes_total": 36,
+          "funclet_end_evidence": {
+            "int3-padding": 3
+          },
+          "funclet_ranges": [
+            [
+              24339040,
+              12
+            ],
+            [
+              24339056,
+              12
+            ],
+            [
+              24339024,
+              12
+            ]
+          ],
+          "funclet_sections": 3,
+          "lambda_names": 1,
+          "relocations_by_type": {
+            "REL32": 14
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22690176,
+          "size": 451,
+          "symbol": "??$AppendRows@M@@YA?AV?$FR2MatrixVTC@M@@AEBV0@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.cpp",
+          "source_revision": "535f612b6a2a5aa5ed485c230af73cca9363a2ff03281d18dad466bbb4fd3a0c"
+        },
+        "symbol_map_sha256": "d1e4a82b01c20fe944e036ed26b9d0c3082d071855ca6ffe0f1a9a4f710d4b61",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x15a3980"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.cpp",
+    "digest": "535f612b6a2a5aa5ed485c230af73cca9363a2ff03281d18dad466bbb4fd3a0c",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.cpp",
+      "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a3980.h",
+      "reconstruction/skyrim_shared/facegen/FR2MatrixVTC_15a4970.h",
+      "reconstruction/std/GameAllocation_10ec50.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d1e4a82b01c20fe944e036ed26b9d0c3082d071855ca6ffe0f1a9a4f710d4b61.json",
+    "sha256": "d1e4a82b01c20fe944e036ed26b9d0c3082d071855ca6ffe0f1a9a4f710d4b61"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

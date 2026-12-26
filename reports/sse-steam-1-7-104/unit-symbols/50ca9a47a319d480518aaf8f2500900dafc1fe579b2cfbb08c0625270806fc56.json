@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ResizeTable@hkCachedHashMap_ab5f10@@QEAAXH@Z": {
+      "rva": 11230992,
+      "size": 199
+    },
+    "?g_containerHeap_ab5f10@@3VContainerHeap_ab5f10@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?FillMemory_ab5f10@@YAXPEAXHH@Z": {
+      "rva": 11165584,
+      "size": null
+    },
+    "?Insert@hkCachedHashMap_ab5f10@@QEAAX_K0@Z": {
+      "rva": 11229968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ResizeTable@hkCachedHashMap_ab5f10@@QEAAXH@Z",
+        "rva": "0xab5f10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_containerHeap_ab5f10@@3VContainerHeap_ab5f10@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillMemory_ab5f10@@YAXPEAXHH@Z",
+        "rva": "0xaa5f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@hkCachedHashMap_ab5f10@@QEAAX_K0@Z",
+        "rva": "0xab5b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

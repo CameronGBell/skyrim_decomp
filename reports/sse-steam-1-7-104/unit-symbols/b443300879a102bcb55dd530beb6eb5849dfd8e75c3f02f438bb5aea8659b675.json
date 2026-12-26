@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function5a7590@@YAHPEAUBuffer_5a7590@@PEADH@Z": {
+      "rva": 5928336,
+      "size": 235
+    },
+    "?g_errFixed_5a7590@@3QBDB": {
+      "rva": 28675040,
+      "size": null
+    },
+    "?g_error_5a7590@@3PEBDEB": {
+      "rva": 52498464,
+      "size": null
+    },
+    "?g_memMgrState_5a7590@@3HA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memMgr_5a7590@@3UMemMgr_5a7590@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?InitOnce@MemMgr_5a7590@@QEAAXPEAH@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Reallocate@MemMgr_5a7590@@QEAAPEAXPEAX_KI_N@Z": {
+      "rva": 13493408,
+      "size": null
+    },
+    "?g_errOom_5a7590@@3QBDB": {
+      "rva": 28674544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function5a7590@@YAHPEAUBuffer_5a7590@@PEADH@Z",
+        "rva": "0x5a7590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errFixed_5a7590@@3QBDB",
+        "rva": "0x1b58be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_error_5a7590@@3PEBDEB",
+        "rva": "0x3211020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgrState_5a7590@@3HA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgr_5a7590@@3UMemMgr_5a7590@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitOnce@MemMgr_5a7590@@QEAAXPEAH@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reallocate@MemMgr_5a7590@@QEAAPEAXPEAX_KI_N@Z",
+        "rva": "0xcde4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errOom_5a7590@@3QBDB",
+        "rva": "0x1b589f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

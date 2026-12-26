@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@41200000": {
+      "rva": 28688000,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@3dcccccd": {
+      "rva": 28687844,
+      "size": null
+    },
+    "?Function228940@@YAMPEAUBarterEntry228940@@@Z": {
+      "rva": 2263360,
+      "size": 108
+    },
+    "?GetEntryMultiplier228940@@YAMPEAUBarterEntry228940@@@Z": {
+      "rva": 2262976,
+      "size": null
+    },
+    "?GetItemGoldValue228940@@YAHPEAUBarterItem228940@@@Z": {
+      "rva": 2045280,
+      "size": null
+    },
+    "?ScaleValue228940@@YAMMM@Z": {
+      "rva": 4330736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@41200000",
+        "rva": "0x1b5be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3dcccccd",
+        "rva": "0x1b5bde4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function228940@@YAMPEAUBarterEntry228940@@@Z",
+        "rva": "0x228940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEntryMultiplier228940@@YAMPEAUBarterEntry228940@@@Z",
+        "rva": "0x2287c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItemGoldValue228940@@YAHPEAUBarterItem228940@@@Z",
+        "rva": "0x1f3560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ScaleValue228940@@YAMMM@Z",
+        "rva": "0x4214f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -63,6 +63,8 @@ table or bulk list, used only by address, a placeholder or spelled another way, 
 function does not show. A `static_assert` message, an `#include` path and the `"C"` of `extern "C"` are not
 literals under this rule (`tools/literal_policy.py` exempts them): do not count them there. Game text or a
 description of target instructions in one is still a blocking finding.
+A table a function fills: references only, any length; values of the game's data, at most 8
+entries in one table, not split (`docs/authorizations.md`, #5173).
 
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes

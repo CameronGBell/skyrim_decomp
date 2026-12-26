@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e21809740f9c0bc38d60841f1ccb9455e43c154be65108e11c30c3c1d1840d8.json",
+  "versions": [
+    {
+      "sha256": "8e21809740f9c0bc38d60841f1ccb9455e43c154be65108e11c30c3c1d1840d8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?QueueDialogueToSay@AIProcess@@QEAAXPEAVActor@@W4DIALOGUE_TYPE@@W4Subtype@DIALOGUE_DATA@@PEAVTESTopic@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsTalking@Actor@@QEBA_NXZ",
+        "?ProcessGreet@AIProcess@@QEAA_NPEAVActor@@PEAVTESTopic@@PEAVTESTopicInfo@@_N333@Z",
+        "?g_player@@3PEAVPlayerCharacter@@EA",
+        "?ProcessGreet@AIProcess@@QEAA_NPEAVActor@@W4DIALOGUE_TYPE@@W4Subtype@DIALOGUE_DATA@@PEAVTESObjectREFR@@PEAVBGSDialogueBranch@@_N555@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?GetMatchingInfo@TESTopic@@QEBAPEAVTESTopicInfo@@AEA_NPEAVTESObjectREFR@@1@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81a61f8b1fd108a31fda8a1924cc8926671861ce6205f659cc3240f47cdb64a6.json",
+  "versions": [
+    {
+      "sha256": "81a61f8b1fd108a31fda8a1924cc8926671861ce6205f659cc3240f47cdb64a6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?VisitClip@ClipAddingFunctor@@UEAA_NPEAXMPEBVhkbClipGenerator@@PEBUNodeWeights@BShkbUtils@@@Z",
+        "?VisitClip@ProspectiveEventClipAddingFunctor@BShkbUtils@@UEAA_NPEAXMPEBVhkbClipGenerator@@PEBUNodeWeights@2@@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AppendIndex@BSTArrayBase@@QEAAIPEAUIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ActiveClip@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

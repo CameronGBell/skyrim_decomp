@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c4caf96eb0b6a4120d8c4d846f881bb0241b28b6026ba08ce49cba619eda9ac.json",
+  "versions": [
+    {
+      "sha256": "9c4caf96eb0b6a4120d8c4d846f881bb0241b28b6026ba08ce49cba619eda9ac",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DetachAllChildRef3D@TESObjectREFR@@QEAAXXZ",
+        "?GetAttachRefChildren@ExtraDataList@@QEAAPEAV?$BSSimpleList@V?$BSPointerHandle@VTESObjectREFR@@@@@@XZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetAttachRef@ExtraDataList@@QEAAXAEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetRotationMatrix@TESObjectREFR@@QEBAPEAUNiMatrix3@@AEAU2@@Z",
+        "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "?AttachReference3D@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

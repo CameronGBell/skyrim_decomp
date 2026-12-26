@@ -7,6 +7,7 @@
 // 0xb8c630 Ownerb8b0d0::Functionb8c630
 // CI hash: 0xb8c630 ?Functionb8c630@Ownerb8b0d0@@QEAAXPEAXH@Z
 // Adapted bodies: Append and the two functions, from Ownerb8b0d0 (reconstruction/bshavok/Ownerb8b0d0_b8b3d0.cpp, pull request 4172 at 718529bc42, same contributor, MIT), whose append step follows the merged Ownerb58f00::Functionb58f00 (reconstruction/bshavok/Ownerb58f00.cpp, MIT).
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "Ownerb8b0d0_b8c520.h"
 
 #include "hkArrayUtil.h"

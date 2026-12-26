@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/372b932e05bff86affdfaae8cfb499c2e45d67deab0620262b034ce7c5042632.json",
+  "versions": [
+    {
+      "sha256": "372b932e05bff86affdfaae8cfb499c2e45d67deab0620262b034ce7c5042632",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp__strnicmp",
+        "__imp_strcat_s",
+        "?BuildTextureName_fd2630@@YAXPEADPEBD1@Z",
+        "strrchr",
+        "?kData_fd2630@@3QBDB",
+        "?kDataDirectory_fd2630@@3QBDB"
+      ]
+    }
+  ]
+}

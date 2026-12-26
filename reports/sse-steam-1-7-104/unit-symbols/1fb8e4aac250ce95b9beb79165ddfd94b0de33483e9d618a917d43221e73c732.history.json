@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1fb8e4aac250ce95b9beb79165ddfd94b0de33483e9d618a917d43221e73c732.json",
+  "versions": [
+    {
+      "sha256": "1fb8e4aac250ce95b9beb79165ddfd94b0de33483e9d618a917d43221e73c732",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadAllDecals@BGSDecalManager@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?g_invalidHandle219e55c@@3IB",
+        "?g_identityMatrix20ced98@@3UNiMatrix3@@B",
+        "?Function4b4240@BGSLoadGameBuffer@@QEAAXAEAUDECAL_CREATION_DATA@@@Z",
+        "?ApplyDecal@BGSDecalManager@@QEAAXAEAUDECAL_CREATION_DATA@@_NPEAVBGSDecalGroup@@@Z",
+        "??1DECAL_CREATION_DATA@@QEAA@XZ"
+      ]
+    }
+  ]
+}

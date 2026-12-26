@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function6c6cb0@@YAXPEAUActor_6c6cb0@@IMM@Z": {
+      "rva": 7105712,
+      "size": 268
+    },
+    "?CheckSpellFlag_6c6cb0@@YA_NPEAVSpellItem_6c6cb0@@I@Z": {
+      "rva": 1381936,
+      "size": null
+    },
+    "?InterruptCast@Caster_6c6cb0@@QEAAX_N@Z": {
+      "rva": 6073056,
+      "size": null
+    },
+    "?GetValueModifier_6c6cb0@@YAMPEAUActor_6c6cb0@@II@Z": {
+      "rva": 7099456,
+      "size": null
+    },
+    "?UpdateState_6c6cb0@@YAXPEAUActor_6c6cb0@@I@Z": {
+      "rva": 7177456,
+      "size": null
+    },
+    "??_7EffectVisitor_6c6cb0@@6B@": {
+      "rva": 26331592,
+      "size": null
+    },
+    "?VisitEffects@MagicTarget_6c6cb0@@QEAAXAEAVEffectVisitor_6c6cb0@@@Z": {
+      "rva": 6106832,
+      "size": null
+    },
+    "??1EffectVisitor_6c6cb0@@UEAA@XZ": {
+      "rva": 7107280,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6c6cb0@@YAXPEAUActor_6c6cb0@@IMM@Z",
+        "rva": "0x6c6cb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckSpellFlag_6c6cb0@@YA_NPEAVSpellItem_6c6cb0@@I@Z",
+        "rva": "0x151630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InterruptCast@Caster_6c6cb0@@QEAAX_N@Z",
+        "rva": "0x5caae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetValueModifier_6c6cb0@@YAMPEAUActor_6c6cb0@@II@Z",
+        "rva": "0x6c5440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateState_6c6cb0@@YAXPEAUActor_6c6cb0@@I@Z",
+        "rva": "0x6d84f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EffectVisitor_6c6cb0@@6B@",
+        "rva": "0x191c9c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitEffects@MagicTarget_6c6cb0@@QEAAXAEAVEffectVisitor_6c6cb0@@@Z",
+        "rva": "0x5d2ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1EffectVisitor_6c6cb0@@UEAA@XZ",
+        "rva": "0x6c72d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

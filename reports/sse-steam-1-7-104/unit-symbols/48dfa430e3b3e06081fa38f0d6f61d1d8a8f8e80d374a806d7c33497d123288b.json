@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CalculateAnticipatedLocation@CombatUtilities@@SAXPEAVTESObjectREFR@@MAEAUNiPoint3@@@Z": {
+      "rva": 8818720,
+      "size": 354
+    },
+    "?Function6a51b0@Actor@@QEBAAEBQEAVMovementControllerNPC@@XZ": {
+      "rva": 6967728,
+      "size": null
+    },
+    "?g_movementInterfaceKey3350950@@3UMovementInterfaceKey@@A": {
+      "rva": 53807440,
+      "size": null
+    },
+    "?g_minAnticipatedMove20a1688@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34215560,
+      "size": null
+    },
+    "?CheckStraightPathNavmesh@CombatUtilities@@SA_NPEAVTESObjectREFR@@AEBUNiPoint3@@AEAU3@M@Z": {
+      "rva": 8822784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CalculateAnticipatedLocation@CombatUtilities@@SAXPEAVTESObjectREFR@@MAEAUNiPoint3@@@Z",
+        "rva": "0x869020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a51b0@Actor@@QEBAAEBQEAVMovementControllerNPC@@XZ",
+        "rva": "0x6a51b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movementInterfaceKey3350950@@3UMovementInterfaceKey@@A",
+        "rva": "0x3350950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_minAnticipatedMove20a1688@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a1688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckStraightPathNavmesh@CombatUtilities@@SA_NPEAVTESObjectREFR@@AEBUNiPoint3@@AEAU3@M@Z",
+        "rva": "0x86a000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

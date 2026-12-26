@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a8801fb140e370c04497cfa169c17ac772aadf1978797ff24c0a34a0b28f8bd4.json",
+  "versions": [
+    {
+      "sha256": "a8801fb140e370c04497cfa169c17ac772aadf1978797ff24c0a34a0b28f8bd4",
+      "base": null,
+      "added": [
+        "?IsInFrontOf@ContactPlane_10dddd0@@QEBA_NAEBV1@@Z"
+      ]
+    }
+  ]
+}

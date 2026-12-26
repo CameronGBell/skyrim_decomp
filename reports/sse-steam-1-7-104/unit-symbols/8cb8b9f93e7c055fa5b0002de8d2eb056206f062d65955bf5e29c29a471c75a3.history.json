@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cb8b9f93e7c055fa5b0002de8d2eb056206f062d65955bf5e29c29a471c75a3.json",
+  "versions": [
+    {
+      "sha256": "8cb8b9f93e7c055fa5b0002de8d2eb056206f062d65955bf5e29c29a471c75a3",
+      "base": null,
+      "added": [
+        "__real@3f11eb85",
+        "__real@3e19999a",
+        "__real@3f000000",
+        "__real@3f59999a",
+        "?CalculateLOSLocation@Actor@@QEBA?AUNiPoint3@@W4ACTOR_LOS_LOCATION@@@Z",
+        "?Function3ccaa0@Actor@@QEBA_NXZ",
+        "?GetHeight@Actor@@QEBAMXZ",
+        "?Function727460@ActorProcess@@QEBAPEAVNiAVObject@@XZ",
+        "?GetHeadNode@ActorProcess@@QEBAPEAVNiAVObject@@XZ",
+        "?GetEyeHeight685b30@Actor@@QEBAM_N@Z",
+        "?Function687450@Actor@@QEBAMXZ"
+      ]
+    }
+  ]
+}

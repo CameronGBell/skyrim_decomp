@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7982efdc9236bc90d3ffcaa3995f3af7ea02d7439669e8e9d9cbcd2e3e0d6c6.json",
+  "versions": [
+    {
+      "sha256": "f7982efdc9236bc90d3ffcaa3995f3af7ea02d7439669e8e9d9cbcd2e3e0d6c6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Process@AddCallbackVisitor@@UEAAXAEBUGString117b440@@PEAX@Z",
+        "?AddRef@GRefCountImpl117b440@@QEAAXXZ",
+        "?Release@GRefCountImpl117b440@@QEAAXXZ",
+        "?BernsteinHashFunction@GString117b440@@SA_KPEBX_K1@Z",
+        "?SetAt@CallbackHash117b440@@QEAAXPEAU1@AEBUCallbackPair117b440@@_K@Z",
+        "??1CallbackDefn117b440@@QEAA@XZ"
+      ]
+    }
+  ]
+}

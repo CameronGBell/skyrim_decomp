@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eeebb35b8fcd70ae13605f1c1fa708abef318de286585ad4044faac35a248308.json",
+  "versions": [
+    {
+      "sha256": "eeebb35b8fcd70ae13605f1c1fa708abef318de286585ad4044faac35a248308",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1308520@@YA?AUSharedPtr_1308520@@XZ",
+        "?MakeShared_1308520@@YA?AUSharedPtr_1308520@@AEBUTag_1308520@@@Z",
+        "?GetSingleton_1308520@@YAPEAUSingleton_1308520@@XZ",
+        "?Connect@Signal_1308520@@QEAA?AUScopedConn_1308520@@USharedPtr_1308520@@@Z",
+        "?Disconnect@ConnNode_1308520@@QEAAXXZ",
+        "?Lock@Mutex_1308520@@QEAAXXZ",
+        "?Unlock@Mutex_1308520@@QEAAXXZ",
+        "??1SharedPtr_1308520@@QEAA@XZ"
+      ]
+    }
+  ]
+}

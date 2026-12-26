@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5052c7f5c53a675cc4f8e30c953da9c3cd9c5346e17af14c3117eb5b5650cc95.json",
+  "versions": [
+    {
+      "sha256": "5052c7f5c53a675cc4f8e30c953da9c3cd9c5346e17af14c3117eb5b5650cc95",
+      "base": null,
+      "added": [
+        "?Visit@DispelAliasSpellVisitor@@UEAAIPEAVBGSRefAlias@@@Z",
+        "?GetSpells@BGSRefAlias@@QEBAPEAUSpellArray@@XZ",
+        "?s_none@RefHandle@@2IB",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?g_aliasSpells@@3V?$BSTHashMap@PEBVBGSRefAlias@@PEAUSpellArray@@@@A",
+        "?Dispel@MagicTarget@@QEAAXPEAVSpellItem@@AEAVRefHandle@@PEAVActiveEffect@@@Z"
+      ]
+    }
+  ]
+}

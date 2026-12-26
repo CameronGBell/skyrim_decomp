@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/66c55f811a584aeb31d5f976f14d119853c1f5a4c94362be096aa8ee1a6ca00f.json",
+  "versions": [
+    {
+      "sha256": "66c55f811a584aeb31d5f976f14d119853c1f5a4c94362be096aa8ee1a6ca00f",
+      "base": null,
+      "added": [
+        "?Function1038ec0@@YAXPEAUBlockBC4_1038ec0@@PEBT__m128@@@Z",
+        "?FindEndpoints_1038ec0@@YAXPEBMPEAE1@Z",
+        "?EncodeIndices_1038ec0@@YAXPEAUBlockBC4_1038ec0@@PEBM@Z"
+      ]
+    }
+  ]
+}

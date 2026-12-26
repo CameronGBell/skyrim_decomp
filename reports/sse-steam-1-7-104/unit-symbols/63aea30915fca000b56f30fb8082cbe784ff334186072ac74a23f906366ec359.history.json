@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63aea30915fca000b56f30fb8082cbe784ff334186072ac74a23f906366ec359.json",
+  "versions": [
+    {
+      "sha256": "63aea30915fca000b56f30fb8082cbe784ff334186072ac74a23f906366ec359",
+      "base": null,
+      "added": [
+        "?Functiona7940@@YAXXZ",
+        "?g_queueStatea7940@@3UQueueStatea7940@@A",
+        "memset",
+        "g_importSleepa7940"
+      ]
+    }
+  ]
+}

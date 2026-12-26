@@ -27,20 +27,22 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "32d0acc237bf404c5ad569853efe56828e2a5d1bf8d10f41954246648bf73865",
+        "object_sha256": "1f2d6e9f660987fffbab2a18dfe9103ab8c023228486903979c8904ca702468b",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTimer.h",
           "reconstruction/skyrim/camera/BleedoutCameraState.h",
           "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.cpp",
           "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.h",
           "reconstruction/skyrim/camera/TESCameraState.h",
+          "reconstruction/unmapped/support/Object7ef9e0.h",
           "reconstruction/unmapped/support/VATS_808210.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "d85af000575ebe5e3dfde8ae42a9fb78abb72426",
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "689d4c7cb3e90654b91fd6be229961afcdc20889",
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51878359619,
+    "run_id": 51889973957,
     "rva": "0x8f3b90",
     "schema": 2,
-    "source_sha256": "74986e9655964ba64123057199d9617b2341b7beb75975fbf1f5316bbcd75ca4",
+    "source_sha256": "9ae311f4347def65a809e1b97cfd918eced2c6099c5aa16827d54bb1591d3c88",
     "status": "pass",
     "symbols": [
       "?Begin@BleedoutCameraState@@UEAAXXZ"
@@ -103,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "9e29de607654224c0a48f032f1f65e77259e6fa45e1a067dd7e44c479b56c1cc",
           "code_sections": 2,
-          "object_sha256": "32d0acc237bf404c5ad569853efe56828e2a5d1bf8d10f41954246648bf73865"
+          "object_sha256": "1f2d6e9f660987fffbab2a18dfe9103ab8c023228486903979c8904ca702468b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.cpp",
-          "source_revision": "74986e9655964ba64123057199d9617b2341b7beb75975fbf1f5316bbcd75ca4"
+          "source_revision": "9ae311f4347def65a809e1b97cfd918eced2c6099c5aa16827d54bb1591d3c88"
         },
         "symbol_map_sha256": "c9c37ac545c83de18a7424d41b7817108d73416e476a0b67351018cd71221f02",
         "target": {
@@ -195,13 +197,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.cpp",
-    "digest": "74986e9655964ba64123057199d9617b2341b7beb75975fbf1f5316bbcd75ca4",
+    "digest": "9ae311f4347def65a809e1b97cfd918eced2c6099c5aa16827d54bb1591d3c88",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTimer.h",
       "reconstruction/skyrim/camera/BleedoutCameraState.h",
       "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.cpp",
       "reconstruction/skyrim/camera/BleedoutCameraState_8f3b90.h",
       "reconstruction/skyrim/camera/TESCameraState.h",
+      "reconstruction/unmapped/support/Object7ef9e0.h",
       "reconstruction/unmapped/support/VATS_808210.h"
     ]
   },

@@ -6,6 +6,7 @@
 // 0xaf4600 hkbStateMachine_af4600::Functionaf4600
 // CI hash: 0xaf4600 ?Functionaf4600@hkbStateMachine_af4600@@QEAAXHAEAUhkbContext_accb40@@_N11@Z
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbStateMachine_af4600.h"
 
 // Moves the machine to a state. An active machine first looks for transitions from its current state, unless a_skipTransitions is set;

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/12a2c4084bffa218c1deb28d83267915024fb5eca74e32dfeb61b6983b317c4d.json",
+  "versions": [
+    {
+      "sha256": "12a2c4084bffa218c1deb28d83267915024fb5eca74e32dfeb61b6983b317c4d",
+      "base": null,
+      "added": [
+        "?Function1050500@@YAXPEAVOwner_1050500@@PEAUGroupList_1050500@@@Z",
+        "?RemoveConstraint_1050500@@YAXPEAX@Z",
+        "?RemoveEntity_1050500@@YAXPEAUWorld_1050500@@PEAUBody_1050500@@HH@Z"
+      ]
+    }
+  ]
+}

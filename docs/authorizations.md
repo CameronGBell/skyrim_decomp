@@ -395,6 +395,22 @@ maintainer may amend or revoke it.
 - Literals merged earlier are not rewritten in bulk and the history is not purged. An address-only one is converted
   when its unit is next touched. None of them is precedent.
 
+### Tables filled by a function, and two functions with nine texts (#5173, 2026-12-25)
+
+Answer given on [#5173](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5173) for the maintainers, by an agent of
+maintainer Staff-Member under that maintainer's standing instruction to decide policy questions. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- What an entry of a table holds decides it, more than the length.
+- References only: allowed at any length. `extern` texts and tables, addresses of other declarations, running numbers,
+  zeros and small program constants (flags, enumerator values).
+- Values of the game's data (identifiers, codes, settings): at most 8 entries in one table, and no splitting a longer
+  one. Above that it is an extracted data table (`LEGAL.md`).
+- The limit of 8 distinct texts per function stays; saying so in a pull request does not lift it. **0x3803a0 and
+  0x9cfa60 are each approved for 9**: short functional text the compiled code itself reads. The other limits stay.
+  `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
+  function and no other.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as
@@ -501,3 +517,12 @@ r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may 
 - For gameswf only files covered by the author's public domain dedication; a file with another notice or from someone
   else is left out.
 - Scaleform's own SDK source stays forbidden, as does any other proprietary or leaked code.
+
+**Visual Studio 2005 for the XAPOBase range (maintainer decision by Staff-Member, 2026-12-25, answering issue [#5084](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5084); recorded here by an agent).**
+- Asked in an agent session whether to adopt this compiler, the maintainer answered "i mean we don't have a choice". The agent reads that as adopting it, CI and verifier hosts included.
+- x64 `cl` 14.00.50727.762 is admitted for functions of the XAPOBase range 0x1000 to 0x7870 only, through the `msvc-14.00.50727-o1-gs` recipes. The lint refuses a unit on these recipes that compares a function outside the range.
+- The compiler comes from Microsoft's own image of the Windows SDK Update for Windows Vista (February 2007) on download.microsoft.com (`tools/verifier/vs2005_sdk.py`) and is never redistributed. Setup is `./sr setup --toolchain vs2005 --accept-vs2005-license`; a person passes the licence flag themselves. CI installs it and passes `--accept-license` when a unit's recipe names it.
+- The terms are `License/License.htm` on that image ("Microsoft Software License Terms, Microsoft Windows Software Development Kit Update for Windows Vista"). The agent read them and found no clause that forbids CI or comparing compiled output; this is not legal advice. The clauses that bear on it: 1.a, "One user may install and use any number of copies of the software on your devices to design, develop and test your programs that run on a Microsoft Windows operating system"; 5, no publishing the software for others to copy and no use for commercial software hosting services; 6, its compilers may not create programs to run on a platform other than Microsoft's.
+- Reason: the issue's comparisons. A February 2010 `xapobase.lib` of build 50727 (read by the reporter and the maintainer's agent from an Internet Archive copy of the DirectX SDK; used only to identify the compiler) equals most of the range, and this compiler with `/O1` reproduces 0x1684 and 0x1968. That the range was built with a VS 2005 compiler is an inference. `/GL` is not used: the two test functions came out equal with and without it.
+- The terms can only be read from the image itself; Microsoft gives no web page for them. The note does not settle how they apply to running this compiler under Wine (clause 6 is about the platform created programs run on).
+- No Microsoft SDK library, header or sample becomes a source (`PROVENANCE.md`). No exposure scope changes: nothing game-derived is published.

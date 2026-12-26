@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a9faa6d78b373dd6caaee24d66698249181431b2488c5279695a58d5ee5dd07d.json",
+  "versions": [
+    {
+      "sha256": "a9faa6d78b373dd6caaee24d66698249181431b2488c5279695a58d5ee5dd07d",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitializeChosenPackage@TESPackage@@QEAAXPEAVActor@@@Z",
+        "?GetLinkedRef@TESObjectREFR@@QEAAPEAV1@PEAVBGSKeyword@@@Z",
+        "?CalculateProcedureType@TESPackage@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetCurrentPackage@Actor@@QEBAPEAVTESPackage@@XZ",
+        "?GetTarget@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetActorHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?RemoveFollower@ExtraDataList@@QEAAXAEBV?$BSPointerHandle@VActor@@@@@Z",
+        "?ChangePackage@AIProcess@@QEAAXPEAVActor@@PEAVTESPackage@@@Z",
+        "?SetPackageDoneOnce@AIProcess@@QEAAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

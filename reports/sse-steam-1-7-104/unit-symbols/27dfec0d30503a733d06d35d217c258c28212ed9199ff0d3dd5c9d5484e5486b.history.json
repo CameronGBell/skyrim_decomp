@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27dfec0d30503a733d06d35d217c258c28212ed9199ff0d3dd5c9d5484e5486b.json",
+  "versions": [
+    {
+      "sha256": "27dfec0d30503a733d06d35d217c258c28212ed9199ff0d3dd5c9d5484e5486b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12d3d50@@YA?AUProxy_12d3d50@@AEBUParams_12d3d50@@PEBDPEAUHandler_12d3d50@@@Z",
+        "??_7?$CopyableCallable@UCallable_12d3d50@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession_12d3d50@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?DestroyCallable_12d3d50@@YAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USession_12d3d50@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$Callback@V?$UniquePtr@USession_12d3d50@@@bnet@@VHttpResponseInfo@2@@bnet@@6B@",
+        "?GetSessionId_12d3d50@@YAPEB_KXZ",
+        "?DispatchRequest_12d3d50@@YA?AUProxy_12d3d50@@_KPEBDAEBUParams_12d3d50@@AEBV?$Callback@V?$UniquePtr@USession_12d3d50@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z",
+        "??1?$Callback@V?$UniquePtr@USession_12d3d50@@@bnet@@VHttpResponseInfo@2@@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

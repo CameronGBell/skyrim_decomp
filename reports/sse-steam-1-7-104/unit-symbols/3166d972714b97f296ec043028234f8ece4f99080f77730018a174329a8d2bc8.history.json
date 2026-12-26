@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3166d972714b97f296ec043028234f8ece4f99080f77730018a174329a8d2bc8.json",
+  "versions": [
+    {
+      "sha256": "3166d972714b97f296ec043028234f8ece4f99080f77730018a174329a8d2bc8",
+      "base": null,
+      "added": [
+        "?SetChangedFormID@BGSSaveLoadGame@@QEAAXII@Z",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?g_format19086d0@@3QBDB",
+        "?LogLoadGameError@@YAXPEBDZZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$FormIDTableTraits@I@@@@QEAA_NAEBI0AEAUNoOpPreviousValueFunctor@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?CheckStartCast@CombatMagicCasterStagger@@UEAA_NPEAVCombatController@@@Z": {
+      "rva": 8608448,
+      "size": 458
+    },
+    "?CheckCost@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z": {
+      "rva": 8600048,
+      "size": null
+    },
+    "?CheckAlreadyCast@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z": {
+      "rva": 8600496,
+      "size": null
+    },
+    "?CheckTargetValid@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z": {
+      "rva": 8600320,
+      "size": null
+    },
+    "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?IsAttacking@Actor@@QEBA_NXZ": {
+      "rva": 7125280,
+      "size": null
+    },
+    "?IsBlocking@Actor@@QEBA_NXZ": {
+      "rva": 7008096,
+      "size": null
+    },
+    "?IsCasting@Actor@@QEBA_NPEBVMagicItem@@@Z": {
+      "rva": 7169920,
+      "size": null
+    },
+    "?fCombatMagicStaggerDistance@@3VSetting@@A": {
+      "rva": 34221536,
+      "size": null
+    },
+    "?GetDistanceBetweenBounds@TESObjectREFR@@QEAAMPEAV1@@Z": {
+      "rva": 8808864,
+      "size": null
+    },
+    "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@0@Z": {
+      "rva": 8824624,
+      "size": null
+    },
+    "??1CombatActorLock@@QEAA@XZ": {
+      "rva": 5631056,
+      "size": null
+    },
+    "??1?$NiPointer@VActor@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckStartCast@CombatMagicCasterStagger@@UEAA_NPEAVCombatController@@@Z",
+        "rva": "0x835ac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckCost@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z",
+        "rva": "0x8339f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckAlreadyCast@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z",
+        "rva": "0x833bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckTargetValid@CombatMagicCaster@@QEBA_NPEAVCombatController@@@Z",
+        "rva": "0x833b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsAttacking@Actor@@QEBA_NXZ",
+        "rva": "0x6cb920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsBlocking@Actor@@QEBA_NXZ",
+        "rva": "0x6aef60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsCasting@Actor@@QEBA_NPEBVMagicItem@@@Z",
+        "rva": "0x6d6780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatMagicStaggerDistance@@3VSetting@@A",
+        "rva": "0x20a2de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDistanceBetweenBounds@TESObjectREFR@@QEAAMPEAV1@@Z",
+        "rva": "0x8669a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateDistanceSquared@CombatUtilities@@SAMPEBVTESObjectREFR@@0@Z",
+        "rva": "0x86a730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CombatActorLock@@QEAA@XZ",
+        "rva": "0x55ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

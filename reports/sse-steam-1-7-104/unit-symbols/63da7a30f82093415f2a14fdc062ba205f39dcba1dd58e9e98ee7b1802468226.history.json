@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63da7a30f82093415f2a14fdc062ba205f39dcba1dd58e9e98ee7b1802468226.json",
+  "versions": [
+    {
+      "sha256": "63da7a30f82093415f2a14fdc062ba205f39dcba1dd58e9e98ee7b1802468226",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function549be0@@YAXXZ",
+        "?g_memCtx_549be0_tls_0x768@@3IA",
+        "?g_obj1_549be0@@3PEAUDestructible_549be0@@EA",
+        "?g_obj2_549be0@@3PEAUObj2_549be0@@EA",
+        "??1Obj2_549be0@@QEAA@XZ",
+        "?g_ptr3_549be0@@3PEAXEA",
+        "?g_obj4_549be0@@3PEAUDestructible_549be0@@EA",
+        "?ShutdownStage1_549be0@@YAXXZ",
+        "?g_ptr5_549be0@@3PEAXEA",
+        "?g_obj6_549be0@@3PEAUDestructible_549be0@@EA",
+        "?g_ptr7_549be0@@3PEAXEA",
+        "?g_obj8_549be0@@3PEAUDestructible_549be0@@EA",
+        "?g_obj9_549be0@@3PEAUObj9_549be0@@EA",
+        "??1Obj9_549be0@@QEAA@XZ",
+        "?ShutdownStage2_549be0@@YAXXZ",
+        "??1MemContextGuard_549be0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

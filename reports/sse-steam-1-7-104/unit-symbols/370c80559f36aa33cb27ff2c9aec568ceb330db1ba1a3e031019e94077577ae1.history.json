@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/370c80559f36aa33cb27ff2c9aec568ceb330db1ba1a3e031019e94077577ae1.json",
+  "versions": [
+    {
+      "sha256": "370c80559f36aa33cb27ff2c9aec568ceb330db1ba1a3e031019e94077577ae1",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function1574750@@YAXPEAUCurve_1574750@@MPEAUVec3_1574750@@@Z",
+        "?Eval_1574590@Curve_1574750@@QEAA?AUVec3_1574750@@M@Z"
+      ]
+    }
+  ]
+}

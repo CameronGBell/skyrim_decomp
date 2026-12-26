@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6657250e1302d49fe009fd01126d6ae49980ac8e5d21a13e942378b8a2984995.json",
+  "versions": [
+    {
+      "sha256": "6657250e1302d49fe009fd01126d6ae49980ac8e5d21a13e942378b8a2984995",
+      "base": null,
+      "added": [
+        "?InsertActiveEvents@hkbStateMachine_af93c0@@SAXPEBVTransitionInfoArray@1@AEAVEventMap_af93c0@@@Z",
+        "?g_containerHeap_af93c0@@3VContainerHeap_af93c0@@A",
+        "?Insert@EventMap_af93c0@@QEAAXAEAVContainerHeap_af93c0@@_K1@Z"
+      ]
+    }
+  ]
+}

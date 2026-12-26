@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d514de10aa51752ee869d05b5069849d972e50ab14e0aba53709624b0b3cd10e.json",
+  "versions": [
+    {
+      "sha256": "d514de10aa51752ee869d05b5069849d972e50ab14e0aba53709624b0b3cd10e",
+      "base": null,
+      "added": [
+        "__real@bff0000000000000",
+        "__real@3ff0000000000000",
+        "?GetCauseOfDeath@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetLastHitLimb@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?IsVATSFrontTargetVisible@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?IsInFurnitureState@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetHighestRelationshipRank@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetLowestRelationshipRank@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?IsDualCasting@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetFavorState@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetStolenItemValueNoCrime@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?GetStolenItemValueCrime@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?Function2ef7a0@TESObjectREFR@@QEBAHXZ",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format1837ff8@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?Function2ef800@TESObjectREFR@@QEBAHXZ",
+        "?g_format1838018@@3QBDB",
+        "?Function6a07c0@Actor@@QEAAMPEAVTESObjectREFR@@M@Z",
+        "?g_format1838430@@3QBDB",
+        "?Function679330@Actor@@QEAA_NI@Z",
+        "?g_format18386c8@@3QBDB",
+        "?Function3beda0@TESNPC@@QEBAPEAVBGSRelationship@@XZ",
+        "?Function3a4a80@BGSRelationship@@QEAAIXZ",
+        "?g_rankMap209a548@@3QBHB",
+        "?g_format1838728@@3QBDB",
+        "?Function3bedf0@TESNPC@@QEBAPEAVBGSRelationship@@XZ",
+        "?g_format1838750@@3QBDB",
+        "?GetIsDualCasting@Actor@@QEBA_NXZ",
+        "?g_format18388e8@@3QBDB",
+        "?Function687f30@Actor@@QEBA_NXZ",
+        "?g_format18395f0@@3QBDB",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function7595e0@PlayerCharacter@@QEBAIPEBVTESFaction@@@Z",
+        "?g_format18398e8@@3QBDB",
+        "?GetWitnessedStolenValue759680@PlayerCharacter@@QEBAIPEBVTESFaction@@@Z",
+        "?g_format1839910@@3QBDB"
+      ]
+    }
+  ]
+}

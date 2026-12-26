@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c30b39c440d54c177dc33dba4b66cdc0034821f59497a19adce9a008b84dd75.json",
+  "versions": [
+    {
+      "sha256": "7c30b39c440d54c177dc33dba4b66cdc0034821f59497a19adce9a008b84dd75",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1026a80@@YAHPEAUImageOwner_1026a80@@IPEAXPEB_W@Z",
+        "?GetFactory_1026a80@@YAPEAVFactory_1026a80@@XZ",
+        "?SaveToStream_1026a80@@YAHPEAUImageOwner_1026a80@@IPEAXPEAVStream_1026a80@@@Z",
+        "??1StreamPtr_1026a80@@QEAA@XZ"
+      ]
+    }
+  ]
+}

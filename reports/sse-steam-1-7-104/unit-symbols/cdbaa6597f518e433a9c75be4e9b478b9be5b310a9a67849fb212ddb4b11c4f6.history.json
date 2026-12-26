@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cdbaa6597f518e433a9c75be4e9b478b9be5b310a9a67849fb212ddb4b11c4f6.json",
+  "versions": [
+    {
+      "sha256": "cdbaa6597f518e433a9c75be4e9b478b9be5b310a9a67849fb212ddb4b11c4f6",
+      "base": null,
+      "added": [
+        "?SetMatrix@MovieTransform_1184500@@QEAAXAEAY05$$CBM@Z",
+        "__real@41a00000"
+      ]
+    }
+  ]
+}

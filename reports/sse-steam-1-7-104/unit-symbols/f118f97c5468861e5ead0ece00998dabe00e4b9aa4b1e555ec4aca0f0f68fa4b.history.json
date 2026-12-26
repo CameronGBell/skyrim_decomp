@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f118f97c5468861e5ead0ece00998dabe00e4b9aa4b1e555ec4aca0f0f68fa4b.json",
+  "versions": [
+    {
+      "sha256": "f118f97c5468861e5ead0ece00998dabe00e4b9aa4b1e555ec4aca0f0f68fa4b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?OnDoorRemove@NavMeshObstacleManager@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_obstacleLock31ecc80@@3VBSReadWriteLock@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?IsSliding@TESObjectDOOR@@QEBA_NXZ",
+        "?RemoveObstacleForReference@NavMeshObstacleManager@@QEAAXPEAVTESObjectREFR@@@Z",
+        "??$RemoveFirstEqualFast@PEAVTESObjectREFR@@VBSTArrayHeapAllocator@@@@YA_NAEAV?$BSTArray@PEAVTESObjectREFR@@VBSTArrayHeapAllocator@@@@AEBQEAVTESObjectREFR@@@Z",
+        "ArrayMove_ce0980",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

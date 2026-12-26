@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da790bfe6ecc09ce7471252fafb9108f82dde5db23ca826c588030e0737eb383.json",
+  "versions": [
+    {
+      "sha256": "da790bfe6ecc09ce7471252fafb9108f82dde5db23ca826c588030e0737eb383",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?CalculateItemDPS@CombatUtilities@@SAMPEAVActor@@PEAVTESForm@@1@Z",
+        "?Function41ec50@CombatUtilities@@SAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEAVTESAmmo@@@Z",
+        "?Function387e20@TESShout@@QEBAHXZ",
+        "??_7HealthDamageFunctor@@6B@",
+        "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z",
+        "??1HealthDamageFunctor@@UEAA@XZ"
+      ]
+    }
+  ]
+}

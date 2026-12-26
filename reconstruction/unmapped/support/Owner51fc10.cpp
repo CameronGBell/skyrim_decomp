@@ -6,6 +6,7 @@
 // 0x51fc10 Owner51fc10::Function51fc10
 // CI hash: 0x51fc10 ?Function51fc10@Owner51fc10@@QEAAXPEAUResourceEntry246c20@@@Z
 // CASCtrl: SYMBOLS(tesv-2013-map)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "Owner51fc10.h"
 
 // Puts a load request back into the pool. It does the same as Function51eea0 and serves an entry whose load is cancelled.

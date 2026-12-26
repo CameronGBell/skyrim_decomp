@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2efaab86c73aad39e1358335521db11bf47ae377e097df0a1d7cfad6a8d344c0.json",
+  "versions": [
+    {
+      "sha256": "2efaab86c73aad39e1358335521db11bf47ae377e097df0a1d7cfad6a8d344c0",
+      "base": null,
+      "added": [
+        "?Update@BSDirectAtModifier@@QEAAXAEBVhkbContext@@M@Z",
+        "?g_directAtModifierInterface3267360@@3PEAVBSDirectAtModifierInterface@@EA",
+        "?GetBoneChain@@YA?AUhkBool@@PEBVhkaSkeleton@@FFAEAU?$hkArray@F@@@Z"
+      ]
+    }
+  ]
+}

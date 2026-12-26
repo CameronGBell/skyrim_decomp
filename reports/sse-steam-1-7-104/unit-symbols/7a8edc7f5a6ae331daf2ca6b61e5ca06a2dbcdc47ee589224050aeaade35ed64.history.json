@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a8edc7f5a6ae331daf2ca6b61e5ca06a2dbcdc47ee589224050aeaade35ed64.json",
+  "versions": [
+    {
+      "sha256": "7a8edc7f5a6ae331daf2ca6b61e5ca06a2dbcdc47ee589224050aeaade35ed64",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Lock@?$SharedHandle12ed660@UTarget12ed660@@@@QEBA?AU?$LockedPointer12ed660@UTarget12ed660@@@@XZ",
+        "?Lock@?$SharedHandle12ed660@UTarget12ed720@@@@QEBA?AU?$LockedPointer12ed660@UTarget12ed720@@@@XZ",
+        "?Lock@?$SharedHandle12ed660@UTarget13879b0@@@@QEBA?AU?$LockedPointer12ed660@UTarget13879b0@@@@XZ",
+        "?Lock@?$SharedHandle12ed660@UTarget1387a70@@@@QEBA?AU?$LockedPointer12ed660@UTarget1387a70@@@@XZ",
+        "?Enter@Section12ed660@@QEAAXXZ",
+        "?Leave@Section12ed660@@QEAAXXZ",
+        "??1ScopedLock12ed660@@QEAA@XZ"
+      ]
+    }
+  ]
+}

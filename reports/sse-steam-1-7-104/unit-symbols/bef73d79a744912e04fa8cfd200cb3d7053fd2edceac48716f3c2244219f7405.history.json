@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bef73d79a744912e04fa8cfd200cb3d7053fd2edceac48716f3c2244219f7405.json",
+  "versions": [
+    {
+      "sha256": "bef73d79a744912e04fa8cfd200cb3d7053fd2edceac48716f3c2244219f7405",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Accept@FavoritesMenu@@UEAAXPEAVCallbackProcessor@@@Z",
+        "?Accept@SleepWaitMenu@@UEAAXPEAVCallbackProcessor@@@Z",
+        "?g_fadeDoneName1974a38@@3QBDB",
+        "??0MethodName975190@@QEAA@PEBD@Z",
+        "?FadeDone@FavoritesMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "?g_playSoundName184ce08@@3QBDB",
+        "?PlayMenuSound@MessageBoxMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_itemSelectName196f4c0@@3QBDB",
+        "?OnSetEquipHand@FavoritesMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "??1MethodName975190@@QEAA@XZ",
+        "?g_okName1b5a298@@3QBDB",
+        "?OnOK@SleepWaitMenu@@SAXAEBVFxDelegateArgs@@@Z",
+        "?g_cancelName1b544bc@@3QBDB",
+        "?Function975370@SleepWaitMenu@@SAXAEBVFxDelegateArgs@@@Z"
+      ]
+    }
+  ]
+}

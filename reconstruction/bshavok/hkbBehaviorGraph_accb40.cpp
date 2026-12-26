@@ -6,6 +6,7 @@
 // 0xaccb40 hkbBehaviorGraph_accb40::Functionaccb40
 // CI hash: 0xaccb40 ?Functionaccb40@hkbBehaviorGraph_accb40@@QEAAPEAV1@PEAVhkReferencedObject@@@Z
 // Adapted bodies: AllocateFromHeap, from RouterHeap_acb240::Allocate (bshavok/hkbBehaviorGraph_acb240.h), and the constructor of PointerMap_accb40, from StateIndexMap_af1980 (bshavok/hkbStateMachine_af1980.h), both in open pull request 4577 at 5a0fb00bf7, same contributor, MIT; hkbBehaviorGraph_accb40::operator new, from hkReferencedObject::operator new of the merged bshavok/hkbNode.h (MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbBehaviorGraph_accb40.h"
 
 // Makes a new graph on the given root generator, or on this graph's own when none is given. The new graph gets this graph's data, name,

@@ -6,6 +6,7 @@
 // 0xfd4e50 Ownerfd4e50::Functionfd4e50
 // CI hash: 0xfd4e50 ?Functionfd4e50@Ownerfd4e50@@QEAAXPEAUResourceEntry246c20@@@Z
 // CASCtrl: SYMBOLS(tesv-2013-map)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "Ownerfd4e50.h"
 
 // Puts a load request back into the pool. It does the same as Functionfd47d0 and serves an entry whose load is cancelled.

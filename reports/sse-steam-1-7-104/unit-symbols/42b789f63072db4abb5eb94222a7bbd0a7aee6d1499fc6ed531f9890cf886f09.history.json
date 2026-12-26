@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/42b789f63072db4abb5eb94222a7bbd0a7aee6d1499fc6ed531f9890cf886f09.json",
+  "versions": [
+    {
+      "sha256": "42b789f63072db4abb5eb94222a7bbd0a7aee6d1499fc6ed531f9890cf886f09",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearCachedFactionFightReaction@Actor@@QEAAX_N@Z",
+        "?Function704c30@ActorProcess@@QEAAAEAVBSReadWriteLock@@XZ",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetKnowledgeArray@ActorProcess@@QEAAAEAV?$BSTArray@U?$BSTTuple@IPEAVActorKnowledge@@@@VBSTArrayHeapAllocator@@@@XZ",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetActorKnowledge@ActorProcess@@QEBAPEAVActorKnowledge@@PEBVActor@@@Z",
+        "?ForceDetectionUpdate@ActorProcess@@QEAAXXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

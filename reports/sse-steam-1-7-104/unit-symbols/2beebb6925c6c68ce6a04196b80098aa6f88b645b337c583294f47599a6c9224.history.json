@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2beebb6925c6c68ce6a04196b80098aa6f88b645b337c583294f47599a6c9224.json",
+  "versions": [
+    {
+      "sha256": "2beebb6925c6c68ce6a04196b80098aa6f88b645b337c583294f47599a6c9224",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?RemoveName@GroupList@@QEAAXPEBD@Z",
+        "?RemoveAt@GroupArray@@QEAAXII@Z",
+        "?Changed@GroupList@@QEAAXXZ"
+      ]
+    }
+  ]
+}

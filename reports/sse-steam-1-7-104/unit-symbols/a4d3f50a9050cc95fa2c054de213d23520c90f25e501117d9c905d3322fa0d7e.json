@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_CreateThread": {
+      "rva": 24936952,
+      "size": null
+    },
+    "__imp_RaiseException": {
+      "rva": 24936944,
+      "size": null
+    },
+    "__C_specific_handler": {
+      "rva": 22714402,
+      "size": null
+    },
+    "?Start@hkThread_ab3680@@QEAA?AW4hkResult@@P6AIPEAX@Z0PEBDH@Z": {
+      "rva": 11220608,
+      "size": 150
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_CreateThread",
+        "rva": "0x17c81f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_RaiseException",
+        "rva": "0x17c81f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__C_specific_handler",
+        "rva": "0x15a9822",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start@hkThread_ab3680@@QEAA?AW4hkResult@@P6AIPEAX@Z0PEBDH@Z",
+        "rva": "0xab3680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

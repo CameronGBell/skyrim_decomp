@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8c99f7c471ad97485864097b5bcf3bc8ec6a6ae7411cdd86df34056b3d9d1d7.json",
+  "versions": [
+    {
+      "sha256": "c8c99f7c471ad97485864097b5bcf3bc8ec6a6ae7411cdd86df34056b3d9d1d7",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$_Resize@V<lambda_36dec1749ff18419c9dcf3052078b0c8>@@@?$vector@UFaceGenDetail@@V?$allocator@UFaceGenDetail@@@std@@@std@@AEAAX_KV<lambda_36dec1749ff18419c9dcf3052078b0c8>@@@Z",
+        "??1?$_Uninitialized_backout_al@PEAUFaceGenDetail@@V?$allocator@UFaceGenDetail@@@std@@@std@@QEAA@XZ",
+        "?_Destroy@?$vector@UFaceGenDetail@@V?$allocator@UFaceGenDetail@@@std@@@std@@AEAAXPEAUFaceGenDetail@@0@Z",
+        "?clear@?$vector@UFaceGenDetail@@V?$allocator@UFaceGenDetail@@@std@@@std@@QEAAXXZ",
+        "??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z",
+        "??R<lambda_36dec1749ff18419c9dcf3052078b0c8>@@QEBAPEAUFaceGenDetail@@PEAU1@_K@Z",
+        "??1?$FR2MatrixVTC@M@@QEAA@XZ",
+        "??0?$FR2MatrixVTC@M@@QEAA@AEBV0@@Z",
+        "??__C@YAXPEAX0_K1P6AX00@ZP6AX0@Z@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??3@YAXPEAX_K@Z",
+        "?_Xlength@?$vector@UFaceGenDetail@@V?$allocator@UFaceGenDetail@@@std@@@std@@CAXXZ"
+      ]
+    }
+  ]
+}

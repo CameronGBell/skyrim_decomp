@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_fflush": {
+      "rva": 24940544,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function90bb40@@YAXPEAUConsoleMenu_90bb40@@@Z": {
+      "rva": 9485120,
+      "size": 254
+    },
+    "?g_consoleLog_90bb40@@3PEAUConsoleLog_90bb40@@EA": {
+      "rva": 52296560,
+      "size": null
+    },
+    "?g_emptyString_90bb40@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?g_logFile_90bb40@@3PEAXEA": {
+      "rva": 52780624,
+      "size": null
+    },
+    "?g_format_90bb40@@3QBDB": {
+      "rva": 25130176,
+      "size": null
+    },
+    "LogPrint_90bb40": {
+      "rva": 9498976,
+      "size": null
+    },
+    "?g_methodName_90bb40@@3QBDB": {
+      "rva": 26676720,
+      "size": null
+    },
+    "?ClearLog_90bb40@@YAXPEAUConsoleLog_90bb40@@@Z": {
+      "rva": 9491088,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface_90bb40@@QEAAXPEAUScriptValue_90bb40@@PEBD@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??1ScriptValue_90bb40@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_fflush",
+        "rva": "0x17c9000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function90bb40@@YAXPEAUConsoleMenu_90bb40@@@Z",
+        "rva": "0x90bb40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_consoleLog_90bb40@@3PEAUConsoleLog_90bb40@@EA",
+        "rva": "0x31dfb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyString_90bb40@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_logFile_90bb40@@3PEAXEA",
+        "rva": "0x3255e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format_90bb40@@3QBDB",
+        "rva": "0x17f74c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogPrint_90bb40",
+        "rva": "0x90f160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_methodName_90bb40@@3QBDB",
+        "rva": "0x1970df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearLog_90bb40@@YAXPEAUConsoleLog_90bb40@@@Z",
+        "rva": "0x90d290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface_90bb40@@QEAAXPEAUScriptValue_90bb40@@PEBD@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScriptValue_90bb40@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

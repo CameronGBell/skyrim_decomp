@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?_GenerateMipMapsUsingWIC@DirectX@@YAHAEBUImage@1@I_KAEBUGUID@1@AEBVScratchImage@1@1@Z": {
+      "rva": 16987840,
+      "size": 1043
+    },
+    "?_GetWIC@DirectX@@YAPEAUIWICImagingFactory_1026f80@1@XZ": {
+      "rva": 16911008,
+      "size": null
+    },
+    "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z": {
+      "rva": 16914736,
+      "size": null
+    },
+    "?Copy@CheckedCopy1033d30@@SAHPEAX_KPEBX1@Z": {
+      "rva": 16989488,
+      "size": null
+    },
+    "?IID_IWICPixelFormatInfo2@DirectX@@3UGUID@1@B": {
+      "rva": 27761456,
+      "size": null
+    },
+    "?_ResizeSeparateColorAndAlpha@DirectX@@YAHPEAUIWICImagingFactory_1026f80@1@PEAUIWICBitmap_1026f80@1@_K2IPEBUImage@1@@Z": {
+      "rva": 16982736,
+      "size": null
+    },
+    "?_GetWICInterp@DirectX@@YA?AW4WICBitmapInterpolationMode@1@I@Z": {
+      "rva": 16940544,
+      "size": null
+    },
+    "?_GetWICDither@DirectX@@YA?AW4WICBitmapDitherType@1@I@Z": {
+      "rva": 16940496,
+      "size": null
+    },
+    "??1?$ComPtr@UIWICBitmap_1026f80@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16936128,
+      "size": null
+    },
+    "??1?$ComPtr@UIWICComponentInfo@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16911104,
+      "size": null
+    },
+    "??1?$ComPtr@UIWICPixelFormatInfo2@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16984272,
+      "size": null
+    },
+    "??1?$ComPtr@UIWICBitmapScaler@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16936416,
+      "size": null
+    },
+    "??1?$ComPtr@UIWICFormatConverter_1026f80@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16936464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_GenerateMipMapsUsingWIC@DirectX@@YAHAEBUImage@1@I_KAEBUGUID@1@AEBVScratchImage@1@1@Z",
+        "rva": "0x10336c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_GetWIC@DirectX@@YAPEAUIWICImagingFactory_1026f80@1@XZ",
+        "rva": "0x1020aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "rva": "0x1021930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Copy@CheckedCopy1033d30@@SAHPEAX_KPEBX1@Z",
+        "rva": "0x1033d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IID_IWICPixelFormatInfo2@DirectX@@3UGUID@1@B",
+        "rva": "0x1a79b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ResizeSeparateColorAndAlpha@DirectX@@YAHPEAUIWICImagingFactory_1026f80@1@PEAUIWICBitmap_1026f80@1@_K2IPEBUImage@1@@Z",
+        "rva": "0x10322d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_GetWICInterp@DirectX@@YA?AW4WICBitmapInterpolationMode@1@I@Z",
+        "rva": "0x1027e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_GetWICDither@DirectX@@YA?AW4WICBitmapDitherType@1@I@Z",
+        "rva": "0x1027dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIWICBitmap_1026f80@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x1026cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIWICComponentInfo@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x1020b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIWICPixelFormatInfo2@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x10328d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIWICBitmapScaler@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x1026de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIWICFormatConverter_1026f80@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x1026e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

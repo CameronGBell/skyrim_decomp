@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a8c60a9270e4d69925d0a408a69b073cd35671d9e0045367cc1b8db4d76362b.json",
+  "versions": [
+    {
+      "sha256": "7a8c60a9270e4d69925d0a408a69b073cd35671d9e0045367cc1b8db4d76362b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateAnimationGraph@QueuedReference@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?HasAnimationGraphManager@IAnimationGraphManagerHolder@@QEBA_NXZ",
+        "??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBV?$NiPointer@VTESObjectREFR@@@@PEBV?$BSStaticStringT@$0BAE@@@IW4IO_TASK_PRIORITY@@@Z",
+        "?AttemptForceProcess@IAnimationGraphManagerLoadingTask@@QEAA_NXZ",
+        "?LoadBipedAnimationGraphs@BipedAnim@@QEAAXXZ",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1IAnimationGraphManagerLoadingTask@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1QueuedReferenceAnimationTask@AnimationSystemUtils@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

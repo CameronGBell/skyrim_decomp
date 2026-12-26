@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Functionffdd60@BSProceduralLightningController@@QEAAXXZ": {
+      "rva": 16768352,
+      "size": 412
+    },
+    "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ": {
+      "rva": 15480944,
+      "size": null
+    },
+    "?CreateTaskGroup@BSTaskletManager@@QEAA_NAEAUBSTaskletGroup@@@Z": {
+      "rva": 15481328,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??_7BSProceduralLightningTasklet@@6B@": {
+      "rva": 27729944,
+      "size": null
+    },
+    "??0LightningDataffe000@@QEAA@XZ": {
+      "rva": 16769024,
+      "size": null
+    },
+    "??_7BSTasklet@@6B@": {
+      "rva": 25584256,
+      "size": null
+    },
+    "?OpenTaskGroup@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@@Z": {
+      "rva": 15481392,
+      "size": null
+    },
+    "?AttachTask@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@AEBVBSTasklet@@I@Z": {
+      "rva": 15481424,
+      "size": null
+    },
+    "?CloseTaskGroup@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@@Z": {
+      "rva": 15481472,
+      "size": null
+    },
+    "??1BSTasklet@@UEAA@XZ": {
+      "rva": 15482080,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1BSWin32TaskletData@@UEAA@XZ": {
+      "rva": 15482368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionffdd60@BSProceduralLightningController@@QEAAXXZ",
+        "rva": "0xffdd60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "rva": "0xec3870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateTaskGroup@BSTaskletManager@@QEAA_NAEAUBSTaskletGroup@@@Z",
+        "rva": "0xec39f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSProceduralLightningTasklet@@6B@",
+        "rva": "0x1a72018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LightningDataffe000@@QEAA@XZ",
+        "rva": "0xffe000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSTasklet@@6B@",
+        "rva": "0x1866280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OpenTaskGroup@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@@Z",
+        "rva": "0xec3a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AttachTask@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@AEBVBSTasklet@@I@Z",
+        "rva": "0xec3a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CloseTaskGroup@BSTaskletManager@@QEAA_NAEBUBSTaskletGroup@@@Z",
+        "rva": "0xec3a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTasklet@@UEAA@XZ",
+        "rva": "0xec3ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSWin32TaskletData@@UEAA@XZ",
+        "rva": "0xec3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

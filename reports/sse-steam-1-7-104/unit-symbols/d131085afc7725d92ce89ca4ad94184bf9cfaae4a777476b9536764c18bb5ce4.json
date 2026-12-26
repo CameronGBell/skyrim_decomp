@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_CreateStreamOnHGlobal": {
+      "rva": 24941440,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SaveToWICMemory@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@AEAVBlob@1@@Z": {
+      "rva": 16935184,
+      "size": 351
+    },
+    "?Release@Blob@DirectX@@QEAAXXZ": {
+      "rva": 16910192,
+      "size": null
+    },
+    "?_EncodeMultiframe@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@PEAUIStream@1@@Z": {
+      "rva": 16939568,
+      "size": null
+    },
+    "?_EncodeSingleFrame@DirectX@@YAHAEBUImage@1@IAEBUGUID@1@PEAUIStream@1@@Z": {
+      "rva": 16940048,
+      "size": null
+    },
+    "?Initialize@Blob@DirectX@@QEAAH_K@Z": {
+      "rva": 16910032,
+      "size": null
+    },
+    "??1?$ComPtr@UIStream@DirectX@@@DirectX@@QEAA@XZ": {
+      "rva": 16936080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_CreateStreamOnHGlobal",
+        "rva": "0x17c9380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveToWICMemory@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@AEAVBlob@1@@Z",
+        "rva": "0x1026910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Blob@DirectX@@QEAAXXZ",
+        "rva": "0x1020770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_EncodeMultiframe@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@PEAUIStream@1@@Z",
+        "rva": "0x1027a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_EncodeSingleFrame@DirectX@@YAHAEBUImage@1@IAEBUGUID@1@PEAUIStream@1@@Z",
+        "rva": "0x1027c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@Blob@DirectX@@QEAAH_K@Z",
+        "rva": "0x10206d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr@UIStream@DirectX@@@DirectX@@QEAA@XZ",
+        "rva": "0x1026c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

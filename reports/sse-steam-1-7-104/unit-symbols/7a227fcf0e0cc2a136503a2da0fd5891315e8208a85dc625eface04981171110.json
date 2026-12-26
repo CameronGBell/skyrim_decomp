@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "?Func3@GFxZlibSupport@@QEAAXPEAUStreamBuffer@@PEAXI@Z": {
+      "rva": 18342912,
+      "size": 309
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "?InitZlibStream_117e400@@YAHPEAUz_stream@@PEAVGFxZlibSupport@@PEAXI@Z": {
+      "rva": 18441408,
+      "size": null
+    },
+    "?kStr_117e400_init@@3QBDB": {
+      "rva": 27903528,
+      "size": null
+    },
+    "?ReadStream_117e400@@YAHPEAUStreamBuffer@@PEAXH@Z": {
+      "rva": 14129312,
+      "size": null
+    },
+    "?inflate_117e400@@YAHPEAUz_stream@@H@Z": {
+      "rva": 11097872,
+      "size": null
+    },
+    "?kStr_117e400_inflate@@3QBDB": {
+      "rva": 27903584,
+      "size": null
+    },
+    "?LogZlibError_117e400@@YAXPEAUStreamBuffer@@PEBDZZ": {
+      "rva": 14038144,
+      "size": null
+    },
+    "?SetStreamPosition@@YAXPEAUStreamBuffer@@H@Z": {
+      "rva": 14130368,
+      "size": null
+    },
+    "?inflateEnd_117e400@@YAHPEAUz_stream@@@Z": {
+      "rva": 11104176,
+      "size": null
+    },
+    "?kStr_117e400_end@@3QBDB": {
+      "rva": 27903640,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Func3@GFxZlibSupport@@QEAAXPEAUStreamBuffer@@PEAXI@Z",
+        "rva": "0x117e400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitZlibStream_117e400@@YAHPEAUz_stream@@PEAVGFxZlibSupport@@PEAXI@Z",
+        "rva": "0x11964c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStr_117e400_init@@3QBDB",
+        "rva": "0x1a9c628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadStream_117e400@@YAHPEAUStreamBuffer@@PEAXH@Z",
+        "rva": "0xd798a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflate_117e400@@YAHPEAUz_stream@@H@Z",
+        "rva": "0xa95710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStr_117e400_inflate@@3QBDB",
+        "rva": "0x1a9c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogZlibError_117e400@@YAXPEAUStreamBuffer@@PEBDZZ",
+        "rva": "0xd63480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetStreamPosition@@YAXPEAUStreamBuffer@@H@Z",
+        "rva": "0xd79cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?inflateEnd_117e400@@YAHPEAUz_stream@@@Z",
+        "rva": "0xa96fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStr_117e400_end@@3QBDB",
+        "rva": "0x1a9c698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

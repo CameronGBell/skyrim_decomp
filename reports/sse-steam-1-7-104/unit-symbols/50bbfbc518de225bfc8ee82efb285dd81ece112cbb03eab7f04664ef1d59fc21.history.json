@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50bbfbc518de225bfc8ee82efb285dd81ece112cbb03eab7f04664ef1d59fc21.json",
+  "versions": [
+    {
+      "sha256": "50bbfbc518de225bfc8ee82efb285dd81ece112cbb03eab7f04664ef1d59fc21",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "??1OwnedHavokBlock_bd9510@@QEAA@XZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?sub_1409C7AF0@hkMemoryAllocator@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

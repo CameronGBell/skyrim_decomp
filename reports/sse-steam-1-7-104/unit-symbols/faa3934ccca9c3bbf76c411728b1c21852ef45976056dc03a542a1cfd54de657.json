@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1NiControllerManager_f4fce0@@UEAA@XZ": {
+      "rva": 16055520,
+      "size": 292
+    },
+    "??0NiControllerManager_f4fce0@@QEAA@XZ": {
+      "rva": 16067184,
+      "size": 249
+    },
+    "??_7NiControllerManager_f4fce0@@6B@": {
+      "rva": 27598192,
+      "size": null
+    },
+    "?RemoveAll@SequenceArray_f4fce0@@QEAAXXZ": {
+      "rva": 16071712,
+      "size": null
+    },
+    "??1BSAnimNoteListener_f4fce0@@QEAA@XZ": {
+      "rva": 16163456,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1?$NiPointer@VNiControllerSequence_f4fce0@@@@QEAA@XZ": {
+      "rva": 2231856,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    },
+    "??_V@YAXPEAX_K@Z": {
+      "rva": 22708048,
+      "size": null
+    },
+    "??1StringMapCore_f4fce0@@QEAA@XZ": {
+      "rva": 16068544,
+      "size": null
+    },
+    "?NiFree_eaca30@@YAXPEAX@Z": {
+      "rva": 15387184,
+      "size": null
+    },
+    "??_7SequenceArrayBase_f4fce0@@6B@": {
+      "rva": 27598160,
+      "size": null
+    },
+    "??1NiTimeController_f4fce0@@UEAA@XZ": {
+      "rva": 15696576,
+      "size": null
+    },
+    "??0NiTimeController_f4fce0@@QEAA@XZ": {
+      "rva": 15696432,
+      "size": null
+    },
+    "??_7SequenceArray_f4fce0@@6B@": {
+      "rva": 27598176,
+      "size": null
+    },
+    "?g_unk_20cf20c@@3UStringMapEntry_f4fce0@@A": {
+      "rva": 34402828,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0BSAnimNoteListener_f4fce0@@QEAA@XZ": {
+      "rva": 16163408,
+      "size": null
+    },
+    "??1SequenceArray_f4fce0@@UEAA@XZ": {
+      "rva": 16068832,
+      "size": null
+    },
+    "??1ActiveSequenceSet_f4fce0@@QEAA@XZ": {
+      "rva": 16069008,
+      "size": null
+    },
+    "??1StringMap_f4fce0@@QEAA@XZ": {
+      "rva": 16068528,
+      "size": null
+    },
+    "??1SequenceSet_f4fce0@@QEAA@XZ": {
+      "rva": 16068928,
+      "size": null
+    },
+    "??1?$NiPointer@VNiAVObjectPalette_f4fce0@@@@QEAA@XZ": {
+      "rva": 2255216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiControllerManager_f4fce0@@UEAA@XZ",
+        "rva": "0xf4fce0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiControllerManager_f4fce0@@QEAA@XZ",
+        "rva": "0xf52a70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiControllerManager_f4fce0@@6B@",
+        "rva": "0x1a51d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAll@SequenceArray_f4fce0@@QEAAXXZ",
+        "rva": "0xf53c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSAnimNoteListener_f4fce0@@QEAA@XZ",
+        "rva": "0xf6a280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiControllerSequence_f4fce0@@@@QEAA@XZ",
+        "rva": "0x220e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_V@YAXPEAX_K@Z",
+        "rva": "0x15a7f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StringMapCore_f4fce0@@QEAA@XZ",
+        "rva": "0xf52fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiFree_eaca30@@YAXPEAX@Z",
+        "rva": "0xeaca30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SequenceArrayBase_f4fce0@@6B@",
+        "rva": "0x1a51d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiTimeController_f4fce0@@UEAA@XZ",
+        "rva": "0xef82c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiTimeController_f4fce0@@QEAA@XZ",
+        "rva": "0xef8230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SequenceArray_f4fce0@@6B@",
+        "rva": "0x1a51d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk_20cf20c@@3UStringMapEntry_f4fce0@@A",
+        "rva": "0x20cf20c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSAnimNoteListener_f4fce0@@QEAA@XZ",
+        "rva": "0xf6a250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SequenceArray_f4fce0@@UEAA@XZ",
+        "rva": "0xf530e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ActiveSequenceSet_f4fce0@@QEAA@XZ",
+        "rva": "0xf53190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StringMap_f4fce0@@QEAA@XZ",
+        "rva": "0xf52fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SequenceSet_f4fce0@@QEAA@XZ",
+        "rva": "0xf53140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiAVObjectPalette_f4fce0@@@@QEAA@XZ",
+        "rva": "0x226970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

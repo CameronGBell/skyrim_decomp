@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56c8781c6cd1492edb6cfb3a8f28830aed069f5ea3950b8612e6714aeb560081.json",
+  "versions": [
+    {
+      "sha256": "56c8781c6cd1492edb6cfb3a8f28830aed069f5ea3950b8612e6714aeb560081",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?Run@PathSearch_11c8e70@@QEAA_NPEAX0_N@Z",
+        "?GetSingleton@BSWin32TaskletManager_11c8e70@@SAPEAV1@XZ",
+        "?Step@PathSearch_11c8e70@@QEAA_NXZ",
+        "?BuildPath@PathSearch_11c8e70@@QEAAXPEAUSearchNode_11c8e70@@PEAX1@Z"
+      ]
+    }
+  ]
+}

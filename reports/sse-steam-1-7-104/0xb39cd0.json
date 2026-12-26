@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "local-native": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c5535c6c5a97e01a5f9f1563937ecbc9964ac62cad82cf308ac71e5fee110a97",
+        "object_sha256": "94aa74d5b1e13101dd9348260230925d8c417b227306a975713b64af2153398e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/SpliceArray_ac1ed0.h",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c7c9780d3b1ffddc681a60883e469e205f1b19be",
+    "base_sha": "45073f0644bc95122ded1fcde56c27cb42fd4e45",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
-      "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "host_id": "local-native",
+      "loader": "native",
+      "machine": "operator-workstation",
+      "os": "windows"
     },
-    "head_sha": "c1a4f13bec34a4c74113f990ed92611199b5604f",
+    "head_sha": "50fde3b2647b37b4622e24e47bd6267019769ff1",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "e7477902a95bae4f1409c55b273398d7eff23e7a88a5f43e5687d0effb5bf54a",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51875743546,
+    "run_id": 51886561043,
     "rva": "0xb39cd0",
     "schema": 2,
-    "source_sha256": "c3345aa9c3f56318186ffd385fbeef5172f785f30f47eaf6aed54ebfc97c52eb",
+    "source_sha256": "e78d768d801846b3df79090e1f00ed49096a30183186f1ba6173aca67c009ed9",
     "status": "pass",
     "symbols": [
       "?Functionb39cd0@SpliceArray_b39cd0@@QEAAXAEAVhkMemoryAllocator@@HHPEBUElement_b39cd0@@H@Z"
@@ -96,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "local-native",
+      "compiled_on": "local-native",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d286ddce406c595449b4160f3dc089988b937e037358e31efb6d19b070192ef8",
           "code_sections": 1,
-          "object_sha256": "c5535c6c5a97e01a5f9f1563937ecbc9964ac62cad82cf308ac71e5fee110a97"
+          "object_sha256": "94aa74d5b1e13101dd9348260230925d8c417b227306a975713b64af2153398e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/SpliceArray_b39cd0.cpp",
-          "source_revision": "c3345aa9c3f56318186ffd385fbeef5172f785f30f47eaf6aed54ebfc97c52eb"
+          "source_revision": "e78d768d801846b3df79090e1f00ed49096a30183186f1ba6173aca67c009ed9"
         },
         "symbol_map_sha256": "d9711236a2d1cb6c1b5f3bdb46a8930dd7eb57bbd10676b0ed13bfea16ff0131",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/SpliceArray_b39cd0.cpp",
-    "digest": "c3345aa9c3f56318186ffd385fbeef5172f785f30f47eaf6aed54ebfc97c52eb",
+    "digest": "e78d768d801846b3df79090e1f00ed49096a30183186f1ba6173aca67c009ed9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/SpliceArray_ac1ed0.h",

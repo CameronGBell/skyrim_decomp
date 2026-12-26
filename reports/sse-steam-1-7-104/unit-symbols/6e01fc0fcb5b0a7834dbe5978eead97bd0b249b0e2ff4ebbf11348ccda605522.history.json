@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e01fc0fcb5b0a7834dbe5978eead97bd0b249b0e2ff4ebbf11348ccda605522.json",
+  "versions": [
+    {
+      "sha256": "6e01fc0fcb5b0a7834dbe5978eead97bd0b249b0e2ff4ebbf11348ccda605522",
+      "base": null,
+      "added": [
+        "?Allocate@BGSAIWorldLocationRefRadius@@SAPEAV1@AEBV?$NiPointer@VTESObjectREFR@@@@M@Z",
+        "?Allocate@BGSAIWorldLocationRefRadius@@SAPEAV1@AEBV?$NiPointer@VTESObjectREFR@@@@MM@Z",
+        "?g_refRadiusCreator31e7770@@3PEAV?$IBSTCreator@VIAIWorldLocation@@@@EA",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?g_minLocationHeight20a0298@@3MA",
+        "?g_markerBase31df270@@3PEAVTESBoundObject@@EA",
+        "?g_markerBase31df268@@3PEAVTESBoundObject@@EA",
+        "?IsFurniture@TESObjectREFR@@QEBA_NXZ",
+        "?g_furnitureRadius209f9c8@@3MA",
+        "?g_furnitureAngleTolerance20a0e38@@3MA",
+        "?g_radiansPerDegree18121c8@@3MB",
+        "?g_minLocationRadius20a0280@@3MA",
+        "?g_defaultAngleTolerance20a0e98@@3MA",
+        "?g_markerRadius209f9e0@@3MA",
+        "?g_markerAngleTolerance20a0e50@@3MA"
+      ]
+    }
+  ]
+}

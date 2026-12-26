@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4394907c815f05ad8cef1606dccd593291b89d6322a2905ed969b263ad340c8a.json",
+  "versions": [
+    {
+      "sha256": "4394907c815f05ad8cef1606dccd593291b89d6322a2905ed969b263ad340c8a",
+      "base": null,
+      "added": [
+        "?ReleaseListedSingletonsaaa600@@YAXPEAVhkSingletonInitNode@@0@Z",
+        "??0NameMapaaa600@@QEAA@UAllocatorTagaaa600@@@Z",
+        "?Insert@NameMapaaa600@@QEAAXPEBDPEAX@Z",
+        "?Find@NameMapaaa600@@QEBAPEAXPEBDPEAX@Z",
+        "?Functionaa2890@hkReferencedObject@@QEAAXXZ",
+        "??1NameMapaaa600@@QEAA@XZ"
+      ]
+    }
+  ]
+}

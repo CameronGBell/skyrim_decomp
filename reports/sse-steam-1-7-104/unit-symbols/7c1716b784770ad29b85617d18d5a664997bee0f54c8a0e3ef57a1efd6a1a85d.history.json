@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7c1716b784770ad29b85617d18d5a664997bee0f54c8a0e3ef57a1efd6a1a85d.json",
+  "versions": [
+    {
+      "sha256": "7c1716b784770ad29b85617d18d5a664997bee0f54c8a0e3ef57a1efd6a1a85d",
+      "base": null,
+      "added": [
+        "?Functiond454e0@GFxMovieRoot@@QEAAXH@Z",
+        "?Functiond487e0@GFxMovieRoot@@QEBAIXZ",
+        "?Functiond76fd0@Timerd454e0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

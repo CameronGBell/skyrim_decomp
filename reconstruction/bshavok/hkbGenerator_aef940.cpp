@@ -6,6 +6,7 @@
 // 0xaef940 hkbGenerator_aef940::collectActiveNodesLeafFirst
 // CI hash: 0xaef940 ?collectActiveNodesLeafFirst@hkbGenerator_aef940@@QEAAXPEAVhkbBehaviorGraph_accb40@@_NAEAU?$hkArray@UhkbNodeInfo_accb40@@@@PEAVObjaa6680@@PEAU?$hkArray@H@@PEAXAEAV4@AEAUhkbContext_accb40@@15@Z
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbGenerator_aef940.h"
 
 // Collects the active nodes below this generator inside a timer. The context uses the given index map during the walk, and two members

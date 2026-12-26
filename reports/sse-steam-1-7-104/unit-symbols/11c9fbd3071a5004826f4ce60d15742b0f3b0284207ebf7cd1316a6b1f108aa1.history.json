@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/11c9fbd3071a5004826f4ce60d15742b0f3b0284207ebf7cd1316a6b1f108aa1.json",
+  "versions": [
+    {
+      "sha256": "11c9fbd3071a5004826f4ce60d15742b0f3b0284207ebf7cd1316a6b1f108aa1",
+      "base": null,
+      "added": [
+        "__real@38d1b717",
+        "__real@3e99999a",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateLowActorBatch@ProcessLists@@QEAAX_N@Z",
+        "?g_nullHandle219e55c@@3IB",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?done@LowListIndex@@2_NA",
+        "?g_handleTable@@3PAUHandleEntry@@A",
+        "?index@LowListIndex@@2JA",
+        "?count@LowListIndex@@2IA",
+        "?start@LowListIndex@@2IA",
+        "?Function6af250@Actor@@QEAAHXZ",
+        "?secondsPassed@LowListIndex@@2MA",
+        "?hour@LowListIndex@@2MA",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetTimeScale@Calendar@@QEBAMXZ",
+        "?CheckCombatDelayTimer@AIProcess@@QEBA_NXZ",
+        "?Process@Actor@@QEAAXM@Z",
+        "?AddActorToTempChangeList@ProcessLists@@QEAAXPEAVActor@@@Z",
+        "?QueryPerformanceCounterTicks@@YA_JXZ",
+        "?startTime@LowListIndex@@2_JA",
+        "?maxTime@LowListIndex@@2_JA",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

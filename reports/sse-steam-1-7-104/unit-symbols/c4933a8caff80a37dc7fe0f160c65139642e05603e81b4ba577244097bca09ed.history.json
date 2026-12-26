@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4933a8caff80a37dc7fe0f160c65139642e05603e81b4ba577244097bca09ed.json",
+  "versions": [
+    {
+      "sha256": "c4933a8caff80a37dc7fe0f160c65139642e05603e81b4ba577244097bca09ed",
+      "base": null,
+      "added": [
+        "?AdjustDistance@Obj1071780@@QEBAMM@Z",
+        "__real@428bfb85",
+        "__real@3f800000",
+        "?g_blend20d1e00@@3MA"
+      ]
+    }
+  ]
+}

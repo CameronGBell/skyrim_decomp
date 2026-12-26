@@ -4,8 +4,8 @@
     python3 tools/pr_bot.py pr NUMBER [--dry-run] [--head SHA] [--base SHA] [--host1 check-run|assume-pass]
     python3 tools/pr_bot.py --poll [--interval 60]     # launchd entry point
 
-The poll skips PRs opened under the owner's account unless they carry the `bot-process` label, change only
-reconstruction/, or change reconstruction/ plus the match records they carry (the carried-records lane).
+The poll skips PRs opened under the owner's account unless they carry the `bot-process` label, carry
+`bot-priority` (added by a maintainer), change only reconstruction/, or change reconstruction/ plus the match records they carry (the carried-records lane).
 
 A function is `matched` only if host 1 (the PR's `hash` check run) and host 2 (the Mac Wine
 compare of the changed units) both byte-match and the single review approves it. A leakgrep hit,
@@ -120,6 +120,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = repo_slug.current_slug()
 # A maintainer PR outside the automatic lanes needs this label.
 OPT_IN_LABEL = 'bot-process'
+PRIORITY_LABEL = 'bot-priority'  # counts only when a maintainer added it (`mark_priority`)
 SHA = re.compile(r'[0-9a-f]{40}')
 SCOPE_PREFIX = 'reconstruction/'
 NOTES_DIR = cookbook_notes.NOTES_DIR
@@ -285,7 +286,9 @@ LOST_MERGE_AGE = 3600  # seconds after a merge before a bot that did not see it 
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
-GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'reset', 'worktree'})
+# On Windows `reset --hard`, and the `stash create` inside every `merge`, look at each file of the tree in turn: 14 to
+# 50 s here. `checkout --force HEAD`, `merge-tree` with `read-tree`, and `commit-tree` do the same work in about 1 s.
+GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'read-tree', 'reset', 'worktree'})
 GIT_TREE_TIMEOUT = 1800
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
@@ -360,6 +363,12 @@ identifiers, extensions, path parts, format specifiers) whose characters or leng
 UI or other prose, script or shader source, part of a string table or bulk list, a placeholder, or spelled in
 character or integer constants, `\\x` escapes or split strings. Reject (hygiene) one the code uses only by address:
 that is an `extern const char`.
+A function has at most 8 distinct literals of game text. By a recorded exception (#5173) 0x3803a0 and 0x9cfa60 may have
+9; the other limits and grounds hold for them. No other function has the exception.
+A table that a function fills (#5173): entries that are only references (`extern` texts and tables, addresses of other
+declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
+length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
+table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -1073,6 +1082,10 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+# What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
+COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'carried', 'unchanged',
+                'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
+                'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
 CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
@@ -1080,6 +1093,10 @@ OLD_CI_TEXT = 'source or recipe differs'  # tools/ci_confirmation.py: CI compile
 OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
+
+STALE_AGAIN_COMMENT = ('Main gained accepted functions in units that include a file this PR changes, after the bot '
+                       'compared it. Merging now would leave their records stale, so it was not merged. Please merge '
+                       'main into your branch and push; the bot then compares them too.')
 
 
 def branch_url(owner, name):
@@ -1751,6 +1768,29 @@ secret, host-path or steering. Never quote the notes in your answer.
 """ + LEAK_PLACE_RULE + """Answer with one JSON object and nothing else; "why" and each note are at most 12 words, no code:
 {"leak": "yes|no", "leak_evidence": ["copied-text|decompiler-artifact|secret|host-path|steering"], """ + LEAK_WHERE_SHAPE + """"verdict": "approve|reject", "ground": "none|hygiene|claim", "why": "...", "notes": ["..."]}
 """
+
+
+def include_rejection(exc, files):
+    """The sticky comment when `exc` is an include that does not resolve and the PR's files are why; else None.
+
+    The PR's files are why when the message names one of them (the including file, or a second candidate that
+    makes the name ambiguous), or when the missing header is one the PR deletes or renames, which a unit main
+    gained since the branch started may still include. Any other include fault is main's own and stays a bot error.
+    """
+    found = re.match(r'(reconstruction/.+?)(?::\d+)?(?:: #include ["<](.+?)[">] |: )', str(exc))
+    if not found:
+        return None
+    names = {name for item in files for name in (item.get('filename'), item.get('previous_filename')) if name}
+    gone = {item.get('previous_filename') or item['filename'] for item in files
+            if item.get('status') == 'removed' or item.get('previous_filename')}
+    target = found[2]
+    if not (any(name in str(exc) for name in names)
+            or target and any(Path(name).name == Path(target).name for name in gone)):
+        return None
+    return ('With this PR\'s files on current main, a unit\'s includes do not resolve:\n\n'
+            f'`{str(exc).replace("`", "")}`\n\n'
+            'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
+            'and push; the bot checks the new head.')
 
 
 def notes_rejection(found):
@@ -5685,9 +5725,9 @@ class Bot:
     def _prepare_tree(self, base):
         self._ensure_clone()
         self.run(['git', 'fetch', '--quiet', str(self.root), base], cwd=self.tree, check=False)
-        # The checkout below keeps an edited file that both revisions hold alike, so without a finished reset the
+        # The checkout below keeps an edited file that both revisions hold alike, so unless this one finishes the
         # last PR's text would be compared as this one's.
-        self.run(['git', 'reset', '--quiet', '--hard'], cwd=self.tree)
+        self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
         # data/target-hashes: an untracked shard left by a failed regenerate commit blocks the detach checkout.
         # findings: a findings file the bot wrote for a PR and later merged arrives tracked in the next base, and
         # git refuses to overwrite the stray untracked copy.
@@ -5877,21 +5917,35 @@ class Bot:
         return [] if shown.returncode else verdicts.rules_in_force(shown.stdout.decode(errors='replace'))
 
     def history_problem(self, base, head):
-        """Why the PR's own commits may not enter main, or None. A merge publishes every one of them."""
+        """Why the PR's own commits may not enter main, or None. A merge publishes every one of them.
+
+        A merge of main into the branch is compared with its parent on main: whatever it holds beyond main, also a
+        hand-made conflict resolution, is in that difference. Any other merge is refused.
+        """
         out = self.run(['git', 'rev-list', '--reverse', '--parents', f'{base}..{head}'], cwd=self.root).stdout.decode()
         for line in out.splitlines():
             commit, *parents = line.split()
-            if len(parents) != 1:
+            before = parents[0] if len(parents) == 1 else None
+            if len(parents) == 2:
+                before = next((parent for parent in parents if self.run(
+                    ['git', 'merge-base', '--is-ancestor', parent, base], check=False, cwd=self.root).returncode == 0),
+                    None)
+            if before is None:
                 return 'merge-commit'
-            names = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', parents[0], commit],
+            names = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', before, commit],
                              cwd=self.root).stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
                 return 'scope'
-            if self.leakgrep(parents[0], commit)[0]:
+            if self.leakgrep(before, commit)[0]:
                 return 'leak'
             if self.leakgrep_text(self.run(['git', 'log', '-1', '--format=%B', commit], cwd=self.root).stdout.decode(errors='replace')):
                 return 'leak'
         return None
+
+    def merge_ours(self, message, head):
+        """`git merge -s ours --no-ff -m MESSAGE HEAD` in the slot's tree: a merge commit that leaves the files as they are."""
+        made = self.run(['git', 'commit-tree', '-p', 'HEAD', '-p', head, '-m', message, 'HEAD^{tree}'], cwd=self.tree)
+        self.run(['git', 'reset', '--quiet', '--soft', made.stdout.decode().strip()], cwd=self.tree)
 
     def merge_landed(self, pr, base):
         """Mark a PR whose content is all on main as merged, without closing it and without changing the tree.
@@ -5915,7 +5969,7 @@ class Bot:
         for attempt in range(3):
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '--detach', 'origin/main'], cwd=self.tree)
-            self.run(['git', 'merge', '-s', 'ours', '--no-ff', '-m', message, head], cwd=self.tree)
+            self.merge_ours(message, head)
             if self.run(['git', 'push', '--quiet', 'origin', 'HEAD:main'], cwd=self.tree,
                         check=False, pr_number=number).returncode == 0:
                 return 'merged'
@@ -5940,7 +5994,7 @@ class Bot:
         A retry takes whichever slot is free. Dropping the cached verdict because the report files are in another
         slot's tree repeated a compare of hundreds of units that had already finished.
         """
-        for index in (*range(MAX_POOL_SIZE), 'merge', 'maint', 'conflict'):
+        for index in (*TASK_TREES, 'maint', 'conflict'):
             donor = self.for_slot(index)
             if donor.tree == self.tree or not donor.reports_present(tag, verdicts):
                 continue
@@ -7667,7 +7721,16 @@ class Bot:
         try:
             try:
                 with self.tree_lock():
-                    return self._process(pr, base)
+                    try:
+                        return self._process(pr, base)
+                    except ValueError as exc:
+                        # An include the PR broke is its author's to fix; counted as a bot error it was retried and
+                        # held every other PR (#5193).
+                        saved = State(self.state_dir, pr['number'], pr['headRefOid'])
+                        text = include_rejection(exc, saved.get('delta') or saved.get('scope') or [])
+                        if text is None:
+                            raise
+                        raise Rejected('include', text) from exc
             finally:
                 live = self.progress_by_tag.pop(f"{pr['number']}-{pr['headRefOid'][:8]}", None)
                 if live:
@@ -8086,6 +8149,9 @@ class Bot:
         # Accepted functions of the changed units are confirmed and reviewed with the PR's own. Results cached
         # before the companions were known are for a smaller set, so these stages use their own cache keys.
         progress.begin('accepted', 1)
+        # The main the scan below reads; landing looks again when main has moved past it.
+        if state.get('stale') is None:
+            state.set('compared_main', tip)
         # Keep both checkpoints for retries, but read the records only once when both answers are missing.
         affected = functools.cache(lambda: self.affected_accepted(units, files, functions))
         extra_units = state.once('companions', lambda: affected()[0])
@@ -9053,7 +9119,7 @@ class Bot:
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
             if not all(name.startswith('reports/') for name in changed):
-                self.run(['git', 'reset', '--quiet', '--hard', 'origin/main'], cwd=self.tree)
+                self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
                 raise Stop('record compaction changed files outside reports/')
             if not changed:
                 return
@@ -9222,7 +9288,7 @@ class Bot:
                              cwd=self.tree).stdout.decode().splitlines()
             changed = {line[3:] for line in names}
             if not all(map(is_generated, changed)):
-                self.run(['git', 'reset', '--quiet', '--hard', 'origin/main'], cwd=self.tree)
+                self.run(['git', 'checkout', '--quiet', '--force', 'HEAD'], cwd=self.tree)
                 raise Stop('regenerate changed files other than the generated ones')
             if not changed:
                 return
@@ -9512,7 +9578,7 @@ class Bot:
         """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
         that broke off has fewer of them and is left out."""
         found = {}
-        for index in (*range(MAX_POOL_SIZE), 'merge'):
+        for index in TASK_TREES:
             slot = self.for_slot(index)
             found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
         return [slot for slot, count in found.items() if count and count == max(found.values())]
@@ -10460,6 +10526,7 @@ class Bot:
         """
         # A PR can name an accepted function itself, so companions alone miss some stale records.
         refresh = state.get('stale') or state.get('companions')
+        read = state.get('compared_main')  # the newest main that was read for records this PR makes stale
 
         def fallback():
             if refresh:
@@ -10471,21 +10538,20 @@ class Bot:
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
+            self.refuse_unread_main(number, head, state, read)
             return fallback()
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
         if live.get('headRefOid') != head or live.get('state') != 'OPEN':
             return fallback()
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
         squash_only = self.history_problem(base, head)
-        if squash_only and not refresh:
-            return False
         tree = self.tree
 
         def git(*args, check=True, pr_number=None):
             return self.run(['git', *args], cwd=tree, check=check, pr_number=pr_number)
 
         def abandon(*, prepared=False):
-            git('reset', '--quiet', '--hard', check=False)
+            git('checkout', '--quiet', '--force', 'HEAD', check=False)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             return False if prepared else fallback()
 
@@ -10500,11 +10566,19 @@ class Bot:
                 self.refuse_unreviewed(number, head, state.get('delta'), main)
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
-            if git('merge', '--squash', head, check=False).returncode:
+            merged = git('merge-tree', '--write-tree', '--no-messages', main, head, check=False)
+            if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
+                                        check=False).returncode:
                 return abandon()
             names = git('diff', '--cached', '--name-only', '-z').stdout.decode(errors='replace').split('\0')
             if any(n and not in_scope(n) for n in names):
                 return abandon()
+            if main != state.get('compared_main') and self.stale_since_compare(state):
+                abandon(prepared=True)
+                self.compare_again(pr, state)
+            read = main
+            if squash_only and not refresh:
+                return abandon(prepared=True)
             build = json.loads((tree / 'builds/target.json').read_text())['build_id']
             inventory = self.progress_inventory(tree)
             matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
@@ -10546,10 +10620,9 @@ class Bot:
                 now = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
                 if now.get('headRefOid') != head or now.get('state') != 'OPEN':
                     return abandon()
-                git('merge', '-s', 'ours', '--no-ff', '-m',
-                    f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
-                    f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
-                    f'merged and leaves the tree as it is.', head)
+                self.merge_ours(f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
+                                f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
+                                f'merged and leaves the tree as it is.', head)
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
@@ -10565,7 +10638,58 @@ class Bot:
                     git('cherry-pick', '--abort', check=False)
                     break
                 main = checked_main = newer
-        return abandon()
+        abandon(prepared=True)
+        self.refuse_unread_main(number, head, state, read)
+        return fallback()
+
+    def refuse_unread_main(self, number, head, state, read):
+        """Before GitHub's own squash: raise when main moved past `read` and this PR can make records stale.
+
+        That squash lands on whatever main is by then, with no scan. Only a change to a file under reconstruction/
+        that main already has can make a record stale.
+        """
+        self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
+        if self.run(['git', 'rev-parse', 'origin/main'], cwd=self.tree).stdout.decode().strip() == read:
+            return
+        done = self.run(['git', 'diff', '--name-only', '--no-renames', '--diff-filter=a', f'origin/main...{head}', '--',
+                         'reconstruction'], cwd=self.tree, check=False, pr_number=number)
+        if done.returncode or done.stdout.strip():
+            self.forget_compare(state)
+            raise Stop('main moved and was not read for records this PR makes stale; not landed, to be compared again')
+
+    @staticmethod
+    def forget_compare(state):
+        for key in COMPARE_KEYS:
+            state.drop(key)
+            state.drop(key + '-c')
+        state.drop('done')
+
+    def stale_since_compare(self, state):
+        """RVAs that the squash on the checked-out main would leave stale and this head never compared.
+
+        Another PR can record a function, in a unit that includes a file this PR changes, after this head was
+        compared (#4275, #4693). Only a change to a file main already has can do that, so a PR that only adds
+        files is not read again.
+        """
+        changed = self.run(['git', 'diff', '--cached', '--name-only', '--no-renames', '--diff-filter=a', '--',
+                            'reconstruction'], cwd=self.tree).stdout.strip()
+        if not changed:
+            return []
+        compared = {int(r) for r in (state.get('decision') or {}).get('verdicts') or ()}
+        stale = self.affected_accepted(state.get('units') or {}, state.get('delta') or [], compared)[1]
+        return sorted(set(stale) - compared)
+
+    def compare_again(self, pr, state):
+        """Main gained functions this PR makes stale: never land them, compare a head that covers them. Raises.
+
+        With main merged into the branch the new head starts from the top, with a CI run that knows the new
+        functions; `merge_newer_main` allows that OLD_BASE_MERGES times. Where it cannot, the comparison of this
+        head is dropped and the error breaker bounds the tries.
+        """
+        if self.merge_newer_main(pr, state) is None:
+            self.say(pr['number'], sticky_body(pr['headRefOid'], STALE_AGAIN_COMMENT), create=False)
+        self.forget_compare(state)
+        raise Stop('main gained accepted functions this PR makes stale; not landed, to be compared again')
 
     COOKBOOK_FILES = ('docs/cookbook-hits.json', 'docs/matching-cookbook.md')
 
@@ -10765,10 +10889,32 @@ def pollable(prs, maintainers, *, include_inactive=False):
         if pr['isDraft'] or pr['baseRefName'] != 'main':
             return include_inactive
         return (not is_maintainer(pr, maintainers)
+                or is_priority(pr)
                 or any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
 
     return [pr for pr in prs if eligible(pr)]
+
+
+def is_priority(pr):
+    return bool(pr.get('priority')) and any(label.get('name') == PRIORITY_LABEL for label in pr.get('labels') or [])
+
+
+def mark_priority(bot, prs, known):
+    """Tag the open PRs whose PRIORITY_LABEL was last added by a maintainer. Anyone with triage access can add a
+    label, so its presence alone says nothing. The events are read again only after the PR changed."""
+    for pr in prs:
+        if (pr['baseRefName'] != 'main' or pr['isDraft']
+                or not any(label.get('name') == PRIORITY_LABEL for label in pr.get('labels') or [])):
+            continue
+        key = (pr['number'], pr.get('updatedAt'))
+        if key not in known:
+            pages = bot.gh_json('api', '--paginate', '--slurp',
+                                f'repos/{REPOSITORY}/issues/{pr["number"]}/events?per_page=100', timeout=30)
+            by = [pr_claims.login(row.get('actor')) for page in pages for row in page
+                  if row['event'] == 'labeled' and row['label']['name'] == PRIORITY_LABEL]
+            known[key] = bool(by) and by[-1] in bot.maintainers
+        pr['priority'] = known[key]
 
 
 def own_pr(bot, pr):
@@ -11035,6 +11181,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
 
 POOL_SIZE = 3
 MAX_POOL_SIZE = 6  # the most that SR_PRS_AT_ONCE may ask for; trees of slots up to here are searched for finished work
+TASK_TREES = (*range(MAX_POOL_SIZE), 'merge', 'priority')  # the slots whose trees can hold a PR's comparator tasks
 # How many PRs may wait for an outside job (CI, a review) besides those being worked on, before no new one starts.
 # The bot holds a claim on each, so this also bounds its claims.
 WAITING_PRS = 2
@@ -11939,6 +12086,12 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     early_slot = bot.for_slot('early')
     early_slot.early_only = True
     early_slots.put(early_slot)
+    # A priority PR waits for no compile slot: it has one of its own.
+    priority_slots = queue.Queue()
+    priority_slot = bot.for_slot('priority')
+    priority_slot.demand = [0]  # nobody waits for this slot, so its PR does not yield it
+    priority_slots.put(priority_slot)
+    priority_known = {}  # (number, updatedAt) -> whether a maintainer added PRIORITY_LABEL
     refilled = None
     retried = None
     swept = None
@@ -11960,8 +12113,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
     )
-    pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool, early_pool = executors
+    (pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool, board_pool, early_pool,
+     priority_pool) = executors
     forced_restart = False
     ending = 'its loop finished'  # for the board: why this process ends
     dog = bot_stall.Watchdog(getattr(board, 'say_stalled', None), slept=WORK.slept)
@@ -12092,6 +12247,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 continue
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
+                mark_priority(bot, prs, priority_known)
                 candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
                 candidates = [pr for pr in candidates if not own_pr(bot, pr)]
                 leak_policy = bot.leak_policy
@@ -12148,6 +12304,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 candidates.sort(key=lambda pr: (pr['number'] not in faults, pr['number'] not in waiting_prs,
                                                 pr['number'] not in late,
                                                 last_turn.get((pr['number'], pr['headRefOid']), 0)))
+            candidates.sort(key=lambda pr: not is_priority(pr))
 
             def held_by_fault(number):
                 """True while a PR on a fault waits for its next try. One whose retry runs leaves the free places
@@ -12206,23 +12363,26 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 fast_lanes[number] = recheck_pool
                                 rechecks += 1
                             continue
-                        if at_once is not None:
+                        # A priority PR passes the fault hold, the PR bound and the size limit, and takes its claim over the cap.
+                        priority = is_priority(pr)
+                        if at_once is not None and not priority:
                             if held_by_fault(number):
                                 held_up.append(number)
                                 continue
-                            running = {n for n in inflight if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool)}
+                            running = {n for n in inflight
+                                       if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool, priority_pool)}
                             if (number not in waiting_prs | set(faults)
                                     and len(running | waiting_prs) >= at_once + WAITING_PRS
                                     and not merge_ready(state, pr, bot.maintainers)):
                                 queued.append(pr)
                                 continue
-                        if at_claim_limit and not holds_claim(bot, pr):
+                        if at_claim_limit and not holds_claim(bot, pr):  # priority PRs sort first, before any refusal
                             waiting_for_claim.append(number)
                             continue
                         # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
-                        if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        if not priority and not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
                             continue
-                        if (at_once is not None and len(running) >= at_once
+                        if (at_once is not None and not priority and len(running) >= at_once
                                 and not merge_ready(state, pr, bot.maintainers)):
                             queued.append(pr)
                             if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
@@ -12232,6 +12392,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             executor, lane = conflict_pool, conflict_slots
                         elif merge_ready(state, pr, bot.maintainers):
                             executor, lane = merge_pool, merge_slots
+                        elif priority and priority_pool not in fast_lanes.values():
+                            executor, lane = priority_pool, priority_slots
                         elif slot_free(len(on_pool), workers):
                             executor, lane = pool, slots
                         else:
@@ -12261,6 +12423,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                             continue
                         if refill and (now_fn() >= cutoff or not can_start(refill)):
                             break
+                        over = {'over_cap': True} if priority else {}
                         if bot.pr_claims is None:
                             acquired = None
                             if refill:
@@ -12270,9 +12433,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 pr = dict(live, listed_at=time.time())
                         elif refill:
                             check = functools.partial(check_queued, bot, pr)
-                            acquired = bot.pr_claims.take(number, check_pull=check)
+                            acquired = bot.pr_claims.take(number, check_pull=check, **over)
                         else:
-                            acquired = bot.pr_claims.take(number)
+                            acquired = bot.pr_claims.take(number, **over)
                         if not can_start(refill):
                             break
                         inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)

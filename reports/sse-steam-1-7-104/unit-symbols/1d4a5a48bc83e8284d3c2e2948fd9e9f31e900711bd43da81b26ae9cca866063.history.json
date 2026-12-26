@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1d4a5a48bc83e8284d3c2e2948fd9e9f31e900711bd43da81b26ae9cca866063.json",
+  "versions": [
+    {
+      "sha256": "1d4a5a48bc83e8284d3c2e2948fd9e9f31e900711bd43da81b26ae9cca866063",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?CopyMembers@BSPSysArrayEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "_Init_thread_epoch",
+        "?CopyMembers@NiPSysVolumeEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?SetSize@?$NiTArrayfa3e90@VNiAVObject@@@@QEAAXI@Z",
+        "?$TSS0@?1??SetAt@?$NiTArrayfa3e90@VNiAVObject@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@4HA",
+        "?empty@?1??SetAt@?$NiTArrayfa3e90@VNiAVObject@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@4V3@B",
+        "_Init_thread_header",
+        "??__Fempty@?1??SetAt@?$NiTArrayfa3e90@VNiAVObject@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

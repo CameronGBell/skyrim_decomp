@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9f95f008f0cb897099c03ff15921e317a53fe087c40193e5c966cca7d82a26e.json",
+  "versions": [
+    {
+      "sha256": "f9f95f008f0cb897099c03ff15921e317a53fe087c40193e5c966cca7d82a26e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load@BGSAcousticSpace@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function1e6900@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "?SetFormFlag1e60b0@@YAXPEAVTESForm@@_N@Z",
+        "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "??0AutoScrapBuffer@@QEAA@_K0@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?Function1e6640@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

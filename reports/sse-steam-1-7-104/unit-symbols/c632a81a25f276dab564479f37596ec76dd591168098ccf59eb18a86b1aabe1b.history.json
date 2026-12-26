@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c632a81a25f276dab564479f37596ec76dd591168098ccf59eb18a86b1aabe1b.json",
+  "versions": [
+    {
+      "sha256": "c632a81a25f276dab564479f37596ec76dd591168098ccf59eb18a86b1aabe1b",
+      "base": null,
+      "added": [
+        "?HasVertexColors@BSWaterShaderProperty_152d3a0@@QEBA_NPEBVBSGeometry_152d3a0@@@Z"
+      ]
+    }
+  ]
+}

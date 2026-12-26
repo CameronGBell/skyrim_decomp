@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33d6403d5d6688bcf48f967386493f1a74169e76c6b2f77a2c8ed7a19a2dcdfe.json",
+  "versions": [
+    {
+      "sha256": "33d6403d5d6688bcf48f967386493f1a74169e76c6b2f77a2c8ed7a19a2dcdfe",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?deflate_fast@@YA?AW4block_state@@PEAUinternal_state@@H@Z",
+        "fill_window",
+        "?longest_match@@YAIPEAUinternal_state@@I@Z",
+        "?_length_code@@3QBEB",
+        "?_dist_code@@3QBEB",
+        "_tr_flush_block",
+        "_tr_flush_bits",
+        "memcpy",
+        "?flush_pending_inlined@@YAXPEAUz_stream@@@Z"
+      ]
+    }
+  ]
+}

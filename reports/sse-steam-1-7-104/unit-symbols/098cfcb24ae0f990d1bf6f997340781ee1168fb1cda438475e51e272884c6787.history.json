@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/098cfcb24ae0f990d1bf6f997340781ee1168fb1cda438475e51e272884c6787.json",
+  "versions": [
+    {
+      "sha256": "098cfcb24ae0f990d1bf6f997340781ee1168fb1cda438475e51e272884c6787",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Prepare@BSXAudio2GameSound@@UEAA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSampleCount@BSXAudio2DataSrc@@QEBAIXZ",
+        "?Functioncdc240@BSXAudio2DataSrc@@QEBAII@Z",
+        "?g_xAudio2Audio3273b28@@3PEAVBSXAudio2Audio@@EA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Functioncd7630@BSXAudio2Audio@@QEAAPEAVIXAudio2SourceVoice@@PEBUtWAVEFORMATEX@@PEBV?$BSTSmallArray@I$01@@PEAUIXAudio2VoiceCallback@@_N@Z",
+        "?Functioncd53d0@BSXAudio2GameSound@@QEAAI_N@Z",
+        "?GetStreamPacket@BSXAudio2DataSrc@@SAPEAUStreamPacket@@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

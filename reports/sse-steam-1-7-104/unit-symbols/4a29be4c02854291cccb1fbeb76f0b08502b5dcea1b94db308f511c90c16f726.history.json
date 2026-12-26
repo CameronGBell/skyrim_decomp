@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a29be4c02854291cccb1fbeb76f0b08502b5dcea1b94db308f511c90c16f726.json",
+  "versions": [
+    {
+      "sha256": "4a29be4c02854291cccb1fbeb76f0b08502b5dcea1b94db308f511c90c16f726",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitScripts@TESObjectREFR@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e640@@YAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV1@PEAVTESObjectREFR@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?SendEvent@?$BSTEventSource@UTESInitScriptEvent@@@@QEAAXPEBUTESInitScriptEvent@@@Z",
+        "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?InitScripts@InventoryChanges@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1TESInitScriptEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

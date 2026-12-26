@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d38803edd8e9e53b679efc96a332b0afaf5158b43d3547c7e068d912a22fc317.json",
+  "versions": [
+    {
+      "sha256": "d38803edd8e9e53b679efc96a332b0afaf5158b43d3547c7e068d912a22fc317",
+      "base": null,
+      "added": [
+        "?Function490310@@YAXPEAUActor_490310@@PEAUArg_490310@@@Z",
+        "?GetMgr_490310@@YAPEAXXZ",
+        "?g_key_490310@@3_KA",
+        "?LookupFactory_490310@@YAPEAUFactory_490310@@PEAXPEB_K@Z",
+        "?InitObj_490310@@YAXPEAUObj_490310@@PEAUHandler_490310@@@Z",
+        "?ApplyObj_490310@@YAXPEAUObj_490310@@PEAUArg_490310@@I@Z",
+        "?Fallback_490310@@YAXPEAUArg_490310@@@Z"
+      ]
+    }
+  ]
+}

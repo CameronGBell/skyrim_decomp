@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99ed977ea1302de12089155fae8834df1b4f99e4d31c1692fad9118ef2aa98ba.json",
+  "versions": [
+    {
+      "sha256": "99ed977ea1302de12089155fae8834df1b4f99e4d31c1692fad9118ef2aa98ba",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddChangeFlags@BGSSaveLoadChangesMap@@QEAAXIUBGSChangeFlags@@@Z",
+        "?SetChangeFlags@BGSSaveLoadChangesMap@@QEAAXIUBGSChangeFlags@@@Z",
+        "?RemoveChangeFlags@BGSSaveLoadChangesMap@@QEAA_NIUBGSChangeFlags@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UChangesMapTraits@@@@QEAA_NAEBIAEBUBGSFormChanges@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z",
+        "?Remove@FormChangesMap@@QEAA_NAEBIAEAUBGSFormChanges@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z"
+      ]
+    }
+  ]
+}

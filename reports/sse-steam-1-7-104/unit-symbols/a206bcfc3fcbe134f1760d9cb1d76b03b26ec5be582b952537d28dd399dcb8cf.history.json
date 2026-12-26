@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a206bcfc3fcbe134f1760d9cb1d76b03b26ec5be582b952537d28dd399dcb8cf.json",
+  "versions": [
+    {
+      "sha256": "a206bcfc3fcbe134f1760d9cb1d76b03b26ec5be582b952537d28dd399dcb8cf",
+      "base": null,
+      "added": [
+        "local-ysnvgu7t-by4ejmb6-gmfbnu3f-znqwsdxh-gui2fxi7-573glix5-gyoa",
+        "?hkpPointToPathConstraintDataOrientationConstraintTypeEnum@@3PEBUhkClassEnum@@EB",
+        "?hkpPointToPathConstraintDataMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

@@ -53,7 +53,8 @@ NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,6
 # pr_bot.LAYOUT_DIFFERS repeats it (a test keeps them equal; the bot does not import this module).
 LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
-             'tools/verifier/vs2015', 'tools/verifier/pinned/',
+             'tools/verifier/vs2015', 'tools/verifier/vs2005',
+             'tools/verifier/pinned/',
              'tools/target_hashes.py', 'tools/contrib.py', 'tools/object_shape.py', 'tools/contributor_standing.py',
              'tools/build_leaderboard.py', 'tools/build_model_trend.py', '.gitattributes',
              '.github/workflows/ci-target-hash.yml')

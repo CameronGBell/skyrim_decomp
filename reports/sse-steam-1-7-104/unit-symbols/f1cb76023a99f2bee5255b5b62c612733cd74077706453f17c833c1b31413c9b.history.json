@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1cb76023a99f2bee5255b5b62c612733cd74077706453f17c833c1b31413c9b.json",
+  "versions": [
+    {
+      "sha256": "f1cb76023a99f2bee5255b5b62c612733cd74077706453f17c833c1b31413c9b",
+      "base": null,
+      "added": [
+        "__imp_WinHttpCloseHandle",
+        "__imp_GetLastError",
+        "__imp_WinHttpReadData",
+        "?Function1446dc0@@YAXPEAUDownload1446dc0@@I@Z",
+        "?Function1446a90@@YAXPEAUHandleState1446a90@@@Z",
+        "?Resize@?$InlineVector127af60@E$0BPKA@@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

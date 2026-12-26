@@ -5,6 +5,7 @@
 // 0xb31ce0 hkOArchive_b31ce0::Functionb31ce0
 // CI hash: 0xb31ce0 ?Functionb31ce0@hkOArchive_b31ce0@@QEAAXW4MemberType_b31ce0@@HHPEAX@Z
 // Adapted bodies: the error report, from hkGskShape::convertVertexIdsToVertices (reconstruction/bshavok/hkGskShape_1152ef0.cpp, MIT).
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkOArchive_b31ce0.h"
 
 // Writes an array of plain values. Vectors and matrices are written as an array of their four-byte parts; for a

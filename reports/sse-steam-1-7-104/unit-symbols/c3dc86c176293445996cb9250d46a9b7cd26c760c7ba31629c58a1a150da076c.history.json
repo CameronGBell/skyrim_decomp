@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c3dc86c176293445996cb9250d46a9b7cd26c760c7ba31629c58a1a150da076c.json",
+  "versions": [
+    {
+      "sha256": "c3dc86c176293445996cb9250d46a9b7cd26c760c7ba31629c58a1a150da076c",
+      "base": null,
+      "added": [
+        "local-wq4etnwu-5juo7jqk-o4jr2chy-gbdxgcpc-b7ipsyn3-cywqqbq4-767a",
+        "?hkbStateMachineStartStateModeEnum@@3PEBUhkClassEnum@@EB",
+        "?hkbStateMachineMembers@@3PAUhkClassMember@@A",
+        "?hkbStateMachineStateMachineSelfTransitionModeEnum@@3PEBUhkClassEnum@@EB"
+      ]
+    }
+  ]
+}

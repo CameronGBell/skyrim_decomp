@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aca9e47526c6eba669d548cbb32fae43d507c299c384540e139af42949023568.json",
+  "versions": [
+    {
+      "sha256": "aca9e47526c6eba669d548cbb32fae43d507c299c384540e139af42949023568",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3a2ec33e",
+        "?UpdateSunOcclusionTestResults@BSShaderAccumulator@@QEAAXXZ",
+        "?gSunOcclusionRenderer@@3VSunOcclusionRenderer@@A",
+        "?QueryOcclusionPixels@SunOcclusionRenderer@@QEAAIPEAX_N1@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56852bed0fc217794bb4575609f4eaf981878ecedfb4318884a05e076a174bbe.json",
+  "versions": [
+    {
+      "sha256": "56852bed0fc217794bb4575609f4eaf981878ecedfb4318884a05e076a174bbe",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functioneaea80@@YAXPEAUInitOptions_eaea80@@@Z",
+        "?g_memContext_eaea80_tls_0x768@@3IA",
+        "?g_options_eaea80@@3PEAUInitOptions_eaea80@@EA",
+        "?g_heapState_eaea80@@3IA",
+        "?g_heap_eaea80@@3UHeap_eaea80@@A",
+        "?Ensure@Heap_eaea80@@QEAAXPEAI@Z",
+        "?Allocate@Heap_eaea80@@QEAAPEAX_KI_N@Z",
+        "??0InitOptions_eaea80@@QEAA@XZ",
+        "?g_ownedOptions_eaea80@@3_NA",
+        "?InitSystem_eaea80@@YAXPEAUInitOptions_eaea80@@@Z",
+        "?g_initCallback_eaea80@@3P6AXXZEA",
+        "?g_hookCount_eaea80@@3IA",
+        "?g_hooks_eaea80@@3PAP6AXXZA",
+        "?g_initialized_eaea80@@3_NA",
+        "??1MemContextGuard_eaea80@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

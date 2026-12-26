@@ -5,6 +5,7 @@
 // 0xb9cb80 hkpCharacterProxy::~hkpCharacterProxy
 // CI hash: 0xb9cb80 ??1hkpCharacterProxy@@UEAA@XZ
 // Adapted bodies: none
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkpCharacterProxy_b9cb80.h"
 
 // Takes the character out of the listener lists of the bodies, the phantoms and the trigger volumes it knows, takes its property off its

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ysnvgu7t-by4ejmb6-gmfbnu3f-znqwsdxh-gui2fxi7-573glix5-gyoa": {
+      "rva": 880592,
+      "size": 15
+    },
+    "?hkpPointToPathConstraintDataOrientationConstraintTypeEnum@@3PEBUhkClassEnum@@EB": {
+      "rva": 34353160,
+      "size": null
+    },
+    "?hkpPointToPathConstraintDataMembers@@3PAUhkClassMember@@A": {
+      "rva": 34354384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ysnvgu7t-by4ejmb6-gmfbnu3f-znqwsdxh-gui2fxi7-573glix5-gyoa",
+        "rva": "0xd6fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpPointToPathConstraintDataOrientationConstraintTypeEnum@@3PEBUhkClassEnum@@EB",
+        "rva": "0x20c3008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkpPointToPathConstraintDataMembers@@3PAUhkClassMember@@A",
+        "rva": "0x20c34d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

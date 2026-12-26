@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function285cf0@@YAXPEBUEventData_285cf0@@@Z": {
+      "rva": 2645232,
+      "size": 256
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VRefObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VRefObject_285cf0@@@@AEAV?$NiPointer@VRefObject_285cf0@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?g_player_285cf0@@3PEAVPlayerObject_285cf0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VActorObject_285cf0@@@@AEAV?$NiPointer@VActorObject_285cf0@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?SetTarget_285cf0@PlayerObject_285cf0@@QEAAXPEAVActorObject_285cf0@@@Z": {
+      "rva": 6998240,
+      "size": null
+    },
+    "?g_nullHandle_285cf0@@3V?$BSPointerHandle@VRefObject_285cf0@@@@A": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateRefHandle_285cf0@@YAXPEAV?$BSPointerHandle@VRefObject_285cf0@@@@PEAVRefObject_285cf0@@@Z": {
+      "rva": 1566272,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRefObject_285cf0@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$NiPointer@VRefObject_285cf0@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    },
+    "??1?$NiPointer@VActorObject_285cf0@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function285cf0@@YAXPEBUEventData_285cf0@@@Z",
+        "rva": "0x285cf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VRefObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VRefObject_285cf0@@@@AEAV?$NiPointer@VRefObject_285cf0@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_285cf0@@3PEAVPlayerObject_285cf0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@SA_NAEBV?$BSPointerHandle@VActorObject_285cf0@@@@AEAV?$NiPointer@VActorObject_285cf0@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTarget_285cf0@PlayerObject_285cf0@@QEAAXPEAVActorObject_285cf0@@@Z",
+        "rva": "0x6ac8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullHandle_285cf0@@3V?$BSPointerHandle@VRefObject_285cf0@@@@A",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle_285cf0@@YAXPEAV?$BSPointerHandle@VRefObject_285cf0@@@@PEAVRefObject_285cf0@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRefObject_285cf0@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActorObject_285cf0@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VRefObject_285cf0@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActorObject_285cf0@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

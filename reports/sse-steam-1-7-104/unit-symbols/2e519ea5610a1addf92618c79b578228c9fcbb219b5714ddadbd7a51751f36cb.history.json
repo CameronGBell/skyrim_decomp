@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e519ea5610a1addf92618c79b578228c9fcbb219b5714ddadbd7a51751f36cb.json",
+  "versions": [
+    {
+      "sha256": "2e519ea5610a1addf92618c79b578228c9fcbb219b5714ddadbd7a51751f36cb",
+      "base": null,
+      "added": [
+        "local-tqvzn4ft-rhjplpx6-mutup56s-j4elfymt-eo6b5v3d-dmqly4ik-7laa",
+        "?hkpConstraintMotorMotorTypeEnum@@3PEBUhkClassEnum@@EB",
+        "?hkpConstraintMotorMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

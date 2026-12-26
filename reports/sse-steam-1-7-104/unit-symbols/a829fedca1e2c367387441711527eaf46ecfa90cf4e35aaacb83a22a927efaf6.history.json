@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a829fedca1e2c367387441711527eaf46ecfa90cf4e35aaacb83a22a927efaf6.json",
+  "versions": [
+    {
+      "sha256": "a829fedca1e2c367387441711527eaf46ecfa90cf4e35aaacb83a22a927efaf6",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "?GetCollisionShape@ConeProjectile@@UEAAPEAVbhkShape@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0bhkRefObject@@QEAA@XZ",
+        "??_7bhkShape@@6B@",
+        "?objectCount@bhkShape@@2IA",
+        "??_7bhkSphereRepShape@@6B@",
+        "?objectCount@bhkSphereRepShape@@2IA",
+        "??_7bhkConvexShape@@6B@",
+        "?objectCount@bhkConvexShape@@2IA",
+        "??_7bhkSphereShape@@6B@",
+        "?objectCount@bhkSphereShape@@2IA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1bhkConvexShape@@UEAA@XZ"
+      ]
+    }
+  ]
+}

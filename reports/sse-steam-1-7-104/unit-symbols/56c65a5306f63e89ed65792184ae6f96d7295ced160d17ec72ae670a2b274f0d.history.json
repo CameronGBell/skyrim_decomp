@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/56c65a5306f63e89ed65792184ae6f96d7295ced160d17ec72ae670a2b274f0d.json",
+  "versions": [
+    {
+      "sha256": "56c65a5306f63e89ed65792184ae6f96d7295ced160d17ec72ae670a2b274f0d",
+      "base": null,
+      "added": [
+        "?Function78e0a0@PlayerSkills@@QEAAXW4ActorValue@@I@Z",
+        "?Function78dcb0@PlayerSkills@@QEAAXW4ActorValue@@MPEAVTESForm@@I_N2@Z"
+      ]
+    }
+  ]
+}

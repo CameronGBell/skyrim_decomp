@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19006eab8a3900748249613e718314f56ced8164c64cac7fd670050cbe2ea048.json",
+  "versions": [
+    {
+      "sha256": "19006eab8a3900748249613e718314f56ced8164c64cac7fd670050cbe2ea048",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?RemoveTempEffectsForCell@ProcessLists@@QEAAXPEBVTESObjectCELL@@@Z",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?Function789ef0@@YAXAEAV?$BSTArray@V?$NiPointer@VBSTempEffect@@@@@@AEBUCellEffectPredicate@@@Z",
+        "?g_decalManager21a3df8@@3PEAVBGSDecalManager@@EA",
+        "?RemoveAllDecalsFromCell@BGSDecalManager@@QEAAXPEBVTESObjectCELL@@@Z",
+        "??1?$BSAutoLock@VSpinLock6437f0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

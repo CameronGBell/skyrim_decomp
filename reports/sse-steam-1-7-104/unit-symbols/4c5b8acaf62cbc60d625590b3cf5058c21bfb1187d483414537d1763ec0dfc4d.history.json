@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c5b8acaf62cbc60d625590b3cf5058c21bfb1187d483414537d1763ec0dfc4d.json",
+  "versions": [
+    {
+      "sha256": "4c5b8acaf62cbc60d625590b3cf5058c21bfb1187d483414537d1763ec0dfc4d",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckDualCastCost@CombatBehaviorContextMagic@@QEBA_NXZ",
+        "?Enter@CombatBehaviorPrepareDualCast@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CalculateCost@MagicItem@@QEAAMPEAVActor@@@Z",
+        "?Function4221c0@@YAMPEAVActorValueOwner@@M@Z",
+        "?GetCostActorValue@MagicItem@@QEAA?AW4ActorValue@@H@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?CheckDualCastSpells@CombatBehaviorContextMagic@@QEAA_NXZ",
+        "?CheckStartCast@CombatBehaviorContextMagic@@QEAA_NXZ",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ"
+      ]
+    }
+  ]
+}

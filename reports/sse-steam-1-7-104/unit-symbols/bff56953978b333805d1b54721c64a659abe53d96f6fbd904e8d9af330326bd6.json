@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateControllerSprint@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7738512,
+      "size": 450
+    },
+    "?Function6d3890@Actor@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 7157904,
+      "size": null
+    },
+    "?HasSyncSprint@TESObjectREFR@@QEAA_NXZ": {
+      "rva": 7007312,
+      "size": null
+    },
+    "?g_playerControls31a5698@@3PEAVPlayerControls@@EA": {
+      "rva": 52057752,
+      "size": null
+    },
+    "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z": {
+      "rva": 7214384,
+      "size": null
+    },
+    "?IsRunning@Actor@@QEBA_NXZ": {
+      "rva": 6767264,
+      "size": null
+    },
+    "?IsBlocking@Actor@@QEBA_NXZ": {
+      "rva": 7008096,
+      "size": null
+    },
+    "?Function674890@Actor@@QEBA_NXZ": {
+      "rva": 6768784,
+      "size": null
+    },
+    "?IsOverEncumbered@Actor@@QEBA_NXZ": {
+      "rva": 6840256,
+      "size": null
+    },
+    "?g_sprintStopThreshold20b82d8@@3VSetting@@A": {
+      "rva": 34308824,
+      "size": null
+    },
+    "?DoAction@PlayerControls@@QEAA_NW4DEFAULT_OBJECT@@W4ACTIONPRIORITY@ActionInput@@@Z": {
+      "rva": 8053824,
+      "size": null
+    },
+    "??1?$NiPointer@VActor@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateControllerSprint@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x761490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6d3890@Actor@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x6d3890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasSyncSprint@TESObjectREFR@@QEAA_NXZ",
+        "rva": "0x6aec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "rva": "0x31a5698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z",
+        "rva": "0x6e1530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsRunning@Actor@@QEBA_NXZ",
+        "rva": "0x6742a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsBlocking@Actor@@QEBA_NXZ",
+        "rva": "0x6aef60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function674890@Actor@@QEBA_NXZ",
+        "rva": "0x674890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOverEncumbered@Actor@@QEBA_NXZ",
+        "rva": "0x685fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sprintStopThreshold20b82d8@@3VSetting@@A",
+        "rva": "0x20b82d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoAction@PlayerControls@@QEAA_NW4DEFAULT_OBJECT@@W4ACTIONPRIORITY@ActionInput@@@Z",
+        "rva": "0x7ae440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

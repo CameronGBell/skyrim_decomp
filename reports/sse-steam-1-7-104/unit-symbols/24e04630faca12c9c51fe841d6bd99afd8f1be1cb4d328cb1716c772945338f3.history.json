@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24e04630faca12c9c51fe841d6bd99afd8f1be1cb4d328cb1716c772945338f3.json",
+  "versions": [
+    {
+      "sha256": "24e04630faca12c9c51fe841d6bd99afd8f1be1cb4d328cb1716c772945338f3",
+      "base": null,
+      "added": [
+        "?deflate@@YAHPEAUz_stream@@H@Z",
+        "?crc32_direct@@YAKKPEBEI@Z",
+        "?adler32@@YAKKPEBEI@Z",
+        "?flush_pending@@YAXPEAUz_stream@@@Z",
+        "?deflate_huff@@YA?AW4block_state@@PEAUinternal_state@@H@Z",
+        "deflate_rle",
+        "?configuration_table@@3QBUconfig_s@@B",
+        "?_tr_align@@YAXPEAUinternal_state@@@Z",
+        "?_tr_stored_block@@YAXPEAUinternal_state@@PEADKH@Z",
+        "memset",
+        "?z_errmsg@@3QBQEBDB"
+      ]
+    }
+  ]
+}

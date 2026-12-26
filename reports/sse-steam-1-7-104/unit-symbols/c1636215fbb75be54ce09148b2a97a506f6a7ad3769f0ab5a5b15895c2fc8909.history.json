@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1636215fbb75be54ce09148b2a97a506f6a7ad3769f0ab5a5b15895c2fc8909.json",
+  "versions": [
+    {
+      "sha256": "c1636215fbb75be54ce09148b2a97a506f6a7ad3769f0ab5a5b15895c2fc8909",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?DoRequestHandles@NewInventoryMenuItemLoadTask@@UEAAXXZ",
+        "??0BoundObjectInfo@@QEAA@PEAVTESBoundObject@@PEAVTESObjectREFR@@@Z",
+        "?Request@TESModel@@QEAAXAEAVModelHandle@@PEAVQueuedFile@@AEBUArgsType@DBTraits@BSModelDB@@@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BA@@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ModelHandle@@QEAA@XZ",
+        "??1QueuedResourceEntry@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BA@@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0cf8df9859a0437edb1ea6c0f21be24a2f07a900c854381c83d56f0386a04bcf.json",
+  "versions": [
+    {
+      "sha256": "0cf8df9859a0437edb1ea6c0f21be24a2f07a900c854381c83d56f0386a04bcf",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "?FindLandAlongSegment@TES_1a5a60@@QEAA_NAEBUNiPoint3@@0AEAU2@M@Z",
+        "?GetLandHeight_1a53d0@TES_1a5a60@@QEAA_NAEBUNiPoint3@@AEAM@Z"
+      ]
+    }
+  ]
+}

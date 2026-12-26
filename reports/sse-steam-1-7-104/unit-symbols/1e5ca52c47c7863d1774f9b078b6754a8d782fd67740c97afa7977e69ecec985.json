@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveGame@TESNPC@@QEAAXPEAUBGSSaveFormBuffer@@@Z": {
+      "rva": 3962432,
+      "size": 1221
+    },
+    "?TESNPCSaveBase@TESNPC@@QEAAXPEAUBGSSaveFormBuffer@@@Z": {
+      "rva": 3867984,
+      "size": null
+    },
+    "?TESNPCWrite@BGSSaveFormBuffer@@QEAAXPEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    },
+    "?TESNPCWriteForm@BGSSaveFormBuffer@@QEAAXPEBXI@Z": {
+      "rva": 6527744,
+      "size": null
+    },
+    "?TESNPCWriteCount@BGSSaveFormBuffer@@QEAAXI@Z": {
+      "rva": 6528208,
+      "size": null
+    },
+    "?TESNPCDefaultFace@@3UTESNPCFaceData@@A": {
+      "rva": 34195920,
+      "size": null
+    },
+    "?AddToBaseValue@TESNPC@@QEAAHHHAEA_N@Z": {
+      "rva": 3961184,
+      "size": 137
+    },
+    "?g_maximumSkill209ca2c@@3HA": {
+      "rva": 34196012,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveGame@TESNPC@@QEAAXPEAUBGSSaveFormBuffer@@@Z",
+        "rva": "0x3c7640",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESNPCSaveBase@TESNPC@@QEAAXPEAUBGSSaveFormBuffer@@@Z",
+        "rva": "0x3b0550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESNPCWrite@BGSSaveFormBuffer@@QEAAXPEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESNPCWriteForm@BGSSaveFormBuffer@@QEAAXPEBXI@Z",
+        "rva": "0x639b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESNPCWriteCount@BGSSaveFormBuffer@@QEAAXI@Z",
+        "rva": "0x639cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TESNPCDefaultFace@@3UTESNPCFaceData@@A",
+        "rva": "0x209c9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddToBaseValue@TESNPC@@QEAAHHHAEA_N@Z",
+        "rva": "0x3c7160",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_maximumSkill209ca2c@@3HA",
+        "rva": "0x209ca2c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

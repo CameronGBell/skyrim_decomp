@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_WinHttpCloseHandle": {
+      "rva": 24939224,
+      "size": null
+    },
+    "__imp_GetLastError": {
+      "rva": 24937104,
+      "size": null
+    },
+    "__imp_WinHttpReadData": {
+      "rva": 24939216,
+      "size": null
+    },
+    "?Function1446dc0@@YAXPEAUDownload1446dc0@@I@Z": {
+      "rva": 21261760,
+      "size": 235
+    },
+    "?Function1446a90@@YAXPEAUHandleState1446a90@@@Z": {
+      "rva": 21260944,
+      "size": null
+    },
+    "?Resize@?$InlineVector127af60@E$0BPKA@@@QEAAX_K@Z": {
+      "rva": 20202752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_WinHttpCloseHandle",
+        "rva": "0x17c8ad8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetLastError",
+        "rva": "0x17c8290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_WinHttpReadData",
+        "rva": "0x17c8ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1446dc0@@YAXPEAUDownload1446dc0@@I@Z",
+        "rva": "0x1446dc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1446a90@@YAXPEAUHandleState1446a90@@@Z",
+        "rva": "0x1446a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@?$InlineVector127af60@E$0BPKA@@@QEAAX_K@Z",
+        "rva": "0x1344500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

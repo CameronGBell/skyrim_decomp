@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6385773980e2b2c2fb8ff855e2bb764df599585fcab2ebbd02eaa27fff4764c2.json",
+  "versions": [
+    {
+      "sha256": "6385773980e2b2c2fb8ff855e2bb764df599585fcab2ebbd02eaa27fff4764c2",
+      "base": null,
+      "added": [
+        "__imp__access",
+        "__imp__strnicmp",
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "?LookForFile@FileFinder_eb3e80@@QEAA?AW4FILE_LOCATION@1@PEADII@Z",
+        "?FindFile@ArchiveManager_eb3e80@@SA_NPEBDI@Z",
+        "?g_flag20ce980@@3_NA",
+        "?g_flag20ce981@@3_NA",
+        "?SearchCWD@FileFinder_eb3e80@@QEAA_NII@Z",
+        "?SearchAlternateSubdirectories@FileFinder_eb3e80@@QEAA_NII@Z"
+      ]
+    }
+  ]
+}

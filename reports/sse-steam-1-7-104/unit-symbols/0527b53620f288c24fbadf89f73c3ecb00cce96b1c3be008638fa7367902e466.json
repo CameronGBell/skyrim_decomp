@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1BGSSaveLoadGame@@QEAA@XZ": {
+      "rva": 6378496,
+      "size": 241
+    },
+    "??1BGSSaveLoadChangesMap@@QEAA@XZ": {
+      "rva": 6369360,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?Deallocate@LoadFormDataArray@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "??1BGSSaveLoadHistory@@QEAA@XZ": {
+      "rva": 6420416,
+      "size": null
+    },
+    "??1BGSSaveLoadFormIDMap@@QEAA@XZ": {
+      "rva": 6376256,
+      "size": null
+    },
+    "??1BGSSaveLoadQueuedSubBufferMap@@QEAA@XZ": {
+      "rva": 6523136,
+      "size": null
+    },
+    "??1BGSConstructFormsInAllFilesMap@@QEAA@XZ": {
+      "rva": 6368864,
+      "size": null
+    },
+    "??1?$SaveLoadTable@U?$FormIDTableTraits@I@@@@QEAA@XZ": {
+      "rva": 2702096,
+      "size": null
+    },
+    "??1BGSSaveLoadReferencesMap@@QEAA@XZ": {
+      "rva": 6494016,
+      "size": null
+    },
+    "??1?$SaveLoadTable@UQueuedActorMapTraits@@@@QEAA@XZ": {
+      "rva": 6402144,
+      "size": null
+    },
+    "??1TESFileCollection@@QEAA@XZ": {
+      "rva": 1862144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadGame@@QEAA@XZ",
+        "rva": "0x615400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadChangesMap@@QEAA@XZ",
+        "rva": "0x613050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@LoadFormDataArray@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadHistory@@QEAA@XZ",
+        "rva": "0x61f7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadFormIDMap@@QEAA@XZ",
+        "rva": "0x614b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadQueuedSubBufferMap@@QEAA@XZ",
+        "rva": "0x638900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSConstructFormsInAllFilesMap@@QEAA@XZ",
+        "rva": "0x612e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SaveLoadTable@U?$FormIDTableTraits@I@@@@QEAA@XZ",
+        "rva": "0x293b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSSaveLoadReferencesMap@@QEAA@XZ",
+        "rva": "0x631740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SaveLoadTable@UQueuedActorMapTraits@@@@QEAA@XZ",
+        "rva": "0x61b060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TESFileCollection@@QEAA@XZ",
+        "rva": "0x1c6a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

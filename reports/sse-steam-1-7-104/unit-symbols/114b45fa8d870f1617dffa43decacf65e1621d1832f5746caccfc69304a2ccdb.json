@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_fopen_s": {
+      "rva": 24940552,
+      "size": null
+    },
+    "__imp_ftell": {
+      "rva": 24940808,
+      "size": null
+    },
+    "__imp_fseek": {
+      "rva": 24940800,
+      "size": null
+    },
+    "__imp_fclose": {
+      "rva": 24940560,
+      "size": null
+    },
+    "?Function1388ba0@@YAPEAUFileStream_1388ba0@@PEAU1@PEBD@Z": {
+      "rva": 20482976,
+      "size": 260
+    },
+    "?g_openMode_1388ba0@@3QBDB": {
+      "rva": 27462788,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_fopen_s",
+        "rva": "0x17c9008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ftell",
+        "rva": "0x17c9108",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_fseek",
+        "rva": "0x17c9100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_fclose",
+        "rva": "0x17c9010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1388ba0@@YAPEAUFileStream_1388ba0@@PEAU1@PEBD@Z",
+        "rva": "0x1388ba0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_openMode_1388ba0@@3QBDB",
+        "rva": "0x1a30c84",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

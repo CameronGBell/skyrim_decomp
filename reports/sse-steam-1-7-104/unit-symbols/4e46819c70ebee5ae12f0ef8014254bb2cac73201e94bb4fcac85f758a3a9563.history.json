@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e46819c70ebee5ae12f0ef8014254bb2cac73201e94bb4fcac85f758a3a9563.json",
+  "versions": [
+    {
+      "sha256": "4e46819c70ebee5ae12f0ef8014254bb2cac73201e94bb4fcac85f758a3a9563",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?OnLeaveBarrier@BarrierProjectile@@QEAAXI@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function5d2d40@MagicTarget@@QEAAPEAVActiveEffect@@PEAVMagicItem@@PEAUEffect@@@Z",
+        "?MoveItems@@YAXPEAVBSTArrayBase@@PEAXIIII@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

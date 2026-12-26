@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ed2f7848e5cf4f01ae942e89ea31f121061a690caecd7fda47def20cf1d614e2.json",
+  "versions": [
+    {
+      "sha256": "ed2f7848e5cf4f01ae942e89ea31f121061a690caecd7fda47def20cf1d614e2",
+      "base": null,
+      "added": [
+        "?DeleteCachedFiles_eda5c0@@YAXPEBDAEBUCleanFilesFunctor_eda5c0@@@Z"
+      ]
+    }
+  ]
+}

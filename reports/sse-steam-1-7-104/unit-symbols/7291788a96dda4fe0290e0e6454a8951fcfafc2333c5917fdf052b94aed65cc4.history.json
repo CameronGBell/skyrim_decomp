@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7291788a96dda4fe0290e0e6454a8951fcfafc2333c5917fdf052b94aed65cc4.json",
+  "versions": [
+    {
+      "sha256": "7291788a96dda4fe0290e0e6454a8951fcfafc2333c5917fdf052b94aed65cc4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitActorAnimPose@BGSProcedureSandbox@@UEAAXAEAVBGSProcessContext@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?PickProcedure@BGSProcedureSandboxExecState@@QEAAXAEAVBGSProcessContext@@PEAVActor@@_N@Z",
+        "?IsFurniture@TESObjectREFR@@QEAA_NXZ",
+        "?PutActorInChairBedQuick@Actor@@QEAAXPEAVTESObjectREFR@@E@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

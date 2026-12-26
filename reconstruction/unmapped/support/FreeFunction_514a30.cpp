@@ -6,6 +6,7 @@
 // 0x514a30 Function514a30
 // CI hash: 0x514a30 ?Function514a30@@YAXPEAUEntryDB514a30@@PEAUResourceEntry50ee90@@@Z
 // CASCtrl: SYMBOLS(tesv-2013-map)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "FreeFunction_514a30.h"
 
 // Puts a load request back into the pool. It does the same as Function513730 and serves an entry whose load is cancelled.

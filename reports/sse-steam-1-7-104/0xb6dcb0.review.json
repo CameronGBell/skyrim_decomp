@@ -10,12 +10,12 @@
   "review_date": "2026-12-26",
   "review_kind": "full",
   "review_record_schema": 3,
-  "review_sha256": "632cd5876a0adc0ac65f268358bebeec39ecbb65298451eb1a725bc10fecc329",
-  "review_task_id": "pr-bot-4713-39b744d8",
-  "reviewer_model": "gemini-helium-high",
+  "review_sha256": "1cf00d6d779fa7d4908910847a63a422d66e1275f4c53f1a9e96808ae94a25aa",
+  "review_task_id": "pr-bot-5152-50fde3b2",
+  "reviewer_model": "claude-sonnet-5-6",
   "rva": 11984048,
   "size": 374,
-  "source_digest": "34e9feda13d651401d9a00d2fe711c182232929586c8e103f68693510ab3b014",
+  "source_digest": "c2a13c12c16ffd7d640361d711c0eb8bb3a21b483a710c6bd611a9a8c8958153",
   "source_digest_method": "tu-sha256-v2",
   "verdict": "approve"
 }

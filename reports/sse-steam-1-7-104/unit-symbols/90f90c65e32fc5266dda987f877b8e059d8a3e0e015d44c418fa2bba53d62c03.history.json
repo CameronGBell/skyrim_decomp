@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/90f90c65e32fc5266dda987f877b8e059d8a3e0e015d44c418fa2bba53d62c03.json",
+  "versions": [
+    {
+      "sha256": "90f90c65e32fc5266dda987f877b8e059d8a3e0e015d44c418fa2bba53d62c03",
+      "base": null,
+      "added": [
+        "?UpdateSkyCellSkin@Actor@@QEAA_NXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function6abb90@Actor@@QEAA_NPEBVPlayerCharacter@@@Z",
+        "?GetWorldCamera_1405B6060@@YAPEBVNiCamera@@XZ",
+        "?HasFarGeometry@ActorProcess@@QEBA_NXZ",
+        "?SetFarGeometry@ActorProcess@@QEAAX_N@Z",
+        "?GetItemCount@TESObjectREFR@@QEAAHPEAVTESBoundObject@@@Z",
+        "?InitParts@TESNPC@@QEAAXPEAVTESObjectREFR@@AEBV?$BSTSmartPointer@VBipedAnim@@@@_N@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?g_modelLoader219e5e8@@3PEAVModelLoader@@EA",
+        "?GetCellPriority@TES@@QEAA?AW4IO_TASK_PRIORITY@@PEBVTESObjectCELL@@PEBUNiPoint3@@@Z",
+        "?QueueReference@ModelLoader@@QEAAXPEAVTESObjectREFR@@W4IO_TASK_PRIORITY@@_N@Z",
+        "?Set3DUpdateFlag@ActorProcess@@QEAAXW4RESET_3D_FLAGS@@@Z",
+        "?RemoveFarSkinObject@Actor@@QEAAXXZ"
+      ]
+    }
+  ]
+}

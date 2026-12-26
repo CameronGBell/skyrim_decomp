@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RegisterFileNames@@YAXPEBD@Z": {
+      "rva": 6536944,
+      "size": 10
+    },
+    "?ForEachFileName@@YAXPEBDAEAVBSTEventSink_TESDataHandlerPostBuildFileListEvent_@@@Z": {
+      "rva": 6538464,
+      "size": 383
+    },
+    "?RegisterFile@BSTEventSink_TESDataHandlerPostBuildFileListEvent_@@QEAAXPEBD@Z": {
+      "rva": 6540192,
+      "size": null
+    },
+    "?g_postBuildFileRegistry@@3PEAUPostBuildFileRegistry@@EA": {
+      "rva": 52625664,
+      "size": null
+    },
+    "?g_postBuildPathFilter@@3QBDB": {
+      "rva": 25163608,
+      "size": null
+    },
+    "?NormalizePostBuildPath@@YAPEBDPEBD0@Z": {
+      "rva": 15523776,
+      "size": null
+    },
+    "?HashPostBuildPath@@YAXPEAUPostBuildPathHash@@PEBD@Z": {
+      "rva": 15548032,
+      "size": null
+    },
+    "?g_postBuildTypeA@@3IA": {
+      "rva": 52625616,
+      "size": null
+    },
+    "?InsertByHashC@PostBuildMap28@@QEAAXPEBI0PEA_N@Z": {
+      "rva": 6537216,
+      "size": null
+    },
+    "?g_postBuildTypeB@@3IA": {
+      "rva": 52625636,
+      "size": null
+    },
+    "?InsertByHash@PostBuildMap58@@QEAAXPEBUPostBuildPathHash@@PEBIPEA_N@Z": {
+      "rva": 6537568,
+      "size": null
+    },
+    "?InitPostBuildValue@@YAXPEAPEAXI@Z": {
+      "rva": 15525056,
+      "size": null
+    },
+    "?g_postBuildTypeC@@3IA": {
+      "rva": 52625652,
+      "size": null
+    },
+    "?RegisterTypeC@PostBuildFileRegistry@@QEAAXPEBDPEAXI@Z": {
+      "rva": 6541056,
+      "size": null
+    },
+    "?RegisterOther@PostBuildFileRegistry@@QEAAXPEBDPEAXI@Z": {
+      "rva": 6541568,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RegisterFileNames@@YAXPEBD@Z",
+        "rva": "0x63bef0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForEachFileName@@YAXPEBDAEAVBSTEventSink_TESDataHandlerPostBuildFileListEvent_@@@Z",
+        "rva": "0x63c4e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterFile@BSTEventSink_TESDataHandlerPostBuildFileListEvent_@@QEAAXPEBD@Z",
+        "rva": "0x63cba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_postBuildFileRegistry@@3PEAUPostBuildFileRegistry@@EA",
+        "rva": "0x3230100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_postBuildPathFilter@@3QBDB",
+        "rva": "0x17ff758",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NormalizePostBuildPath@@YAPEBDPEBD0@Z",
+        "rva": "0xecdfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashPostBuildPath@@YAXPEAUPostBuildPathHash@@PEBD@Z",
+        "rva": "0xed3e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_postBuildTypeA@@3IA",
+        "rva": "0x32300d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertByHashC@PostBuildMap28@@QEAAXPEBI0PEA_N@Z",
+        "rva": "0x63c000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_postBuildTypeB@@3IA",
+        "rva": "0x32300e4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertByHash@PostBuildMap58@@QEAAXPEBUPostBuildPathHash@@PEBIPEA_N@Z",
+        "rva": "0x63c160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitPostBuildValue@@YAXPEAPEAXI@Z",
+        "rva": "0xece4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_postBuildTypeC@@3IA",
+        "rva": "0x32300f4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTypeC@PostBuildFileRegistry@@QEAAXPEBDPEAXI@Z",
+        "rva": "0x63cf00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterOther@PostBuildFileRegistry@@QEAAXPEBDPEAXI@Z",
+        "rva": "0x63d100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

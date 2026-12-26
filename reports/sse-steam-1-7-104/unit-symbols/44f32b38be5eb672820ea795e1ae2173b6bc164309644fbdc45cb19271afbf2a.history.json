@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44f32b38be5eb672820ea795e1ae2173b6bc164309644fbdc45cb19271afbf2a.json",
+  "versions": [
+    {
+      "sha256": "44f32b38be5eb672820ea795e1ae2173b6bc164309644fbdc45cb19271afbf2a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Find@NodeFinder@@QEBAPEAUNodea6b3e0@@UTextPairKey@BSPlatform@@@Z",
+        "??0TextPairKey@BSPlatform@@QEAA@AEBU01@@Z",
+        "?Finda76d00@@YAPEAUNodea6b3e0@@UTextPairKey@BSPlatform@@AEBUNodesa6b3e0@@@Z",
+        "?FindByName@@YAPEAUNodea6b3e0@@PEBDAEBUNodesa6b3e0@@@Z",
+        "??1TextPairKey@BSPlatform@@QEAA@XZ"
+      ]
+    }
+  ]
+}

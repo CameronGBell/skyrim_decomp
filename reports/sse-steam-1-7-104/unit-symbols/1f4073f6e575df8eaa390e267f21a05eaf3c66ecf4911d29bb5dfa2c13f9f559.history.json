@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f4073f6e575df8eaa390e267f21a05eaf3c66ecf4911d29bb5dfa2c13f9f559.json",
+  "versions": [
+    {
+      "sha256": "1f4073f6e575df8eaa390e267f21a05eaf3c66ecf4911d29bb5dfa2c13f9f559",
+      "base": null,
+      "added": [
+        "?build_tree@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z",
+        "?pqdownheap@@YAXPEAUinternal_state@@PEAUct_data_s@@H@Z",
+        "?gen_bitlen@@YAXPEAUinternal_state@@PEAUtree_desc_s@@@Z",
+        "?gen_codes@@YAXPEAUct_data_s@@HPEAG@Z"
+      ]
+    }
+  ]
+}

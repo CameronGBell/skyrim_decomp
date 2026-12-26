@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/389eebf5cb4eae223bcb2365936d9a8393d9e8ff457861cee587f6e6f5e1e96e.json",
+  "versions": [
+    {
+      "sha256": "389eebf5cb4eae223bcb2365936d9a8393d9e8ff457861cee587f6e6f5e1e96e",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?GetActorValue@TESNPC_3c71f0@@UEAAMH@Z",
+        "?GetActorValue@ActorBase_3c71f0@@UEAAMH@Z",
+        "?g_defaultVoicePoints_20a12a0@@3HA"
+      ]
+    }
+  ]
+}

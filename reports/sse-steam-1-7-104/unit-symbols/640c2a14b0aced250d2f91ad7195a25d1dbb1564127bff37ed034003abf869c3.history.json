@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/640c2a14b0aced250d2f91ad7195a25d1dbb1564127bff37ed034003abf869c3.json",
+  "versions": [
+    {
+      "sha256": "640c2a14b0aced250d2f91ad7195a25d1dbb1564127bff37ed034003abf869c3",
+      "base": null,
+      "added": [
+        "?SwapHeaderEndian@hkaQuantizedAnimation_bfeef0@@SAXPEAUQuantizedAnimationHeader_bfeef0@@@Z",
+        "?SwizzleEndian16@hkaQuantizedAnimation_bfeef0@@CAXPEAXH@Z"
+      ]
+    }
+  ]
+}

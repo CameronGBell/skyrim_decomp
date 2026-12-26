@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c3c5949a3f6cb94413839fa45e1dbeb2b9afc05334c6843eb5afd2570c993e04.json",
+  "versions": [
+    {
+      "sha256": "c3c5949a3f6cb94413839fa45e1dbeb2b9afc05334c6843eb5afd2570c993e04",
+      "base": null,
+      "added": [
+        "?Function917240@@YAXAEAV?$HeapSortArray@PEAVItem917240@@@@P6AHAEBQEAVItem917240@@1@ZII@Z"
+      ]
+    }
+  ]
+}

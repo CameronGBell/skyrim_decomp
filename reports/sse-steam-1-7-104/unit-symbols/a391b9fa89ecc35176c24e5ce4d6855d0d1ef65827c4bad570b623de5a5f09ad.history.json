@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a391b9fa89ecc35176c24e5ce4d6855d0d1ef65827c4bad570b623de5a5f09ad.json",
+  "versions": [
+    {
+      "sha256": "a391b9fa89ecc35176c24e5ce4d6855d0d1ef65827c4bad570b623de5a5f09ad",
+      "base": null,
+      "added": [
+        "__real@b58637bd",
+        "__real@358637bd",
+        "?Function724370@ActorProcess@@QEAAXXZ",
+        "?g_decayRate3275608@@3MA",
+        "?g_decayScale20b70f8@@3MA"
+      ]
+    }
+  ]
+}

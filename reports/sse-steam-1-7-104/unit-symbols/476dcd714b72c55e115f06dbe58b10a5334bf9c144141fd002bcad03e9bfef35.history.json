@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/476dcd714b72c55e115f06dbe58b10a5334bf9c144141fd002bcad03e9bfef35.json",
+  "versions": [
+    {
+      "sha256": "476dcd714b72c55e115f06dbe58b10a5334bf9c144141fd002bcad03e9bfef35",
+      "base": null,
+      "added": [
+        "??$CheckIntersection@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@YA_NAEBV?$SweptShape_56eca0@VCapsule@CombatMathUtilities@@@0@0@Z",
+        "??$CheckIntersection@VCone@CombatMathUtilities@@@CombatMathUtilities@@YA_NAEBV?$SweptShape_56eca0@VCapsule@CombatMathUtilities@@@0@AEBV?$SweptShape_56eca0@VCone@CombatMathUtilities@@@0@@Z",
+        "?g_kind32049b4@@3IA",
+        "?CheckIntersection@CombatMathUtilities@@YA_NAEBV?$SweptShape_56eca0@VCapsule@CombatMathUtilities@@@1@AEBVCapsule@1@@Z",
+        "?CheckIntersection@CombatMathUtilities@@YA_NAEBV?$SweptShape_56eca0@VCapsule@CombatMathUtilities@@@1@AEBVCone@1@@Z"
+      ]
+    }
+  ]
+}

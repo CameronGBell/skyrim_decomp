@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2594ef6306e29736cf268b9b1a86437f9ad13a77006d705f6874c574fb794eac.json",
+  "versions": [
+    {
+      "sha256": "2594ef6306e29736cf268b9b1a86437f9ad13a77006d705f6874c574fb794eac",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Process@BGSProcedureDialogueActivateExecState@@QEAAXAEAVBGSProcessContext@@@Z",
+        "?GetProcessLevel@Actor@@QEAAHXZ",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetCurrentLocation@TESObjectREFR@@QEBAPEAVBGSLocation@@XZ",
+        "??0BGSActorDialogueEvent@@QEAA@PEAVBGSLocation@@PEAVTESObjectREFR@@1@Z",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?uiIndex@BGSActorDialogueEvent@@2IA",
+        "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z",
+        "?IsPathingComplete@Actor@@QEAA_NXZ",
+        "?g_pathRadius17e2820@@3MB",
+        "?PathToReference@Actor@@QEAAXPEAVTESObjectREFR@@MPEAX@Z",
+        "?Function4965e0@BGSProcessContext@@QEAAXXZ",
+        "?ProcessHigh@BGSProcedureDialogueActivateExecState@@AEAAXAEAVBGSProcessContext@@@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

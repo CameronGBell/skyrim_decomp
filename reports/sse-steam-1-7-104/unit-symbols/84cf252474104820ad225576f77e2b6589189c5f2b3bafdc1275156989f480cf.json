@@ -1,0 +1,1277 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RegisterParticleObjectFactories@@YAXXZ": {
+      "rva": 16378816,
+      "size": 1097
+    },
+    "?g_particleFactoriesReady_331f178@@3_NA": {
+      "rva": 53604728,
+      "size": null
+    },
+    "?CreateNiMeshParticleSystem@@YAPEAVNiObject@@XZ": {
+      "rva": 16378320,
+      "size": null
+    },
+    "?g_text1a5f6d0@@3QBDB": {
+      "rva": 27653840,
+      "size": null
+    },
+    "?RegisterLoader@@YAHPEBDP6APEAVNiObject@@XZ@Z": {
+      "rva": 15619440,
+      "size": null
+    },
+    "?CreateNiMeshPSysData@@YAPEAVNiObject@@XZ": {
+      "rva": 16399296,
+      "size": null
+    },
+    "?g_text1a5f960@@3QBDB": {
+      "rva": 27654496,
+      "size": null
+    },
+    "?CreateNiParticleSystem@@YAPEAVNiObject@@XZ": {
+      "rva": 16359408,
+      "size": null
+    },
+    "?g_text1a5eb28@@3QBDB": {
+      "rva": 27650856,
+      "size": null
+    },
+    "?CreateNiPSysAirFieldAirFrictionCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16401552,
+      "size": null
+    },
+    "?g_text1a5f970@@3QBDB": {
+      "rva": 27654512,
+      "size": null
+    },
+    "?CreateNiPSysAirFieldInheritVelocityCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16402592,
+      "size": null
+    },
+    "?g_text1a5f990@@3QBDB": {
+      "rva": 27654544,
+      "size": null
+    },
+    "?CreateNiPSysAirFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16408128,
+      "size": null
+    },
+    "?g_text1a5f9b8@@3QBDB": {
+      "rva": 27654584,
+      "size": null
+    },
+    "?CreateNiPSysAirFieldSpreadCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16409312,
+      "size": null
+    },
+    "?g_text1a5f9d0@@3QBDB": {
+      "rva": 27654608,
+      "size": null
+    },
+    "?CreateNiPSysAgeDeathModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16411248,
+      "size": null
+    },
+    "?g_text1a5f9f0@@3QBDB": {
+      "rva": 27654640,
+      "size": null
+    },
+    "?CreateNiPSysBombModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16415024,
+      "size": null
+    },
+    "?g_text1a5fa08@@3QBDB": {
+      "rva": 27654664,
+      "size": null
+    },
+    "?CreateNiPSysBoundUpdateModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16420224,
+      "size": null
+    },
+    "?g_text1a5fa20@@3QBDB": {
+      "rva": 27654688,
+      "size": null
+    },
+    "?CreateNiPSysBoxEmitter@@YAPEAVNiObject@@XZ": {
+      "rva": 16423088,
+      "size": null
+    },
+    "?g_text1a5fa40@@3QBDB": {
+      "rva": 27654720,
+      "size": null
+    },
+    "?CreateNiPSysColliderManager@@YAPEAVNiObject@@XZ": {
+      "rva": 16425056,
+      "size": null
+    },
+    "?g_text1a5fa58@@3QBDB": {
+      "rva": 27654744,
+      "size": null
+    },
+    "?CreateNiPSysColorModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16426736,
+      "size": null
+    },
+    "?g_text1a5fa70@@3QBDB": {
+      "rva": 27654768,
+      "size": null
+    },
+    "?CreateNiPSysCylinderEmitter@@YAPEAVNiObject@@XZ": {
+      "rva": 16382304,
+      "size": null
+    },
+    "?g_text1a5fa88@@3QBDB": {
+      "rva": 27654792,
+      "size": null
+    },
+    "?CreateNiPSysData@@YAPEAVNiObject@@XZ": {
+      "rva": 16430448,
+      "size": null
+    },
+    "?g_text1a5faa0@@3QBDB": {
+      "rva": 27654816,
+      "size": null
+    },
+    "?CreateNiPSysDragFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16434576,
+      "size": null
+    },
+    "?g_text1a5fab0@@3QBDB": {
+      "rva": 27654832,
+      "size": null
+    },
+    "?CreateNiPSysDragModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16437840,
+      "size": null
+    },
+    "?g_text1a5fac8@@3QBDB": {
+      "rva": 27654856,
+      "size": null
+    },
+    "?CreateNiPSysEmitterCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16367504,
+      "size": null
+    },
+    "?g_text1a5ee58@@3QBDB": {
+      "rva": 27651672,
+      "size": null
+    },
+    "?CreateNiPSysEmitterCtlrData@@YAPEAVNiObject@@XZ": {
+      "rva": 16439904,
+      "size": null
+    },
+    "?g_text1a5fae0@@3QBDB": {
+      "rva": 27654880,
+      "size": null
+    },
+    "?CreateNiPSysEmitterDeclinationCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16441056,
+      "size": null
+    },
+    "?g_text1a5faf8@@3QBDB": {
+      "rva": 27654904,
+      "size": null
+    },
+    "?CreateNiPSysEmitterDeclinationVarCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16442080,
+      "size": null
+    },
+    "?g_text1a5fb18@@3QBDB": {
+      "rva": 27654936,
+      "size": null
+    },
+    "?CreateNiPSysEmitterInitialRadiusCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16443104,
+      "size": null
+    },
+    "?g_text1a5fb38@@3QBDB": {
+      "rva": 27654968,
+      "size": null
+    },
+    "?CreateNiPSysEmitterLifeSpanCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16444128,
+      "size": null
+    },
+    "?g_text1a5fb58@@3QBDB": {
+      "rva": 27655000,
+      "size": null
+    },
+    "?CreateNiPSysEmitterPlanarAngleCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16445152,
+      "size": null
+    },
+    "?g_text1a5fb78@@3QBDB": {
+      "rva": 27655032,
+      "size": null
+    },
+    "?CreateNiPSysEmitterPlanarAngleVarCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16446176,
+      "size": null
+    },
+    "?g_text1a5fb98@@3QBDB": {
+      "rva": 27655064,
+      "size": null
+    },
+    "?CreateNiPSysEmitterSpeedCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16447200,
+      "size": null
+    },
+    "?g_text1a5fbb8@@3QBDB": {
+      "rva": 27655096,
+      "size": null
+    },
+    "?CreateNiPSysFieldAttenuationCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16448224,
+      "size": null
+    },
+    "?g_text1a5fbd0@@3QBDB": {
+      "rva": 27655120,
+      "size": null
+    },
+    "?CreateNiPSysFieldMagnitudeCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16449248,
+      "size": null
+    },
+    "?g_text1a5fbf0@@3QBDB": {
+      "rva": 27655152,
+      "size": null
+    },
+    "?CreateNiPSysFieldMaxDistanceCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16450288,
+      "size": null
+    },
+    "?g_text1a5fc10@@3QBDB": {
+      "rva": 27655184,
+      "size": null
+    },
+    "?CreateNiPSysGravityModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16373184,
+      "size": null
+    },
+    "?g_text1a5f228@@3QBDB": {
+      "rva": 27652648,
+      "size": null
+    },
+    "?CreateNiPSysGravityFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16453280,
+      "size": null
+    },
+    "?g_text1a5fc30@@3QBDB": {
+      "rva": 27655216,
+      "size": null
+    },
+    "?CreateNiPSysGravityStrengthCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16454432,
+      "size": null
+    },
+    "?g_text1a5fc50@@3QBDB": {
+      "rva": 27655248,
+      "size": null
+    },
+    "?CreateNiPSysGrowFadeModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16456400,
+      "size": null
+    },
+    "?g_text1a5fc70@@3QBDB": {
+      "rva": 27655280,
+      "size": null
+    },
+    "?CreateNiPSysInitialRotAngleCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16457440,
+      "size": null
+    },
+    "?g_text1a5fc88@@3QBDB": {
+      "rva": 27655304,
+      "size": null
+    },
+    "?CreateNiPSysInitialRotAngleVarCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16458464,
+      "size": null
+    },
+    "?g_text1a5fca8@@3QBDB": {
+      "rva": 27655336,
+      "size": null
+    },
+    "?CreateNiPSysInitialRotSpeedCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16459488,
+      "size": null
+    },
+    "?g_text1a5fcc8@@3QBDB": {
+      "rva": 27655368,
+      "size": null
+    },
+    "?CreateNiPSysInitialRotSpeedVarCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16460512,
+      "size": null
+    },
+    "?g_text1a5fce8@@3QBDB": {
+      "rva": 27655400,
+      "size": null
+    },
+    "?CreateNiPSysMeshEmitter@@YAPEAVNiObject@@XZ": {
+      "rva": 16466992,
+      "size": null
+    },
+    "?g_text1a5fd08@@3QBDB": {
+      "rva": 27655432,
+      "size": null
+    },
+    "?CreateNiPSysMeshUpdateModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16392640,
+      "size": null
+    },
+    "?g_text1a5fd20@@3QBDB": {
+      "rva": 27655456,
+      "size": null
+    },
+    "?CreateNiPSysModifierActiveCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16472048,
+      "size": null
+    },
+    "?g_text1a5fd40@@3QBDB": {
+      "rva": 27655488,
+      "size": null
+    },
+    "?CreateNiPSysPlanarCollider@@YAPEAVNiObject@@XZ": {
+      "rva": 16478320,
+      "size": null
+    },
+    "?g_text1a5fd60@@3QBDB": {
+      "rva": 27655520,
+      "size": null
+    },
+    "?CreateNiPSysPositionModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16479664,
+      "size": null
+    },
+    "?g_text1a5fd78@@3QBDB": {
+      "rva": 27655544,
+      "size": null
+    },
+    "?CreateNiPSysRadialFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16482512,
+      "size": null
+    },
+    "?g_text1a5fd90@@3QBDB": {
+      "rva": 27655568,
+      "size": null
+    },
+    "?CreateNiPSysResetOnLoopCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16483600,
+      "size": null
+    },
+    "?g_text1a5fdb0@@3QBDB": {
+      "rva": 27655600,
+      "size": null
+    },
+    "?CreateNiPSysRotationModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16486384,
+      "size": null
+    },
+    "?g_text1a5fdc8@@3QBDB": {
+      "rva": 27655624,
+      "size": null
+    },
+    "?CreateNiPSysSpawnModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16488672,
+      "size": null
+    },
+    "?g_text1a5fde0@@3QBDB": {
+      "rva": 27655648,
+      "size": null
+    },
+    "?CreateNiPSysSphereEmitter@@YAPEAVNiObject@@XZ": {
+      "rva": 16490560,
+      "size": null
+    },
+    "?g_text1a5fdf8@@3QBDB": {
+      "rva": 27655672,
+      "size": null
+    },
+    "?CreateNiPSysSphericalCollider@@YAPEAVNiObject@@XZ": {
+      "rva": 16494160,
+      "size": null
+    },
+    "?g_text1a5fe10@@3QBDB": {
+      "rva": 27655696,
+      "size": null
+    },
+    "?CreateNiPSysTurbulenceFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16498160,
+      "size": null
+    },
+    "?g_text1a5fe28@@3QBDB": {
+      "rva": 27655720,
+      "size": null
+    },
+    "?CreateNiPSysUpdateCtlr@@YAPEAVNiObject@@XZ": {
+      "rva": 16394864,
+      "size": null
+    },
+    "?g_text1a5fe48@@3QBDB": {
+      "rva": 27655752,
+      "size": null
+    },
+    "?CreateNiPSysVortexFieldModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16502512,
+      "size": null
+    },
+    "?g_text1a5fe60@@3QBDB": {
+      "rva": 27655776,
+      "size": null
+    },
+    "?CreateBSStripParticleSystem@@YAPEAVNiObject@@XZ": {
+      "rva": 16383152,
+      "size": null
+    },
+    "?g_text1a5fe80@@3QBDB": {
+      "rva": 27655808,
+      "size": null
+    },
+    "?CreateBSStripPSysData@@YAPEAVNiObject@@XZ": {
+      "rva": 16507648,
+      "size": null
+    },
+    "?g_text1a5fe98@@3QBDB": {
+      "rva": 27655832,
+      "size": null
+    },
+    "?CreateBSPSysHavokUpdateModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16376304,
+      "size": null
+    },
+    "?g_text1a5f440@@3QBDB": {
+      "rva": 27653184,
+      "size": null
+    },
+    "?CreateBSPSysRecycleBoundModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16513328,
+      "size": null
+    },
+    "?g_text1a5fea8@@3QBDB": {
+      "rva": 27655848,
+      "size": null
+    },
+    "?CreateBSPSysInheritVelocityModifier@@YAPEAVNiObject@@XZ": {
+      "rva": 16515616,
+      "size": null
+    },
+    "?g_text1a5fec8@@3QBDB": {
+      "rva": 27655880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RegisterParticleObjectFactories@@YAXXZ",
+        "rva": "0xf9ebc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_particleFactoriesReady_331f178@@3_NA",
+        "rva": "0x331f178",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiMeshParticleSystem@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9e9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f6d0@@3QBDB",
+        "rva": "0x1a5f6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterLoader@@YAHPEBDP6APEAVNiObject@@XZ@Z",
+        "rva": "0xee5570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiMeshPSysData@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa3bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f960@@3QBDB",
+        "rva": "0x1a5f960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiParticleSystem@@YAPEAVNiObject@@XZ",
+        "rva": "0xf99ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5eb28@@3QBDB",
+        "rva": "0x1a5eb28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysAirFieldAirFrictionCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa4490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f970@@3QBDB",
+        "rva": "0x1a5f970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysAirFieldInheritVelocityCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa48a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f990@@3QBDB",
+        "rva": "0x1a5f990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysAirFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa5e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f9b8@@3QBDB",
+        "rva": "0x1a5f9b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysAirFieldSpreadCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa62e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f9d0@@3QBDB",
+        "rva": "0x1a5f9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysAgeDeathModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa6a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f9f0@@3QBDB",
+        "rva": "0x1a5f9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysBombModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa08@@3QBDB",
+        "rva": "0x1a5fa08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysBoundUpdateModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa8d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa20@@3QBDB",
+        "rva": "0x1a5fa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysBoxEmitter@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa98b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa40@@3QBDB",
+        "rva": "0x1a5fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysColliderManager@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaa060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa58@@3QBDB",
+        "rva": "0x1a5fa58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysColorModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaa6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa70@@3QBDB",
+        "rva": "0x1a5fa70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysCylinderEmitter@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9f960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fa88@@3QBDB",
+        "rva": "0x1a5fa88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysData@@YAPEAVNiObject@@XZ",
+        "rva": "0xfab570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5faa0@@3QBDB",
+        "rva": "0x1a5faa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysDragFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfac590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fab0@@3QBDB",
+        "rva": "0x1a5fab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysDragModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfad250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fac8@@3QBDB",
+        "rva": "0x1a5fac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9bf90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5ee58@@3QBDB",
+        "rva": "0x1a5ee58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterCtlrData@@YAPEAVNiObject@@XZ",
+        "rva": "0xfada60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fae0@@3QBDB",
+        "rva": "0x1a5fae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterDeclinationCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfadee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5faf8@@3QBDB",
+        "rva": "0x1a5faf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterDeclinationVarCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfae2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fb18@@3QBDB",
+        "rva": "0x1a5fb18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterInitialRadiusCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfae6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fb38@@3QBDB",
+        "rva": "0x1a5fb38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterLifeSpanCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaeae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fb58@@3QBDB",
+        "rva": "0x1a5fb58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterPlanarAngleCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaeee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fb78@@3QBDB",
+        "rva": "0x1a5fb78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterPlanarAngleVarCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaf2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fb98@@3QBDB",
+        "rva": "0x1a5fb98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysEmitterSpeedCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfaf6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fbb8@@3QBDB",
+        "rva": "0x1a5fbb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysFieldAttenuationCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfafae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fbd0@@3QBDB",
+        "rva": "0x1a5fbd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysFieldMagnitudeCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfafee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fbf0@@3QBDB",
+        "rva": "0x1a5fbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysFieldMaxDistanceCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb02f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fc10@@3QBDB",
+        "rva": "0x1a5fc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysGravityModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9d5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f228@@3QBDB",
+        "rva": "0x1a5f228",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysGravityFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb0ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fc30@@3QBDB",
+        "rva": "0x1a5fc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysGravityStrengthCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb1320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fc50@@3QBDB",
+        "rva": "0x1a5fc50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysGrowFadeModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb1ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fc70@@3QBDB",
+        "rva": "0x1a5fc70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysInitialRotAngleCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb1ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fc88@@3QBDB",
+        "rva": "0x1a5fc88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysInitialRotAngleVarCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb22e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fca8@@3QBDB",
+        "rva": "0x1a5fca8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysInitialRotSpeedCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb26e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fcc8@@3QBDB",
+        "rva": "0x1a5fcc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysInitialRotSpeedVarCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb2ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fce8@@3QBDB",
+        "rva": "0x1a5fce8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysMeshEmitter@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb4430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd08@@3QBDB",
+        "rva": "0x1a5fd08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysMeshUpdateModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa21c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd20@@3QBDB",
+        "rva": "0x1a5fd20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysModifierActiveCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb57f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd40@@3QBDB",
+        "rva": "0x1a5fd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysPlanarCollider@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb7070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd60@@3QBDB",
+        "rva": "0x1a5fd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysPositionModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb75b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd78@@3QBDB",
+        "rva": "0x1a5fd78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysRadialFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb80d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fd90@@3QBDB",
+        "rva": "0x1a5fd90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysResetOnLoopCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb8510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fdb0@@3QBDB",
+        "rva": "0x1a5fdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysRotationModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb8ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fdc8@@3QBDB",
+        "rva": "0x1a5fdc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysSpawnModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfb98e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fde0@@3QBDB",
+        "rva": "0x1a5fde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysSphereEmitter@@YAPEAVNiObject@@XZ",
+        "rva": "0xfba040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fdf8@@3QBDB",
+        "rva": "0x1a5fdf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysSphericalCollider@@YAPEAVNiObject@@XZ",
+        "rva": "0xfbae50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe10@@3QBDB",
+        "rva": "0x1a5fe10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysTurbulenceFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfbbdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe28@@3QBDB",
+        "rva": "0x1a5fe28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysUpdateCtlr@@YAPEAVNiObject@@XZ",
+        "rva": "0xfa2a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe48@@3QBDB",
+        "rva": "0x1a5fe48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNiPSysVortexFieldModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfbcef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe60@@3QBDB",
+        "rva": "0x1a5fe60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBSStripParticleSystem@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9fcb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe80@@3QBDB",
+        "rva": "0x1a5fe80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBSStripPSysData@@YAPEAVNiObject@@XZ",
+        "rva": "0xfbe300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fe98@@3QBDB",
+        "rva": "0x1a5fe98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBSPSysHavokUpdateModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xf9e1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5f440@@3QBDB",
+        "rva": "0x1a5f440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBSPSysRecycleBoundModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfbf930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fea8@@3QBDB",
+        "rva": "0x1a5fea8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBSPSysInheritVelocityModifier@@YAPEAVNiObject@@XZ",
+        "rva": "0xfc0220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a5fec8@@3QBDB",
+        "rva": "0x1a5fec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

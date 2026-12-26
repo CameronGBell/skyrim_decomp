@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/203b91a3da4e151905a71a4a21e8711b6ad5d9fbac7a18216a8baaf186d2b741.json",
+  "versions": [
+    {
+      "sha256": "203b91a3da4e151905a71a4a21e8711b6ad5d9fbac7a18216a8baaf186d2b741",
+      "base": null,
+      "added": [
+        "?Function96ae30@@YAXPEAUMenu_96ae30@@_NII@Z",
+        "?g_actor_96ae30@@3PEAUActor_96ae30@@EA",
+        "?GetSex@Actor_96ae30@@QEAAHXZ",
+        "?ApplyPart_96ae30@@YAXPEAUMenu_96ae30@@PEAX_N@Z",
+        "?Refresh_96ae30@@YAXPEAUMenu_96ae30@@@Z"
+      ]
+    }
+  ]
+}

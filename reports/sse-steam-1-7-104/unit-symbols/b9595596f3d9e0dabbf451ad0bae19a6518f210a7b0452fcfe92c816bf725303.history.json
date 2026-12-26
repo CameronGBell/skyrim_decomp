@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9595596f3d9e0dabbf451ad0bae19a6518f210a7b0452fcfe92c816bf725303.json",
+  "versions": [
+    {
+      "sha256": "b9595596f3d9e0dabbf451ad0bae19a6518f210a7b0452fcfe92c816bf725303",
+      "base": null,
+      "added": [
+        "local-yoda27um-sqxi7nrx-4lkaldnq-guckkp4r-mhcbfeu7-77qiwpue-sa4q",
+        "?hkpExtendedMeshShapeIndexStridingTypeEnum@@3PEBUhkClassEnum@@EB",
+        "?hkpExtendedMeshShapeTrianglesSubpartMembers@@3PAUhkClassMember@@A"
+      ]
+    }
+  ]
+}

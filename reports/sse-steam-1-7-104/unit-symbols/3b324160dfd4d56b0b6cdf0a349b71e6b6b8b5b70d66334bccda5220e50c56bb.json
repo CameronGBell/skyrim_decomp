@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?LoadAll@BGSSaveLoadGlobalData@@SAXPEAVWin32FileType@@I@Z": {
+      "rva": 6406560,
+      "size": 320
+    },
+    "??0BGSLoadGameBuffer@@QEAA@XZ": {
+      "rva": 6518816,
+      "size": null
+    },
+    "?Read@Win32FileType@@QEAA_NPEAXI@Z": {
+      "rva": 6373744,
+      "size": null
+    },
+    "?FillFromSaveFile@BGSLoadGameBuffer@@QEAAXPEAVWin32FileType@@@Z": {
+      "rva": 6518944,
+      "size": null
+    },
+    "?LoadGlobalData@BGSSaveLoadGlobalData@@CAXIPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 6406896,
+      "size": null
+    },
+    "?GetPosition@Win32FileType@@QEAAHXZ": {
+      "rva": 6416768,
+      "size": null
+    },
+    "??0LoadStorageWrapper@@QEAA@PEAVWin32FileType@@@Z": {
+      "rva": 6530544,
+      "size": null
+    },
+    "?g_text1908ce0@@3QBDB": {
+      "rva": 26250464,
+      "size": null
+    },
+    "?LogLoadGameError@@YAXPEBDZZ": {
+      "rva": 6373632,
+      "size": null
+    },
+    "?g_gameVM21a36e0@@3PEAVSkyrimVM@@EA": {
+      "rva": 35272416,
+      "size": null
+    },
+    "?LoadPapyrus@SkyrimVM@@QEAAXPEAVLoadStorageWrapper@@@Z": {
+      "rva": 10361856,
+      "size": null
+    },
+    "??1BSStorage@@UEAA@XZ": {
+      "rva": 15472256,
+      "size": null
+    },
+    "?g_seekOrigin1a41400@@3HB": {
+      "rva": 27530240,
+      "size": null
+    },
+    "??1BGSLoadGameBuffer@@UEAA@XZ": {
+      "rva": 6518864,
+      "size": null
+    },
+    "??1LoadStorageWrapper@@UEAA@XZ": {
+      "rva": 6416512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadAll@BGSSaveLoadGlobalData@@SAXPEAVWin32FileType@@I@Z",
+        "rva": "0x61c1a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BGSLoadGameBuffer@@QEAA@XZ",
+        "rva": "0x637820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@Win32FileType@@QEAA_NPEAXI@Z",
+        "rva": "0x614170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillFromSaveFile@BGSLoadGameBuffer@@QEAAXPEAVWin32FileType@@@Z",
+        "rva": "0x6378a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadGlobalData@BGSSaveLoadGlobalData@@CAXIPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x61c2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPosition@Win32FileType@@QEAAHXZ",
+        "rva": "0x61e980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LoadStorageWrapper@@QEAA@PEAVWin32FileType@@@Z",
+        "rva": "0x63a5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1908ce0@@3QBDB",
+        "rva": "0x1908ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogLoadGameError@@YAXPEBDZZ",
+        "rva": "0x614100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gameVM21a36e0@@3PEAVSkyrimVM@@EA",
+        "rva": "0x21a36e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadPapyrus@SkyrimVM@@QEAAXPEAVLoadStorageWrapper@@@Z",
+        "rva": "0x9e1c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSStorage@@UEAA@XZ",
+        "rva": "0xec1680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_seekOrigin1a41400@@3HB",
+        "rva": "0x1a41400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BGSLoadGameBuffer@@UEAA@XZ",
+        "rva": "0x637850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LoadStorageWrapper@@UEAA@XZ",
+        "rva": "0x61e880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
