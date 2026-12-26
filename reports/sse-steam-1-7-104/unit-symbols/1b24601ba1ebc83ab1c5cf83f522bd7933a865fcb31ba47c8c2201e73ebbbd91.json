@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?InsertFilteredText@GFxEditTextCharacter_d90240@@QEAAXPEB_W_K@Z": {
+      "rva": 14221888,
+      "size": 606
+    },
+    "?GetLength@TextContentd90240@@QEBA_KXZ": {
+      "rva": 14944368,
+      "size": null
+    },
+    "?CountCharactersd90240@@YA_KPEB_W@Z": {
+      "rva": 13616496,
+      "size": null
+    },
+    "?GetLength@StyledTextd90240@@QEBA_KXZ": {
+      "rva": 14944256,
+      "size": null
+    },
+    "?GetCursorPosition@EditorKitd90240@@QEBA_KXZ": {
+      "rva": 15015216,
+      "size": null
+    },
+    "?SetCursorPosition@SharedTextd90240@@QEAAX_K@Z": {
+      "rva": 15022240,
+      "size": null
+    },
+    "?kEmptyWideText1a273a8@@3QB_WB": {
+      "rva": 27423656,
+      "size": null
+    },
+    "?ReplaceText@SharedTextd90240@@QEAAXPEB_W_K@Z": {
+      "rva": 15022368,
+      "size": null
+    },
+    "?FlagTestd94d30@GFxEditTextCharacter_d90240@@QEBA_NXZ": {
+      "rva": 14241072,
+      "size": null
+    },
+    "?FlagTestd94d60@GFxEditTextCharacter_d90240@@QEBA_NXZ": {
+      "rva": 14241120,
+      "size": null
+    },
+    "?IteratorAt@RangeArray_d92710@@QEAA?AUIterator@1@_J@Z": {
+      "rva": 14231312,
+      "size": null
+    },
+    "?ToLowerCharacterd90240@@YAH_W@Z": {
+      "rva": 13616240,
+      "size": null
+    },
+    "?ToUpperCharacterd90240@@YAH_W@Z": {
+      "rva": 13616096,
+      "size": null
+    },
+    "?InsertCharacter@EditorKitd90240@@QEAAXI@Z": {
+      "rva": 15016608,
+      "size": null
+    },
+    "?UpdateLayout@GFxEditTextCharacter_d90240@@QEAAXXZ": {
+      "rva": 14280336,
+      "size": null
+    },
+    "?NotifyChanged@GFxEditTextCharacter_d90240@@QEAAXXZ": {
+      "rva": 14243152,
+      "size": null
+    },
+    "?Release@GRefCountNTSImpl@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?InsertFilteredText@GFxEditTextCharacter_d90240@@QEAAXPEB_W_K@Z",
+        "rva": "0xd90240",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength@TextContentd90240@@QEBA_KXZ",
+        "rva": "0xe40870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountCharactersd90240@@YA_KPEB_W@Z",
+        "rva": "0xcfc570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength@StyledTextd90240@@QEBA_KXZ",
+        "rva": "0xe40800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCursorPosition@EditorKitd90240@@QEBA_KXZ",
+        "rva": "0xe51d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCursorPosition@SharedTextd90240@@QEAAX_K@Z",
+        "rva": "0xe538a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kEmptyWideText1a273a8@@3QB_WB",
+        "rva": "0x1a273a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReplaceText@SharedTextd90240@@QEAAXPEB_W_K@Z",
+        "rva": "0xe53920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FlagTestd94d30@GFxEditTextCharacter_d90240@@QEBA_NXZ",
+        "rva": "0xd94d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FlagTestd94d60@GFxEditTextCharacter_d90240@@QEBA_NXZ",
+        "rva": "0xd94d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IteratorAt@RangeArray_d92710@@QEAA?AUIterator@1@_J@Z",
+        "rva": "0xd92710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToLowerCharacterd90240@@YAH_W@Z",
+        "rva": "0xcfc470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToUpperCharacterd90240@@YAH_W@Z",
+        "rva": "0xcfc3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertCharacter@EditorKitd90240@@QEAAXI@Z",
+        "rva": "0xe522a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLayout@GFxEditTextCharacter_d90240@@QEAAXXZ",
+        "rva": "0xd9e690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyChanged@GFxEditTextCharacter_d90240@@QEAAXXZ",
+        "rva": "0xd95550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
