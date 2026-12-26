@@ -8,10 +8,9 @@
 namespace
 {
     constexpr std::uint32_t kMode_13427c0 = 2;
-    constexpr const char*   kContentType_13427c0 = "application/octet-stream";
 }
 
-// Constructs the request base with mode 2, obtains member state from a_provider, and sets octet-stream when requested.
+// Constructs the request base with mode 2, obtains member state from a_provider, and sets content type when requested.
 Derived_13427c0::Derived_13427c0(
     const char*       a_host,
     std::uint16_t     a_port,
@@ -25,6 +24,6 @@ Derived_13427c0::Derived_13427c0(
     context(a_context)
 {
     if (a_useOctetStream) {
-        SetContentType_13d4050(kContentType_13427c0);
+        SetContentType_13d4050(g_contentType_13427c0);
     }
 }

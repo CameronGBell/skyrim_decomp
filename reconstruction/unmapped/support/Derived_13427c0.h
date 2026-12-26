@@ -1,12 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Base_13427c0, Member_13427c0, Provider_13427c0, Derived_13427c0, unk08, unk00, member, context, a_host, a_port, a_arg4, a_context, a_provider, a_flag, a_useOctetStream, a_out: GUESS(low) STANDIN
+// Base_13427c0, Member_13427c0, Provider_13427c0, Derived_13427c0, g_contentType_13427c0, kMode_13427c0, unk08, unk00, member, context, a_host, a_port, a_arg4, a_context, a_provider, a_flag, a_useOctetStream, a_type: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+extern const char g_contentType_13427c0[];
 
 // Owned sub-object initialized via provider callback at offset 0x21FC0.
 struct Member_13427c0
