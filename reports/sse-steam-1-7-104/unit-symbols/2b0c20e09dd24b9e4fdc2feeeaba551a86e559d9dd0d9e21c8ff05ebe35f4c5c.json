@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function827cd0@@YA_NPEAUInventory_827cd0@@PEAUMagicItem_827cd0@@@Z": {
+      "rva": 8551632,
+      "size": 323
+    },
+    "?GetItemInfo1d7470@@YAPEAXPEAUMagicItem_827cd0@@@Z": {
+      "rva": 1930352,
+      "size": null
+    },
+    "?CanUse825220@Inventory_827cd0@@QEAA_NPEAX@Z": {
+      "rva": 8540704,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_827cd0@@@@SA_NAEBV?$BSPointerHandle@UActor_827cd0@@@@AEAV?$NiPointer@UActor_827cd0@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "??0SkillChecker_827cd0@@QEAA@PEAUActor_827cd0@@PEAUMagicItem_827cd0@@@Z": {
+      "rva": 8598336,
+      "size": null
+    },
+    "?CheckValid@SkillChecker_827cd0@@QEAA_NXZ": {
+      "rva": 8598496,
+      "size": null
+    },
+    "?AddEntry828180@Inventory_827cd0@@QEAAPEAXIPEAUMagicItem_827cd0@@0@Z": {
+      "rva": 8552832,
+      "size": null
+    },
+    "?Register8269a0@Inventory_827cd0@@QEAA_NPEAX0@Z": {
+      "rva": 8546720,
+      "size": null
+    },
+    "??_7SkillChecker_827cd0@@6B@": {
+      "rva": 25047712,
+      "size": null
+    },
+    "??1CachedActor_827cd0@@QEAA@XZ": {
+      "rva": 5631056,
+      "size": null
+    },
+    "??1SkillChecker_827cd0@@UEAA@XZ": {
+      "rva": 8566848,
+      "size": null
+    },
+    "??1?$NiPointer@UActor_827cd0@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function827cd0@@YA_NPEAUInventory_827cd0@@PEAUMagicItem_827cd0@@@Z",
+        "rva": "0x827cd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItemInfo1d7470@@YAPEAXPEAUMagicItem_827cd0@@@Z",
+        "rva": "0x1d7470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanUse825220@Inventory_827cd0@@QEAA_NPEAX@Z",
+        "rva": "0x825220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_827cd0@@@@SA_NAEBV?$BSPointerHandle@UActor_827cd0@@@@AEAV?$NiPointer@UActor_827cd0@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SkillChecker_827cd0@@QEAA@PEAUActor_827cd0@@PEAUMagicItem_827cd0@@@Z",
+        "rva": "0x833340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckValid@SkillChecker_827cd0@@QEAA_NXZ",
+        "rva": "0x8333e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEntry828180@Inventory_827cd0@@QEAAPEAXIPEAUMagicItem_827cd0@@0@Z",
+        "rva": "0x828180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register8269a0@Inventory_827cd0@@QEAA_NPEAX0@Z",
+        "rva": "0x8269a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SkillChecker_827cd0@@6B@",
+        "rva": "0x17e32a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CachedActor_827cd0@@QEAA@XZ",
+        "rva": "0x55ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SkillChecker_827cd0@@UEAA@XZ",
+        "rva": "0x82b840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@UActor_827cd0@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function14ed950@@YAXPEAUManager_14ed950@@@Z": {
+      "rva": 21944656,
+      "size": 329
+    },
+    "?g_param_14ed950@@3UGlobalParam_14ed950@@A": {
+      "rva": 57248432,
+      "size": null
+    },
+    "?ClearGlobal@GlobalParam_14ed950@@QEAAXXZ": {
+      "rva": 22196176,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function14ed950@@YAXPEAUManager_14ed950@@@Z",
+        "rva": "0x14ed950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_param_14ed950@@3UGlobalParam_14ed950@@A",
+        "rva": "0x3698ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearGlobal@GlobalParam_14ed950@@QEAAXXZ",
+        "rva": "0x152afd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

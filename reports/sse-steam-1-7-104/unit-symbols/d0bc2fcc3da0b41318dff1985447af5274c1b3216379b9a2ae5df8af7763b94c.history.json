@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0bc2fcc3da0b41318dff1985447af5274c1b3216379b9a2ae5df8af7763b94c.json",
+  "versions": [
+    {
+      "sha256": "d0bc2fcc3da0b41318dff1985447af5274c1b3216379b9a2ae5df8af7763b94c",
+      "base": null,
+      "added": [
+        "?Function5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@@Z",
+        "?g_nullHandle_5d3ca0@@3UActorHandle_5d3ca0@@A",
+        "?Compare_5d3ca0@@YAEPEAX0@Z",
+        "?DispelDelayed_5d3ca0@@YAXPEAUMagicTarget_5d3ca0@@PEAUMagicItem_5d3ca0@@PEAUActorHandle_5d3ca0@@PEAUActiveEffect_5d3ca0@@@Z",
+        "?DispelEffect_5d3ca0@@YAXPEAUActiveEffect_5d3ca0@@_N@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

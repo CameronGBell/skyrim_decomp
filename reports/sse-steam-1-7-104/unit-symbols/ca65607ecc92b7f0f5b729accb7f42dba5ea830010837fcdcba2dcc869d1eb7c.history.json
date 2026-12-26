@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca65607ecc92b7f0f5b729accb7f42dba5ea830010837fcdcba2dcc869d1eb7c.json",
+  "versions": [
+    {
+      "sha256": "ca65607ecc92b7f0f5b729accb7f42dba5ea830010837fcdcba2dcc869d1eb7c",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__imp_GetCurrentThreadId",
+        "?Functionce61d0@@YAXPEAUStore_ce61d0@@PEAUBatch_ce61d0@@@Z",
+        "?g_lockCount_ce61d0@@3JA",
+        "?Process@Store_ce61d0@@QEAAXPEAX_N0@Z"
+      ]
+    }
+  ]
+}

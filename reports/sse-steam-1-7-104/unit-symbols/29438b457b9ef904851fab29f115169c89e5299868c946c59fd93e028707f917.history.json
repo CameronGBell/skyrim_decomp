@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29438b457b9ef904851fab29f115169c89e5299868c946c59fd93e028707f917.json",
+  "versions": [
+    {
+      "sha256": "29438b457b9ef904851fab29f115169c89e5299868c946c59fd93e028707f917",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?Function152970@@YAXPEAUSmallArray_152970@@_N@Z",
+        "?Release_eb1100@FixedStr_152970@@QEAAXXZ",
+        "?g_host_152970@@3PEAUQueueHost_152970@@EA",
+        "?Free_ce2900@SmallArray_152970@@QEAAXXZ"
+      ]
+    }
+  ]
+}

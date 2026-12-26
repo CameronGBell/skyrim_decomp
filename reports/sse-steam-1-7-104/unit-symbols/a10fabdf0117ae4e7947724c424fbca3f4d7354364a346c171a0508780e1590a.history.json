@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a10fabdf0117ae4e7947724c424fbca3f4d7354364a346c171a0508780e1590a.json",
+  "versions": [
+    {
+      "sha256": "a10fabdf0117ae4e7947724c424fbca3f4d7354364a346c171a0508780e1590a",
+      "base": null,
+      "added": [
+        "__real@40000000",
+        "__real@3f800000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?Function120e670@@YAMPEBUVec3_120e670@@PEBUSpeedTable_120e670@@@Z"
+      ]
+    }
+  ]
+}

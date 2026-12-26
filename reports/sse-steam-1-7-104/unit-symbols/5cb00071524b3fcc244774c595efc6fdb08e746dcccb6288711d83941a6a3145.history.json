@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cb00071524b3fcc244774c595efc6fdb08e746dcccb6288711d83941a6a3145.json",
+  "versions": [
+    {
+      "sha256": "5cb00071524b3fcc244774c595efc6fdb08e746dcccb6288711d83941a6a3145",
+      "base": null,
+      "added": [
+        "?Functiondf8730@@YAXPEAUOwner_df8730@@@Z",
+        "?Reserve@TagArray_df8730@@QEAAXPEBX_K@Z"
+      ]
+    }
+  ]
+}

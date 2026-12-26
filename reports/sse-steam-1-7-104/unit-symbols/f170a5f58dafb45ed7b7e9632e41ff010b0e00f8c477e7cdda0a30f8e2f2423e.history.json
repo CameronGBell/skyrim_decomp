@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f170a5f58dafb45ed7b7e9632e41ff010b0e00f8c477e7cdda0a30f8e2f2423e.json",
+  "versions": [
+    {
+      "sha256": "f170a5f58dafb45ed7b7e9632e41ff010b0e00f8c477e7cdda0a30f8e2f2423e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9a6970@@YAXPEBUCallbackParams_9a6970@@@Z",
+        "?ObjectAddRef@ObjInterface_9a6970@@QEAAXPEAVValue_9a6970@@PEAX@Z",
+        "?g_val_9a6970@@3IA",
+        "?g_str_9a6970@@3QBDB",
+        "?g_fmt_9a6970@@3QBDB",
+        "?g_buf_9a6970@@3PADA",
+        "FormatString_9a6970",
+        "?ObjectRelease@ObjInterface_9a6970@@QEAAXPEAVValue_9a6970@@PEAX@Z",
+        "?g_method_9a6970@@3QBDB",
+        "?Invoke@ObjInterface_9a6970@@QEAA_NPEAXPEAVValue_9a6970@@PEBDPEBV2@_K_N@Z",
+        "??1Value_9a6970@@QEAA@XZ"
+      ]
+    }
+  ]
+}

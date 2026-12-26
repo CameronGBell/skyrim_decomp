@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1be16365bc1c0a5ad10140d511aaeb1f84f3e7c331dd3f415c1da22f9b62ffe.json",
+  "versions": [
+    {
+      "sha256": "c1be16365bc1c0a5ad10140d511aaeb1f84f3e7c331dd3f415c1da22f9b62ffe",
+      "base": null,
+      "added": [
+        "?Functiond06360@@YAPEAUValue_d06360@@PEAUTableOwner_d06360@@AEBUKey_d06360@@@Z"
+      ]
+    }
+  ]
+}
