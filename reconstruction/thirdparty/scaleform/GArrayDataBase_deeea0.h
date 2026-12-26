@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GArrayDataBase, GMemory, GMemoryHeap, AllocInfo, GlobalHeapAllocator, AutoHeapAllocator: from GArrayDataBase_e5f480.h, labelled there
 // Elementdeeea0, Elemente2b2d0, Elemente2cd90, Elemente44b80, Elemente44c20, Elemente67c30, Elemente70300: GUESS(low) STANDIN; what the arrays hold is not known, only the size of an element
-// OwnerHeapAllocator, GivenHeapAllocator, a_owner, a_heap, info, unk00: GUESS(low)
+// OwnerHeapAllocator, GivenHeapAllocator, a_owner, a_heap, info, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -35,35 +35,83 @@ struct GivenHeapAllocator
 
 struct Elementdeeea0
 {
-    std::uint64_t unk00[5];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
 };
 
 struct Elemente2b2d0
 {
-    std::uint32_t unk00[5];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
 };
 
 struct Elemente2cd90
 {
-    std::uint64_t unk00[6];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 
 struct Elemente44b80
 {
-    std::uint64_t unk00[17];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    std::uint64_t unk70;  // 70
+    std::uint64_t unk78;  // 78
+    std::uint64_t unk80;  // 80
 };
 
 struct Elemente44c20
 {
-    std::uint64_t unk00[8];  // 00
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
 };
 
 struct Elemente67c30
 {
-    std::uint32_t unk00[5];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
 };
 
 struct Elemente70300
 {
-    std::uint32_t unk00[9];  // 00
+    std::uint32_t unk00;  // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint32_t unk0C;  // 0C
+    std::uint32_t unk10;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t unk18;  // 18
+    std::uint32_t unk1C;  // 1C
+    std::uint32_t unk20;  // 20
 };

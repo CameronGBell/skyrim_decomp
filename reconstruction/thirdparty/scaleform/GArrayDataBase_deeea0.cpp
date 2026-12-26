@@ -13,7 +13,8 @@
 // Adapted bodies: GArrayDataBase::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); the body stands in the included header.
 #include "GArrayDataBase_deeea0.h"
 
-// Seven more arrays whose Reserve the image keeps out of line; the body is in the template.
+// Room for the elements of seven arrays. Each instance differs in the size of an element and in the heap that the memory comes from.
+// The body is in the template.
 template void GArrayDataBase<Elementdeeea0, GlobalHeapAllocator<2>>::Reserve(const void*, UPInt);
 template void GArrayDataBase<Elemente2b2d0, GlobalHeapAllocator<2>>::Reserve(const void*, UPInt);
 template void GArrayDataBase<Elemente2cd90, GlobalHeapAllocator<2>>::Reserve(const void*, UPInt);

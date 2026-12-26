@@ -13,7 +13,7 @@
 // Adapted bodies: none.
 #include "DBTraits_246ef0.h"
 
-// The same code for every database.
+// The same code for every database. The databases themselves are named in the included header.
 template int BSResource::EntryDB_42eed0<LipSynchAnimDB::DBTraits>::RemoveEntry(const BSResource::ResourceKey_42eed0&, void*);
 template int BSResource::EntryDB_42eed0<BSModelDB::DBTraits>::RemoveEntry(const BSResource::ResourceKey_42eed0&, void*);
 template int BSResource::EntryDB_42eed0<BSTextureDB::DBTraits>::RemoveEntry(const BSResource::ResourceKey_42eed0&, void*);
