@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffa76f29d2127c4a95d92fd1a1496995adc5f4b64b9f73079e4b1046fe44c093.json",
+  "versions": [
+    {
+      "sha256": "ffa76f29d2127c4a95d92fd1a1496995adc5f4b64b9f73079e4b1046fe44c093",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__real@400921fb54442d18",
+        "__real@4066800000000000",
+        "__GSHandlerCheck",
+        "__xmm@40590000000000004059000000000000",
+        "__real@4034000000000000",
+        "?UpdateMatrix3D@GFxASCharacter_cf5210@@QEAAXXZ",
+        "?GetDisplayInfo@ObjectInterface_cf5210@@QEBA_NPEAXPEAVDisplayInfo_cf5500@@@Z",
+        "__security_cookie",
+        "??0GMatrix3D_cf5210@@QEAA@XZ",
+        "sqrtf",
+        "?SetXRotation@GMatrix3D_cf5210@@QEAAXM@Z",
+        "?SetYRotation@GMatrix3D_cf5210@@QEAAXM@Z",
+        "?MultiplyMatrix@GMatrix3D_cf5210@@QEAAXAEBVGMatrix3Dd012c0@@0@Z",
+        "?IsValid@GMatrix3Dd012c0@@QEBA_NXZ",
+        "?EnsureMatrix3D@GFxASCharacter_cf5210@@QEAAXPEAPEAVGMatrix3Dd012c0@@@Z",
+        "__security_check_cookie",
+        "?ResolveCharacter@ObjectInterface_cf5210@@SAPEAVGFxASCharacter_cf5210@@PEAXPEAVGFxMovieRoot@@@Z",
+        "?SetIdentity@GMatrix2D@@QEAAXXZ",
+        "?GetGeomData@GFxASCharacter_cf5210@@QEBAXAEAUGeomData_cf5500@@@Z",
+        "?GetFOV@GFxASCharacter_cf5210@@QEBAM_N@Z",
+        "?GetPerspectiveMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z",
+        "?GetViewMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z"
+      ]
+    }
+  ]
+}

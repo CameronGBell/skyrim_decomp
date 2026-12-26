@@ -1,0 +1,193 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "65b2601e431a22038bad9ff1cfafe3c7e37e2325aec320fae9d229d8f9b8ad5e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/ai/SweptShape_56b580.cpp",
+          "reconstruction/skyrim/ai/SweptShape_56b580.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "6f4e3747462d8aaf6cd2318be9d0f3f3a31f4518",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "8932fdb1282d163d6857dde58171c94fe6d3c713",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b665093cfa645debca7cf24cc971a681d16f43e365922fa5373260cc808b1770",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1c733839195bca94d67a78a0785d4c3cc66a2fd48448bcc3e5917c13eea9dbfc",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51949942059,
+    "rva": "0x569e50",
+    "schema": 2,
+    "source_sha256": "f4a70f88bdc29701b02683e37085af4d21bb3a2c9e68d9c1f4e2edc8a871556f",
+    "status": "pass",
+    "symbols": [
+      "??$CalculateSupport@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCapsule@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCapsule@0@AEBV1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b665093cfa645debca7cf24cc971a681d16f43e365922fa5373260cc808b1770",
+      "normalized_sha256": "1c733839195bca94d67a78a0785d4c3cc66a2fd48448bcc3e5917c13eea9dbfc",
+      "rva": 5676624,
+      "size": 301
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/SweptShape_56b580.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x569e50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "dc1b447fc8f264f6f21bab583e3728e4af49b4d0123b167a63171ea1a983f8e7",
+          "code_sections": 1,
+          "object_sha256": "65b2601e431a22038bad9ff1cfafe3c7e37e2325aec320fae9d229d8f9b8ad5e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 289,
+          "code_bytes_total": 301,
+          "eh": {
+            "bytes": 32,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5676624,
+          "size": 301,
+          "symbol": "??$CalculateSupport@V?$SweptShape@VCapsule@CombatMathUtilities@@@CombatMathUtilities@@VCapsule@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBV?$SweptShape@VCapsule@CombatMathUtilities@@@0@AEBVCapsule@0@AEBV1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/SweptShape_56b580.cpp",
+          "source_revision": "f4a70f88bdc29701b02683e37085af4d21bb3a2c9e68d9c1f4e2edc8a871556f"
+        },
+        "symbol_map_sha256": "334deeaa41b72b15f4ea1580be71714617998d7dbe9871d325232f3665998156",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x569e50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/SweptShape_56b580.cpp",
+    "digest": "f4a70f88bdc29701b02683e37085af4d21bb3a2c9e68d9c1f4e2edc8a871556f",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/ai/SweptShape_56b580.cpp",
+      "reconstruction/skyrim/ai/SweptShape_56b580.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/334deeaa41b72b15f4ea1580be71714617998d7dbe9871d325232f3665998156.json",
+    "sha256": "334deeaa41b72b15f4ea1580be71714617998d7dbe9871d325232f3665998156"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

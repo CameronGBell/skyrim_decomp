@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReallocInPlace@AllocBitSet2_11a6a60@@QEAAPEAXPEAUHeapSegment_11a6a60@@PEAX_KPEA_K@Z": {
+      "rva": 18508384,
+      "size": 818
+    },
+    "?GetBlockSize@BitSet2_11a6a60@@SA_KPEBI_K@Z": {
+      "rva": 18506912,
+      "size": null
+    },
+    "?GetAlignShift@BitSet2_11a6a60@@SAIPEBI_K1@Z": {
+      "rva": 18506768,
+      "size": null
+    },
+    "?Pull@FreeBin_11a6a60@@QEAAXPEAE@Z": {
+      "rva": 18421888,
+      "size": null
+    },
+    "?Push@FreeBin_11a6a60@@QEAAXPEAE@Z": {
+      "rva": 18423968,
+      "size": null
+    },
+    "?MarkBusy@BitSet2_11a6a60@@SAXPEAI_K11@Z": {
+      "rva": 18507344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReallocInPlace@AllocBitSet2_11a6a60@@QEAAPEAXPEAUHeapSegment_11a6a60@@PEAX_KPEA_K@Z",
+        "rva": "0x11a6a60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBlockSize@BitSet2_11a6a60@@SA_KPEBI_K@Z",
+        "rva": "0x11a64a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAlignShift@BitSet2_11a6a60@@SAIPEBI_K1@Z",
+        "rva": "0x11a6410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pull@FreeBin_11a6a60@@QEAAXPEAE@Z",
+        "rva": "0x1191880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Push@FreeBin_11a6a60@@QEAAXPEAE@Z",
+        "rva": "0x11920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkBusy@BitSet2_11a6a60@@SAXPEAI_K11@Z",
+        "rva": "0x11a6650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

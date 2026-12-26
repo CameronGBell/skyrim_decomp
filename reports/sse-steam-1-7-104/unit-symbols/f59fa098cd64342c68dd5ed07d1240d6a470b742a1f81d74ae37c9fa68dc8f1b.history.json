@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f59fa098cd64342c68dd5ed07d1240d6a470b742a1f81d74ae37c9fa68dc8f1b.json",
+  "versions": [
+    {
+      "sha256": "f59fa098cd64342c68dd5ed07d1240d6a470b742a1f81d74ae37c9fa68dc8f1b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Initialize@BSTempEffectGeometryDecal@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_bBackgroundInitializeGeometryDecals@@3VSetting@@A",
+        "??2QueuedTempEffect@@SAPEAX_K@Z",
+        "??0QueuedTempEffect@@QEAA@PEAVBSTempEffect@@E@Z",
+        "??4?$BSTSmartPointer@VQueuedTempEffect@@@@QEAAAEAV0@PEAVQueuedTempEffect@@@Z",
+        "?Function4ab410@BSTempEffectGeometryDecal@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

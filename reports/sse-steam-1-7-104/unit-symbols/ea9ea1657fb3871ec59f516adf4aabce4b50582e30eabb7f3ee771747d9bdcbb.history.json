@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea9ea1657fb3871ec59f516adf4aabce4b50582e30eabb7f3ee771747d9bdcbb.json",
+  "versions": [
+    {
+      "sha256": "ea9ea1657fb3871ec59f516adf4aabce4b50582e30eabb7f3ee771747d9bdcbb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1Results@NiPick@@UEAA@XZ",
+        "??_7Results@NiPick@@6B@",
+        "?Function156ad00@@YAXPEAX@Z",
+        "??_7?$NiTArray@PEAVRecord@NiPick@@V?$NiTScrapHeapInterface@PEAVRecord@NiPick@@@@@@6B@"
+      ]
+    }
+  ]
+}

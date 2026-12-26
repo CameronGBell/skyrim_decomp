@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a97c3b85ad531a62ba100081d4150f6239477b1c593ae67cbc65e86ce4e7d20.json",
+  "versions": [
+    {
+      "sha256": "8a97c3b85ad531a62ba100081d4150f6239477b1c593ae67cbc65e86ce4e7d20",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function640050@EnchantmentItem@@SAPEAV1@AEBV?$BSTArray@UEffect@@VBSTArrayHeapAllocator@@@@_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0EnchantmentItem@@QEAA@XZ",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "?SetEffectItemData@@YAXAEBV?$BSTArray@UEffect@@VBSTArrayHeapAllocator@@@@PEAVEnchantmentItem@@@Z",
+        "?SetFullName@TESFullName@@QEAAXPEBD@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?AddFormToDataHandler@@YA_NPEAVTESDataHandler@@PEAVTESForm@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/98ce26106c863b673a364774a5f3abb9929323e2cebc1796cb95004b412e670c.json",
+  "versions": [
+    {
+      "sha256": "98ce26106c863b673a364774a5f3abb9929323e2cebc1796cb95004b412e670c",
+      "base": null,
+      "added": [
+        "?GetObjectVoiceType@TESNPC@@UEBAPEAVBGSVoiceType@@XZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?IsFemale@TESNPC@@QEBAHXZ",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z"
+      ]
+    }
+  ]
+}

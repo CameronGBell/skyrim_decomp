@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a9d63d44d87886aa5a8bf5ee13df3be14530fc52f12ba2acfb6200a09fa12fa.json",
+  "versions": [
+    {
+      "sha256": "9a9d63d44d87886aa5a8bf5ee13df3be14530fc52f12ba2acfb6200a09fa12fa",
+      "base": null,
+      "added": [
+        "?IsApplied@EnhanceWeaponEffect@@SA_NPEAVMagicCaster@@PEAVMagicItem@@PEAVTESBoundObject@@PEAH@Z",
+        "?GetEquippedWeapon@Actor@@QEAAPEAVTESObjectWEAP@@_N@Z",
+        "?GetEquippedWeaponEnchantment@Actor@@QEAAPEAVEnchantmentItem@@_N@Z",
+        "?g_noWeaponReason20b5788@@3HA",
+        "?Function64d610@Obj64d610@@SAPEAXXZ",
+        "?GlobalPush_153890@@YAHP6APEAXXZ@Z",
+        "?g_enchantedReason20b578c@@3HA",
+        "?Function64d620@Obj64d620@@SAPEAXXZ"
+      ]
+    }
+  ]
+}

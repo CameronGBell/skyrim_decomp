@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3650ada7180f70e6d2897a6dd93700924f952013cc0af966fd073f4d02b51b07.json",
+  "versions": [
+    {
+      "sha256": "3650ada7180f70e6d2897a6dd93700924f952013cc0af966fd073f4d02b51b07",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitWaitForDialoguePackageData@TESCustomPackageData@@QEAAXXZ",
+        "?g_floatTypeName@@3VBSFixedString@@B",
+        "?CreatePackageData@@YAPEAVIPackageData@@AEBVBSFixedString@@@Z",
+        "?g_boolTypeName@@3VBSFixedString@@B",
+        "?g_locationTypeName@@3VBSFixedString@@B",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0PackageLocation@@QEAA@XZ",
+        "?SetLocType@PackageLocation@@QEAAXW4PACK_LOC_TYPE@@@Z",
+        "?DeleteData@BGSPackageDataList@@QEAAXXZ",
+        "?Add@BGSPackageDataList@@QEAAEPEAVIPackageData@@E@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}
