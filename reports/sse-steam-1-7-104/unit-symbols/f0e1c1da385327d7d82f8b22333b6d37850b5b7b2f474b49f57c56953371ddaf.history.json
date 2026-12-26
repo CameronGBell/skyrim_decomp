@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f0e1c1da385327d7d82f8b22333b6d37850b5b7b2f474b49f57c56953371ddaf.json",
+  "versions": [
+    {
+      "sha256": "f0e1c1da385327d7d82f8b22333b6d37850b5b7b2f474b49f57c56953371ddaf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Dismember@ExtraDismemberedLimbs@@QEAAXPEAVTESObjectREFR@@H_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function3c5590@TESNPC@@QEAAXPEAVActor@@AEBV?$BSTSmartPointer@VBipedAnim@@@@AEAVDismemberedObjectArray@@@Z",
+        "?Function_18d680@@YA_NAEBVDismemberedObjectArray@@0@Z",
+        "?Free@DismemberedObjectArray@@AEAAXXZ",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

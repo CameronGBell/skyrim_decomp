@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling names through the included headers; sibling symbol-file names through the included headers).
 // Code origin: written from the pinned image listing; the class declarations follow the merged unit skyrim_shared/forms/TESFile_1ce010 and the closing step follows the merged unit unmapped/support/FreeFunction_1ccab0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFile, BSFile, NiFile: EXE_RTTI
 // TESFile::file, NiFile::seek, BSFile::auxTrueFilePos, BSFile::trueFilePos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FORM, FORM::form, FORM::length, FORM::flags, FORM::formID, FORM::versionControl, FORM::formVersion, FORM::vcVersion, FORM_GROUP, FORM_GROUP::groupData, FORM_GROUP::groupOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile::openGroup: GUESS(low); CommonLibSSE-NG has an unnamed 64-bit member there, and its FORM_GROUP type fits the fields the function uses
-// TESFile::CloseOpenGroup, TESFile::Function1cd1c0, TESFile::Function1ccc80, TESFile::Function1cfe50, g_seekOrigin, g_seekFromEnd1a41408, g_suppressCellCreation_tls_0x5d8, NiFile::Slot00 to Slot05, BSFile::Position, TESFile::unk000, TESFile::unk040, BSFile::unk08, BSFile::unk05C, group, end, groupStart, a_bytes, a_byteCount, position, from: GUESS(low)
+// TESFile::openGroups: GUESS(low); CommonLibSSE-NG has an unnamed 64-bit member there, and its FORM_GROUP type fits the fields the functions use
+// TESFile::CloseOpenGroup, TESFile::Function1cd1c0, TESFile::Function1ccc80, TESFile::Function1ccb40, TESFile::Function1cfe50, a_header, g_seekOrigin, g_seekFromEnd1a41408, g_suppressCellCreation_tls_0x5d8, NiFile::Slot00 to Slot05, BSFile::Position, TESFile::unk000, TESFile::unk040, BSFile::unk08, BSFile::unk05C, group, end, groupStart, a_bytes, a_byteCount, position, from: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../leaves/SimpleListDeletingDtor.h"
 
 struct FORM
 {
@@ -25,10 +27,13 @@ static_assert(sizeof(FORM) == 0x18, "record header size");
 
 struct FORM_GROUP
 {
+    // Comes from the game heap.
+    static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     FORM          groupData;    // 00
-    std::uint64_t groupOffset;  // 18
+    std::uint32_t groupOffset;  // 18, 64 bits wide in CommonLibSSE-NG, which does not fit the size below
 };
-static_assert(sizeof(FORM_GROUP) == 0x20, "group record size");
+static_assert(sizeof(FORM_GROUP) == 0x1C, "group record size, as 0x1ccb40 allocates it");
 
 class NiFile
 {
@@ -70,6 +75,8 @@ public:
 
     // Leaves the group that is open now (out of line; presumably puts its parent group back).
     void Function1ccc80();
+    // Opens a group: puts a copy of its header on the list of open groups.
+    void Function1ccb40(const FORM* a_header);  // compared: 0x1ccb40
     // Writes raw bytes to the file (out of line).
     bool Function1cfe50(const void* a_bytes, std::uint32_t a_byteCount);
 
@@ -77,12 +84,12 @@ public:
     // leaves the group.
     void CloseOpenGroup()
     {
-        FORM_GROUP* const group = openGroup;
+        FORM_GROUP* const group = openGroups.m_item;
         if (group) {
             if (file) {
                 file->seek(0, g_seekFromEnd1a41408);
                 const std::uint32_t end = file->Position();
-                const std::uint32_t groupStart = static_cast<std::uint32_t>(group->groupOffset);
+                const std::uint32_t groupStart = group->groupOffset;
                 group->groupData.length = end - groupStart;
                 file->seek(groupStart, g_seekOrigin);
                 Function1cfe50(&group->groupData, sizeof(FORM));
@@ -94,6 +101,6 @@ public:
     std::uint8_t unk000[0x38];           // 000
     BSFile*      file;                   // 038
     std::uint8_t unk040[0x2D8 - 0x40];  // 040
-    FORM_GROUP*  openGroup;              // 2D8
+    BSSimpleList<FORM_GROUP*> openGroups;  // 2D8; the innermost group first
 };
-static_assert(offsetof(TESFile, openGroup) == 0x2D8, "open group at 0x2D8");
+static_assert(offsetof(TESFile, openGroups) == 0x2D8, "open groups at 0x2D8");

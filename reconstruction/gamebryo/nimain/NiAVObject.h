@@ -1,6 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names; a sibling body named below, found by the origin check after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_o2.cpp:135 (similar body: NiPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_f4.cpp:283 (similar body: NiCloningProcess::~NiCloningProcess, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: TestBit, NiPoint3::operator=.
 // TestBit, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
@@ -59,6 +63,8 @@
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetEulerAnglesXYZ, ToEulerAnglesXYZ: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_x, a_y, a_z: GUESS(low)
 // NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
 #pragma once
 
@@ -144,6 +150,9 @@ public:
 
 class NiMatrix3 {
 public:
+	void SetEulerAnglesXYZ(float a_x, float a_y, float a_z);  // external: 0xede280
+	bool ToEulerAnglesXYZ(float& a_x, float& a_y, float& a_z) const;  // external: 0xeddc30
+
 	float entry[3][3];  // 00
 };
 

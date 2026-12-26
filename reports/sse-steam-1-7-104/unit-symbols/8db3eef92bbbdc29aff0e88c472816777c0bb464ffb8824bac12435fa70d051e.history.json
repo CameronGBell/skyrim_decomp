@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8db3eef92bbbdc29aff0e88c472816777c0bb464ffb8824bac12435fa70d051e.json",
+  "versions": [
+    {
+      "sha256": "8db3eef92bbbdc29aff0e88c472816777c0bb464ffb8824bac12435fa70d051e",
+      "base": null,
+      "added": [
+        "__real@7f7fffee",
+        "__real@3f800000",
+        "?blendInFloatSlots@hkbClipGeneratorUtils@@SAXHPEBMHAEBVhkaAnimationBinding@@MPEAM@Z"
+      ]
+    }
+  ]
+}

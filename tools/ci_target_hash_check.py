@@ -554,6 +554,24 @@ def matching_symbols(blob, target, claim=None):
     return found
 
 
+def claimed_definitions(blob, claim):
+    """The object's definitions, matching or not, that carry the name `claim` declares."""
+    names = sorted(s.name for s in CoffObject(blob).symbols.values() if s.section > 0)
+    demangler = bind.Names(bind.find_undname())
+    demangler.load(names)
+    return [name for name in names if bind.matches_claim(name, claim, demangler)]
+
+
+def plain_destructor_of(name, symbol):
+    """Whether `name` is the plain destructor (`??1`) of the class whose deleting destructor is `symbol`.
+
+    A header writes both as `X::~X`, which demangles from the plain one only.
+    """
+    plain = re.fullmatch(r'\?\?1(.+@)[A-Z]EAA@XZ', name)
+    deleting = re.fullmatch(r'\?\?_[GE](.+@)[A-Z]EAAPEAXI@Z', symbol)
+    return bool(plain and deleting and plain[1] == deleting[1])
+
+
 def defines(blob, name):
     """Whether the object defines `name` in one of its sections."""
     try:
@@ -682,6 +700,13 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 # its own definition when other definitions have the same hash.
                 claim = ref.get('claim')
                 symbol = ref['symbol']
+                # A header line may write a name without the suffixes that the unit's stand-in classes carry,
+                # or `X::~X` for a deleting destructor. Such a claim names nothing here, or the plain destructor
+                # only, and selects nothing: the record's symbol is compared (#5265).
+                if claim and symbol and claim != symbol and not claim.startswith('?') \
+                        and defines(built[key], symbol) \
+                        and all(plain_destructor_of(n, symbol) for n in claimed_definitions(built[key], claim)):
+                    claim = None
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
                         row['result'] = candidate(built[key], claim, target)

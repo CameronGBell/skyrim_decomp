@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3314a205a9f1b29db081918dd59dec7b2780b00e07e6ec545853780728bfc3cf.json",
+  "versions": [
+    {
+      "sha256": "3314a205a9f1b29db081918dd59dec7b2780b00e07e6ec545853780728bfc3cf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Slot01@CombatPathingRequestGeneric_88b5f0@@UEAAIXZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Slot01@CombatPathingRequestGeneric_88b5f0@@UEAAIXZ@4HA",
+        "?key@?1??Slot01@CombatPathingRequestGeneric_88b5f0@@UEAAIXZ@4IB",
+        "_Init_thread_header",
+        "?text@Global1954428@@2QBDB",
+        "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "?Function889a80@@YAIXZ",
+        "?Function861130@@YAIXZ",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

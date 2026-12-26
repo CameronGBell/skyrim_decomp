@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa88daf33b37ce6634b9b376d485a28de58adbac950434703f958a40dbcba215.json",
+  "versions": [
+    {
+      "sha256": "fa88daf33b37ce6634b9b376d485a28de58adbac950434703f958a40dbcba215",
+      "base": null,
+      "added": [
+        "__real@43000000",
+        "__real@44480000",
+        "__CxxFrameHandler3",
+        "?Function46c110@@YA_NPEAVTESObjectREFR@@0@Z",
+        "?g_object31df298@@3PEAVTESBoundObject@@EA",
+        "?GetTeleportData@TESObjectREFR@@QEAAPEAVDoorTeleportData@@XZ",
+        "?g_searchTarget31ec7c0@@3PEAVTESObjectREFR@@EA",
+        "?IsInInteriorOrOutsideWorld@TESObjectREFR@@QEBA_NXZ",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?GetLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ",
+        "?IsAnOwner@TESObjectREFR@@QEAA_NPEBV1@_N1@Z",
+        "?Function68be80@TESObjectREFR@@QEAA_NPEAVTESBoundObject@@HHHPEAH@Z",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?BuildFollowPath@Pathing@@QEAA?AVBSPathingLocation@@PEAVTESObjectREFR@@@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?Function191aa0@@YAXAEBVDoorTeleportData@@AEAVBGSWorldLocation@@@Z",
+        "?Function4d7630@Pathing@@QEAA?AVBSPathingLocation@@AEBVBGSWorldLocation@@@Z",
+        "?CanCreatePath@BSPathing@@QEAA_NAEBVBSPathingLocation@@0PEAX@Z",
+        "?g_foundDoor31ec7b0@@3V?$NiPointer@VTESObjectREFR@@@@A",
+        "??1BSPathingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

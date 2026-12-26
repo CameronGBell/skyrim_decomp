@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2764395283055975b63baec6db82f0a8f106f16b2b1b6c7b22e85f4de07f0ef2.json",
+  "versions": [
+    {
+      "sha256": "2764395283055975b63baec6db82f0a8f106f16b2b1b6c7b22e85f4de07f0ef2",
+      "base": null,
+      "added": [
+        "local-ngyzcg7u-obnfk54v-m5axcyg5-uhnhhsc6-c743rxxn-zq64kfdb-dfra",
+        "_Init_thread_epoch",
+        "?$TSS0@?1???$QInstanceS@VIAITarget@@VBGSPackageDataRef@@@@YAPEBV?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@XZ@4HA",
+        "?Instance@?1???$QInstanceS@VIAITarget@@VBGSPackageDataRef@@@@YAPEBV?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@XZ@4V1@A",
+        "?g_markerParams20b1d50@@3PAUBGSProcedureParamInfo@@A",
+        "_Init_thread_header",
+        "??_7?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@6B@",
+        "??__FInstance@?1???$QInstanceS@VIAITarget@@VBGSPackageDataRef@@@@YAPEBV?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

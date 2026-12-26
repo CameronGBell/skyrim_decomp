@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b1d3c4d6b1fec88606f32894175489bb92a164e07923f6c9b0de6e6bf7be55da.json",
+  "versions": [
+    {
+      "sha256": "b1d3c4d6b1fec88606f32894175489bb92a164e07923f6c9b0de6e6bf7be55da",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0?$MovedText12bb8e0@$0GD@UText12bb8e0@@@@QEAA@$$QEAV0@@Z",
+        "??$construct@V?$InlineText130c6e0@$0GD@UText12bbc60@@@@V1@@?$HookAllocator12655f0@V?$InlineText130c6e0@$0GD@UText12bbc60@@@@@@QEAAXPEAV?$InlineText130c6e0@$0GD@UText12bbc60@@@@$$QEAV1@@Z",
+        "??0?$MovedText12bb8e0@$0DP@UText137bbd0@@@@QEAA@$$QEAV0@@Z",
+        "??$construct@V?$InlineText130c6e0@$0DP@UText142e4f0@@@@V1@@?$HookAllocator12655f0@V?$InlineText130c6e0@$0DP@UText142e4f0@@@@@@QEAAXPEAV?$InlineText130c6e0@$0DP@UText142e4f0@@@@$$QEAV1@@Z",
+        "?Append@?$InlineText130c6e0@$0GD@UText12bb8e0@@@@QEAAXPEBD_K@Z",
+        "?Append@?$InlineText130c6e0@$0GD@UText12bbc60@@@@QEAAXPEBD_K@Z",
+        "?Append@?$InlineText130c6e0@$0DP@UText137bbd0@@@@QEAAXPEBD_K@Z",
+        "?Append@?$InlineText130c6e0@$0DP@UText142e4f0@@@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

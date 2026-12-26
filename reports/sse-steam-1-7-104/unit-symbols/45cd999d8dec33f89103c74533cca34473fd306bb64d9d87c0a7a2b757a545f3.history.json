@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45cd999d8dec33f89103c74533cca34473fd306bb64d9d87c0a7a2b757a545f3.json",
+  "versions": [
+    {
+      "sha256": "45cd999d8dec33f89103c74533cca34473fd306bb64d9d87c0a7a2b757a545f3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2efc00@TESObjectREFR@@QEAAX_N@Z",
+        "?g_clonedReference_tls_0x5f8@@3PEBVTESObjectREFR@@EB",
+        "?g_cloned3D_tls_0x5f0@@3PEAVNiAVObject@@EA",
+        "?LockAcousticSpace@TESAudio@@YAX_N@Z",
+        "?Function7206c0@AIProcess@@QEBAPEAVInventoryEntryData@@_N@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?Function21b5a0@BipedAnim@@QEAAX_N@Z",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function6f6c10@AIProcess@@QEAAXH@Z",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?Function672750@Actor@@QEAAXPEAVNiAVObject@@@Z",
+        "?Function702720@AIProcess@@QEAAXPEAVActor@@PEAVTESBoundObject@@@Z",
+        "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1AcousticSpaceLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}

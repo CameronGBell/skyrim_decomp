@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8cbee184fc1d91f4a58a38d211c12ddb46cf61ce2f0515735b7a14a750bc8bed.json",
+  "versions": [
+    {
+      "sha256": "8cbee184fc1d91f4a58a38d211c12ddb46cf61ce2f0515735b7a14a750bc8bed",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@QEAA@XZ",
+        "??1?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@QEAA@XZ",
+        "?BeforeDestroy@?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock630200@@@@@Z",
+        "??$ReleaseBlock14cc9e0@UBlock630200@@@@YAXPEAUBlock630200@@@Z",
+        "??1Name148cf10@@QEAA@XZ",
+        "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "?BeforeDestroy@?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock14af1d0@@@@@Z",
+        "??$ReleaseBlock14cc9e0@UBlock14af1d0@@@@YAXPEAUBlock14af1d0@@@Z",
+        "??1Name14ae460@@QEAA@XZ"
+      ]
+    }
+  ]
+}

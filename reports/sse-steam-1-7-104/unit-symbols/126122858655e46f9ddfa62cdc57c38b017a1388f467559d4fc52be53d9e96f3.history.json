@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/126122858655e46f9ddfa62cdc57c38b017a1388f467559d4fc52be53d9e96f3.json",
+  "versions": [
+    {
+      "sha256": "126122858655e46f9ddfa62cdc57c38b017a1388f467559d4fc52be53d9e96f3",
+      "base": null,
+      "added": [
+        "?Find@?$Map5414f0@VShared5414f0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared5414f0@@@@@Z",
+        "?Find@?$Map5414f0@VShared14ca0d0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared14ca0d0@@@@@Z",
+        "?Find@?$Map5414f0@VShared14ca1a0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared14ca1a0@@@@@Z",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSTArray_1c6510@@QEAA@XZ",
+        "??1Part540f60@@QEAA@XZ",
+        "??1ScatterTable_3eb420@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1Shared14ca0d0@@QEAA@XZ",
+        "??1SecondPart14c7830@@QEAA@XZ",
+        "??1FirstPart14c7830@@QEAA@XZ",
+        "?Find@?$Map5414f0@VShared9f1430@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared9f1430@@@@@Z",
+        "??1KeySet29c8f0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

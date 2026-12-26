@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bed83445bb5bb7c96cd3933083f0af2a2fbc479ae3a073c2a380118dbe204692.json",
+  "versions": [
+    {
+      "sha256": "bed83445bb5bb7c96cd3933083f0af2a2fbc479ae3a073c2a380118dbe204692",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearIfEqual@Obj1306ae0@@QEAA_NV?$shared_ptr@X@std@@@Z",
+        "?Acquire@Lock1306ae0@@QEAAXXZ",
+        "?Release@Lock1306ae0@@QEAAXXZ",
+        "??1?$shared_ptr@X@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

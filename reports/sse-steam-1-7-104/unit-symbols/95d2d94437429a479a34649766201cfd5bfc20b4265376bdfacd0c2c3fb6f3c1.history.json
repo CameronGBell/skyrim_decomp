@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/95d2d94437429a479a34649766201cfd5bfc20b4265376bdfacd0c2c3fb6f3c1.json",
+  "versions": [
+    {
+      "sha256": "95d2d94437429a479a34649766201cfd5bfc20b4265376bdfacd0c2c3fb6f3c1",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function4246c0@BSFaceGenAnimationData@@QEAAXPEBM@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_faceGenLock31e1140@@3VSpinLock6437f0@@A",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?g_faceGenShared31e1128@@3V?$BSTArray@PEAVBSFaceGenKeyframeMultiple@@VBSTArrayHeapAllocator@@@@A",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?Function4249c0@BSFaceGenAnimationData@@QEAAXXZ",
+        "?SetValues@BSFaceGenKeyframeMultiple@@QEAAXIIPEBM@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSFaceGenKeyframeMultiple@@QEAA@IIPEBM@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

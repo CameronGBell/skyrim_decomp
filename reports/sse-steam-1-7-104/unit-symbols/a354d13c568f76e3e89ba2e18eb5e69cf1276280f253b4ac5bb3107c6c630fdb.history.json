@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a354d13c568f76e3e89ba2e18eb5e69cf1276280f253b4ac5bb3107c6c630fdb.json",
+  "versions": [
+    {
+      "sha256": "a354d13c568f76e3e89ba2e18eb5e69cf1276280f253b4ac5bb3107c6c630fdb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetOtherSideDoor@PathingDoor@@UEAA_NAEAV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4db7d0@Pathing@@QEAAPEAVTESForm@@I@Z",
+        "?CreateRefHandle@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetTeleportData@TESObjectREFR@@QEAAPEAUDoorTeleportData@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7PathingDoor@@6B@",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1BSPathingDoor@@UEAA@XZ",
+        "??1BSPathingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

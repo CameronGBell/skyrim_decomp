@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@43000000": {
+      "rva": 25300532,
+      "size": null
+    },
+    "__real@44480000": {
+      "rva": 28688360,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function46c110@@YA_NPEAVTESObjectREFR@@0@Z": {
+      "rva": 4636944,
+      "size": 587
+    },
+    "?g_object31df298@@3PEAVTESBoundObject@@EA": {
+      "rva": 52294296,
+      "size": null
+    },
+    "?GetTeleportData@TESObjectREFR@@QEAAPEAVDoorTeleportData@@XZ": {
+      "rva": 3149968,
+      "size": null
+    },
+    "?g_searchTarget31ec7c0@@3PEAVTESObjectREFR@@EA": {
+      "rva": 52348864,
+      "size": null
+    },
+    "?IsInInteriorOrOutsideWorld@TESObjectREFR@@QEBA_NXZ": {
+      "rva": 3095968,
+      "size": null
+    },
+    "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z": {
+      "rva": 3097056,
+      "size": null
+    },
+    "?GetLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ": {
+      "rva": 3150688,
+      "size": null
+    },
+    "?IsAnOwner@TESObjectREFR@@QEAA_NPEBV1@_N1@Z": {
+      "rva": 3149040,
+      "size": null
+    },
+    "?Function68be80@TESObjectREFR@@QEAA_NPEAVTESBoundObject@@HHHPEAH@Z": {
+      "rva": 6864512,
+      "size": null
+    },
+    "?g_pathing31df208@@3PEAVPathing@@EA": {
+      "rva": 52294152,
+      "size": null
+    },
+    "?BuildFollowPath@Pathing@@QEAA?AVBSPathingLocation@@PEAVTESObjectREFR@@@Z": {
+      "rva": 5075360,
+      "size": null
+    },
+    "?g_zeroPoint331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?Function191aa0@@YAXAEBVDoorTeleportData@@AEAVBGSWorldLocation@@@Z": {
+      "rva": 1645216,
+      "size": null
+    },
+    "?Function4d7630@Pathing@@QEAA?AVBSPathingLocation@@AEBVBGSWorldLocation@@@Z": {
+      "rva": 5076528,
+      "size": null
+    },
+    "?CanCreatePath@BSPathing@@QEAA_NAEBVBSPathingLocation@@0PEAX@Z": {
+      "rva": 18591200,
+      "size": null
+    },
+    "?g_foundDoor31ec7b0@@3V?$NiPointer@VTESObjectREFR@@@@A": {
+      "rva": 52348848,
+      "size": null
+    },
+    "??1BSPathingLocation@@QEAA@XZ": {
+      "rva": 18574000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@43000000",
+        "rva": "0x1820e34",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@44480000",
+        "rva": "0x1b5bfe8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function46c110@@YA_NPEAVTESObjectREFR@@0@Z",
+        "rva": "0x46c110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object31df298@@3PEAVTESBoundObject@@EA",
+        "rva": "0x31df298",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTeleportData@TESObjectREFR@@QEAAPEAVDoorTeleportData@@XZ",
+        "rva": "0x301090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_searchTarget31ec7c0@@3PEAVTESObjectREFR@@EA",
+        "rva": "0x31ec7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInInteriorOrOutsideWorld@TESObjectREFR@@QEBA_NXZ",
+        "rva": "0x2f3da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "rva": "0x2f41e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ",
+        "rva": "0x301360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsAnOwner@TESObjectREFR@@QEAA_NPEBV1@_N1@Z",
+        "rva": "0x300cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function68be80@TESObjectREFR@@QEAA_NPEAVTESBoundObject@@HHHPEAH@Z",
+        "rva": "0x68be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathing31df208@@3PEAVPathing@@EA",
+        "rva": "0x31df208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildFollowPath@Pathing@@QEAA?AVBSPathingLocation@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x4d71a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function191aa0@@YAXAEBVDoorTeleportData@@AEAVBGSWorldLocation@@@Z",
+        "rva": "0x191aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4d7630@Pathing@@QEAA?AVBSPathingLocation@@AEBVBGSWorldLocation@@@Z",
+        "rva": "0x4d7630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanCreatePath@BSPathing@@QEAA_NAEBVBSPathingLocation@@0PEAX@Z",
+        "rva": "0x11bade0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_foundDoor31ec7b0@@3V?$NiPointer@VTESObjectREFR@@@@A",
+        "rva": "0x31ec7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSPathingLocation@@QEAA@XZ",
+        "rva": "0x11b6ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

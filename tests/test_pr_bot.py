@@ -81,6 +81,9 @@ class PollableTests(unittest.TestCase):
         self.assertEqual(pr_bot.pollable([self.pr(owner), self.pr('Second-Maintainer', ['other'])], MAINTAINERS), [])
         opted = self.pr(owner, [pr_bot.OPT_IN_LABEL])
         self.assertEqual(pr_bot.pollable([opted], MAINTAINERS), [opted])
+        urgent = self.pr(owner, [pr_bot.PRIORITY_LABEL])
+        self.assertEqual(pr_bot.pollable([urgent], MAINTAINERS), [])  # not before `mark_priority` saw who added it
+        self.assertEqual(pr_bot.pollable([dict(urgent, priority=True)], MAINTAINERS), [dict(urgent, priority=True)])
 
     def test_an_owner_pr_of_reconstruction_files_only_is_polled_for_its_own_head(self):
         owner = LEGACY_LOGIN

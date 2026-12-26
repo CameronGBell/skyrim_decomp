@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9cb2241d1081d12636621aba6b840892d9740220543059176ecc7915ff48784.json",
+  "versions": [
+    {
+      "sha256": "d9cb2241d1081d12636621aba6b840892d9740220543059176ecc7915ff48784",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Setpda@PEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@?$shared_ptr@UObject1345440@@@std@@AEAAXPEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??_7?$_Ref_count_resource_alloc@PEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@std@@6B@",
+        "?deallocate@?$_Normal_allocator_traits@V?$StdAllocator12dba20@V?$_Ref_count_resource_alloc@PEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@std@@@@@std@@SAXAEAV?$StdAllocator12dba20@V?$_Ref_count_resource_alloc@PEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@std@@@@PEAV?$_Ref_count_resource_alloc@PEAUObject1345440@@U?$MemoryDeleter@UObject1345440@@@impl@bnet@@V?$StdAllocator12dba20@UObject1345440@@@@@2@_K@Z",
+        "_CxxThrowException",
+        "??R?$MemoryDeleter@UObject1345440@@@impl@bnet@@QEBAXPEAUObject1345440@@@Z"
+      ]
+    }
+  ]
+}

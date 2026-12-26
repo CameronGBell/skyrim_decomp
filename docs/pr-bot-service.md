@@ -329,6 +329,11 @@ bare `--poll`), answers that it cannot, and keeps running. Write each command as
 ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
 is turned into a Windows path there.
 
+For an urgent fix (such as a red `main`), a maintainer adds the `bot-priority` label to the PR (`gh pr edit N
+--add-label bot-priority`). A bot then takes it before its queue, on a spare slot and past its claim limit, also when
+it is a maintainer's tooling PR. It counts only when a maintainer added the label, skips no check, and the author's own
+bot still leaves it (`SR_BOT_OWN_PRS`).
+
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
@@ -339,7 +344,8 @@ When the poll loop starts no new turn, or a status update does not finish, for a
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
 The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
-as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+as it runs, also on battery; the screen may still turn off. On macOS the request lasts 10 minutes longer than the bot, so
+that the computer does not fall asleep while the bot restarts. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
 own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
 Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
 asleep or the bot frozen; the times of the steps can include it.

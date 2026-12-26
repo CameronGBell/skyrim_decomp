@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSPathingLocation_11b6950@@QEAA@AEBUNiPoint3_11b6950@@AEBV0@@Z": {
+      "rva": 18573648,
+      "size": 339
+    },
+    "?GetNavMesh@BSNavmeshInfo_11b6950@@QEBA_NAEAU?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@@Z": {
+      "rva": 18786832,
+      "size": null
+    },
+    "?FindTriangle@BSNavmesh_11b6950@@QEBAGAEBUNiPoint3_11b6950@@@Z": {
+      "rva": 18755248,
+      "size": null
+    },
+    "?g_cellManager_11b6950@@3PEAVBSPathingCellManager_11b6950@@EA": {
+      "rva": 52350136,
+      "size": null
+    },
+    "?g_pathingCellInfoMap_11b6950@@3PEAVPathingCellInfoMap_11b6950@@EA": {
+      "rva": 52349144,
+      "size": null
+    },
+    "?Function11b83e0@BSPathingLocation_11b6950@@QEAAXAEBUNiPoint3_11b6950@@AEBU?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@@Z": {
+      "rva": 18580448,
+      "size": null
+    },
+    "??1?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@QEAA@XZ": {
+      "rva": 2954080,
+      "size": null
+    },
+    "??1?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@QEAA@XZ": {
+      "rva": 4980912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSPathingLocation_11b6950@@QEAA@AEBUNiPoint3_11b6950@@AEBV0@@Z",
+        "rva": "0x11b6950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNavMesh@BSNavmeshInfo_11b6950@@QEBA_NAEAU?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@@Z",
+        "rva": "0x11eaa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindTriangle@BSNavmesh_11b6950@@QEBAGAEBUNiPoint3_11b6950@@@Z",
+        "rva": "0x11e2eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cellManager_11b6950@@3PEAVBSPathingCellManager_11b6950@@EA",
+        "rva": "0x31eccb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathingCellInfoMap_11b6950@@3PEAVPathingCellInfoMap_11b6950@@EA",
+        "rva": "0x31ec8d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11b83e0@BSPathingLocation_11b6950@@QEAAXAEBUNiPoint3_11b6950@@AEBU?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@@Z",
+        "rva": "0x11b83e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@QEAA@XZ",
+        "rva": "0x2d1360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@QEAA@XZ",
+        "rva": "0x4c00b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/37b87db345dab6c0c73f4973c8f21207e81e720706d42128f89a4fabedb16bac.json",
+  "versions": [
+    {
+      "sha256": "37b87db345dab6c0c73f4973c8f21207e81e720706d42128f89a4fabedb16bac",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?Add@ImpactDebugDataManager@BGSImpactManager@@QEAAXPEAVTESForm@@PEAVBGSMaterialType@@00H@Z",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?g_noName20b56e8@@3PEBDEB"
+      ]
+    }
+  ]
+}

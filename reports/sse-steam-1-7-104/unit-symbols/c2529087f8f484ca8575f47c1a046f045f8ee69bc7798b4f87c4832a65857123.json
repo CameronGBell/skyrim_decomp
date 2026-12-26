@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?stbi__check_png_header@StbImageA@@YAHPEAUstbi__context@@@Z": {
+      "rva": 5901856,
+      "size": 241
+    },
+    "?png_sig@StbImageA@@3PAEA": {
+      "rva": 34293400,
+      "size": null
+    },
+    "?stbi__text_bad_png_sig@StbImageA@@3QBDB": {
+      "rva": 28675208,
+      "size": null
+    },
+    "?stbi__g_failure_reason@StbImageA@@3PEBDEB": {
+      "rva": 52498464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?stbi__check_png_header@StbImageA@@YAHPEAUstbi__context@@@Z",
+        "rva": "0x5a0e20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_sig@StbImageA@@3PAEA",
+        "rva": "0x20b4698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__text_bad_png_sig@StbImageA@@3QBDB",
+        "rva": "0x1b58c88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?stbi__g_failure_reason@StbImageA@@3PEBDEB",
+        "rva": "0x3211020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

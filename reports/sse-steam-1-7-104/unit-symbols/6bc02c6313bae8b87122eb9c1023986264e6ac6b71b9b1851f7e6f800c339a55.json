@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3d4ccccd": {
+      "rva": 25089692,
+      "size": null
+    },
+    "__real@41a00000": {
+      "rva": 28688012,
+      "size": null
+    },
+    "?SetLineStyle@GFxSprite_d65ec0@@QEAAXMI_NIIIM@Z": {
+      "rva": 14048960,
+      "size": 390
+    },
+    "??0ShapeDrawing@@QEAA@XZ": {
+      "rva": 14706944,
+      "size": null
+    },
+    "?Release_cf3270@RefCountBase@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    },
+    "?SetLineStyle_e07230@@YA_NPEAVShapeDrawing@@MI_NIIIM@Z": {
+      "rva": 14709296,
+      "size": null
+    },
+    "?PrepareDrawing_d5b600@GFxSprite@@QEAAX_N@Z": {
+      "rva": 14005760,
+      "size": null
+    },
+    "?ChangeLineStyle_e073c0@@YAXPEAVShapeDrawing@@MI_NIIIM@Z": {
+      "rva": 14709696,
+      "size": null
+    },
+    "?SetNoLine_e070c0@@YA_NPEAVShapeDrawing@@@Z": {
+      "rva": 14708928,
+      "size": null
+    },
+    "?ChangeNoLine_e074f0@@YAXPEAVShapeDrawing@@@Z": {
+      "rva": 14710000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3d4ccccd",
+        "rva": "0x17ed69c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@41a00000",
+        "rva": "0x1b5be8c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLineStyle@GFxSprite_d65ec0@@QEAAXMI_NIIIM@Z",
+        "rva": "0xd65ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ShapeDrawing@@QEAA@XZ",
+        "rva": "0xe06900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release_cf3270@RefCountBase@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLineStyle_e07230@@YA_NPEAVShapeDrawing@@MI_NIIIM@Z",
+        "rva": "0xe07230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareDrawing_d5b600@GFxSprite@@QEAAX_N@Z",
+        "rva": "0xd5b600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChangeLineStyle_e073c0@@YAXPEAVShapeDrawing@@MI_NIIIM@Z",
+        "rva": "0xe073c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetNoLine_e070c0@@YA_NPEAVShapeDrawing@@@Z",
+        "rva": "0xe070c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ChangeNoLine_e074f0@@YAXPEAVShapeDrawing@@@Z",
+        "rva": "0xe074f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

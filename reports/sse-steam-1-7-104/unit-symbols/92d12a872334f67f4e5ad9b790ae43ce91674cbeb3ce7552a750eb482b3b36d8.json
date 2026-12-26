@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "?ModActorValue@Actor@@QEAAXW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@MPEAV1@@Z": {
+      "rva": 7098912,
+      "size": 538
+    },
+    "?GetModifiers@ActorValueStorage@@QEBAPEAUModifiers@@W4ActorValue@@@Z": {
+      "rva": 7222528,
+      "size": null
+    },
+    "?AddModifiers@ActorValueStorage@@QEAAPEAUModifiers@@W4ActorValue@@@Z": {
+      "rva": 7222672,
+      "size": null
+    },
+    "?g_actorValueList219dec8@@3PEAVActorValueList@@EA": {
+      "rva": 35249864,
+      "size": null
+    },
+    "?g_epsilon17ed698@@3MB": {
+      "rva": 25089688,
+      "size": null
+    },
+    "?NotifyActorValueListeners@Actor@@QEAAXW4ActorValue@@@Z": {
+      "rva": 7103056,
+      "size": null
+    },
+    "?SendActorValueUpdate@Actor@@QEAAXW4ActorValue@@MMPEAV1@@Z": {
+      "rva": 7099584,
+      "size": null
+    },
+    "?GetAllZero@Modifiers@@QEBA_NXZ": {
+      "rva": 7219728,
+      "size": null
+    },
+    "?RemoveModifiers@ActorValueStorage@@QEAAXW4ActorValue@@@Z": {
+      "rva": 7223392,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModActorValue@Actor@@QEAAXW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@MPEAV1@@Z",
+        "rva": "0x6c5220",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetModifiers@ActorValueStorage@@QEBAPEAUModifiers@@W4ActorValue@@@Z",
+        "rva": "0x6e3500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddModifiers@ActorValueStorage@@QEAAPEAUModifiers@@W4ActorValue@@@Z",
+        "rva": "0x6e3590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actorValueList219dec8@@3PEAVActorValueList@@EA",
+        "rva": "0x219dec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_epsilon17ed698@@3MB",
+        "rva": "0x17ed698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyActorValueListeners@Actor@@QEAAXW4ActorValue@@@Z",
+        "rva": "0x6c6250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendActorValueUpdate@Actor@@QEAAXW4ActorValue@@MMPEAV1@@Z",
+        "rva": "0x6c54c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAllZero@Modifiers@@QEBA_NXZ",
+        "rva": "0x6e2a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveModifiers@ActorValueStorage@@QEAAXW4ActorValue@@@Z",
+        "rva": "0x6e3860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

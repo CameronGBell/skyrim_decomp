@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; through TESObjectCELL_2bf840.h, locations in the f3_decomp and f4_decomp siblings, only named by the origin check; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FreeFunction_284d60, FreeFunction_2a1150, a_form, kCellForm, kWorldSpaceForm, result: GUESS(low); the two values are FormType::Cell and FormType::WorldSpace in CommonLibSSE-NG

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d996053a0b8d3778e0c38060d8370fa2f85773b004d1eafe980dfaa9b19b087.json",
+  "versions": [
+    {
+      "sha256": "9d996053a0b8d3778e0c38060d8370fa2f85773b004d1eafe980dfaa9b19b087",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "??0?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "??0?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "??0?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ",
+        "??_7?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@6B@",
+        "?endOfChain@?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@2IA",
+        "memset",
+        "??0SearchSmallArrayBase@@QEAA@XZ",
+        "??1?$SearchStateQueue@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "??1?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@6B@",
+        "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@2IA",
+        "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@",
+        "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@2IA",
+        "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "??_7?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@6B@",
+        "?endOfChain@?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@2IA",
+        "??1?$SearchStateQueue@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ",
+        "??1?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
