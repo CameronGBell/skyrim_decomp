@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@41200000": {
+      "rva": 28688000,
+      "size": null
+    },
+    "?ComputeApproxLocationForDistance@BSPathingSolution@@QEBAXMMAEAMAEAVNiPoint3@@@Z": {
+      "rva": 18716272,
+      "size": 751
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000@Z": {
+      "rva": 1639440,
+      "size": null
+    },
+    "?ApproxLength@BSPathingSpline@@QEBAMMMI@Z": {
+      "rva": 18568544,
+      "size": null
+    },
+    "?FindPointOnSpline@BSPathingSpline@@QEBA_NMM_NAEAMAEAVNiPoint3@@M@Z": {
+      "rva": 18567872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@41200000",
+        "rva": "0x1b5be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeApproxLocationForDistance@BSPathingSolution@@QEBAXMMAEAMAEAVNiPoint3@@@Z",
+        "rva": "0x11d9670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000@Z",
+        "rva": "0x190410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApproxLength@BSPathingSpline@@QEBAMMMI@Z",
+        "rva": "0x11b5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindPointOnSpline@BSPathingSpline@@QEBA_NMM_NAEAMAEAVNiPoint3@@M@Z",
+        "rva": "0x11b52c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

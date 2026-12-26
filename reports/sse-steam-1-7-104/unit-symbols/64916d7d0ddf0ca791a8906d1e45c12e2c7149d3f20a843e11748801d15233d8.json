@@ -1,0 +1,1442 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Callbackf67230@Ownerf671f0@@SAXXZ": {
+      "rva": 16151088,
+      "size": 1261
+    },
+    "?g_flag331ec18@@3_NA": {
+      "rva": 53603352,
+      "size": null
+    },
+    "?CreateObject@NiBlendAccumTransformInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16173728,
+      "size": null
+    },
+    "?g_text1a54580@@3QBDB": {
+      "rva": 27608448,
+      "size": null
+    },
+    "?RegisterLoader@NiStream@@SAHPEBDP6APEAVNiObject@@XZ@Z": {
+      "rva": 15619440,
+      "size": null
+    },
+    "?CreateStreamObject@NiBlendBoolInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16199760,
+      "size": null
+    },
+    "?g_text1a545a8@@3QBDB": {
+      "rva": 27608488,
+      "size": null
+    },
+    "?CreateStreamObject@NiBlendColorInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16201888,
+      "size": null
+    },
+    "?g_text1a545c0@@3QBDB": {
+      "rva": 27608512,
+      "size": null
+    },
+    "?CreateStreamObject@NiBlendFloatInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16158256,
+      "size": null
+    },
+    "?g_text1a545e0@@3QBDB": {
+      "rva": 27608544,
+      "size": null
+    },
+    "?CreateStreamObject@NiBlendPoint3Interpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16204768,
+      "size": null
+    },
+    "?g_text1a54600@@3QBDB": {
+      "rva": 27608576,
+      "size": null
+    },
+    "?CreateStreamObject@NiBlendQuaternionInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16207072,
+      "size": null
+    },
+    "?g_text1a54620@@3QBDB": {
+      "rva": 27608608,
+      "size": null
+    },
+    "?Functionf68580@Ownerf68580@@SAPEAVNiObject@@XZ": {
+      "rva": 16156032,
+      "size": null
+    },
+    "?g_text1a54640@@3QBDB": {
+      "rva": 27608640,
+      "size": null
+    },
+    "?CreateObject@NiBoolData@@SAPEAVNiObject@@XZ": {
+      "rva": 16209040,
+      "size": null
+    },
+    "?g_text1a54660@@3QBDB": {
+      "rva": 27608672,
+      "size": null
+    },
+    "?Functionf75f00@NiBoolInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16211712,
+      "size": null
+    },
+    "?g_text1a54670@@3QBDB": {
+      "rva": 27608688,
+      "size": null
+    },
+    "?Functionf764e0@@YAPEAVNiObject@@XZ": {
+      "rva": 16213216,
+      "size": null
+    },
+    "?g_text1a54688@@3QBDB": {
+      "rva": 27608712,
+      "size": null
+    },
+    "?CreateObject@NiBSplineBasisData@@SAPEAVNiObject@@XZ": {
+      "rva": 16214576,
+      "size": null
+    },
+    "?g_text1a546a8@@3QBDB": {
+      "rva": 27608744,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineData@@SAPEAVNiObject@@XZ": {
+      "rva": 16217808,
+      "size": null
+    },
+    "?g_text1a546c0@@3QBDB": {
+      "rva": 27608768,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineColorInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16221168,
+      "size": null
+    },
+    "?g_text1a546d0@@3QBDB": {
+      "rva": 27608784,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineCompColorInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16222832,
+      "size": null
+    },
+    "?g_text1a546f0@@3QBDB": {
+      "rva": 27608816,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineCompFloatInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16224480,
+      "size": null
+    },
+    "?g_text1a54710@@3QBDB": {
+      "rva": 27608848,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineCompPoint3Interpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16226192,
+      "size": null
+    },
+    "?g_text1a54730@@3QBDB": {
+      "rva": 27608880,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplineCompTransformInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16228768,
+      "size": null
+    },
+    "?g_text1a54750@@3QBDB": {
+      "rva": 27608912,
+      "size": null
+    },
+    "?Functionf7a8f0@@YAPEAVNiObject@@XZ": {
+      "rva": 16230640,
+      "size": null
+    },
+    "?g_text1a54778@@3QBDB": {
+      "rva": 27608952,
+      "size": null
+    },
+    "?CreateStreamObject@NiBSplinePoint3Interpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16232544,
+      "size": null
+    },
+    "?g_text1a54798@@3QBDB": {
+      "rva": 27608984,
+      "size": null
+    },
+    "?Functionf7bd60@@YAPEAVNiObject@@XZ": {
+      "rva": 16235872,
+      "size": null
+    },
+    "?g_text1a547b8@@3QBDB": {
+      "rva": 27609016,
+      "size": null
+    },
+    "?CreateObject@NiColorData@@SAPEAVNiObject@@XZ": {
+      "rva": 16130544,
+      "size": null
+    },
+    "?g_text1a53798@@3QBDB": {
+      "rva": 27604888,
+      "size": null
+    },
+    "?CreateStreamObject@NiColorExtraDataController@@SAPEAVNiObject@@XZ": {
+      "rva": 16237520,
+      "size": null
+    },
+    "?g_text1a547d8@@3QBDB": {
+      "rva": 27609048,
+      "size": null
+    },
+    "?CreateStreamObject@NiColorInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16133184,
+      "size": null
+    },
+    "?g_text1a53870@@3QBDB": {
+      "rva": 27605104,
+      "size": null
+    },
+    "?Functionf52d70@Ownerf52d70@@SAPEAVNiObject@@XZ": {
+      "rva": 16067952,
+      "size": null
+    },
+    "?g_text1a515d8@@3QBDB": {
+      "rva": 27596248,
+      "size": null
+    },
+    "?Functionf5add0@Ownerf5add0@@SAPEAVNiObject@@XZ": {
+      "rva": 16100816,
+      "size": null
+    },
+    "?g_text1a51f08@@3QBDB": {
+      "rva": 27598600,
+      "size": null
+    },
+    "?CreateObject@NiFloatData@@SAPEAVNiObject@@XZ": {
+      "rva": 16125856,
+      "size": null
+    },
+    "?g_text1a533d8@@3QBDB": {
+      "rva": 27603928,
+      "size": null
+    },
+    "?CreateStreamObject@NiFloatExtraDataController@@SAPEAVNiObject@@XZ": {
+      "rva": 16159808,
+      "size": null
+    },
+    "?g_text1a547f8@@3QBDB": {
+      "rva": 27609080,
+      "size": null
+    },
+    "?CreateStreamObject@NiFloatInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16128624,
+      "size": null
+    },
+    "?g_text1a534b0@@3QBDB": {
+      "rva": 27604144,
+      "size": null
+    },
+    "?CreateStreamObject@NiFloatsExtraDataController@@SAPEAVNiObject@@XZ": {
+      "rva": 16239680,
+      "size": null
+    },
+    "?g_text1a54818@@3QBDB": {
+      "rva": 27609112,
+      "size": null
+    },
+    "?Opf7d570@EhContextCreateDerived2@@SAPEAVNiObject@@XZ": {
+      "rva": 16242032,
+      "size": null
+    },
+    "?g_text1a54838@@3QBDB": {
+      "rva": 27609144,
+      "size": null
+    },
+    "?CreateStreamObject@NiTransformController@@SAPEAVNiObject@@XZ": {
+      "rva": 16162736,
+      "size": null
+    },
+    "?g_text1a54860@@3QBDB": {
+      "rva": 27609184,
+      "size": null
+    },
+    "?CreateStreamObject@NiTransformData_f70b30@@SAPEAVNiObject@@XZ": {
+      "rva": 16192272,
+      "size": null
+    },
+    "?g_text1a54878@@3QBDB": {
+      "rva": 27609208,
+      "size": null
+    },
+    "?CreateStreamObject@NiKeyframeManager_f7dc40@@SAPEAVNiObject@@XZ": {
+      "rva": 16243776,
+      "size": null
+    },
+    "?g_text1a54888@@3QBDB": {
+      "rva": 27609224,
+      "size": null
+    },
+    "?Functionf7eb60@@YAPEAVNiObject@@XZ": {
+      "rva": 16247648,
+      "size": null
+    },
+    "?g_text1a548a0@@3QBDB": {
+      "rva": 27609248,
+      "size": null
+    },
+    "?Functionf7f0b0@Ownerf7f0b0@@SAPEAVNiObject@@XZ": {
+      "rva": 16249008,
+      "size": null
+    },
+    "?g_text1a548b8@@3QBDB": {
+      "rva": 27609272,
+      "size": null
+    },
+    "?CreateStreamObject@NiLookAtController@@SAPEAVNiObject@@XZ": {
+      "rva": 16251744,
+      "size": null
+    },
+    "?g_text1a548d0@@3QBDB": {
+      "rva": 27609296,
+      "size": null
+    },
+    "?CreateStreamObject@NiLookAtInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16257136,
+      "size": null
+    },
+    "?g_text1a548e8@@3QBDB": {
+      "rva": 27609320,
+      "size": null
+    },
+    "?CreateStreamObject@NiMorphData@@SAPEAVNiObject@@XZ": {
+      "rva": 16260688,
+      "size": null
+    },
+    "?g_text1a54900@@3QBDB": {
+      "rva": 27609344,
+      "size": null
+    },
+    "?CreateStreamObject@NiMultiTargetTransformController@@SAPEAVNiObject@@XZ": {
+      "rva": 16115312,
+      "size": null
+    },
+    "?g_text1a52cc0@@3QBDB": {
+      "rva": 27602112,
+      "size": null
+    },
+    "?CreateObject@NiPathController@@SAPEAVNiObject@@XZ": {
+      "rva": 16270480,
+      "size": null
+    },
+    "?g_text1a54910@@3QBDB": {
+      "rva": 27609360,
+      "size": null
+    },
+    "?CreateObject@NiPathInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16149776,
+      "size": null
+    },
+    "?g_text1a540a0@@3QBDB": {
+      "rva": 27607200,
+      "size": null
+    },
+    "?CreateStreamObject@NiPoint3Interpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16273856,
+      "size": null
+    },
+    "?g_text1a54928@@3QBDB": {
+      "rva": 27609384,
+      "size": null
+    },
+    "?CreateObject@NiPosData@@SAPEAVNiObject@@XZ": {
+      "rva": 16194288,
+      "size": null
+    },
+    "?g_text1a54940@@3QBDB": {
+      "rva": 27609408,
+      "size": null
+    },
+    "?CreateStreamObject@NiQuaternionInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16276912,
+      "size": null
+    },
+    "?g_text1a54950@@3QBDB": {
+      "rva": 27609424,
+      "size": null
+    },
+    "?Opf86410@EhContextCreateDerived2@@SAPEAVNiObject@@XZ": {
+      "rva": 16278544,
+      "size": null
+    },
+    "?g_text1a54970@@3QBDB": {
+      "rva": 27609456,
+      "size": null
+    },
+    "?CreateObject@NiRotData@@SAPEAVNiObject@@XZ": {
+      "rva": 16280624,
+      "size": null
+    },
+    "?g_text1a54988@@3QBDB": {
+      "rva": 27609480,
+      "size": null
+    },
+    "?Create@NiSequence@@SAPEAVNiObject@@XZ": {
+      "rva": 16283856,
+      "size": null
+    },
+    "?g_text1a54998@@3QBDB": {
+      "rva": 27609496,
+      "size": null
+    },
+    "?CreateStreamObject@NiSequenceStreamHelper@@SAPEAVNiObject@@XZ": {
+      "rva": 16286304,
+      "size": null
+    },
+    "?g_text1a549a8@@3QBDB": {
+      "rva": 27609512,
+      "size": null
+    },
+    "?CreateStreamObject@NiStringPalette@@SAPEAVNiObject@@XZ": {
+      "rva": 16287328,
+      "size": null
+    },
+    "?g_text1a549c0@@3QBDB": {
+      "rva": 27609536,
+      "size": null
+    },
+    "?Opf88e80@EhContextCreateDerived2@@SAPEAVNiObject@@XZ": {
+      "rva": 16289408,
+      "size": null
+    },
+    "?g_text1a549d0@@3QBDB": {
+      "rva": 27609552,
+      "size": null
+    },
+    "?g_text1a549e8@@3QBDB": {
+      "rva": 27609576,
+      "size": null
+    },
+    "?g_text1a54a00@@3QBDB": {
+      "rva": 27609600,
+      "size": null
+    },
+    "?CreateObject@NiTransformInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16139072,
+      "size": null
+    },
+    "?g_text1a53d90@@3QBDB": {
+      "rva": 27606416,
+      "size": null
+    },
+    "?CreateStreamObject@NiUVData_f89950@@SAPEAVNiObject@@XZ": {
+      "rva": 16293760,
+      "size": null
+    },
+    "?g_text1a54a10@@3QBDB": {
+      "rva": 27609616,
+      "size": null
+    },
+    "?CreateStreamObject@NiVisController@@SAPEAVNiObject@@XZ": {
+      "rva": 16295120,
+      "size": null
+    },
+    "?g_text1a54a20@@3QBDB": {
+      "rva": 27609632,
+      "size": null
+    },
+    "?CreateStreamObject@BSAnimNotes@@SAPEAVNiObject@@XZ": {
+      "rva": 16297136,
+      "size": null
+    },
+    "?g_text1a54a30@@3QBDB": {
+      "rva": 27609648,
+      "size": null
+    },
+    "?CreateStreamObject@BSGrabIKNote@@SAPEAVNiObject@@XZ": {
+      "rva": 16299360,
+      "size": null
+    },
+    "?g_text1a54a40@@3QBDB": {
+      "rva": 27609664,
+      "size": null
+    },
+    "?CreateStreamObject@BSLookIKNote@@SAPEAVNiObject@@XZ": {
+      "rva": 16301600,
+      "size": null
+    },
+    "?g_text1a54a50@@3QBDB": {
+      "rva": 27609680,
+      "size": null
+    },
+    "?CreateStreamObject@BSRotAccumTransfInterpolator_f8c0b0@@SAPEAVNiObject@@XZ": {
+      "rva": 16303760,
+      "size": null
+    },
+    "?g_text1a54a60@@3QBDB": {
+      "rva": 27609696,
+      "size": null
+    },
+    "?CreateStreamObject@BSTreadTransfInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16306624,
+      "size": null
+    },
+    "?g_text1a54a80@@3QBDB": {
+      "rva": 27609728,
+      "size": null
+    },
+    "?CreateObject@BSBlendTreadTransfInterpolator@@SAPEAVNiObject@@XZ": {
+      "rva": 16176720,
+      "size": null
+    },
+    "?g_text1a54aa0@@3QBDB": {
+      "rva": 27609760,
+      "size": null
+    },
+    "?CreateStreamObject@BSMultiTargetTreadTransfController@@SAPEAVNiObject@@XZ": {
+      "rva": 16119184,
+      "size": null
+    },
+    "?g_text1a52e28@@3QBDB": {
+      "rva": 27602472,
+      "size": null
+    },
+    "?CreateStreamObject@BSFrustumFOVController@@SAPEAVNiObject@@XZ": {
+      "rva": 16308416,
+      "size": null
+    },
+    "?g_text1a54ac0@@3QBDB": {
+      "rva": 27609792,
+      "size": null
+    },
+    "?g_text1a54ad8@@3QBDB": {
+      "rva": 27609816,
+      "size": null
+    },
+    "?Functionf71bb0@Objf71bb0@@SAXAEAVNiStream@@PEAVNiObject@@@Z": {
+      "rva": 16194480,
+      "size": null
+    },
+    "?RegisterPostProcessFunction@NiStream@@SAXP6AXAEAV1@PEAVNiObject@@@Z@Z": {
+      "rva": 15619952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Callbackf67230@Ownerf671f0@@SAXXZ",
+        "rva": "0xf67230",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag331ec18@@3_NA",
+        "rva": "0x331ec18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiBlendAccumTransformInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf6caa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54580@@3QBDB",
+        "rva": "0x1a54580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterLoader@NiStream@@SAHPEBDP6APEAVNiObject@@XZ@Z",
+        "rva": "0xee5570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBlendBoolInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf73050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a545a8@@3QBDB",
+        "rva": "0x1a545a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBlendColorInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf738a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a545c0@@3QBDB",
+        "rva": "0x1a545c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBlendFloatInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf68e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a545e0@@3QBDB",
+        "rva": "0x1a545e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBlendPoint3Interpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf743e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54600@@3QBDB",
+        "rva": "0x1a54600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBlendQuaternionInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf74ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54620@@3QBDB",
+        "rva": "0x1a54620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf68580@Ownerf68580@@SAPEAVNiObject@@XZ",
+        "rva": "0xf68580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54640@@3QBDB",
+        "rva": "0x1a54640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiBoolData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf75490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54660@@3QBDB",
+        "rva": "0x1a54660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf75f00@NiBoolInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf75f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54670@@3QBDB",
+        "rva": "0x1a54670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf764e0@@YAPEAVNiObject@@XZ",
+        "rva": "0xf764e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54688@@3QBDB",
+        "rva": "0x1a54688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiBSplineBasisData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf76a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a546a8@@3QBDB",
+        "rva": "0x1a546a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf776d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a546c0@@3QBDB",
+        "rva": "0x1a546c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineColorInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf783f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a546d0@@3QBDB",
+        "rva": "0x1a546d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineCompColorInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf78a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a546f0@@3QBDB",
+        "rva": "0x1a546f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineCompFloatInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf790e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54710@@3QBDB",
+        "rva": "0x1a54710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineCompPoint3Interpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf79790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54730@@3QBDB",
+        "rva": "0x1a54730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplineCompTransformInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7a1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54750@@3QBDB",
+        "rva": "0x1a54750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf7a8f0@@YAPEAVNiObject@@XZ",
+        "rva": "0xf7a8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54778@@3QBDB",
+        "rva": "0x1a54778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiBSplinePoint3Interpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7b060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54798@@3QBDB",
+        "rva": "0x1a54798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf7bd60@@YAPEAVNiObject@@XZ",
+        "rva": "0xf7bd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a547b8@@3QBDB",
+        "rva": "0x1a547b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiColorData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf621f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a53798@@3QBDB",
+        "rva": "0x1a53798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiColorExtraDataController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7c3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a547d8@@3QBDB",
+        "rva": "0x1a547d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiColorInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf62c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a53870@@3QBDB",
+        "rva": "0x1a53870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf52d70@Ownerf52d70@@SAPEAVNiObject@@XZ",
+        "rva": "0xf52d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a515d8@@3QBDB",
+        "rva": "0x1a515d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf5add0@Ownerf5add0@@SAPEAVNiObject@@XZ",
+        "rva": "0xf5add0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a51f08@@3QBDB",
+        "rva": "0x1a51f08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiFloatData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf60fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a533d8@@3QBDB",
+        "rva": "0x1a533d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiFloatExtraDataController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf69440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a547f8@@3QBDB",
+        "rva": "0x1a547f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiFloatInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf61a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a534b0@@3QBDB",
+        "rva": "0x1a534b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiFloatsExtraDataController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7cc40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54818@@3QBDB",
+        "rva": "0x1a54818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Opf7d570@EhContextCreateDerived2@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7d570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54838@@3QBDB",
+        "rva": "0x1a54838",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiTransformController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf69fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54860@@3QBDB",
+        "rva": "0x1a54860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiTransformData_f70b30@@SAPEAVNiObject@@XZ",
+        "rva": "0xf71310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54878@@3QBDB",
+        "rva": "0x1a54878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiKeyframeManager_f7dc40@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7dc40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54888@@3QBDB",
+        "rva": "0x1a54888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf7eb60@@YAPEAVNiObject@@XZ",
+        "rva": "0xf7eb60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a548a0@@3QBDB",
+        "rva": "0x1a548a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf7f0b0@Ownerf7f0b0@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7f0b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a548b8@@3QBDB",
+        "rva": "0x1a548b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiLookAtController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf7fb60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a548d0@@3QBDB",
+        "rva": "0x1a548d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiLookAtInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf81070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a548e8@@3QBDB",
+        "rva": "0x1a548e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiMorphData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf81e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54900@@3QBDB",
+        "rva": "0x1a54900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiMultiTargetTransformController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf5e670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a52cc0@@3QBDB",
+        "rva": "0x1a52cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiPathController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf84490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54910@@3QBDB",
+        "rva": "0x1a54910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiPathInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf66d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a540a0@@3QBDB",
+        "rva": "0x1a540a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiPoint3Interpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf851c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54928@@3QBDB",
+        "rva": "0x1a54928",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiPosData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf71af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54940@@3QBDB",
+        "rva": "0x1a54940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiQuaternionInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf85db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54950@@3QBDB",
+        "rva": "0x1a54950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Opf86410@EhContextCreateDerived2@@SAPEAVNiObject@@XZ",
+        "rva": "0xf86410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54970@@3QBDB",
+        "rva": "0x1a54970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiRotData@@SAPEAVNiObject@@XZ",
+        "rva": "0xf86c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54988@@3QBDB",
+        "rva": "0x1a54988",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Create@NiSequence@@SAPEAVNiObject@@XZ",
+        "rva": "0xf878d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54998@@3QBDB",
+        "rva": "0x1a54998",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiSequenceStreamHelper@@SAPEAVNiObject@@XZ",
+        "rva": "0xf88260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a549a8@@3QBDB",
+        "rva": "0x1a549a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiStringPalette@@SAPEAVNiObject@@XZ",
+        "rva": "0xf88660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a549c0@@3QBDB",
+        "rva": "0x1a549c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Opf88e80@EhContextCreateDerived2@@SAPEAVNiObject@@XZ",
+        "rva": "0xf88e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a549d0@@3QBDB",
+        "rva": "0x1a549d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a549e8@@3QBDB",
+        "rva": "0x1a549e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a00@@3QBDB",
+        "rva": "0x1a54a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@NiTransformInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf64340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a53d90@@3QBDB",
+        "rva": "0x1a53d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiUVData_f89950@@SAPEAVNiObject@@XZ",
+        "rva": "0xf89f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a10@@3QBDB",
+        "rva": "0x1a54a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@NiVisController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8a4d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a20@@3QBDB",
+        "rva": "0x1a54a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSAnimNotes@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8acb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a30@@3QBDB",
+        "rva": "0x1a54a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSGrabIKNote@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8b560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a40@@3QBDB",
+        "rva": "0x1a54a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSLookIKNote@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8be20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a50@@3QBDB",
+        "rva": "0x1a54a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSRotAccumTransfInterpolator_f8c0b0@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8c690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a60@@3QBDB",
+        "rva": "0x1a54a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSTreadTransfInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8d1c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54a80@@3QBDB",
+        "rva": "0x1a54a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateObject@BSBlendTreadTransfInterpolator@@SAPEAVNiObject@@XZ",
+        "rva": "0xf6d650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54aa0@@3QBDB",
+        "rva": "0x1a54aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSMultiTargetTreadTransfController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf5f590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a52e28@@3QBDB",
+        "rva": "0x1a52e28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateStreamObject@BSFrustumFOVController@@SAPEAVNiObject@@XZ",
+        "rva": "0xf8d8c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54ac0@@3QBDB",
+        "rva": "0x1a54ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a54ad8@@3QBDB",
+        "rva": "0x1a54ad8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf71bb0@Objf71bb0@@SAXAEAVNiStream@@PEAVNiObject@@@Z",
+        "rva": "0xf71bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterPostProcessFunction@NiStream@@SAXP6AXAEAV1@PEAVNiObject@@@Z@Z",
+        "rva": "0xee5770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

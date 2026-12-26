@@ -1,0 +1,283 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "940456204edbe8ecbfc2e34d3f3a4493c388034b2f1a779fbbf23138c9d25126",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bshavok/BhkBlendController_10c16c0.h",
+          "reconstruction/bshavok/Ownerf68580.h",
+          "reconstruction/gamebryo/nianimation/BSAnimNotes_f8aab0.h",
+          "reconstruction/gamebryo/nianimation/BSFrustumFOVController_f8d610.h",
+          "reconstruction/gamebryo/nianimation/BSGrabIKNote_f8b150.h",
+          "reconstruction/gamebryo/nianimation/BSLookIKNote_f8ba20.h",
+          "reconstruction/gamebryo/nianimation/BSTreadTransfInterpolator_f8cb50.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineBasisData_f76790.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineColorInterpolator_f780d0.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78e50.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineCompPoint3Interpolator_f794c0.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineCompTransformInterpolator_f79bd0.h",
+          "reconstruction/gamebryo/nianimation/NiBSplineCompTransformInterpolator_f7a1a0.h",
+          "reconstruction/gamebryo/nianimation/NiBSplinePoint3Interpolator_f7ad10.h",
+          "reconstruction/gamebryo/nianimation/NiBlendAccumTransformInterpolator_f6af70.h",
+          "reconstruction/gamebryo/nianimation/NiBlendBoolInterpolator_f72b00.h",
+          "reconstruction/gamebryo/nianimation/NiBoolData_f750c0.h",
+          "reconstruction/gamebryo/nianimation/NiColorData_f621f0.h",
+          "reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.h",
+          "reconstruction/gamebryo/nianimation/NiColorInterpolator_f62610.h",
+          "reconstruction/gamebryo/nianimation/NiFloatData_f60fa0.h",
+          "reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.h",
+          "reconstruction/gamebryo/nianimation/NiFloatsExtraDataController_f7c720.h",
+          "reconstruction/gamebryo/nianimation/NiLookAtController_f7f540.h",
+          "reconstruction/gamebryo/nianimation/NiLookAtInterpolator_f80290.h",
+          "reconstruction/gamebryo/nianimation/NiMultiTargetTransformController_f5d9a0.h",
+          "reconstruction/gamebryo/nianimation/NiPosData_f71af0.h",
+          "reconstruction/gamebryo/nianimation/NiRotData_f86840.h",
+          "reconstruction/gamebryo/nianimation/NiSequenceStreamHelper_f881b0.h",
+          "reconstruction/gamebryo/nianimation/NiTransformController.h",
+          "reconstruction/gamebryo/nianimation/NiTransformData_f70b30.h",
+          "reconstruction/gamebryo/nianimation/NiVisController_f8a260.h",
+          "reconstruction/gamebryo/nianimation/Ownerf7f0b0.h",
+          "reconstruction/gamebryo/nimain/NiBSplineData_f76df0.h",
+          "reconstruction/gamebryo/nimain/NiMorphData_f81790.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiStaticDataManager_eaec20.h",
+          "reconstruction/gamebryo/nimain/NiStringPalette_f885a0.h",
+          "reconstruction/gamebryo/nimain/NiUVData_f89950.h",
+          "reconstruction/unmapped/support/Ownerf671f0_f671f0.h",
+          "reconstruction/unmapped/support/Ownerf671f0_f67230.h",
+          "reconstruction/unmapped/support/Ownerf671f0_f67730.cpp",
+          "reconstruction/unmapped/support/Ownerf671f0_f67730.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "5f2f3c50df2b70df14fcb2d2261f2dfa470a715f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "591cc1a08f04ab4c435258493a372d91d5a0b335",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "954716ed3af8c1ea46396bb46c903b48319865ab2b9b9ef2aaa4e34585200af4",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a03dd3d4a7c849d84b0d143057b74e32fdb3329884df960c2276c8f32469ba32",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51958340724,
+    "rva": "0xf67730",
+    "schema": 2,
+    "source_sha256": "abc05daebc1d224131cc4b81a6726935734dafd11b5a9f359c62411702ae1c30",
+    "status": "pass",
+    "symbols": [
+      "?Callbackf67730@Ownerf671f0@@SAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "954716ed3af8c1ea46396bb46c903b48319865ab2b9b9ef2aaa4e34585200af4",
+      "normalized_sha256": "a03dd3d4a7c849d84b0d143057b74e32fdb3329884df960c2276c8f32469ba32",
+      "rva": 16152368,
+      "size": 959
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/Ownerf671f0_f67730.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0xf67730",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "5f59e9fb67e3864bd9e201adc7ccb5332d181f37fd43c7e254a225f74803d06e",
+          "code_sections": 1,
+          "object_sha256": "940456204edbe8ecbfc2e34d3f3a4493c388034b2f1a779fbbf23138c9d25126"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 628,
+          "code_bytes_exact": 331,
+          "code_bytes_total": 959,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 155,
+            "REL32_1": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16152368,
+          "size": 959,
+          "symbol": "?Callbackf67730@Ownerf671f0@@SAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/Ownerf671f0_f67730.cpp",
+          "source_revision": "abc05daebc1d224131cc4b81a6726935734dafd11b5a9f359c62411702ae1c30"
+        },
+        "symbol_map_sha256": "b763d283eebacd3f36139c56345b402fafba57b9682d2aa9e583b3c68693da45",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xf67730"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/Ownerf671f0_f67730.cpp",
+    "digest": "abc05daebc1d224131cc4b81a6726935734dafd11b5a9f359c62411702ae1c30",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bshavok/BhkBlendController_10c16c0.h",
+      "reconstruction/bshavok/Ownerf68580.h",
+      "reconstruction/gamebryo/nianimation/BSAnimNotes_f8aab0.h",
+      "reconstruction/gamebryo/nianimation/BSFrustumFOVController_f8d610.h",
+      "reconstruction/gamebryo/nianimation/BSGrabIKNote_f8b150.h",
+      "reconstruction/gamebryo/nianimation/BSLookIKNote_f8ba20.h",
+      "reconstruction/gamebryo/nianimation/BSTreadTransfInterpolator_f8cb50.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineBasisData_f76790.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineColorInterpolator_f780d0.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineCompFloatInterpolator_f78e50.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineCompPoint3Interpolator_f794c0.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineCompTransformInterpolator_f79bd0.h",
+      "reconstruction/gamebryo/nianimation/NiBSplineCompTransformInterpolator_f7a1a0.h",
+      "reconstruction/gamebryo/nianimation/NiBSplinePoint3Interpolator_f7ad10.h",
+      "reconstruction/gamebryo/nianimation/NiBlendAccumTransformInterpolator_f6af70.h",
+      "reconstruction/gamebryo/nianimation/NiBlendBoolInterpolator_f72b00.h",
+      "reconstruction/gamebryo/nianimation/NiBoolData_f750c0.h",
+      "reconstruction/gamebryo/nianimation/NiColorData_f621f0.h",
+      "reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.h",
+      "reconstruction/gamebryo/nianimation/NiColorInterpolator_f62610.h",
+      "reconstruction/gamebryo/nianimation/NiFloatData_f60fa0.h",
+      "reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.h",
+      "reconstruction/gamebryo/nianimation/NiFloatsExtraDataController_f7c720.h",
+      "reconstruction/gamebryo/nianimation/NiLookAtController_f7f540.h",
+      "reconstruction/gamebryo/nianimation/NiLookAtInterpolator_f80290.h",
+      "reconstruction/gamebryo/nianimation/NiMultiTargetTransformController_f5d9a0.h",
+      "reconstruction/gamebryo/nianimation/NiPosData_f71af0.h",
+      "reconstruction/gamebryo/nianimation/NiRotData_f86840.h",
+      "reconstruction/gamebryo/nianimation/NiSequenceStreamHelper_f881b0.h",
+      "reconstruction/gamebryo/nianimation/NiTransformController.h",
+      "reconstruction/gamebryo/nianimation/NiTransformData_f70b30.h",
+      "reconstruction/gamebryo/nianimation/NiVisController_f8a260.h",
+      "reconstruction/gamebryo/nianimation/Ownerf7f0b0.h",
+      "reconstruction/gamebryo/nimain/NiBSplineData_f76df0.h",
+      "reconstruction/gamebryo/nimain/NiMorphData_f81790.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiStaticDataManager_eaec20.h",
+      "reconstruction/gamebryo/nimain/NiStringPalette_f885a0.h",
+      "reconstruction/gamebryo/nimain/NiUVData_f89950.h",
+      "reconstruction/unmapped/support/Ownerf671f0_f671f0.h",
+      "reconstruction/unmapped/support/Ownerf671f0_f67230.h",
+      "reconstruction/unmapped/support/Ownerf671f0_f67730.cpp",
+      "reconstruction/unmapped/support/Ownerf671f0_f67730.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b763d283eebacd3f36139c56345b402fafba57b9682d2aa9e583b3c68693da45.json",
+    "sha256": "b763d283eebacd3f36139c56345b402fafba57b9682d2aa9e583b3c68693da45"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
