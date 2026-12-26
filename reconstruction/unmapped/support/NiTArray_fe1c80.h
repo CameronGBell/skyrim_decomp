@@ -1,15 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// NiTArray_fe1c80::Compact, NiPointer, NiTMallocInterface, NiRefObject, NiObject, NiAVObject, IncRefCount, DecRefCount, DeleteSelf, Allocate, Deallocate, uiRefCount, m_pObject, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// NiTArray_fe1c80::Compact, IncRefCount, DecRefCount, DeleteSelf, Allocate, Deallocate, uiRefCount, m_pObject, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // NiTArray_fe1c80, RefObj_fe1c80, Ptr_fe1c80, Alloc_fe1c80, NiMalloc_fe1c80, NiFree_fe1c80: GUESS(low); compacts non-null smart pointers in a NiTArray and shrinks its buffer
 #pragma once
 
 #include <cstddef>
-
-extern "C" long _InterlockedIncrement(long volatile* lpAddend);
-extern "C" long _InterlockedDecrement(long volatile* lpAddend);
-#pragma intrinsic(_InterlockedIncrement, _InterlockedDecrement)
+#include <intrin.h>
 
 void* NiMalloc_fe1c80(std::size_t size);  // external: 0xeac790
 void NiFree_fe1c80(void* pMemory);  // external: 0xeaca30

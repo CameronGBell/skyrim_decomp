@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// DirectX::WICBitsPerPixel_1020970, ScopedObject, _GetWIC, IsNull, Get: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// DirectX::WICBitsPerPixel_1020970: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // DirectX, WICBitsPerPixel_1020970, GUID_1020970, IWICImagingFactory_1020970, IWICComponentInfo_1020970, IWICPixelFormatInfo_1020970, g_wicImagingFactory, g_clsidWICImagingFactory, g_iidWICImagingFactory, g_iidWICPixelFormatInfo: GUESS(low); queries bits-per-pixel for a WIC pixel format GUID
 #pragma once
 
