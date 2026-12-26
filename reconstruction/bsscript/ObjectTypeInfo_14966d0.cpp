@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; CommonLibSSE-NG (MIT) declarations through the included header.
 // 0x14966d0 BSScript::ObjectTypeInfo::FindNamedState
 // CI hash: 0x14966d0 ?FindNamedState@ObjectTypeInfo@BSScript@@QEBAPEBUNamedStateInfo@12@PEBD@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this unit; the accessor it calls stands in ObjectTypeInfo_1492e00.h, credited there.
 // Labels: ObjectTypeInfo_14966d0.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "ObjectTypeInfo_14966d0.h"

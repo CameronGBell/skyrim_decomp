@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_f2.cpp:10 (0x142519010)
 // 0x11fdc50 MovementArbitrationAverage<float>::Arbitrate
 // CI hash: 0x11fdc50 ?Arbitrate@?$MovementArbitrationAverage@M@@UEAA_NAEAV?$MovementArbitrationSource@M@@AEAM@Z
-// Adapted bodies: <Arbitrate>, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_f2.cpp:10 (0x142519010), CC0-1.0.
+// Adapted bodies: Arbitrate, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_f2.cpp:10 (0x142519010), CC0-1.0.
 // Labels: MovementArbitrationAverage_11fdc50.h.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "MovementArbitrationAverage_11fdc50.h"

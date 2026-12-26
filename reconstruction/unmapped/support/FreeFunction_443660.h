@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; a community declaration; through ActorValueInfo.h, community declarations and a CrashLogger PDB name; FreeFunction_445370.h, labelled there).
-/// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; a community declaration; skyrim_shared/actors/ActorValueInfo.h and FreeFunction_445370.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; independent reconstruction.
 // 0x443660 Function443660
 // Adapted bodies: none

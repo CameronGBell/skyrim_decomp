@@ -9,7 +9,6 @@
 // Adapted bodies: Functionf6f670, from src/f4staging/f4blk_141c20000_d_f2.cpp (0x141c2de90) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_f6f670.h"
 
-// 0xf6f670 Functionf6f670
 // Replaces a quaternion that points away from the one before it, then clamps every w.
 void Functionf6f670(RotKey_f6f670* keys, std::uint32_t count, std::uint8_t stride)
 {

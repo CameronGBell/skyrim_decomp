@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; standard library template; unmapped/support/FixedString_1349f30.h, labelled there).
+// Source exposure: mixed (the pinned image listing; standard library template; momusdigital/f4_decomp@ac7151ed cited for a resemblance only; unmapped/support/FixedString_1349f30.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: explicit instantiation of a standard template over a record written from the pinned image listing
 // 0x1264400 std::_Copy_unchecked1<Record1264400*, Record1264400*>

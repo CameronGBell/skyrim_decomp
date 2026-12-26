@@ -4,7 +4,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426a0000_4_o2.cpp:432 was shown as a relative of the target; nothing was adapted from it (CC0-1.0)
 // 0x1419870 std::_Move_unchecked1<TextRecord141aaf0*, TextRecord141aaf0*>
 // TextRecord141aaf0: from TextRecord141aaf0.h, labelled there
-// a_other: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

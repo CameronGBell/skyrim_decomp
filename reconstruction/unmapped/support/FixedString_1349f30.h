@@ -3,11 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // bnet::impl::FixedString: EXE_RTTI; the type information names the narrow string
 // WideString1349f30: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426c0000_3_gs.cpp:68 resembles FixedString::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_o2.cpp:181 resembles FixedString::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426d0000_8_gs.cpp:320 resembles FixedString::data (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426a0000_d_gs.cpp:631 resembles FixedString::clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports FixedString::operator=, FixedString::data and FixedString::clear as similar to short bodies in the four files of momusdigital/f4_decomp@ac7151ed named above (CC0-1.0); none was opened while drafting and nothing was adapted from them.
+// Adapted bodies: none known. The origin check reports FixedString::operator=, FixedString::data and FixedString::clear as similar to short bodies in the three files of momusdigital/f4_decomp@ac7151ed named above (CC0-1.0); none was opened while drafting and nothing was adapted from them.
 // Char, Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
 #pragma once
 
@@ -54,13 +53,8 @@ public:
         return *this;
     }
 
-    // Takes over the other string's text and keeps the other string as it is.
-    FixedString& operator=(const FixedString& other)  // compared: 0x1264400
-    {
-        clear();
-        append(other.data(), other.size());
-        return *this;
-    }
+    // Takes over the other string's text. The body stands in Record1264400.h.
+    FixedString& operator=(const FixedString& other);
 
     const Char* data() const { return heap.capacity() > 0 ? heap.data() : local; }
     std::size_t size() const { return length; }

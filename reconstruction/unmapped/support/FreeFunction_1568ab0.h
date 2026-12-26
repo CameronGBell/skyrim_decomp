@@ -14,7 +14,7 @@
 
 #include "../../bscore/Unlock118990.h"
 
-// The game's words, one for the base name and one per flag.
+// The game's words: one for the base name, the others for flags and for combinations of two flags.
 extern const char kText_1b4abd0[];
 extern const char kText_1b474c4[];
 extern const char kText_1a33108[];

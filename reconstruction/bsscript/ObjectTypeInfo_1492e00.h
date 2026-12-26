@@ -325,7 +325,7 @@ namespace BSScript
             BSTSmartPointer<IFunction> func;  // 00
         };
 
-        // A named state of the script and where its functions stand.
+        // A named state of the script. guess: data tells where its functions stand.
         struct NamedStateInfo
         {
             BSFixedString name;   // 00

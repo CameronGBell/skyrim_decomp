@@ -8,10 +8,6 @@
 // Adapted bodies: none
 #include "TextRecord141aaf0_1419870.h"
 
-// The record's move assignment moves member by member, so the loop below needs its definition here.
-// noexcept: repeats the declaration in TextRecord141aaf0.h; the exception data of 0x141af80 marks it as a function that cannot throw.
-inline TextRecord141aaf0& TextRecord141aaf0::operator=(TextRecord141aaf0&& a_other) noexcept = default;
-
 // guess: the loop that moves a run of these records towards the front.
 template TextRecord141aaf0* std::_Move_unchecked1(
     TextRecord141aaf0*, TextRecord141aaf0*, TextRecord141aaf0*, std::_General_ptr_iterator_tag);
