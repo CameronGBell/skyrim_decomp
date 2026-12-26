@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsCellInLoadedArea@TES_1a2100@@QEAA_NPEAVTESObjectCELL@@_N@Z": {
+      "rva": 1712384,
+      "size": 245
+    },
+    "?GetCoordinates@TESObjectCELL@@QEAAXAEAH0@Z": {
+      "rva": 2868832,
+      "size": null
+    },
+    "?g_uGridsToLoad_2079ea8@@3V?$SettingT@VINIPrefSettingCollection@@@@A": {
+      "rva": 34053800,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsCellInLoadedArea@TES_1a2100@@QEAA_NPEAVTESObjectCELL@@_N@Z",
+        "rva": "0x1a2100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCoordinates@TESObjectCELL@@QEAAXAEAH0@Z",
+        "rva": "0x2bc660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_uGridsToLoad_2079ea8@@3V?$SettingT@VINIPrefSettingCollection@@@@A",
+        "rva": "0x2079ea8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

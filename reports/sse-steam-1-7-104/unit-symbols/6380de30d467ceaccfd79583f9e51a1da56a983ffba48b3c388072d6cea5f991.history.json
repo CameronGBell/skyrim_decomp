@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6380de30d467ceaccfd79583f9e51a1da56a983ffba48b3c388072d6cea5f991.json",
+  "versions": [
+    {
+      "sha256": "6380de30d467ceaccfd79583f9e51a1da56a983ffba48b3c388072d6cea5f991",
+      "base": null,
+      "added": [
+        "?ProcessClone@LinkedModifier_fa5670@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@NiPSysAgeDeathModifier_fa6950@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fac190@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fad100@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fb0a90@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fb7e10@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fbb920@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fbc6a0@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@NiPSysVolumeEmitter_fc0420@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@LinkedModifier_fc11c0@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@NiPSysModifier@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?CalcHashCe25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}
