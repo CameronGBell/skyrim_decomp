@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_CoCreateInstance": {
+      "rva": 24941416,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?WICBitsPerPixel_1020970@DirectX@@YA_KAEBUGUID_1020970@@@Z": {
+      "rva": 16910704,
+      "size": 283
+    },
+    "?g_wicImagingFactory@@3PEAUIWICImagingFactory_1020970@@EA": {
+      "rva": 53699800,
+      "size": null
+    },
+    "?g_iidWICImagingFactory@@3UGUID_1020970@@B": {
+      "rva": 27745552,
+      "size": null
+    },
+    "?g_clsidWICImagingFactory@@3UGUID_1020970@@B": {
+      "rva": 27743192,
+      "size": null
+    },
+    "?g_iidWICPixelFormatInfo@@3UGUID_1020970@@B": {
+      "rva": 27745536,
+      "size": null
+    },
+    "??1?$ScopedObject_1020970@UIWICComponentInfo_1020970@@@@QEAA@XZ": {
+      "rva": 16911104,
+      "size": null
+    },
+    "??1?$ScopedObject_1020970@UIWICPixelFormatInfo_1020970@@@@QEAA@XZ": {
+      "rva": 16911152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_CoCreateInstance",
+        "rva": "0x17c9368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WICBitsPerPixel_1020970@DirectX@@YA_KAEBUGUID_1020970@@@Z",
+        "rva": "0x1020970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_wicImagingFactory@@3PEAUIWICImagingFactory_1020970@@EA",
+        "rva": "0x33364d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_iidWICImagingFactory@@3UGUID_1020970@@B",
+        "rva": "0x1a75d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clsidWICImagingFactory@@3UGUID_1020970@@B",
+        "rva": "0x1a753d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_iidWICPixelFormatInfo@@3UGUID_1020970@@B",
+        "rva": "0x1a75d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScopedObject_1020970@UIWICComponentInfo_1020970@@@@QEAA@XZ",
+        "rva": "0x1020b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ScopedObject_1020970@UIWICPixelFormatInfo_1020970@@@@QEAA@XZ",
+        "rva": "0x1020b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7bb4252829ca3c981d5288d33f2b14fe5fe831c0744d2712b129810fafdf439.json",
+  "versions": [
+    {
+      "sha256": "c7bb4252829ca3c981d5288d33f2b14fe5fe831c0744d2712b129810fafdf439",
+      "base": null,
+      "added": [
+        "__real@3eaaaa9f",
+        "__real@3f800000",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@$$CBVCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEBVCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@$$CBVCheckPathingLineOfSightFilter@CombatNavmeshUtilities@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEBVCheckPathingLineOfSightFilter@CombatNavmeshUtilities@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VSearchNodeFunctor8e3530@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVSearchNodeFunctor8e3530@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@$$A6A_NAEBUBSFastNavmeshEdgeLocation@@AEBUBSFastNavmeshEdgeHandle@@PEBUBSNavmeshEdgeExtraInfo@@@Z@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@A6A_NAEBUBSFastNavmeshEdgeLocation@@AEBUBSFastNavmeshEdgeHandle@@PEBUBSNavmeshEdgeExtraInfo@@@ZAEAU2@@Z",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VNullEdgeTraversalFunctor@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVNullEdgeTraversalFunctor@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "?FindExitEdge@BSNavmesh@@QEBAHGHAEBUNiPoint3@@0AEAU2@PEA_N2@Z",
+        "?fEpsilonSC@BSNavmeshRaycast@@2MB",
+        "?Function11e0100@BSNavmesh@@SA_NPEBUBSFastNavmeshEdgeHandle@@PEAU2@@Z",
+        "?Function11df7f0@BSNavmesh@@QEBA_NGHAEAUNiPoint3@@0@Z",
+        "?Function11fb290@@YA_NAEBUNiPoint3@@000AEAM@Z",
+        "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBUNiPoint3@@AEAM@Z",
+        "??RSearchNodeFunctor8e3530@@QEAA_NAEBUBSFastNavmeshEdgeLocation@@AEBUBSFastNavmeshEdgeHandle@@PEBUBSNavmeshEdgeExtraInfo@@@Z"
+      ]
+    }
+  ]
+}

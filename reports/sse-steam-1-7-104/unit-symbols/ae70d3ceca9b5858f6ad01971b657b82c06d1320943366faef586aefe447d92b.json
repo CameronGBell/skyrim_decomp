@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?StartMovingTowardsHalfwayPoint@MovementAgentPathFollowerStandard@@QEAAXAEBUPathFollowerStateUpdateData@@@Z": {
+      "rva": 18677888,
+      "size": 302
+    },
+    "?GetActionAtNode@BSPathingNode@@QEBA_NAEAV?$BSTSmartPointer@VMovementMessage@@@@@Z": {
+      "rva": 18891184,
+      "size": null
+    },
+    "?Init@PathFollowerStateFollowPathToParameter@@QEAAXAEBUPathFollowerStateUpdateData@@MMMAEBUICheckEndReachedFunctor@@@Z": {
+      "rva": 19160656,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VMovementMessage@@@@QEAA@XZ": {
+      "rva": 7056224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartMovingTowardsHalfwayPoint@MovementAgentPathFollowerStandard@@QEAAXAEBUPathFollowerStateUpdateData@@@Z",
+        "rva": "0x11d0080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActionAtNode@BSPathingNode@@QEBA_NAEAV?$BSTSmartPointer@VMovementMessage@@@@@Z",
+        "rva": "0x12041b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@PathFollowerStateFollowPathToParameter@@QEAAXAEBUPathFollowerStateUpdateData@@MMMAEBUICheckEndReachedFunctor@@@Z",
+        "rva": "0x1245e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VMovementMessage@@@@QEAA@XZ",
+        "rva": "0x6bab60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@42c80000": {
+      "rva": 28688148,
+      "size": null
+    },
+    "__real@400921fb54442d18": {
+      "rva": 27408376,
+      "size": null
+    },
+    "__real@4066800000000000": {
+      "rva": 26768656,
+      "size": null
+    },
+    "__GSHandlerCheck": {
+      "rva": 22710484,
+      "size": null
+    },
+    "__xmm@40590000000000004059000000000000": {
+      "rva": 25424848,
+      "size": null
+    },
+    "__real@4034000000000000": {
+      "rva": 26680288,
+      "size": null
+    },
+    "?UpdateMatrix3D@GFxASCharacter_cf5210@@QEAAXXZ": {
+      "rva": 13586960,
+      "size": 613
+    },
+    "?GetDisplayInfo@ObjectInterface_cf5210@@QEBA_NPEAXPEAVDisplayInfo_cf5500@@@Z": {
+      "rva": 13587712,
+      "size": 671
+    },
+    "__security_cookie": {
+      "rva": 34448520,
+      "size": null
+    },
+    "??0GMatrix3D_cf5210@@QEAA@XZ": {
+      "rva": 13640528,
+      "size": null
+    },
+    "sqrtf": {
+      "rva": 22715002,
+      "size": null
+    },
+    "?SetXRotation@GMatrix3D_cf5210@@QEAAXM@Z": {
+      "rva": 13640096,
+      "size": null
+    },
+    "?SetYRotation@GMatrix3D_cf5210@@QEAAXM@Z": {
+      "rva": 13640240,
+      "size": null
+    },
+    "?MultiplyMatrix@GMatrix3D_cf5210@@QEAAXAEBVGMatrix3Dd012c0@@0@Z": {
+      "rva": 13637040,
+      "size": null
+    },
+    "?IsValid@GMatrix3Dd012c0@@QEBA_NXZ": {
+      "rva": 13636288,
+      "size": null
+    },
+    "?EnsureMatrix3D@GFxASCharacter_cf5210@@QEAAXPEAPEAVGMatrix3Dd012c0@@@Z": {
+      "rva": 13835856,
+      "size": null
+    },
+    "__security_check_cookie": {
+      "rva": 22710752,
+      "size": null
+    },
+    "?ResolveCharacter@ObjectInterface_cf5210@@SAPEAVGFxASCharacter_cf5210@@PEAXPEAVGFxMovieRoot@@@Z": {
+      "rva": 13856816,
+      "size": null
+    },
+    "?SetIdentity@GMatrix2D@@QEAAXXZ": {
+      "rva": 13646496,
+      "size": null
+    },
+    "?GetGeomData@GFxASCharacter_cf5210@@QEBAXAEAUGeomData_cf5500@@@Z": {
+      "rva": 13843120,
+      "size": null
+    },
+    "?GetFOV@GFxASCharacter_cf5210@@QEBAM_N@Z": {
+      "rva": 13844496,
+      "size": null
+    },
+    "?GetPerspectiveMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z": {
+      "rva": 13844384,
+      "size": null
+    },
+    "?GetViewMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z": {
+      "rva": 13850416,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@42c80000",
+        "rva": "0x1b5bf14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@400921fb54442d18",
+        "rva": "0x1a237f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4066800000000000",
+        "rva": "0x1987510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__GSHandlerCheck",
+        "rva": "0x15a88d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@40590000000000004059000000000000",
+        "rva": "0x183f3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4034000000000000",
+        "rva": "0x1971be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateMatrix3D@GFxASCharacter_cf5210@@QEAAXXZ",
+        "rva": "0xcf5210",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDisplayInfo@ObjectInterface_cf5210@@QEBA_NPEAXPEAVDisplayInfo_cf5500@@@Z",
+        "rva": "0xcf5500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_cookie",
+        "rva": "0x20da488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GMatrix3D_cf5210@@QEAA@XZ",
+        "rva": "0xd02350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "sqrtf",
+        "rva": "0x15a9a7a",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetXRotation@GMatrix3D_cf5210@@QEAAXM@Z",
+        "rva": "0xd021a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetYRotation@GMatrix3D_cf5210@@QEAAXM@Z",
+        "rva": "0xd02230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MultiplyMatrix@GMatrix3D_cf5210@@QEAAXAEBVGMatrix3Dd012c0@@0@Z",
+        "rva": "0xd015b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@GMatrix3Dd012c0@@QEBA_NXZ",
+        "rva": "0xd012c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureMatrix3D@GFxASCharacter_cf5210@@QEAAXPEAPEAVGMatrix3Dd012c0@@@Z",
+        "rva": "0xd31e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__security_check_cookie",
+        "rva": "0x15a89e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveCharacter@ObjectInterface_cf5210@@SAPEAVGFxASCharacter_cf5210@@PEAXPEAVGFxMovieRoot@@@Z",
+        "rva": "0xd37030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetIdentity@GMatrix2D@@QEAAXXZ",
+        "rva": "0xd03aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGeomData@GFxASCharacter_cf5210@@QEBAXAEAUGeomData_cf5500@@@Z",
+        "rva": "0xd33ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFOV@GFxASCharacter_cf5210@@QEBAM_N@Z",
+        "rva": "0xd34010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPerspectiveMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z",
+        "rva": "0xd33fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetViewMatrix3D@GFxASCharacter_cf5210@@QEBAPEBVGMatrix3Dd012c0@@_N@Z",
+        "rva": "0xd35730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

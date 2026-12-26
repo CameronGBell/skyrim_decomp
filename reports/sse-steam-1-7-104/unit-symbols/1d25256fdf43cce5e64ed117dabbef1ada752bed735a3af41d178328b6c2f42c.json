@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone@BipedAnim@@QEAAXPEAVNiAVObject@@@Z": {
+      "rva": 2196832,
+      "size": 277
+    },
+    "?GetSingleton@FixedStrings@@SAPEAV1@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z": {
+      "rva": 16636608,
+      "size": null
+    },
+    "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z": {
+      "rva": 15642256,
+      "size": null
+    },
+    "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z": {
+      "rva": 15642496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone@BipedAnim@@QEAAXPEAVNiAVObject@@@Z",
+        "rva": "0x218560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBoneFromName@NiAVObject@@SAPEAV1@PEAV1@AEBVBSFixedString@@_N@Z",
+        "rva": "0xfddac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "rva": "0xeeae90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveExtraData@NiAVObject@@QEAA_NAEBVBSFixedString@@@Z",
+        "rva": "0xeeaf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

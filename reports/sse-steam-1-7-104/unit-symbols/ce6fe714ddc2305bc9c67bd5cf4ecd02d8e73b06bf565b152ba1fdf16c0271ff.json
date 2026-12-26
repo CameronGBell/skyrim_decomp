@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SaveToDDSMemory_1022740@DirectX@@YAJPEBUImage_1022740@1@_KAEBUTexMetadata_1022740@1@KAEAVBlob_1022740@1@@Z": {
+      "rva": 16918336,
+      "size": 710
+    },
+    "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022740@1@KPEAX_KAEA_K@Z": {
+      "rva": 16919824,
+      "size": null
+    },
+    "?Release@Blob_1022740@DirectX@@QEAAXXZ": {
+      "rva": 16910192,
+      "size": null
+    },
+    "?Initialize@Blob_1022740@DirectX@@QEAAJ_K@Z": {
+      "rva": 16910032,
+      "size": null
+    },
+    "?memcpy_s@@YAHPEAX_KPEBX1@Z": {
+      "rva": 16925632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SaveToDDSMemory_1022740@DirectX@@YAJPEBUImage_1022740@1@_KAEBUTexMetadata_1022740@1@KAEAVBlob_1022740@1@@Z",
+        "rva": "0x1022740",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022740@1@KPEAX_KAEA_K@Z",
+        "rva": "0x1022d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Blob_1022740@DirectX@@QEAAXXZ",
+        "rva": "0x1020770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@Blob_1022740@DirectX@@QEAAJ_K@Z",
+        "rva": "0x10206d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?memcpy_s@@YAHPEAX_KPEBX1@Z",
+        "rva": "0x10243c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

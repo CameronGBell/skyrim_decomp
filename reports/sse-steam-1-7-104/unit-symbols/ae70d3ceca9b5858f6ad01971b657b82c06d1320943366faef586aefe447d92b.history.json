@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae70d3ceca9b5858f6ad01971b657b82c06d1320943366faef586aefe447d92b.json",
+  "versions": [
+    {
+      "sha256": "ae70d3ceca9b5858f6ad01971b657b82c06d1320943366faef586aefe447d92b",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__CxxFrameHandler3",
+        "?StartMovingTowardsHalfwayPoint@MovementAgentPathFollowerStandard@@QEAAXAEBUPathFollowerStateUpdateData@@@Z",
+        "?GetActionAtNode@BSPathingNode@@QEBA_NAEAV?$BSTSmartPointer@VMovementMessage@@@@@Z",
+        "?Init@PathFollowerStateFollowPathToParameter@@QEAAXAEBUPathFollowerStateUpdateData@@MMMAEBUICheckEndReachedFunctor@@@Z",
+        "??1?$BSTSmartPointer@VMovementMessage@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

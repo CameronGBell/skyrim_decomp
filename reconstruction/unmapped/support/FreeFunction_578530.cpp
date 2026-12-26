@@ -416,7 +416,7 @@ inline int stbi__paeth(int a, int b, int c)
    return c;
 }
 
-// Undoes the row filters of a PNG pass and expands it to one byte per component.
+// Undoes the row filters of one PNG pass into a new buffer, unpacks depths below 8 bits to one byte per sample and adds an opaque alpha channel when one more output channel is asked for.
 int stbi__create_png_image_raw(stbi__png *a, stbi_uc *raw, stbi__uint32 raw_len, int out_n, stbi__uint32 x, stbi__uint32 y, int depth, int color)
 {
    stbi__context *s = a->s;

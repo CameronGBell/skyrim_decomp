@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea5bd83059b72b67847c8d5484aa538a7f852bd765d4317d4ff3c0954bc5b2d5.json",
+  "versions": [
+    {
+      "sha256": "ea5bd83059b72b67847c8d5484aa538a7f852bd765d4317d4ff3c0954bc5b2d5",
+      "base": null,
+      "added": [
+        "?Functionbe93f0@AnimationFileManagerSingleton@@QEAAHAEBUAnimationFileInfo@@G@Z",
+        "?g_unk20c5ce0@@3_KB",
+        "?Functionbc5230@@YAHAEBUAnimationFileInfo@@PEAPEAXPEAX2PEB_K@Z"
+      ]
+    }
+  ]
+}

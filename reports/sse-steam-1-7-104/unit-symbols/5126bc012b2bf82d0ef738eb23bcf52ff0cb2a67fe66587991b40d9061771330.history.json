@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5126bc012b2bf82d0ef738eb23bcf52ff0cb2a67fe66587991b40d9061771330.json",
+  "versions": [
+    {
+      "sha256": "5126bc012b2bf82d0ef738eb23bcf52ff0cb2a67fe66587991b40d9061771330",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function1448e10@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUStdElement144cc80@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@ZPEAURecords1448e10@@_N8@Z",
+        "__security_cookie",
+        "?Function1449a70@@YAHPEAXPEBDPEAU?$Items13e9750@$02@@@Z",
+        "?reserve@?$vector@UStdElement144cc80@@V?$allocator@UStdElement144cc80@@@std@@@std@@QEAAX_K@Z",
+        "?Append_144c830@@YAXPEAURecords1448e10@@@Z",
+        "?Back_144c770@@YAPEAUStdElement144cc80@@PEAURecords1448e10@@@Z",
+        "Text_1b01720",
+        "JsonFormatErr_13a06d0",
+        "gLogChannel_20d5040",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "Text_1b01740",
+        "LogConsole_12d7c70",
+        "LogSinkEn_128c1a0",
+        "LogSink_12d7cb0",
+        "Text_1b01760",
+        "Text_1b01780",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "__security_check_cookie",
+        "??1?$Items13e9750@$02@@QEAA@XZ"
+      ]
+    }
+  ]
+}

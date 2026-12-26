@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a65d4eeaee6161515db832ca3094e6962dbbdc54aba127f2d28f91ef7c97189.json",
+  "versions": [
+    {
+      "sha256": "2a65d4eeaee6161515db832ca3094e6962dbbdc54aba127f2d28f91ef7c97189",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Resume@ShaderReferenceEffect@@UEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function26c600@@YAXPEAVTESEffectShader@@PEAVNiAVObject@@PEAVBSEffectShaderData@@PEAX@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

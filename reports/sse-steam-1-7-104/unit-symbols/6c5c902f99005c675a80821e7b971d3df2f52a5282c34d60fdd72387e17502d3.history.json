@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c5c902f99005c675a80821e7b971d3df2f52a5282c34d60fdd72387e17502d3.json",
+  "versions": [
+    {
+      "sha256": "6c5c902f99005c675a80821e7b971d3df2f52a5282c34d60fdd72387e17502d3",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "?Init3D@Projectile@@QEAAXXZ",
+        "?SetEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z",
+        "?HasAddonMarkerFlag@BSFadeNode@@SA_NPEAVNiNode@@@Z",
+        "?AddMasterParticleAddonNodes@TESObjectREFR@@SAXPEAVNiNode@@@Z",
+        "?StartAnimations@NiTimeController@@SAXPEAVNiObjectNET@@@Z",
+        "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

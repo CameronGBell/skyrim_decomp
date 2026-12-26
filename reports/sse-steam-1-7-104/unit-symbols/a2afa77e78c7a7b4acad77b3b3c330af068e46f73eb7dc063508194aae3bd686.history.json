@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a2afa77e78c7a7b4acad77b3b3c330af068e46f73eb7dc063508194aae3bd686.json",
+  "versions": [
+    {
+      "sha256": "a2afa77e78c7a7b4acad77b3b3c330af068e46f73eb7dc063508194aae3bd686",
+      "base": null,
+      "added": [
+        "?UpdateBoneArray@BSFlattenedBoneTree@@QEAAXXZ",
+        "??DNiTransform@@QEBA?AV0@AEBV0@@Z"
+      ]
+    }
+  ]
+}

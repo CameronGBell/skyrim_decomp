@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?QueueActorKill@TaskQueueInterface@@QEAAXPEAVActor@@MPEAUDISMEMBER_DATA@@_N2@Z": {
+      "rva": 6717488,
+      "size": 262
+    },
+    "?GetKillQueued@Actor@@QEBA_NXZ": {
+      "rva": 6782016,
+      "size": null
+    },
+    "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ": {
+      "rva": 3104960,
+      "size": null
+    },
+    "?GetDeathForce@AIProcess@@QEAAMXZ": {
+      "rva": 7336416,
+      "size": null
+    },
+    "?GetDeathForceDirection@AIProcess@@QEAAAEBUNiPoint3@@XZ": {
+      "rva": 7336528,
+      "size": null
+    },
+    "?SetKillQueued@Actor@@QEAAX_N@Z": {
+      "rva": 6782064,
+      "size": null
+    },
+    "?QueueIfActive@TaskQueueInterface@@QEAAXAEAUBSPackedTask@@@Z": {
+      "rva": 6733760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueActorKill@TaskQueueInterface@@QEAAXPEAVActor@@MPEAUDISMEMBER_DATA@@_N2@Z",
+        "rva": "0x668030",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetKillQueued@Actor@@QEBA_NXZ",
+        "rva": "0x677c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDeathForce@AIProcess@@QEAAMXZ",
+        "rva": "0x6ff1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDeathForceDirection@AIProcess@@QEAAAEBUNiPoint3@@XZ",
+        "rva": "0x6ff250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetKillQueued@Actor@@QEAAX_N@Z",
+        "rva": "0x677c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueIfActive@TaskQueueInterface@@QEAAXAEAUBSPackedTask@@@Z",
+        "rva": "0x66bfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
