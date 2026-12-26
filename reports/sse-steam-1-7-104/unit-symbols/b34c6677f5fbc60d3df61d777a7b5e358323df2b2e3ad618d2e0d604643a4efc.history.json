@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b34c6677f5fbc60d3df61d777a7b5e358323df2b2e3ad618d2e0d604643a4efc.json",
+  "versions": [
+    {
+      "sha256": "b34c6677f5fbc60d3df61d777a7b5e358323df2b2e3ad618d2e0d604643a4efc",
+      "base": null,
+      "added": [
+        "__imp_strncpy_s",
+        "__CxxFrameHandler3",
+        "?Functionee8320@NiStream@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiThreadProcedure@@QEAA@XZ",
+        "??_7BackgroundLoadProcedure@NiStream@@6B@",
+        "?Create@NiStreamBackgroundTask@@SAPEAV1@PEAVNiThreadProcedure@@I@Z",
+        "?ApplyAffinity@NiStreamBackgroundTask@@QEAA_NAEBVThreadProcessors@@@Z",
+        "?NiFree@@YAXPEAX@Z",
+        "?NiMalloc@@YAPEAX_K@Z",
+        "?g_shortThreadName1a47078@@3QBDB",
+        "?Functioneaed40@@YAXIPEBD@Z",
+        "?SetPriority@NiStreamBackgroundTask@@QEAA_NH@Z",
+        "?Resume@NiStreamBackgroundTask@@QEAAHXZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}
