@@ -109,8 +109,8 @@ The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later
-commit stayed outside `reconstruction/` and `drafts/`, merged `main` without changing the PR's own files, or
-only deleted whole units that the PR added.
+commit stayed outside `reconstruction/` and `drafts/`, merged `main` without changing the PR's own files,
+only deleted whole units that the PR added, or is the PR bot's own header trim or licence line.
 If the result is missing, stale or
 `not-ready`, point the author to the command once and move on. Internal drafting agents follow
 the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
@@ -173,4 +173,5 @@ session history stay in their own agent's config, and out of files, commit messa
 | Accessed fields are typed members, no class is one opaque array, no code that can never matter | the self-review brief quotes the reviewer's rule, then the review; judgment, since approved units share the shapes |
 | Claim before the PR; a `ready` self-review for the head before review | the PR bot |
 | No game bytes, listings or private paths in anything published | `tools/leakgrep.py` and `tools/check.py` in CI |
+| No game text as a literal beyond the narrow exception (`docs/authorizations.md`, #4950) | `tools/literal_policy.py` on added lines in `unitgate.py` and the PR check; the kind of text: the self-review and the review |
 | Bulk work is one PR; report bottlenecks | nothing |

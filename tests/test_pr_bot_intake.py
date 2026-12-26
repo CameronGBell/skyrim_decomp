@@ -5,6 +5,7 @@ Git is real here (local bare repositories); GitHub, the hosts and the reviewer a
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
+import header_check  # noqa: E402
 import lint_reconstruction as lint  # noqa: E402
+import pr_autofix  # noqa: E402
 import pr_bot  # noqa: E402
 from test_pr_bot import FakeBot, HEAD, PR  # noqa: E402
 
@@ -149,6 +152,31 @@ class AutofixTests(WorkDir):
         bot = self.tree_bot(main.replace('a_x + 1', 'a_x + 2') + added, main, ['Thing::Alpha'])
         self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
         self.assertEqual(bot.pushed[0][0][self.NAME], main + added)
+
+    def test_the_comment_says_whether_the_self_review_still_counts(self):
+        main = '// 0x1000 Thing::Alpha\n' + BODY
+        added = '\n// 0x2000 Thing::Gamma\nint Thing::Gamma() { return 3; }\n'
+        cases = {'trim': ((self.header() + BODY,), pr_bot.AUTOFIX_KEEPS_REVIEW, pr_bot.AUTOFIX_NEEDS_REVIEW),
+                 'restore': ((main.replace('a_x + 1', 'a_x + 2') + added, main, ['Thing::Alpha']),
+                             pr_bot.AUTOFIX_NEEDS_REVIEW, pr_bot.AUTOFIX_KEEPS_REVIEW)}
+        for label, (args, said, unsaid) in cases.items():
+            with self.subTest(label):
+                shutil.rmtree(self.dir / 'tree', ignore_errors=True)
+                bot = self.tree_bot(*args)
+                self.assertTrue(bot.autofix(PR, pr_bot.State(self.dir / label, 5, HEAD), bot.files))
+                self.assertIn(said, bot.comments[0]['body'])
+                self.assertNotIn(unsaid, bot.comments[0]['body'])
+
+    def test_a_repair_that_adds_a_header_problem_is_not_pushed(self):
+        # Main's own header breaks the GPL line rule, which applies to a header only once somebody edits it.
+        text = self.header() + '// GPL. COMMUNITY(alandtse/CommonLibVR@abcdef1, GPL-3.0)\n' + BODY
+        self.assertEqual(header_check.file_problems(self.NAME, text, text), [])
+        fixed, kinds = pr_autofix.fix_unit(self.NAME, text)
+        self.assertEqual(kinds, ['header'])
+        self.assertNotEqual(header_check.file_problems(self.NAME, fixed, text), [])
+        bot = self.tree_bot(text, text)
+        self.assertFalse(bot.autofix(PR, pr_bot.State(self.dir / 'state', 5, HEAD), bot.files))
+        self.assertEqual((bot.pushed, bot.comments), ([], []))
 
     def test_an_edit_to_only_accepted_functions_is_left_for_the_stale_gate(self):
         main = '// 0x1000 Thing::Alpha\n' + BODY
