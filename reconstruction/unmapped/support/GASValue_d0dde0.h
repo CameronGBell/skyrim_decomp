@@ -1,7 +1,7 @@
-// Source exposure: mixed (names and declarations from the pinned image listing).
+// Source exposure: binary-only (names and declarations from the pinned image listing).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GASValue_d0dde0, GASString_d0dde0, Env_d0dde0, IsNaN_d0dde0, ToNumber_d0dde0, GetRef_d0dde0: GUESS(low); converts a GASValue to a boolean according to ActionScript version rules
+// GASValue_d0dde0, GASString_d0dde0, Env_d0dde0, IsNaN_d0dde0, ParseNumber_d0dde0, GetRef: GUESS(low); converts a GASValue to a boolean according to ActionScript version rules
 #pragma once
 
 #include <cstdint>

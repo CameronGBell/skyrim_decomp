@@ -1,10 +1,10 @@
-// Source exposure: mixed (names and declarations from the pinned image listing).
+// Source exposure: binary-only (names and declarations from the pinned image listing).
 // Code origin: written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// CrashLogger names 0xd0dde0 under a different class/method name; this unit uses an address-suffixed stand-in class name to avoid collisions.
 // 0xd0dde0 GASValue_d0dde0::ToBool
 // CI hash: 0xd0dde0 ?ToBool@GASValue_d0dde0@@QEBA_NPEBUEnv_d0dde0@@@Z
-// Adapted bodies: GASValue_d0dde0::ToBool.
 #include "GASValue_d0dde0.h"
 
 // Converts this value to a boolean following ActionScript version rules in env.

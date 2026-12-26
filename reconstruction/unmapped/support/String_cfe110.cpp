@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::AddRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Scaleform::String_cfe110::AssignString.
+// CrashLogger names 0xcfe110 under a different class name; this unit uses an address-suffixed stand-in class name to avoid collisions.
 #include "String_cfe110.h"
 
 namespace Scaleform
