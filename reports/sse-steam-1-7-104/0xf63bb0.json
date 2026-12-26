@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9ce2858bd944877cda430f871f3caa9db7adc4917b5a1588a487a5265c0538d1",
+        "object_sha256": "e823a6e7cc057278dd3b382bf082636fd6409b9caab49dd848f2f9d13e57d03e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/NiInterpolator.h",
@@ -39,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
+    "base_sha": "bec85acc79514b38864c58f899946751854a1454",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "69356eb68c91818ca2ed9a2c968636f052ca3a7a",
+    "head_sha": "b56138f259e3dd631943485713c5bf46813233d8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51851655197,
+    "run_id": 51880527577,
     "rva": "0xf63bb0",
     "schema": 2,
-    "source_sha256": "35309e803e96ad6daa4d61af6427c10322714ccd3fd9b50628f54ff353274eb6",
+    "source_sha256": "022f1c36e630b5f5a4807ff744887b4ae6451917adbc1f7151505657063b2a31",
     "status": "pass",
     "symbols": [
       "?GetKeyStride@NiTransformInterpolator@@QEBAEG@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "cb80e4f969b51eb4311f6c30425f77703a2711c59154039b892922b5315aabd2",
           "code_sections": 1,
-          "object_sha256": "9ce2858bd944877cda430f871f3caa9db7adc4917b5a1588a487a5265c0538d1"
+          "object_sha256": "e823a6e7cc057278dd3b382bf082636fd6409b9caab49dd848f2f9d13e57d03e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiTransformInterpolator_f634d0.cpp",
-          "source_revision": "35309e803e96ad6daa4d61af6427c10322714ccd3fd9b50628f54ff353274eb6"
+          "source_revision": "022f1c36e630b5f5a4807ff744887b4ae6451917adbc1f7151505657063b2a31"
         },
         "symbol_map_sha256": "3ececb2df927ae6f37aff5bf1f4dffbc180ec1c8f81ea93b0cf8f523707275e2",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiTransformInterpolator_f634d0.cpp",
-    "digest": "35309e803e96ad6daa4d61af6427c10322714ccd3fd9b50628f54ff353274eb6",
+    "digest": "022f1c36e630b5f5a4807ff744887b4ae6451917adbc1f7151505657063b2a31",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/NiInterpolator.h",

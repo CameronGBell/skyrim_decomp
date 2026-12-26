@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f81fb79bb791d35cb2d7a954f01b7d9a994808677a732f30a8a3baaa9a750426.json",
+  "versions": [
+    {
+      "sha256": "f81fb79bb791d35cb2d7a954f01b7d9a994808677a732f30a8a3baaa9a750426",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "?Unk_2C@bhkSPCollisionObject@@UEAAXXZ",
+        "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ",
+        "?sub_140DE09A0@bhkSimpleShapePhantom@@QEAAXPEBUhkTransform@@@Z"
+      ]
+    }
+  ]
+}

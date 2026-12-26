@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af94218e913d5ee2de79eec365c86cbb532562684546ed2f0f36f27b9d64b285.json",
+  "versions": [
+    {
+      "sha256": "af94218e913d5ee2de79eec365c86cbb532562684546ed2f0f36f27b9d64b285",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Create@NiUnionBV@@UEBAPEAVNiBoundingVolume@@XZ",
+        "?Clone@NiUnionBV@@UEBAPEAVNiBoundingVolume@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiUnionBV@@QEAA@XZ",
+        "?SetSize@@YAXAEAV?$NiTPrimitiveArray@PEAVNiBoundingVolume@@@@I@Z",
+        "??3@YAXPEAX_K@Z",
+        "??_7NiUnionBV@@6B@",
+        "??_7?$NiTPrimitiveArray@PEAVNiBoundingVolume@@@@6B@",
+        "??1NiBoundingVolume@@UEAA@XZ",
+        "??1?$NiTPrimitiveArray@PEAVNiBoundingVolume@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@38800100": {
+      "rva": 27653176,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@38000100": {
+      "rva": 27411032,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "__imp_rand": {
+      "rva": 24941184,
+      "size": null
+    },
+    "__real@42a2f983": {
+      "rva": 25163736,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?EmitParticles@NiPSysEmitter@@UEAAXMIPEBM@Z": {
+      "rva": 16384944,
+      "size": 976
+    },
+    "?g_spawnScale20cf0b0@@3MB": {
+      "rva": 34402480,
+      "size": null
+    },
+    "?g_invalidIndex1a62788@@3GB": {
+      "rva": 27666312,
+      "size": null
+    },
+    "?g_sineTable331c6f0@@3PAMA": {
+      "rva": 53593840,
+      "size": null
+    },
+    "?g_cosineTable331cef0@@3PAMA": {
+      "rva": 53595888,
+      "size": null
+    },
+    "?InitializeModifiers@NiParticleSystem@@QEAAXGPEAUNiPoint3@@@Z": {
+      "rva": 16357824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@38800100",
+        "rva": "0x1a5f438",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@38000100",
+        "rva": "0x1a24258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_rand",
+        "rva": "0x17c9280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42a2f983",
+        "rva": "0x17ff7d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EmitParticles@NiPSysEmitter@@UEAAXMIPEBM@Z",
+        "rva": "0xfa03b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_spawnScale20cf0b0@@3MB",
+        "rva": "0x20cf0b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidIndex1a62788@@3GB",
+        "rva": "0x1a62788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_sineTable331c6f0@@3PAMA",
+        "rva": "0x331c6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cosineTable331cef0@@3PAMA",
+        "rva": "0x331cef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitializeModifiers@NiParticleSystem@@QEAAXGPEAUNiPoint3@@@Z",
+        "rva": "0xf999c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

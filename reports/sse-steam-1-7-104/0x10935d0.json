@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e486a268cb66d18a7bd2e648eeedf68d422e0665364733942fa1d1a93dcf7684",
+        "object_sha256": "6747bca1ba57b2e0f93ed48fdab0e532a1d6a3c3d42b8570d10eb0f4ecacd7a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -49,6 +49,7 @@
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpSingleShapeContainer.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
@@ -60,18 +61,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "45073f0644bc95122ded1fcde56c27cb42fd4e45",
+    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "50fde3b2647b37b4622e24e47bd6267019769ff1",
+    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -84,10 +85,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51886561043,
+    "run_id": 51887779028,
     "rva": "0x10935d0",
     "schema": 2,
-    "source_sha256": "a9a48cfb418ead06594a193b0f38fb59a32f2d17f764440821dd4391b862dad3",
+    "source_sha256": "87a7e3932e51e5588d0faf7c4b4638981791dbde34c14eff96cf6760611001aa",
     "status": "pass",
     "symbols": [
       "?Unk_2F@bhkTriSampledHeightFieldBvTreeShape@@UEAAPEAUbhkCinfo@@AEA_N@Z"
@@ -116,14 +117,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "387f0b107c066720864924c094855f89158a518e29d4b3c654cc4894b9f51f8e",
           "code_sections": 2,
-          "object_sha256": "e486a268cb66d18a7bd2e648eeedf68d422e0665364733942fa1d1a93dcf7684"
+          "object_sha256": "6747bca1ba57b2e0f93ed48fdab0e532a1d6a3c3d42b8570d10eb0f4ecacd7a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.cpp",
-          "source_revision": "a9a48cfb418ead06594a193b0f38fb59a32f2d17f764440821dd4391b862dad3"
+          "source_revision": "87a7e3932e51e5588d0faf7c4b4638981791dbde34c14eff96cf6760611001aa"
         },
         "symbol_map_sha256": "8ffd9ac7093a10d00487efd5472b23e3eed1bee3fd1e5db9f1c4dec2969deb2f",
         "target": {
@@ -214,7 +215,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkTriSampledHeightFieldBvTreeShape_10935d0.cpp",
-    "digest": "a9a48cfb418ead06594a193b0f38fb59a32f2d17f764440821dd4391b862dad3",
+    "digest": "87a7e3932e51e5588d0faf7c4b4638981791dbde34c14eff96cf6760611001aa",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -237,6 +238,7 @@
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpSingleShapeContainer.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",

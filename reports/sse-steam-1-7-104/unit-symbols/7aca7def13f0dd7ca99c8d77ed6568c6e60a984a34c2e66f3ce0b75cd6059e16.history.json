@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7aca7def13f0dd7ca99c8d77ed6568c6e60a984a34c2e66f3ce0b75cd6059e16.json",
+  "versions": [
+    {
+      "sha256": "7aca7def13f0dd7ca99c8d77ed6568c6e60a984a34c2e66f3ce0b75cd6059e16",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadBinary@BSWaterShaderProperty@@UEAAXAEAVNiStream@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "??0BSWaterShaderMaterial@@QEAA@XZ",
+        "?LinkMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z",
+        "?LoadMaterialBinary@BSShaderProperty@@QEAAXAEAVNiStream@@PEAVBSShaderMaterial@@@Z",
+        "??3BSShaderMaterial@@SAXPEAXPEAVScrapHeap@@@Z"
+      ]
+    }
+  ]
+}

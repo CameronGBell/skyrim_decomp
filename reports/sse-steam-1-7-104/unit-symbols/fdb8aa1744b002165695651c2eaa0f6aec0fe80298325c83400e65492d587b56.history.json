@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdb8aa1744b002165695651c2eaa0f6aec0fe80298325c83400e65492d587b56.json",
+  "versions": [
+    {
+      "sha256": "fdb8aa1744b002165695651c2eaa0f6aec0fe80298325c83400e65492d587b56",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Visit@ApparelUnequipper@@UEAAIPEAVInventoryEntryData@@@Z",
+        "?IsWorn@InventoryEntryData@@QEBA_NXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?GetBipedObjectForm@TESBoundObject@@QEAAPEAVBGSBipedObjectForm@@XZ",
+        "?FillsBipedSlot@BGSBipedObjectForm@@QEBA_NH@Z",
+        "?g_playerCharacter@@3PEAVPlayerCharacter@@EA",
+        "?g_actorEquipManager@@3PEAVActorEquipManager@@EA",
+        "?UnequipObject@ActorEquipManager@@QEAA_NPEAVPlayerCharacter@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N4443@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

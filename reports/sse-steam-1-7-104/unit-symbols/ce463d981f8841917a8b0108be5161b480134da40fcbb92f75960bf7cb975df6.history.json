@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce463d981f8841917a8b0108be5161b480134da40fcbb92f75960bf7cb975df6.json",
+  "versions": [
+    {
+      "sha256": "ce463d981f8841917a8b0108be5161b480134da40fcbb92f75960bf7cb975df6",
+      "base": null,
+      "added": [
+        "?DoOnNotify@BSQueuedResourceCollectionBase@@UEAA_NXZ",
+        "?Functionfc7a50@BSQueuedResourceCollectionBase@@QEBA_NXZ",
+        "?ProcessStateMachine@QueuedFile@@QEAAXXZ",
+        "?g_ioManager@@3PEAVIOManager@@EA",
+        "?OnTaskFinished@IOManager@@QEAA_NPEAVBSTask@@@Z"
+      ]
+    }
+  ]
+}
