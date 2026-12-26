@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; run-time type names in the image; the pinned image listing; declarations of skyrim/papyrus/FreeFunction_a62a00.h and leaves/VPtrDispatch1.h, labelled there).
 // Code origin: written from the pinned image listing, on the declarations named in the header; the shape of the body follows unmapped/support/FreeFunction_a135b0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Labels: FreeFunction_a1a0f0.h.
 // Data_1833070: from leaves/VPtrDispatch1.h, labelled there; here the name of the script class
 // HelpNative, ResetHelpNative: GUESS(low)
 // 0xa1a0f0 RegisterMessageNatives

@@ -33,7 +33,7 @@ static_assert(offsetof(Records1448e10, size) == 0x18, "Records1448e10::size offs
 using Convert1448e10 = void (*)(std::uint64_t a_item, StdElement144cc80* a_out, JsonFieldExtractors1JsonErrorState* a_state, JsonFieldExtractors1JsonErrorBuf* a_message);
 
 // Collects the items of a named array. Returns 0 on success, else an error code.
-int Function1449a70(void* a_doc, const char* a_key, Items13e9750<3>* a_items);  // callee at 0x1449a70, declared only; the accepted 0x1449a70 takes another vector type
+int Function1449a70(void* a_doc, const char* a_key, Items13e9750<3>* a_items);  // callee at 0x1449a70, declared only; declared again, the accepted Function1449a70 at 0x1449a70 takes a FixedVector of ConfigNode and lacks the Items13e9750 list of this reader
 
 // Adds an empty record at the end.
 void Append_144c830(Records1448e10* a_records);  // callee at 0x144c830, declared only
