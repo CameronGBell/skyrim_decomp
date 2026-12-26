@@ -9,7 +9,7 @@
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
 // MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
-// RefCount, RefCount::RefCount, RefCount::count: GUESS(low)
+// StringRefCount, StringRefCount::StringRefCount, StringRefCount::count: GUESS(low)
 // RaceSexMenu::ZoomPC, RaceSexMenu::ChangeRace, RaceSexMenu::ChangeSex, RaceSexMenu::ChangeWeight, RaceSexMenu::ChangePreset, RaceSexMenu::ChangeHeadPreset, RaceSexMenu::ChangeTintingMask, RaceSexMenu::ConfirmDone: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
@@ -23,21 +23,21 @@
 #include <intrin.h>
 
 // How many owners a shared object has. Several threads may take and drop references, so it changes atomically.
-class RefCount
+class StringRefCount
 {
 public:
-    explicit RefCount(std::int32_t a_count) : count(a_count) {}
+    explicit StringRefCount(std::int32_t a_count) : count(a_count) {}
 
-    // Takes one owner away and gives the count from before. The result is a RefCount again, the usual form of a postfix
+    // Takes one owner away and gives the count from before. The result is a StringRefCount again, the usual form of a postfix
     // operator on a class.
-    RefCount operator--(int) { return RefCount(_InterlockedExchangeAdd(&count, -1)); }
+    StringRefCount operator--(int) { return StringRefCount(_InterlockedExchangeAdd(&count, -1)); }
 
     bool operator==(std::int32_t a_count) const { return count == a_count; }
 
 private:
     long count;  // 00, a long as the interlocked intrinsics take it
 };
-static_assert(sizeof(RefCount) == 0x4, "RefCount size");
+static_assert(sizeof(StringRefCount) == 0x4, "StringRefCount size");
 
 // A shared Scaleform string.
 class MethodName
@@ -56,8 +56,8 @@ public:
             }
         }
 
-        std::size_t capacity;  // 00
-        RefCount    refCount;  // 08
+        std::size_t    capacity;  // 00
+        StringRefCount refCount;  // 08
     };
 
     MethodName(const char* a_text);  // callee at 0xcfc860

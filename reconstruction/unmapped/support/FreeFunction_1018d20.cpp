@@ -1,4 +1,4 @@
-// Source exposure: mixed (Microsoft DirectXMath, public MIT source, as copied in FreeFunction_101bd20.cpp, labelled there; the pinned image listing).
+// Source exposure: mixed (community source: Microsoft DirectXMath, public under the MIT license, as copied in FreeFunction_101bd20.cpp, labelled there; the pinned image listing).
 // Code origin: ConvertFloatToHalfInline adapted from XMConvertFloatToHalf of microsoft/DirectXMath@d9639569 Inc/DirectXPackedVector.inl; Function1018d20 original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (DirectXMath, Copyright (c) Microsoft Corporation; full text: licenses/DirectXMath.txt)
 // ConvertFloatToHalfInline: COMMUNITY(microsoft/DirectXMath@d9639569, MIT)
