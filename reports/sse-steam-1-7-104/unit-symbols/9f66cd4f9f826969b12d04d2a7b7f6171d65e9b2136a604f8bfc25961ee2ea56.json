@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Derived_1374720@@QEAA@PEBDGPEAXPEAVProvider_1374720@@_N@Z": {
+      "rva": 20399904,
+      "size": 89
+    },
+    "??0Base_1374720@@QEAA@IPEBDGPEAX_N@Z": {
+      "rva": 20822736,
+      "size": null
+    },
+    "??_7Derived_1374720@@6B@": {
+      "rva": 28289960,
+      "size": null
+    },
+    "??1Base_1374720@@UEAA@XZ": {
+      "rva": 20195728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Derived_1374720@@QEAA@PEBDGPEAXPEAVProvider_1374720@@_N@Z",
+        "rva": "0x1374720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Base_1374720@@QEAA@IPEBDGPEAX_N@Z",
+        "rva": "0x13dbad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Derived_1374720@@6B@",
+        "rva": "0x1afaba8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Base_1374720@@UEAA@XZ",
+        "rva": "0x1342990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
