@@ -4,7 +4,7 @@
 // InvisibilityEffect: EXE_RTTI STANDIN; a partial view, main's class lacks the constructor and Allocate
 // InvisibilityEffect::Allocate: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_spell, a_effect, a_size: GUESS(low)
+// a_spell, a_effect, a_size, context: GUESS(low)
 // ValueModifierEffect, MagicTarget, MagicItem, Effect: from skyrim/magic/ValueModifierEffect_5e6dd0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
@@ -25,6 +25,7 @@ public:
     {
     }
 
+    // Takes the memory of the effect from the game's memory manager.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
