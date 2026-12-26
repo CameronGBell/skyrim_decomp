@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e233180557cbebc930324e51f2e3b6cb6b1d8e9b33c06c6b722dcf3cf259244e.json",
+  "versions": [
+    {
+      "sha256": "e233180557cbebc930324e51f2e3b6cb6b1d8e9b33c06c6b722dcf3cf259244e",
+      "base": null,
+      "added": [
+        "?ChangeModelScale@Inventory3DManager@@QEAAXM@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessButton@LockpickingMenu_94d840@@UEAA_NPEAVButtonEvent_94d840@@@Z": {
+      "rva": 9754688,
+      "size": 301
+    },
+    "?g_lockpickEventB3258010@@3VBSFixedString@@A": {
+      "rva": 52789264,
+      "size": null
+    },
+    "?Function9502f0@LockpickingMenu_94d840@@QEAAXM@Z": {
+      "rva": 9765616,
+      "size": null
+    },
+    "?g_lockpickEventC3258028@@3VBSFixedString@@A": {
+      "rva": 52789288,
+      "size": null
+    },
+    "?g_unk_20bb0d0@@3_NA": {
+      "rva": 34320592,
+      "size": null
+    },
+    "?g_lockpickEventD3258030@@3VBSFixedString@@A": {
+      "rva": 52789296,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessButton@LockpickingMenu_94d840@@UEAA_NPEAVButtonEvent_94d840@@@Z",
+        "rva": "0x94d840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockpickEventB3258010@@3VBSFixedString@@A",
+        "rva": "0x3258010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function9502f0@LockpickingMenu_94d840@@QEAAXM@Z",
+        "rva": "0x9502f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockpickEventC3258028@@3VBSFixedString@@A",
+        "rva": "0x3258028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk_20bb0d0@@3_NA",
+        "rva": "0x20bb0d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockpickEventD3258030@@3VBSFixedString@@A",
+        "rva": "0x3258030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1c2000@TESDataHandler@@QEAA_NPEAVTESFile@@PEBUGroupHeader@@@Z": {
+      "rva": 1843200,
+      "size": 229
+    },
+    "?g_topic31e0a00@@3PEAVTESTopic@@EA": {
+      "rva": 52300288,
+      "size": null
+    },
+    "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z": {
+      "rva": 1993984,
+      "size": null
+    },
+    "?SizeOf32@CRC32Calculator@@SAXAEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "?g_table_2077e78@@3V?$ScatterTable_dbf0@UEntry_dbf0@@@@A": {
+      "rva": 34045560,
+      "size": null
+    },
+    "?IsESM@TESFile@@QEBA_NXZ": {
+      "rva": 1893344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1c2000@TESDataHandler@@QEAA_NPEAVTESFile@@PEBUGroupHeader@@@Z",
+        "rva": "0x1c2000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_topic31e0a00@@3PEAVTESTopic@@EA",
+        "rva": "0x31e0a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+        "rva": "0x1e6d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_table_2077e78@@3V?$ScatterTable_dbf0@UEntry_dbf0@@@@A",
+        "rva": "0x2077e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsESM@TESFile@@QEBA_NXZ",
+        "rva": "0x1ce3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

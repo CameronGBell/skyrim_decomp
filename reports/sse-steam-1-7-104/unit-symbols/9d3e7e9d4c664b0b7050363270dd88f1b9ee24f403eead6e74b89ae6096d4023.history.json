@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d3e7e9d4c664b0b7050363270dd88f1b9ee24f403eead6e74b89ae6096d4023.json",
+  "versions": [
+    {
+      "sha256": "9d3e7e9d4c664b0b7050363270dd88f1b9ee24f403eead6e74b89ae6096d4023",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0FormQuery295fb0@@QEAA@PEAVTESForm@@PEAVTESObjectREFR@@@Z",
+        "??0InventoryEntryData@@QEAA@XZ",
+        "?Function296110@FormQuery295fb0@@QEAAXXZ",
+        "?g_emptyHandle219e55c@@3IA",
+        "?CreateRefHandle17e640@@YA?AUObjectRefHandle@@PEAVTESObjectREFR@@@Z",
+        "??1QueryResult295fb0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

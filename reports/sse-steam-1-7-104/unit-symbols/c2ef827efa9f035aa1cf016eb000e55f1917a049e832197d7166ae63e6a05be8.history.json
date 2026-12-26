@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2ef827efa9f035aa1cf016eb000e55f1917a049e832197d7166ae63e6a05be8.json",
+  "versions": [
+    {
+      "sha256": "c2ef827efa9f035aa1cf016eb000e55f1917a049e832197d7166ae63e6a05be8",
+      "base": null,
+      "added": [
+        "?SaveFormValuePairs@BGSSaveGameBuffer3d2b80@@QEAAXXZ",
+        "?g_formValueMap209cc30@@3V?$BSTScatterTable3d2b80@II@@A",
+        "?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z",
+        "?SaveFormID@BGSSaveGameBuffer3d2b80@@QEAAXII@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z"
+      ]
+    }
+  ]
+}

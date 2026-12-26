@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5af189534fcd77ac6522bfcf834664d9d20a711d75b9a131ece485970a50d51c.json",
+  "versions": [
+    {
+      "sha256": "5af189534fcd77ac6522bfcf834664d9d20a711d75b9a131ece485970a50d51c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetPropertyLocked@hkpWorldObject10668a0@@SA_KIPEBV1@@Z",
+        "?LockForRead@bhkWorld@@QEAAXXZ",
+        "?UnlockForRead@bhkWorld@@QEAAXXZ"
+      ]
+    }
+  ]
+}

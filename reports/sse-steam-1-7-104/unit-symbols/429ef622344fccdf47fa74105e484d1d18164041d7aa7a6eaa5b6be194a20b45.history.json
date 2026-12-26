@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/429ef622344fccdf47fa74105e484d1d18164041d7aa7a6eaa5b6be194a20b45.json",
+  "versions": [
+    {
+      "sha256": "429ef622344fccdf47fa74105e484d1d18164041d7aa7a6eaa5b6be194a20b45",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@41a00000",
+        "?Function9946a0@@YAXAEAUScreenPoint9946a0@@000@Z",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager9946a0@@EA",
+        "?Function11703b0@BSScaleformManager9946a0@@QEAAMXZ",
+        "?Function1170400@BSScaleformManager9946a0@@QEAAMXZ",
+        "?g_screenWidth@@3IA",
+        "?g_screenHeight@@3IA"
+      ]
+    }
+  ]
+}

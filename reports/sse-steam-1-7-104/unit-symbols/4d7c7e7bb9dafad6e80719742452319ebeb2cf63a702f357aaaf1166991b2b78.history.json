@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d7c7e7bb9dafad6e80719742452319ebeb2cf63a702f357aaaf1166991b2b78.json",
+  "versions": [
+    {
+      "sha256": "4d7c7e7bb9dafad6e80719742452319ebeb2cf63a702f357aaaf1166991b2b78",
+      "base": null,
+      "added": [
+        "?End@?$BSTArrayWithIterators@VBSTArray@@UBSTArrayElement576340@@@@QEAA?AV?$BSTArrayIterator@UBSTArrayElement576340@@@@XZ"
+      ]
+    }
+  ]
+}

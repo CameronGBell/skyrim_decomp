@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e465d581621d834266f852739b9d23c3e9af95f2e380559d248e4329a2a3bfdc.json",
+  "versions": [
+    {
+      "sha256": "e465d581621d834266f852739b9d23c3e9af95f2e380559d248e4329a2a3bfdc",
+      "base": null,
+      "added": [
+        "?CopyScaledac9090@@YAX_NAEBUQsTransformac9090@@AEAU1@@Z",
+        "?g_scale325bb84@@3MA",
+        "?g_scale20be160@@3MA"
+      ]
+    }
+  ]
+}

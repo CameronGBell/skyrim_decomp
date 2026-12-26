@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d5bd2241b5706eea3fbda1b53ac1464f6f8d9e19c03df51a61de327ef0b6b0de.json",
+  "versions": [
+    {
+      "sha256": "d5bd2241b5706eea3fbda1b53ac1464f6f8d9e19c03df51a61de327ef0b6b0de",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function819430@CombatGroup819430@@QEAA_NPEAVActor819430@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor819430@@@@SA_NAEBV?$BSPointerHandle@VActor819430@@@@AEAV?$NiPointer@VActor819430@@@@@Z",
+        "?Function68c060@Actor819430@@QEAA_NPEAV1@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor819430@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor819430@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

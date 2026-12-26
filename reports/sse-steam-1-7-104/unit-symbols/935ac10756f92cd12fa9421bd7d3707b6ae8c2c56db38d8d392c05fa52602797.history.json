@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/935ac10756f92cd12fa9421bd7d3707b6ae8c2c56db38d8d392c05fa52602797.json",
+  "versions": [
+    {
+      "sha256": "935ac10756f92cd12fa9421bd7d3707b6ae8c2c56db38d8d392c05fa52602797",
+      "base": null,
+      "added": [
+        "?Function1010ba0@@YA_NPEAXAEBVBSFixedString@@PEA_K@Z",
+        "g_index_1010c80",
+        "?g_gpuTimerFrames_3334780@@3PAVGpuTimerFrame_e9650@@A",
+        "?Function1015100@@YAXPEAVGpuTimerFrame_e9650@@@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z"
+      ]
+    }
+  ]
+}

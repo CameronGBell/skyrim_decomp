@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/209ac42410c1373a64075219db119eb34f161253f554e393bc81049bec512fa0.json",
+  "versions": [
+    {
+      "sha256": "209ac42410c1373a64075219db119eb34f161253f554e393bc81049bec512fa0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Create@BoundScript1497ef0@BSScript@@SAXAEAV?$ScriptPointer1497d20@VBoundScript1497ef0@BSScript@@@@AEBVBSFixedString@@W4DiffType@12@AEBV12@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BoundScript1497ef0@BSScript@@AEAA@AEBVBSFixedString@@W4DiffType@01@IPEBUPropertySetting@01@@Z",
+        "?Release@?$ScriptPointer1497d20@VBoundScript1497ef0@BSScript@@@@SAXPEAVBoundScript1497ef0@BSScript@@@Z",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "??3BoundScript1497ef0@BSScript@@SAXPEAXI@Z",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

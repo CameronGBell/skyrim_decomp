@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/062d3a8c73e7aa1d049fd7db2fda79d2184595cb772213588decc883f5853087.json",
+  "versions": [
+    {
+      "sha256": "062d3a8c73e7aa1d049fd7db2fda79d2184595cb772213588decc883f5853087",
+      "base": null,
+      "added": [
+        "?MoveRigidBodyba2680@@YAXPEAVhkpPhysicsSystem_ba2680@@0PEAVhkpRigidBody_ba2680@@@Z",
+        "?isActive@hkpRigidBody_ba2680@@QEBA?AUhkBool@@XZ",
+        "?addRigidBody@hkpPhysicsSystem_ba2680@@QEAAXPEAVhkpRigidBody_ba2680@@@Z",
+        "?removeRigidBody@hkpPhysicsSystem_ba2680@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

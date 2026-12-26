@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3579ccdf11ac82f4d2e4f634e7fd06728174d8dd75f7fdb4c77dcb1b4a252f59.json",
+  "versions": [
+    {
+      "sha256": "3579ccdf11ac82f4d2e4f634e7fd06728174d8dd75f7fdb4c77dcb1b4a252f59",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?FindCrossedEdge@BSNavmesh_11e52c0@@QEBAHGHAEBVNiPoint3@@0AEAV2@AEA_N2@Z",
+        "?IntersectSegments_11fbb50@@YA_NAEBVNiPoint3@@000MAEAV1@AEA_N2@Z"
+      ]
+    }
+  ]
+}
