@@ -648,6 +648,14 @@ class Waiting(Stop):
     """An external job has not finished yet. A long queue is not a fault, so the error breaker never counts it."""
 
 
+class HashPending(Waiting):
+    """The hash run needs until about `ready`; a try before then would only wait again."""
+
+    def __init__(self, text, ready):
+        super().__init__(text)
+        self.ready = ready
+
+
 class ReviewerPaused(Waiting):
     """The reviewer is skipped for every PR until `until`, so no head is worth another try before then."""
 
@@ -1082,6 +1090,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
+CI_LOOKUP = 15  # seconds the compare waits for the result of a finished CI run
 # What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
 COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'carried', 'unchanged',
                 'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
@@ -7030,7 +7039,8 @@ class Bot:
                 raise WouldSpend('wait for the hash run')
             if time.time() > deadline:
                 raise Waiting('hash check has not finished')
-            if (self.demand[0] and time.time() - waiting_since >= HASH_YIELD_AFTER
+            left = hash_run_left(run, time.time())
+            if (self.demand[0] and (left > HASH_WORTH_WAITING or time.time() - waiting_since >= HASH_YIELD_AFTER)
                     and (may_yield is None or may_yield())):
                 # CI runs on GitHub, not on this slot; holding it for the rest of hash_wait would keep PRs that
                 # are ready to run (outside contributors' first) from starting at all. While the local compare
@@ -7038,7 +7048,7 @@ class Bot:
                 # exception once that compare ends, so yielding early would throw away a result that arrives
                 # minutes later and cost the head a tick.
                 self.demand[0] = max(self.demand[0] - 1, 0)  # one place per PR that asks, not everyone's at once
-                raise Waiting('hash check has not finished; slot released for waiting PRs')
+                raise HashPending('hash check has not finished; slot released for waiting PRs', time.time() + left)
             time.sleep(20)
         table = results_from_report(found[0]) if found else {}
         if run.get('conclusion') != 'success' and 'regressed' not in table.values():
@@ -7164,6 +7174,31 @@ class Bot:
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
+
+    def merge_main_if_ci_is_older(self, pr, state, ci, units):
+        """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
+
+        `precheck` refuses such a function after the compare, and the merge then throws the compare away. `ci` is the
+        running lookup of the CI result; one that is not finished soon, or failed, is left to the normal course."""
+        try:
+            if state.get('ci') is None and (self.latest_hash_run(pr['headRefOid']) or {}).get('status') != 'completed':
+                return
+            verdicts = ci.result(timeout=CI_LOOKUP)
+        except HeadMoved:
+            raise
+        except Exception:  # raised again where the result is needed
+            return
+        if 'regressed' in verdicts.values():
+            return
+        from check_source_digest import fresh_closure
+        from digest_v2 import tu_digest
+        rows = (state.get('ci') or {}).get('rows') or {}
+        for cpp, rvas in sorted(units.items()):
+            compiled = {rows[str(r)].get('source_sha256') for r in rvas
+                        if verdicts.get(str(r)) == 'pass' and str(r) in rows}
+            if compiled and compiled != {tu_digest(self.tree, fresh_closure(self.tree, cpp))}:
+                self.merge_newer_main(pr, state)
+                return
 
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
@@ -7927,6 +7962,8 @@ class Bot:
                 if (record['waiting'] and not isinstance(exc, ReviewTimeout)
                         and at - record['since'] < AT_ONCE_WAIT):
                     record['next'] = at + min(WAIT_RETRY * 2 ** min(record['count'] - 1, 10), FAILURE_BACKOFF_FIRST)
+                if isinstance(exc, HashPending):
+                    record['next'] = max(record['next'], exc.ready)
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
                     # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
@@ -8198,7 +8235,11 @@ class Bot:
                                                                  check_units, mac_done.is_set).items()})
         # Both hosts first: the Reviewer's binding check needs the comparator report and the CI result.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            f_mac, f_ci = pool.submit(mac), pool.submit(ci)
+            f_ci = pool.submit(ci)
+            if not self.dry_run and state.get('host2' + sfx) is None:
+                # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
+                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units)
+            f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
         progress.begin('checks', 1)
@@ -11227,6 +11268,21 @@ LARGE_PR_CORES = 8  # from this many logical cores on, a bot takes a PR of any s
 LARGE_PR_FILES_PER_CORE = 150  # changed files; a new function is usually two
 LARGE_PR_WAIT = 24 * 3600  # seconds after which it takes the PR anyway, so none waits for a bot that is not there
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
+HASH_USUAL = 240  # seconds the hash job usually takes (median of successful runs)
+HASH_WORTH_WAITING = 60  # with more than this left, the slot goes to the other PR at once
+
+
+def hash_run_left(run, now):
+    """Seconds until the hash run is likely done; all of HASH_USUAL when it has not started, 0 when it is overdue."""
+    try:
+        began = datetime.datetime.fromisoformat(run['started_at'].replace('Z', '+00:00')).timestamp()
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return HASH_USUAL
+    if run.get('status') == 'completed':  # an older run without a result; the one asked for has not started
+        return HASH_USUAL
+    return min(max(began + HASH_USUAL - now, 0), HASH_USUAL)
+
+
 # Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
 # threads and how many held heads it queues at once, so a long list of holds cannot flood it.
 RECHECK_WORKERS = 2
