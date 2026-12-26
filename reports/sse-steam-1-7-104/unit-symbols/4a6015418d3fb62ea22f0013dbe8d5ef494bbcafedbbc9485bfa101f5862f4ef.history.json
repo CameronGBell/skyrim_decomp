@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a6015418d3fb62ea22f0013dbe8d5ef494bbcafedbbc9485bfa101f5862f4ef.json",
+  "versions": [
+    {
+      "sha256": "4a6015418d3fb62ea22f0013dbe8d5ef494bbcafedbbc9485bfa101f5862f4ef",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?QueueActorKill@TaskQueueInterface@@QEAAXPEAVActor@@MPEAUDISMEMBER_DATA@@_N2@Z",
+        "?GetKillQueued@Actor@@QEBA_NXZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetDeathForce@AIProcess@@QEAAMXZ",
+        "?GetDeathForceDirection@AIProcess@@QEAAAEBUNiPoint3@@XZ",
+        "?SetKillQueued@Actor@@QEAAX_N@Z",
+        "?QueueIfActive@TaskQueueInterface@@QEAAXAEAUBSPackedTask@@@Z"
+      ]
+    }
+  ]
+}

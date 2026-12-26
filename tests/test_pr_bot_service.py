@@ -183,6 +183,20 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(service.task_python(str(python), 'win32'), str(self.root / 'pythonw.exe'))
         self.assertEqual(service.task_python(str(python), 'linux'), str(python))
 
+    def test_a_shared_mac_can_restore_launchd_throttling_without_changing_the_job(self):
+        config = self.config('darwin')
+        original = self.path.read_text()
+        with patch.object(service.sys, 'platform', 'darwin'), patch.object(service, 'check', return_value=[]):
+            service.install(config, self.root / 'default.plist', [])
+            self.path.write_text('macos_interactive = false\n' + original)
+            service.install(service.load_config(self.path), self.root / 'shared.plist', [])
+        default = plistlib.loads((self.root / 'default.plist').read_bytes())
+        self.assertEqual(default.pop('ProcessType'), 'Interactive')
+        self.assertEqual(plistlib.loads((self.root / 'shared.plist').read_bytes()), default)
+        self.path.write_text('macos_interactive = "false"\n' + original)
+        with self.assertRaisesRegex(ValueError, 'macos_interactive'):
+            service.load_config(self.path)
+
     @unittest.skipUnless(sys.platform == 'win32' and Path(sys.executable).with_name('pythonw.exe').is_file(),
                          'needs Windows and pythonw.exe')
     def test_the_hidden_service_has_no_window_and_ends_with_all_it_started(self):

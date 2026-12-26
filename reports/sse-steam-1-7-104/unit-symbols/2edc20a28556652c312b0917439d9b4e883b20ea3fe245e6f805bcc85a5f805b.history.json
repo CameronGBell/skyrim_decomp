@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2edc20a28556652c312b0917439d9b4e883b20ea3fe245e6f805bcc85a5f805b.json",
+  "versions": [
+    {
+      "sha256": "2edc20a28556652c312b0917439d9b4e883b20ea3fe245e6f805bcc85a5f805b",
+      "base": null,
+      "added": [
+        "__imp_GetUserGeoID",
+        "__imp_GetGeoInfoW",
+        "__imp_wcstombs_s",
+        "?Function12b4c50@@YAHXZ",
+        "?Function13161b0@@YAHPEBD@Z"
+      ]
+    }
+  ]
+}

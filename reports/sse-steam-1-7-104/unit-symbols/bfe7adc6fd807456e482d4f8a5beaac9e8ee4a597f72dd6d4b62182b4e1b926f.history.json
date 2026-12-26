@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bfe7adc6fd807456e482d4f8a5beaac9e8ee4a597f72dd6d4b62182b4e1b926f.json",
+  "versions": [
+    {
+      "sha256": "bfe7adc6fd807456e482d4f8a5beaac9e8ee4a597f72dd6d4b62182b4e1b926f",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?IsSameImage@BSMarketplaceImage@BSPlatform@@UEBA_NPEBVBSBNETImage@2@@Z",
+        "??_R0?AVBSMarketplaceImage@BSPlatform@@@8",
+        "??_R0?AVBSBNETImage@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "??_C@_00CNPNBAHC@@"
+      ]
+    }
+  ]
+}

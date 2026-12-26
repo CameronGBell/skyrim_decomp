@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3247e96d02cc04635d87b0304e00980cedcf5862c04c6880834144f4b2449800.json",
+  "versions": [
+    {
+      "sha256": "3247e96d02cc04635d87b0304e00980cedcf5862c04c6880834144f4b2449800",
+      "base": null,
+      "added": [
+        "?SetNumProjectiles@TESObjectWEAP_28bc20@@QEAAXE@Z",
+        "?g_defaultNumProjectiles@@3EA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

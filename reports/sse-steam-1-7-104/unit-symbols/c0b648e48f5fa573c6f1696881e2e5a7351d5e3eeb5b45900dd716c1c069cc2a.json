@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Run@bhkOnExitCallback_10487f0@@UEAAXXZ": {
+      "rva": 17074160,
+      "size": 171
+    },
+    "?g_threadMemoryLock3336550@@3UCriticalSection3336550@@A": {
+      "rva": 53699920,
+      "size": null
+    },
+    "?g_unk3336690@@3PEAXEA": {
+      "rva": 53700240,
+      "size": null
+    },
+    "?g_threadMemory3336578@@3PAUThreadMemory3336578@@A": {
+      "rva": 53699960,
+      "size": null
+    },
+    "?g_threadMemoryCount3336678@@3HA": {
+      "rva": 53700216,
+      "size": null
+    },
+    "?Function10a1140@HavokThreadMemory3336578@@QEAAXXZ": {
+      "rva": 17436992,
+      "size": null
+    },
+    "??1HavokThreadMemory3336578@@QEAA@XZ": {
+      "rva": 17436320,
+      "size": null
+    },
+    "??3HavokThreadMemory3336578@@SAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1CriticalSectionGuard3336550@@QEAA@XZ": {
+      "rva": 6234400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Run@bhkOnExitCallback_10487f0@@UEAAXXZ",
+        "rva": "0x10487f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadMemoryLock3336550@@3UCriticalSection3336550@@A",
+        "rva": "0x3336550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk3336690@@3PEAXEA",
+        "rva": "0x3336690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadMemory3336578@@3PAUThreadMemory3336578@@A",
+        "rva": "0x3336578",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadMemoryCount3336678@@3HA",
+        "rva": "0x3336678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10a1140@HavokThreadMemory3336578@@QEAAXXZ",
+        "rva": "0x10a1140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1HavokThreadMemory3336578@@QEAA@XZ",
+        "rva": "0x10a0ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3HavokThreadMemory3336578@@SAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CriticalSectionGuard3336550@@QEAA@XZ",
+        "rva": "0x5f2120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

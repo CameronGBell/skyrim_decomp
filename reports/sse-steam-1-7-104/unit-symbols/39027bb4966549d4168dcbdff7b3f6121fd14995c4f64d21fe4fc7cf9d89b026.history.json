@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39027bb4966549d4168dcbdff7b3f6121fd14995c4f64d21fe4fc7cf9d89b026.json",
+  "versions": [
+    {
+      "sha256": "39027bb4966549d4168dcbdff7b3f6121fd14995c4f64d21fe4fc7cf9d89b026",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateLootBagAtRef@TESObjectCELL@@QEAAPEAVTESObjectREFR@@PEAV2@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?DetermineCOCPlacement@TESObjectCELL@@AEAAXAEAVNiPoint3@@0@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TESObjectREFR@@QEAA@XZ",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBVNiPoint3@@@Z",
+        "?g_lootBagObject21a3690@@3PEAVTESBoundObject@@EA",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?ForEach@CellReferenceSet@@QEAAXAEBUReferenceVisitor2cf200@@@Z",
+        "?ExitReferenceListLock@TESObjectCELL@@AEAAXXZ",
+        "?AttachReference@TESObjectCELL@@AEAAXPEAVTESObjectREFR@@_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

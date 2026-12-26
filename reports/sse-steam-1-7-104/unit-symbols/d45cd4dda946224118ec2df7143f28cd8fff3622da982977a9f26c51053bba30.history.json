@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d45cd4dda946224118ec2df7143f28cd8fff3622da982977a9f26c51053bba30.json",
+  "versions": [
+    {
+      "sha256": "d45cd4dda946224118ec2df7143f28cd8fff3622da982977a9f26c51053bba30",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateSimpleDecals@BGSDecalManager@@QEAAXXZ",
+        "?g_decalLock21a3df0@@3VBSNonReentrantSpinLock@@A",
+        "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "?Renderer_Lock@@YAXPEAVRenderer@BSGraphics@@@Z",
+        "?FinalizeGeometry@BSTempEffectSimpleDecal@@QEAAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?Renderer_Unlock@@YAXPEAVRenderer@BSGraphics@@@Z",
+        "??1BSNonReentrantSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

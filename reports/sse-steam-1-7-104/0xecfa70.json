@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4d6aec696bb4404f989ffa54e77ee77ec5e75ffa27e3ce752e1fb16098544e6f",
+        "object_sha256": "25f0fa01e51075d8b17ace1f23027b065f5178fc2a3314249ed70f0364071440",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/LocationTree_ed13b0.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "0b853713a23a7baac4ff5192b44b0234987e7dbc",
+    "base_sha": "c4885369f8df1ee06e0fb430e9c0520fe226e951",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "31dbb09f6106d917d70c9fb5667298cec35c4608",
+    "head_sha": "3762ae5874aa97468b1280c28d5636e87ca61cee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51856230974,
+    "run_id": 51934766160,
     "rva": "0xecfa70",
     "schema": 2,
-    "source_sha256": "3f39074c80cc5246883b902746defb3317aa791824f8f4f824c6eab5542b4a0d",
+    "source_sha256": "81ffb95ec51c164ef28d163e57a3b94a3cbce35039361a24e4812d19e25a2bc9",
     "status": "pass",
     "symbols": [
       "?GetInfo_ecfa70@@YA?AW4ErrorCode@BSResource@@PEBDAEAUInfo@2@PEAVLocation@2@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "af52b7d5d8a849f81853a1bd98b4cf6669fa5b0e7e0bb193eed2d6ca9b9e4460",
           "code_sections": 2,
-          "object_sha256": "4d6aec696bb4404f989ffa54e77ee77ec5e75ffa27e3ce752e1fb16098544e6f"
+          "object_sha256": "25f0fa01e51075d8b17ace1f23027b065f5178fc2a3314249ed70f0364071440"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_ecfa70.cpp",
-          "source_revision": "3f39074c80cc5246883b902746defb3317aa791824f8f4f824c6eab5542b4a0d"
+          "source_revision": "81ffb95ec51c164ef28d163e57a3b94a3cbce35039361a24e4812d19e25a2bc9"
         },
         "symbol_map_sha256": "775176a143a7334c3ebc9f8b8069f983af1635959f84a2d1717d52a3acb81a55",
         "target": {
@@ -199,7 +199,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_ecfa70.cpp",
-    "digest": "3f39074c80cc5246883b902746defb3317aa791824f8f4f824c6eab5542b4a0d",
+    "digest": "81ffb95ec51c164ef28d163e57a3b94a3cbce35039361a24e4812d19e25a2bc9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/LocationTree_ed13b0.h",

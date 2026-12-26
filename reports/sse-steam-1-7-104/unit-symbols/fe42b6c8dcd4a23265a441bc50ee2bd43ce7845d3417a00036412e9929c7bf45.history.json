@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe42b6c8dcd4a23265a441bc50ee2bd43ce7845d3417a00036412e9929c7bf45.json",
+  "versions": [
+    {
+      "sha256": "fe42b6c8dcd4a23265a441bc50ee2bd43ce7845d3417a00036412e9929c7bf45",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Clone@CopyableState140a300@@UEBA?AV?$OwningPointer131b290@VCopyableObject140a300@@@@XZ",
+        "?Clone@CopyableState1459070@@UEBA?AV?$OwningPointer131b290@VCopyableObject140a300@@@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0CopyableState140a300@@QEAA@AEBV0@@Z",
+        "?Delete@CopyableState140a300@@SAXPEAX@Z",
+        "??0CopyableState1459070@@QEAA@AEBV0@@Z",
+        "?Delete@CopyableState1459070@@SAXPEAX@Z"
+      ]
+    }
+  ]
+}

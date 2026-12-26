@@ -1,0 +1,201 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "cad3a5a45f412aa1ab0ab682e5dc06bac650c31417734b03b7b5fbe1216051a0",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/gamebryo/nimain/NiAVObject.h",
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/skyrim_shared/world/BGSTerrainManager.cpp",
+          "reconstruction/skyrim_shared/world/BGSTerrainManager.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "89eea309c8f84f03cdaf25f4326be92f81853c550519aa5a8ef479d1bf176cb9",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "27188b7cbcead7550b2c27ee2ddfe7097aaf414d40fd8e1cb84115eea40145d7",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51940260264,
+    "rva": "0x516c20",
+    "schema": 2,
+    "source_sha256": "da00cae7b076780c43a82e4386168dfbae956b640b32f35f3650a3f79044f7ea",
+    "status": "pass",
+    "symbols": [
+      "?Function516c20@BGSTerrainManager@@SA_NXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "89eea309c8f84f03cdaf25f4326be92f81853c550519aa5a8ef479d1bf176cb9",
+      "normalized_sha256": "27188b7cbcead7550b2c27ee2ddfe7097aaf414d40fd8e1cb84115eea40145d7",
+      "rva": 5336096,
+      "size": 15
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/world/BGSTerrainManager.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x516c20",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "ee15f1a54715e650679109741885c9c1085bcd8dc73fa3db101264d5500376ea",
+          "code_sections": 1,
+          "object_sha256": "cad3a5a45f412aa1ab0ab682e5dc06bac650c31417734b03b7b5fbe1216051a0"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 11,
+          "code_bytes_total": 15,
+          "eh": {
+            "bytes": 0,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "none-in-range",
+          "unwind_bytes_exact": 0,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 0
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5336096,
+          "size": 15,
+          "symbol": "?Function516c20@BGSTerrainManager@@SA_NXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/world/BGSTerrainManager.cpp",
+          "source_revision": "da00cae7b076780c43a82e4386168dfbae956b640b32f35f3650a3f79044f7ea"
+        },
+        "symbol_map_sha256": "19a91062e8c421eaa530332af95e79348e5ee4ebe1c7b807787c9cb1c1e3735e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x516c20"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/world/BGSTerrainManager.cpp",
+    "digest": "da00cae7b076780c43a82e4386168dfbae956b640b32f35f3650a3f79044f7ea",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/gamebryo/nimain/NiAVObject.h",
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/skyrim_shared/world/BGSTerrainManager.cpp",
+      "reconstruction/skyrim_shared/world/BGSTerrainManager.h"
+    ]
+  },
+  "submitter": "eclepso",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/19a91062e8c421eaa530332af95e79348e5ee4ebe1c7b807787c9cb1c1e3735e.json",
+    "sha256": "19a91062e8c421eaa530332af95e79348e5ee4ebe1c7b807787c9cb1c1e3735e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e9a455f989dcb7cd480520b1324c919680c5ededc6add0a8d6656502083b271.json",
+  "versions": [
+    {
+      "sha256": "0e9a455f989dcb7cd480520b1324c919680c5ededc6add0a8d6656502083b271",
+      "base": null,
+      "added": [
+        "?Clear@?$CallbackTable62ae20@UItem62ae20@@@@QEAAXP6AXPEAU?$TableSlot62ae20@UItem62ae20@@@@PEAUItem62ae20@@@Z_N@Z",
+        "?Clear@?$CallbackTable62ae20@UItem14c4f10@@@@QEAAXP6AXPEAU?$TableSlot62ae20@UItem14c4f10@@@@PEAUItem14c4f10@@@Z_N@Z",
+        "?Clear@?$CallbackTable62ae20@UItem14c4ff0@@@@QEAAXP6AXPEAU?$TableSlot62ae20@UItem14c4ff0@@@@PEAUItem14c4ff0@@@Z_N@Z",
+        "??1Item62ae20@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1Item14c4f10@@QEAA@XZ",
+        "??1Item14c4ff0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

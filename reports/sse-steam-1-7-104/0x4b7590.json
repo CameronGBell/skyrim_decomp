@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "75352838eb65db57eed8b192cba592ef8d2358147ca4d642d229de226a516103",
+        "object_sha256": "efe6e18c389159f44e2932e75433af220de47b49e922b99cb75ce18a0fd26cc4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x4b7590",
     "schema": 2,
-    "source_sha256": "b8e7dbdabfed6950033721adb90894a899a4e91e32a8c463c7f8c62312d5b56f",
+    "source_sha256": "aadcbf6327b83f17eb3a1fbca0af1f8efd265ab4ed6f7a50e7210998c467b028",
     "status": "pass",
     "symbols": [
       "?SetFollowNode@BSTerrainEffect@@QEAAXPEAVNiAVObject@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "90286343fd257ecdecf2899d8c2bf2e55ed731e7baf9dfa023e36e8bf49665d5",
           "code_sections": 4,
-          "object_sha256": "75352838eb65db57eed8b192cba592ef8d2358147ca4d642d229de226a516103"
+          "object_sha256": "efe6e18c389159f44e2932e75433af220de47b49e922b99cb75ce18a0fd26cc4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",
-          "source_revision": "b8e7dbdabfed6950033721adb90894a899a4e91e32a8c463c7f8c62312d5b56f"
+          "source_revision": "aadcbf6327b83f17eb3a1fbca0af1f8efd265ab4ed6f7a50e7210998c467b028"
         },
         "symbol_map_sha256": "26866dd61f1e39057e8ca74b29fff36f94a0639c8150952a8deb90c8a1133c09",
         "target": {
@@ -215,7 +215,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7590.cpp",
-    "digest": "b8e7dbdabfed6950033721adb90894a899a4e91e32a8c463c7f8c62312d5b56f",
+    "digest": "aadcbf6327b83f17eb3a1fbca0af1f8efd265ab4ed6f7a50e7210998c467b028",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

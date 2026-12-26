@@ -14,7 +14,7 @@ as orders of magnitude.
 | Hand-matching | minutes to hours per function | hand-match one function per shape, produce the rest |
 | Self-review reading, new self-contained units | about 2 to 3 thousand tokens per function, usually one pass | prefer families that add new units |
 | Self-review reading, edits to units already on `main` | about 3 to 9 thousand tokens per function, often 3 or 4 passes | the reviewer judges the whole old unit, debt included |
-| Self-review subagent | about 100 to 150 thousand tokens per shard of about 150 functions | check mechanically first; reread only the shards that changed |
+| Self-review subagent | about 100 to 150 thousand tokens per shard of about 150 functions | check mechanically first; unchanged `ready` parts may [stand](self-review.md) |
 | Shared header edit | every accepted function that includes it is recompiled and rechecked | leave such functions out, or budget for it |
 | A push | a CI run and a bot pass | fix locally, push a finished batch once |
 | A not-ready review round | a full fresh review | catch with checks and scripts what a script can catch |
@@ -187,9 +187,9 @@ batch, not once per function.
 - **Cheap self-reviews.** Run every mechanical check first. Split by whole units at about 150
   functions per reviewer. Name the template groups so the reviewer reads one member per group in full
   and compares the others against it (one batch of 91 generated units took about 84 thousand tokens
-  this way; measure it on your own family before budgeting around it). A
-  fix round re-reviews only the shards whose files changed; a commit that only removes units needs no
-  new review at all.
+  this way; measure it on your own family before budgeting around it). After
+  a fix, [self-review.md](self-review.md) says which parts may stand; a commit that only removes units
+  needs no new review at all.
 - **Do not rerun what did not change.** Cache passing compares by the unit's code with comments
   stripped, so a comment-only edit does not trigger a recompare. Read a long run's log instead of
   rerunning it.
@@ -261,6 +261,11 @@ explaining it away in a comment.
     such text `extern`.
   - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
     maintainer. Library text has no limit.
+  - A table a function fills: references only, any length; values of the game's data, at most 8
+    entries in one table, not split (`docs/authorizations.md`, #5173). A code from the program's own enum (a result
+    or kind number the code computes or tests, not a form ID or other identifier taken from the game's data) is an
+    enumerator value, not a code of the game's data; a default-object slot number the code looks up at run time is an
+    enumerator value.
   - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
     `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
     `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in
@@ -319,8 +324,8 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   local `compare` is the only byte check until then. Mark it ready once, after the review is posted.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
-- After you merge `main` into the branch, your self-review is stale until a ready one names the new
-  head.
+- Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files
+  unchanged. If it changes one of them, post a ready one for the new head ([self-review.md](self-review.md)).
 - A `// CI hash:` line counts only when it sits wholly inside the first 8192 characters of the
   file. Split a unit that would push one past it.
 - A PR that edits a unit whose accepted functions already fail the second host is blocked as a

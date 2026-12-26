@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de81fc0ebcdc6d500a9aa53631d7bfa10d6543efe56b5e7cc048181929e5c292.json",
+  "versions": [
+    {
+      "sha256": "de81fc0ebcdc6d500a9aa53631d7bfa10d6543efe56b5e7cc048181929e5c292",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function11df020@BSNavmesh@@QEAAXG@Z",
+        "?NavMeshMemContext_tls_0x768@@3IA",
+        "?ArrayMove_ce0980@@YAXPEAIPEAXIIII@Z",
+        "??1NavMeshMemContextGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

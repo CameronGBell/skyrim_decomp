@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7408cc87f52c4dcc5e56694988f369c8508bd6bcf2a6562034b567e72fb752b1.json",
+  "versions": [
+    {
+      "sha256": "7408cc87f52c4dcc5e56694988f369c8508bd6bcf2a6562034b567e72fb752b1",
+      "base": null,
+      "added": [
+        "local-b64xeqxm-pyroluxr-swylk2be-ab7363eb-ddwpszjp-ptvj6bcj-6bgq",
+        "?g_rttiNiParticles@@3VNiRTTI@@A",
+        "?s_NiParticleSystem@@3QBDB",
+        "?rttiNiParticleSystem@Obje7480@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

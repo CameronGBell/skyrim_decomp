@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe6e008fbd8fdb0a7f4e1a3b605be202125037bf8fcd3d9edb13d645b511fdbe.json",
+  "versions": [
+    {
+      "sha256": "fe6e008fbd8fdb0a7f4e1a3b605be202125037bf8fcd3d9edb13d645b511fdbe",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function941170@@YAIPEAUForm_941170@@@Z",
+        "?GetKeyword_941170@@YAPEAXI@Z"
+      ]
+    }
+  ]
+}

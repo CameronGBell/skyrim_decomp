@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b7a943b0c5f05424c2550c224304381d301c06765d9f59134212ace9a96d0e3.json",
+  "versions": [
+    {
+      "sha256": "7b7a943b0c5f05424c2550c224304381d301c06765d9f59134212ace9a96d0e3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function26ea40@TESFurniture@@QEAAXAEBUBSFurnitureMarker@@IAEBI_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?SetEntryPointFlags@TESFurniture@@QEAAXII@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

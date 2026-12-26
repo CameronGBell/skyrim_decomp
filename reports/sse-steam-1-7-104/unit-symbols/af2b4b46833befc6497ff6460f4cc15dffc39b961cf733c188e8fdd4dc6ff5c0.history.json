@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af2b4b46833befc6497ff6460f4cc15dffc39b961cf733c188e8fdd4dc6ff5c0.json",
+  "versions": [
+    {
+      "sha256": "af2b4b46833befc6497ff6460f4cc15dffc39b961cf733c188e8fdd4dc6ff5c0",
+      "base": null,
+      "added": [
+        "?GetAt@MenuMap_116cda0@@QEBA_NAEBVBSFixedString@@AEAUMenuEntry116cda0@@@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?AddRef@GRefCountImpl@@QEAAHXZ",
+        "?Release@GRefCountImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

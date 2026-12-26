@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1BSGrassShader@@UEAA@XZ": {
+      "rva": 22160544,
+      "size": 48
+    },
+    "??_7BSGrassShader@@6BNiRefObject@@@": {
+      "rva": 28571120,
+      "size": null
+    },
+    "??_7BSGrassShader@@6BNiBoneMatrixSetterI@@@": {
+      "rva": 28571208,
+      "size": null
+    },
+    "??_7BSGrassShader@@6BBSReloadShaderI@@@": {
+      "rva": 28571232,
+      "size": null
+    },
+    "?g_BSGrassShaderInstance@@3PEAVBSGrassShader@@EA": {
+      "rva": 54348848,
+      "size": null
+    },
+    "??1BSShader@@UEAA@XZ": {
+      "rva": 22514224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1BSGrassShader@@UEAA@XZ",
+        "rva": "0x15224a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSGrassShader@@6BNiRefObject@@@",
+        "rva": "0x1b3f5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSGrassShader@@6BNiBoneMatrixSetterI@@@",
+        "rva": "0x1b3f648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSGrassShader@@6BBSReloadShaderI@@@",
+        "rva": "0x1b3f660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_BSGrassShaderInstance@@3PEAVBSGrassShader@@EA",
+        "rva": "0x33d4c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSShader@@UEAA@XZ",
+        "rva": "0x1578a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

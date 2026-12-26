@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MakeRequest1430f50@@YA?AURequest1430f50@@$$QEAV?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z": {
+      "rva": 21172048,
+      "size": 110
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0LoginTokenRequest1414380@@QEAA@V?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z": {
+      "rva": 21054336,
+      "size": null
+    },
+    "?Release1430f50@@YAXPEAX@Z": {
+      "rva": 21173376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MakeRequest1430f50@@YA?AURequest1430f50@@$$QEAV?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z",
+        "rva": "0x1430f50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LoginTokenRequest1414380@@QEAA@V?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z",
+        "rva": "0x1414380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release1430f50@@YAXPEAX@Z",
+        "rva": "0x1431480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

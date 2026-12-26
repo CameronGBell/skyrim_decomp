@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/544c6ae58a7b5ef37ad975a3d0741408a830411e59904c3f7027fab7b1f2194b.json",
+  "versions": [
+    {
+      "sha256": "544c6ae58a7b5ef37ad975a3d0741408a830411e59904c3f7027fab7b1f2194b",
+      "base": null,
+      "added": [
+        "__imp_tolower",
+        "__imp_strncpy_s",
+        "__CxxFrameHandler3",
+        "?GetIMGTagFilename@BookMenu@@QEAAXPEADII0@Z",
+        "_Init_thread_epoch",
+        "?instance@?1??QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ@4V34@A",
+        "?$TSS0@?1??QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ@4HA",
+        "?g_imagePrefix196ffa4@@3QBDB",
+        "_Init_thread_header",
+        "??0RemapTable@BSResource@@QEAA@XZ",
+        "??__Finstance@?1??QInstance@?$BSTSingletonImplicit@VRemapTable@BSResource@@@@SAAEAVRemapTable@BSResource@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

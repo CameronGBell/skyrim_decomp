@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/594b128a1bb3bff06abce7e008bf6e3fbe7dd0077c525ae26c91acb83999f5ef.json",
+  "versions": [
+    {
+      "sha256": "594b128a1bb3bff06abce7e008bf6e3fbe7dd0077c525ae26c91acb83999f5ef",
+      "base": null,
+      "added": [
+        "__real@44800000",
+        "?GetGlyphHeight@GFxFontDataCompactedGfxe1a4b0@@UEBAMH@Z",
+        "?ReadBounds_e1d6e0@ShapeReader_e1ab30@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

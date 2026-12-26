@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/550144150e495ca8e884f0a43764b7d65a22f8803ed38a2ccabbc3da154cf639.json",
+  "versions": [
+    {
+      "sha256": "550144150e495ca8e884f0a43764b7d65a22f8803ed38a2ccabbc3da154cf639",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14182f0@@YA?AUResult_14182f0@@V?$shared_ptr@UPeer1417c50@@@std@@AEBUCounterRef1417c50@@GGG@Z",
+        "??$allocate_shared@VPortEntry1417c50@@U?$HookAllocator1417c50@VPortEntry1417c50@@@@AEAV?$shared_ptr@UPeer1417c50@@@std@@AEBUCounterRef1417c50@@AEAGAEAGAEAG@std@@YA?AV?$shared_ptr@VPortEntry1417c50@@@0@AEBU?$HookAllocator1417c50@VPortEntry1417c50@@@@AEAV?$shared_ptr@UPeer1417c50@@@0@AEBUCounterRef1417c50@@AEAG33@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?ReleasePortEntry_1417720@@YAXPEAX@Z",
+        "??4Holder_14182f0@@QEAAAEAU0@$$QEAU0@@Z",
+        "??1?$shared_ptr@UPeer1417c50@@@std@@QEAA@XZ",
+        "??1Result_14182f0@@QEAA@XZ",
+        "??1?$shared_ptr@VPortEntry1417c50@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

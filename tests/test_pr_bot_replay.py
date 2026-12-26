@@ -25,6 +25,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
+from check_source_digest import fresh_closure  # noqa: E402
+from digest_v2 import tu_digest  # noqa: E402
 import pr_bot  # noqa: E402
 import prereview  # noqa: E402
 
@@ -270,7 +272,7 @@ class Reviewers:
                                                         for r in rvas}})
 
     def handle(self, argv, input):
-        tool = Path(str(argv[0])).name
+        tool = Path(str(argv[0])).stem.lower()
         self.calls.append(tool)
         if self.codex == 'ok':
             Path(argv[argv.index('--output-last-message') + 1]).write_text(self.text(input.decode()))
@@ -411,7 +413,8 @@ class World:
         tool = Path(names[0]).name
         if tool == 'gh':
             return self.github.handle(names)
-        if tool == 'codex':
+        # On Windows the bot resolves codex on PATH, to codex.exe or codex.CMD.
+        if Path(names[0]).stem.lower() == 'codex':
             return self.reviewers.handle(names, kw.get('input') or b'')
         if tool.startswith('python') and any(n.endswith('bind.py') for n in names):
             return self.bind(names, kw)
@@ -713,8 +716,9 @@ class RefillReplay(unittest.TestCase):
             self.calls.append(self.now)
             if args[0] == 'api' and '/pulls/' in args[1]:
                 n = int(args[1].split('/')[-1])
-                return dict(api.issue(n), head=dict(sha=self.rows[n]['headRefOid']), base=dict(ref='main'),
-                            draft=False, labels=[], mergeable=True)
+                row = self.rows[n]
+                return dict(api.issue(n), head=dict(sha=row['headRefOid']), base=dict(ref=row['baseRefName']),
+                            draft=row['isDraft'], labels=row['labels'], mergeable=row['mergeable'] == 'MERGEABLE')
             return api(*args)
 
         def advance(seconds):
@@ -769,12 +773,12 @@ class RefillReplay(unittest.TestCase):
     def test_completions_and_listings_per_hour(self):
         # Repeated prepare-to-outcome times include holds and one long compare.
         for durations, options, expected in (
-                (self.observed, {}, (30, 44, 228)),
-                ([180], {}, (57, 44, 360)),
-                ([1200] + [90] * 12, {}, (60, 44, 432)),
-                ([180], dict(load=30), (38, 44, 220)),
-                ([180], dict(load=30, pause=600), (32, 37, 187)),
-                ([4000], {}, (0, 44, 18)),
+                (self.observed, {}, (30, 44, 165)),
+                ([180], {}, (57, 44, 300)),
+                ([1200] + [90] * 12, {}, (60, 44, 315)),
+                ([180], dict(load=30), (38, 44, 200)),
+                ([180], dict(load=30, pause=600), (32, 37, 170)),
+                ([4000], {}, (0, 44, 15)),
                 ([180], dict(count=0), (0, 44, 0))):
             with self.subTest(durations=durations, options=options):
                 completed, listed = self.replay(durations, **options)
@@ -789,6 +793,24 @@ class RefillReplay(unittest.TestCase):
         self.assertEqual(self.starts, {1: 23, 4: 29})
         self.assertEqual([n for n, _, _ in self.api.writes], [1, 4])
 
+    def test_refill_skips_lane_changes_and_a_returned_assignment_without_reclaiming_it(self):
+        def change():
+            self.rows[2]['isDraft'] = True
+            self.rows[3]['baseRefName'] = 'other'
+            self.rows[4]['mergeable'] = 'CONFLICTING'
+            self.api.assign(5, 'peer', add=False)
+
+        self.replay([6], workers=1, rounds=1, before=lambda: self.api.assign(5, 'peer'), during=change)
+        self.assertEqual(self.starts, {1: 23, 6: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 6])
+
+    def test_a_peer_claim_between_the_refill_read_and_assignment_wins(self):
+        self.replay([6], workers=1, rounds=1, during=lambda: setattr(self.api, 'contender', 'peer'))
+        self.assertEqual(self.starts, {1: 23, 3: 29})
+        self.assertEqual(self.api.assignees[2], {'peer'})
+        self.assertEqual([write for write in self.api.writes if write[0] == 2],
+                         [(2, 'POST', 'local'), (2, 'DELETE', 'local')])
+
     def test_a_full_claim_book_and_a_quota_pause_stop_refills(self):
         def full():
             for n in range(3, 8):
@@ -800,6 +822,42 @@ class RefillReplay(unittest.TestCase):
 
     def state(self, n):
         return pr_bot.State(self.bot.work / 'dry', n, self.rows[n]['headRefOid'])
+
+    def test_peer_release_during_refill_waits_only_for_the_next_listing(self):
+        self.replay([6], workers=1, count=2, rounds=2, before=lambda: self.api.assign(2, 'peer'),
+                    during=lambda: self.api.assign(2, 'peer', False))
+        self.assertEqual(self.starts, {1: 23, 2: 106})
+
+    def test_a_listed_release_ends_the_delay_but_still_needs_a_live_take(self):
+        self.replay([6], count=1, rounds=2, before=lambda: self.api.assign(1, 'peer'),
+                    during=lambda: self.api.assign(1, 'peer', False))
+        self.assertEqual(self.starts, {1: 106})
+        self.assertEqual(self.api.writes, [(1, 'POST', 'local')])
+
+    def test_a_listed_peer_is_probed_again_for_lapse_even_without_a_listing_change(self):
+        def lapse():
+            self.api.now += pr_bot.pr_claims.CLAIM_LAPSE
+        self.replay([6], workers=1, count=1, rounds=5, before=lambda: self.api.assign(1, 'peer'), during=lapse)
+        self.assertEqual(self.calls[:3], [23, 23, 355])
+        self.assertEqual(self.starts, {1: 355})
+        self.assertEqual(self.api.writes, [(1, 'DELETE', 'peer'), (1, 'POST', 'local')])
+
+    def test_closed_while_queued_is_never_assigned(self):
+        def close():
+            issue = self.api.issue
+            self.api.issue = lambda n: dict(issue(n), state='closed' if n == 2 else 'open')
+        self.replay([6], workers=1, rounds=1, during=close)
+        self.assertEqual(self.starts, {1: 23, 3: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 3])
+
+    def test_peer_lookup_failure_backs_off_instead_of_deferring_the_pr(self):
+        def outage():
+            self.api.assign(1, 'peer')
+            self.bot.pr_claims.inspect = mock.Mock(side_effect=pr_bot.GhFailure('offline', 'secondary'))
+        self.replay([6], workers=1, rounds=2, before=outage)
+        self.assertEqual(self.gh.until, 143)
+        self.assertEqual(self.bot.pr_claims.inspect.call_count, 1)
+        self.assertFalse(self.starts)
 
     def test_a_wait_left_by_the_worker_counts_against_the_limit(self):
         def begun():
@@ -1088,6 +1146,20 @@ class ExportGroupTests(unittest.TestCase):
 
 
 class ReviewerTests(Replay):
+    def test_unknown_mergeability_retries_the_pinned_merge_without_another_review(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
+        github = self.w.github
+        github.merge_failures = 1
+        github.prs[7]['mergeable'] = 'UNKNOWN'
+        with mock.patch.object(pr_bot.time, 'sleep'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        merges = [args for args in github.calls if args[:2] == ['pr', 'merge']]
+        self.assertEqual(len(merges), 2)
+        self.assertEqual(merges[0], merges[1])
+        self.assertEqual(self.w.reviewers.calls, ['codex'])
+        self.assertTrue(self.w.state(self.bot, 7).get('recorded'))
+
     def test_codex_out_of_credits_is_skipped_by_every_slot_and_the_prs_wait(self):
         self.w.reviewers.codex = 'credits'
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
@@ -1341,6 +1413,53 @@ class HashJobTests(Replay):
         self.assertTrue(head)
 
 
+class BrokenIncludeTests(Replay):
+    """A PR that leaves an include unresolved is held by itself, not counted as a bot error (#5193)."""
+
+    def test_a_deleted_header_that_a_newer_unit_on_main_includes_is_said_on_the_pr(self):
+        self.w.move_main({'reconstruction/fx/Shared.h': '// shared\n'})
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        git(self.w.src, 'rm', '-q', 'reconstruction/fx/Shared.h')
+        self.w.push_to_pr(7, {})
+        self.w.move_main({'reconstruction/fx/Newer.cpp': '#include "Shared.h"\n'})
+
+        def affected_accepted(bot, units, files, functions):
+            pr_bot.check_source_digest.fresh_closure(bot.tree, 'reconstruction/fx/Newer.cpp')
+            return {}, []
+        with mock.patch.object(ReplayBot, 'affected_accepted', affected_accepted):
+            log = self.w.poll(self.bot, times=4)
+        self.assertFalse(self.merged(7), log)
+        self.assertEqual(len(self.w.sticky(7)), 1, log)
+        self.assertIn('Shared.h', self.w.sticky(7)[0])
+        self.assertIn('Merge current main', self.w.sticky(7)[0])
+        self.assertNotIn('bot-error', log + self.w.sticky(7)[0])
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(8), log)
+
+    def test_only_an_include_fault_that_the_prs_files_explain_is_its_authors(self):
+        fault = ValueError('reconstruction/a/Main.h: #include "Gone.h" cannot be resolved inside the repository')
+        removed = [dict(filename='reconstruction/a/Gone.h', status='removed')]
+        renamed = [dict(filename='reconstruction/a/New.h', previous_filename='reconstruction/a/Gone.h', status='renamed')]
+        includer = [dict(filename='reconstruction/a/Main.h', status='added')]
+        other = [dict(filename='reconstruction/a/Other.h', status='removed')]
+        for files in (removed, renamed, includer):
+            self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
+        self.assertIsNone(pr_bot.include_rejection(fault, other))
+        self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+        self.assertIn('includes do not resolve', pr_bot.include_rejection(fault, includer))
+        refused = ValueError('reconstruction/a/Main.h: __COUNTER__; the translation unit cannot be derived')
+        said = pr_bot.include_rejection(refused, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertNotIn('include', said)
+        # The digest's refusal of a comment that names #include quotes the word; nothing there is unresolved.
+        with self.assertRaises(ValueError) as caught:
+            pr_bot.check_source_digest.quoted_includes(b'// see #include order\n', 'reconstruction/a/Main.h')
+        said = pr_bot.include_rejection(caught.exception, includer)
+        self.assertIn('source cannot be read', said)
+        self.assertIn('Change the file the message names', said)
+
+
 class RejectedHeadTests(Replay):
     def test_a_rejected_head_is_said_once_and_never_looked_at_again_until_a_push(self):
         self.w.make_pr(7, {unit_path(0x1000): 'int Nothing() { return 0; }\n'})
@@ -1473,7 +1592,7 @@ class MainMovesTests(Replay):
         self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
         self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
-    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+    def land_after_main_is_merged_into_the_branch(self):
         base_unit = unit(0x1000)
         self.w.move_main({unit_path(0x1000): base_unit})
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000, '// pr note\n')})
@@ -1491,11 +1610,19 @@ class MainMovesTests(Replay):
         text = git(self.w.origin, 'show', f'main:{unit_path(0x1000)}')
         self.assertIn('// main note', text)
         self.assertIn('// pr note', text)
-        # A merge commit in the history takes the plain squash; its records are written afterwards, with the maps
-        # the tree clean removed bound again.
-        self.assertEqual(self.w.github.merges, [7])
-        self.assertTrue(self.w.bound)
+        self.assertTrue(self.w.bound)  # the maps the tree clean removed are bound again for the records
         self.assertIn(f'reports/{BUILD}/0x1000.json', self.w.main_files())
+
+    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+        self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [])  # source and records in one push, not the plain squash
+        self.assertIn(f'reports/{BUILD}/0x1000.json',
+                      git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split())
+
+    def test_a_history_that_may_not_enter_main_takes_the_plain_squash_and_records_afterwards(self):
+        with mock.patch.object(pr_bot.Bot, 'history_problem', return_value='merge-commit'):
+            self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [7])
 
     def test_a_conflict_in_a_function_body_is_left_to_the_author_and_said_once(self):
         self.w.move_main({unit_path(0x1000): unit(0x1000)})
@@ -1544,6 +1671,26 @@ class SquashWithRecordsTests(Replay):
         squash = git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split()
         self.assertEqual(set(squash), {f'reports/{BUILD}/0x1000.json', f'reports/{BUILD}/0x1000.review.json',
                                        unit_path(0x1000)})
+
+    def test_a_conflict_found_while_landing_a_refresh_is_told_to_the_author_not_counted_as_a_bot_fault(self):
+        self.w.move_main({unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000).replace('return 1', 'return 2')})
+        self.w.stale = [0x1000]
+        handle = self.w.reviewers.handle
+
+        def conflict_then_review(names, data):
+            # Main takes the same lines after the poll listed the PR as mergeable.
+            self.w.move_main({unit_path(0x1000): unit(0x1000).replace('return 1', 'return 3')})
+            self.w.github.prs[7]['mergeable'] = 'CONFLICTING'
+            return handle(names, data)
+        with mock.patch.object(self.w.reviewers, 'handle', conflict_then_review):
+            log = self.w.poll(self.bot)
+        self.assertNotIn('could not land refreshed acceptance records', log)
+        self.assertEqual(self.w.github.merges, [], log)
+        self.assertIn('conflicts with main', self.w.sticky(7)[0])
+        state = self.w.state(self.bot, 7)
+        self.assertTrue(state.get('done'))
+        self.assertFalse(state.get('failure') or state.get('bot_error'))
 
     def test_a_merge_commit_needs_a_successful_record_rehearsal_before_the_plain_squash(self):
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
@@ -1924,6 +2071,244 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
+    def ci_compiled(self, digest=None, verdict='pass'):
+        """CI's finished run says it compiled `digest`; without one, exactly what the bot's own tree holds."""
+        self.bot.precheck = lambda *args, **kw: {}
+
+        def host1(number, head, functions, state, *rest):
+            own = tu_digest(self.bot.tree, fresh_closure(self.bot.tree, unit_path(0x1000)))
+            state.set('ci', {'rows': {str(0x1000): {'source_sha256': digest or own}}})
+            return {r: verdict for r in functions}
+        self.bot.host1 = host1
+
+    def test_a_ci_run_of_an_older_main_is_seen_before_the_compare(self):
+        self.ci_compiled('0' * 64)
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(self.w.compiled, [])
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+
+    def main_got_a_companion(self, seen=(0x1000,), **ci):
+        """Main accepted 0x2000 after the branch, in a unit the PR's change reaches; CI's run has rows for `seen`."""
+        self.w.move_main({unit_path(0x2000): unit(0x2000)})
+        self.bot.precheck = lambda *args, **kw: {}
+        self.bot.affected_accepted = lambda units, files, functions: ({unit_path(0x2000): [0x2000]}, [0x2000])
+
+        def host1(number, head, functions, state, *rest):
+            state.set('ci', {'map': {str(r): 'pass' for r in seen}, 'rows': {}, **ci})
+            return {r: 'pass' if r in seen else 'fail' for r in functions}
+        self.bot.host1 = host1
+
+    def test_a_function_main_got_after_the_branch_is_no_mismatch(self):
+        self.main_got_a_companion()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([], []))
+        self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
+                         [self.old, git(self.w.origin, 'rev-parse', 'main')])
+
+    def test_a_ci_run_that_ends_during_the_compare_is_looked_at_before_the_review(self):
+        self.main_got_a_companion()
+        self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
+        finished, compared = self.bot.host1, threading.Event()
+        compare = self.bot.mac_compare
+
+        def host1(*args):
+            self.assertTrue(compared.wait(30))
+            return finished(*args)
+
+        def mac_compare(*args):
+            try:
+                return compare(*args)
+            finally:
+                compared.set()
+        self.bot.host1, self.bot.mac_compare = host1, mac_compare
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([(7, self.old[:8])], []))
+
+    def test_the_author_is_told_to_merge_main_when_the_bot_cannot(self):
+        self.main_got_a_companion()
+        with mock.patch.object(self.bot, 'merge_newer_main', return_value=None):
+            self.run_pr()
+        decision = self.w.state(self.bot, 7).get('decision')
+        self.assertEqual((decision['blocked'], self.branch(), self.merged(7)), ('companion', self.old, False))
+        said = self.w.sticky(7)[-1]
+        self.assertIn('0x2000: The CI hash check of this head has no result for it, which is no mismatch', said)
+        self.assertNotIn('did not byte-match on', said)
+        self.assertIn('| `needs_review` | 0x2000 |', said)
+
+    def main_repaired_the_check(self, moved=True):
+        """CI fails the accepted 0x1000 at base and head; main has (`moved`) other tools than the branch."""
+        self.bot.precheck = lambda *args, **kw: {}
+        self.bot.rules_moved = lambda number, head: moved
+        self.w.stale = [0x1000]
+        self.bot.settle_ci_debt = lambda host1: host1
+        self.ci_compiled(verdict='preexisting-fail')
+
+    def test_an_accepted_function_that_older_tools_fail_gets_a_run_with_todays(self):
+        self.main_repaired_the_check()
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([], []))
+
+    def test_a_function_that_todays_tools_fail_too_holds_the_pr_and_is_the_bots_to_retry(self):
+        for moved, merges in ((False, []), (True, [time.time()])):
+            with self.subTest(moved=moved, merges=merges):
+                self.setUp()
+                self.main_repaired_the_check(moved)
+                self.w.state(self.bot, 7).set('old_base_merges', merges)
+                self.run_pr()
+                state = self.w.state(self.bot, 7)
+                decision = state.get('decision')
+                self.assertEqual((decision['blocked'], self.branch(), self.merged(7)), ('stale', self.old, False))
+                self.assertFalse(self.waits(decision))
+                self.assertEqual(pr_bot.decision_meta(self.old, decision)['retry'], '1')
+                self.assertFalse(pr_bot.stale_bot_failure(state, 'f' * 40), 'answered a moment ago')
+                state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+                self.assertTrue(pr_bot.stale_bot_failure(state, 'f' * 40))
+
+    def test_debt_beside_a_fault_of_the_author_stays_the_authors(self):
+        self.assertTrue(self.waits({'blocked': 'companion', 'merge': False,
+                                    'verdicts': {0x10: 'debt', 0x20: 'fail:review', 0x30: 'matched'}}))
+
+    def test_only_a_missing_row_of_a_unit_the_branch_lacks_counts(self):
+        def unseen(units, head=self.old, **state):
+            self.w.state(self.bot, 7).set('ci', state)
+            return self.bot.units_ci_never_saw(head, self.w.state(self.bot, 7), units)
+        self.main_got_a_companion()
+        with contextlib.suppress(pr_bot.HeadMoved), mock.patch.object(self.bot, 'merge_newer_main'):
+            self.run_pr()  # leaves the bot's tree with the PR on top of today's main
+        new, own = {unit_path(0x2000): [0x2000]}, {unit_path(0x1000): [0x1000]}
+        self.assertEqual(unseen({**new, **own}, map={'1': 'pass'}), [unit_path(0x2000)])
+        self.assertEqual(unseen(own, map={'1': 'pass'}), [], 'the branch has it: the run left it out for another reason')
+        self.assertEqual(unseen(new, map={'8192': 'fail'}), [], 'a mismatch the run did find')
+        self.assertEqual(unseen(new, map={}), [], 'no result at all')
+        self.assertEqual(unseen(new, map={'1': 'pass'}, skipped=True), [], 'the run compiled nothing on purpose')
+        self.assertEqual(unseen(new, head='0' * 40, map={'1': 'pass'}), [], 'the head cannot be read')
+
+    def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
+        self.ci_compiled()
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+        self.assertTrue(self.merged(7))
+
+    def ci_finishes_after_the_compare(self):
+        """The real host1 records `ci` only from a finished run; here the run ends once the compare has started.
+
+        Recorded at once, it raced the look before the compare, which takes a recorded `ci` as a finished run."""
+        compared, finished = threading.Event(), self.bot.host1
+        self.w.on_compile = compared.set
+
+        def host1(*args):
+            self.assertTrue(compared.wait(30), 'the compare waited for the CI run')
+            return finished(*args)
+        self.bot.host1 = host1
+        patcher = mock.patch.object(pr_bot, 'CI_LOOKUP', 3600)  # a look that waits must not just time out
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_the_compare_does_not_wait_for_an_unfinished_ci_run(self):
+        self.ci_compiled('0' * 64)
+        self.ci_finishes_after_the_compare()
+        self.w.ci.runs[self.old][-1]['status'] = 'in_progress'
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_a_failed_lookup_of_the_ci_run_leaves_the_pr_to_the_normal_course(self):
+        self.ci_compiled('0' * 64)
+        self.ci_finishes_after_the_compare()
+        self.bot.latest_hash_run = mock.Mock(side_effect=pr_bot.Stop('gh failed'))
+        self.run_pr()
+        self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+        self.assertEqual(self.branch(), self.old)
+
+    def test_the_compare_goes_on_when_main_cannot_be_merged_or_the_ci_run_has_another_verdict(self):
+        for verdict, merges in (('pass', pr_bot.OLD_BASE_MERGES), ('regressed', 0), ('fail', 0)):
+            with self.subTest(verdict=verdict):
+                self.setUp()
+                self.ci_compiled('0' * 64, verdict)
+                self.w.state(self.bot, 7).set('old_base_merges', [time.time()] * merges)
+                self.run_pr()
+                self.assertEqual(self.w.compiled, [(7, self.old[:8])])
+                self.assertEqual(self.branch(), self.old)
+
+    def refresh(self):
+        return self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7))
+
+    def test_clean_refresh_needs_no_checkout_and_survives_a_restart_after_push(self):
+        with mock.patch.object(self.bot, 'carry_review', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            self.refresh()
+        self.assertFalse((self.bot.work / 'merge-scratch').exists())
+        head = self.branch()
+        self.assertNotEqual(head, self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', head), 'Merge main into pr7')
+        restarted = self.w.bot()
+        self.assertEqual(restarted.self_review_status(self.w.github.view(7))[0], 'ready')
+        log = self.w.poll(restarted)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(self.w.compiled, [(7, head[:8])])
+        self.assertEqual(self.branch(), head)
+
+    def test_a_push_during_a_clean_refresh_wins(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'push' in argv:
+                self.w.push_to_pr(7, {unit_path(0x2000): unit(0x2000)})
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7^'), self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', 'pr7'), 'more work')
+
+    def test_a_clean_refresh_requires_the_claim_at_push_and_propagates_github_failures(self):
+        self.bot.pr_claims = mock.Mock()
+        self.bot.active_claim = (7, 'claim')
+        for error in (pr_bot.pr_claims.ClaimError('lost'), pr_bot.GhFailure('offline', 'network')):
+            self.bot.pr_claims.require.side_effect = error
+            with self.assertRaises(type(error)):
+                self.refresh()
+            self.bot.pr_claims.require.assert_called_with(7, 'claim')
+            self.assertEqual(self.branch(), self.old)
+
+    def test_a_refresh_conflict_still_needs_the_scratch_merge_to_resolve_it(self):
+        self.w.move_main({unit_path(0x1000): 'int conflict;\n'})
+        self.assertIsNone(self.refresh())
+        self.assertEqual(self.branch(), self.old)
+        self.assertFalse((self.bot.work / 'merge-scratch/pr7').exists())
+
+    def test_signed_refresh_uses_git_commit(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit.gpgSign' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'true\n', b'')
+            self.assertNotIn('commit-tree', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run), self.assertRaises(pr_bot.HeadMoved):
+            self.refresh()
+        self.assertTrue((self.bot.work / 'merge-scratch').is_dir())
+
+    def test_a_missing_commit_id_cannot_turn_a_push_into_a_branch_deletion(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit-tree' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
+            self.assertNotIn('push', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(self.branch(), self.old)
+
     def record_refused(self, why, stale=(0x1000,)):
         self.bot.precheck = lambda *args, **kw: {}
         self.w.stale = list(stale)
@@ -2038,7 +2423,7 @@ class OldBaseTests(Replay):
         plain = self.bot.run
 
         def run(argv, **kw):
-            if 'merge' in argv and '--no-commit' in argv:
+            if 'merge-tree' in argv or ('merge' in argv and '--no-commit' in argv):
                 return subprocess.CompletedProcess(argv, 128, b'', b'fatal')
             return plain(argv, **kw)
         with mock.patch.object(self.bot, 'run', run):

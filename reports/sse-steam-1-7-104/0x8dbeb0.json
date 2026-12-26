@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f7232f1cb77319f42f0f846cead16f85ed5807bc6790103e9d00d04eacf0c5cc",
+        "object_sha256": "0bd049ac52051462e5f0701784b5b46071213fb936d8bd653ff2b2480f118130",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/HandleOwner8dbeb0_8dbeb0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x8dbeb0",
     "schema": 2,
-    "source_sha256": "deeb7f307bb58d09f5a226e9cee3dbee576fd54e71db42ddc328bb5028f83e06",
+    "source_sha256": "bbba5d7fbfc83105a0b6b516131d6f0ee715b4536a1f38f0c92909588ebc968c",
     "status": "pass",
     "symbols": [
       "?Function8dbeb0@HandleOwner8dbeb0@@QEAAIPEAURequest8dbeb0@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "5230f6c99a247efea86265218bc2df73edf8786d3cf3568558eca171b48526a9",
           "code_sections": 3,
-          "object_sha256": "f7232f1cb77319f42f0f846cead16f85ed5807bc6790103e9d00d04eacf0c5cc"
+          "object_sha256": "0bd049ac52051462e5f0701784b5b46071213fb936d8bd653ff2b2480f118130"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/HandleOwner8dbeb0_8dbeb0.cpp",
-          "source_revision": "deeb7f307bb58d09f5a226e9cee3dbee576fd54e71db42ddc328bb5028f83e06"
+          "source_revision": "bbba5d7fbfc83105a0b6b516131d6f0ee715b4536a1f38f0c92909588ebc968c"
         },
         "symbol_map_sha256": "da364b2bcac334c075e142406eb8120c3e8e43725b5985db97bb764f3c2198dc",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/HandleOwner8dbeb0_8dbeb0.cpp",
-    "digest": "deeb7f307bb58d09f5a226e9cee3dbee576fd54e71db42ddc328bb5028f83e06",
+    "digest": "bbba5d7fbfc83105a0b6b516131d6f0ee715b4536a1f38f0c92909588ebc968c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/HandleOwner8dbeb0_8dbeb0.cpp",

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e2d26fa2b4335412b2b079669ca3208561da881ab02d8fd502f341dc472f395.json",
+  "versions": [
+    {
+      "sha256": "1e2d26fa2b4335412b2b079669ca3208561da881ab02d8fd502f341dc472f395",
+      "base": null,
+      "added": [
+        "__real@41a00000",
+        "__xmm@40590000000000004059000000000000",
+        "__real@4066800000000000",
+        "__real@400921fb54442d18",
+        "__GSHandlerCheck",
+        "?SetDisplayMatrix@ObjectInterface@GFxValue@@QEAA_NPEAXAEBVGMatrix2D@@@Z",
+        "__security_cookie",
+        "?ResolveCharacter@ObjectInterface@GFxValue@@SAPEAVGFxASCharacter@@PEAXPEAVGFxMovieRoot@@@Z",
+        "?IsValid@GMatrix2D@@QEBA_NXZ",
+        "?SetIdentity@GMatrix2D@@QEAAXXZ",
+        "?GetGeometryd33ab0@GFxASCharacter@@QEBAXAEAUGeometryRecord@@@Z",
+        "?GetXd03900@GMatrix2D@@QEBAMXZ",
+        "?GetYd03930@GMatrix2D@@QEBAMXZ",
+        "?GetXScaled03910@GMatrix2D@@QEBANXZ",
+        "?GetYScaled03940@GMatrix2D@@QEBANXZ",
+        "?GetRotationd038e0@GMatrix2D@@QEBANXZ",
+        "?StoreGeometryd375c0@GFxASCharacter@@QEAAXAEBUGeometryRecord@@@Z",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

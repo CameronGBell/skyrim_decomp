@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f3b2e462567b604737a0443c9aa0121567727be14140dee5ca13eb4144e8b0f.json",
+  "versions": [
+    {
+      "sha256": "1f3b2e462567b604737a0443c9aa0121567727be14140dee5ca13eb4144e8b0f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Resize@V<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAX_KV<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "memset",
+        "?_Change_array@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAXQEAPEAVEntry_1334750@@_K1@Z",
+        "?_Xlength@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@CAXXZ",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@@std@@QEAAAEAU?$HookAllocator12ffca0@PEAVEntry_1334750@@@@XZ",
+        "?deallocate@?$HookAllocator12ffca0@PEAVEntry_1334750@@@@QEAAXPEAPEAVEntry_1334750@@_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

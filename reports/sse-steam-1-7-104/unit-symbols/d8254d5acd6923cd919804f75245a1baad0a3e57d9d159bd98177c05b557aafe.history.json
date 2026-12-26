@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d8254d5acd6923cd919804f75245a1baad0a3e57d9d159bd98177c05b557aafe.json",
+  "versions": [
+    {
+      "sha256": "d8254d5acd6923cd919804f75245a1baad0a3e57d9d159bd98177c05b557aafe",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Jump@Actor@@QEAAXXZ",
+        "?GetCharacterController_14067BDF0@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "?GetControllingActor@Actor@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_playerControls31a5698@@3PEAVPlayerControls@@EA",
+        "?DoAction@PlayerControls@@QEAA_NW4DEFAULT_OBJECT@@W4ACTIONPRIORITY@ActionInput@@@Z",
+        "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ",
+        "?GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "??0ActionInput@@QEAA@W4ACTIONPRIORITY@0@PEAVTESObjectREFR@@PEAVBGSAction@@1@Z",
+        "??0ActionOutput@@QEAA@XZ",
+        "??_7TESActionData@@6B@",
+        "?Process@TESActionData@@UEAA_NXZ",
+        "??_7BGSActionData@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ActionInput@@UEAA@XZ",
+        "?g_setting20b6890@@3VSetting@@A",
+        "?g_setting20a8958@@3VSetting@@A",
+        "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "?g_setting20a8970@@3VSetting@@A",
+        "?Jump@bhkCharacterController@@QEAAXM@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1TESActionData@@UEAA@XZ"
+      ]
+    }
+  ]
+}

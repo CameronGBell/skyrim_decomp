@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cbc333a633c397ec25c237c79a1cdf61664274b25e969694122f772e28183213.json",
+  "versions": [
+    {
+      "sha256": "cbc333a633c397ec25c237c79a1cdf61664274b25e969694122f772e28183213",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?Function36dd80@GraphVarTypeQuery@@UEAAHPEAVhkbBehaviorGraph@@@Z"
+      ]
+    }
+  ]
+}

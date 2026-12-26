@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73ec8c6a48d008a0af9714e0a16636f6adc3615bc2f7c8a14366866ae150a659.json",
+  "versions": [
+    {
+      "sha256": "73ec8c6a48d008a0af9714e0a16636f6adc3615bc2f7c8a14366866ae150a659",
+      "base": null,
+      "added": [
+        "?BuildAxes_b789d0@@YAXPEAX000PEAUJacobianAxes_b789d0@@00@Z",
+        "?EmitAxis_b789d0@@YAXPEAUJacobianDesc_b789d0@@PEAX1@Z"
+      ]
+    }
+  ]
+}

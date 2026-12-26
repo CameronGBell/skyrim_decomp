@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e12c6b16265c51cdba96f1f264078dd101cd6bcfdd92bf842058a7a36bbb8bb2.json",
+  "versions": [
+    {
+      "sha256": "e12c6b16265c51cdba96f1f264078dd101cd6bcfdd92bf842058a7a36bbb8bb2",
+      "base": null,
+      "added": [
+        "?reserveSegment@SysAllocMapper_1185f10@@QEAA_N_K@Z",
+        "memset",
+        "?binarySearch@SysAllocMapper_1185f10@@AEBA_KPEBE@Z",
+        "memmove"
+      ]
+    }
+  ]
+}

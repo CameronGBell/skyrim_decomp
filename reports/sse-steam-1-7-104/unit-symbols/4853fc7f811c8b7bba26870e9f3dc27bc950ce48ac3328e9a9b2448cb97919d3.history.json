@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4853fc7f811c8b7bba26870e9f3dc27bc950ce48ac3328e9a9b2448cb97919d3.json",
+  "versions": [
+    {
+      "sha256": "4853fc7f811c8b7bba26870e9f3dc27bc950ce48ac3328e9a9b2448cb97919d3",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?RenderVolumetricLightingShadowMaps@@YAXPEAVUI3DSceneManager@@@Z",
+        "?ClearBSShaders@@YAXI@Z",
+        "?g_renderTargetManager@@3VRenderTargetManager@@A",
+        "?SetDepthStencilRenderTarget@RenderTargetManager@@QEAAXHHH_N@Z",
+        "?SetRenderTarget@RenderTargetManager@@QEAAXIHH_N@Z",
+        "?g_shadowSceneNodes@@3PAPEAVShadowSceneNode@@A",
+        "?GetShadowCasterLightArrayEntry@ShadowSceneNode@@QEAAPEAVBSShadowLight@@I@Z",
+        "?g_shadowmapSize@@3MA",
+        "?GetThreadRenderContextLock@@YAPEAVBSSpinLock@@XZ",
+        "?g_renderSingleton@@3PEAURenderSingleton@@EA",
+        "?g_passShader@@3PEAUBSShader@@EA",
+        "?MakeRenderPass@BSShader@@QEAAPEAUBSRenderPass@@PEAVBSGeometry@@PEAUBSShaderProperty@@I_NPEAPEAVBSShadowLight@@@Z",
+        "?g_passTargetTable@@3QBIB",
+        "?g_renderStateValue@@3IA",
+        "?g_renderDirtyFlags@@3IA",
+        "?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z",
+        "?ClearRenderPass@BSRenderPass@@SAXPEAU1@@Z",
+        "?g_renderer@@3URenderer@BSGraphics@@A",
+        "?SetClearColorFromArray@Renderer@BSGraphics@@QEAAXXZ",
+        "??1RenderContextGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

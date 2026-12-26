@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99a9a724bbe1dd530a5ca534abcdb11cda46133d0aaa054fcbc199d1c7a0513b.json",
+  "versions": [
+    {
+      "sha256": "99a9a724bbe1dd530a5ca534abcdb11cda46133d0aaa054fcbc199d1c7a0513b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5fce10@@YAXV?$shared_ptr@X@std@@PEAPEAUNode_5fce10@@@Z",
+        "?g_memState_5fce10@@3IA",
+        "?g_memMgr_5fce10@@3UMemMgr_5fce10@@A",
+        "?Init@MemMgr_5fce10@@QEAAXPEAI@Z",
+        "?Allocate@MemMgr_5fce10@@QEAAPEAX_KH_N@Z",
+        "??1?$shared_ptr@X@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d650e356883467a333a136cdb0d118a18b15147631c24c00de70b62e4ed002b2.json",
+  "versions": [
+    {
+      "sha256": "d650e356883467a333a136cdb0d118a18b15147631c24c00de70b62e4ed002b2",
+      "base": null,
+      "added": [
+        "?Draw@Polyline12478d0@@QEBAXPEAX0@Z",
+        "?Draw@Polyline1247fa0@@QEBAXPEAX0@Z",
+        "?Callee1573290@@YAXPEAXAEBUPoint12478d0@@10@Z"
+      ]
+    }
+  ]
+}

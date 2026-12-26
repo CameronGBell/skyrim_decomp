@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62c6dd27faad99dc46dfedfe5b85ce23bbbf77fa90004c3bd211f23758d38606.json",
+  "versions": [
+    {
+      "sha256": "62c6dd27faad99dc46dfedfe5b85ce23bbbf77fa90004c3bd211f23758d38606",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?reserve@?$vector@UStdVector14576b0@@V?$StdAllocator@UStdVector14576b0@@@impl@bnet@@@std@@QEAAX_K@Z",
+        "?_Reallocate_exactly@?$vector@UStdVector14576b0@@V?$StdAllocator@UStdVector14576b0@@@impl@bnet@@@std@@AEAAX_K@Z",
+        "?_Xlength@?$vector@UStdVector14576b0@@V?$StdAllocator@UStdVector14576b0@@@impl@bnet@@@std@@CAXXZ"
+      ]
+    }
+  ]
+}

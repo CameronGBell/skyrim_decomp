@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/110996965e4dcb9da92c1381d1c063f3b797062c2c33051fbeb60c5e57563395.json",
+  "versions": [
+    {
+      "sha256": "110996965e4dcb9da92c1381d1c063f3b797062c2c33051fbeb60c5e57563395",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5c7100@@YAXPEAUEffect_5c7100@@M@Z",
+        "?GetSmartPointer@?$HandleManager18ff80_5c7100@VActor_5c7100@@@@SA_NAEBV?$BSPointerHandle@VActor_5c7100@@@@AEAV?$NiPointer@VActor_5c7100@@@@@Z",
+        "?CheckReady_5c7790@Effect_5c7100@@QEAA_NXZ",
+        "?g_player_5c7100@@3PEAUPlayer_5c7100@@EA",
+        "?DestroySprings_754110@Player_5c7100@@QEAAXXZ",
+        "?Dispel_5bb3b0@Effect_5c7100@@QEAAX_N@Z",
+        "?g_minVal_5c7100@@3MA",
+        "?g_rate_5c7100@@3MA",
+        "?Start_753580@Player_5c7100@@QEAAXXZ",
+        "?UpdateBase1_5bd8f0@Effect_5c7100@@QEAAXM@Z",
+        "?UpdateBase2_5e73c0@Effect_5c7100@@QEAAXM@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80_5c7100@VActor_5c7100@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor_5c7100@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

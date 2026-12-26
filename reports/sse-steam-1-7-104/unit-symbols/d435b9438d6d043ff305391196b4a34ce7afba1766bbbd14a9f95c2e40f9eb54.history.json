@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d435b9438d6d043ff305391196b4a34ce7afba1766bbbd14a9f95c2e40f9eb54.json",
+  "versions": [
+    {
+      "sha256": "d435b9438d6d043ff305391196b4a34ce7afba1766bbbd14a9f95c2e40f9eb54",
+      "base": null,
+      "added": [
+        "?PrintTrace@TraceDb_ab2b50@@QEBAXHAEAVStream_ab2b50@@@Z",
+        "?GetSymbolTable_ab2b50@@YAPEAVRefObj_ab2b50@@XZ",
+        "?AddReference@RefObj_ab2b50@@QEBAXXZ",
+        "?RemoveReference@RefObj_ab2b50@@QEBAXXZ",
+        "?GetTrace@TraceDb_ab2b50@@QEBAHHPEA_KH@Z",
+        "?TraceCallback_ab2b50@@YAXPEBDPEAX@Z",
+        "?DumpTrace@RefObj_ab2b50@@QEAAXPEB_KHP6AXPEBDPEAX@Z2@Z",
+        "?g_noStackText_ab2b50@@3QBDB",
+        "?WriteText@Stream_ab2b50@@QEAAAEAV1@PEBD@Z"
+      ]
+    }
+  ]
+}

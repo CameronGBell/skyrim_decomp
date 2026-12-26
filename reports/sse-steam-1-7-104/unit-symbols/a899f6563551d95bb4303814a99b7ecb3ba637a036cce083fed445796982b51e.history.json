@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a899f6563551d95bb4303814a99b7ecb3ba637a036cce083fed445796982b51e.json",
+  "versions": [
+    {
+      "sha256": "a899f6563551d95bb4303814a99b7ecb3ba637a036cce083fed445796982b51e",
+      "base": null,
+      "added": [
+        "?Substring@ASConstStringd0ab60@@QEBA?AVASConstString@@HH@Z",
+        "?DecodeNextCharacterd048a0@@YAIPEAPEBD@Z",
+        "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z"
+      ]
+    }
+  ]
+}

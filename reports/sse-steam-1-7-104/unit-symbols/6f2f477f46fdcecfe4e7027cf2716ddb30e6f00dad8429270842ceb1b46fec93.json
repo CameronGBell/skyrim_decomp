@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Render@BSImagespaceShader@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z": {
+      "rva": 22433328,
+      "size": 592
+    },
+    "?g_defaultShaderParam3698ab0@@3VImageSpaceShaderParam@@A": {
+      "rva": 57248432,
+      "size": null
+    },
+    "?g_shaderParam3698a80@@3PEAVImageSpaceShaderParam@@EA": {
+      "rva": 57248384,
+      "size": null
+    },
+    "?Function15550b0@ImageSpaceTexture@@QEAAHXZ": {
+      "rva": 22368432,
+      "size": null
+    },
+    "?g_clearMainTarget3336401@@3_NA": {
+      "rva": 53699585,
+      "size": null
+    },
+    "?g_renderer3331f40@@3VRenderer@BSGraphics@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?SetClearColors@Renderer@BSGraphics@@QEAAXMMMM@Z": {
+      "rva": 16819184,
+      "size": null
+    },
+    "?g_renderTargetManager3335600@@3VRenderTargetManager@BSGraphics@@A": {
+      "rva": 53696000,
+      "size": null
+    },
+    "?SetRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHI_N@Z": {
+      "rva": 16865072,
+      "size": null
+    },
+    "?SetDepthStencilRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHII_N@Z": {
+      "rva": 16864880,
+      "size": null
+    },
+    "?UpdateViewPort@Renderer@BSGraphics@@QEAAXII_N@Z": {
+      "rva": 16816480,
+      "size": null
+    },
+    "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA": {
+      "rva": 54345888,
+      "size": null
+    },
+    "?g_shadowState20cfc00@@3URendererShadowState@BSGraphics@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?SetScissorRect@Renderer@BSGraphics@@QEAAXHHHH@Z": {
+      "rva": 16844320,
+      "size": null
+    },
+    "?GetThreadRenderContextLock@BSGraphics@@YAPEAVBSSpinLock@@XZ": {
+      "rva": 22370704,
+      "size": null
+    },
+    "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z": {
+      "rva": 1679264,
+      "size": null
+    },
+    "?MakeRenderPass@BSShader@@QEAAPEAUBSRenderPass@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z": {
+      "rva": 22370336,
+      "size": null
+    },
+    "?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z": {
+      "rva": 22414144,
+      "size": null
+    },
+    "?ClearRenderPass@BSRenderPass@@SAXPEAU1@@Z": {
+      "rva": 22370592,
+      "size": null
+    },
+    "?SetClearColorFromArray@Renderer@BSGraphics@@QEAAXXZ": {
+      "rva": 16819296,
+      "size": null
+    },
+    "?ClearBSShaders@BSBatchRenderer@@SAX_N@Z": {
+      "rva": 22415568,
+      "size": null
+    },
+    "??1BSSpinLockGuard@@QEAA@XZ": {
+      "rva": 1553872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Render@BSImagespaceShader@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
+        "rva": "0x1564e30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultShaderParam3698ab0@@3VImageSpaceShaderParam@@A",
+        "rva": "0x3698ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderParam3698a80@@3PEAVImageSpaceShaderParam@@EA",
+        "rva": "0x3698a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15550b0@ImageSpaceTexture@@QEAAHXZ",
+        "rva": "0x15550b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clearMainTarget3336401@@3_NA",
+        "rva": "0x3336401",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetClearColors@Renderer@BSGraphics@@QEAAXMMMM@Z",
+        "rva": "0x100a3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderTargetManager3335600@@3VRenderTargetManager@BSGraphics@@A",
+        "rva": "0x3335600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHI_N@Z",
+        "rva": "0x1015730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDepthStencilRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHII_N@Z",
+        "rva": "0x1015670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateViewPort@Renderer@BSGraphics@@QEAAXII_N@Z",
+        "rva": "0x1009960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "rva": "0x33d40a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState20cfc00@@3URendererShadowState@BSGraphics@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetScissorRect@Renderer@BSGraphics@@QEAAXHHHH@Z",
+        "rva": "0x1010620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreadRenderContextLock@BSGraphics@@YAPEAVBSSpinLock@@XZ",
+        "rva": "0x1555990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "rva": "0x199fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeRenderPass@BSShader@@QEAAPEAUBSRenderPass@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
+        "rva": "0x1555820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z",
+        "rva": "0x1560340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearRenderPass@BSRenderPass@@SAXPEAU1@@Z",
+        "rva": "0x1555920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetClearColorFromArray@Renderer@BSGraphics@@QEAAXXZ",
+        "rva": "0x100a460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearBSShaders@BSBatchRenderer@@SAX_N@Z",
+        "rva": "0x15608d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSSpinLockGuard@@QEAA@XZ",
+        "rva": "0x17b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

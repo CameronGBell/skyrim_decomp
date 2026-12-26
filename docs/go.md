@@ -258,8 +258,8 @@ keep up with.
   the rest. Fix the dropped ones in your next batch.
 - To fix units in a PR that already has a review, **remove** them from it (removing whole units this
   PR added needs no new review; see [self-review.md](self-review.md)) and ship the fixed versions in the next batch, instead of reworking them in place.
-- Never force-push over reviewed commits; after merging `main` into the branch, post a fresh ready
-  self-review for the new head.
+- Never force-push over reviewed commits. Merging `main` into the branch needs a fresh ready self-review
+  only when the merge changes the PR's own files ([self-review.md](self-review.md)).
 - Questions or findings for maintainers go in a **new issue** ([how](contributing-agent.md#getting-help)),
   not a PR comment.
 

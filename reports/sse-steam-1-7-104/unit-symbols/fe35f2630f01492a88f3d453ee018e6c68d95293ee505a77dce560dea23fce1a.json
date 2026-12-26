@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?OnLoaded@WeaponAnimationLoadedCallback_7342c0@@UEAAXPEAXPEAUAnimRequest_7342c0@@@Z": {
+      "rva": 7553728,
+      "size": 112
+    },
+    "?HandleAnimationSource_7342c0@@YAXPEAX@Z": {
+      "rva": 7512768,
+      "size": null
+    },
+    "?ReleaseRequest_7342c0@@YAXPEAUAnimRequest_7342c0@@_N@Z": {
+      "rva": 7067152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?OnLoaded@WeaponAnimationLoadedCallback_7342c0@@UEAAXPEAXPEAUAnimRequest_7342c0@@@Z",
+        "rva": "0x7342c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleAnimationSource_7342c0@@YAXPEAX@Z",
+        "rva": "0x72a2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseRequest_7342c0@@YAXPEAUAnimRequest_7342c0@@_N@Z",
+        "rva": "0x6bd610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

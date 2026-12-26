@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb5b215b99083def19556259aeb135b471666ed81b06d0d699c2ea5a86e1fbe9.json",
+  "versions": [
+    {
+      "sha256": "fb5b215b99083def19556259aeb135b471666ed81b06d0d699c2ea5a86e1fbe9",
+      "base": null,
+      "added": [
+        "?TransformInverse@DirectX@@YAXQEAUINTEndPntPair@1@AEBVLDRColorA@1@_N@Z"
+      ]
+    }
+  ]
+}

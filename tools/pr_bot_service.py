@@ -42,6 +42,7 @@ class Config:
     auto_deploy: bool
     low_disk_hook: list
     extra_env: dict
+    macos_interactive: bool = True
 
     @property
     def work(self):
@@ -96,13 +97,16 @@ def load_config(path):
         raise ValueError('auto_deploy must be true or false')
     if auto_deploy and source == root:
         raise ValueError('auto_deploy requires a separate bot_source checkout')
+    macos_interactive = raw.get('macos_interactive', True)
+    if not isinstance(macos_interactive, bool):
+        raise ValueError('macos_interactive must be true or false')
     hook, extra = raw.get('low_disk_hook', []), raw.get('extra_env', {})
     if not isinstance(hook, list) or any(not isinstance(arg, str) or not arg for arg in hook):
         raise ValueError('low_disk_hook must be an argument list')
     if not isinstance(extra, dict) or any(not isinstance(value, str) for value in extra.values()):
         raise ValueError('extra_env must map names to strings')
     return Config(path, login, root, source, at_root('runners_config'), at_root('target_image'),
-                  at_root('function_table'), auto_deploy, hook, extra)
+                  at_root('function_table'), auto_deploy, hook, extra, macos_interactive)
 
 
 def runners_template(platform):
@@ -257,13 +261,15 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
     return problems
 
 
-def service_definition(platform, name, argv, identity=''):
+def service_definition(platform, name, argv, identity='', *, macos_interactive=True):
     """The platform service definition. Arguments are kept out of a shell."""
     if platform == 'darwin':
         # launchd throttles the CPU and disk use of a job that names no type, and its children inherit that: on a busy
         # machine the compiles then get almost no time at all.
-        return plistlib.dumps(dict(Label=name, ProgramArguments=argv, RunAtLoad=True,
-                                   KeepAlive=True, ThrottleInterval=DELAY, ProcessType='Interactive'))
+        job = dict(Label=name, ProgramArguments=argv, RunAtLoad=True, KeepAlive=True, ThrottleInterval=DELAY)
+        if macos_interactive:
+            job['ProcessType'] = 'Interactive'
+        return plistlib.dumps(job)
     if platform.startswith('linux'):
         args = ' '.join(json.dumps(arg, ensure_ascii=False).replace('%', '%%').replace('$', '$$') for arg in argv)
         return (
@@ -375,7 +381,7 @@ def install(config, path, commands):
                 if sys.platform == 'win32' else '')
     argv = [task_python(sys.executable), '-u', str(SCRIPT), '--config', str(config.path),
             '--service-path', config.env().get('PATH', os.defpath), 'run']
-    payload = service_definition(sys.platform, config.name, argv, identity)
+    payload = service_definition(sys.platform, config.name, argv, identity, macos_interactive=config.macos_interactive)
     private_write(path, payload)
     for command in commands:
         subprocess.run(command, check=True, timeout=30)

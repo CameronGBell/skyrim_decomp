@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WaitForLoadFinish@GFxMovieDefImpl_d83520@@QEAAX_N@Z": {
+      "rva": 14169376,
+      "size": 210
+    },
+    "?Lock@Mutex_d83520@@QEAAXXZ": {
+      "rva": 14763520,
+      "size": null
+    },
+    "?Wait@WaitCondition_d83520@@QEAA_NPEAUMutex_d83520@@I@Z": {
+      "rva": 14765808,
+      "size": null
+    },
+    "?Unlock@Mutex_d83520@@QEAAXXZ": {
+      "rva": 14765632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WaitForLoadFinish@GFxMovieDefImpl_d83520@@QEAAX_N@Z",
+        "rva": "0xd83520",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lock@Mutex_d83520@@QEAAXXZ",
+        "rva": "0xe14600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Wait@WaitCondition_d83520@@QEAA_NPEAUMutex_d83520@@I@Z",
+        "rva": "0xe14ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unlock@Mutex_d83520@@QEAAXXZ",
+        "rva": "0xe14e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

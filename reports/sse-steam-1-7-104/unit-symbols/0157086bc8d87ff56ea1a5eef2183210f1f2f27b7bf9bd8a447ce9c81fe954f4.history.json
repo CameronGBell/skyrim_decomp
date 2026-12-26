@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0157086bc8d87ff56ea1a5eef2183210f1f2f27b7bf9bd8a447ce9c81fe954f4.json",
+  "versions": [
+    {
+      "sha256": "0157086bc8d87ff56ea1a5eef2183210f1f2f27b7bf9bd8a447ce9c81fe954f4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadFixedStringTable@NiStream@@QEAA_NXZ",
+        "?SetSize@?$NiTLargeArray@VBSFixedString@@V?$NiTNewInterface@VBSFixedString@@@@@@QEAAXI@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1e44db49ba9f773cd5483f05aee8132d03ff535abd7b6877aee2fc40768a6595.json",
+  "versions": [
+    {
+      "sha256": "1e44db49ba9f773cd5483f05aee8132d03ff535abd7b6877aee2fc40768a6595",
+      "base": null,
+      "added": [
+        "?CopyCinfo@bhkMotorAction@@QEAAXPEAUbhkMotorActionCinfo@@@Z",
+        "?CopyCinfo@bhkUnaryAction@@QEAAXPEAUbhkUnaryActionCinfo@@@Z",
+        "?g_zeroVector@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

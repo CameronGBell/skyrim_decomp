@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0b9edc6ddf2b0e070b0d32db35b23c70ffbf6154917df6289dc6fc9c515a298a.json",
+  "versions": [
+    {
+      "sha256": "0b9edc6ddf2b0e070b0d32db35b23c70ffbf6154917df6289dc6fc9c515a298a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$_Make_heap_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@0USortByFile_a73e60@@@Z",
+        "??$_Med3_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@00USortByFile_a73e60@@@Z",
+        "??$_Sort_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@0_JUSortByFile_a73e60@@@Z",
+        "??0FileSortRecord@@QEAA@AEBU0@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??0SortHead_a73e60@@QEAA@AEBU0@@Z",
+        "??0SortNumber_a73e60@@QEAA@AEBU0@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@SortText_a73e60@@QEAA_NPEBDI@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??$_Pop_heap_hole_by_index@PEAUFileSortRecord@@U1@USortByFile_a73e60@@@std@@YAXPEAUFileSortRecord@@_J1$$QEAU1@USortByFile_a73e60@@@Z",
+        "??1?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1SortText_a73e60@@QEAA@XZ",
+        "??1SortNumber_a73e60@@QEAA@XZ",
+        "??1SortHead_a73e60@@QEAA@XZ",
+        "??1FileSortRecord@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "??RSortByFile_a73e60@@QEBA_NUFileSortRecord@@0@Z",
+        "??$iter_swap@PEAUFileSortRecord@@PEAU1@@std@@YAXPEAUFileSortRecord@@0@Z",
+        "??$_Partition_by_median_guess_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YA?AU?$pair@PEAUFileSortRecord@@PEAU1@@0@PEAUFileSortRecord@@0USortByFile_a73e60@@@Z",
+        "??$_Insertion_sort_unchecked@PEAUFileSortRecord@@USortByFile_a73e60@@@std@@YAPEAUFileSortRecord@@PEAU1@QEAU1@USortByFile_a73e60@@@Z",
+        "??4FileSortRecord@@QEAAAEAU0@AEBU0@@Z"
+      ]
+    }
+  ]
+}

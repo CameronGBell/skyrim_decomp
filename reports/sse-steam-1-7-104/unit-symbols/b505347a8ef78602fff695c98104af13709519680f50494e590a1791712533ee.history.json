@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b505347a8ef78602fff695c98104af13709519680f50494e590a1791712533ee.json",
+  "versions": [
+    {
+      "sha256": "b505347a8ef78602fff695c98104af13709519680f50494e590a1791712533ee",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function5336e0@BGSStoryEventManager@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?g_storyTeller@@3PEAVBGSStoryTeller@@EA",
+        "?EnqueueStoryEvent@BGSStoryTeller@@QEAAXPEBVBGSStoryEvent@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

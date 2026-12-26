@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/818117330b7f3f3f0b32b22e2dbb53b84c07bf351b9e0434a5ca496a9bfa4cef.json",
+  "versions": [
+    {
+      "sha256": "818117330b7f3f3f0b32b22e2dbb53b84c07bf351b9e0434a5ca496a9bfa4cef",
+      "base": null,
+      "added": [
+        "?SetPositionsInBodies@hkpSpringAction_ba3510@@QEAAXAEBUhkVector4@@0@Z",
+        "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUhkTransform@@AEBU1@@Z"
+      ]
+    }
+  ]
+}

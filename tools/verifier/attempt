@@ -260,8 +260,14 @@ def recompare_local(task, host, files, dest):
         if code not in (0, 1):
             raise PipelineError('local comparator did not complete after binding')
         report = json.loads(report_path.read_text())
-        if (report['candidate']['object_sha256'] != result['object_sha256']
+        # The first report can name the same object and map even though its symbol is now stale. Only these fields are
+        # held to the task: a report of the internal engine adds the function's private identity to them.
+        expected = dict(build_id=task['build_id'], rva=fn['rva'], size=fn['size'], symbol=fn['symbol'])
+        if (any(report['function'].get(key) != value for key, value in expected.items()) or report['result'] != ('pass' if code == 0 else 'fail')
+                or report['candidate']['object_sha256'] != result['object_sha256']
                 or report['symbol_map_sha256'] != spec['files'][pipeline.PRIVATE_SYMBOLS]
+                or report.get('recipe', {}).get('recipe_sha256') != spec['files'][task['recipe']]
+                or report['source']['source_revision'] != result['source_revision']
                 or report['target']['image_sha256'] != report['target']['expected_image_sha256']):
             raise PipelineError('local comparison inputs changed during binding')
         rows.append(dict(rva=fn['rva'], result=report['result'], reason=report['reason']))

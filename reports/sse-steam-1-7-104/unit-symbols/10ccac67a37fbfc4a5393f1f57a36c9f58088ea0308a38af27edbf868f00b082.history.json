@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10ccac67a37fbfc4a5393f1f57a36c9f58088ea0308a38af27edbf868f00b082.json",
+  "versions": [
+    {
+      "sha256": "10ccac67a37fbfc4a5393f1f57a36c9f58088ea0308a38af27edbf868f00b082",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?TestTriangle@NavMesh_11e38d0@@QEBAXGAEBUPoint3_11e38d0@@PEAVNavMeshVisitor_11e38d0@@AEAM@Z",
+        "?IsPointInsideTriangle@BSNavmeshMath_11fa5f0@@SA_NAEBUNiPoint3_11fa5f0@@000AEAMMM@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b8e33a60cac6d0dd86d8d10580f1717aaee9594e885c6ae0d6b472706b430c38.json",
+  "versions": [
+    {
+      "sha256": "b8e33a60cac6d0dd86d8d10580f1717aaee9594e885c6ae0d6b472706b430c38",
+      "base": null,
+      "added": [
+        "?stbi__idct_block@StbImageA@@YAXPEAEHQEAF@Z",
+        "?stbi__YCbCr_to_RGB_row@StbImageA@@YAXPEAEPEBE11HH@Z"
+      ]
+    }
+  ]
+}

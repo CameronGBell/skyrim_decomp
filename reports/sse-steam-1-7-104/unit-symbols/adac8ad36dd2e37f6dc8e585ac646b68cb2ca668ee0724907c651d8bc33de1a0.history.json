@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/adac8ad36dd2e37f6dc8e585ac646b68cb2ca668ee0724907c651d8bc33de1a0.json",
+  "versions": [
+    {
+      "sha256": "adac8ad36dd2e37f6dc8e585ac646b68cb2ca668ee0724907c651d8bc33de1a0",
+      "base": null,
+      "added": [
+        "?Functiona2560@@YAXXZ",
+        "?g_handlers_a2560@@3PAP6AXXZA",
+        "?Handler01_a2560@@YAXXZ",
+        "?Handler02_a2560@@YAXXZ",
+        "?Handler03_a2560@@YAXXZ",
+        "?Handler04_a2560@@YAXXZ",
+        "?Handler05_a2560@@YAXXZ",
+        "?Handler06_a2560@@YAXXZ",
+        "?Handler07_a2560@@YAXXZ",
+        "?Handler08_a2560@@YAXXZ",
+        "?Handler09_a2560@@YAXXZ",
+        "?Handler10_a2560@@YAXXZ",
+        "?Handler11_a2560@@YAXXZ",
+        "?Handler12_a2560@@YAXXZ",
+        "?Handler13_a2560@@YAXXZ",
+        "?Handler14_a2560@@YAXXZ",
+        "?Handler15_a2560@@YAXXZ",
+        "?Handler16_a2560@@YAXXZ",
+        "?Handler17_a2560@@YAXXZ"
+      ]
+    }
+  ]
+}

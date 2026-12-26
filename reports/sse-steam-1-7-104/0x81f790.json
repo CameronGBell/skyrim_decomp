@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6b4548b4bc8e00f0b8b266ba71fa72778ecd791965e01f0aa115eaa4cdcc945f",
+        "object_sha256": "da0f128d6110e0055257272e75b4ec4b305c5c2375499c6ee3ffe1063a2dc62d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/HandleOwner81f790_81f790.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x81f790",
     "schema": 2,
-    "source_sha256": "7be8688216acfec5872774b537f622e3341d35906d5f27c00a58d481f2b3e3e2",
+    "source_sha256": "0bff0275e0062f13cb799e027154b17516979641a8159afe20244a2ba5af1e5e",
     "status": "pass",
     "symbols": [
       "?Function81f790@HandleOwner81f790@@QEBA_NXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "84dfdfa57f3ee66c70e157f565abbc4b65c814efb8abfdf2268b44341a732e6d",
           "code_sections": 3,
-          "object_sha256": "6b4548b4bc8e00f0b8b266ba71fa72778ecd791965e01f0aa115eaa4cdcc945f"
+          "object_sha256": "da0f128d6110e0055257272e75b4ec4b305c5c2375499c6ee3ffe1063a2dc62d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/HandleOwner81f790_81f790.cpp",
-          "source_revision": "7be8688216acfec5872774b537f622e3341d35906d5f27c00a58d481f2b3e3e2"
+          "source_revision": "0bff0275e0062f13cb799e027154b17516979641a8159afe20244a2ba5af1e5e"
         },
         "symbol_map_sha256": "4bf027ba3b02d87876a2308ef37c5d34d33d9855ad31aa21da95a609479fa0a8",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/HandleOwner81f790_81f790.cpp",
-    "digest": "7be8688216acfec5872774b537f622e3341d35906d5f27c00a58d481f2b3e3e2",
+    "digest": "0bff0275e0062f13cb799e027154b17516979641a8159afe20244a2ba5af1e5e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/HandleOwner81f790_81f790.cpp",

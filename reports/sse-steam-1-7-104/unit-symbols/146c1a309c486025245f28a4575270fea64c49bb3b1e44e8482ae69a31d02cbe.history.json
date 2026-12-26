@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/146c1a309c486025245f28a4575270fea64c49bb3b1e44e8482ae69a31d02cbe.json",
+  "versions": [
+    {
+      "sha256": "146c1a309c486025245f28a4575270fea64c49bb3b1e44e8482ae69a31d02cbe",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function66d870@@YAIPEAUTable_66d870@@PEAUEvent_66d870@@PEAX@Z",
+        "?HashFormID_ce2570@@YAXPEAII@Z",
+        "?Copy_eb11e0@FixedStr_66d870@@QEAAXPEBU1@@Z",
+        "?GetStat_24a450@@YA_NPEBUFixedStr_66d870@@PEAH@Z",
+        "?ModStat_24a230@@YAXPEBUFixedStr_66d870@@H@Z",
+        "?NotifyStat_24a380@@YAXPEBUFixedStr_66d870@@@Z",
+        "?g_statMax_66d870@@3UFixedStr_66d870@@A",
+        "?g_statTotal_66d870@@3UFixedStr_66d870@@A",
+        "??1FixedStr_66d870@@QEAA@XZ"
+      ]
+    }
+  ]
+}

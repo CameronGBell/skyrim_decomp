@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef5e97aaec1ae419c18da99460966e6ff784d7cbcd59bcd9c91ecb239104b7c0.json",
+  "versions": [
+    {
+      "sha256": "ef5e97aaec1ae419c18da99460966e6ff784d7cbcd59bcd9c91ecb239104b7c0",
+      "base": null,
+      "added": [
+        "__real@ba83126f",
+        "__real@3a83126f",
+        "__xmm@80000000800000008000000080000000",
+        "__real@3f800000",
+        "?Resolve@NiPSysSphericalCollider_fba5f0@@UEAAPEAVNiPSysCollider_fba5f0@@MAEAMPEAUNiPSysData_fba5f0@@GAEBUNiPoint3@@@Z",
+        "?Resolve@NiPSysCollider_fba5f0@@UEAAPEAV1@MAEAMPEAUNiPSysData_fba5f0@@GAEBUNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?png_read_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@1@Z": {
+      "rva": 18446448,
+      "size": 896
+    },
+    "?png_info_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z": {
+      "rva": 18444816,
+      "size": null
+    },
+    "?Function11a6ee0@Unlock11a6ee0@@SAXPEAUContext11a6ee0@@PEAX@Z": {
+      "rva": 18509536,
+      "size": null
+    },
+    "?png_zfree@@YAXPEAX0@Z": {
+      "rva": 18445504,
+      "size": null
+    },
+    "?Functiona96fb0@@YAHPEAUContextA96fb0@@@Z": {
+      "rva": 11104176,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?png_read_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@1@Z",
+        "rva": "0x1197870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_info_destroy@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "rva": "0x1197210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11a6ee0@Unlock11a6ee0@@SAXPEAUContext11a6ee0@@PEAX@Z",
+        "rva": "0x11a6ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_zfree@@YAXPEAX0@Z",
+        "rva": "0x11974c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona96fb0@@YAHPEAUContextA96fb0@@@Z",
+        "rva": "0xa96fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

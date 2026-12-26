@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e7e3b866c34296c760ac30e43d55af1020f5315bb219421391537ff4631c3d4b.json",
+  "versions": [
+    {
+      "sha256": "e7e3b866c34296c760ac30e43d55af1020f5315bb219421391537ff4631c3d4b",
+      "base": null,
+      "added": [
+        "?Function8ae790@@YAXPEAUFlightAction_8ae790@@PEBVTESObjectREFR@@@Z",
+        "?GetReferencePositionInSpace@TESObjectREFR@@SAAEAUReferencePositionInSpace@@AEBV1@AEAU2@@Z",
+        "?Function563180@FlightTarget_8ae790@@QEAA_NAEBUReferencePositionInSpace@@M@Z"
+      ]
+    }
+  ]
+}

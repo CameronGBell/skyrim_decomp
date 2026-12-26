@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?FindFreeSize@BitSet1_1185020@HeapPT@Scaleform@@SA_KPEBK_K@Z": {
+      "rva": 18370592,
+      "size": 290
+    },
+    "?HeadFreeTable@BitSet1_1185020@HeapPT@Scaleform@@0QBKB": {
+      "rva": 28016080,
+      "size": null
+    },
+    "?LastFreeBlock@BitSet1_1185020@HeapPT@Scaleform@@0QBEB": {
+      "rva": 28016336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFreeSize@BitSet1_1185020@HeapPT@Scaleform@@SA_KPEBK_K@Z",
+        "rva": "0x1185020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HeadFreeTable@BitSet1_1185020@HeapPT@Scaleform@@0QBKB",
+        "rva": "0x1ab7dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LastFreeBlock@BitSet1_1185020@HeapPT@Scaleform@@0QBEB",
+        "rva": "0x1ab7ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

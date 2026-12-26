@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0IAnimationGraphManagerLoadingTask@@QEAA@AEBUProjectPathArray554c40@@I@Z": {
+      "rva": 5590080,
+      "size": 223
+    },
+    "??0IAnimationGraphManagerLoadingTask@@QEAA@PEBVProjectPath554c40@@II@Z": {
+      "rva": 5590320,
+      "size": 230
+    },
+    "??0QueuedHandles_bc5560@@QEAA@IPEAVQueuedFile@@@Z": {
+      "rva": 12342624,
+      "size": null
+    },
+    "??_7IAnimationGraphManagerLoadingTask@@6BQueuedFile@@@": {
+      "rva": 26129072,
+      "size": null
+    },
+    "??_7IAnimationGraphManagerLoadingTask@@6BPostFlushNotify152160@@@": {
+      "rva": 26129248,
+      "size": null
+    },
+    "??1ProjectPath554c40@@QEAA@XZ": {
+      "rva": 1681936,
+      "size": null
+    },
+    "??0ProjectPath554c40@@QEAA@XZ": {
+      "rva": 1679456,
+      "size": null
+    },
+    "??_L@YAXPEAX_K1P6AX0@Z2@Z": {
+      "rva": 22708164,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Set@ProjectPath554c40@@QEAA_NPEBDI@Z": {
+      "rva": 1698752,
+      "size": null
+    },
+    "??1QueuedHandles_bc5560@@UEAA@XZ": {
+      "rva": 12342752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0IAnimationGraphManagerLoadingTask@@QEAA@AEBUProjectPathArray554c40@@I@Z",
+        "rva": "0x554c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0IAnimationGraphManagerLoadingTask@@QEAA@PEBVProjectPath554c40@@II@Z",
+        "rva": "0x554d30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedHandles_bc5560@@QEAA@IPEAVQueuedFile@@@Z",
+        "rva": "0xbc5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAnimationGraphManagerLoadingTask@@6BQueuedFile@@@",
+        "rva": "0x18eb2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAnimationGraphManagerLoadingTask@@6BPostFlushNotify152160@@@",
+        "rva": "0x18eb360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ProjectPath554c40@@QEAA@XZ",
+        "rva": "0x19aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ProjectPath554c40@@QEAA@XZ",
+        "rva": "0x19a060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "rva": "0x15a7fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@ProjectPath554c40@@QEAA_NPEBDI@Z",
+        "rva": "0x19ebc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1QueuedHandles_bc5560@@UEAA@XZ",
+        "rva": "0xbc55e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

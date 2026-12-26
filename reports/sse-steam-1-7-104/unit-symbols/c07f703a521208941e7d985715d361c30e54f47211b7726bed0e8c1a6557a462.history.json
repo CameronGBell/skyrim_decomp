@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c07f703a521208941e7d985715d361c30e54f47211b7726bed0e8c1a6557a462.json",
+  "versions": [
+    {
+      "sha256": "c07f703a521208941e7d985715d361c30e54f47211b7726bed0e8c1a6557a462",
+      "base": null,
+      "added": [
+        "local-ssmtjtdv-l4a6by74-27flozex-cmacq77f-3wwxv7w7-fevq5t7t-cara",
+        "?GetCombatInventoryItemMeleeClassKey_82fad0@@YAIXZ",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VCombatInventoryItemMelee@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "local-jzyfjh6w-ba6bqscl-74jmyf67-vnd5knk2-3rsa45j3-fyoqjbhs-whpa",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@SAPEAV1@XZ",
+        "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterCombatObject_ad750@VCombatInventoryItemMelee@@@@6B@",
+        "local-b4koovbi-7nv2qt7q-xntfl64d-eyi36eqq-zb7th3v6-iu54fvml-7hca",
+        "atexit",
+        "??1?$BSTDerivedCreator@VCombatInventoryItemMelee@@VCombatObject@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

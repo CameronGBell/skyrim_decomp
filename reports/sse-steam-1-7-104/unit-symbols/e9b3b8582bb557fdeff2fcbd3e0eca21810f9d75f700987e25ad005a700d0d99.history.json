@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e9b3b8582bb557fdeff2fcbd3e0eca21810f9d75f700987e25ad005a700d0d99.json",
+  "versions": [
+    {
+      "sha256": "e9b3b8582bb557fdeff2fcbd3e0eca21810f9d75f700987e25ad005a700d0d99",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function60c100@@YAXPEAUBatchJob_60c100@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_220b115cd4158e93bf05169b18503d55>@@X$$V@std@@6B@",
+        "?g_platform_60c100@@3PEAUPlatform_60c100@@EA",
+        "?RequestBatch1256280@Platform_60c100@@QEAA_JAEBV?$BSTArray@_KVBSTArrayHeapAllocator@@@@V?$function@$$A6AXXZ@std@@@Z",
+        "?Finish60ca70@SubTask_60c100@@QEAAXXZ",
+        "?Function95b110@@YAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@_KVBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

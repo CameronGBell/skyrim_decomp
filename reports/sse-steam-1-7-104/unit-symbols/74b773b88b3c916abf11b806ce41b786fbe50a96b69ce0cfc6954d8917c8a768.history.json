@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/74b773b88b3c916abf11b806ce41b786fbe50a96b69ce0cfc6954d8917c8a768.json",
+  "versions": [
+    {
+      "sha256": "74b773b88b3c916abf11b806ce41b786fbe50a96b69ce0cfc6954d8917c8a768",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1420330@@YA?AV?$FixedVectorOf@UHeaderView1420330@@$06@@AEBUHeaders1420330@@@Z",
+        "?push_back@?$FixedVectorOf@UHeaderView1420330@@$06@@QEAAXAEBUHeaderView1420330@@@Z",
+        "??1?$FixedVectorOf@UHeaderView1420330@@$06@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea1eaad219483784bc20d498dac1e5ae9eb4c30ea23ffbea6d10830afe933424.json",
+  "versions": [
+    {
+      "sha256": "ea1eaad219483784bc20d498dac1e5ae9eb4c30ea23ffbea6d10830afe933424",
+      "base": null,
+      "added": [
+        "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z",
+        "?Functionf25ea0@@YAPEAVNiBoundingVolume@@PEBVNiBound@@@Z",
+        "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+        "?FindIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f94d72f6f7e938a24756ce6a7e23096b2ab6f554384a967cde2d8c4bfb0a9feb.json",
+  "versions": [
+    {
+      "sha256": "f94d72f6f7e938a24756ce6a7e23096b2ab6f554384a967cde2d8c4bfb0a9feb",
+      "base": null,
+      "added": [
+        "?Function173800@ExtraDataList@@QEAAXAEAV?$BSTSmartPointer@VAddCellGrassTask@@@@@Z",
+        "?Function17e840@ExtraDataList@@QEAAPEAUExtraTask173800@@I@Z"
+      ]
+    }
+  ]
+}

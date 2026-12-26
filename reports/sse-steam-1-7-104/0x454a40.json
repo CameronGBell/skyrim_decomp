@@ -1,0 +1,806 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "f84bc8935d6a54cca135cf7d38404e0c528c216b3960c6f901a07eec9125aa82",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/AutoRegisterFactory.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/declarations/TESForm.h",
+          "reconstruction/leaves/StaticRegSingleton1.h",
+          "reconstruction/leaves/StaticRegSingleton2.h",
+          "reconstruction/leaves/StaticZeroTable.h",
+          "reconstruction/skyrim/ai/IAIWorldLocation.h",
+          "reconstruction/skyrim_shared/world/TESObjectCELL_4494c0.h",
+          "reconstruction/unmapped/support/FreeFunction_454a40.cpp",
+          "reconstruction/unmapped/support/FreeFunction_454a40.h",
+          "reconstruction/unmapped/support/FreeFunction_46d710.h",
+          "reconstruction/unmapped/support/FreeFunction_474c00.h",
+          "reconstruction/unmapped/support/Obj178af40.h",
+          "reconstruction/unmapped/support/Obj178af50.h",
+          "reconstruction/unmapped/support/Obj178af60.h",
+          "reconstruction/unmapped/support/Obj178b3d0.h",
+          "reconstruction/unmapped/support/Obj178b410.h",
+          "reconstruction/unmapped/support/Obj178b480.h",
+          "reconstruction/unmapped/support/Obj178b4b0.h",
+          "reconstruction/unmapped/support/Obj178b4f0.h",
+          "reconstruction/unmapped/support/Obj178b540.h",
+          "reconstruction/unmapped/support/Obj178b580.h",
+          "reconstruction/unmapped/support/Obj178b5d0.h",
+          "reconstruction/unmapped/support/Obj178b610.h",
+          "reconstruction/unmapped/support/Obj178b670.h",
+          "reconstruction/unmapped/support/Obj178b680.h",
+          "reconstruction/unmapped/support/Obj178b6c0.h",
+          "reconstruction/unmapped/support/Obj178b730.h",
+          "reconstruction/unmapped/support/Obj178b760.h",
+          "reconstruction/unmapped/support/Obj178b780.h",
+          "reconstruction/unmapped/support/Obj178b790.h",
+          "reconstruction/unmapped/support/Obj178b7c0.h",
+          "reconstruction/unmapped/support/Obj178b800.h",
+          "reconstruction/unmapped/support/Obj178b840.h",
+          "reconstruction/unmapped/support/Obj178b910.h",
+          "reconstruction/unmapped/support/Obj178b960.h",
+          "reconstruction/unmapped/support/Obj178b990.h",
+          "reconstruction/unmapped/support/Obj178b9c0.h",
+          "reconstruction/unmapped/support/Obj178ba10.h",
+          "reconstruction/unmapped/support/Obj178ba50.h",
+          "reconstruction/unmapped/support/Obj178ba70.h",
+          "reconstruction/unmapped/support/Obj178ba80.h",
+          "reconstruction/unmapped/support/Obj178ba90.h",
+          "reconstruction/unmapped/support/Obj178baa0.h",
+          "reconstruction/unmapped/support/Obj178bab0.h",
+          "reconstruction/unmapped/support/Obj178bac0.h",
+          "reconstruction/unmapped/support/Obj178bad0.h",
+          "reconstruction/unmapped/support/Obj178bae0.h",
+          "reconstruction/unmapped/support/Obj178baf0.h",
+          "reconstruction/unmapped/support/Obj178bb10.h",
+          "reconstruction/unmapped/support/Obj178bb40.h",
+          "reconstruction/unmapped/support/Obj178bb80.h",
+          "reconstruction/unmapped/support/Obj178bbb0.h",
+          "reconstruction/unmapped/support/Obj178bbe0.h",
+          "reconstruction/unmapped/support/ScatterTable_456560.h",
+          "reconstruction/unmapped/support/ScatterTable_456710.h",
+          "reconstruction/unmapped/support/ScatterTable_4568c0.h",
+          "reconstruction/unmapped/support/ScatterTable_45c9f0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a6ceee3c7bff908d9cb72c4205933cb05dc980b72dbb722509223815fcad35c4",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a54ea003bd7bf56555061edf1634185d78cf3d4cf7a1f192ae11811f0d1f4e9e",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51941327158,
+    "rva": "0x454a40",
+    "schema": 2,
+    "source_sha256": "ad4dd9f67955b395f0cc342b7322a6af2101d5d2b2eefaec4ff06147b965bb58",
+    "status": "pass",
+    "symbols": [
+      "?RegisterPackageFactories_454a40@@YAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a6ceee3c7bff908d9cb72c4205933cb05dc980b72dbb722509223815fcad35c4",
+      "normalized_sha256": "a54ea003bd7bf56555061edf1634185d78cf3d4cf7a1f192ae11811f0d1f4e9e",
+      "rva": 4540992,
+      "size": 6919
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_454a40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x454a40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b89f6e6a9b0c6ac188f36c6f36a9089c07a4278dbf16ebf358c5ffc569004fc5",
+          "code_sections": 121,
+          "object_sha256": "f84bc8935d6a54cca135cf7d38404e0c528c216b3960c6f901a07eec9125aa82"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 3204,
+          "code_bytes_exact": 3715,
+          "code_bytes_total": 6919,
+          "eh": {
+            "bytes": 1996,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 247,
+            "ref_fields": 247,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 121,
+              "unwind_map_entry": 120
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 800,
+          "funclet_bytes_exact": 640,
+          "funclet_bytes_total": 1440,
+          "funclet_end_evidence": {
+            "compared-code": 119,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23504704,
+              12
+            ],
+            [
+              23504716,
+              12
+            ],
+            [
+              23504728,
+              12
+            ],
+            [
+              23504740,
+              12
+            ],
+            [
+              23504752,
+              12
+            ],
+            [
+              23504764,
+              12
+            ],
+            [
+              23504776,
+              12
+            ],
+            [
+              23504788,
+              12
+            ],
+            [
+              23504800,
+              12
+            ],
+            [
+              23504812,
+              12
+            ],
+            [
+              23504824,
+              12
+            ],
+            [
+              23504836,
+              12
+            ],
+            [
+              23504848,
+              12
+            ],
+            [
+              23504860,
+              12
+            ],
+            [
+              23504872,
+              12
+            ],
+            [
+              23504884,
+              12
+            ],
+            [
+              23504896,
+              12
+            ],
+            [
+              23504908,
+              12
+            ],
+            [
+              23504920,
+              12
+            ],
+            [
+              23504932,
+              12
+            ],
+            [
+              23504944,
+              12
+            ],
+            [
+              23504956,
+              12
+            ],
+            [
+              23504968,
+              12
+            ],
+            [
+              23504980,
+              12
+            ],
+            [
+              23504992,
+              12
+            ],
+            [
+              23505004,
+              12
+            ],
+            [
+              23505016,
+              12
+            ],
+            [
+              23505028,
+              12
+            ],
+            [
+              23505040,
+              12
+            ],
+            [
+              23505052,
+              12
+            ],
+            [
+              23505064,
+              12
+            ],
+            [
+              23505076,
+              12
+            ],
+            [
+              23505088,
+              12
+            ],
+            [
+              23505100,
+              12
+            ],
+            [
+              23505112,
+              12
+            ],
+            [
+              23505124,
+              12
+            ],
+            [
+              23505136,
+              12
+            ],
+            [
+              23505148,
+              12
+            ],
+            [
+              23505160,
+              12
+            ],
+            [
+              23505172,
+              12
+            ],
+            [
+              23505184,
+              12
+            ],
+            [
+              23505196,
+              12
+            ],
+            [
+              23505208,
+              12
+            ],
+            [
+              23505220,
+              12
+            ],
+            [
+              23505232,
+              12
+            ],
+            [
+              23505244,
+              12
+            ],
+            [
+              23505256,
+              12
+            ],
+            [
+              23505268,
+              12
+            ],
+            [
+              23505280,
+              12
+            ],
+            [
+              23505292,
+              12
+            ],
+            [
+              23505304,
+              12
+            ],
+            [
+              23505316,
+              12
+            ],
+            [
+              23505328,
+              12
+            ],
+            [
+              23505340,
+              12
+            ],
+            [
+              23505352,
+              12
+            ],
+            [
+              23505364,
+              12
+            ],
+            [
+              23505376,
+              12
+            ],
+            [
+              23505388,
+              12
+            ],
+            [
+              23505400,
+              12
+            ],
+            [
+              23505412,
+              12
+            ],
+            [
+              23505424,
+              12
+            ],
+            [
+              23505436,
+              12
+            ],
+            [
+              23505448,
+              12
+            ],
+            [
+              23505460,
+              12
+            ],
+            [
+              23505472,
+              12
+            ],
+            [
+              23505484,
+              12
+            ],
+            [
+              23505496,
+              12
+            ],
+            [
+              23505508,
+              12
+            ],
+            [
+              23505520,
+              12
+            ],
+            [
+              23505532,
+              12
+            ],
+            [
+              23505544,
+              12
+            ],
+            [
+              23505556,
+              12
+            ],
+            [
+              23505568,
+              12
+            ],
+            [
+              23505580,
+              12
+            ],
+            [
+              23505592,
+              12
+            ],
+            [
+              23505604,
+              12
+            ],
+            [
+              23505616,
+              12
+            ],
+            [
+              23505628,
+              12
+            ],
+            [
+              23505640,
+              12
+            ],
+            [
+              23505652,
+              12
+            ],
+            [
+              23505664,
+              12
+            ],
+            [
+              23505676,
+              12
+            ],
+            [
+              23505688,
+              12
+            ],
+            [
+              23505700,
+              12
+            ],
+            [
+              23505712,
+              12
+            ],
+            [
+              23505724,
+              12
+            ],
+            [
+              23505736,
+              12
+            ],
+            [
+              23505748,
+              12
+            ],
+            [
+              23505760,
+              12
+            ],
+            [
+              23505772,
+              12
+            ],
+            [
+              23505784,
+              12
+            ],
+            [
+              23505796,
+              12
+            ],
+            [
+              23505808,
+              12
+            ],
+            [
+              23505820,
+              12
+            ],
+            [
+              23505832,
+              12
+            ],
+            [
+              23505844,
+              12
+            ],
+            [
+              23505856,
+              12
+            ],
+            [
+              23505868,
+              12
+            ],
+            [
+              23505880,
+              12
+            ],
+            [
+              23505892,
+              12
+            ],
+            [
+              23505904,
+              12
+            ],
+            [
+              23505916,
+              12
+            ],
+            [
+              23505928,
+              12
+            ],
+            [
+              23505940,
+              12
+            ],
+            [
+              23505952,
+              12
+            ],
+            [
+              23505964,
+              12
+            ],
+            [
+              23505976,
+              12
+            ],
+            [
+              23505988,
+              12
+            ],
+            [
+              23506000,
+              12
+            ],
+            [
+              23506012,
+              12
+            ],
+            [
+              23506024,
+              12
+            ],
+            [
+              23506036,
+              12
+            ],
+            [
+              23506048,
+              12
+            ],
+            [
+              23506060,
+              12
+            ],
+            [
+              23506072,
+              12
+            ],
+            [
+              23506084,
+              12
+            ],
+            [
+              23506096,
+              12
+            ],
+            [
+              23506108,
+              12
+            ],
+            [
+              23506120,
+              12
+            ],
+            [
+              23506132,
+              12
+            ]
+          ],
+          "funclet_sections": 120,
+          "relocations_by_type": {
+            "REL32": 958,
+            "REL32_1": 42,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4540992,
+          "size": 6919,
+          "symbol": "?RegisterPackageFactories_454a40@@YAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_454a40.cpp",
+          "source_revision": "ad4dd9f67955b395f0cc342b7322a6af2101d5d2b2eefaec4ff06147b965bb58"
+        },
+        "symbol_map_sha256": "70f444e9d8a815bb2751ec340fddd3ae4131e037744182fdc8e4f904575479f5",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x454a40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_454a40.cpp",
+    "digest": "ad4dd9f67955b395f0cc342b7322a6af2101d5d2b2eefaec4ff06147b965bb58",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/AutoRegisterFactory.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/declarations/TESForm.h",
+      "reconstruction/leaves/StaticRegSingleton1.h",
+      "reconstruction/leaves/StaticRegSingleton2.h",
+      "reconstruction/leaves/StaticZeroTable.h",
+      "reconstruction/skyrim/ai/IAIWorldLocation.h",
+      "reconstruction/skyrim_shared/world/TESObjectCELL_4494c0.h",
+      "reconstruction/unmapped/support/FreeFunction_454a40.cpp",
+      "reconstruction/unmapped/support/FreeFunction_454a40.h",
+      "reconstruction/unmapped/support/FreeFunction_46d710.h",
+      "reconstruction/unmapped/support/FreeFunction_474c00.h",
+      "reconstruction/unmapped/support/Obj178af40.h",
+      "reconstruction/unmapped/support/Obj178af50.h",
+      "reconstruction/unmapped/support/Obj178af60.h",
+      "reconstruction/unmapped/support/Obj178b3d0.h",
+      "reconstruction/unmapped/support/Obj178b410.h",
+      "reconstruction/unmapped/support/Obj178b480.h",
+      "reconstruction/unmapped/support/Obj178b4b0.h",
+      "reconstruction/unmapped/support/Obj178b4f0.h",
+      "reconstruction/unmapped/support/Obj178b540.h",
+      "reconstruction/unmapped/support/Obj178b580.h",
+      "reconstruction/unmapped/support/Obj178b5d0.h",
+      "reconstruction/unmapped/support/Obj178b610.h",
+      "reconstruction/unmapped/support/Obj178b670.h",
+      "reconstruction/unmapped/support/Obj178b680.h",
+      "reconstruction/unmapped/support/Obj178b6c0.h",
+      "reconstruction/unmapped/support/Obj178b730.h",
+      "reconstruction/unmapped/support/Obj178b760.h",
+      "reconstruction/unmapped/support/Obj178b780.h",
+      "reconstruction/unmapped/support/Obj178b790.h",
+      "reconstruction/unmapped/support/Obj178b7c0.h",
+      "reconstruction/unmapped/support/Obj178b800.h",
+      "reconstruction/unmapped/support/Obj178b840.h",
+      "reconstruction/unmapped/support/Obj178b910.h",
+      "reconstruction/unmapped/support/Obj178b960.h",
+      "reconstruction/unmapped/support/Obj178b990.h",
+      "reconstruction/unmapped/support/Obj178b9c0.h",
+      "reconstruction/unmapped/support/Obj178ba10.h",
+      "reconstruction/unmapped/support/Obj178ba50.h",
+      "reconstruction/unmapped/support/Obj178ba70.h",
+      "reconstruction/unmapped/support/Obj178ba80.h",
+      "reconstruction/unmapped/support/Obj178ba90.h",
+      "reconstruction/unmapped/support/Obj178baa0.h",
+      "reconstruction/unmapped/support/Obj178bab0.h",
+      "reconstruction/unmapped/support/Obj178bac0.h",
+      "reconstruction/unmapped/support/Obj178bad0.h",
+      "reconstruction/unmapped/support/Obj178bae0.h",
+      "reconstruction/unmapped/support/Obj178baf0.h",
+      "reconstruction/unmapped/support/Obj178bb10.h",
+      "reconstruction/unmapped/support/Obj178bb40.h",
+      "reconstruction/unmapped/support/Obj178bb80.h",
+      "reconstruction/unmapped/support/Obj178bbb0.h",
+      "reconstruction/unmapped/support/Obj178bbe0.h",
+      "reconstruction/unmapped/support/ScatterTable_456560.h",
+      "reconstruction/unmapped/support/ScatterTable_456710.h",
+      "reconstruction/unmapped/support/ScatterTable_4568c0.h",
+      "reconstruction/unmapped/support/ScatterTable_45c9f0.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/70f444e9d8a815bb2751ec340fddd3ae4131e037744182fdc8e4f904575479f5.json",
+    "sha256": "70f444e9d8a815bb2751ec340fddd3ae4131e037744182fdc8e4f904575479f5"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

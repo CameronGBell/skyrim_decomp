@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70e74a55664016771fb8ce2328559cba7726fe86daf95dd69c863bd36c98b18f.json",
+  "versions": [
+    {
+      "sha256": "70e74a55664016771fb8ce2328559cba7726fe86daf95dd69c863bd36c98b18f",
+      "base": null,
+      "added": [
+        "__real@3c2237c3",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddToBiped@TESObjectARMA@@QEAAXPEAVTESObjectARMO@@AEBV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@W4SEX@SEXES@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?HasValue@BSFixedString@@QEBAHXZ",
+        "?GetCount@BGSListForm@@QEBAIXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function300ee0@TESObjectREFR@@QEBAMXZ",
+        "?Function320210@BGSListForm@@QEAAPEAVTESForm@@I@Z",
+        "?SetBipedPart@BipedAnim@@QEAAXPEAVTESObjectARMO@@PEAVTESObjectARMA@@PEAVTESModel@@PEAVBGSTextureSet@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

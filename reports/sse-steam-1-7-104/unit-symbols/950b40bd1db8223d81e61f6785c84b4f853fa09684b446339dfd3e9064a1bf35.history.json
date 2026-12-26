@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/950b40bd1db8223d81e61f6785c84b4f853fa09684b446339dfd3e9064a1bf35.json",
+  "versions": [
+    {
+      "sha256": "950b40bd1db8223d81e61f6785c84b4f853fa09684b446339dfd3e9064a1bf35",
+      "base": null,
+      "added": [
+        "local-hjgj7inw-nkuocja2-jyjny4hx-jgt7nvc3-pirj6n6r-w6bfkn6t-rqtq",
+        "?rttiNiPSysModifier@Obje75e0@@2VNiRTTI@@A",
+        "?s_NiPSysBoundUpdateModifier@@3QBDB",
+        "?rttiNiPSysBoundUpdateModifier@Obje7720@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

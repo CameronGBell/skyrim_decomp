@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33cc638ea8b170593875ce1cd809067879381e5cc18d65ec85c0193937364ec6.json",
+  "versions": [
+    {
+      "sha256": "33cc638ea8b170593875ce1cd809067879381e5cc18d65ec85c0193937364ec6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function46e460@@YAXPEAUState_46e460@@PEAULoadBuf_46e460@@PEAX@Z",
+        "?ReadFormID@LoadBuf_46e460@@QEAAXPEAI@Z",
+        "?LookupByID_1e5860@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_nullHandle_46e460@@3IA",
+        "?CreateRefHandle_17e640@@YAXPEAIPEAVTESObjectREFR@@@Z",
+        "??0Stream_46e460@@QEAA@PEAULoadBuf_46e460@@@Z",
+        "?LoadDataEndian@LoadBuf_46e460@@QEAAXPEAXII@Z",
+        "??1Stream_46e460@@QEAA@XZ",
+        "??1RefPtr_46e460@@QEAA@XZ"
+      ]
+    }
+  ]
+}

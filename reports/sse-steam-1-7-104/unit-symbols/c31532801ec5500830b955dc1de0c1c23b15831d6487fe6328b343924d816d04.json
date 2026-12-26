@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GenerateMipMaps3D_1031b10@DirectX@@YAJPEBUImage_1031b10@1@_KK1AEAVScratchImage_1031b10@1@@Z": {
+      "rva": 16980752,
+      "size": 452
+    },
+    "?_CalculateMipLevels3D@DirectX@@YA_N_K00AEA_K@Z": {
+      "rva": 16982576,
+      "size": null
+    },
+    "?_Setup3DMips@DirectX@@YAJPEBUImage_1031b10@1@_K1AEAVScratchImage_1031b10@1@@Z": {
+      "rva": 16988896,
+      "size": null
+    },
+    "?_Generate3DMipsPointFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z": {
+      "rva": 16986864,
+      "size": null
+    },
+    "?Release@ScratchImage_1031b10@DirectX@@QEAAXXZ": {
+      "rva": 16914528,
+      "size": null
+    },
+    "?_Generate3DMipsBoxFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z": {
+      "rva": 16985088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GenerateMipMaps3D_1031b10@DirectX@@YAJPEBUImage_1031b10@1@_KK1AEAVScratchImage_1031b10@1@@Z",
+        "rva": "0x1031b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_CalculateMipLevels3D@DirectX@@YA_N_K00AEA_K@Z",
+        "rva": "0x1032230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Setup3DMips@DirectX@@YAJPEBUImage_1031b10@1@_K1AEAVScratchImage_1031b10@1@@Z",
+        "rva": "0x1033ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Generate3DMipsPointFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z",
+        "rva": "0x10332f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ScratchImage_1031b10@DirectX@@QEAAXXZ",
+        "rva": "0x1021860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Generate3DMipsBoxFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z",
+        "rva": "0x1032c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

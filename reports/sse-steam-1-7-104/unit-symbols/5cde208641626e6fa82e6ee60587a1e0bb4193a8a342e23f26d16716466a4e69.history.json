@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cde208641626e6fa82e6ee60587a1e0bb4193a8a342e23f26d16716466a4e69.json",
+  "versions": [
+    {
+      "sha256": "5cde208641626e6fa82e6ee60587a1e0bb4193a8a342e23f26d16716466a4e69",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12cb050@@YAXPEAX$$QEAUPayload_12cb050@@@Z",
+        "??0Payload_12cb050@@QEAA@$$QEAU0@@Z",
+        "?LogResponse_12b1ec0@@YAX_K0PEBVHttpResponseInfo@bnet@@@Z",
+        "?FindRequest_12b2b60@@YAPEAX_K@Z",
+        "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KVBSContentId@2@@Z@std@@@BSPlatform@@@8",
+        "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "?LookupCode_12b4840@@YAIPEBX@Z",
+        "?ParseContentId_125b430@@YA?AVBSContentId@BSPlatform@@PEBD@Z",
+        "??0BSContentId@BSPlatform@@QEAA@AEBV01@@Z",
+        "??R?$_Func_class@XW4BNetResult@BSPlatform@@_KVBSContentId@2@@std@@QEBAXW4BNetResult@BSPlatform@@_KVBSContentId@3@@Z",
+        "??1BSContentId@BSPlatform@@QEAA@XZ",
+        "??_C@_00CNPNBAHC@@",
+        "??0BSContentId@BSPlatform@@QEAA@PEBD@Z",
+        "?RemoveRequest_12b2ef0@@YAX_K@Z",
+        "??1Payload_12cb050@@QEAA@XZ"
+      ]
+    }
+  ]
+}

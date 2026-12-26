@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bae2033a80b042486c28e13211dead6c5ad866b2f80a5e0e3b2a2046cd832168.json",
+  "versions": [
+    {
+      "sha256": "bae2033a80b042486c28e13211dead6c5ad866b2f80a5e0e3b2a2046cd832168",
+      "base": null,
+      "added": [
+        "?Function3ec750@@YAXPEAUOut_3ec750@@PEAUForm_3ec750@@@Z",
+        "?ReaderInit_1ceac0@@YAPEAUReader_3ec750@@PEAU1@PEAUForm_3ec750@@@Z",
+        "?ReaderDestroy_1cec10@@YAXPEAUReader_3ec750@@@Z"
+      ]
+    }
+  ]
+}

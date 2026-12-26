@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28aebad1c4176642aafb0d3574492af6915f0e84c4673eae1a1bd16bacedf89d.json",
+  "versions": [
+    {
+      "sha256": "28aebad1c4176642aafb0d3574492af6915f0e84c4673eae1a1bd16bacedf89d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functioned5900@@YAXPEAUOwner_ed5900@@@Z",
+        "?Write@File_ed5900@@QEAAIPEAX_KPEA_K@Z",
+        "?IsPooled@StreamBuf_ed5900@@QEAA_NXZ",
+        "?ReturnToPool@StreamBuf_ed5900@@QEAAXXZ",
+        "?g_memState_ed5900@@3IA",
+        "?g_memManager_ed5900@@3UMemManager_ed5900@@A",
+        "?Init@MemManager_ed5900@@QEAAXPEAI@Z",
+        "?Deallocate@MemManager_ed5900@@QEAAXPEAX_N@Z",
+        "??1MemContextScope_ed5900@@QEAA@XZ",
+        "?g_memContext_ed5900@@3IA"
+      ]
+    }
+  ]
+}

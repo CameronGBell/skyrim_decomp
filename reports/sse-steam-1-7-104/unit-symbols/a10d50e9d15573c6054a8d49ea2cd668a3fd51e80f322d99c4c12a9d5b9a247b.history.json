@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a10d50e9d15573c6054a8d49ea2cd668a3fd51e80f322d99c4c12a9d5b9a247b.json",
+  "versions": [
+    {
+      "sha256": "a10d50e9d15573c6054a8d49ea2cd668a3fd51e80f322d99c4c12a9d5b9a247b",
+      "base": null,
+      "added": [
+        "?Function40e8b0@Moon@@QEAAXPEBVSky@@AEAV?$BSTObjectArena@VBSFixedString@@VBSTObjectArenaScrapAlloc@@$0CA@@@@Z",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetDaysPassed@Calendar@@QEBAIXZ",
+        "?EMPTY@BSStringT@@2QBDB",
+        "?Allocate@BSTObjectArenaScrapAlloc@@QEAAPEAX_K@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b66d2a9209074473456579311ef1bff2c273a271a4bc29c3a1c71ef4d1ae9bcb",
+        "object_sha256": "ad6453a1a54783bab969a08ab1e1ea5e161cc915dda2c57d2dc3f095bbb1feb1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/BSFadeNode_a427a0.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0xa56710",
     "schema": 2,
-    "source_sha256": "b294d358d45e0e3c678723a83c763fc6f96823f6e30ac5967e45003d4b08ad68",
+    "source_sha256": "9afd15988cb851cca4461c1c13699edc917bc610e01ef87fe2e2226bad278dce",
     "status": "pass",
     "symbols": [
       "?DisableImpl@@YA_NPEAVTESObjectREFR@@_N1PEAVVM@@I@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "31a683f3ad313a8b324548a98e91b7a8dd152ad185d7491c2df95caaefb79786",
           "code_sections": 5,
-          "object_sha256": "b66d2a9209074473456579311ef1bff2c273a271a4bc29c3a1c71ef4d1ae9bcb"
+          "object_sha256": "ad6453a1a54783bab969a08ab1e1ea5e161cc915dda2c57d2dc3f095bbb1feb1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_a56710.cpp",
-          "source_revision": "b294d358d45e0e3c678723a83c763fc6f96823f6e30ac5967e45003d4b08ad68"
+          "source_revision": "9afd15988cb851cca4461c1c13699edc917bc610e01ef87fe2e2226bad278dce"
         },
         "symbol_map_sha256": "aeb4855fe3158a608080225c61cff82c45355718c1c4efcabb972e096bca5c8c",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_a56710.cpp",
-    "digest": "b294d358d45e0e3c678723a83c763fc6f96823f6e30ac5967e45003d4b08ad68",
+    "digest": "9afd15988cb851cca4461c1c13699edc917bc610e01ef87fe2e2226bad278dce",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/BSFadeNode_a427a0.h",

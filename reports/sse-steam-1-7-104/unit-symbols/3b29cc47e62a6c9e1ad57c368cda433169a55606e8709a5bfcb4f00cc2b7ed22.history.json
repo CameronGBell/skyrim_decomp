@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3b29cc47e62a6c9e1ad57c368cda433169a55606e8709a5bfcb4f00cc2b7ed22.json",
+  "versions": [
+    {
+      "sha256": "3b29cc47e62a6c9e1ad57c368cda433169a55606e8709a5bfcb4f00cc2b7ed22",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddActor@BGSScene@@QEAAXI@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Add@SceneActorFlagArray@@QEAAII@Z",
+        "?g_defaultProgressionFlags209a650@@3IB",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

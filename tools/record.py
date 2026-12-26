@@ -441,7 +441,8 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
         if pushed.returncode == 0:
             last['pushed'] = True
             return last
-        if '\t[remote rejected]' in pushed.stdout:
+        # Two pushes at the same moment: the later one is refused for the lock of the ref, and that is a lost race too.
+        if '\t[remote rejected]' in pushed.stdout and 'cannot lock ref' not in pushed.stdout:
             break
     raise RuntimeError(git_failure('push', pushed))
 

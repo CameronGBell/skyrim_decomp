@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemapRange@PageTable_1190940@@QEAA_NPEAX_K1@Z": {
+      "rva": 18417984,
+      "size": 238
+    },
+    "?UnmapRange@PageTable_1190940@@QEAAXPEAX_K@Z": {
+      "rva": 18418912,
+      "size": null
+    },
+    "?MapRange@PageTable_1190940@@QEAA_NPEAX_K@Z": {
+      "rva": 18416960,
+      "size": null
+    },
+    "?SetSegmentInRange@PageTable_1190940@@QEAAX_K0PEAUHeapSegment_1190940@@@Z": {
+      "rva": 18418224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemapRange@PageTable_1190940@@QEAA_NPEAX_K1@Z",
+        "rva": "0x1190940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnmapRange@PageTable_1190940@@QEAAXPEAX_K@Z",
+        "rva": "0x1190ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapRange@PageTable_1190940@@QEAA_NPEAX_K@Z",
+        "rva": "0x1190540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSegmentInRange@PageTable_1190940@@QEAAX_K0PEAUHeapSegment_1190940@@@Z",
+        "rva": "0x1190a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

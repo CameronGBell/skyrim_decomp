@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Erase@Array_93cc30@@QEAA?AUIterator@1@AEBU21@@Z": {
+      "rva": 9686064,
+      "size": 324
+    },
+    "??1Obj28_93cc30@@QEAA@XZ": {
+      "rva": 9680912,
+      "size": null
+    },
+    "??1Obj20_93cc30@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1String_93cc30@@QEAA@XZ": {
+      "rva": 1103520,
+      "size": null
+    },
+    "?MoveArray_93cc30@@YAXPEAUArrayBase_93cc30@@PEAXIIII@Z": {
+      "rva": 13502848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Erase@Array_93cc30@@QEAA?AUIterator@1@AEBU21@@Z",
+        "rva": "0x93cc30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Obj28_93cc30@@QEAA@XZ",
+        "rva": "0x93b810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Obj20_93cc30@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1String_93cc30@@QEAA@XZ",
+        "rva": "0x10d6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveArray_93cc30@@YAXPEAUArrayBase_93cc30@@PEAXIIII@Z",
+        "rva": "0xce0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

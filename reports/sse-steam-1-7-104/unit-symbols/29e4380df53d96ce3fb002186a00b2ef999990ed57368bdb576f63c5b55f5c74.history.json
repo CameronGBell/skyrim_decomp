@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/29e4380df53d96ce3fb002186a00b2ef999990ed57368bdb576f63c5b55f5c74.json",
+  "versions": [
+    {
+      "sha256": "29e4380df53d96ce3fb002186a00b2ef999990ed57368bdb576f63c5b55f5c74",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5f04b0@MenuTopicManager@@QEAAXXZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function3f4a40@TESTopicInfo@@QEBAPEAV?$BSSimpleList@PEAVTESTopic@@@@XZ",
+        "?Function5eec80@MenuTopicManager@@QEAAXPEAV?$BSSimpleList@PEAUDialogue@MenuTopicManager@@@@_N@Z",
+        "?g_buildingTopics3211af8@@3_NA",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?g_topicMap209df08@@3VTopicMap209df08@@A",
+        "?StartGreeting@MenuTopicManager@@QEAAPEAUDialogue@1@PEAVTESTopic@@0PEAX@Z",
+        "?Function5eee10@MenuTopicManager@@QEAAXPEAX0@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

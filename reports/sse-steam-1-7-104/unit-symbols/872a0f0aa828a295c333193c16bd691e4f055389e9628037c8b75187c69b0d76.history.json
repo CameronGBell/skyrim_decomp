@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/872a0f0aa828a295c333193c16bd691e4f055389e9628037c8b75187c69b0d76.json",
+  "versions": [
+    {
+      "sha256": "872a0f0aa828a295c333193c16bd691e4f055389e9628037c8b75187c69b0d76",
+      "base": null,
+      "added": [
+        "?PushFrame@BSScriptStack_149e660@BSScript@@QEAA?AW4PushResult@12@AEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z",
+        "?PushBlankFrame@BSScriptStack_149e660@BSScript@@AEAA?AW4PushResult@12@I_N@Z",
+        "?InitFrame@StackFrame_149e660@BSScript@@QEAA_NAEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z",
+        "?PopFrame@BSScriptStack_149e660@BSScript@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

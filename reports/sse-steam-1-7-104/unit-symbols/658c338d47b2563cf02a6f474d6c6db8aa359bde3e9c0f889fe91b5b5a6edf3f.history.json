@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/658c338d47b2563cf02a6f474d6c6db8aa359bde3e9c0f889fe91b5b5a6edf3f.json",
+  "versions": [
+    {
+      "sha256": "658c338d47b2563cf02a6f474d6c6db8aa359bde3e9c0f889fe91b5b5a6edf3f",
+      "base": null,
+      "added": [
+        "?Sort@?$PartitionSortb29180@VhkpBpEndPoint@hkp3AxisSweep@@UEndPointLessc12280@@@@SAXPEAVhkpBpEndPoint@hkp3AxisSweep@@HHUEndPointLessc12280@@@Z"
+      ]
+    }
+  ]
+}

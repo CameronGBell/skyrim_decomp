@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4c62e8dce92beefacf403f2221363b44a35bc94bb063b29cb1161469875d5e2a.json",
+  "versions": [
+    {
+      "sha256": "4c62e8dce92beefacf403f2221363b44a35bc94bb063b29cb1161469875d5e2a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function521920@@YAXPEAXII0@Z",
+        "?g_texture_521920@@3UTexturePtr_521920@@A",
+        "??0ScratchBuf_521920@@QEAA@_K0@Z",
+        "memset",
+        "?g_renderer_521920@@3URenderer_521920@@A",
+        "?CreateTexture@Renderer_521920@@QEAAPEAXIIPEAXII_N@Z",
+        "?RegisterTexture@Renderer_521920@@QEAAXPEAXII@Z",
+        "?g_texName_521920@@3QBDB",
+        "??0FixedString_521920@@QEAA@PEBD@Z",
+        "?Functionef3b40@@YAPEAUNiSourceTexture_521920@@AEBUFixedString_521920@@@Z",
+        "??1FixedString_521920@@QEAA@XZ",
+        "??1ScratchBuf_521920@@QEAA@XZ"
+      ]
+    }
+  ]
+}

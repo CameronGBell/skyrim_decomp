@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ee314df94c5f3ef4f323ecb26aa553b128c25c50b67bfe957b462838666e990.json",
+  "versions": [
+    {
+      "sha256": "5ee314df94c5f3ef4f323ecb26aa553b128c25c50b67bfe957b462838666e990",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Forget@MovingSounds_ccfb00@@QEAAXI@Z",
+        "?Functionce2570@@YAXAEAII@Z",
+        "?ConditionalRemoveAt@SoundTable_ccfb00@@QEAA_NPEAUEntry@1@IAEBIAEAUAlwaysMatchExtractValueFunctor@1@@Z",
+        "?QueueNiRefObjectForDeferredRelease@@YAXAEBV?$NiPointer@VNiRefObject@@@@@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

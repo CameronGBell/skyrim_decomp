@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d2c69a097effe49486b168085b83b0b39d846bee4bb19c0927ec6f8ea1f176c4.json",
+  "versions": [
+    {
+      "sha256": "d2c69a097effe49486b168085b83b0b39d846bee4bb19c0927ec6f8ea1f176c4",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@3f800000",
+        "__real@41200000",
+        "?ComputeApproxLocationForDistance@BSPathingSolution@@QEBAXMMAEAMAEAVNiPoint3@@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?SetKeys@BSPathingSpline@@QEAAXAEBVNiPoint3@@000@Z",
+        "?ApproxLength@BSPathingSpline@@QEBAMMMI@Z",
+        "?FindPointOnSpline@BSPathingSpline@@QEBA_NMM_NAEAMAEAVNiPoint3@@M@Z"
+      ]
+    }
+  ]
+}

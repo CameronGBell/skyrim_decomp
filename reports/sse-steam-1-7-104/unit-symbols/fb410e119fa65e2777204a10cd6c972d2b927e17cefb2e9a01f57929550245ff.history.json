@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb410e119fa65e2777204a10cd6c972d2b927e17cefb2e9a01f57929550245ff.json",
+  "versions": [
+    {
+      "sha256": "fb410e119fa65e2777204a10cd6c972d2b927e17cefb2e9a01f57929550245ff",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function6e0b40@@YAXPEAUEntry_6e0b40@@PEAX@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_saveLoadGame_6e0b40@@3PEAUSaveLoadGame_6e0b40@@EA",
+        "?ResolveFormID_6e0b40@@YAIPEAUSaveLoadGame_6e0b40@@I@Z",
+        "?LookupByID_6e0b40@@YAPEAVForm_6e0b40@@I@Z",
+        "?g_dataHandler_6e0b40@@3PEAUDataHandler_6e0b40@@EA",
+        "?IsTemporaryFormID_6e0b40@@YA_NPEAUDataHandler_6e0b40@@I@Z",
+        "?InitFormD8_6e0b40@@YAXPEAVForm_6e0b40@@I@Z",
+        "?GetCount_6e0b40@@YAHH@Z",
+        "?BuildTemp_6e0b40@@YAPEAUTempObj_6e0b40@@PEAU1@PEAXPEAVForm_6e0b40@@@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}
