@@ -30,10 +30,10 @@ public:
     void SetKeys(const NiPoint3& a_start, const NiPoint3& a_startTangent, const NiPoint3& a_end, const NiPoint3& a_endTangent);  // callee at 0x190410
 
     // Finds the place that lies a distance ahead of a parameter; false when the segment ends before.
-    bool FindPointOnSpline(float a_parameter, float a_distance, bool a_forward, float& a_newParameter, NiPoint3& a_point, float a_tolerance) const;  // callee at 0x11b52c0; unmapped/support/FreeFunction_11b52c0.h has it as a free function on untyped pointers
+    bool FindPointOnSpline(float a_parameter, float a_distance, bool a_forward, float& a_newParameter, NiPoint3& a_point, float a_tolerance) const;  // callee at 0x11b52c0; the merged unit of that address has it as a free function on untyped pointers
 
     // The length between two parameters, measured in a number of straight steps.
-    float ApproxLength(float a_from, float a_to, unsigned int a_steps) const;  // callee at 0x11b5560; unmapped/support/FreeFunction_11d8990.h declares it as ComputeArcLength
+    float ApproxLength(float a_from, float a_to, unsigned int a_steps) const;  // callee at 0x11b5560; another merged unit declares it as ComputeArcLength
 
     void FindTangentAndAccelerationOnSpline(float a_parameter, NiPoint3& a_tangent, NiPoint3& a_acceleration) const;
 

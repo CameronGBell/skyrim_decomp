@@ -1,7 +1,6 @@
 // Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; Ownerf671f0_f67230.h and unmapped/support/Ownerf671f0_f671f0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xf67730 Ownerf671f0::Callbackf67730
 // CI hash: 0xf67730 ?Callbackf67730@Ownerf671f0@@SAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_o2.cpp:7
@@ -81,7 +80,7 @@ void Ownerf671f0::Callbackf67730()
     NiStream::UnregisterLoader(g_text1a52e28);
     NiStream::UnregisterLoader(g_text1a54ac0);
     NiStream::UnregisterLoader(g_text1a54ad8);
-    NiStream::UnregisterPostProcessFunction(PostProcessf71bb0);
+    NiStream::UnregisterPostProcessFunction(Objf71bb0::Functionf71bb0);
     ++g_count331f030;
     ++g_count331f038;
     ++g_count331f040;
