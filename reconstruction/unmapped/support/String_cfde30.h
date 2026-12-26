@@ -63,8 +63,9 @@ public:
 
         UPInt Size;
         int RefCount;
-        // Returns pointer to the UTF-8 character storage immediately following the header.
-        char* GetChars() { return reinterpret_cast<char*>(this) + sizeof(UPInt) + sizeof(int); }
+        char Data;
+        // Returns pointer to the UTF-8 character storage starting at Data.
+        char* GetChars() { return &Data; }
     };
 
     // Extracts the two-bit heap type tag from HeapTypeBits.
