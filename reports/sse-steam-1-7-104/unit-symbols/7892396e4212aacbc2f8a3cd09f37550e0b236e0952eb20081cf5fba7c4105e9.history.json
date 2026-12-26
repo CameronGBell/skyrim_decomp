@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7892396e4212aacbc2f8a3cd09f37550e0b236e0952eb20081cf5fba7c4105e9.json",
+  "versions": [
+    {
+      "sha256": "7892396e4212aacbc2f8a3cd09f37550e0b236e0952eb20081cf5fba7c4105e9",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?Function11ec460@Bounds_11ec460@@QEBA?AUNiPoint3@@AEBU2@@Z",
+        "?Function11fa5f0@@YA_NAEBUNiPoint3@@000AEAMMM@Z",
+        "?g_unsetPoint20ced88@@3UNiPoint3@@A",
+        "?Function11f8f00@@YAXAEBUNiPoint3@@00AEAU1@@Z",
+        "?g_pointOrigin331c458@@3UNiPoint3@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/edb16beb17e757f90f1bb3c3bd51d202592f69965b52e6278c0c486d78563248.json",
+  "versions": [
+    {
+      "sha256": "edb16beb17e757f90f1bb3c3bd51d202592f69965b52e6278c0c486d78563248",
+      "base": null,
+      "added": [
+        "?Function99ec70@MapMenu@@QEAA_NXZ",
+        "?Function996a00@MapCamera@@QEBA_NXZ",
+        "?Function2480e0@LocalMapCamera@@QEAAXXZ",
+        "?g_mapMoveTimeSetting20bc540@@3VSetting@@A",
+        "?Function997010@MapCamera@@QEAAXAEBVNiPoint3@@M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??1Owner_e64100@@UEAA@XZ": {
+      "rva": 15089920,
+      "size": 278
+    },
+    "??_7Owner_e64100@@6B@": {
+      "rva": 27524016,
+      "size": null
+    },
+    "?g_heap_e64100@@3PEAUMemoryHeap_e64100@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??1Sub50_e64100@@QEAA@XZ": {
+      "rva": 15231760,
+      "size": null
+    },
+    "?DestroyArray38_e64100@@YAXPEAX_K@Z": {
+      "rva": 15094560,
+      "size": null
+    },
+    "?DestroyArray20_e64100@@YAXPEAX_K@Z": {
+      "rva": 15094848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??1Owner_e64100@@UEAA@XZ",
+        "rva": "0xe64100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Owner_e64100@@6B@",
+        "rva": "0x1a3fbb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heap_e64100@@3PEAUMemoryHeap_e64100@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Sub50_e64100@@QEAA@XZ",
+        "rva": "0xe86b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyArray38_e64100@@YAXPEAX_K@Z",
+        "rva": "0xe65320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyArray20_e64100@@YAXPEAX_K@Z",
+        "rva": "0xe65440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

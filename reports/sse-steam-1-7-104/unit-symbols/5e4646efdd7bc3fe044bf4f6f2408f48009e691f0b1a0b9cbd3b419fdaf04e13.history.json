@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5e4646efdd7bc3fe044bf4f6f2408f48009e691f0b1a0b9cbd3b419fdaf04e13.json",
+  "versions": [
+    {
+      "sha256": "5e4646efdd7bc3fe044bf4f6f2408f48009e691f0b1a0b9cbd3b419fdaf04e13",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1518370@Collector1518370@@QEAAIPEAVTarget1518370@@@Z",
+        "?g_rtti33d49d8@@3EB",
+        "??_7ScrapFunctor1518370@@6B@",
+        "??_7AllocatorFunctorBase1518370@@6B@",
+        "?AddUninitialized@ArrayBase1518370@@QEAAIAEBVAllocatorFunctorBase1518370@@II@Z",
+        "?Call1518520@Item1518370@@QEAAXE@Z",
+        "??1?$SmartPtr1518370@VItem1518370@@@@QEAA@XZ",
+        "??1ScrapFunctor1518370@@UEAA@XZ"
+      ]
+    }
+  ]
+}

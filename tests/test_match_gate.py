@@ -320,6 +320,12 @@ class MatchGateTests(GateFixture, unittest.TestCase):
         self.check()  # the synthetic function at 0x1010 lies inside the range
         with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x2000, 0x3000)):
             self.assertGateRejects('XAPOBase range only')
+        end = self.fn['rva'] + self.fn['size']
+        with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end)):
+            self.check()
+        # the start is inside and the last byte is not
+        with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end - 1)):
+            self.assertGateRejects('XAPOBase range only')
 
     def test_stale_toolchain_pin_rejected(self):
         self.write(PIN, (self.root / PIN).read_text() + f'{"d" * 64}  link.exe\n')

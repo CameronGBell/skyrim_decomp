@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?VisitMem@AllocEngine_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z": {
+      "rva": 18433168,
+      "size": 436
+    },
+    "?g_pageTable1194490@@3PEAUPageTable_1194490@@EA": {
+      "rva": 53741744,
+      "size": null
+    },
+    "?VisitMem@Starter_1194490@@QEBAXPEAVMemVisitor_1192410@@@Z": {
+      "rva": 18416800,
+      "size": null
+    },
+    "?VisitMem@Bookkeeper_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z": {
+      "rva": 18427024,
+      "size": null
+    },
+    "?VisitMem@FreeBin_1192410@@QEBAXPEAVMemVisitor_1192410@@_KW4Category_1192410@2@@Z": {
+      "rva": 18424848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?VisitMem@AllocEngine_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z",
+        "rva": "0x1194490",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pageTable1194490@@3PEAUPageTable_1194490@@EA",
+        "rva": "0x33408b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitMem@Starter_1194490@@QEBAXPEAVMemVisitor_1192410@@@Z",
+        "rva": "0x11904a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitMem@Bookkeeper_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z",
+        "rva": "0x1192c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitMem@FreeBin_1192410@@QEBAXPEAVMemVisitor_1192410@@_KW4Category_1192410@2@@Z",
+        "rva": "0x1192410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

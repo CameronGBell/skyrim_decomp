@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9edcbc5e3124c9b908e01bbd45171aa0ef632cfc5cf4acb57945e0198dcd14e8.json",
+  "versions": [
+    {
+      "sha256": "9edcbc5e3124c9b908e01bbd45171aa0ef632cfc5cf4acb57945e0198dcd14e8",
+      "base": null,
+      "added": [
+        "?Function106afd0@@YAXPEAUObj_106afd0@@PEBUContext_106afd0@@@Z",
+        "?g_mode_106afd0_tls_0x9e8@@3IA",
+        "?RecalculateWorldTransform@Node_106afd0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?freeSegment@Granulator_11a5700@@QEAA_NPEAUTreeSeg_11a5700@@@Z": {
+      "rva": 18503424,
+      "size": 582
+    },
+    "?Remove@?$RadixTree_11a5700@UTreeSeg_11a5700@@USegTreeAccessor_11a5700@Granulator_11a5700@@@@QEAAXPEAUTreeSeg_11a5700@@@Z": {
+      "rva": 18502352,
+      "size": null
+    },
+    "?ReleaseSegment@AllocLite_11a5700@@QEAAXPEAUTreeSeg_11a5700@@@Z": {
+      "rva": 18551552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?freeSegment@Granulator_11a5700@@QEAA_NPEAUTreeSeg_11a5700@@@Z",
+        "rva": "0x11a5700",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@?$RadixTree_11a5700@UTreeSeg_11a5700@@USegTreeAccessor_11a5700@Granulator_11a5700@@@@QEAAXPEAUTreeSeg_11a5700@@@Z",
+        "rva": "0x11a52d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSegment@AllocLite_11a5700@@QEAAXPEAUTreeSeg_11a5700@@@Z",
+        "rva": "0x11b1300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

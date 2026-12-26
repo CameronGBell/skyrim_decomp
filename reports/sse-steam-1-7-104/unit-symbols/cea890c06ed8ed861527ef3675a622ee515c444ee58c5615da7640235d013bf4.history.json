@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cea890c06ed8ed861527ef3675a622ee515c444ee58c5615da7640235d013bf4.json",
+  "versions": [
+    {
+      "sha256": "cea890c06ed8ed861527ef3675a622ee515c444ee58c5615da7640235d013bf4",
+      "base": null,
+      "added": [
+        "?getDataChunks@hkaInterleavedUncompressedAnimationc4ab50@@UEBAXIMPEAUDataChunk@hkaAnimation@@H@Z"
+      ]
+    }
+  ]
+}

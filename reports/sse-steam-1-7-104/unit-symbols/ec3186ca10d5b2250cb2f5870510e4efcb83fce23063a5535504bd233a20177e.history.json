@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec3186ca10d5b2250cb2f5870510e4efcb83fce23063a5535504bd233a20177e.json",
+  "versions": [
+    {
+      "sha256": "ec3186ca10d5b2250cb2f5870510e4efcb83fce23063a5535504bd233a20177e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function139ae70@Owner139ae70@@QEAAXXZ",
+        "?Enter_12ed490@Lock139ae70@@QEAAXXZ",
+        "?g_channel139ae70@@3HA",
+        "?CheckA_128c360@@YA_NHH@Z",
+        "?CheckB_128c380@@YA_NXZ",
+        "?GetLevel_128c340@@YAHH@Z",
+        "?GetText_1308740@Source139ae70@@QEAAPEBDXZ",
+        "?kStr_1b00610@@3QBDB",
+        "?EmitA_12f8170@@YAXHPEBD0@Z",
+        "?CheckC_128c1a0@@YA_NHH@Z",
+        "?EmitB_12f81e0@@YAXHPEBD0@Z",
+        "_Lock_shared_ptr_spin_lock",
+        "_Unlock_shared_ptr_spin_lock",
+        "?Stop_139afd0@Context139ae70@@QEAAXXZ",
+        "?Leave_12ed4a0@Lock139ae70@@QEAAXXZ",
+        "??1LockGuard139ae70@@QEAA@XZ",
+        "??1?$shared_ptr@UContext139ae70@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/03f52aa17dbd82e412cf395ed442d22cccbc5f8e6e916508d73e40ca226a7a45.json",
+  "versions": [
+    {
+      "sha256": "03f52aa17dbd82e412cf395ed442d22cccbc5f8e6e916508d73e40ca226a7a45",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function669610@@YAXPEAUQueue_669610@@PEBUHitData_669610@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0HitData_669610@@QEAA@AEBU0@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@URefObj_669610@@@@SA_NAEBV?$BSPointerHandle@URefObj_669610@@@@AEAV?$NiPointer@URefObj_669610@@@@@Z",
+        "?Enqueue@Queue_669610@@QEAAXPEBUEvent_669610@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URefObj_669610@@@@@@QEAA@XZ",
+        "??1?$NiPointer@URefObj_669610@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

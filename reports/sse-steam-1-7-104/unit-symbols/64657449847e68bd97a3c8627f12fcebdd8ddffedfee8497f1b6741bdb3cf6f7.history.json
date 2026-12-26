@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64657449847e68bd97a3c8627f12fcebdd8ddffedfee8497f1b6741bdb3cf6f7.json",
+  "versions": [
+    {
+      "sha256": "64657449847e68bd97a3c8627f12fcebdd8ddffedfee8497f1b6741bdb3cf6f7",
+      "base": null,
+      "added": [
+        "?SubtractConstraintInfo@@YAHPEBUhkpConstraintAtom@@AEAUConstraintInfob70950@@@Z",
+        "?CollectInfob70080@@YAXPEBUhkpConstraintAtom@@HAEAUAtomListInfob70950@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling game-code names and bodies, through matched units; 2013 map names; the image's type information; CrashLogger PDB names; community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the community array header was read before drafting. Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_b_f4_mbsscraparray-bstarray-nipoint3.cpp:38 (similar body: BSTArray::BSTArray, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // BSTArray::Add, BSTArrayBase::AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // BSTArray::ConstructItems, BSTArray::DestructItems, BSTArray::Clear, BSTArray::Begin, BSTArray::End, BSTArray::Find, BSTArray::SetSize, BSTArray::CopyTo: SYMBOLS(tesv-2013-map)
@@ -9,7 +10,7 @@
 // BSTArray::SetSize, BSTArray::ConstructItems, BSTArray::DestructItems: SIBLING(fo4-private@1b765c70, author-permission); the steps of the bodies
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems: GUESS(low)
+// BSTArray::AddUnchecked, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems, a_capacity: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
@@ -236,6 +237,14 @@ public:
     using ConstIterator = BSTArrayConstIterator<T>;
     using Iterator = BSTArrayIterator<T>;
     using Functor = BSTArrayAllocatorFunctor<A>;
+
+    BSTArray() = default;
+
+    // Makes room for a number of elements.
+    explicit BSTArray(std::uint32_t a_capacity)
+    {
+        InitialReserve(BSTArrayAllocatorFunctor<A>(this), a_capacity, sizeof(T));
+    }
 
     // Copies the elements of another array.
     BSTArray(const BSTArray& a_other)

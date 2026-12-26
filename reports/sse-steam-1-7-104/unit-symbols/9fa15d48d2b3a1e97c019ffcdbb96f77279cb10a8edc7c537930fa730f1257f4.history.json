@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9fa15d48d2b3a1e97c019ffcdbb96f77279cb10a8edc7c537930fa730f1257f4.json",
+  "versions": [
+    {
+      "sha256": "9fa15d48d2b3a1e97c019ffcdbb96f77279cb10a8edc7c537930fa730f1257f4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1RaceSexMenu@@UEAA@XZ",
+        "??_7RaceSexMenu@@6BRaceSexMenuBase@@@",
+        "??_7RaceSexMenu@@6BRaceSexMenuHandler@@@",
+        "?Close@RaceSexMenu@@QEAAXXZ",
+        "?RaceSexMenuGetKeys@@YAPEAURaceSexMenuKeys@@XZ",
+        "?g_raceSexMenuPlayer@@3PEAURaceSexMenuPlayer@@EA",
+        "?SetBool@RaceSexMenuGraph@@QEAAXPEBX_N@Z",
+        "?g_raceSexMenuWeightKey@@3PEAXEA",
+        "?SetFloat@RaceSexMenuGraph@@QEAAXPEBXM@Z",
+        "?g_raceSexMenuEvents@@3PEAURaceSexMenuEvents@@EA",
+        "?Remove@RaceSexMenuEvents@@QEAAXPEAURaceSexMenuHandler@@@Z",
+        "?RaceSexMenuRestore@@YAXXZ",
+        "?g_raceSexMenuSettings@@3PEAURaceSexMenuSettings@@EA",
+        "?g_raceSexMenuContext@@3PEAXEA",
+        "?RaceSexMenuApply@@YAXPEAXPEAPEAXII@Z",
+        "?g_raceSexMenuHeapState@@3IA",
+        "?g_raceSexMenuHeap@@3URaceSexMenuHeap@@A",
+        "?Init@RaceSexMenuHeap@@QEAAXAEAI@Z",
+        "?Clear@RaceSexMenuHeap@@QEAAXXZ",
+        "?Reset@RaceSexMenuHeap@@QEAAXXZ",
+        "?g_raceSexMenuActive@@3_NA",
+        "?Release@RaceSexMenuList@@QEAAXXZ",
+        "??1RaceSexMenuCount@@QEAA@XZ",
+        "??1RaceSexMenuStorage@@QEAA@XZ",
+        "??1RaceSexMenuChoice@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_7RaceSexMenuCamera@@6B@",
+        "??1RaceSexMenuCameraBase@@UEAA@XZ",
+        "??1RaceSexMenuGroup@@QEAA@XZ",
+        "??_7RaceSexMenuHandler@@6B@",
+        "??1RaceSexMenuBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

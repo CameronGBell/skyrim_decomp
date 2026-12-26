@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?SetMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z": {
+      "rva": 12086240,
+      "size": 329
+    },
+    "?SetCenterOfMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z": {
+      "rva": 12086976,
+      "size": 329
+    },
+    "?g_hkMonitorStreamTlsIndex@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?g_timerSetMassChanger@@3QBDB": {
+      "rva": 27223168,
+      "size": null
+    },
+    "?FindModifier@ConstraintInstanceb86be0@@QEAAPEAUModifierAtomb70950@@W4AtomType@hkpConstraintAtom@@@Z": {
+      "rva": 12071536,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?AddModifier@ConstraintInstanceb86be0@@QEAAXAEAVConstraintOwnerb86be0@@PEAUModifierAtomb70950@@@Z": {
+      "rva": 12070672,
+      "size": null
+    },
+    "?g_timerEnd@@3QBDB": {
+      "rva": 27003328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z",
+        "rva": "0xb86be0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCenterOfMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z",
+        "rva": "0xb86ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMonitorStreamTlsIndex@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerSetMassChanger@@3QBDB",
+        "rva": "0x19f6480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindModifier@ConstraintInstanceb86be0@@QEAAPEAUModifierAtomb70950@@W4AtomType@hkpConstraintAtom@@@Z",
+        "rva": "0xb83270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddModifier@ConstraintInstanceb86be0@@QEAAXAEAVConstraintOwnerb86be0@@PEAUModifierAtomb70950@@@Z",
+        "rva": "0xb82f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerEnd@@3QBDB",
+        "rva": "0x19c09c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

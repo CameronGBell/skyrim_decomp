@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5690edcc12843c7e6a92f1ef0b0775fecb9d8895c2a31d2ab6d3657b0f0a3bc6.json",
+  "versions": [
+    {
+      "sha256": "5690edcc12843c7e6a92f1ef0b0775fecb9d8895c2a31d2ab6d3657b0f0a3bc6",
+      "base": null,
+      "added": [
+        "?Function11b1190@@YA?AW4ReallocResult11b1190@@PEAUAllocLite11b1190@@PEAUSegment11b1190@@PEAX_K33@Z",
+        "?FindGrEq@AddrTree11b1190@@QEAAPEAUFreeNode11b1190@@_K@Z",
+        "?Remove@SizeTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z",
+        "?Remove@AddrTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z",
+        "?SplitNode@AllocLite11b1190@@QEAAXPEAUFreeNode11b1190@@PEAX_K@Z",
+        "?Free@AllocLite11b1190@@QEAAXPEAUSegment11b1190@@PEAX_K2@Z"
+      ]
+    }
+  ]
+}

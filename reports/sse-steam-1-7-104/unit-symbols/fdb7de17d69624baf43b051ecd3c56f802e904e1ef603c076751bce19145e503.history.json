@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fdb7de17d69624baf43b051ecd3c56f802e904e1ef603c076751bce19145e503.json",
+  "versions": [
+    {
+      "sha256": "fdb7de17d69624baf43b051ecd3c56f802e904e1ef603c076751bce19145e503",
+      "base": null,
+      "added": [
+        "__real@41f0000000000000",
+        "__imp_log2",
+        "__real@404a800000000000",
+        "__real@3ff0000000000000",
+        "?Function143c330@@YANAEAVrandom_device@std@@@Z",
+        "ceil",
+        "?_Random_device@std@@YAIXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0CombatBehaviorSearchLocation@@QEAA@W4COMBAT_SEARCH_PRIORITY@@@Z": {
+      "rva": 9233328,
+      "size": 161
+    },
+    "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1696,
+      "size": null
+    },
+    "?g_zeroPoint331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "??0BSPathingLocation@@QEAA@XZ": {
+      "rva": 18572736,
+      "size": null
+    },
+    "??1?$NiPointer@VCombatObject@@@@QEAA@XZ": {
+      "rva": 8882416,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CombatBehaviorSearchLocation@@QEAA@W4COMBAT_SEARCH_PRIORITY@@@Z",
+        "rva": "0x8ce3b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "tls_offset": "0x6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSPathingLocation@@QEAA@XZ",
+        "rva": "0x11b65c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VCombatObject@@@@QEAA@XZ",
+        "rva": "0x8788f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/abc18f546ea7a029bde7c0c4a0a64f2ec58f53f3df46179f117aeb901fb2240f.json",
+  "versions": [
+    {
+      "sha256": "abc18f546ea7a029bde7c0c4a0a64f2ec58f53f3df46179f117aeb901fb2240f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2d46a0@ArrayOwner_2d46a0@@QEAA?AVRefPtr_2d46a0@@I@Z",
+        "?g_lock_2d46a0@@3VReadWriteLock_2d46a0@@A",
+        "?LockForRead@ReadWriteLock_2d46a0@@QEAAXXZ",
+        "?UnlockForRead@ReadWriteLock_2d46a0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

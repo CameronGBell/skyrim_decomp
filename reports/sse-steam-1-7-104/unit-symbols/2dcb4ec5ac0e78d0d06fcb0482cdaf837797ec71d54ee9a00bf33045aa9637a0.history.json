@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2dcb4ec5ac0e78d0d06fcb0482cdaf837797ec71d54ee9a00bf33045aa9637a0.json",
+  "versions": [
+    {
+      "sha256": "2dcb4ec5ac0e78d0d06fcb0482cdaf837797ec71d54ee9a00bf33045aa9637a0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterSceneNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7?$NativeFunction0@VBGSScene@@X@BSScript@@6B@",
+        "?Data_1858b70@@3QBDB",
+        "?kForceStartName_199ccb8@@3QBDB",
+        "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "?SceneForceStart_a1d130@@YAXXZ",
+        "?kGetOwningQuestName_199a0a8@@3QBDB",
+        "??_7?$NativeFunction0@VBGSScene@@PEAVTESQuest@@@BSScript@@6B@",
+        "?Functiona1df50@@YAPEAXPEAVNativeVMa1df50@@IPEBUNativeTargeta1df50@@@Z",
+        "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?kIsActionCompleteName_199ccc8@@3QBDB",
+        "??_7?$NativeFunction1@VBGSScene@@_NI@BSScript@@6B@",
+        "?Functiona1df60@@YAXPEAVNativeVMa1df60@@IPEAVNativeTargeta1df60@@I@Z",
+        "?kIsPlayingName_199cce0@@3QBDB",
+        "??_7?$NativeFunction0@VBGSScene@@_N@BSScript@@6B@",
+        "?Functiona1df70@@YAIPEAVNativeVMa1df70@@IPEBUNativeTargeta1df70@@@Z",
+        "?kStartName_185b090@@3QBDB",
+        "?SceneStart_a1d1a0@@YAXXZ",
+        "?kStopName_199c798@@3QBDB",
+        "?Functiona1d210@@YAXPEAVNativeVMa1d210@@IPEAVHosta1d210@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5066802c574c12f55e67681fda1d185b3c6eb1f3f0d7204660aa5b7915e08b20.json",
+  "versions": [
+    {
+      "sha256": "5066802c574c12f55e67681fda1d185b3c6eb1f3f0d7204660aa5b7915e08b20",
+      "base": null,
+      "added": [
+        "?AddConstraint@ConstraintAdd_b7ef10@@QEAAXXZ",
+        "?MergeIslands@ConstraintAdd_b7ef10@@QEAAPEAUIsland_b7ef10@@PEAU2@0@Z",
+        "?AddToIsland_b7ef10@@YAXPEAUList_b7ef10@@PEAVConstraintAdd_b7ef10@@PEAXPEAUIsland_b7ef10@@@Z"
+      ]
+    }
+  ]
+}

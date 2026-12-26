@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/15c61ec8f8f0a9e2c48c59060d4cf0391ca2e7688f1d65f641289e736efd6885.json",
+  "versions": [
+    {
+      "sha256": "15c61ec8f8f0a9e2c48c59060d4cf0391ca2e7688f1d65f641289e736efd6885",
+      "base": null,
+      "added": [
+        "__xmm@7fffffffffffffff7fffffffffffffff",
+        "?Calculate@FocalRadialGradient_e040f0@@QEBAMMM@Z",
+        "sqrtf"
+      ]
+    }
+  ]
+}

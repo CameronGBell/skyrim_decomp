@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CallNumberConversiondb5180@@YA_NAEBVGASFnCall@@AEBVASConstString@@@Z": {
+      "rva": 14373248,
+      "size": 477
+    },
+    "?ResolveLowercase_d0aa20@StringNodedb5180@@QEAAXXZ": {
+      "rva": 13675040,
+      "size": null
+    },
+    "?ToFunction_d0df40@ConversionValuedb5180@@QEBA?AVConversionMethoddb5180@@PEAVGASEnvironment@@@Z": {
+      "rva": 13688640,
+      "size": null
+    },
+    "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?DropRefs@GASValue@@QEAAXXZ": {
+      "rva": 13684080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CallNumberConversiondb5180@@YA_NAEBVGASFnCall@@AEBVASConstString@@@Z",
+        "rva": "0xdb5180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveLowercase_d0aa20@StringNodedb5180@@QEAAXXZ",
+        "rva": "0xd0aa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToFunction_d0df40@ConversionValuedb5180@@QEBA?AVConversionMethoddb5180@@PEAVGASEnvironment@@@Z",
+        "rva": "0xd0df40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseInternal_cf6c80@GASRefCountBase@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs@GASValue@@QEAAXXZ",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

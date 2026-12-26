@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae2e74ab43e9de5f218e33100f97a6fe9e9dee0304f4e93d12e3b2915f900d13.json",
+  "versions": [
+    {
+      "sha256": "ae2e74ab43e9de5f218e33100f97a6fe9e9dee0304f4e93d12e3b2915f900d13",
+      "base": null,
+      "added": [
+        "?HasEdge@TriangleEdgeCheck_b394d0@@SA?AUBoolResult_b394d0@@AEBT__m128@@0AEBUTriangle_b394d0@@@Z",
+        "?g_absMask_b394d0@@3T__m128@@B",
+        "?g_epsilon_b394d0@@3T__m128@@B"
+      ]
+    }
+  ]
+}

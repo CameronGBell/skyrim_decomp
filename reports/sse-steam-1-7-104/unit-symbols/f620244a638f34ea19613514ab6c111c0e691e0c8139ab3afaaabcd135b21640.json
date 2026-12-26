@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DoGetMovementSpeed@MovementStateTweener1233870@@UEAAMXZ": {
+      "rva": 19085424,
+      "size": 457
+    },
+    "?gOffsetInterfaceName@@3UInterfaceName@@B": {
+      "rva": 53809504,
+      "size": null
+    },
+    "?SetMatrixFromAngles120e350@@YAXMMMPEAUNiMatrix3@@@Z": {
+      "rva": 18932560,
+      "size": null
+    },
+    "?gOffsetOrigin@@3UNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?g_forward20ced58@@3UNiPoint3@@B": {
+      "rva": 34401624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DoGetMovementSpeed@MovementStateTweener1233870@@UEAAMXZ",
+        "rva": "0x1233870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gOffsetInterfaceName@@3UInterfaceName@@B",
+        "rva": "0x3351160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMatrixFromAngles120e350@@YAXMMMPEAUNiMatrix3@@@Z",
+        "rva": "0x120e350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gOffsetOrigin@@3UNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_forward20ced58@@3UNiPoint3@@B",
+        "rva": "0x20ced58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

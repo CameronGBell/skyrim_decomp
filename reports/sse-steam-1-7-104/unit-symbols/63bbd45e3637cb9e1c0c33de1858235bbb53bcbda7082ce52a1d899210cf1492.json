@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearData@BGSScene_3a7190@@QEAAXXZ": {
+      "rva": 3830160,
+      "size": 225
+    },
+    "??1Phase3adb90@@QEAA@XZ": {
+      "rva": 3857296,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?Functionce0ed0@?$SceneArray3a7190@PEAVPhase3adb90@@@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?Functionce0ed0@?$SceneArray3a7190@PEAVSceneAction3a7190@@@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?Functionce0ed0@?$SceneArray3a7190@I@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?Function4a6d90@Condition4a6d90@@QEAAXXZ": {
+      "rva": 4877712,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?Functionce0ed0@?$SceneArray3a7190@PEAVPhase3adb90@@@@QEAAXXZ",
+      "?Functionce0ed0@?$SceneArray3a7190@PEAVSceneAction3a7190@@@@QEAAXXZ",
+      "?Functionce0ed0@?$SceneArray3a7190@I@@QEAAXXZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearData@BGSScene_3a7190@@QEAAXXZ",
+        "rva": "0x3a7190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Phase3adb90@@QEAA@XZ",
+        "rva": "0x3adb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0ed0@?$SceneArray3a7190@PEAVPhase3adb90@@@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0ed0@?$SceneArray3a7190@PEAVSceneAction3a7190@@@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0ed0@?$SceneArray3a7190@I@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4a6d90@Condition4a6d90@@QEAAXXZ",
+        "rva": "0x4a6d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

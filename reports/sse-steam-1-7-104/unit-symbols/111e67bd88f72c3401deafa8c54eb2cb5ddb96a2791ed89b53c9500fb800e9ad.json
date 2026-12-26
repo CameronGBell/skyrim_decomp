@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?VisitGlyphsB70@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z": {
+      "rva": 15333792,
+      "size": 363
+    },
+    "?VisitGlyphsE8@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z": {
+      "rva": 15334160,
+      "size": 363
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?VisitGlyphsB70@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z",
+        "rva": "0xe9f9a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitGlyphsE8@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z",
+        "rva": "0xe9fb10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

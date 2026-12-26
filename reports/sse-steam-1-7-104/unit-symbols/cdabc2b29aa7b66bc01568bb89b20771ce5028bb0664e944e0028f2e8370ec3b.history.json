@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cdabc2b29aa7b66bc01568bb89b20771ce5028bb0664e944e0028f2e8370ec3b.json",
+  "versions": [
+    {
+      "sha256": "cdabc2b29aa7b66bc01568bb89b20771ce5028bb0664e944e0028f2e8370ec3b",
+      "base": null,
+      "added": [
+        "?DestroyAllAgents@MovementControllerAI_1215690@@QEAAXXZ",
+        "?Free@BSTSmallArrayHeapAllocatorCore_1215690@@QEAAXXZ"
+      ]
+    }
+  ]
+}

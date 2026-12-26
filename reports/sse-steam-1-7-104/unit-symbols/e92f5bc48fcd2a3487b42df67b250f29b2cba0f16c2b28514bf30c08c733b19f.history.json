@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e92f5bc48fcd2a3487b42df67b250f29b2cba0f16c2b28514bf30c08c733b19f.json",
+  "versions": [
+    {
+      "sha256": "e92f5bc48fcd2a3487b42df67b250f29b2cba0f16c2b28514bf30c08c733b19f",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Create@TextRecord_1357f20@@SAPEAV1@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA"
+      ]
+    }
+  ]
+}

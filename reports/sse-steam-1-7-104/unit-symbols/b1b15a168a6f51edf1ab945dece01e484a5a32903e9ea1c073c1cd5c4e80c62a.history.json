@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b1b15a168a6f51edf1ab945dece01e484a5a32903e9ea1c073c1cd5c4e80c62a.json",
+  "versions": [
+    {
+      "sha256": "b1b15a168a6f51edf1ab945dece01e484a5a32903e9ea1c073c1cd5c4e80c62a",
+      "base": null,
+      "added": [
+        "?SaveGame@CombatBehaviorSpawnParallel@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z",
+        "?SaveThread8732f0@@YAXPEAVBGSSaveGameBuffer@@PEAVCombatBehaviorThread@@@Z"
+      ]
+    }
+  ]
+}

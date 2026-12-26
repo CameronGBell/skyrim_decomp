@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c91718d75fb02cb16c23c4cb3baba6b40817bfeca97126cac5c6abcf4b1a0fe.json",
+  "versions": [
+    {
+      "sha256": "6c91718d75fb02cb16c23c4cb3baba6b40817bfeca97126cac5c6abcf4b1a0fe",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function124fa90@NavmeshQuery124fa90@@QEAA_NPEBUPoint124fa90@@@Z",
+        "?gMinZAdjust124fa90@@3MA",
+        "??_7FilterCheckDeltaZ124fa90@@6B@",
+        "?gMaxDistAbove124fa90@@3MA",
+        "?TestTriangle@Navmesh124fa90@@QEAA_NGPEBUPoint124fa90@@PEBUFilterBase124fa90@@PEAM@Z",
+        "??1FilterCheckDeltaZ124fa90@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -344,7 +344,8 @@ When the poll loop starts no new turn, or a status update does not finish, for a
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
 The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
-as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+as it runs, also on battery; the screen may still turn off. On macOS the request lasts 10 minutes longer than the bot, so
+that the computer does not fall asleep while the bot restarts. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
 own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
 Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
 asleep or the bot frozen; the times of the steps can include it.

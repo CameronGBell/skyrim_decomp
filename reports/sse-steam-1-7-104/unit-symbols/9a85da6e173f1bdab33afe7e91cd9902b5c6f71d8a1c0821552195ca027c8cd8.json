@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee": {
+      "rva": 25588864,
+      "size": null
+    },
+    "__xmm@ff7fffeeff7fffeeff7fffeeff7fffee": {
+      "rva": 25588880,
+      "size": null
+    },
+    "?CreateShape@CompressedMeshBuilder_10e7000@@QEAAXMHH@Z": {
+      "rva": 17723392,
+      "size": 175
+    },
+    "?g_tlsSlot_10e7000@@3KA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?g_defaultRadius_10e7000@@3MA": {
+      "rva": 34351244,
+      "size": null
+    },
+    "??0CompressedMeshShape_10e7000@@QEAA@HM@Z": {
+      "rva": 17716656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee",
+        "rva": "0x1867480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@ff7fffeeff7fffeeff7fffeeff7fffee",
+        "rva": "0x1867490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateShape@CompressedMeshBuilder_10e7000@@QEAAXMHH@Z",
+        "rva": "0x10e7000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tlsSlot_10e7000@@3KA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultRadius_10e7000@@3MA",
+        "rva": "0x20c288c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CompressedMeshShape_10e7000@@QEAA@HM@Z",
+        "rva": "0x10e55b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

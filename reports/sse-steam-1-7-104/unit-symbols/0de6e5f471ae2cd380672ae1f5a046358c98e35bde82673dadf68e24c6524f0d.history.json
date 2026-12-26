@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0de6e5f471ae2cd380672ae1f5a046358c98e35bde82673dadf68e24c6524f0d.json",
+  "versions": [
+    {
+      "sha256": "0de6e5f471ae2cd380672ae1f5a046358c98e35bde82673dadf68e24c6524f0d",
+      "base": null,
+      "added": [
+        "?Function13aac90@@YAXPEBUSender13aac90@@$$QEAUMessage13aac90@@@Z",
+        "??0Payload13aac90@@QEAA@$$QEAU0@@Z",
+        "?Send@Endpoint13aac90@@QEAAXUMessage13aac90@@I@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Function1555140@@YAXPEBUImageSpaceTexture_1555140@@I@Z": {
+      "rva": 22368576,
+      "size": 272
+    },
+    "?g_shadowState_1555140@@3UShadowState_1555140@@A": {
+      "rva": 34405376,
+      "size": null
+    },
+    "?g_renderTargets_1555140@@3PAURenderTargetEntry_1555140@@A": {
+      "rva": 53684656,
+      "size": null
+    },
+    "?g_depthTargets_1555140@@3PAUDepthTargetEntry_1555140@@A": {
+      "rva": 53690336,
+      "size": null
+    },
+    "?g_depthDirty_1555140@@3_NA": {
+      "rva": 53682034,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1555140@@YAXPEBUImageSpaceTexture_1555140@@I@Z",
+        "rva": "0x1555140",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowState_1555140@@3UShadowState_1555140@@A",
+        "rva": "0x20cfc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderTargets_1555140@@3PAURenderTargetEntry_1555140@@A",
+        "rva": "0x33329b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_depthTargets_1555140@@3PAUDepthTargetEntry_1555140@@A",
+        "rva": "0x3333fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_depthDirty_1555140@@3_NA",
+        "rva": "0x3331f72",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetRelationship@BGSRelationship3a5290@@SAPEAV1@PEAVTESNPC3a5290@@0@Z": {
+      "rva": 3822224,
+      "size": 175
+    },
+    "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?g_relationshipMap@@3V?$BSTHashMap@_KPEAVBGSRelationship3a5290@@@@A": {
+      "rva": 34186608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetRelationship@BGSRelationship3a5290@@SAPEAV1@PEAVTESNPC3a5290@@0@Z",
+        "rva": "0x3a5290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_relationshipMap@@3V?$BSTHashMap@_KPEAVBGSRelationship3a5290@@@@A",
+        "rva": "0x209a570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

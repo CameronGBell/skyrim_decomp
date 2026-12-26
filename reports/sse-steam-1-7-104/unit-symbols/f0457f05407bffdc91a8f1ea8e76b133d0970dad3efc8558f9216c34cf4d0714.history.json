@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f0457f05407bffdc91a8f1ea8e76b133d0970dad3efc8558f9216c34cf4d0714.json",
+  "versions": [
+    {
+      "sha256": "f0457f05407bffdc91a8f1ea8e76b133d0970dad3efc8558f9216c34cf4d0714",
+      "base": null,
+      "added": [
+        "?ClearIslands@World_b2bd30@@QEAAXPEAX@Z",
+        "?RemoveReference@RefObj_b2bd30@@QEBAXXZ",
+        "?Cleanup@Island_b2bd30@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

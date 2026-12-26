@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing; uses the FNV-adapted BSSimpleList bodies in Crime.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7b8550 ProcessLists::Function7b8550
 // CI hash: 0x7b8550 ?Function7b8550@ProcessLists@@QEAAXAEBQEAVCrime@@@Z
-// Adapted bodies: none.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:51-109 (adapted BSSimpleList::IsEmpty, RemoveAll, ~BSSimpleList and RemoveHead bodies in Crime.h; CC0-1.0)
+// Adapted bodies: none in this file; Crime.h adapts BSSimpleList::IsEmpty, RemoveAll, ~BSSimpleList and RemoveHead from momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:51-109 (CC0-1.0).
 #include "ProcessLists_7b8550.h"
 
 // Takes a crime out of the alarms of all actors and ends the alarms that have none left.

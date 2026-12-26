@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/13f7b5ca0990d2eecff838e980a568e55319b988195c3e8def9b408168116d36.json",
+  "versions": [
+    {
+      "sha256": "13f7b5ca0990d2eecff838e980a568e55319b988195c3e8def9b408168116d36",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@BSPathingLOSGridMap_1200e20@@QEAA_NPEAVBSPathingStreamRead_1200e20@@@Z",
+        "?ReleaseEntry@LOSGridTable_1200e20@@SAXAEAIAEAPEAVLOSGridEntry_1200e20@@@Z",
+        "??_7LOSGridEntry_1200e20@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_ce0970@@QEAA@XZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UScatterTableTraits_1200e20@@@@QEAA_NAEBIAEBQEAVLOSGridEntry_1200e20@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?LoadGame@BSPathingLocation_1200e20@@QEAAXPEAVBSPathingStreamRead_1200e20@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

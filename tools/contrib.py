@@ -2196,7 +2196,7 @@ def install_toolchain(ctx, accept):
 # what it builds, the licence of the packages and the setup flag that accepts it, and the installer under
 # tools/verifier/ (each reads Microsoft's own image) with what it reads and what unpacks it outside Windows.
 VS2015_LICENCE = 'https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'
-# Microsoft gives no web page for these terms: they are on the image the compiler comes from.
+# No web page with these terms was found: they are on the image the compiler comes from.
 VISTA_SDK_LICENCE = ('License/License.htm on https://download.microsoft.com/download/4/2/6/'
                      '42684501-9ec5-43dd-9dfe-c8c9dfa6a66f/6.1.6000.16384.10.WindowsSDK_Vista_Feb2007Update_rtm.DVD.Rel.iso')
 SECOND_TOOLCHAINS = {

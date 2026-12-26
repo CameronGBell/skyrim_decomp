@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/43e6f815ed04814962bbfa4f41152c2a8b3ba48fcf9e9fac087d415275ecaa7d.json",
+  "versions": [
+    {
+      "sha256": "43e6f815ed04814962bbfa4f41152c2a8b3ba48fcf9e9fac087d415275ecaa7d",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__imp_ShowCursor",
+        "__real@3a4ccccd",
+        "__CxxFrameHandler3",
+        "?Function117a740@@YAXXZ",
+        "?g_scaleformManager117a740@@3PEAVScaleformManager117a740@@EA",
+        "?GetSafeZoneY@ScaleformManager117a740@@QEAAMXZ",
+        "?GetSafeZoneX@ScaleformManager117a740@@QEAAMXZ",
+        "?g_screenHeight117a740@@3IA",
+        "?g_screenWidth117a740@@3IA",
+        "?g_cursorState117a740@@3PEAUCursorState117a740@@EA",
+        "?g_inputSink117a740@@3PEAUInputSink117a740@@EA",
+        "?g_cursorSource117a740@@3PEAXEA",
+        "?BuildCursorEvent117a740@@YAPEAXPEAXIIMMMI@Z",
+        "?PostEvent@InputQueue117a740@@QEAAXPEAX@Z",
+        "??1AllocContextScope117a740@@QEAA@XZ",
+        "?g_allocContext117a740@@3IA"
+      ]
+    }
+  ]
+}

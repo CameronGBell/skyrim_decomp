@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?WriteFixedString@WritableStringTable@@QEAA_NPEAUStorage14ab550@@AEBUFixedString14ab550@@@Z": {
+      "rva": 21673296,
+      "size": 199
+    },
+    "?Hash64_14ab550@@YAXAEAI_K@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?WriteUInt32@Storage14ab550@@QEAAII@Z": {
+      "rva": 10161376,
+      "size": null
+    },
+    "?WriteUInt16@Storage14ab550@@QEAAIG@Z": {
+      "rva": 10203904,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?WriteFixedString@WritableStringTable@@QEAA_NPEAUStorage14ab550@@AEBUFixedString14ab550@@@Z",
+        "rva": "0x14ab550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Hash64_14ab550@@YAXAEAI_K@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteUInt32@Storage14ab550@@QEAAII@Z",
+        "rva": "0x9b0ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteUInt16@Storage14ab550@@QEAAIG@Z",
+        "rva": "0x9bb300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

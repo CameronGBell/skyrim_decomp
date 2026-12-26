@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function71a600@@YAXPEAXPEAUContext_71a600@@@Z": {
+      "rva": 7448064,
+      "size": 298
+    },
+    "?g_dataHandler_71a600@@3PEAXEA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?CheckHandler_71a600@@YA_NPEAX@Z": {
+      "rva": 1843840,
+      "size": null
+    },
+    "?GetHandle_71a600@@YAAEAV?$BSPointerHandle@URefObj_71a600@@@@PEAXAEAV1@@Z": {
+      "rva": 7247616,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z": {
+      "rva": 1568000,
+      "size": null
+    },
+    "?ClearMarker_71a600@@YAXPEAURefObj_71a600@@HII_N@Z": {
+      "rva": 3142944,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?g_saveLoad_71a600@@3PEAUSaveLoad_71a600@@EA": {
+      "rva": 52575768,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URefObj_71a600@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URefObj_71a600@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@URefObj_71a600@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URefObj_71a600@@@@@@QEAA@XZ",
+      "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URefObj_71a600@@@@@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function71a600@@YAXPEAXPEAUContext_71a600@@@Z",
+        "rva": "0x71a600",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataHandler_71a600@@3PEAXEA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckHandler_71a600@@YA_NPEAX@Z",
+        "rva": "0x1c2280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle_71a600@@YAAEAV?$BSPointerHandle@URefObj_71a600@@@@PEAXAEAV1@@Z",
+        "rva": "0x6e9700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z",
+        "rva": "0x17ed00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearMarker_71a600@@YAXPEAURefObj_71a600@@HII_N@Z",
+        "rva": "0x2ff520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoad_71a600@@3PEAUSaveLoad_71a600@@EA",
+        "rva": "0x3223e18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URefObj_71a600@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URefObj_71a600@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@URefObj_71a600@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

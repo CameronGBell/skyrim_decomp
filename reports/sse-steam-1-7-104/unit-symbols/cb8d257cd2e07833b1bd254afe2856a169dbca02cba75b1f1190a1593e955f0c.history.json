@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb8d257cd2e07833b1bd254afe2856a169dbca02cba75b1f1190a1593e955f0c.json",
+  "versions": [
+    {
+      "sha256": "cb8d257cd2e07833b1bd254afe2856a169dbca02cba75b1f1190a1593e955f0c",
+      "base": null,
+      "added": [
+        "?SetHtmlText@GFxDrawTextImpl_1184240@@QEAAXAEBVGStringcfeb40@@@Z",
+        "?Function1180f60@DrawTextManager1180f60@@QEAAXXZ",
+        "?Functioncfeb40@GStringcfeb40@@QEBA_KXZ",
+        "?Functione4f680@StyledTexte4f680@@QEAAXPEBD_KPEAXPEAUHtmlImageTags1184240@@222@Z",
+        "?Function1182f20@@YAXPEAVStyledTexte4f680@@PEAVDrawTextManager1180f60@@PEAUHtmlImageTags1184240@@@Z",
+        "?Functiond8de50@HtmlImageTags1184240@@QEAAXXZ"
+      ]
+    }
+  ]
+}

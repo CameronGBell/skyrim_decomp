@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3d4ccccd": {
+      "rva": 25089692,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?AddShapePathse21f10@@YAXPEBVShapeDatae21f10@@PEAVPathSinke21f10@@M@Z": {
+      "rva": 14819088,
+      "size": 186
+    },
+    "?Reset@PathSinke21f10@@QEAAXXZ": {
+      "rva": 15084256,
+      "size": null
+    },
+    "?SetTolerance@PathSinke21f10@@QEAAXM@Z": {
+      "rva": 15087264,
+      "size": null
+    },
+    "?AddNextPath@PathReadere21f10@@QEAAXPEAVPathSinke21f10@@@Z": {
+      "rva": 14835072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3d4ccccd",
+        "rva": "0x17ed69c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddShapePathse21f10@@YAXPEBVShapeDatae21f10@@PEAVPathSinke21f10@@M@Z",
+        "rva": "0xe21f10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@PathSinke21f10@@QEAAXXZ",
+        "rva": "0xe62ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTolerance@PathSinke21f10@@QEAAXM@Z",
+        "rva": "0xe636a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddNextPath@PathReadere21f10@@QEAAXPEAVPathSinke21f10@@@Z",
+        "rva": "0xe25d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

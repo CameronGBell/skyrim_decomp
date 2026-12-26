@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0117f5586eb624f478878f5054ce0191aad660351222bbc7e1b6c8f89694b6bc.json",
+  "versions": [
+    {
+      "sha256": "0117f5586eb624f478878f5054ce0191aad660351222bbc7e1b6c8f89694b6bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1173510@Owner_1173510@@QEAA?AU?$OutPtr_1173510@UOutBase_1173510@@@@PEAXII@Z",
+        "?g_renderer_3331f40@@3URenderer_1173510@@A",
+        "?CreateTexture@Renderer_1173510@@QEAAPEAUTexData_1173510@@IIPEAXII_N@Z",
+        "?g_mgr_369b060@@3PEAUMgr_1173510@@EA",
+        "?AddRef@TexFactory_1173510@@QEAAXXZ",
+        "?ConvertTexture@Renderer_1173510@@QEAAPEAUTexRes_1173510@@PEAUTexData_1173510@@@Z",
+        "??3TexData_1173510@@SAXPEAX_K@Z",
+        "?Release@TexFactory_1173510@@QEAAXXZ",
+        "??1TexFactoryPtr_1173510@@QEAA@XZ",
+        "??1?$OutPtr_1173510@UOutObj_1173510@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

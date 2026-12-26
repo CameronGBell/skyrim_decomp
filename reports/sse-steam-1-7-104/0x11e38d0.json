@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "fe14d78596a6b20fc0686dbf485dbaca51e93588df91c75e8f152ff98621798d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/BSNavmeshMath_11fa5f0.h",
+          "reconstruction/unmapped/support/NavMesh_11e38d0.cpp",
+          "reconstruction/unmapped/support/NavMesh_11e38d0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "994ddd56e4ff5e7c3df386111eb36f2c5d1005ac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "b30fa4e5511287822f739cee715328e3ab9f3ae6",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "809215405e8f501618b0995d99e9ec464ce83d4f966b62e14c47c06ee5bd34db",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "34ea0e7f3c2a3de2fbf8e185d1472faa50464d4f6ace20704b8524c319541335",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51915698029,
+    "rva": "0x11e38d0",
+    "schema": 2,
+    "source_sha256": "db30933ad5d96af8a6b346296b801134bfa5c719aac58bc3ef01b0facb0a6bf0",
+    "status": "pass",
+    "symbols": [
+      "?TestTriangle@NavMesh_11e38d0@@QEBAXGAEBUPoint3_11e38d0@@PEAVNavMeshVisitor_11e38d0@@AEAM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "809215405e8f501618b0995d99e9ec464ce83d4f966b62e14c47c06ee5bd34db",
+      "normalized_sha256": "34ea0e7f3c2a3de2fbf8e185d1472faa50464d4f6ace20704b8524c319541335",
+      "rva": 18757840,
+      "size": 369
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/NavMesh_11e38d0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-neon",
+  "function_id": "sse-steam-1-7-104-0x11e38d0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "33f350a96d6aee79802e307d09e819c360dc1215731204a797aa1897fe3cbffe",
+          "code_sections": 1,
+          "object_sha256": "fe14d78596a6b20fc0686dbf485dbaca51e93588df91c75e8f152ff98621798d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 8,
+          "code_bytes_exact": 361,
+          "code_bytes_total": 369,
+          "eh": {
+            "bytes": 24,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 2
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18757840,
+          "size": 369,
+          "symbol": "?TestTriangle@NavMesh_11e38d0@@QEBAXGAEBUPoint3_11e38d0@@PEAVNavMeshVisitor_11e38d0@@AEAM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/NavMesh_11e38d0.cpp",
+          "source_revision": "db30933ad5d96af8a6b346296b801134bfa5c719aac58bc3ef01b0facb0a6bf0"
+        },
+        "symbol_map_sha256": "10ccac67a37fbfc4a5393f1f57a36c9f58088ea0308a38af27edbf868f00b082",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x11e38d0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/NavMesh_11e38d0.cpp",
+    "digest": "db30933ad5d96af8a6b346296b801134bfa5c719aac58bc3ef01b0facb0a6bf0",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/BSNavmeshMath_11fa5f0.h",
+      "reconstruction/unmapped/support/NavMesh_11e38d0.cpp",
+      "reconstruction/unmapped/support/NavMesh_11e38d0.h"
+    ]
+  },
+  "submitter": "kobabyte",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/10ccac67a37fbfc4a5393f1f57a36c9f58088ea0308a38af27edbf868f00b082.json",
+    "sha256": "10ccac67a37fbfc4a5393f1f57a36c9f58088ea0308a38af27edbf868f00b082"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

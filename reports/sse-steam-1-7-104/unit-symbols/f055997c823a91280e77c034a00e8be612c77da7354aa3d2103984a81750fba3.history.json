@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f055997c823a91280e77c034a00e8be612c77da7354aa3d2103984a81750fba3.json",
+  "versions": [
+    {
+      "sha256": "f055997c823a91280e77c034a00e8be612c77da7354aa3d2103984a81750fba3",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?GetAverage@@YA?AUhkVector4@@AEBU?$hkArray@UhkVector4@@@@@Z"
+      ]
+    }
+  ]
+}

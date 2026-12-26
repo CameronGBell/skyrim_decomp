@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "c38378f0a77e72788cdf0c146e162b45e77fecc5db403dcc2a6c5e6c3405f4a1",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/BSTDerivedCreator.h",
+          "reconstruction/skyrim/ai/movement/MovementMessageMovementTypeChange_7a70f0.h",
+          "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.cpp",
+          "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.h",
+          "reconstruction/unmapped/support/FreeFunction_120f0d0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "91c75dd7821a81a40b3315f065b8722c1514a4e7",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "ba6817ed4140a96eaeace8f0d9b07cb45010e369",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e3f5a52d77c7764364e1c44c9c3e2a68888f6c669745314f0c5f178a43dfecdc",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b774ec497937953a38ecbe37e233ead991a8ed4d8d6f8884b99a1ba59040cb75",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51921204094,
+    "rva": "0x121c810",
+    "schema": 2,
+    "source_sha256": "53d7040b599995a4d40d0d86b2cbc11b7230b05b7dfb6602045cf79d3f334d9b",
+    "status": "pass",
+    "symbols": [
+      "?SetNewPath@MovementPathManagerAgentStaticAvoider@@UEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e3f5a52d77c7764364e1c44c9c3e2a68888f6c669745314f0c5f178a43dfecdc",
+      "normalized_sha256": "b774ec497937953a38ecbe37e233ead991a8ed4d8d6f8884b99a1ba59040cb75",
+      "rva": 18991120,
+      "size": 447
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x121c810",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "8ab72d298499a96a1d08f6efce956aa913ece60b4df5644f8e4b8af49441a207",
+          "code_sections": 1,
+          "object_sha256": "c38378f0a77e72788cdf0c146e162b45e77fecc5db403dcc2a6c5e6c3405f4a1"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 419,
+          "code_bytes_total": 447,
+          "eh": {
+            "bytes": 72,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 7
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 48,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18991120,
+          "size": 447,
+          "symbol": "?SetNewPath@MovementPathManagerAgentStaticAvoider@@UEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.cpp",
+          "source_revision": "53d7040b599995a4d40d0d86b2cbc11b7230b05b7dfb6602045cf79d3f334d9b"
+        },
+        "symbol_map_sha256": "f31ddad38dadef56115a26a4c32f791639f731160449f6de0dfbcb9869919fdb",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x121c810"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.cpp",
+    "digest": "53d7040b599995a4d40d0d86b2cbc11b7230b05b7dfb6602045cf79d3f334d9b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/BSTDerivedCreator.h",
+      "reconstruction/skyrim/ai/movement/MovementMessageMovementTypeChange_7a70f0.h",
+      "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.cpp",
+      "reconstruction/skyrim/ai/movement/MovementPathManagerAgentStaticAvoider_121c810.h",
+      "reconstruction/unmapped/support/FreeFunction_120f0d0.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/f31ddad38dadef56115a26a4c32f791639f731160449f6de0dfbcb9869919fdb.json",
+    "sha256": "f31ddad38dadef56115a26a4c32f791639f731160449f6de0dfbcb9869919fdb"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

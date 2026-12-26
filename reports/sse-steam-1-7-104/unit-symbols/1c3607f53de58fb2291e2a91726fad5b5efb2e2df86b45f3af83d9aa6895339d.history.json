@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c3607f53de58fb2291e2a91726fad5b5efb2e2df86b45f3af83d9aa6895339d.json",
+  "versions": [
+    {
+      "sha256": "1c3607f53de58fb2291e2a91726fad5b5efb2e2df86b45f3af83d9aa6895339d",
+      "base": null,
+      "added": [
+        "?stbi__getn@StbImageB@@YAHPEAUstbi__context@@PEAEH@Z",
+        "memcpy"
+      ]
+    }
+  ]
+}

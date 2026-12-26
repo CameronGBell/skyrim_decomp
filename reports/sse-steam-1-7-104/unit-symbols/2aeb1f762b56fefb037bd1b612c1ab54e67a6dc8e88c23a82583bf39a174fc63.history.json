@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2aeb1f762b56fefb037bd1b612c1ab54e67a6dc8e88c23a82583bf39a174fc63.json",
+  "versions": [
+    {
+      "sha256": "2aeb1f762b56fefb037bd1b612c1ab54e67a6dc8e88c23a82583bf39a174fc63",
+      "base": null,
+      "added": [
+        "?GeneratePaletteUnquantized@D3DX_BC6H@DirectX@@CAXPEBUEncodeParams@12@_KQEAVINTColor@2@@Z",
+        "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "?g_aWeights4@DirectX@@3QBHB",
+        "?g_aWeights3@DirectX@@3QBHB"
+      ]
+    }
+  ]
+}

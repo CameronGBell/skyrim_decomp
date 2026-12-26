@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2eb697f15ffb75d373ff81eb0ddc2ad82859f6e34ea9a91220edbc83819a1c46.json",
+  "versions": [
+    {
+      "sha256": "2eb697f15ffb75d373ff81eb0ddc2ad82859f6e34ea9a91220edbc83819a1c46",
+      "base": null,
+      "added": [
+        "?Functiona02570@@YAXPEAVIVirtualMachine@BSScript@@IPEAVActor@@PEAVTESFaction@@H@Z",
+        "?Function69d450@Actor@@QEAAXPEAVTESFaction@@C@Z",
+        "?kNoFaction1995af0@@3QBDB"
+      ]
+    }
+  ]
+}

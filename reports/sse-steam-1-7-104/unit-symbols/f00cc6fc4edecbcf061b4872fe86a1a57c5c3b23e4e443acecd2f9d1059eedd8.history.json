@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f00cc6fc4edecbcf061b4872fe86a1a57c5c3b23e4e443acecd2f9d1059eedd8.json",
+  "versions": [
+    {
+      "sha256": "f00cc6fc4edecbcf061b4872fe86a1a57c5c3b23e4e443acecd2f9d1059eedd8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@CombatBehaviorSequence@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?ReadBSFixedString@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
+        "?Function875510@CombatBehaviorTreeNode@@QEBAIAEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

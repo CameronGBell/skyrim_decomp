@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3eaaaaab": {
+      "rva": 25776996,
+      "size": null
+    },
+    "?TakeBack@NavmeshEdit124cc60@@QEAA_NPEAVMesh124cc60@@PEBUUndoData124cc60@@@Z": {
+      "rva": 19188832,
+      "size": 98
+    },
+    "?IsCentreInTriangles@NavmeshEdit124cc60@@QEAA_NAEBG00@Z": {
+      "rva": 19200240,
+      "size": 193
+    },
+    "?Function11e1ee0@Obj11e1ed0@@QEAAXGG@Z": {
+      "rva": 18751200,
+      "size": null
+    },
+    "?Resize_4c0f60@@YA_NPEAUArray4c0f60@@I@Z": {
+      "rva": 4984672,
+      "size": null
+    },
+    "?Op4c0ee0@BSTArrayResizeTrivial1@@SA_NPEAUBSTArrayHeap@@I@Z": {
+      "rva": 4984544,
+      "size": null
+    },
+    "?IsPointInTriangles@NavmeshEdit124cc60@@QEAA_NAEBVNiPoint3@@@Z": {
+      "rva": 19200656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3eaaaaab",
+        "rva": "0x1895364",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TakeBack@NavmeshEdit124cc60@@QEAA_NPEAVMesh124cc60@@PEBUUndoData124cc60@@@Z",
+        "rva": "0x124cc60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsCentreInTriangles@NavmeshEdit124cc60@@QEAA_NAEBG00@Z",
+        "rva": "0x124f8f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11e1ee0@Obj11e1ed0@@QEAAXGG@Z",
+        "rva": "0x11e1ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize_4c0f60@@YA_NPEAUArray4c0f60@@I@Z",
+        "rva": "0x4c0f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op4c0ee0@BSTArrayResizeTrivial1@@SA_NPEAUBSTArrayHeap@@I@Z",
+        "rva": "0x4c0ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPointInTriangles@NavmeshEdit124cc60@@QEAA_NAEBVNiPoint3@@@Z",
+        "rva": "0x124fa90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

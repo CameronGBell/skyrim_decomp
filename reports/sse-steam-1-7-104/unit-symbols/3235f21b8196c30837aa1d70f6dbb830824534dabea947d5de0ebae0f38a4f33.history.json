@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3235f21b8196c30837aa1d70f6dbb830824534dabea947d5de0ebae0f38a4f33.json",
+  "versions": [
+    {
+      "sha256": "3235f21b8196c30837aa1d70f6dbb830824534dabea947d5de0ebae0f38a4f33",
+      "base": null,
+      "added": [
+        "?Function140bd80@@YAXPEAUTimerScope140bd80@@@Z",
+        "_Query_perf_frequency",
+        "_Query_perf_counter"
+      ]
+    }
+  ]
+}

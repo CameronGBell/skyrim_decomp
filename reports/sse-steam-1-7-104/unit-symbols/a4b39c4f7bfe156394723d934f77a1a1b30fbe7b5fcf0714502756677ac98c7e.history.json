@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4b39c4f7bfe156394723d934f77a1a1b30fbe7b5fcf0714502756677ac98c7e.json",
+  "versions": [
+    {
+      "sha256": "a4b39c4f7bfe156394723d934f77a1a1b30fbe7b5fcf0714502756677ac98c7e",
+      "base": null,
+      "added": [
+        "?LoadAndPatch@TagfilePatch_c2c330@@SAHPEAX0PEAUErrorInfo_c2c330@@0@Z",
+        "??0BinaryReader_c2c330@@QEAA@XZ",
+        "?Read@BinaryReader_c2c330@@QEAA?AUReadResult_c2c330@@PEAX0@Z",
+        "??1ReadResult_c2c330@@QEAA@XZ",
+        "?g_patchManager_c2c330@@3PEAUPatchManager_c2c330@@EA",
+        "?PrePatch_c2c330@@YAHPEAXPEAUErrorInfo_c2c330@@PEAUPatchManager_c2c330@@0@Z",
+        "?ApplyPatches@PatchManager_c2c330@@QEAAHPEAX0@Z",
+        "?g_patchError_c2c330@@3QBDB",
+        "?Assign@StringPtr_c2c330@@QEAAXPEBD@Z"
+      ]
+    }
+  ]
+}

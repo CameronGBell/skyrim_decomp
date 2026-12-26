@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c24d931aa4ae3cd8da67a4711dc0e0979efed627f8976655558c7a9c3c7501b8.json",
+  "versions": [
+    {
+      "sha256": "c24d931aa4ae3cd8da67a4711dc0e0979efed627f8976655558c7a9c3c7501b8",
+      "base": null,
+      "added": [
+        "?SetTetrahedron@Simplexcc6520@@QEAAXPEBUhkVector4@@00@Z",
+        "?BuildFaces@Simplexcc6520@@QEAAXXZ"
+      ]
+    }
+  ]
+}

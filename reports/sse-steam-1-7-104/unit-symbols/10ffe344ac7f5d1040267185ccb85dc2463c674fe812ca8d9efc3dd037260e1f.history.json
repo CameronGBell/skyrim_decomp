@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10ffe344ac7f5d1040267185ccb85dc2463c674fe812ca8d9efc3dd037260e1f.json",
+  "versions": [
+    {
+      "sha256": "10ffe344ac7f5d1040267185ccb85dc2463c674fe812ca8d9efc3dd037260e1f",
+      "base": null,
+      "added": [
+        "?Insert@Highlighter_e76280@@QEAAPEAUHighlightDesc_e76280@@PEAU2@@Z",
+        "?InsertAt@HighlightArray_e76280@@QEAAX_KAEBUHighlightDesc_e76280@@@Z"
+      ]
+    }
+  ]
+}

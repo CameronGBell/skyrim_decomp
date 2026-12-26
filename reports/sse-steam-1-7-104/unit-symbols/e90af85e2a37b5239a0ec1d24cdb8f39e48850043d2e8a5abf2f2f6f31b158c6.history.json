@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e90af85e2a37b5239a0ec1d24cdb8f39e48850043d2e8a5abf2f2f6f31b158c6.json",
+  "versions": [
+    {
+      "sha256": "e90af85e2a37b5239a0ec1d24cdb8f39e48850043d2e8a5abf2f2f6f31b158c6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function787f60@@YAPEAUSubObj787f60@@PEAXI@Z",
+        "?LookupForm787f60@@YAPEAUForm787f60@@I@Z"
+      ]
+    }
+  ]
+}

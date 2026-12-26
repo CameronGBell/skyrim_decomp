@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2b763dd1b076a311f76b2e796d617ce2671ba987f4dd2da0a20bc220032fecb.json",
+  "versions": [
+    {
+      "sha256": "e2b763dd1b076a311f76b2e796d617ce2671ba987f4dd2da0a20bc220032fecb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?PushInputContext@ControlMap_cef8a0@@QEAAXW4InputContextID@@@Z",
+        "?Functioncf2a40@ContextStackcf2a40@@QEAA_NIAEBW4InputContextID@@@Z",
+        "??_7?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@6B@",
+        "?Functionce0a20@ArrayBasecef8a0@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

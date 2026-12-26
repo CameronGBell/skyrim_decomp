@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/999596217446bd82a1e40bc6dbacdcd6db57b99627854bc84bed17dc37a34e3d.json",
+  "versions": [
+    {
+      "sha256": "999596217446bd82a1e40bc6dbacdcd6db57b99627854bc84bed17dc37a34e3d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Process@BSProceduralLightningTasklet_ffe8f0@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function1005cd0@LightningInput1005cd0@@QEAA_NPEAVLightningData1005cd0@@@Z",
+        "?Function1006000@LightningOutput1006000@@QEAAXPEAVLightningData1005cd0@@@Z",
+        "?Function1005640@LightningData1005cd0@@QEAAPEAVLightningGeometry1005640@@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

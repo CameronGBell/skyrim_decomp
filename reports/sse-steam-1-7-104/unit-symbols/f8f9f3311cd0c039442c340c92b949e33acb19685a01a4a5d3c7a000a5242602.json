@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function1026330@@YAHPEB_WIPEAX@Z": {
+      "rva": 16933680,
+      "size": 244
+    },
+    "?GetWICFactory_1026330@@YAPEAUImagingFactory_1026330@@XZ": {
+      "rva": 16911008,
+      "size": null
+    },
+    "?DecodeMetadata_1026330@@YAHIPEAUBitmapDecoder_1026330@@PEAUFrameDecode_1026330@@PEAX2@Z": {
+      "rva": 16936560,
+      "size": null
+    },
+    "??1?$ComPtr_1026330@UBitmapDecoder_1026330@@@@QEAA@XZ": {
+      "rva": 16936176,
+      "size": null
+    },
+    "??1?$ComPtr_1026330@UFrameDecode_1026330@@@@QEAA@XZ": {
+      "rva": 16936320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1026330@@YAHPEB_WIPEAX@Z",
+        "rva": "0x1026330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWICFactory_1026330@@YAPEAUImagingFactory_1026330@@XZ",
+        "rva": "0x1020aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DecodeMetadata_1026330@@YAHIPEAUBitmapDecoder_1026330@@PEAUFrameDecode_1026330@@PEAX2@Z",
+        "rva": "0x1026e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr_1026330@UBitmapDecoder_1026330@@@@QEAA@XZ",
+        "rva": "0x1026cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ComPtr_1026330@UFrameDecode_1026330@@@@QEAA@XZ",
+        "rva": "0x1026d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

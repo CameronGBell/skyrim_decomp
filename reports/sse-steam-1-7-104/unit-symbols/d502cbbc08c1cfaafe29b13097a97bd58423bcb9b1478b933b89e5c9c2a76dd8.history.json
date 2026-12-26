@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d502cbbc08c1cfaafe29b13097a97bd58423bcb9b1478b933b89e5c9c2a76dd8.json",
+  "versions": [
+    {
+      "sha256": "d502cbbc08c1cfaafe29b13097a97bd58423bcb9b1478b933b89e5c9c2a76dd8",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?BindResourceKey@GFxResourceWeakLib_d07810@@QEAA?AW4ResolveState_d07810@@PEAUBindHandle_d07810@@AEBVResourceKey_d07810@@@Z",
+        "?Find_d06360@ResourceTable_d07810@@QEAAPEAUResourceNode_d07810@@AEBVResourceKey_d07810@@@Z",
+        "?Remove_d064a0@ResourceTable_d07810@@QEAAXAEBVResourceKey_d07810@@@Z",
+        "?g_globalHeap_d07810@@3PEAVGlobalHeap_d07810@@EA",
+        "??_7RefCountCore_d07810@@6B@",
+        "??_7ResourceSlot_d07810@@6B@",
+        "??0ErrorString_d07810@@QEAA@XZ",
+        "??0ResolveEvent_d07810@@QEAA@_N0@Z",
+        "?AddRef@RefCountCore_d07810@@QEAAXXZ",
+        "?Release@RefCountCore_d07810@@QEAAXXZ",
+        "?Add_d06040@ResourceTable_d07810@@QEAAXPEAXAEBUResourceNode_d07810@@@Z"
+      ]
+    }
+  ]
+}

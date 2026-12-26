@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "one plain draft of the whole function"
+      ],
+      "still_differs": "the target has the code of the array store of 0xee3840 inlined",
+      "suspected_cause": "guess: the store of the array class is visible where this function is compiled",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

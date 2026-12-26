@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbad981d4dc583ba1bca6cbe5e6209aa72e74d80815f53b627580a70653b645f.json",
+  "versions": [
+    {
+      "sha256": "dbad981d4dc583ba1bca6cbe5e6209aa72e74d80815f53b627580a70653b645f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0RequestJob_1425410@@QEAA@AEBVSessionHolder_1425410@@PEAXAEBQEAX$$QEAVMovedCallback14252e0@@@Z",
+        "??_7JobBase_1425410@@6B@",
+        "??0AsyncOperation_1425410@@QEAA@XZ",
+        "??_7JobNode_1425410@@6B@",
+        "?g_memoryHooks3356368@@3UMemoryHooks@@A",
+        "??_7RefMutex_1425410@@6B@",
+        "??0Mutex12ed460@@QEAA@XZ",
+        "??_7RequestJob_1425410@@6BJobBase_1425410@@@",
+        "??_7RequestJob_1425410@@6BJobNode_1425410@@@",
+        "??_7?$InstanceCounted@UCounted33513f0@@@@6B@",
+        "?live@?$InstanceCounted@UCounted33513f0@@@@2VInstanceCounter@@A",
+        "??_7SessionHolder_1425410@@6B@",
+        "??0MovedCallback14252e0@@QEAA@$$QEAV0@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "??1JobBase_1425410@@UEAA@XZ",
+        "??1JobNode_1425410@@UEAA@XZ",
+        "??1SessionHolder_1425410@@UEAA@XZ",
+        "??1MovedCallback14252e0@@QEAA@XZ",
+        "??1RefMutexBase_1425410@@UEAA@XZ"
+      ]
+    }
+  ]
+}

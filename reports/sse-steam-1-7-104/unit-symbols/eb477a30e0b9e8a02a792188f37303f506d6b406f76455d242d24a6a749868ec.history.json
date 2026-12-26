@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb477a30e0b9e8a02a792188f37303f506d6b406f76455d242d24a6a749868ec.json",
+  "versions": [
+    {
+      "sha256": "eb477a30e0b9e8a02a792188f37303f506d6b406f76455d242d24a6a749868ec",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatManager@@QEAA@XZ",
+        "??_7?$NiTPrimitiveArray@PEAVCombatGroup@@@@6B@",
+        "??0BSReadWriteLock@@QEAA@XZ",
+        "?Function8512d0@CombatManager@@QEAAXXZ",
+        "??1?$NiTPrimitiveArray@PEAVCombatGroup@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

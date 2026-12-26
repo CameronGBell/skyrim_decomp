@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0bb8f0e36dc197eb35de1a1891bdcb88f64fbd20db712d588389ec9b43680d4.json",
+  "versions": [
+    {
+      "sha256": "e0bb8f0e36dc197eb35de1a1891bdcb88f64fbd20db712d588389ec9b43680d4",
+      "base": null,
+      "added": [
+        "?SetFirstFlag@Ownere00740@@QEAAXE@Z",
+        "?Callee0d4fb80@@YAXPEAVLinked0d4fb80@@@Z"
+      ]
+    }
+  ]
+}

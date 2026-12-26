@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c5eb9ce0b348b866eecb1be1000fdc11f79c6d176e9c8b9aef2cbab5d4bcc993.json",
+  "versions": [
+    {
+      "sha256": "c5eb9ce0b348b866eecb1be1000fdc11f79c6d176e9c8b9aef2cbab5d4bcc993",
+      "base": null,
+      "added": [
+        "__imp_rand",
+        "__CxxFrameHandler3",
+        "?Function59e110@@YAPEAUImageBuffer_59e110@@HHPEBX@Z",
+        "?g_memoryManagerState_59e110@@3IA",
+        "?g_memoryManager_59e110@@3UMemoryManager_59e110@@A",
+        "?EnsureInit@MemoryManager_59e110@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager_59e110@@QEAAPEAX_KI_N@Z",
+        "memcpy",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

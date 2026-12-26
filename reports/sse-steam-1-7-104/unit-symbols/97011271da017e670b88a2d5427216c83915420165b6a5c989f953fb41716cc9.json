@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-pvs5w4qd-d6hn63jr-7jqmlx4j-u6jklkek-jq2y7cmx-ce5hytyz-2gwa": {
+      "rva": 719312,
+      "size": 248
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?GetDiveBombSpeedControllerClassKey_8b0d30@@YAIXZ": {
+      "rva": 9112880,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VDiveBombSpeedController@@VCombatObject@@@@UCombatObjectManager_aea40@@@@6B@": {
+      "rva": 26606280,
+      "size": null
+    },
+    "local-yp6ernob-shyejbcz-g3bulhnz-jzng6bei-rlp6gzk6-i4r6uk5z-azsa": {
+      "rva": 52777824,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4HA": {
+      "rva": 52773544,
+      "size": null
+    },
+    "?singleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4V2@A": {
+      "rva": 52767360,
+      "size": null
+    },
+    "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z": {
+      "rva": 8443632,
+      "size": null
+    },
+    "??_7?$AutoRegisterCombatObject_aea40@VDiveBombSpeedController@@@@6B@": {
+      "rva": 26606344,
+      "size": null
+    },
+    "local-4cu5ffp5-34z5ximj-allmfojp-cz7wjgv3-qjcm6lbu-he442rz4-dpta": {
+      "rva": 24782032,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Sentinel_20b96b0@@3PAPEAXA": {
+      "rva": 34313904,
+      "size": null
+    },
+    "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV1@XZ@YAXXZ": {
+      "rva": 24777280,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VDiveBombSpeedController@@VCombatObject@@@@UEAA@XZ": {
+      "rva": 9105936,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-pvs5w4qd-d6hn63jr-7jqmlx4j-u6jklkek-jq2y7cmx-ce5hytyz-2gwa",
+        "rva": "0xaf9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDiveBombSpeedControllerClassKey_8b0d30@@YAIXZ",
+        "rva": "0x8b0d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VDiveBombSpeedController@@VCombatObject@@@@UCombatObjectManager_aea40@@@@6B@",
+        "rva": "0x195fac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-yp6ernob-shyejbcz-g3bulhnz-jzng6bei-rlp6gzk6-i4r6uk5z-azsa",
+        "rva": "0x3255360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4HA",
+        "rva": "0x32542a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV2@XZ@4V2@A",
+        "rva": "0x3252a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "rva": "0x80d6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCombatObject_aea40@VDiveBombSpeedController@@@@6B@",
+        "rva": "0x195fb08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-4cu5ffp5-34z5ximj-allmfojp-cz7wjgv3-qjcm6lbu-he442rz4-dpta",
+        "rva": "0x17a24d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_20b96b0@@3PAPEAXA",
+        "rva": "0x20b96b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@UCombatObjectManager_aea40@@@@SAPEAV1@XZ@YAXXZ",
+        "rva": "0x17a1240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VDiveBombSpeedController@@VCombatObject@@@@UEAA@XZ",
+        "rva": "0x8af210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

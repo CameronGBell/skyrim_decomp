@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/da5ea26d3afa4684b26561abf38d6e1f318e1ab4eb33dfd70e3d484f6dd78ae7.json",
+  "versions": [
+    {
+      "sha256": "da5ea26d3afa4684b26561abf38d6e1f318e1ab4eb33dfd70e3d484f6dd78ae7",
+      "base": null,
+      "added": [
+        "__real@3eaaaaab",
+        "?TakeBack@NavmeshEdit124cc60@@QEAA_NPEAVMesh124cc60@@PEBUUndoData124cc60@@@Z",
+        "?IsCentreInTriangles@NavmeshEdit124cc60@@QEAA_NAEBG00@Z",
+        "?Function11e1ee0@Obj11e1ed0@@QEAAXGG@Z",
+        "?Resize_4c0f60@@YA_NPEAUArray4c0f60@@I@Z",
+        "?Op4c0ee0@BSTArrayResizeTrivial1@@SA_NPEAUBSTArrayHeap@@I@Z",
+        "?IsPointInTriangles@NavmeshEdit124cc60@@QEAA_NAEBVNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetUserGeoID": {
+      "rva": 24937240,
+      "size": null
+    },
+    "__imp_GetGeoInfoW": {
+      "rva": 24937248,
+      "size": null
+    },
+    "__imp_wcstombs_s": {
+      "rva": 24939632,
+      "size": null
+    },
+    "?Function12b4c50@@YAHXZ": {
+      "rva": 19614800,
+      "size": 161
+    },
+    "?Function13161b0@@YAHPEBD@Z": {
+      "rva": 20013488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetUserGeoID",
+        "rva": "0x17c8318",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetGeoInfoW",
+        "rva": "0x17c8320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_wcstombs_s",
+        "rva": "0x17c8c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12b4c50@@YAHXZ",
+        "rva": "0x12b4c50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13161b0@@YAHPEBD@Z",
+        "rva": "0x13161b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

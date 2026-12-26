@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e83153e2337bde7b074a749962736cbe1ed90f5ee716be7fc06d46ed47250136.json",
+  "versions": [
+    {
+      "sha256": "e83153e2337bde7b074a749962736cbe1ed90f5ee716be7fc06d46ed47250136",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?SetMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z",
+        "?SetCenterOfMassChanger@@YAXAEAVContactOwnerb86be0@@PEBUBodyb86be0@@1AEAVConstraintOwnerb86be0@@AEBUhkVector4f@@3@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerSetMassChanger@@3QBDB",
+        "?FindModifier@ConstraintInstanceb86be0@@QEAAPEAUModifierAtomb70950@@W4AtomType@hkpConstraintAtom@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?AddModifier@ConstraintInstanceb86be0@@QEAAXAEAVConstraintOwnerb86be0@@PEAUModifierAtomb70950@@@Z",
+        "?g_timerEnd@@3QBDB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function5b0f00@Obj5b0f00@@SAXXZ": {
+      "rva": 5967616,
+      "size": 439
+    },
+    "?Function5b57a0@Obj5b0f00@@SAXXZ": {
+      "rva": 5986208,
+      "size": 418
+    },
+    "?ModManagerMenuMode@@3IA": {
+      "rva": 52498872,
+      "size": null
+    },
+    "?ModManagerMenuRefresh@@YAXXZ": {
+      "rva": 5991392,
+      "size": null
+    },
+    "?ModManagerMenuQueue@@3UModManagerMenuState@@A": {
+      "rva": 52498976,
+      "size": null
+    },
+    "?ModManagerMenuHas@ModManagerMenuState@@QEAA_NI@Z": {
+      "rva": 5702272,
+      "size": null
+    },
+    "?ModManagerMenuData@@3PEAXEA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?ModManagerMenuRequireReady@@3_NA": {
+      "rva": 34292280,
+      "size": null
+    },
+    "?ModManagerMenuReady@@3_NA": {
+      "rva": 52626722,
+      "size": null
+    },
+    "??_7?$_Func_impl_no_alloc@P6AXW4BNetResult@BSPlatform@@@ZXW412@@std@@6B@": {
+      "rva": 26168408,
+      "size": null
+    },
+    "?ModManagerMenuDownloadDone@@YAXW4BNetResult@BSPlatform@@@Z": {
+      "rva": 5969248,
+      "size": null
+    },
+    "?ModManagerMenuSchedule@ModManagerMenuState@@QEAAXV?$function@$$A6AXW4BNetResult@BSPlatform@@@Z@std@@@Z": {
+      "rva": 5701584,
+      "size": null
+    },
+    "?ModManagerMenuBusy@@3_NA": {
+      "rva": 52499229,
+      "size": null
+    },
+    "?ModManagerMenuUpdate@@YAXXZ": {
+      "rva": 5984832,
+      "size": null
+    },
+    "?ModManagerMenuLoad@@YAXXZ": {
+      "rva": 5969888,
+      "size": null
+    },
+    "?g_ModManagerMenuEmpty@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?ModManagerMenuText@@3PEBDEB": {
+      "rva": 52498936,
+      "size": null
+    },
+    "?g_ModManagerMenuMethod@@3QBDB": {
+      "rva": 26145328,
+      "size": null
+    },
+    "?ModManagerMenuRoot@@3PEAXEA": {
+      "rva": 52498880,
+      "size": null
+    },
+    "?ModManagerMenuMovie@@3PEAXEA": {
+      "rva": 52498864,
+      "size": null
+    },
+    "?ModManagerMenuInvoke@@YAXPEAX00PEBDPEAUModManagerMenuValue@@_K_N@Z": {
+      "rva": 13590880,
+      "size": null
+    },
+    "?ModManagerMenuClear@ModManagerMenuState@@QEAAXI@Z": {
+      "rva": 5702256,
+      "size": null
+    },
+    "?ModManagerMenuRelease@@YAXPEAXPEAUModManagerMenuValue@@PEBD@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "??1ModManagerMenuValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b0f00@Obj5b0f00@@SAXXZ",
+        "rva": "0x5b0f00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5b57a0@Obj5b0f00@@SAXXZ",
+        "rva": "0x5b57a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuMode@@3IA",
+        "rva": "0x32111b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuRefresh@@YAXXZ",
+        "rva": "0x5b6be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuQueue@@3UModManagerMenuState@@A",
+        "rva": "0x3211220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuHas@ModManagerMenuState@@QEAA_NI@Z",
+        "rva": "0x570280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuData@@3PEAXEA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuRequireReady@@3_NA",
+        "rva": "0x20b4238",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuReady@@3_NA",
+        "rva": "0x3230522",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$_Func_impl_no_alloc@P6AXW4BNetResult@BSPlatform@@@ZXW412@@std@@6B@",
+        "rva": "0x18f4c58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuDownloadDone@@YAXW4BNetResult@BSPlatform@@@Z",
+        "rva": "0x5b1560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuSchedule@ModManagerMenuState@@QEAAXV?$function@$$A6AXW4BNetResult@BSPlatform@@@Z@std@@@Z",
+        "rva": "0x56ffd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuBusy@@3_NA",
+        "rva": "0x321131d",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuUpdate@@YAXXZ",
+        "rva": "0x5b5240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuLoad@@YAXXZ",
+        "rva": "0x5b17e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ModManagerMenuEmpty@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuText@@3PEBDEB",
+        "rva": "0x32111f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ModManagerMenuMethod@@3QBDB",
+        "rva": "0x18ef230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuRoot@@3PEAXEA",
+        "rva": "0x32111c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuMovie@@3PEAXEA",
+        "rva": "0x32111b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuInvoke@@YAXPEAX00PEBDPEAUModManagerMenuValue@@_K_N@Z",
+        "rva": "0xcf6160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuClear@ModManagerMenuState@@QEAAXI@Z",
+        "rva": "0x570270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModManagerMenuRelease@@YAXPEAXPEAUModManagerMenuValue@@PEBD@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ModManagerMenuValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddImpact@BeamProjectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z": {
+      "rva": 8258656,
+      "size": 321
+    },
+    "?CheckImpactTarget_8002d0@Projectile_7e0460@@SA_NPEAVTESObjectREFR@@PEAVhkpCollidable@@PEAV1@PEAVTESBoundObject@@@Z": {
+      "rva": 8389328,
+      "size": null
+    },
+    "?SendEvent@?$BSTEventSource@UBeamProjectileImpactEvent_7e0460@@@@QEAAXPEBUBeamProjectileImpactEvent_7e0460@@@Z": {
+      "rva": 8262080,
+      "size": null
+    },
+    "?AddImpact@Projectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z": {
+      "rva": 8389648,
+      "size": null
+    },
+    "?UpdateAfterImpact_802580@Projectile_7e0460@@QEAAXM@Z": {
+      "rva": 8398208,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddImpact@BeamProjectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z",
+        "rva": "0x7e0460",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckImpactTarget_8002d0@Projectile_7e0460@@SA_NPEAVTESObjectREFR@@PEAVhkpCollidable@@PEAV1@PEAVTESBoundObject@@@Z",
+        "rva": "0x8002d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@?$BSTEventSource@UBeamProjectileImpactEvent_7e0460@@@@QEAAXPEBUBeamProjectileImpactEvent_7e0460@@@Z",
+        "rva": "0x7e11c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddImpact@Projectile_7e0460@@QEAAPEAUImpactData_7e0460@@PEAVTESObjectREFR@@AEBVNiPoint3@@1PEAVhkpCollidable@@H_N@Z",
+        "rva": "0x800410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateAfterImpact_802580@Projectile_7e0460@@QEAAXM@Z",
+        "rva": "0x802580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

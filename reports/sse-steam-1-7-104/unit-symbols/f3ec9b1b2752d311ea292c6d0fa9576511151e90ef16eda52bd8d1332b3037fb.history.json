@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f3ec9b1b2752d311ea292c6d0fa9576511151e90ef16eda52bd8d1332b3037fb.json",
+  "versions": [
+    {
+      "sha256": "f3ec9b1b2752d311ea292c6d0fa9576511151e90ef16eda52bd8d1332b3037fb",
+      "base": null,
+      "added": [
+        "__real@3d2aaaab",
+        "?StartWaiting@PlayerCharacter_7414c0@@QEAAXH@Z",
+        "?g_saveOnWait20bc7a8@@3_NA",
+        "?g_saveLoad3223e60@@3PEAVSaveLoadManager623160@@EA",
+        "?Function623160@SaveLoadManager623160@@QEAAXXZ",
+        "?g_calendar21a05d0@@3PEAVCalendar646020@@EA",
+        "?Function646020@Calendar646020@@QEAAMXZ",
+        "?Function1da8f0@ScriptEventSourceHolder1da8f0@@SAPEAV1@XZ",
+        "?Function76e430@WaitStartSource76e430@@QEAAXPEBUWaitStartEvent76e430@@@Z",
+        "?g_unk3244c85@@3_NA",
+        "?g_unk20b7468@@3_NA"
+      ]
+    }
+  ]
+}

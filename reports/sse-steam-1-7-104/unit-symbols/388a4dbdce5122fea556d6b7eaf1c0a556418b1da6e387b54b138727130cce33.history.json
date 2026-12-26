@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/388a4dbdce5122fea556d6b7eaf1c0a556418b1da6e387b54b138727130cce33.json",
+  "versions": [
+    {
+      "sha256": "388a4dbdce5122fea556d6b7eaf1c0a556418b1da6e387b54b138727130cce33",
+      "base": null,
+      "added": [
+        "local-m7sg2zs4-hbovmtxn-7qr6zb42-5edjkll3-ixumr4g3-iorrzgkb-sptq",
+        "_Init_thread_epoch",
+        "?g_BGSMusicPaletteTrackKey_31df618@@3IA",
+        "?kBGSMusicPaletteTrackName_18337b8@@3QBDB",
+        "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VBGSMusicPaletteTrack@@VBSIMusicTrack@@@@V?$BSTCreateFactoryManager@IVBSIMusicTrack@@$07@@@@6B@",
+        "local-hl6yuoys-psojjeho-tszoie7j-mugxowtq-il34evao-4zhoswjs-u5tq",
+        "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBSIMusicTrack@@$07@@@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBSIMusicTrack@@$07@@@@SAPEAV2@XZ@4V2@A",
+        "?Function325110@BGSMusicPaletteTrack_325110@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterCreator_1c710@VBGSMusicPaletteTrack@@V?$BSTCreateFactoryManager@IVBSIMusicTrack@@$07@@@@6B@",
+        "local-h5ioumjd-mps2v3df-qm4xqy2i-43cjqrpg-mujxhmrf-qynyh24h-h4gq",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_207e308@@3PAPEAXA",
+        "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBSIMusicTrack@@$07@@@@SAPEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1?$BSTDerivedCreator@VBGSMusicPaletteTrack@@VBSIMusicTrack@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

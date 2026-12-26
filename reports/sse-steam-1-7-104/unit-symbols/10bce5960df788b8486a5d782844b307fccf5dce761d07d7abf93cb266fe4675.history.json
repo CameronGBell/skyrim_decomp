@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10bce5960df788b8486a5d782844b307fccf5dce761d07d7abf93cb266fe4675.json",
+  "versions": [
+    {
+      "sha256": "10bce5960df788b8486a5d782844b307fccf5dce761d07d7abf93cb266fe4675",
+      "base": null,
+      "added": [
+        "?Function326aa0@BGSMusicSingleTrack@@SAXPEAUFloatArray326aa0@@PEBUCompare326aa0@@II@Z"
+      ]
+    }
+  ]
+}

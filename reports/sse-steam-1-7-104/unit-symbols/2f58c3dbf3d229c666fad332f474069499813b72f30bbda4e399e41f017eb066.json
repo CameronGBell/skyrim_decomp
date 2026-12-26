@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$_Med3_unchecked@PEAUExternalIdAccountInfo@bnet@@UByExternalId13c0d20@@@std@@YAXPEAUExternalIdAccountInfo@bnet@@00UByExternalId13c0d20@@@Z": {
+      "rva": 20712736,
+      "size": 184
+    },
+    "?CompareText128ec10@@YAHPEBD0@Z": {
+      "rva": 19459088,
+      "size": null
+    },
+    "?swap@bnet@@YAXAEAUExternalIdAccountInfo@1@0@Z": {
+      "rva": 20717120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$_Med3_unchecked@PEAUExternalIdAccountInfo@bnet@@UByExternalId13c0d20@@@std@@YAXPEAUExternalIdAccountInfo@bnet@@00UByExternalId13c0d20@@@Z",
+        "rva": "0x13c0d20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareText128ec10@@YAHPEBD0@Z",
+        "rva": "0x128ec10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?swap@bnet@@YAXAEAUExternalIdAccountInfo@1@0@Z",
+        "rva": "0x13c1e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

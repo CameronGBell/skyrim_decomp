@@ -1,0 +1,222 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "e536a2ad6fae2b5d1f93d49e9f88d6b355f638976887654512bafd08d1b4a36a",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/ByteOrder.h",
+          "reconstruction/skyrim/ai/BGSOverridePackCollection.h",
+          "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.cpp",
+          "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.h",
+          "reconstruction/skyrim_shared/forms/BGSListForm.h",
+          "reconstruction/skyrim_shared/forms/TESFile.h",
+          "reconstruction/skyrim_shared/forms/TESFileNumbers.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "51fbb7b22a1c9b365f3acd951720815207a387d1",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "65bab65bb1855f4244c0137805539c3bc4359c56",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "983b11e2dc417d34b971ad7f0d5f34052fce03839c4145775db4cb6ae56b796b",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c6449116bba921e2de16e263797d981be3000d45253f011c23ca9ba8097c3364",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51918553853,
+    "rva": "0x1dab60",
+    "schema": 2,
+    "source_sha256": "fde3cc13963e8ec1976d1fc2db530fe9b6efaa60ece9aed6a2d223388a8f4d20",
+    "status": "pass",
+    "symbols": [
+      "?LoadChunk@BGSOverridePackCollection@@QEAAXPEAVTESFile@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "983b11e2dc417d34b971ad7f0d5f34052fce03839c4145775db4cb6ae56b796b",
+      "normalized_sha256": "c6449116bba921e2de16e263797d981be3000d45253f011c23ca9ba8097c3364",
+      "rva": 1944416,
+      "size": 357
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-5",
+  "function_id": "sse-steam-1-7-104-0x1dab60",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d5c42875a66d69499e17967a7f8e30139528249ff60e78431f0a297a34935914",
+          "code_sections": 2,
+          "object_sha256": "e536a2ad6fae2b5d1f93d49e9f88d6b355f638976887654512bafd08d1b4a36a"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 329,
+          "code_bytes_total": 357,
+          "eh": {
+            "bytes": 84,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23281568,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 7,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1944416,
+          "size": 357,
+          "symbol": "?LoadChunk@BGSOverridePackCollection@@QEAAXPEAVTESFile@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.cpp",
+          "source_revision": "fde3cc13963e8ec1976d1fc2db530fe9b6efaa60ece9aed6a2d223388a8f4d20"
+        },
+        "symbol_map_sha256": "a0cf76f4b21c5a36933da62c5c5fea466857fec8a48cbe1b5c5b8336f1b57ef0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1dab60"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.cpp",
+    "digest": "fde3cc13963e8ec1976d1fc2db530fe9b6efaa60ece9aed6a2d223388a8f4d20",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/ByteOrder.h",
+      "reconstruction/skyrim/ai/BGSOverridePackCollection.h",
+      "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.cpp",
+      "reconstruction/skyrim/ai/BGSOverridePackCollection_1dab60.h",
+      "reconstruction/skyrim_shared/forms/BGSListForm.h",
+      "reconstruction/skyrim_shared/forms/TESFile.h",
+      "reconstruction/skyrim_shared/forms/TESFileNumbers.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a0cf76f4b21c5a36933da62c5c5fea466857fec8a48cbe1b5c5b8336f1b57ef0.json",
+    "sha256": "a0cf76f4b21c5a36933da62c5c5fea466857fec8a48cbe1b5c5b8336f1b57ef0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

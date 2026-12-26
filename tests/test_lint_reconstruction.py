@@ -386,6 +386,9 @@ class LintTests(unittest.TestCase):
             header = path
         header.write_text(header.read_text() + '// compared at RVA 0x9000\n')
         self.assertTrue(any('XAPOBase range' in p for p in self.problems()))
+        # A change to the header alone is held too: the lint of that one file reads the pair.
+        found = lint.lint_tree(self.root, [header.relative_to(self.root).as_posix()])
+        self.assertTrue(any('XAPOBase range' in p for p in found))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.

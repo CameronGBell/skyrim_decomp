@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/276f062b69d614db406ebdd6549f0bd343d85327f489a62d80ef18168eee2b87.json",
+  "versions": [
+    {
+      "sha256": "276f062b69d614db406ebdd6549f0bd343d85327f489a62d80ef18168eee2b87",
+      "base": null,
+      "added": [
+        "?CollectActiveAabbs@Sweep3Axis_c0d060@@QEBAXAEAUSweepAabbArray_c0d060@@@Z",
+        "?g_allocator_c0d060@@3UAllocator_c0d060@@A",
+        "?Reserve_c0d060@@YAXPEAUAllocator_c0d060@@PEAUSweepAabbArray_c0d060@@HH@Z",
+        "?ConvertNode@Sweep3Axis_c0d060@@QEBAXPEBUSweepNode_c0d060@@PEAUSweepAabb_c0d060@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetClosestPoints@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdPointCollector@@@Z": {
+      "rva": 11754256,
+      "size": 468
+    },
+    "?GetPenetrations@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdBodyPairCollector@@@Z": {
+      "rva": 11754736,
+      "size": 468
+    },
+    "??0hkpCollisionFilter@@QEAA@XZ": {
+      "rva": 11783584,
+      "size": null
+    },
+    "??_7NullCollisionFilterb35b10@@6BhkReferencedObjectInlineView@@@": {
+      "rva": 27158816,
+      "size": null
+    },
+    "??_7NullCollisionFilterb35b10@@6BCollidableFilterLayout@ResearchLayouts@@@": {
+      "rva": 27158856,
+      "size": null
+    },
+    "??_7NullCollisionFilterb35b10@@6BShapeCollectionFilterLayout@ResearchLayouts@@@": {
+      "rva": 27158880,
+      "size": null
+    },
+    "??_7NullCollisionFilterb35b10@@6BRayShapeCollectionFilterLayout@ResearchLayouts@@@": {
+      "rva": 27158920,
+      "size": null
+    },
+    "??_7NullCollisionFilterb35b10@@6BRayCollidableFilterLayout@ResearchLayouts@@@": {
+      "rva": 27158944,
+      "size": null
+    },
+    "??_7ConvexListFilterb35b10@@6B@": {
+      "rva": 27158664,
+      "size": null
+    },
+    "?Functionb3b520@@YAPEAUTinyLeafObjb3b520@@PEAU1@@Z": {
+      "rva": 11777312,
+      "size": null
+    },
+    "??_7hkBaseObject@@6B@": {
+      "rva": 25299864,
+      "size": null
+    },
+    "??1hkpCollisionFilter@@UEAA@XZ": {
+      "rva": 11783920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetClosestPoints@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdPointCollector@@@Z",
+        "rva": "0xb35b10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPenetrations@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdBodyPairCollector@@@Z",
+        "rva": "0xb35cf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpCollisionFilter@@QEAA@XZ",
+        "rva": "0xb3cda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NullCollisionFilterb35b10@@6BhkReferencedObjectInlineView@@@",
+        "rva": "0x19e6920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NullCollisionFilterb35b10@@6BCollidableFilterLayout@ResearchLayouts@@@",
+        "rva": "0x19e6948",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NullCollisionFilterb35b10@@6BShapeCollectionFilterLayout@ResearchLayouts@@@",
+        "rva": "0x19e6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NullCollisionFilterb35b10@@6BRayShapeCollectionFilterLayout@ResearchLayouts@@@",
+        "rva": "0x19e6988",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NullCollisionFilterb35b10@@6BRayCollidableFilterLayout@ResearchLayouts@@@",
+        "rva": "0x19e69a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ConvexListFilterb35b10@@6B@",
+        "rva": "0x19e6888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb3b520@@YAPEAUTinyLeafObjb3b520@@PEAU1@@Z",
+        "rva": "0xb3b520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBaseObject@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkpCollisionFilter@@UEAA@XZ",
+        "rva": "0xb3cef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

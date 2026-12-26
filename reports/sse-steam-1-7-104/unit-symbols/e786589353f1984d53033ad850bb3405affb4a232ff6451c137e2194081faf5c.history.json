@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e786589353f1984d53033ad850bb3405affb4a232ff6451c137e2194081faf5c.json",
+  "versions": [
+    {
+      "sha256": "e786589353f1984d53033ad850bb3405affb4a232ff6451c137e2194081faf5c",
+      "base": null,
+      "added": [
+        "?CastRayWithCollector@ConvexTranslateShape_b42470@@QEBAXAEBURayInput_b42470@@AEBUCollectorInput_b42470@@AEAUCollector_b42470@@@Z",
+        "?SetMul@Transform_b42470@@QEAAXAEBU1@0@Z"
+      ]
+    }
+  ]
+}

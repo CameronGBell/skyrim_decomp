@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetMachineAndIDFromTransitionInfo@@YA_NAEAVhkbStateMachine@@AEBVhkbBehaviorGraph@@AEBUTransitionInfo@1@AEAU?$BSTTuple@PEAVhkbStateMachine@@PEAVhkbBehaviorGraph@@@@AEAH@Z": {
+      "rva": 12451200,
+      "size": 247
+    },
+    "?getStateIndex@hkbStateMachine@@QEBAHH@Z": {
+      "rva": 11487792,
+      "size": null
+    },
+    "?getGlobalTransitionData@hkbBehaviorGraph@@QEBAPEBVGlobalTransitionData@1@XZ": {
+      "rva": 11331792,
+      "size": null
+    },
+    "?getNodeTemplate@hkbBehaviorGraph@@QEBAPEBVhkbNode@@PEBV2@@Z": {
+      "rva": 11331168,
+      "size": null
+    },
+    "?getWithDefault@hkMapUint64@@QEBA_K_K0@Z": {
+      "rva": 11168096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetMachineAndIDFromTransitionInfo@@YA_NAEAVhkbStateMachine@@AEBVhkbBehaviorGraph@@AEBUTransitionInfo@1@AEAU?$BSTTuple@PEAVhkbStateMachine@@PEAVhkbBehaviorGraph@@@@AEAH@Z",
+        "rva": "0xbdfd80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getStateIndex@hkbStateMachine@@QEBAHH@Z",
+        "rva": "0xaf4a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getGlobalTransitionData@hkbBehaviorGraph@@QEBAPEBVGlobalTransitionData@1@XZ",
+        "rva": "0xace8d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getNodeTemplate@hkbBehaviorGraph@@QEBAPEBVhkbNode@@PEBV2@@Z",
+        "rva": "0xace660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getWithDefault@hkMapUint64@@QEBA_K_K0@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

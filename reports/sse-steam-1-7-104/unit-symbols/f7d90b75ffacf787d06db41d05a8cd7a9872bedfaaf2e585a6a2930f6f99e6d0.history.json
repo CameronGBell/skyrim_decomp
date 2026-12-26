@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f7d90b75ffacf787d06db41d05a8cd7a9872bedfaaf2e585a6a2930f6f99e6d0.json",
+  "versions": [
+    {
+      "sha256": "f7d90b75ffacf787d06db41d05a8cd7a9872bedfaaf2e585a6a2930f6f99e6d0",
+      "base": null,
+      "added": [
+        "?Functionfa8580@NiPSysBoundUpdateModifier@@QEAAXMAEBUMeshParticleData_fa8580@@@Z",
+        "?FuncFa8f20@NiPSysBoundUpdateModifier@@QEAAXG@Z",
+        "?Merge@NiBound@@QEAAXPEBV1@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B"
+      ]
+    }
+  ]
+}

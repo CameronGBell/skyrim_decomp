@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ca0afc27fedff38d62a6003675342df11019d9a58ee32133504ef6916fae2a5.json",
+  "versions": [
+    {
+      "sha256": "2ca0afc27fedff38d62a6003675342df11019d9a58ee32133504ef6916fae2a5",
+      "base": null,
+      "added": [
+        "?Equals@RecordSet_ab3f20@@QEBA?AUBool_ab3f20@@AEBV1@@Z",
+        "?EqualA_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "?EqualB_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "?EqualC_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "?EqualD_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z",
+        "?EqualE_ab3f20@@YA?AUBool_ab3f20@@AEBUArraySlot_ab3f20@@0@Z"
+      ]
+    }
+  ]
+}
