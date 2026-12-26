@@ -5,6 +5,8 @@
 // 0x1194c00 Scaleform::HeapPT::AllocEngine_1194c00::allocSegmentLocked
 // CI hash: 0x1194c00 ?allocSegmentLocked@AllocEngine_1194c00@HeapPT@Scaleform@@QEAAPEAUHeapSegment_1194c00@Heap@3@I_K00PEA_N@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_5_o2.cpp:902
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142140000_0_f4.cpp:1 resembles Locker::Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142140000_0_f4.cpp:1 resembles Locker::~Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Scaleform::HeapPT::AllocEngine_1194c00::allocSegmentLocked.
 #include "AllocEngine_1194c00.h"
 
