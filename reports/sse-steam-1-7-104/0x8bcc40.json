@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "30a7dd7ab1eef43fbd182099357bc87ceaeebae4e8f61de9a7f15ecb699cd4ad",
+        "object_sha256": "b4ad1fdb6d65d3deda02403f22960def7572eb0f0debe250c8619ddf35ada9de",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcc40.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51938618002,
     "rva": "0x8bcc40",
     "schema": 2,
-    "source_sha256": "b734be3ef967cfac50d84da9afbd2ae7f3b77a64191a002b7eea82429bb2a08a",
+    "source_sha256": "8d9fd0b0cc5818cd46841b10ca930ba9f74f4c9360ecd9f458a43bf5b579a801",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatDisableActionController@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "03cee5d150c1efebe4fcf899dc6e33d722fba95ba2414fd0f6d52b7dde7660fd",
           "code_sections": 3,
-          "object_sha256": "30a7dd7ab1eef43fbd182099357bc87ceaeebae4e8f61de9a7f15ecb699cd4ad"
+          "object_sha256": "b4ad1fdb6d65d3deda02403f22960def7572eb0f0debe250c8619ddf35ada9de"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcc40.cpp",
-          "source_revision": "b734be3ef967cfac50d84da9afbd2ae7f3b77a64191a002b7eea82429bb2a08a"
+          "source_revision": "8d9fd0b0cc5818cd46841b10ca930ba9f74f4c9360ecd9f458a43bf5b579a801"
         },
         "symbol_map_sha256": "044c6cce504c73afb2aa609cb95da5166df459fbb9a3d3d59ff6d717f158b70e",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcc40.cpp",
-    "digest": "b734be3ef967cfac50d84da9afbd2ae7f3b77a64191a002b7eea82429bb2a08a",
+    "digest": "8d9fd0b0cc5818cd46841b10ca930ba9f74f4c9360ecd9f458a43bf5b579a801",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcc40.cpp",

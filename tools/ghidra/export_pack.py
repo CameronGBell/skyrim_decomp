@@ -294,28 +294,38 @@ def next_boundary(img, end):
     return img.pdata_begins[i] if i < len(img.pdata_begins) else end + 0x10000
 
 
-def switch_tables(img, rva, code_end, referenced):
+def switch_tables(img, rva, code_end, referenced, following=False):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
     the next 4-byte boundary after int3 or nop alignment. A byte index table follows it when the function
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
-    length is not encoded anywhere, so it runs to int3 padding or the next .pdata entry.
+    length is not encoded anywhere, so it runs to int3 padding, a referenced aligned address or the next
+    .pdata entry. A function with several switches has the next dword table behind that, at an aligned
+    address it references (#5326); `following` takes those too, for a caller that needs the size and not
+    one contiguous table. Returns (end, number of dword entries).
     """
     limit = next_boundary(img, code_end)
-    start = (code_end + 3) & ~3
-    if start + 8 > limit or not is_table_alignment(img.read(code_end, start - code_end)):
-        return code_end, 0
-    pos, entries = start, 0
-    while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
-        pos += 4
-        entries += 1
-    if entries < 2:
-        return code_end, 0
-    if pos in referenced:
-        while pos < limit and img.read(pos, 1)[0] < entries:
-            pos += 1
-    return pos, entries
+    end, total = code_end, 0
+    while True:
+        start = (end + 3) & ~3
+        if start + 8 > limit or total and start not in referenced or not is_table_alignment(img.read(end, start - end)):
+            return end, total
+        pos, entries = start, 0
+        while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
+            pos += 4
+            entries += 1
+        if entries < 2:
+            return end, total
+        total += entries
+        if pos in referenced:
+            first = pos
+            while (pos < limit and img.read(pos, 1)[0] < entries
+                    and not (pos > first and not pos & 3 and pos in referenced)):
+                pos += 1
+        end = pos
+        if not following:
+            return end, total
 
 
 def tables_in_range(img, rva, end, referenced):
@@ -912,7 +922,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
     data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
-    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs},
+                                      following=True)
     if not tables:
         tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva
