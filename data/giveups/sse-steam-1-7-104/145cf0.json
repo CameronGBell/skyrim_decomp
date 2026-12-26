@@ -16,6 +16,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "4 local builds, then stopped"
+      ],
+      "still_differs": "The target reads each value from memory around the byte swap. Best: 237 of 276 bytes long, no score",
+      "suspected_cause": "known byte-swap wall of the record loaders",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
