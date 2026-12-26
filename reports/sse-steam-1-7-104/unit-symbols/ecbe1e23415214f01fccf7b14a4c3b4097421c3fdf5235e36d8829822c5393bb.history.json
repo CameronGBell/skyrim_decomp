@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ecbe1e23415214f01fccf7b14a4c3b4097421c3fdf5235e36d8829822c5393bb.json",
+  "versions": [
+    {
+      "sha256": "ecbe1e23415214f01fccf7b14a4c3b4097421c3fdf5235e36d8829822c5393bb",
+      "base": null,
+      "added": [
+        "?Get@GFxHandleTable@@QEAA?AV?$GPtr@VGRefCountNTSImpl@@@@I@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

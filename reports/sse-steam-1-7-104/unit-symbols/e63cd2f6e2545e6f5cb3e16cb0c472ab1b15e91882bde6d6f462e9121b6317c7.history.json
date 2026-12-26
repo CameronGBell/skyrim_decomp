@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e63cd2f6e2545e6f5cb3e16cb0c472ab1b15e91882bde6d6f462e9121b6317c7.json",
+  "versions": [
+    {
+      "sha256": "e63cd2f6e2545e6f5cb3e16cb0c472ab1b15e91882bde6d6f462e9121b6317c7",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?UpdateParticles@NiMeshParticleSystem@@QEAAXPEAX@Z",
+        "?UpdateBase@NiMeshParticleSystem@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

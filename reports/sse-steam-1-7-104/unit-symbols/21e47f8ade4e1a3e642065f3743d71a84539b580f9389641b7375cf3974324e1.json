@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ValidPackListForQuestFilter@BGSOverridePackCollection@@SA_NPEAVTESForm@@PEAVTESQuest@@@Z": {
+      "rva": 1945280,
+      "size": 265
+    },
+    "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z": {
+      "rva": 1989344,
+      "size": null
+    },
+    "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z": {
+      "rva": 1993984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ValidPackListForQuestFilter@BGSOverridePackCollection@@SA_NPEAVTESForm@@PEAVTESQuest@@@Z",
+        "rva": "0x1daec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+        "rva": "0x1e5ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+        "rva": "0x1e6d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

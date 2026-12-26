@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Draw@UIRenderer@@SAXPEBX@Z": {
+      "rva": 22884800,
+      "size": 88
+    },
+    "?g_batchKind@@3HA": {
+      "rva": 57257136,
+      "size": null
+    },
+    "?g_batch@@3PEAUUIBatch@@EA": {
+      "rva": 57257440,
+      "size": null
+    },
+    "?End@UIBatch@@QEAAXXZ": {
+      "rva": 18357168,
+      "size": null
+    },
+    "?g_device@@3PEAVUIDevice@@EA": {
+      "rva": 57257496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Draw@UIRenderer@@SAXPEBX@Z",
+        "rva": "0x15d31c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_batchKind@@3HA",
+        "rva": "0x369acb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_batch@@3PEAUUIBatch@@EA",
+        "rva": "0x369ade0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?End@UIBatch@@QEAAXXZ",
+        "rva": "0x1181bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_device@@3PEAVUIDevice@@EA",
+        "rva": "0x369ae18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

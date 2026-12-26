@@ -1,0 +1,21 @@
+{
+  "build_id": "sse-steam-1-7-104",
+  "code_section_sha256": "20229c760660562c430c2bea77a0b7c2ba9a74736a75181d2186448542a76a4d",
+  "escalation_category": "none",
+  "function_id": "sse-steam-1-7-104-0x10df430",
+  "naming_findings": [],
+  "previous_code_section_sha256": null,
+  "previous_review_sha256": null,
+  "previous_source_digest": null,
+  "review_date": "2026-12-26",
+  "review_kind": "full",
+  "review_record_schema": 3,
+  "review_sha256": "1cf00d6d779fa7d4908910847a63a422d66e1275f4c53f1a9e96808ae94a25aa",
+  "review_task_id": "pr-bot-5152-50fde3b2",
+  "reviewer_model": "claude-sonnet-5-6",
+  "rva": 17691696,
+  "size": 262,
+  "source_digest": "fd50fe80551bdb9129094aaab08d58b2a92ec70fd9912dde2414c6d76760b20a",
+  "source_digest_method": "tu-sha256-v2",
+  "verdict": "approve"
+}

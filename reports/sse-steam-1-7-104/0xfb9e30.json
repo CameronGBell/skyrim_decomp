@@ -1,0 +1,207 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "5eb75740b5edd8b7c598d2e5846a45228c3dd3061d3488a81bcd0064785f3add",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/BSGeometry_151bf00.h",
+          "reconstruction/gamebryo/nimain/NiNode_ee1330.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/gamebryo/niparticle/NiPSysEmitter_fa03b0.h",
+          "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.cpp",
+          "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "bec85acc79514b38864c58f899946751854a1454",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "b56138f259e3dd631943485713c5bf46813233d8",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "3c06033efee8aad16bc4213ef65bd7886126f120f5c2fac6cf2b094595f1da72",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "8998be575014ee6228e1b67691a8ceea67c33dc322f56ac61c0b8432d6495d50",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51880527577,
+    "rva": "0xfb9e30",
+    "schema": 2,
+    "source_sha256": "4e932ac92bb7f9c99681acf282b90dc000980acd887a4543b3dc7f3d59c3a8b4",
+    "status": "pass",
+    "symbols": [
+      "?ComputeVolumeInitialPositionAndVelocity@NiPSysSphereEmitter@@UEAAXAEAUNiTransform@@AEAUNiPoint3@@1@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "3c06033efee8aad16bc4213ef65bd7886126f120f5c2fac6cf2b094595f1da72",
+      "normalized_sha256": "8998be575014ee6228e1b67691a8ceea67c33dc322f56ac61c0b8432d6495d50",
+      "rva": 16490032,
+      "size": 508
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xfb9e30",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "30cad6b8209fd04ef2a3122015ff23164553ca8fe206190e6683711cfe4f562c",
+          "code_sections": 1,
+          "object_sha256": "5eb75740b5edd8b7c598d2e5846a45228c3dd3061d3488a81bcd0064785f3add"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 464,
+          "code_bytes_total": 508,
+          "eh": {
+            "bytes": 32,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "ADDR32NB": 4,
+            "REL32": 7
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16490032,
+          "size": 508,
+          "symbol": "?ComputeVolumeInitialPositionAndVelocity@NiPSysSphereEmitter@@UEAAXAEAUNiTransform@@AEAUNiPoint3@@1@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.cpp",
+          "source_revision": "4e932ac92bb7f9c99681acf282b90dc000980acd887a4543b3dc7f3d59c3a8b4"
+        },
+        "symbol_map_sha256": "3f64eb23b0434c856183c1a010f6103f9948b4be005201c89bdfb61ca555776d",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xfb9e30"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.cpp",
+    "digest": "4e932ac92bb7f9c99681acf282b90dc000980acd887a4543b3dc7f3d59c3a8b4",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/BSGeometry_151bf00.h",
+      "reconstruction/gamebryo/nimain/NiNode_ee1330.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/gamebryo/niparticle/NiPSysEmitter_fa03b0.h",
+      "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.cpp",
+      "reconstruction/gamebryo/niparticle/NiPSysSphereEmitter_fb9e30.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/3f64eb23b0434c856183c1a010f6103f9948b4be005201c89bdfb61ca555776d.json",
+    "sha256": "3f64eb23b0434c856183c1a010f6103f9948b4be005201c89bdfb61ca555776d"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

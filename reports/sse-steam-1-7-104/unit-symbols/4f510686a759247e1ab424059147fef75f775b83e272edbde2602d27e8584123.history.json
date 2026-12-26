@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f510686a759247e1ab424059147fef75f775b83e272edbde2602d27e8584123.json",
+  "versions": [
+    {
+      "sha256": "4f510686a759247e1ab424059147fef75f775b83e272edbde2602d27e8584123",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@34000000",
+        "?Function5400c0@@YAXPEBUPointTrack_5400c0@@MAEAUPoint3_5400c0@@AEBUPointInterpolator_5400c0@@@Z",
+        "?Functionfde8b0@@YAMG@Z",
+        "?g_object331c458@@3UPoint3_5400c0@@B"
+      ]
+    }
+  ]
+}

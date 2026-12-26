@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/101bf0f6e8a002425b31a5f01b701e3e9b91349bb8146693c71a71657b9ca452.json",
+  "versions": [
+    {
+      "sha256": "101bf0f6e8a002425b31a5f01b701e3e9b91349bb8146693c71a71657b9ca452",
+      "base": null,
+      "added": [
+        "?PrintFor@BSLog@@SAXIPEBDZZ",
+        "?Get@BSLogSink@@SAPEAV1@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

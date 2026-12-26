@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetGraphVariableBool@BShkbAnimationGraph@@QEAA_NAEBVBSFixedString@@_N@Z": {
+      "rva": 12398656,
+      "size": 185
+    },
+    "?GetCurrentVariableSetFromGraph@BShkbUtils@@YAPEAVhkbVariableValueSet@@PEAVhkbBehaviorGraph@@@Z": {
+      "rva": 12448608,
+      "size": null
+    },
+    "?HashKeyce25f0@@YAXAEAIPEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetGraphVariableBool@BShkbAnimationGraph@@QEAA_NAEBVBSFixedString@@_N@Z",
+        "rva": "0xbd3040",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentVariableSetFromGraph@BShkbUtils@@YAPEAVhkbVariableValueSet@@PEAVhkbBehaviorGraph@@@Z",
+        "rva": "0xbdf360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashKeyce25f0@@YAXAEAIPEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

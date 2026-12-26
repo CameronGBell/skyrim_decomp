@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateNode@BoundsTree16@@QEAAXPEAUTreeNode16@@GG@Z": {
+      "rva": 18045872,
+      "size": 200
+    },
+    "?Get@NodePool16@@QEAAPEAUTreeNode16@@G@Z": {
+      "rva": 18046576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateNode@BoundsTree16@@QEAAXPEAUTreeNode16@@GG@Z",
+        "rva": "0x1135bb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get@NodePool16@@QEAAPEAUTreeNode16@@G@Z",
+        "rva": "0x1135e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

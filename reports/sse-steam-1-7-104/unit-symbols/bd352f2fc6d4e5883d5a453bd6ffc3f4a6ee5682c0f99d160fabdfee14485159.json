@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetCameraPathToPlay@BGSCameraPathManager@@QEAAPEAVBGSCameraPath@@PEAVTESObjectREFR@@0AEAM@Z": {
+      "rva": 3244800,
+      "size": 312
+    },
+    "?GetFormAt@NiFormArray@@QEAAPEAVTESForm@@I@Z": {
+      "rva": 2404064,
+      "size": null
+    },
+    "?GetCameraPathToPlay@BGSCameraPath@@QEAAPEAV1@PEAVTESObjectREFR@@0@Z": {
+      "rva": 3240016,
+      "size": null
+    },
+    "?AllowsNoShots@BGSCameraPath@@QEBA_NXZ": {
+      "rva": 3239840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetCameraPathToPlay@BGSCameraPathManager@@QEAAPEAVBGSCameraPath@@PEAVTESObjectREFR@@0AEAM@Z",
+        "rva": "0x318300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFormAt@NiFormArray@@QEAAPEAVTESForm@@I@Z",
+        "rva": "0x24aee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCameraPathToPlay@BGSCameraPath@@QEAAPEAV1@PEAVTESObjectREFR@@0@Z",
+        "rva": "0x317050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllowsNoShots@BGSCameraPath@@QEBA_NXZ",
+        "rva": "0x316fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

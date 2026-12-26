@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d5bb78812cf8a5b717bd9259a994db09bfe82612f2eb89682d2943b722e34f6.json",
+  "versions": [
+    {
+      "sha256": "8d5bb78812cf8a5b717bd9259a994db09bfe82612f2eb89682d2943b722e34f6",
+      "base": null,
+      "added": [
+        "__xmm@00000000000000003f80000000000000",
+        "__CxxFrameHandler3",
+        "__imp_TlsGetValue",
+        "__xmm@000000003f8000000000000000000000",
+        "__std_terminate",
+        "?Unk_2F@bhkCharacterProxy@@UEAAPEAUbhkCinfo@@AEA_N@Z",
+        "?Unk_2E@bhkCharacterProxy@@UEAAXPEAUbhkCinfo@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "??_7bhkCharacterProxyCinfo@@6B@",
+        "?GetCinfo@hkpCharacterProxy@@QEBAXPEAVhkpCharacterProxyCinfo@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?g_hkError@@3PEAVhkError@@EA",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkpCharacterProxy@@QEAA@AEBVhkpCharacterProxyCinfo@@@Z",
+        "??_7ahkpCharacterProxy@@6BhkReferencedObject@@@",
+        "??_7ahkpCharacterProxy@@6BhkpEntityListener@@@",
+        "??_7ahkpCharacterProxy@@6BhkpPhantomListener@@@",
+        "?removeReference@hkpCharacterProxy@@QEAAXXZ",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "??1WorldLock@@QEAA@XZ",
+        "??3ahkpCharacterProxy@@SAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

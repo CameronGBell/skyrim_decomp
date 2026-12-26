@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d69b1609a48c22ead7e3f1d7b0a1a4ff493fc4d0e2e869c2b08b60b405e2149.json",
+  "versions": [
+    {
+      "sha256": "9d69b1609a48c22ead7e3f1d7b0a1a4ff493fc4d0e2e869c2b08b60b405e2149",
+      "base": null,
+      "added": [
+        "?SplitFlags@FlagNameTable@@QEBAHIAEAU?$hkArray@PEBD@@AEAI@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}
