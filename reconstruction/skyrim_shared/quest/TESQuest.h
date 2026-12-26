@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the array family through the included bscore/BSTArray_ce0a20.h, which carries sibling, sibling symbol map and CrashLogger PDB labels of its own).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the array and map families through the included bscore/BSTArray_ce0a20.h and bscore/BSTHashMap_3d5c70.h, which carry sibling, sibling symbol map and CrashLogger PDB labels of their own).
 // Code origin: original declarations incorporating the labelled community types and observed list layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,6 +26,7 @@
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTArray_ce0a20.h"
@@ -179,3 +180,5 @@ public:
     BSTArray<std::uint32_t, BSTArrayHeapAllocator> promotedRefs;     // 250
 };
 static_assert(sizeof(TESQuest) == 0x268, "layout");
+static_assert(offsetof(TESQuest, branchedDialogue) == 0x118, "TESQuest::branchedDialogue offset");
+static_assert(offsetof(TESQuest, topics) == 0x178, "TESQuest::topics offset");
