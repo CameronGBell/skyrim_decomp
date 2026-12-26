@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c63706679abce80428ec733d47c974aeaf5f4d262d19accd13b54913317ce330.json",
+  "versions": [
+    {
+      "sha256": "c63706679abce80428ec733d47c974aeaf5f4d262d19accd13b54913317ce330",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Start@OnlineClient1319670@@QEAA?AVAsyncOperationProxy@bnet@@$$QEAV?$UniquePtr@VOperation1319670@@@3@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@PEAVAsyncOperation@impl@1@@Z",
+        "??1AsyncOperationProxy@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

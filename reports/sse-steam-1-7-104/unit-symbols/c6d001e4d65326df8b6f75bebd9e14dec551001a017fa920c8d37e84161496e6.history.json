@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6d001e4d65326df8b6f75bebd9e14dec551001a017fa920c8d37e84161496e6.json",
+  "versions": [
+    {
+      "sha256": "c6d001e4d65326df8b6f75bebd9e14dec551001a017fa920c8d37e84161496e6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9458f0@InventoryMenu@@QEAAXXZ",
+        "?Function903920@ItemList@@QEAAXAEBQEAVTESBoundObject@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetInventoryChanges@TESObjectREFR@@QEBAPEAVInventoryChanges@@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?Function2394c0@InventoryChanges@@QEAAXPEAVTESBoundObject@@AEAV?$BSTArray@PEAVInventoryEntryData@@VBSTArrayHeapAllocator@@@@@Z",
+        "?Function940d00@InventoryEntryData@@QEAA_NXZ",
+        "?Function904df0@ItemList@@QEAAPEAUItem@1@PEAVInventoryEntryData@@AEBI@Z",
+        "?Function940e50@InventoryEntryData@@QEAAXPEAVGFxValue@@@Z",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@PEAVInventoryEntryData@@VBSTArrayHeapAllocator@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

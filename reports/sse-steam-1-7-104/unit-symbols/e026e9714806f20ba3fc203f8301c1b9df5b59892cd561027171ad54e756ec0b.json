@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture127f480@@@@@bnet@@$$QEAUSharedCapture127f480@@PEAX_K@Z": {
+      "rva": 19395712,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture1332790@@@@@bnet@@$$QEAUSharedCapture1332790@@PEAX_K@Z": {
+      "rva": 20129680,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture13328c0@@@@@bnet@@$$QEAUSharedCapture13328c0@@PEAX_K@Z": {
+      "rva": 20129984,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture13329f0@@@@@bnet@@$$QEAUSharedCapture13329f0@@PEAX_K@Z": {
+      "rva": 20130288,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture1333570@@@@@bnet@@$$QEAUSharedCapture1333570@@PEAX_K@Z": {
+      "rva": 20133232,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c050@@@@@bnet@@$$QEAUSharedCapture138c050@@PEAX_K@Z": {
+      "rva": 20496464,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c280@@@@@bnet@@$$QEAUSharedCapture138c280@@PEAX_K@Z": {
+      "rva": 20497024,
+      "size": 293
+    },
+    "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c860@@@@@bnet@@$$QEAUSharedCapture138c860@@PEAX_K@Z": {
+      "rva": 20498528,
+      "size": 293
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture127f480@@@@6B@": {
+      "rva": 28122048,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture127f480@@@@6B@": {
+      "rva": 28122088,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture127f480@@@@@Z": {
+      "rva": 19418672,
+      "size": null
+    },
+    "gLogChannel_20d5024": {
+      "rva": 34426916,
+      "size": null
+    },
+    "LogFilter_128c360": {
+      "rva": 19448672,
+      "size": null
+    },
+    "LogConsoleEn_128c380": {
+      "rva": 19448704,
+      "size": null
+    },
+    "LogVerbosity_128c340": {
+      "rva": 19448640,
+      "size": null
+    },
+    "Text_1acd8d0": {
+      "rva": 28104912,
+      "size": null
+    },
+    "LogConsole_12586a0": {
+      "rva": 19236512,
+      "size": null
+    },
+    "LogSinkEn_128c1a0": {
+      "rva": 19448224,
+      "size": null
+    },
+    "LogSink_12586e0": {
+      "rva": 19236576,
+      "size": null
+    },
+    "gAllocFn_3356368": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture127f480@@@@@Z": {
+      "rva": 19395200,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture1332790@@@@6B@": {
+      "rva": 28245496,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture1332790@@@@6B@": {
+      "rva": 28245536,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1332790@@@@@Z": {
+      "rva": 20166528,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1332790@@@@@Z": {
+      "rva": 20127536,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture13328c0@@@@6B@": {
+      "rva": 28245576,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture13328c0@@@@6B@": {
+      "rva": 28245616,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13328c0@@@@@Z": {
+      "rva": 20166544,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13328c0@@@@@Z": {
+      "rva": 20127600,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture13329f0@@@@6B@": {
+      "rva": 28245016,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture13329f0@@@@6B@": {
+      "rva": 28245056,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13329f0@@@@@Z": {
+      "rva": 20166560,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13329f0@@@@@Z": {
+      "rva": 20127664,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture1333570@@@@6B@": {
+      "rva": 28246136,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture1333570@@@@6B@": {
+      "rva": 28246176,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1333570@@@@@Z": {
+      "rva": 20166768,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1333570@@@@@Z": {
+      "rva": 20128496,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture138c050@@@@6B@": {
+      "rva": 28314840,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture138c050@@@@6B@": {
+      "rva": 28314872,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c050@@@@@Z": {
+      "rva": 20547328,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c050@@@@@Z": {
+      "rva": 20495184,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture138c280@@@@6B@": {
+      "rva": 28314776,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture138c280@@@@6B@": {
+      "rva": 28314808,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c280@@@@@Z": {
+      "rva": 20547360,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c280@@@@@Z": {
+      "rva": 20495312,
+      "size": null
+    },
+    "??_7?$MovedCallableBase127f480@USharedCapture138c860@@@@6B@": {
+      "rva": 28314904,
+      "size": null
+    },
+    "??_7?$MovedCallable127f480@USharedCapture138c860@@@@6B@": {
+      "rva": 28314936,
+      "size": null
+    },
+    "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c860@@@@@Z": {
+      "rva": 20547440,
+      "size": null
+    },
+    "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c860@@@@@Z": {
+      "rva": 20495632,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture127f480@@@@@bnet@@$$QEAUSharedCapture127f480@@PEAX_K@Z",
+        "rva": "0x127f480",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture1332790@@@@@bnet@@$$QEAUSharedCapture1332790@@PEAX_K@Z",
+        "rva": "0x1332790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture13328c0@@@@@bnet@@$$QEAUSharedCapture13328c0@@PEAX_K@Z",
+        "rva": "0x13328c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture13329f0@@@@@bnet@@$$QEAUSharedCapture13329f0@@PEAX_K@Z",
+        "rva": "0x13329f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture1333570@@@@@bnet@@$$QEAUSharedCapture1333570@@PEAX_K@Z",
+        "rva": "0x1333570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c050@@@@@bnet@@$$QEAUSharedCapture138c050@@PEAX_K@Z",
+        "rva": "0x138c050",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c280@@@@@bnet@@$$QEAUSharedCapture138c280@@PEAX_K@Z",
+        "rva": "0x138c280",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Bind@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SA?AV?$UniquePtr@V?$MovedCallableBase127f480@USharedCapture138c860@@@@@bnet@@$$QEAUSharedCapture138c860@@PEAX_K@Z",
+        "rva": "0x138c860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture127f480@@@@6B@",
+        "rva": "0x1ad1bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture127f480@@@@6B@",
+        "rva": "0x1ad1be8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture127f480@@@@@Z",
+        "rva": "0x1284e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "gLogChannel_20d5024",
+        "rva": "0x20d5024",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogFilter_128c360",
+        "rva": "0x128c360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogConsoleEn_128c380",
+        "rva": "0x128c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogVerbosity_128c340",
+        "rva": "0x128c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "Text_1acd8d0",
+        "rva": "0x1acd8d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogConsole_12586a0",
+        "rva": "0x12586a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogSinkEn_128c1a0",
+        "rva": "0x128c1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "LogSink_12586e0",
+        "rva": "0x12586e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "gAllocFn_3356368",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture127f480@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture127f480@@@@@Z",
+        "rva": "0x127f280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture1332790@@@@6B@",
+        "rva": "0x1aefdf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture1332790@@@@6B@",
+        "rva": "0x1aefe20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1332790@@@@@Z",
+        "rva": "0x133b780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture1332790@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1332790@@@@@Z",
+        "rva": "0x1331f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture13328c0@@@@6B@",
+        "rva": "0x1aefe48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture13328c0@@@@6B@",
+        "rva": "0x1aefe70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13328c0@@@@@Z",
+        "rva": "0x133b790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture13328c0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13328c0@@@@@Z",
+        "rva": "0x1331f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture13329f0@@@@6B@",
+        "rva": "0x1aefc18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture13329f0@@@@6B@",
+        "rva": "0x1aefc40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13329f0@@@@@Z",
+        "rva": "0x133b7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture13329f0@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture13329f0@@@@@Z",
+        "rva": "0x1331fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture1333570@@@@6B@",
+        "rva": "0x1af0078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture1333570@@@@6B@",
+        "rva": "0x1af00a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1333570@@@@@Z",
+        "rva": "0x133b870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture1333570@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture1333570@@@@@Z",
+        "rva": "0x13322f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture138c050@@@@6B@",
+        "rva": "0x1b00cd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture138c050@@@@6B@",
+        "rva": "0x1b00cf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c050@@@@@Z",
+        "rva": "0x1398700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c050@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c050@@@@@Z",
+        "rva": "0x138bb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture138c280@@@@6B@",
+        "rva": "0x1b00c98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture138c280@@@@6B@",
+        "rva": "0x1b00cb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c280@@@@@Z",
+        "rva": "0x1398720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c280@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c280@@@@@Z",
+        "rva": "0x138bbd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallableBase127f480@USharedCapture138c860@@@@6B@",
+        "rva": "0x1b00d18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$MovedCallable127f480@USharedCapture138c860@@@@6B@",
+        "rva": "0x1b00d38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Destroy@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c860@@@@@Z",
+        "rva": "0x1398770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyAndFree@?$MovedPayloadBinders127f480@USharedCapture138c860@@@@SAXPEAV?$MovedCallableBase127f480@USharedCapture138c860@@@@@Z",
+        "rva": "0x138bd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

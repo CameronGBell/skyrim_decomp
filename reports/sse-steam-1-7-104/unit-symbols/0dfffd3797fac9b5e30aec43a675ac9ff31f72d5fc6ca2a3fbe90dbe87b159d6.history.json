@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0dfffd3797fac9b5e30aec43a675ac9ff31f72d5fc6ca2a3fbe90dbe87b159d6.json",
+  "versions": [
+    {
+      "sha256": "0dfffd3797fac9b5e30aec43a675ac9ff31f72d5fc6ca2a3fbe90dbe87b159d6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ShutDown@TESQuest@@QEAAXXZ",
+        "_Init_thread_epoch",
+        "?Function3a8060@BGSScene@@QEAAX_N@Z",
+        "?Function3d44b0@TESQuest@@QEAAXXZ",
+        "?$TSS0@?1??GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ@4HA",
+        "?holder@?1??GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ@4V2@A",
+        "?SendEvent@?$BSTEventSource@UTESQuestStartStopEvent@@@@QEAAXPEBUTESQuestStartStopEvent@@@Z",
+        "??1BGSQuestInstanceText@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "_Init_thread_header",
+        "??0ScriptEventSourceHolder@@QEAA@XZ",
+        "??__Fholder@?1??GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

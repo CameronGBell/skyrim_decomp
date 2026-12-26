@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92d12a872334f67f4e5ad9b790ae43ce91674cbeb3ce7552a750eb482b3b36d8.json",
+  "versions": [
+    {
+      "sha256": "92d12a872334f67f4e5ad9b790ae43ce91674cbeb3ce7552a750eb482b3b36d8",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?ModActorValue@Actor@@QEAAXW4ACTOR_VALUE_MODIFIER@@W4ActorValue@@MPEAV1@@Z",
+        "?GetModifiers@ActorValueStorage@@QEBAPEAUModifiers@@W4ActorValue@@@Z",
+        "?AddModifiers@ActorValueStorage@@QEAAPEAUModifiers@@W4ActorValue@@@Z",
+        "?g_actorValueList219dec8@@3PEAVActorValueList@@EA",
+        "?g_epsilon17ed698@@3MB",
+        "?NotifyActorValueListeners@Actor@@QEAAXW4ActorValue@@@Z",
+        "?SendActorValueUpdate@Actor@@QEAAXW4ActorValue@@MMPEAV1@@Z",
+        "?GetAllZero@Modifiers@@QEBA_NXZ",
+        "?RemoveModifiers@ActorValueStorage@@QEAAXW4ActorValue@@@Z"
+      ]
+    }
+  ]
+}

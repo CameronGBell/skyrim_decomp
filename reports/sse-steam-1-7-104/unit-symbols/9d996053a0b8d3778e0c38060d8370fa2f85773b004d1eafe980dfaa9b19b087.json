@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ": {
+      "rva": 5134400,
+      "size": 184
+    },
+    "??0?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ": {
+      "rva": 5148384,
+      "size": 184
+    },
+    "??0?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ": {
+      "rva": 5159360,
+      "size": 184
+    },
+    "??0?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ": {
+      "rva": 19126672,
+      "size": 184
+    },
+    "??_7?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@6B@": {
+      "rva": 26074368,
+      "size": null
+    },
+    "?endOfChain@?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@2IA": {
+      "rva": 34288316,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "??0SearchSmallArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??1?$SearchStateQueue@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ": {
+      "rva": 5134592,
+      "size": null
+    },
+    "??1?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ": {
+      "rva": 5134800,
+      "size": null
+    },
+    "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@6B@": {
+      "rva": 26075672,
+      "size": null
+    },
+    "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@2IA": {
+      "rva": 34288320,
+      "size": null
+    },
+    "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ": {
+      "rva": 5149136,
+      "size": null
+    },
+    "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ": {
+      "rva": 5149344,
+      "size": null
+    },
+    "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@": {
+      "rva": 26076656,
+      "size": null
+    },
+    "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@2IA": {
+      "rva": 34288352,
+      "size": null
+    },
+    "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ": {
+      "rva": 5159552,
+      "size": null
+    },
+    "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ": {
+      "rva": 5160080,
+      "size": null
+    },
+    "??_7?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@6B@": {
+      "rva": 28093128,
+      "size": null
+    },
+    "?endOfChain@?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@2IA": {
+      "rva": 34425760,
+      "size": null
+    },
+    "??1?$SearchStateQueue@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ": {
+      "rva": 19126928,
+      "size": null
+    },
+    "??1?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ": {
+      "rva": 19127600,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "rva": "0x4e5840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "rva": "0x4e8ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "rva": "0x4eb9c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ",
+        "rva": "0x123d990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AStarSearch@UParentSpaceNode@@UTeleportLink@@$00@@6B@",
+        "rva": "0x18ddd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?endOfChain@?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@2IA",
+        "rva": "0x20b32bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SearchSmallArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchStateQueue@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "rva": "0x4e5900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchClosedTable@UParentSpaceNode@@UTeleportLink@@$00@@QEAA@XZ",
+        "rva": "0x4e59d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@6B@",
+        "rva": "0x18de218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@2IA",
+        "rva": "0x20b32c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "rva": "0x4e91d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
+        "rva": "0x4e92a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AStarSearch@UBSFastNavmeshTriLocation@@PEAX$02@@6B@",
+        "rva": "0x18de5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?endOfChain@?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@2IA",
+        "rva": "0x20b32e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchStateQueue@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "rva": "0x4eba80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchClosedTable@UBSFastNavmeshTriLocation@@PEAX$02@@QEAA@XZ",
+        "rva": "0x4ebc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@6B@",
+        "rva": "0x1acaac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?endOfChain@?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@2IA",
+        "rva": "0x20d4ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchStateQueue@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ",
+        "rva": "0x123da90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SearchClosedTable@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAA@XZ",
+        "rva": "0x123dd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

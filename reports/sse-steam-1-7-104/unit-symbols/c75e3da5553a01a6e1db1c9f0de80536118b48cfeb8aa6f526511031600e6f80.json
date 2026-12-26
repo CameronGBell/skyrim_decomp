@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VActor@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10544912,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VActor@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10545088,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VIngredientItem@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10678576,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VBGSListForm@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10682736,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESFaction@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10708960,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESForm@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10720080,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESForm@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10720256,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESNPC@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10740416,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESObjectREFR@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10843488,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESObjectREFR@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10843664,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESQuest@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10885248,
+      "size": 169
+    },
+    "?MarshallAndDispatch@?$NativeFunction0@VTESWeather@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z": {
+      "rva": 10898208,
+      "size": 169
+    },
+    "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z": {
+      "rva": 21620720,
+      "size": null
+    },
+    "??$UnpackObject@VActor@@@BSScript@@YAPEAVActor@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10541344,
+      "size": null
+    },
+    "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 21568256,
+      "size": null
+    },
+    "?Cleanup@Variable@BSScript@@QEAAXXZ": {
+      "rva": 21568000,
+      "size": null
+    },
+    "??1Variable@BSScript@@QEAA@XZ": {
+      "rva": 3409232,
+      "size": null
+    },
+    "??$UnpackObject@VIngredientItem@@@BSScript@@YAPEAVIngredientItem@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10678224,
+      "size": null
+    },
+    "??$UnpackObject@VBGSListForm@@@BSScript@@YAPEAVBGSListForm@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10682320,
+      "size": null
+    },
+    "??$UnpackObject@VTESFaction@@@BSScript@@YAPEAVTESFaction@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10708432,
+      "size": null
+    },
+    "??$UnpackObject@VTESForm@@@BSScript@@YAPEAVTESForm@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10719680,
+      "size": null
+    },
+    "??$UnpackObject@VTESNPC@@@BSScript@@YAPEAVTESNPC@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10740080,
+      "size": null
+    },
+    "??$UnpackObject@VTESObjectREFR@@@BSScript@@YAPEAVTESObjectREFR@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10840864,
+      "size": null
+    },
+    "??$UnpackObject@VTESQuest@@@BSScript@@YAPEAVTESQuest@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10884880,
+      "size": null
+    },
+    "??$UnpackObject@VTESWeather@@@BSScript@@YAPEAVTESWeather@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10897616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VActor@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa0e710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VActor@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa0e7c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VIngredientItem@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa2f130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VBGSListForm@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa30170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESFaction@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa367e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESForm@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa39350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESForm@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa39400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESNPC@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa3e2c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESObjectREFR@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa57560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESObjectREFR@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa57610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESQuest@@I@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa61880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarshallAndDispatch@?$NativeFunction0@VTESWeather@@H@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z",
+        "rva": "0xa64b20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPageForFrame@Stack@BSScript@@QEBAIPEBVStackFrame@2@@Z",
+        "rva": "0x149e7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VActor@@@BSScript@@YAPEAVActor@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa0d920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x1491b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "rva": "0x1491a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Variable@BSScript@@QEAA@XZ",
+        "rva": "0x340550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VIngredientItem@@@BSScript@@YAPEAVIngredientItem@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa2efd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VBGSListForm@@@BSScript@@YAPEAVBGSListForm@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa2ffd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESFaction@@@BSScript@@YAPEAVTESFaction@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa365d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESForm@@@BSScript@@YAPEAVTESForm@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa391c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESNPC@@@BSScript@@YAPEAVTESNPC@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa3e170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESObjectREFR@@@BSScript@@YAPEAVTESObjectREFR@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa56b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESQuest@@@BSScript@@YAPEAVTESQuest@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa61710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$UnpackObject@VTESWeather@@@BSScript@@YAPEAVTESWeather@@AEAVVariable@0@AEAVIVirtualMachine@0@@Z",
+        "rva": "0xa648d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/59420f73ab7eed4d5ac3450413be752e56978d8a332fa1cd37d72248f481a5c2.json",
+  "versions": [
+    {
+      "sha256": "59420f73ab7eed4d5ac3450413be752e56978d8a332fa1cd37d72248f481a5c2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?_Reallocate_exactly@?$vector@W4Byte128d7f0@@U?$HookAllocator12655f0@W4Byte128d7f0@@@@@std@@AEAAX_K@Z",
+        "?_Reallocate_exactly@?$vector@W4Byte12f0d80@@U?$HookAllocator12655f0@W4Byte12f0d80@@@@@std@@AEAAX_K@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@W4Byte128d7f0@@U?$HookAllocator12655f0@W4Byte128d7f0@@@@@std@@@std@@QEAAAEAU?$HookAllocator12655f0@W4Byte128d7f0@@@@XZ",
+        "?deallocate@?$HookAllocator12655f0@W4Byte128d7f0@@@@QEAAXPEAW4Byte128d7f0@@_K@Z",
+        "_CxxThrowException",
+        "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@W4Byte12f0d80@@U?$HookAllocator12655f0@W4Byte12f0d80@@@@@std@@@std@@QEAAAEAU?$HookAllocator12655f0@W4Byte12f0d80@@@@XZ",
+        "?deallocate@?$HookAllocator12655f0@W4Byte12f0d80@@@@QEAAXPEAW4Byte12f0d80@@_K@Z"
+      ]
+    }
+  ]
+}
