@@ -41,7 +41,7 @@ public:
     virtual void* requestBlock(std::size_t&, std::size_t&, unsigned, bool, const char*, int, const char*);
     virtual void release(void*, unsigned, std::size_t);
     virtual void* Reallocate(unsigned char* memory, std::size_t& size, std::size_t& alignment,
-        unsigned int event, bool accurate, std::size_t oldSize, const char* file, int line, const char* function);
+        unsigned event, bool accurate, std::size_t oldSize, const char* file, int line, const char* function);
 };
 
 void NiStandardAllocatorCopy(void*, const void*, std::size_t);

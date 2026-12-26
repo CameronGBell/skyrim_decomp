@@ -139,7 +139,6 @@ struct OptionalValue
 };
 
 // A yes or no that may be missing. Unlike OptionalValue it forgets the value when it is destroyed.
-// The function at 0x1310b10 is its destructor.
 struct OptionalFlag
 {
     // Starts without a value.

@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ServiceError, kMissingArgument, kNotReady, kNoSession, kEmptyList, ServiceSession, ServiceHolder, Release, ServiceResult, ServiceOperation, Destroy12ede90, ServiceQueue, Post13485b0, ServiceState, queue, ResponseFactory, Create, GetServiceState12fc5f0, IsServiceReady12fce70, FindSession13050d0, Unk00, Unk08, Unk10, unk08, unk10, unk18, unk20, MakeOperation, data, release, sessionId, Fail: GUESS(low) STANDIN; original names are unknown
-// CreateForSession13115a0, a_factory, a_sessionId, result: GUESS(low); names chosen here
+// CreateForSession13115a0, PostRequest13485b0, a_factory, a_sessionId, a_request, result: GUESS(low); names chosen here
+// WebRequestBase: declared and labelled in bssystem/WebRequest_1353b50.h
 // Response12da290, Response12da3f0, Response12da4a0, Response12da550, Response12da600, Response12da810, Response12da970, Response12daa20, Response12dac30, Response12dace0, Response12dae40, Response12daef0, Response12db310, Response12db3c0, Response12db520, Response12f11d0, Response12f1770, Response13108f0, Response131f370, Response131f4d0, Response131f580, Response131f6e0, Response131f840, Response13d84a0, Response13d8550: GUESS(low) STANDIN; each is named after the function that reports its failure
 #pragma once
 
@@ -91,11 +92,17 @@ public:
     static void Destroy12ede90(void* a_operation);  // 0x12ede90
 };
 
+// The base of the web requests.
+class WebRequestBase;
+
 // Runs the operations.
 class ServiceQueue
 {
 public:
     ServiceResult Post13485b0(ServiceHolder<ServiceOperation>&& a_operation);  // 0x13485b0
+
+    // The same function, for an operation that is declared whole as a web request. The merged FreeFunction_13126d0.h, too, declares it with a holder of the request base.
+    ServiceResult PostRequest13485b0(ServiceHolder<WebRequestBase>&& a_request);  // 0x13485b0
 };
 
 // The library's global state.

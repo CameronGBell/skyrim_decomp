@@ -24,7 +24,7 @@ void RenderVolumetricLightingShadowMaps(UI3DSceneManager*)
         } else if (light->Unk_08()) {
             passFlags = 0x1000000;
         }
-        // NOTE: the descriptor declares this index unsigned; here it is converted as a signed number.
+        // NOTE: ShadowSceneNode_R5B.h declares shadowmapIndex unsigned; the original converts it as a signed number.
         const std::int32_t shadowmapIndex = light->shadowmapDescriptors[0].shadowmapIndex;
         g_shadowmapSize = static_cast<float>(shadowmapIndex);
         {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/EmptySessionCall12e4980.h, unmapped/support/FreeFunction_13115a0.h, unmapped/support/ServiceQueue_13485b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its strings; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/EmptySessionCall12e4980.h, unmapped/support/FreeFunction_13115a0.h, unmapped/support/ServiceQueue_13485b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // 0x1311a20 Function1311a20
@@ -28,6 +28,6 @@ ServiceResult Function1311a20(std::uint64_t a_sessionId, const CurrencyIdList131
         return Response1310790::Fail(ServiceError::kEmptyList, std::move(response));
     }
     const OptionalFlag option;
-    return GetServiceState12fc5f0()->queue->Post13485b0(
+    return GetServiceState12fc5f0()->queue->PostRequest13485b0(
         MakeOperation<Operation139f530>(session, a_currencyIds, option, std::move(response)));
 }
