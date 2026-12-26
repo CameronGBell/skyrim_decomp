@@ -15,8 +15,8 @@ extern template WebRequest<Reply13598f0>::WebRequest(std::uint32_t, void*, std::
 
 // Starts the request with the path made from a_input, then passes a_source on twice; the second call does not require one.
 Request13599a0::Request13599a0(std::shared_ptr<Holder1305930> a_source, const Input13599a0& a_input, RequestCallback<Reply13598f0>&& a_callback) :
-    // const_cast: the merged WebRequest takes the path as a plain void pointer.
-    WebRequest<Reply13598f0>(kMethod10, const_cast<char*>(MakePath135a930(a_input).text.Get()), kPriority0, std::move(a_callback), false, false)
+    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
+    WebRequest<Reply13598f0>(kMethod10, static_cast<void*>(const_cast<char*>(MakePath135a930(a_input).text.Get())), kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
     SetHeader13d40c0(this, a_source);
