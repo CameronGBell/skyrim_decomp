@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6fe0da3da14d37a3925e3ae1e2ce4c8dfe975c2c5ea616d5da68233eaf3f1859",
+        "object_sha256": "b078c9035af146445bd5cac4e0742cd330ec13ecb8048a7fedabefb874fbba74",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -42,6 +42,7 @@
           "reconstruction/bshavok/hkContainerHeapAllocator.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkReferencedObject.h",
+          "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkVector4.h",
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
@@ -52,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "97c8f7bdefa739c25e45e516167478ea9e0f0d1e",
+    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +64,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6881ffa871f94681b282541aef6f15cb785b5abe",
+    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51853128558,
+    "run_id": 51887779028,
     "rva": "0x10b5310",
     "schema": 2,
-    "source_sha256": "ad8d28f6b5da07f309af37381913623183f169dcb35a6469083877a214e0f3ca",
+    "source_sha256": "c375836aede6e394389f50f6b019e2903e3c86a48360acb15a2db8267341f33c",
     "status": "pass",
     "symbols": [
       "?GetChildMaterial@bhkListShape_10b5310@@QEAAII@Z"
@@ -115,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "a9d4fcb2a9416cd1da2daf74ef852df61f3c71a5af99bc9ed96376d2be5aa5ed",
           "code_sections": 1,
-          "object_sha256": "6fe0da3da14d37a3925e3ae1e2ce4c8dfe975c2c5ea616d5da68233eaf3f1859"
+          "object_sha256": "b078c9035af146445bd5cac4e0742cd330ec13ecb8048a7fedabefb874fbba74"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +178,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkListShape_10b5310.cpp",
-          "source_revision": "ad8d28f6b5da07f309af37381913623183f169dcb35a6469083877a214e0f3ca"
+          "source_revision": "c375836aede6e394389f50f6b019e2903e3c86a48360acb15a2db8267341f33c"
         },
         "symbol_map_sha256": "29f38423bda2fccccfa06f6ccbeaf6522f60d9639182745311cb5f00079ab1ed",
         "target": {
@@ -190,7 +191,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkListShape_10b5310.cpp",
-    "digest": "ad8d28f6b5da07f309af37381913623183f169dcb35a6469083877a214e0f3ca",
+    "digest": "c375836aede6e394389f50f6b019e2903e3c86a48360acb15a2db8267341f33c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
@@ -205,6 +206,7 @@
       "reconstruction/bshavok/hkContainerHeapAllocator.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkReferencedObject.h",
+      "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkVector4.h",
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",

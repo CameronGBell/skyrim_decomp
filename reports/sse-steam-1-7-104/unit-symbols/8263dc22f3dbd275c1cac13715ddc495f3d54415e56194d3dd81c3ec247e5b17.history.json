@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8263dc22f3dbd275c1cac13715ddc495f3d54415e56194d3dd81c3ec247e5b17.json",
+  "versions": [
+    {
+      "sha256": "8263dc22f3dbd275c1cac13715ddc495f3d54415e56194d3dd81c3ec247e5b17",
+      "base": null,
+      "added": [
+        "?SaveHavokData@TESObjectREFR@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "?g_clonedReference_tls_0x5f8@@3PEAVTESObjectREFR@@EA",
+        "?g_cloned3D_tls_0x5f0@@3PEAVNiAVObject@@EA",
+        "?GatherHavokSaveData@TESObjectREFR@@QEAAXPEAUBGSHavokSaveData@@@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXI@Z",
+        "?Function675310@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?SaveHavokDataForCollisionObject@TESObjectREFR@@SAXPEAVbhkWorldObject@@PEAUCollisionVisitorData@@@Z",
+        "?VisitCollisionObjectTree@NiAVObject@@SAXPEAV1@PEAUCollisionVisitorData@@P6AXPEAVbhkWorldObject@@1@Z@Z"
+      ]
+    }
+  ]
+}

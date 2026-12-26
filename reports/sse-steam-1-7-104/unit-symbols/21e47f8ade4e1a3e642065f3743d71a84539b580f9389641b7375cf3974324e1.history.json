@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21e47f8ade4e1a3e642065f3743d71a84539b580f9389641b7375cf3974324e1.json",
+  "versions": [
+    {
+      "sha256": "21e47f8ade4e1a3e642065f3743d71a84539b580f9389641b7375cf3974324e1",
+      "base": null,
+      "added": [
+        "?ValidPackListForQuestFilter@BGSOverridePackCollection@@SA_NPEAVTESForm@@PEAVTESQuest@@@Z",
+        "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+        "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?CalculateItemDPS@CombatUtilities@@SAMPEAVActor@@PEAVTESForm@@1@Z": {
+      "rva": 8826912,
+      "size": 381
+    },
+    "?Function41ec50@CombatUtilities@@SAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEAVTESAmmo@@@Z": {
+      "rva": 4320336,
+      "size": null
+    },
+    "?Function387e20@TESShout@@QEBAHXZ": {
+      "rva": 3702304,
+      "size": null
+    },
+    "??_7HealthDamageFunctor@@6B@": {
+      "rva": 26489080,
+      "size": null
+    },
+    "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z": {
+      "rva": 1383696,
+      "size": null
+    },
+    "??1HealthDamageFunctor@@UEAA@XZ": {
+      "rva": 8407248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateItemDPS@CombatUtilities@@SAMPEAVActor@@PEAVTESForm@@1@Z",
+        "rva": "0x86b020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function41ec50@CombatUtilities@@SAMPEAVActorValueOwner@@PEAVTESObjectWEAP@@PEAVTESAmmo@@@Z",
+        "rva": "0x41ec50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function387e20@TESShout@@QEBAHXZ",
+        "rva": "0x387e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7HealthDamageFunctor@@6B@",
+        "rva": "0x19430f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z",
+        "rva": "0x151d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1HealthDamageFunctor@@UEAA@XZ",
+        "rva": "0x8048d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

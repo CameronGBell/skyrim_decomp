@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3558e66118ef5d965f1c01437946895f6b57b11ab50a79c9b1f1b8d529cdd1a9.json",
+  "versions": [
+    {
+      "sha256": "3558e66118ef5d965f1c01437946895f6b57b11ab50a79c9b1f1b8d529cdd1a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AttachHitEffectArt@ModelReferenceEffect@@QEAA_NXZ",
+        "?GetTargetActor@ReferenceEffect@@QEAAPEAVActor@@XZ",
+        "?SetAttachRoot@RefAttachTechniqueInput@@QEAAXPEAVNiAVObject@@@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?GetCollisionFilterInfo@Actor@@QEAA?AUFilterInfo690be0@@XZ",
+        "?AttachNodes@RefAttachTechniqueInput@@QEAA_NXZ",
+        "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

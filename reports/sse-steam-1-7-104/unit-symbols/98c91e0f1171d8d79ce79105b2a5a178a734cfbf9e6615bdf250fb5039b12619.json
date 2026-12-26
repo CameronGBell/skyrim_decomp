@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?PrepareActionAtNode@MovementAgentPathFollowerStandard@@QEAAXAEBUPathFollowerStateUpdateData@@I@Z": {
+      "rva": 18685056,
+      "size": 396
+    },
+    "?GetActionAtNode@BSPathingNode@@QEBA_NAEAV?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@@Z": {
+      "rva": 18891184,
+      "size": null
+    },
+    "?Function11d6ac0@ActorState@@QEAAMM@Z": {
+      "rva": 18705088,
+      "size": null
+    },
+    "?IsTeleportDoorNode@BSPathingNode@@QEBA_NXZ": {
+      "rva": 18890880,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ": {
+      "rva": 7056224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrepareActionAtNode@MovementAgentPathFollowerStandard@@QEAAXAEBUPathFollowerStateUpdateData@@I@Z",
+        "rva": "0x11d1c80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActionAtNode@BSPathingNode@@QEBA_NAEAV?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "rva": "0x12041b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11d6ac0@ActorState@@QEAAMM@Z",
+        "rva": "0x11d6ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTeleportDoorNode@BSPathingNode@@QEBA_NXZ",
+        "rva": "0x1204080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "rva": "0x6bab60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

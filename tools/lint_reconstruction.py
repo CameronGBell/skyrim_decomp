@@ -94,10 +94,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_digest import INCLUDE_ROOTS, STRICT_INCLUDE, logical_lines, quoted_includes  # noqa: E402
 from digest_v2 import LABEL_WORD, strip_comments  # noqa: E402
 import pdb_types  # noqa: E402
+from rva_headers import XAPOBASE_RANGE, claimed_rvas  # noqa: E402
 import unit_paths  # noqa: E402
 
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
 COMPARED_LINE = re.compile(r'^//[ \t]*0x[0-9a-fA-F]+(?:[ \t]|$)', re.M)
+# VS 2005 is admitted for one range of the image; every RVA a unit on its recipes claims must lie in it.
+CI_HASH_RVA = re.compile(r'//[ \t]*CI hash:[ \t]*(0x[0-9a-fA-F]+)')
 # `// CI hash: 0x<rva> <symbol>` binds a compared function to its decorated symbol, the same
 # mechanical content as a compared line; the form is exactly the one the CI hash job reads.
 # A drafter's record of the cookbook rules that fixed a function; counted by tools/cookbook_rank.py.
@@ -1315,6 +1318,14 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
                 and not any(f'COMMUNITY({repository}@' in text for repository in LIBRARY_NOTICES)):
             problems.append(f'{name}: the msvc-19.00.23506 recipes are for units of recorded libraries only; '
                             'label the library\'s code "COMMUNITY(<repository>@<revision>, <licence>)"')
+        if built_with and '/msvc-14.00.50727-' in built_with[0]:
+            # Both files, read with the parser of the bot and the CI hash job, so no claim they see is missed.
+            own_header = root / f'reconstruction/{area}/{cls}.h'
+            pair = [text] + ([own_header.read_bytes().decode('utf-8-sig', 'replace')] if own_header.is_file() else [])
+            rvas = claimed_rvas(pair) | {int(rva, 16) for t in pair for rva in CI_HASH_RVA.findall(t)}
+            if not rvas or any(rva not in XAPOBASE_RANGE for rva in rvas):
+                problems.append(f'{name}: the msvc-14.00.50727 recipes are for functions of the XAPOBase range only '
+                                f'(0x{XAPOBASE_RANGE.start:x} to 0x{XAPOBASE_RANGE.stop:x}); see docs/authorizations.md')
         if ('"', f'{cls}.h') not in targets:
             problems.append(f'{name}: must include its own header as #include "{cls}.h"')
         if not (root / f'reconstruction/{area}/{cls}.h').is_file():

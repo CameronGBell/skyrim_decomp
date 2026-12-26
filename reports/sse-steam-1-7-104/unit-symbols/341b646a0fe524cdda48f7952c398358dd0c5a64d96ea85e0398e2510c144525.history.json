@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/341b646a0fe524cdda48f7952c398358dd0c5a64d96ea85e0398e2510c144525.json",
+  "versions": [
+    {
+      "sha256": "341b646a0fe524cdda48f7952c398358dd0c5a64d96ea85e0398e2510c144525",
+      "base": null,
+      "added": [
+        "?SetupGeometry@BSImagespaceShaderWaterFlow@@UEAAXPEAVBSRenderPass@@I@Z",
+        "?Function1555140@ImageSpaceTexture@@QEAAXI@Z",
+        "?SetFilterMode@ImageSpaceTexture@@QEAAXI@Z",
+        "?g_currentPixelShader@@3PEAUPixelShader@BSGraphics@@EA",
+        "?g_rendererContext@@3PEAUID3D11DeviceContext@@EA",
+        "?g_flowPair3699190@@3UFlowPair@@A",
+        "?g_flowPair36991a8@@3UFlowPair@@A",
+        "?g_flowPair36991a0@@3UFlowPair@@A",
+        "?g_flow3699180@@3MA",
+        "?g_flow3699184@@3MA",
+        "?g_flow20d9650@@3MA",
+        "?g_flow20d9654@@3MA",
+        "?g_flow3699188@@3MA",
+        "?g_flowPair3699198@@3UFlowPair@@A"
+      ]
+    }
+  ]
+}

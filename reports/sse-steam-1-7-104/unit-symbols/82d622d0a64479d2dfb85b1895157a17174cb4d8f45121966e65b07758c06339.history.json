@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/82d622d0a64479d2dfb85b1895157a17174cb4d8f45121966e65b07758c06339.json",
+  "versions": [
+    {
+      "sha256": "82d622d0a64479d2dfb85b1895157a17174cb4d8f45121966e65b07758c06339",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function945050@InventoryMenu@@QEAAXXZ",
+        "??_7FxResponseArgsList@@6B@",
+        "?PushBack@?$GArray@VGFxValue@@@@QEAAXAEBVGFxValue@@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_textSetting20ad758@@3VSetting@@A",
+        "?Function9404e0@@YAXPEAVFxResponseArgsList@@PEAX1@Z",
+        "?g_methodName196f5b8@@3QBDB",
+        "?Invoke@FxDelegate@@SAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??$DestructItems@VGFxValue@@@@YAXPEAVGFxValue@@_K@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "??1FxResponseArgsList@@UEAA@XZ",
+        "??1GFxValue@@QEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ",
+        "??1?$GArray@VGFxValue@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

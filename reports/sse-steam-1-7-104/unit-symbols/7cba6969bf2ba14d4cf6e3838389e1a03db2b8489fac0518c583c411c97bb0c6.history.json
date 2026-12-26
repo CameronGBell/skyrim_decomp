@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7cba6969bf2ba14d4cf6e3838389e1a03db2b8489fac0518c583c411c97bb0c6.json",
+  "versions": [
+    {
+      "sha256": "7cba6969bf2ba14d4cf6e3838389e1a03db2b8489fac0518c583c411c97bb0c6",
+      "base": null,
+      "added": [
+        "__imp_GetTickCount",
+        "?SaveGame@DataItem@ExtraAttachedArrows3D@@QEBAXPEAVBGSSaveFormBuffer@@@Z",
+        "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetCollisionObject@NiAVObject@@QEBAPEAVbhkCollisionObject@@XZ",
+        "?GetCollisionObjectIndexInSceneGraph@@YAHPEAVNiAVObject@@PEAVbhkCollisionObject@@_N22@Z",
+        "?SaveDataEndian@BGSSaveGameBuffer@@QEAAXPEBXIII@Z",
+        "?SaveData@BGSSaveGameBuffer@@QEAAXPEBXII@Z"
+      ]
+    }
+  ]
+}

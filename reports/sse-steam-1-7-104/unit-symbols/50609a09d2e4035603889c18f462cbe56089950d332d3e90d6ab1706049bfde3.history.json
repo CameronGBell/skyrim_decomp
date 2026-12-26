@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50609a09d2e4035603889c18f462cbe56089950d332d3e90d6ab1706049bfde3.json",
+  "versions": [
+    {
+      "sha256": "50609a09d2e4035603889c18f462cbe56089950d332d3e90d6ab1706049bfde3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Enter@CombatBehaviorAcquireItem@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "??$GetSmartPointer@VTESObjectREFR@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?fCombatAcquireWeaponReachDistance@@3VSetting@@A",
+        "?GetBoundRadius@Actor@@QEAAMXZ",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@PEAVTESObjectREFR@@MI@Z",
+        "?Start@CombatPath@@QEAAXXZ",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$HandleLock@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

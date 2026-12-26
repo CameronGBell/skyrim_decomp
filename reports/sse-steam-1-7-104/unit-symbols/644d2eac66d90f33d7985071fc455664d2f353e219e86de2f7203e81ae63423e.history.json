@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/644d2eac66d90f33d7985071fc455664d2f353e219e86de2f7203e81ae63423e.json",
+  "versions": [
+    {
+      "sha256": "644d2eac66d90f33d7985071fc455664d2f353e219e86de2f7203e81ae63423e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Enter@CombatBehaviorStalk@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function8f20f0@CombatAIFormulas@@SAMPEAVActor@@@Z",
+        "?g_clock324430c@@3MA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?fCombatCloseRangeTrackTargetDistance@@3VSetting@@A",
+        "??0CombatTrackTargetAimController@@QEAA@PEAVCombatController@@IM_N@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

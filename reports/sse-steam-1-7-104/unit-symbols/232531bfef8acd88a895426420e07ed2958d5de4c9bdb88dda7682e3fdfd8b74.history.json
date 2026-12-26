@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/232531bfef8acd88a895426420e07ed2958d5de4c9bdb88dda7682e3fdfd8b74.json",
+  "versions": [
+    {
+      "sha256": "232531bfef8acd88a895426420e07ed2958d5de4c9bdb88dda7682e3fdfd8b74",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveFromDataStructures@TESForm@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?pAllForms@TESForm@@2PEAV?$BSTHashMap@IPEAVTESForm@@@@EA",
+        "?AllFormsMapLock@TESForm@@2VBSReadWriteLock@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?AllFormsEditorIDMapLock@TESForm@@2VBSReadWriteLock@@A",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?Remove@?$BSTHashMap@IPEAVTESForm@@@@QEAA_NAEBIAEAPEAVTESForm@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?gBGSSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA",
+        "?Function616ee0@BGSSaveLoadGame@@QEAAXPEAVTESForm@@@Z",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?UpdateMinTempFormId@TESDataHandler@@QEAAXI@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

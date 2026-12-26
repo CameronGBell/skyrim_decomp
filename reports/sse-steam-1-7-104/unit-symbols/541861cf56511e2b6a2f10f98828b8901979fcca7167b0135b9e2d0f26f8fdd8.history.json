@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/541861cf56511e2b6a2f10f98828b8901979fcca7167b0135b9e2d0f26f8fdd8.json",
+  "versions": [
+    {
+      "sha256": "541861cf56511e2b6a2f10f98828b8901979fcca7167b0135b9e2d0f26f8fdd8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?PopulateGraphProjectsToLoad@TESObjectREFR@@UEBA_NPEBVNiAVObject@@AEAV?$BSTArray@V?$BSStaticStringT@$0BAE@@@VBSScrapArrayAllocator@@@@@Z",
+        "?Function2eeb70@TESObjectREFR@@QEBAPEBDXZ",
+        "?RetrieveBehaviorGraphDataFrom3D@AnimationSystemUtils@@YA_NPEBVNiAVObject@@PEBDAEAVBSFixedString@@@Z",
+        "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_emptyText1b58020@@3QBDB",
+        "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReadMarker@?$MarkerReader5a3110@VOwner5a3060@@@@QEAAEXZ": {
+      "rva": 5910800,
+      "size": 197
+    },
+    "?ReadMarker@?$MarkerReader5a3110@VOwner15de200@@@@QEAAEXZ": {
+      "rva": 22921776,
+      "size": 197
+    },
+    "?Callee5a7260@Owner5a3060@@QEAAXXZ": {
+      "rva": 5927520,
+      "size": null
+    },
+    "?Callee15de4b0@Owner15de200@@QEAAXXZ": {
+      "rva": 22930608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReadMarker@?$MarkerReader5a3110@VOwner5a3060@@@@QEAAEXZ",
+        "rva": "0x5a3110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadMarker@?$MarkerReader5a3110@VOwner15de200@@@@QEAAEXZ",
+        "rva": "0x15dc230",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee5a7260@Owner5a3060@@QEAAXXZ",
+        "rva": "0x5a7260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Callee15de4b0@Owner15de200@@QEAAXXZ",
+        "rva": "0x15de4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

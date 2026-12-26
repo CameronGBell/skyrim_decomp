@@ -874,6 +874,45 @@ class AgentEndToEnd(unittest.TestCase):
                     self.assertRaises(pipeline.PipelineError):
                 attempt.recompare_local(self.task, worker, self.files, dest)
 
+    def test_rebinding_rejects_a_stale_pass_for_the_same_object_and_map(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        renamed = dict(self.task, functions=[dict(fn, symbol='missing')])
+        with mock.patch('verify_function.run', return_value=(0, 'pass')), \
+                self.assertRaisesRegex(pipeline.PipelineError, 'inputs changed'):
+            attempt.recompare_local(renamed, worker, self.files, dest)
+
+    def test_rebinding_accepts_the_extra_identity_of_an_internal_report(self):
+        import verify_function
+
+        attempt, worker, dest = self.local_object()
+        compare = verify_function.run
+
+        def internal(description, obj, record, image, report_path, diagnostics):
+            code, text = compare(description, obj, record, image, report_path, diagnostics)
+            report = json.loads(report_path.read_text())
+            report['function']['internal_identity'] = {'kind': 'static'}
+            report_path.write_text(json.dumps(report))
+            return code, text
+
+        with mock.patch.object(verify_function, 'run', internal):
+            self.assertIsNotNone(attempt.recompare_local(self.task, worker, self.files, dest))
+
+    def test_rebinding_rejects_an_object_changed_after_the_initial_hash(self):
+        import verify_function
+
+        attempt, worker, dest = self.local_object()
+        compare = verify_function.run
+
+        def changed(*args):
+            with (dest / 'candidate.obj').open('ab') as obj:
+                obj.write(b'changed')
+            return compare(*args)
+
+        with mock.patch.object(verify_function, 'run', changed), \
+                self.assertRaisesRegex(pipeline.PipelineError, 'inputs changed'):
+            attempt.recompare_local(self.task, worker, self.files, dest)
+
     def test_ssh_stub_sends_only_plain_tokens_and_no_source(self):
         code, out, dest, worker, transport = self.run_one('ssh')
         self.assertEqual(code, 0, out)

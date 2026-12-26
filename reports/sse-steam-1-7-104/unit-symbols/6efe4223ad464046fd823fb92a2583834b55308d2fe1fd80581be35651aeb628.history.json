@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6efe4223ad464046fd823fb92a2583834b55308d2fe1fd80581be35651aeb628.json",
+  "versions": [
+    {
+      "sha256": "6efe4223ad464046fd823fb92a2583834b55308d2fe1fd80581be35651aeb628",
+      "base": null,
+      "added": [
+        "?Deactivate@BSEventOnDeactivateModifier@@QEAAXAEBVhkbContext@@@Z",
+        "?Find@IdTable@hkbSymbolIdMap@@QEBA_K_K0@Z",
+        "?SetCapacity@?$hkQueue@VhkbEvent@@@@AEAAXH@Z"
+      ]
+    }
+  ]
+}

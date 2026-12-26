@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0fb26b9885125174325926a3c93d071ca058c9872409d053c77af7e287f90d0.json",
+  "versions": [
+    {
+      "sha256": "c0fb26b9885125174325926a3c93d071ca058c9872409d053c77af7e287f90d0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitActorLocation@BGSProcedureSit@@UEBAXAEAVBGSProcessContext@@AEAVBGSVisitProceduresInitActorLocation@@@Z",
+        "?GetParam@ParameterArray@@QEBAPEAVIPackageData@@IPEBVBGSPackageDataList@@@Z",
+        "?Function4964f0@BGSVisitProceduresInitActorLocation@@QEAAXPEBVIAITarget@@@Z",
+        "?Function673b40@Actor@@QEBA_NXZ",
+        "?Function725300@ActorProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function2ffa60@TESObjectREFR@@QEBA_NXZ",
+        "?SetFlyState@Actor@@QEAA_NW4FLY_STATE@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

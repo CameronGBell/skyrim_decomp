@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "89d2a31d6acfba47d79b08e481c769fb9d1ee3148d87f050f03d279a8fc64460",
+        "object_sha256": "1b7678740bb7021bf272f99484cc15ea988e1e2a5a5764322d62ac87a86bcff7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/PointThinning1119190.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "10e99bfacc40c0272558cda9fecf16c2bb74eca4",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b790f786036123e8f7c2d3d6557b5318b117f238",
+    "head_sha": "eca96360c3ef28312d118acb3ea41b5981b5cd31",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "96b6b0da5a04c591a6865a7b216326411d0f2cc49b9842020fe65becc965aa07",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51859059396,
+    "run_id": 51871423515,
     "rva": "0x11293d0",
     "schema": 2,
-    "source_sha256": "219368c980538f5627c0e454aff60305e68664ace113401db5c763f4e784b7f5",
+    "source_sha256": "b07615fdf2183a079669b8b05dc9e17c0f505fa255c40a5880248167f33dcb37",
     "status": "pass",
     "symbols": [
       "?RemoveClosePoints@PointThinning11293d0@@SAXMAEAU?$hkArray@T__m128@@@@AEAH@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "fb7f362b8bd7a3664c8bbf0ecb4eec71ed49ccb7e7ec3e3d7c3e7fe12a39e1e8",
           "code_sections": 1,
-          "object_sha256": "89d2a31d6acfba47d79b08e481c769fb9d1ee3148d87f050f03d279a8fc64460"
+          "object_sha256": "1b7678740bb7021bf272f99484cc15ea988e1e2a5a5764322d62ac87a86bcff7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/PointThinning11293d0.cpp",
-          "source_revision": "219368c980538f5627c0e454aff60305e68664ace113401db5c763f4e784b7f5"
+          "source_revision": "b07615fdf2183a079669b8b05dc9e17c0f505fa255c40a5880248167f33dcb37"
         },
         "symbol_map_sha256": "e90d432f9a4d17e66f28b768c34c2b3f70417d68c9d18a6feaaf4c20e0ba9640",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/PointThinning11293d0.cpp",
-    "digest": "219368c980538f5627c0e454aff60305e68664ace113401db5c763f4e784b7f5",
+    "digest": "b07615fdf2183a079669b8b05dc9e17c0f505fa255c40a5880248167f33dcb37",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/PointThinning1119190.h",

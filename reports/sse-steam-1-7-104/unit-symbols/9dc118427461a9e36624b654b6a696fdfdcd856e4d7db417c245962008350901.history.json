@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9dc118427461a9e36624b654b6a696fdfdcd856e4d7db417c245962008350901.json",
+  "versions": [
+    {
+      "sha256": "9dc118427461a9e36624b654b6a696fdfdcd856e4d7db417c245962008350901",
+      "base": null,
+      "added": [
+        "?PreloadPermanentMagic@Actor@@QEAAXXZ",
+        "?Preload@SpellItem@@QEAAXXZ",
+        "?VisitWorn5d5af0@TESObjectREFR@@QEAAXXZ",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "??_R0?AVSpellItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}

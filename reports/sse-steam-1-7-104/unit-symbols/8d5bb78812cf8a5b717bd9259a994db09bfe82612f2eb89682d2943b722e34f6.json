@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@00000000000000003f80000000000000": {
+      "rva": 25582480,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "__xmm@000000003f8000000000000000000000": {
+      "rva": 25582496,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Unk_2F@bhkCharacterProxy@@UEAAPEAUbhkCinfo@@AEA_N@Z": {
+      "rva": 17688400,
+      "size": 362
+    },
+    "?Unk_2E@bhkCharacterProxy@@UEAAXPEAUbhkCinfo@@@Z": {
+      "rva": 17688976,
+      "size": 400
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z": {
+      "rva": 13490144,
+      "size": null
+    },
+    "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z": {
+      "rva": 13497952,
+      "size": null
+    },
+    "??_7bhkCharacterProxyCinfo@@6B@": {
+      "rva": 27824976,
+      "size": null
+    },
+    "?GetCinfo@hkpCharacterProxy@@QEBAXPEAVhkpCharacterProxyCinfo@@@Z": {
+      "rva": 12176864,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "?LockForWrite@bhkWorld@@QEAAXXZ": {
+      "rva": 17104096,
+      "size": null
+    },
+    "?g_hkError@@3PEAVhkError@@EA": {
+      "rva": 52799640,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpCharacterProxy@@QEAA@AEBVhkpCharacterProxyCinfo@@@Z": {
+      "rva": 12176096,
+      "size": null
+    },
+    "??_7ahkpCharacterProxy@@6BhkReferencedObject@@@": {
+      "rva": 27879792,
+      "size": null
+    },
+    "??_7ahkpCharacterProxy@@6BhkpEntityListener@@@": {
+      "rva": 27879840,
+      "size": null
+    },
+    "??_7ahkpCharacterProxy@@6BhkpPhantomListener@@@": {
+      "rva": 27879896,
+      "size": null
+    },
+    "?removeReference@hkpCharacterProxy@@QEAAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?UnlockForWrite@bhkWorld@@QEAAXXZ": {
+      "rva": 17104128,
+      "size": null
+    },
+    "??1WorldLock@@QEAA@XZ": {
+      "rva": 1781856,
+      "size": null
+    },
+    "??3ahkpCharacterProxy@@SAXPEAX_K@Z": {
+      "rva": 17690192,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@00000000000000003f80000000000000",
+        "rva": "0x1865b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@000000003f8000000000000000000000",
+        "rva": "0x1865ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_2F@bhkCharacterProxy@@UEAAPEAUbhkCinfo@@AEA_N@Z",
+        "rva": "0x10de750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unk_2E@bhkCharacterProxy@@UEAAXPEAUbhkCinfo@@@Z",
+        "rva": "0x10de990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "rva": "0xcdd7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "rva": "0xcdf660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7bhkCharacterProxyCinfo@@6B@",
+        "rva": "0x1a89350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCinfo@hkpCharacterProxy@@QEBAXPEAVhkpCharacterProxyCinfo@@@Z",
+        "rva": "0xb9cde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkError@@3PEAVhkError@@EA",
+        "rva": "0x325a898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpCharacterProxy@@QEAA@AEBVhkpCharacterProxyCinfo@@@Z",
+        "rva": "0xb9cae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ahkpCharacterProxy@@6BhkReferencedObject@@@",
+        "rva": "0x1a96970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ahkpCharacterProxy@@6BhkpEntityListener@@@",
+        "rva": "0x1a969a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ahkpCharacterProxy@@6BhkpPhantomListener@@@",
+        "rva": "0x1a969d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkpCharacterProxy@@QEAAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WorldLock@@QEAA@XZ",
+        "rva": "0x1b3060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3ahkpCharacterProxy@@SAXPEAX_K@Z",
+        "rva": "0x10dee50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

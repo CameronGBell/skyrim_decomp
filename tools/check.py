@@ -23,6 +23,7 @@ from digest_v2 import tu_digest as _tu_digest
 from scoped_memo import memoized
 from check_source_digest import include_closure, source_digest_cache
 import source_moves
+from rva_headers import XAPOBASE_RANGE
 from lint_reconstruction import lint_tree
 import cost_ledger
 import local_load
@@ -132,8 +133,10 @@ TOOLCHAIN_PIN = 'tools/verifier/pinned.sha256'
 # Pin files of the compilers a match record may name besides the default one: the compiler is the
 # one the unit's recipe pins by cl.exe hash (tools/verifier/toolsets.py), and these are the only
 # other builds the gate accepts. VS2015 Update 2 is the build of the target's Havok objects; Update 1 is
-# admitted for units of recorded libraries (docs/authorizations.md).
-SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256')
+# admitted for units of recorded libraries, VS2005 for the XAPOBase range (docs/authorizations.md).
+SECOND_TOOLCHAIN_PINS = ('tools/verifier/pinned/19.00.23918.sha256', 'tools/verifier/pinned/19.00.23506.sha256',
+                         'tools/verifier/pinned/14.00.50727.sha256')
+VS2005_PIN = SECOND_TOOLCHAIN_PINS[2]
 MIN_HOSTS = 2
 
 
@@ -295,6 +298,9 @@ def check_match(fn, target, root=None):
     pin_path = toolchain_pin_for(root, compiler['binary_sha256'])
     require(pin_path is not None, 'Match record: recipe compiler is not the pinned cl.exe')
     require(pin.get('path') == pin_path, f'Match record: toolchain_pin must be {pin_path}')
+    if pin_path == VS2005_PIN:
+        require(fn['rva'] in XAPOBASE_RANGE and fn['rva'] + fn['size'] <= XAPOBASE_RANGE.stop,
+                'Match record: the VS2005 compiler is admitted for the XAPOBase range only')
     require(pin.get('sha256') == file_sha256(root, pin_path), 'Match record: toolchain pin is stale')
     require(text(record.get('reproduction')), 'Match record: missing reproduction command')
 

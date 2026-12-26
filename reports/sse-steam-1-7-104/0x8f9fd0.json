@@ -1,0 +1,246 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "d022696e03afc73f3b0de80a207141bdf5e9e7486cf6c1107746cc8176200116",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSimpleList_3033e0.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTSmartPointer_73cb60.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_fd90b0.h",
+          "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_7fe600.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.cpp",
+          "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.h",
+          "reconstruction/skyrim/camera/TESCamera_8f9fd0.h",
+          "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_7ec1f0.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_6b2000.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "bc7cb84bdfa04a5eb919231818242c208ba3da65",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "ff215a186cbec8b3a02fd009eee41004af03351e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "ad071a0bfde4c23db0b1afe64366c8aa3db097fb7fd7e38a60098d7e4bf0fa8f",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c4e85a01c7188196c444fefa23fa8f6495ed0ebe04480388cbde3c1f27930a1d",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51874658816,
+    "rva": "0x8f9fd0",
+    "schema": 2,
+    "source_sha256": "f8f03c7c1ee80e08b6513d190449e591b616495cb8e316393be9e5a336474c64",
+    "status": "pass",
+    "symbols": [
+      "?StartAnimatedMode@PlayerCamera@@QEAAXAEBVBSFixedString@@_N@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "ad071a0bfde4c23db0b1afe64366c8aa3db097fb7fd7e38a60098d7e4bf0fa8f",
+      "normalized_sha256": "c4e85a01c7188196c444fefa23fa8f6495ed0ebe04480388cbde3c1f27930a1d",
+      "rva": 9412560,
+      "size": 394
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x8f9fd0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "36e253eace7f82908e5286a0d9985026fcc1f08b3a712fe19be8f272c00fbd50",
+          "code_sections": 3,
+          "object_sha256": "d022696e03afc73f3b0de80a207141bdf5e9e7486cf6c1107746cc8176200116"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 362,
+          "code_bytes_total": 394,
+          "eh": {
+            "bytes": 136,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 13,
+            "ref_fields": 13,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 5,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 42,
+          "funclet_bytes_total": 50,
+          "funclet_end_evidence": {
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              23829131,
+              38
+            ],
+            [
+              23829169,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 10
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 32,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9412560,
+          "size": 394,
+          "symbol": "?StartAnimatedMode@PlayerCamera@@QEAAXAEBVBSFixedString@@_N@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.cpp",
+          "source_revision": "f8f03c7c1ee80e08b6513d190449e591b616495cb8e316393be9e5a336474c64"
+        },
+        "symbol_map_sha256": "0a40e4c39ba5bf234cf9cf1f34cd5a9773a562f6b3710a728f16c58154264e21",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8f9fd0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.cpp",
+    "digest": "f8f03c7c1ee80e08b6513d190449e591b616495cb8e316393be9e5a336474c64",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSimpleList_3033e0.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTSmartPointer_73cb60.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_fd90b0.h",
+      "reconstruction/gamebryo/nimain/NiMatrix3_ede280.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_7fe600.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.cpp",
+      "reconstruction/skyrim/camera/PlayerCamera_8f9fd0.h",
+      "reconstruction/skyrim/camera/TESCamera_8f9fd0.h",
+      "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_7ec1f0.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_6b2000.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/0a40e4c39ba5bf234cf9cf1f34cd5a9773a562f6b3710a728f16c58154264e21.json",
+    "sha256": "0a40e4c39ba5bf234cf9cf1f34cd5a9773a562f6b3710a728f16c58154264e21"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

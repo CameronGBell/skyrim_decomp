@@ -257,6 +257,9 @@ def compare_built(task, recipe, symbols, manifest, obj, build_record, image, dia
     import literal_content
 
     candidate, target, names = Path(obj).read_bytes(), Path(image).read_bytes(), symbols.read_bytes()
+    if 'internal_identity' in task:
+        # The CLI sorts the flat task. Diagnostics retain the key order of its nested identity.
+        task = json.loads(json.dumps(task, sort_keys=True))
     engine = compare_internal if 'internal_identity' in task else compare_lambda.select(task, candidate)
     report = engine.compare(task, json.loads(manifest.read_text()), recipe.read_bytes(),
                             json.loads(Path(build_record).read_text()), candidate, target, names,

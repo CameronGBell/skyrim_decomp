@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/478ab06cf4a77d346ffffdd430335c4964c280fc399261490cb984ccf5992521.json",
+  "versions": [
+    {
+      "sha256": "478ab06cf4a77d346ffffdd430335c4964c280fc399261490cb984ccf5992521",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GenerateFlattenedHeadPartArray@TESNPC@@QEAAXAEAV?$BSScrapArray@PEAVBGSHeadPart@@@@@Z",
+        "?Function3ca2e0@TESNPC@@QEAA?AW4ForEachResult@BSContainer@@AEBUMergeHeadPartsFunctor@TESNPCHelper@@@Z",
+        "?IsFemale@TESNPC@@QEAAHXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetMustHeadPartBeUnique@BGSHeadPart@@SA_NW4HeadPartType@1@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??$ForEach@UMergeHeadPartsFunctor@TESNPCHelper@@@?$BSTArray@PEAVBGSHeadPart@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEBUMergeHeadPartsFunctor@TESNPCHelper@@@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

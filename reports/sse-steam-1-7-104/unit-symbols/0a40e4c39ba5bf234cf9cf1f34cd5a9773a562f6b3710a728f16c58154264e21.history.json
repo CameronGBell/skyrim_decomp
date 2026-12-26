@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a40e4c39ba5bf234cf9cf1f34cd5a9773a562f6b3710a728f16c58154264e21.json",
+  "versions": [
+    {
+      "sha256": "0a40e4c39ba5bf234cf9cf1f34cd5a9773a562f6b3710a728f16c58154264e21",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?StartAnimatedMode@PlayerCamera@@QEAAXAEBVBSFixedString@@_N@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?SetAnimatedBone@ThirdPersonState@@QEAAXPEAVNiAVObject@@_N@Z",
+        "?g_animatedTransitionTime20ba4c0@@3VSetting@@A",
+        "?SetTargets@PlayerCameraTransitionState@@QEAAXAEBV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@0IW4InterpolationType@1@@Z",
+        "?SetCameraState@PlayerCamera@@QEAAPEAVTESCameraState@@W4CameraState@@@Z",
+        "??1?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/457d3a9c6431f70c17de954494378586f26898d4d6c142292f810d2d5b74b62b.json",
+  "versions": [
+    {
+      "sha256": "457d3a9c6431f70c17de954494378586f26898d4d6c142292f810d2d5b74b62b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2e6870@TESObjectREFR@@QEAAXPEAVBGSRefAlias@@@Z",
+        "?Function172a00@ExtraDataList@@QEAAXPEAVBGSRefAlias@@@Z",
+        "?GetReferenceHandle@ExtraDataList@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?Function234120@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVTESBoundObject@@_N1@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e640@@YAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV1@PEAVTESObjectREFR@@@Z",
+        "?Function2fb870@BGSRefAlias@@QEBAPEAVBGSMessage@@XZ",
+        "?DropTextDisplayFrom@ExtraDataList@@QEAAXPEAVBGSMessage@@PEAVTESQuest@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

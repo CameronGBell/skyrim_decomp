@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c6a161e": {
+      "rva": 25157212,
+      "size": null
+    },
+    "?SetPositionOnAxis@TESObjectREFR@@SAXPEAV1@DM@Z": {
+      "rva": 3475664,
+      "size": 355
+    },
+    "?SetPositionBase@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z": {
+      "rva": 3084016,
+      "size": null
+    },
+    "??_R0?AVActor@@@8": {
+      "rva": 34469416,
+      "size": null
+    },
+    "??_R0?AVTESObjectREFR@@@8": {
+      "rva": 34464376,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?Function675310@Actor@@QEBAPEAVbhkCharacterController@@XZ": {
+      "rva": 6771472,
+      "size": null
+    },
+    "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ": {
+      "rva": 12155008,
+      "size": null
+    },
+    "?UpdateCollisionObject@NiAVObject@@QEAAX_N@Z": {
+      "rva": 17216848,
+      "size": null
+    },
+    "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c6a161e",
+        "rva": "0x17fde5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPositionOnAxis@TESObjectREFR@@SAXPEAV1@DM@Z",
+        "rva": "0x3508d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPositionBase@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "rva": "0x2f0ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVActor@@@8",
+        "rva": "0x20df628",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESObjectREFR@@@8",
+        "rva": "0x20de278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function675310@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "rva": "0x675310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ",
+        "rva": "0xb97880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCollisionObject@NiAVObject@@QEAAX_N@Z",
+        "rva": "0x106b550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -713,8 +713,9 @@ class RefillReplay(unittest.TestCase):
             self.calls.append(self.now)
             if args[0] == 'api' and '/pulls/' in args[1]:
                 n = int(args[1].split('/')[-1])
-                return dict(api.issue(n), head=dict(sha=self.rows[n]['headRefOid']), base=dict(ref='main'),
-                            draft=False, labels=[], mergeable=True)
+                row = self.rows[n]
+                return dict(api.issue(n), head=dict(sha=row['headRefOid']), base=dict(ref=row['baseRefName']),
+                            draft=row['isDraft'], labels=row['labels'], mergeable=row['mergeable'] == 'MERGEABLE')
             return api(*args)
 
         def advance(seconds):
@@ -769,12 +770,12 @@ class RefillReplay(unittest.TestCase):
     def test_completions_and_listings_per_hour(self):
         # Repeated prepare-to-outcome times include holds and one long compare.
         for durations, options, expected in (
-                (self.observed, {}, (30, 44, 228)),
-                ([180], {}, (57, 44, 360)),
-                ([1200] + [90] * 12, {}, (60, 44, 432)),
-                ([180], dict(load=30), (38, 44, 220)),
-                ([180], dict(load=30, pause=600), (32, 37, 187)),
-                ([4000], {}, (0, 44, 18)),
+                (self.observed, {}, (30, 44, 165)),
+                ([180], {}, (57, 44, 300)),
+                ([1200] + [90] * 12, {}, (60, 44, 315)),
+                ([180], dict(load=30), (38, 44, 200)),
+                ([180], dict(load=30, pause=600), (32, 37, 170)),
+                ([4000], {}, (0, 44, 15)),
                 ([180], dict(count=0), (0, 44, 0))):
             with self.subTest(durations=durations, options=options):
                 completed, listed = self.replay(durations, **options)
@@ -789,6 +790,24 @@ class RefillReplay(unittest.TestCase):
         self.assertEqual(self.starts, {1: 23, 4: 29})
         self.assertEqual([n for n, _, _ in self.api.writes], [1, 4])
 
+    def test_refill_skips_lane_changes_and_a_returned_assignment_without_reclaiming_it(self):
+        def change():
+            self.rows[2]['isDraft'] = True
+            self.rows[3]['baseRefName'] = 'other'
+            self.rows[4]['mergeable'] = 'CONFLICTING'
+            self.api.assign(5, 'peer', add=False)
+
+        self.replay([6], workers=1, rounds=1, before=lambda: self.api.assign(5, 'peer'), during=change)
+        self.assertEqual(self.starts, {1: 23, 6: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 6])
+
+    def test_a_peer_claim_between_the_refill_read_and_assignment_wins(self):
+        self.replay([6], workers=1, rounds=1, during=lambda: setattr(self.api, 'contender', 'peer'))
+        self.assertEqual(self.starts, {1: 23, 3: 29})
+        self.assertEqual(self.api.assignees[2], {'peer'})
+        self.assertEqual([write for write in self.api.writes if write[0] == 2],
+                         [(2, 'POST', 'local'), (2, 'DELETE', 'local')])
+
     def test_a_full_claim_book_and_a_quota_pause_stop_refills(self):
         def full():
             for n in range(3, 8):
@@ -800,6 +819,42 @@ class RefillReplay(unittest.TestCase):
 
     def state(self, n):
         return pr_bot.State(self.bot.work / 'dry', n, self.rows[n]['headRefOid'])
+
+    def test_peer_release_during_refill_waits_only_for_the_next_listing(self):
+        self.replay([6], workers=1, count=2, rounds=2, before=lambda: self.api.assign(2, 'peer'),
+                    during=lambda: self.api.assign(2, 'peer', False))
+        self.assertEqual(self.starts, {1: 23, 2: 106})
+
+    def test_a_listed_release_ends_the_delay_but_still_needs_a_live_take(self):
+        self.replay([6], count=1, rounds=2, before=lambda: self.api.assign(1, 'peer'),
+                    during=lambda: self.api.assign(1, 'peer', False))
+        self.assertEqual(self.starts, {1: 106})
+        self.assertEqual(self.api.writes, [(1, 'POST', 'local')])
+
+    def test_a_listed_peer_is_probed_again_for_lapse_even_without_a_listing_change(self):
+        def lapse():
+            self.api.now += pr_bot.pr_claims.CLAIM_LAPSE
+        self.replay([6], workers=1, count=1, rounds=5, before=lambda: self.api.assign(1, 'peer'), during=lapse)
+        self.assertEqual(self.calls[:3], [23, 23, 355])
+        self.assertEqual(self.starts, {1: 355})
+        self.assertEqual(self.api.writes, [(1, 'DELETE', 'peer'), (1, 'POST', 'local')])
+
+    def test_closed_while_queued_is_never_assigned(self):
+        def close():
+            issue = self.api.issue
+            self.api.issue = lambda n: dict(issue(n), state='closed' if n == 2 else 'open')
+        self.replay([6], workers=1, rounds=1, during=close)
+        self.assertEqual(self.starts, {1: 23, 3: 29})
+        self.assertEqual([n for n, _, _ in self.api.writes], [1, 3])
+
+    def test_peer_lookup_failure_backs_off_instead_of_deferring_the_pr(self):
+        def outage():
+            self.api.assign(1, 'peer')
+            self.bot.pr_claims.inspect = mock.Mock(side_effect=pr_bot.GhFailure('offline', 'secondary'))
+        self.replay([6], workers=1, rounds=2, before=outage)
+        self.assertEqual(self.gh.until, 143)
+        self.assertEqual(self.bot.pr_claims.inspect.call_count, 1)
+        self.assertFalse(self.starts)
 
     def test_a_wait_left_by_the_worker_counts_against_the_limit(self):
         def begun():
@@ -1088,6 +1143,20 @@ class ExportGroupTests(unittest.TestCase):
 
 
 class ReviewerTests(Replay):
+    def test_unknown_mergeability_retries_the_pinned_merge_without_another_review(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, merge_commit=True)
+        github = self.w.github
+        github.merge_failures = 1
+        github.prs[7]['mergeable'] = 'UNKNOWN'
+        with mock.patch.object(pr_bot.time, 'sleep'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        merges = [args for args in github.calls if args[:2] == ['pr', 'merge']]
+        self.assertEqual(len(merges), 2)
+        self.assertEqual(merges[0], merges[1])
+        self.assertEqual(self.w.reviewers.calls, ['codex'])
+        self.assertTrue(self.w.state(self.bot, 7).get('recorded'))
+
     def test_codex_out_of_credits_is_skipped_by_every_slot_and_the_prs_wait(self):
         self.w.reviewers.codex = 'credits'
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
@@ -1473,7 +1542,7 @@ class MainMovesTests(Replay):
         self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
         self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
-    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+    def land_after_main_is_merged_into_the_branch(self):
         base_unit = unit(0x1000)
         self.w.move_main({unit_path(0x1000): base_unit})
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000, '// pr note\n')})
@@ -1491,11 +1560,19 @@ class MainMovesTests(Replay):
         text = git(self.w.origin, 'show', f'main:{unit_path(0x1000)}')
         self.assertIn('// main note', text)
         self.assertIn('// pr note', text)
-        # A merge commit in the history takes the plain squash; its records are written afterwards, with the maps
-        # the tree clean removed bound again.
-        self.assertEqual(self.w.github.merges, [7])
-        self.assertTrue(self.w.bound)
+        self.assertTrue(self.w.bound)  # the maps the tree clean removed are bound again for the records
         self.assertIn(f'reports/{BUILD}/0x1000.json', self.w.main_files())
+
+    def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
+        self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [])  # source and records in one push, not the plain squash
+        self.assertIn(f'reports/{BUILD}/0x1000.json',
+                      git(self.w.origin, 'show', '--name-only', '--format=', 'main^1').split())
+
+    def test_a_history_that_may_not_enter_main_takes_the_plain_squash_and_records_afterwards(self):
+        with mock.patch.object(pr_bot.Bot, 'history_problem', return_value='merge-commit'):
+            self.land_after_main_is_merged_into_the_branch()
+        self.assertEqual(self.w.github.merges, [7])
 
     def test_a_conflict_in_a_function_body_is_left_to_the_author_and_said_once(self):
         self.w.move_main({unit_path(0x1000): unit(0x1000)})
@@ -1924,6 +2001,79 @@ class OldBaseTests(Replay):
         self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
+    def refresh(self):
+        return self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7))
+
+    def test_clean_refresh_needs_no_checkout_and_survives_a_restart_after_push(self):
+        with mock.patch.object(self.bot, 'carry_review', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            self.refresh()
+        self.assertFalse((self.bot.work / 'merge-scratch').exists())
+        head = self.branch()
+        self.assertNotEqual(head, self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', head), 'Merge main into pr7')
+        restarted = self.w.bot()
+        self.assertEqual(restarted.self_review_status(self.w.github.view(7))[0], 'ready')
+        log = self.w.poll(restarted)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(self.w.compiled, [(7, head[:8])])
+        self.assertEqual(self.branch(), head)
+
+    def test_a_push_during_a_clean_refresh_wins(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'push' in argv:
+                self.w.push_to_pr(7, {unit_path(0x2000): unit(0x2000)})
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(git(self.w.origin, 'rev-parse', 'pr7^'), self.old)
+        self.assertEqual(git(self.w.origin, 'log', '-1', '--format=%s', 'pr7'), 'more work')
+
+    def test_a_clean_refresh_requires_the_claim_at_push_and_propagates_github_failures(self):
+        self.bot.pr_claims = mock.Mock()
+        self.bot.active_claim = (7, 'claim')
+        for error in (pr_bot.pr_claims.ClaimError('lost'), pr_bot.GhFailure('offline', 'network')):
+            self.bot.pr_claims.require.side_effect = error
+            with self.assertRaises(type(error)):
+                self.refresh()
+            self.bot.pr_claims.require.assert_called_with(7, 'claim')
+            self.assertEqual(self.branch(), self.old)
+
+    def test_a_refresh_conflict_still_needs_the_scratch_merge_to_resolve_it(self):
+        self.w.move_main({unit_path(0x1000): 'int conflict;\n'})
+        self.assertIsNone(self.refresh())
+        self.assertEqual(self.branch(), self.old)
+        self.assertFalse((self.bot.work / 'merge-scratch/pr7').exists())
+
+    def test_signed_refresh_uses_git_commit(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit.gpgSign' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'true\n', b'')
+            self.assertNotIn('commit-tree', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run), self.assertRaises(pr_bot.HeadMoved):
+            self.refresh()
+        self.assertTrue((self.bot.work / 'merge-scratch').is_dir())
+
+    def test_a_missing_commit_id_cannot_turn_a_push_into_a_branch_deletion(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'commit-tree' in argv:
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
+            self.assertNotIn('push', argv)
+            return plain(argv, **kw)
+
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.refresh(), False)
+        self.assertEqual(self.branch(), self.old)
+
     def record_refused(self, why, stale=(0x1000,)):
         self.bot.precheck = lambda *args, **kw: {}
         self.w.stale = list(stale)
@@ -2038,7 +2188,7 @@ class OldBaseTests(Replay):
         plain = self.bot.run
 
         def run(argv, **kw):
-            if 'merge' in argv and '--no-commit' in argv:
+            if 'merge-tree' in argv or ('merge' in argv and '--no-commit' in argv):
                 return subprocess.CompletedProcess(argv, 128, b'', b'fatal')
             return plain(argv, **kw)
         with mock.patch.object(self.bot, 'run', run):

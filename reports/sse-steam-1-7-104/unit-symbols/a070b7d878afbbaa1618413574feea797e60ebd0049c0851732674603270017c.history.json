@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a070b7d878afbbaa1618413574feea797e60ebd0049c0851732674603270017c.json",
+  "versions": [
+    {
+      "sha256": "a070b7d878afbbaa1618413574feea797e60ebd0049c0851732674603270017c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function99e640@MapMenu@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function9933a0@LocalMapMenu@@QEAAX_N@Z",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "?g_timer_3258d50@@3VTimeManager@@A",
+        "?Pause@TimeManager@@QEAAXXZ",
+        "?Unpause@TimeManager@@QEAAXXZ",
+        "?g_methodName1987380@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?sub_1408E4360@MapMenu@@QEAAX_NI@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

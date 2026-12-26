@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/567a5909bdef910e87784d9da0177b9f8f69a7fa4f4a864b9629a2a10c382065.json",
+  "versions": [
+    {
+      "sha256": "567a5909bdef910e87784d9da0177b9f8f69a7fa4f4a864b9629a2a10c382065",
+      "base": null,
+      "added": [
+        "??$RemoveMessagesOfType@VBSTArrayHeapAllocator@@@@YA_NAEAV?$BSTArray@V?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@IAEAV?$BSTArray@UOptWarpToMessage@@VBSTArrayHeapAllocator@@@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?GetClassType@MovementMessageWarpToLocation@@SAIXZ",
+        "??1BSPathingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

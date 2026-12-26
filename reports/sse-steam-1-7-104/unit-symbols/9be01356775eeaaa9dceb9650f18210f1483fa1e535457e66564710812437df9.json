@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Process@BGSParticleObjectCloneTask@@UEAA_NXZ": {
+      "rva": 4916480,
+      "size": 389
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a9080@TES@@QEAAIPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z": {
+      "rva": 1740928,
+      "size": null
+    },
+    "?kCloneMapSentinel@@3EB": {
+      "rva": 34051352,
+      "size": null
+    },
+    "?kProcessMapSentinel@@3EB": {
+      "rva": 34051348,
+      "size": null
+    },
+    "?kDefaultCopyType@@3IB": {
+      "rva": 53593600,
+      "size": null
+    },
+    "?kDefaultAppendChar@@3EB": {
+      "rva": 34401780,
+      "size": null
+    },
+    "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z": {
+      "rva": 15583520,
+      "size": null
+    },
+    "??4?$NiPointer@VNiAVObject@@@@QEAAAEAV0@PEAVNiAVObject@@@Z": {
+      "rva": 1685824,
+      "size": null
+    },
+    "??1?$HashMapTable@PEAVNiObject@@_N@@QEAA@XZ": {
+      "rva": 2141856,
+      "size": null
+    },
+    "??1?$HashMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ": {
+      "rva": 2141664,
+      "size": null
+    },
+    "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ": {
+      "rva": 1340400,
+      "size": null
+    },
+    "??1NiCloningProcess@@QEAA@XZ": {
+      "rva": 2223488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Process@BGSParticleObjectCloneTask@@UEAA_NXZ",
+        "rva": "0x4b0500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a9080@TES@@QEAAIPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z",
+        "rva": "0x1a9080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCloneMapSentinel@@3EB",
+        "rva": "0x2079518",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kProcessMapSentinel@@3EB",
+        "rva": "0x2079514",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDefaultCopyType@@3IB",
+        "rva": "0x331c600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDefaultAppendChar@@3EB",
+        "rva": "0x20cedf4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clone@NiObject@@QEAAPEAV1@AEAVNiCloningProcess@@@Z",
+        "rva": "0xedc920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$NiPointer@VNiAVObject@@@@QEAAAEAV0@PEAVNiAVObject@@@Z",
+        "rva": "0x19b940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$HashMapTable@PEAVNiObject@@_N@@QEAA@XZ",
+        "rva": "0x20aea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$HashMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ",
+        "rva": "0x20ade0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "rva": "0x1473f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiCloningProcess@@QEAA@XZ",
+        "rva": "0x21ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

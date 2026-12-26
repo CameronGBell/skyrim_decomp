@@ -806,7 +806,7 @@ class GhFailureTests(WorkDir):
     def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
-                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', 'reset', '--hard'], ['git', 'read-tree', '-m', '-u', 'HEAD', 'x'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
                 ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
                 ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
                 ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])
@@ -1137,7 +1137,7 @@ class PoolTests(WorkDir):
 
     def test_a_fault_is_retried_before_any_other_pr_starts(self):
         fault = dict(signature='HostFailure: x', count=1, next=0, posted=False)
-        taken, err = self.taken_by_poll(self.prs(1, 2, 3), {2: {'failure': fault}}, at_once=2)
+        taken, err = self.taken_by_poll(self.prs(1, 2, 3), {2: {'failure': fault}})
         self.assertEqual(taken, [2])
         self.assertIn('PR #2 failed: HostFailure: x; no other PR starts', err)
 
@@ -1216,24 +1216,54 @@ class PoolTests(WorkDir):
             self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), {2: 'f' * 40}),
                              ({}, set(), {2}))
 
-    def test_no_second_pr_starts_while_a_fault_is_being_retried(self):
-        prs, started, release = self.prs(1, 2), [], threading.Event()
+    def started_beside_retries(self, faults, at_once):
+        """The PRs of 1 to 5 that begin while the retries of `faults` ({number: next try}) run, in order."""
+        prs, started, release = self.prs(1, 2, 3, 4, 5), [], threading.Event()
 
         def work(pr, tree):
             started.append(pr['number'])
             release.wait(30)
         bot = self.pool_bot(lambda *a: prs, work)
-        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
-            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
+        for number, due in faults.items():
+            pr_bot.State(bot.work / 'state', number, prs[number - 1]['headRefOid']).set(
+                'failure', dict(signature='HostFailure: x', count=1, next=due, posted=False))
         ticks = []
 
         def sleep(seconds):
+            time.sleep(0.2)
             ticks.append(list(started))
             if len(ticks) >= 3:
                 release.set()
+        with (contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()),
+              mock.patch.object(pr_bot, 'slot_free', lambda running, workers: running < workers)):
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=sleep, rounds=3)
+        return ticks[1]
+
+    def test_others_take_the_free_places_while_a_fault_is_being_retried(self):
+        self.assertEqual(sorted(self.started_beside_retries({2: 0}, 3)), [1, 2, 3])
+
+    def test_one_place_goes_to_the_retry_alone(self):
+        self.assertEqual(self.started_beside_retries({2: 0}, 1), [2])
+
+    def test_a_second_fault_that_waits_for_its_try_still_holds_the_others(self):
+        self.assertEqual(self.started_beside_retries({2: 0, 4: 2 ** 40}, 3), [2])
+
+    def test_a_retry_that_fails_again_holds_the_others(self):
+        prs, taken = self.prs(1, 2, 3), []
+        bot = self.pool_bot(lambda *a: prs, None)
+
+        def attempt(pr, now=None):
+            taken.append(pr['number'])
+            pr_bot.State(bot.work / 'state', pr['number'], pr['headRefOid']).set(
+                'failure', dict(signature='HostFailure: x', count=2, next=2 ** 40, posted=False))
+            raise pr_bot.HostFailure('x')
+        bot.attempt = attempt
+        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
+            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=sleep, rounds=3)
-        self.assertNotIn(1, ticks[1])
+            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=lambda s: time.sleep(0.2), rounds=6)
+        self.assertLessEqual(len(taken), 2)  # the retry and at most the one PR in the other place
+        self.assertEqual(taken[0], 2)
 
     def test_a_wait_older_than_an_hour_still_goes_ahead_of_new_prs(self):
         wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)
@@ -1929,6 +1959,24 @@ class PoolTests(WorkDir):
                     bot.process(PR)
                 self.assertFalse(pr_bot.State(self.work / 'state', PR['number'], head).get('merged'))
 
+    def test_unknown_mergeability_does_not_retry_a_github_outage(self):
+        head = PR['headRefOid']
+        bot = self.merge_bot('exit', dict(state='OPEN', headRefOid=head, mergeable='UNKNOWN'))
+        with self.assertRaises(pr_bot.GhFailure) as failure:
+            bot.merge_pr(PR['number'], head, 'title', 'body', judged=None)
+        self.assertEqual(failure.exception.kind, 'server')
+        self.assertEqual(len(bot.merge_calls), 1)
+
+    def test_a_push_during_the_merge_wait_prevents_a_second_attempt(self):
+        bot = FakeBot(self.work)
+        bot.merge_ok = False
+        head = PR['headRefOid']
+        bot.gh_json = mock.Mock(return_value=dict(state='OPEN', headRefOid=head, mergeable='UNKNOWN'))
+        bot.check_head = mock.Mock(side_effect=[None, pr_bot.HeadMoved('new head')])
+        with mock.patch.object(pr_bot.time, 'sleep'), self.assertRaises(pr_bot.HeadMoved):
+            bot.merge_pr(PR['number'], head, 'title', 'body', judged=None)
+        self.assertEqual(len(bot.seen('gh', 'pr', 'merge')), 1)
+
     def test_a_third_pr_waits_for_a_free_slot_and_a_running_pr_is_not_queued_twice(self):
         release, started, calls = threading.Event(), threading.Event(), []
 
@@ -2590,6 +2638,9 @@ class PoolTests(WorkDir):
         thread = threading.Thread(target=worker)
         thread.start()
         done.wait(5)
+        real = mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present)
+        real.start()  # there are no reports, so the tasks cannot be copied out of the busy tree
+        self.addCleanup(real.stop)
         with mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0.05):
             self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
         self.assertEqual(seen, [])
@@ -2611,6 +2662,39 @@ class PoolTests(WorkDir):
         thread.join()
         self.assertEqual(len(seen), 2)
         self.assertFalse(bot.for_slot(1).tree_lock()._is_owned())
+
+    def test_a_retry_copies_the_tasks_out_of_a_busy_tree_and_does_not_wait_for_it(self):
+        state, head = self.approved(7, 'c', merged=True)
+        report = self.work / 'tree-1/.local/tasks/prbot-7-cccccccc-0/attempts/1/0x10/report.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{}')
+        bot = self.claims_bot().for_slot('maint')
+        seen = []
+        bot.record = lambda pr, st, rvas: (seen.append((bot.tree / report.relative_to(self.work / 'tree-1')).is_file()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            with mock.patch.object(pr_bot, 'comparator_passed', return_value=True), \
+                    mock.patch.object(FakeBot, 'reports_present', pr_bot.Bot.reports_present), \
+                    mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0):
+                with bot.pr_lock(7):  # its own worker is still at it
+                    self.assertEqual(bot.retry_records(self.work / 'state'), [])
+                self.assertFalse(bot.tree.exists())
+                self.assertEqual(bot.retry_records(self.work / 'state'), [7])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(seen, [True])
+        self.assertTrue(report.is_file())
+        self.assertFalse(bot.tree_lock()._is_owned())
 
     def test_a_retry_leaves_a_pr_to_the_worker_that_still_finishes_it(self):
         state, head = self.approved(21, 'a', merged=True)

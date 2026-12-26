@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ae358de914e3f2b8e4b283cb8d48eea03297c85ee8aff06815b02dc2546b6e45.json",
+  "versions": [
+    {
+      "sha256": "ae358de914e3f2b8e4b283cb8d48eea03297c85ee8aff06815b02dc2546b6e45",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@CombatBehaviorSearch@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?Enter@CombatBehaviorSearch@@QEAAXXZ",
+        "?Update@CombatPath@@QEAAXXZ",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "?g_clock324430c@@3MA",
+        "?GetPathDestination@CombatPath@@QEBA_NAEAVBSPathingLocation@@@Z",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?fCombatSearchCheckDestinationDistanceMax@@3VSetting@@A",
+        "?IsReachable@BSPathingLocation@@QEBA_NXZ",
+        "?HasNavMeshData@BSPathingLocation@@QEBA_NXZ",
+        "?IsLocationSeen@BSPathingLOSGridMap@@QEBA_NAEBVBSPathingLocation@@@Z",
+        "?GetNavMesh@@YA_NAEBVBSPathingLocation@@AEAV?$BSTSmartPointer@VBSNavmesh@@@@@Z",
+        "?fCombatSearchCheckDestinationDistanceMin@@3VSetting@@A",
+        "?fCombatSearchCheckDestinationDistanceMid@@3VSetting@@A",
+        "?fCombatSearchCheckDestinationTime@@3VSetting@@A",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

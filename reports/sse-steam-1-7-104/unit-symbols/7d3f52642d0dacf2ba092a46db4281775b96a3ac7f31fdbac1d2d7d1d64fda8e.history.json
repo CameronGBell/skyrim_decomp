@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d3f52642d0dacf2ba092a46db4281775b96a3ac7f31fdbac1d2d7d1d64fda8e.json",
+  "versions": [
+    {
+      "sha256": "7d3f52642d0dacf2ba092a46db4281775b96a3ac7f31fdbac1d2d7d1d64fda8e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateBackgroundSimpleManager@SimpleAnimationGraphManagerHolder@@QEAA_N_KPEAVNiAVObject@@W4IO_TASK_PRIORITY@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?RetrieveBehaviorGraphDataFrom3D@AnimationSystemUtils@@YA_NPEAVNiAVObject@@_KAEAVBSFixedString@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0IAnimationGraphManagerLoadingTask@@QEAA@PEBDW4IO_TASK_PRIORITY@@@Z",
+        "??_7SimpleAnimationGraphManagerLoadingTask@@6BQueuedFile@@@",
+        "??_7SimpleAnimationGraphManagerLoadingTask@@6BPostFlushNotify@@@",
+        "?BeginProcessing@QueuedFile@@QEAAXXZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

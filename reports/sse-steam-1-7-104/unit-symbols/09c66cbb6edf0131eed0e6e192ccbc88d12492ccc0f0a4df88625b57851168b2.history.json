@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09c66cbb6edf0131eed0e6e192ccbc88d12492ccc0f0a4df88625b57851168b2.json",
+  "versions": [
+    {
+      "sha256": "09c66cbb6edf0131eed0e6e192ccbc88d12492ccc0f0a4df88625b57851168b2",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GOptions@@UEAAPEAXI@Z",
+        "??_7Options@@6B@",
+        "?ReleaseSideBarWidget@@YAXPEAVSideBarWidget@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1SideBarElementBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

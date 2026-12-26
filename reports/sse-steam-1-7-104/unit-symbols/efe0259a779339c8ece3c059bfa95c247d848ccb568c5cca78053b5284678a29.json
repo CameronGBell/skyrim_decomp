@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__imp_Sleep": {
+      "rva": 24937544,
+      "size": null
+    },
+    "?MapDynamicBuffer@Renderer@BSGraphics@@QEAAPEAXIPEAI@Z": {
+      "rva": 16827744,
+      "size": 311
+    },
+    "?g_dynamicBufferOffset@BSGraphics@@3IA": {
+      "rva": 53674428,
+      "size": null
+    },
+    "?g_dynamicBufferIndex@BSGraphics@@3IA": {
+      "rva": 53674424,
+      "size": null
+    },
+    "?g_deviceContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA": {
+      "rva": 53681968,
+      "size": null
+    },
+    "?g_dynamicBufferQueries@BSGraphics@@3PAPEAUID3D11Asynchronous@@A": {
+      "rva": 53674464,
+      "size": null
+    },
+    "?g_dynamicBufferReady@BSGraphics@@3PA_NA": {
+      "rva": 53674488,
+      "size": null
+    },
+    "?g_dynamicBuffers@BSGraphics@@3PAPEAUID3D11Resource@@A": {
+      "rva": 53674400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_Sleep",
+        "rva": "0x17c8448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MapDynamicBuffer@Renderer@BSGraphics@@QEAAPEAXIPEAI@Z",
+        "rva": "0x100c560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicBufferOffset@BSGraphics@@3IA",
+        "rva": "0x33301bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicBufferIndex@BSGraphics@@3IA",
+        "rva": "0x33301b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_deviceContext@BSGraphics@@3PEAUID3D11DeviceContext@@EA",
+        "rva": "0x3331f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicBufferQueries@BSGraphics@@3PAPEAUID3D11Asynchronous@@A",
+        "rva": "0x33301e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicBufferReady@BSGraphics@@3PA_NA",
+        "rva": "0x33301f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dynamicBuffers@BSGraphics@@3PAPEAUID3D11Resource@@A",
+        "rva": "0x33301a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

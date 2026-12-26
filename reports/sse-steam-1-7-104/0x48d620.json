@@ -1,0 +1,212 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "ce86761c6142298b3c2a83b685e52a680da339f24ff2d4d1a12a65880229e120",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/ai/BGSProcedureBase.h",
+          "reconstruction/skyrim/ai/BGSProcedureTravelExecState.h",
+          "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker.h",
+          "reconstruction/skyrim/ai/BGSProcedureUseIdleMarkerExecState.h",
+          "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp",
+          "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.h",
+          "reconstruction/skyrim/ai/BGSProcessContext.h",
+          "reconstruction/skyrim/ai/IProcedure.h",
+          "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "c584b786432529cbe807a187a309ff56ef76704b3c2e1c926362c44655b9f167",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "35497e09edb2dfd7c8965532f9ac91706a2213676c2322bd02ac6e0ba43e1893",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51889973957,
+    "rva": "0x48d620",
+    "schema": 2,
+    "source_sha256": "caaec4464f9254f3d1526f6395dc802156a596b71a63138ffe6f23c780d6baae",
+    "status": "pass",
+    "symbols": [
+      "?Process@BGSProcedureUseIdleMarker@@UEAAXAEAVBGSProcessContext@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "c584b786432529cbe807a187a309ff56ef76704b3c2e1c926362c44655b9f167",
+      "normalized_sha256": "35497e09edb2dfd7c8965532f9ac91706a2213676c2322bd02ac6e0ba43e1893",
+      "rva": 4773408,
+      "size": 300
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x48d620",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "541cba0e2472143831c52fa0215716d49b876e774a1f69c65112f69368a83dd7",
+          "code_sections": 1,
+          "object_sha256": "ce86761c6142298b3c2a83b685e52a680da339f24ff2d4d1a12a65880229e120"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 276,
+          "code_bytes_total": 300,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4773408,
+          "size": 300,
+          "symbol": "?Process@BGSProcedureUseIdleMarker@@UEAAXAEAVBGSProcessContext@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp",
+          "source_revision": "caaec4464f9254f3d1526f6395dc802156a596b71a63138ffe6f23c780d6baae"
+        },
+        "symbol_map_sha256": "ea37a8d41a5877abf417f3c66e4ce9d8c33b314d32da4f7ade72d9bff8076898",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x48d620"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp",
+    "digest": "caaec4464f9254f3d1526f6395dc802156a596b71a63138ffe6f23c780d6baae",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/ai/BGSProcedureBase.h",
+      "reconstruction/skyrim/ai/BGSProcedureTravelExecState.h",
+      "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker.h",
+      "reconstruction/skyrim/ai/BGSProcedureUseIdleMarkerExecState.h",
+      "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.cpp",
+      "reconstruction/skyrim/ai/BGSProcedureUseIdleMarker_48d620.h",
+      "reconstruction/skyrim/ai/BGSProcessContext.h",
+      "reconstruction/skyrim/ai/IProcedure.h",
+      "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ea37a8d41a5877abf417f3c66e4ce9d8c33b314d32da4f7ade72d9bff8076898.json",
+    "sha256": "ea37a8d41a5877abf417f3c66e4ce9d8c33b314d32da4f7ade72d9bff8076898"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

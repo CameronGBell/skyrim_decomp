@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b02a851c9fd21e9b9a3d3fbf4a315c5347f59721f297acd2456a351b1c3da7b.json",
+  "versions": [
+    {
+      "sha256": "7b02a851c9fd21e9b9a3d3fbf4a315c5347f59721f297acd2456a351b1c3da7b",
+      "base": null,
+      "added": [
+        "?SetInBodySpace@hkpPointToPathConstraintData_b738f0@@QEAAXAEBUhkVector4@@0PEAVhkReferencedObject@@@Z",
+        "?AddReference@hkReferencedObject@@QEAAXXZ",
+        "?RemoveReference@hkReferencedObject@@QEAAXXZ"
+      ]
+    }
+  ]
+}

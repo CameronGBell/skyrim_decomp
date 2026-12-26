@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f31b6186efc84df1da07b604c58fe88b05adb3f1b028b901f539b0c111cee57.json",
+  "versions": [
+    {
+      "sha256": "4f31b6186efc84df1da07b604c58fe88b05adb3f1b028b901f539b0c111cee57",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddEntry@TESIdleManager@@QEAAPEAVIdleFileEntry@@AEBVBSFixedString@@@Z",
+        "?Find@IdleEntryMap@@QEBA_NAEBVBSFixedString@@AEAPEAVIdleFileEntry@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7NiFormArray@@6B@",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?g_nextActionIndex31e0170@@3IA",
+        "?Reallot@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXI@Z",
+        "?SetAtImpl@IdleEntryTable@@QEAA_NAEBVBSFixedString@@AEBQEAVIdleFileEntry@@AEAUNoPreviousValue@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1NiFormArray@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

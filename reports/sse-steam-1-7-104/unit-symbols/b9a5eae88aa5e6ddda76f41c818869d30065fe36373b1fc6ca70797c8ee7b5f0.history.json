@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9a5eae88aa5e6ddda76f41c818869d30065fe36373b1fc6ca70797c8ee7b5f0.json",
+  "versions": [
+    {
+      "sha256": "b9a5eae88aa5e6ddda76f41c818869d30065fe36373b1fc6ca70797c8ee7b5f0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetSearchedTriangles@BSNavmeshSearch@@QEAA_NAEAV?$BSScrapArray@UBSFastNavmeshTriHandle@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@array_reserve@@6B@",
+        "?SetAllocSize_ce0c10@@YA_NPEAVBSTArrayBase@@AEBUIAllocatorFunctor@array_reserve@@III@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@array_reserve@@II@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@array_reserve@@UEAA@XZ"
+      ]
+    }
+  ]
+}

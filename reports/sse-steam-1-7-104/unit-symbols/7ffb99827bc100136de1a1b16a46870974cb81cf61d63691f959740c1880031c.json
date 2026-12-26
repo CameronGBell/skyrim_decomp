@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetCellRange@CellGrid112d530@@QEBAXPEAUCellQuery112d530@@PEBUCell112d530@@@Z": {
+      "rva": 18011440,
+      "size": 224
+    },
+    "?FloatToInt@@YAHM@Z": {
+      "rva": 11189552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetCellRange@CellGrid112d530@@QEBAXPEAUCellQuery112d530@@PEBUCell112d530@@@Z",
+        "rva": "0x112d530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FloatToInt@@YAHM@Z",
+        "rva": "0xaabd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

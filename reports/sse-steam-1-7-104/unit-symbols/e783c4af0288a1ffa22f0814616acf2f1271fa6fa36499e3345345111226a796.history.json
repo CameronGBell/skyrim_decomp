@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e783c4af0288a1ffa22f0814616acf2f1271fa6fa36499e3345345111226a796.json",
+  "versions": [
+    {
+      "sha256": "e783c4af0288a1ffa22f0814616acf2f1271fa6fa36499e3345345111226a796",
+      "base": null,
+      "added": [
+        "?Remove@?$RadixTreeMulti@UDualTNode@HeapPT@Scaleform@@USizeAccessor@AllocLite@23@@Scaleform@@QEAAXPEAUDualTNode@HeapPT@2@@Z",
+        "?Function11b1400@@YAXPEAV?$RadixTree@UDualTNode@HeapPT@Scaleform@@USizeAccessor@AllocLite@23@@Scaleform@@PEAUDualTNode@HeapPT@2@1@Z"
+      ]
+    }
+  ]
+}

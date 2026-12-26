@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d6951d741fb0ee9997fbb75db6b74a1e870d81debbf8a8ef32f487a49cfa446.json",
+  "versions": [
+    {
+      "sha256": "7d6951d741fb0ee9997fbb75db6b74a1e870d81debbf8a8ef32f487a49cfa446",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DecRef@TextureSet@@SAXPEAXPEAU1@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

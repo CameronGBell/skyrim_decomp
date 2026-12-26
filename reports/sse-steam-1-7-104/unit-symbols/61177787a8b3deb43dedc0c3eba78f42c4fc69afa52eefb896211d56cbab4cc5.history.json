@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61177787a8b3deb43dedc0c3eba78f42c4fc69afa52eefb896211d56cbab4cc5.json",
+  "versions": [
+    {
+      "sha256": "61177787a8b3deb43dedc0c3eba78f42c4fc69afa52eefb896211d56cbab4cc5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1NavMeshObstacleManager@@UEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7NavMeshObstacleManager@@6B@",
+        "?Function4cf1e0@@YA?AW4ForEachResult@BSContainer@@PEAVbhkNiCollisionObject@@@Z",
+        "?ClearAllObstacles@NavMeshObstacleManager@@QEAAXXZ",
+        "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "?CloseTaskGroup@BSWin32TaskletManager@@QEAA_NPEBQEAX@Z",
+        "?Functionec3aa0@BSWin32TaskletManager@@QEAAXPEAPEAX_N@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTScatterTable@IPEAVObstacleTaskData@@@@QEAA@XZ",
+        "?NoOpFunctor@?$BSTScatterTable@IV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@@SAXAEBIAEBV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@Z",
+        "??$KillTable@$$A6AXAEBIAEBV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@Z@?$BSTScatterTable@IV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@@QEAAXA6AXAEBIAEBV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@Z_N@Z",
+        "?NoOpFunctor@?$BSTScatterTable@PEAVbhkNiCollisionObject@@V?$NiPointer@VBSNavmeshObstacleData@@@@@@SAXAEBQEAVbhkNiCollisionObject@@AEBV?$NiPointer@VBSNavmeshObstacleData@@@@@Z",
+        "??$KillTable@$$A6AXAEBQEAVbhkNiCollisionObject@@AEBV?$NiPointer@VBSNavmeshObstacleData@@@@@Z@?$BSTScatterTable@PEAVbhkNiCollisionObject@@V?$NiPointer@VBSNavmeshObstacleData@@@@@@QEAAXA6AXAEBQEAVbhkNiCollisionObject@@AEBV?$NiPointer@VBSNavmeshObstacleData@@@@@Z_N@Z",
+        "??1?$BSTArray@V?$NiPointer@VBSNavmeshObstacleData@@@@@@QEAA@XZ",
+        "??_7?$BSTEventSink@UCellAttachDetachEvent@@@@6B@",
+        "?g_obstacleManager21a05a8@@3PEAVNavMeshObstacleManager@@EA"
+      ]
+    }
+  ]
+}

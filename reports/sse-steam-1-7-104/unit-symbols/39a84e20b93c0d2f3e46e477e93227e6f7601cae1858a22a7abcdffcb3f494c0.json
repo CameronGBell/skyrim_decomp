@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@c2652ee0": {
+      "rva": 26442144,
+      "size": null
+    },
+    "?UpdatePitchOffset@FirstPersonState_8f5b60@@QEAAXXZ": {
+      "rva": 9395040,
+      "size": 215
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter_8f5b60@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_handleTable@@3PAUHandleEntry@@A": {
+      "rva": 35275392,
+      "size": null
+    },
+    "?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z": {
+      "rva": 15595520,
+      "size": null
+    },
+    "?GetRotationX@PlayerCharacter_8f5b60@@QEBAMXZ": {
+      "rva": 6893216,
+      "size": null
+    },
+    "?Function8f5c40@FirstPersonState_8f5b60@@QEAAXXZ": {
+      "rva": 9395264,
+      "size": null
+    },
+    "?g_pitchVariable3255ab8@@3VBSFixedString@@B": {
+      "rva": 52779704,
+      "size": null
+    },
+    "?SetGraphVariableFloat@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z": {
+      "rva": 5584288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@c2652ee0",
+        "rva": "0x19379a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdatePitchOffset@FirstPersonState_8f5b60@@QEAAXXZ",
+        "rva": "0x8f5b60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter_8f5b60@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_handleTable@@3PAUHandleEntry@@A",
+        "rva": "0x21a4280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z",
+        "rva": "0xedf800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRotationX@PlayerCharacter_8f5b60@@QEBAMXZ",
+        "rva": "0x692ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f5c40@FirstPersonState_8f5b60@@QEAAXXZ",
+        "rva": "0x8f5c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pitchVariable3255ab8@@3VBSFixedString@@B",
+        "rva": "0x3255ab8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGraphVariableFloat@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z",
+        "rva": "0x5535a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

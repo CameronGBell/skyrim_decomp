@@ -312,6 +312,7 @@ class Config(unittest.TestCase):
                 self.assertIn(f'"{toolset}=$env:',text,name)
                 self.assertIn(f"contains(steps.{'needed' if name=='ci-confirm.yml' else 'prepare'}.outputs.toolsets, '{toolset}')",text,name)
             self.assertIn('--toolset 19.00.23506 ',text,name)
+            self.assertIn('vs2005_sdk.py install --accept-license ',text,name)
         with patch.object(client.pipeline,'load_task',return_value=dict(task_id='u',toolset='19.99.00000')),\
                 patch.object(client,'command') as command,patch.object(client,'submit') as submit:
             with self.assertRaisesRegex(ValueError,'u: toolset 19.99.00000 not installed by the ci-confirm workflow'):

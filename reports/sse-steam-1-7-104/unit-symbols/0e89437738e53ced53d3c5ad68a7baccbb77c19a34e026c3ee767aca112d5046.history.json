@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e89437738e53ced53d3c5ad68a7baccbb77c19a34e026c3ee767aca112d5046.json",
+  "versions": [
+    {
+      "sha256": "0e89437738e53ced53d3c5ad68a7baccbb77c19a34e026c3ee767aca112d5046",
+      "base": null,
+      "added": [
+        "__imp_FreeLibrary",
+        "__imp_CoUninitialize",
+        "__CxxFrameHandler3",
+        "?Shutdown@BSXAudio2Audio@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_monitorSlots20cc7e0@@3V?$BSTSmallArray@UXAudio2Monitor@@$07@@A",
+        "?g_monitorSlots20cc870@@3V?$BSTSmallArray@UXAudio2Monitor@@$07@@A",
+        "?g_unk3273ae0@@3PEAXEA",
+        "?g_engineCallback20cc7d0@@3VIXAudio2EngineCallback@@A",
+        "?g_audioModule3273ad0@@3PEAXEA",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

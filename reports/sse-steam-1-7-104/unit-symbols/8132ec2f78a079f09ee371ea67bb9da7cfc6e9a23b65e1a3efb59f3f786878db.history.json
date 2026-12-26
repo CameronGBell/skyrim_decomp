@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8132ec2f78a079f09ee371ea67bb9da7cfc6e9a23b65e1a3efb59f3f786878db.json",
+  "versions": [
+    {
+      "sha256": "8132ec2f78a079f09ee371ea67bb9da7cfc6e9a23b65e1a3efb59f3f786878db",
+      "base": null,
+      "added": [
+        "?Activate@RagdollBodies@@QEAAXXZ",
+        "?SetKeyframed@@YAXPEAVRigidBody@@PEAUConstraint@@_N@Z",
+        "?g_zeroVector@@3UhkVector4@@B",
+        "?SetVelocity@@YAXPEAVRigidBody@@AEBUhkVector4@@@Z",
+        "?SetDynamic@@YAXPEAVRigidBody@@PEAUConstraint@@_N@Z"
+      ]
+    }
+  ]
+}

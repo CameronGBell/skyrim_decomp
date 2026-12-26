@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5e238984a886fcba9731fe794191cfaedfc2f25481c28f081e1a6c48cf5e2c7e.json",
+  "versions": [
+    {
+      "sha256": "5e238984a886fcba9731fe794191cfaedfc2f25481c28f081e1a6c48cf5e2c7e",
+      "base": null,
+      "added": [
+        "__real@428bfb85",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "?CrossesWater@Projectile7fc9e0@@QEAA_NAEAUbhkPickData7fc9e0@@AEAM@Z",
+        "?GetExteriorWaterHeight@TESObjectCELL@@QEBAMXZ",
+        "?zeroVector19ba670@@3UhkVector4_7fc9e0@@B"
+      ]
+    }
+  ]
+}

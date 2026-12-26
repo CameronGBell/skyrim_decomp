@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MoveRigidBodyba2680@@YAXPEAVhkpPhysicsSystem_ba2680@@0PEAVhkpRigidBody_ba2680@@@Z": {
+      "rva": 12199552,
+      "size": 196
+    },
+    "?isActive@hkpRigidBody_ba2680@@QEBA?AUhkBool@@XZ": {
+      "rva": 11842112,
+      "size": null
+    },
+    "?addRigidBody@hkpPhysicsSystem_ba2680@@QEAAXPEAVhkpRigidBody_ba2680@@@Z": {
+      "rva": 12037664,
+      "size": null
+    },
+    "?removeRigidBody@hkpPhysicsSystem_ba2680@@QEAAXH@Z": {
+      "rva": 12038048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MoveRigidBodyba2680@@YAXPEAVhkpPhysicsSystem_ba2680@@0PEAVhkpRigidBody_ba2680@@@Z",
+        "rva": "0xba2680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?isActive@hkpRigidBody_ba2680@@QEBA?AUhkBool@@XZ",
+        "rva": "0xb4b240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addRigidBody@hkpPhysicsSystem_ba2680@@QEAAXPEAVhkpRigidBody_ba2680@@@Z",
+        "rva": "0xb7ae20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeRigidBody@hkpPhysicsSystem_ba2680@@QEAAXH@Z",
+        "rva": "0xb7afa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

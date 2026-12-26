@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessButton@FirstPersonState@@UEAAXPEAVButtonEvent@@PEAVPlayerControlsData@@@Z": {
+      "rva": 9393328,
+      "size": 236
+    },
+    "?g_userEvents32048d0@@3PEAVUserEvents@@EA": {
+      "rva": 52447440,
+      "size": null
+    },
+    "?ForceThirdPerson@PlayerCamera@@QEAAXXZ": {
+      "rva": 9408320,
+      "size": null
+    },
+    "?g_holdDelay20b8650@@3VSetting@@A": {
+      "rva": 34309712,
+      "size": null
+    },
+    "?ShowTarget8f8ed0@PlayerCamera@@QEAAXXZ": {
+      "rva": 9408208,
+      "size": null
+    },
+    "?g_switchDelay20ba0f0@@3VSetting@@A": {
+      "rva": 34316528,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessButton@FirstPersonState@@UEAAXPEAVButtonEvent@@PEAVPlayerControlsData@@@Z",
+        "rva": "0x8f54b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "rva": "0x32048d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForceThirdPerson@PlayerCamera@@QEAAXXZ",
+        "rva": "0x8f8f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_holdDelay20b8650@@3VSetting@@A",
+        "rva": "0x20b8650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowTarget8f8ed0@PlayerCamera@@QEAAXXZ",
+        "rva": "0x8f8ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_switchDelay20ba0f0@@3VSetting@@A",
+        "rva": "0x20ba0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

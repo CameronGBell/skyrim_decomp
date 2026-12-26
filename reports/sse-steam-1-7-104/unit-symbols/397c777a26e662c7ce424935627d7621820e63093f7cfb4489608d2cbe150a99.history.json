@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/397c777a26e662c7ce424935627d7621820e63093f7cfb4489608d2cbe150a99.json",
+  "versions": [
+    {
+      "sha256": "397c777a26e662c7ce424935627d7621820e63093f7cfb4489608d2cbe150a99",
+      "base": null,
+      "added": [
+        "?RemoveChildAtIndex@TESIdleForm@@QEAAXI@Z",
+        "?GetFormAt@NiFormArray@@QEAAPEAVTESForm@@I@Z",
+        "?Compact@?$NiTLargeArray@PEAVTESForm@@V?$NiTMallocInterface@PEAVTESForm@@@@@@QEAAXXZ"
+      ]
+    }
+  ]
+}

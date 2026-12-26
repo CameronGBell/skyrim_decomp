@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReloadShaders@BSShader@@UEAAXPEAVBSIStream@@@Z": {
+      "rva": 22515280,
+      "size": 250
+    },
+    "?Read@BSIOStreamTraits@@QEAA_KPEAXI@Z": {
+      "rva": 16663968,
+      "size": null
+    },
+    "?g_renderer3331f40@@3VRenderer@BSGraphics@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?Function100fc10@Renderer@BSGraphics@@QEAAPEAUVertexShader@2@PEAVBSIStream@@PEAVBSShader@@@Z": {
+      "rva": 16841744,
+      "size": null
+    },
+    "?SetAtImpl@Table@?$ShaderMap@UVertexShader@BSGraphics@@@@QEAA_NAEBIAEBQEAUVertexShader@BSGraphics@@AEAUNoOpPreviousValueFunctor@@@Z": {
+      "rva": 22516656,
+      "size": null
+    },
+    "?Function100ffe0@Renderer@BSGraphics@@QEAAPEAUPixelShader@2@PEAVBSIStream@@PEAVBSShader@@@Z": {
+      "rva": 16842720,
+      "size": null
+    },
+    "?SetAtImpl@Table@?$ShaderMap@UPixelShader@BSGraphics@@@@QEAA_NAEBIAEBQEAUPixelShader@BSGraphics@@AEAUNoOpPreviousValueFunctor@@@Z": {
+      "rva": 22516304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReloadShaders@BSShader@@UEAAXPEAVBSIStream@@@Z",
+        "rva": "0x1578e50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@BSIOStreamTraits@@QEAA_KPEAXI@Z",
+        "rva": "0xfe45a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function100fc10@Renderer@BSGraphics@@QEAAPEAUVertexShader@2@PEAVBSIStream@@PEAVBSShader@@@Z",
+        "rva": "0x100fc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@Table@?$ShaderMap@UVertexShader@BSGraphics@@@@QEAA_NAEBIAEBQEAUVertexShader@BSGraphics@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "rva": "0x15793b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function100ffe0@Renderer@BSGraphics@@QEAAPEAUPixelShader@2@PEAVBSIStream@@PEAVBSShader@@@Z",
+        "rva": "0x100ffe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@Table@?$ShaderMap@UPixelShader@BSGraphics@@@@QEAA_NAEBIAEBQEAUPixelShader@BSGraphics@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "rva": "0x1579250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e11f3a60e0f274f917129e434ada023f9e1372dff8fbb70413a67405f9c4da3f.json",
+  "versions": [
+    {
+      "sha256": "e11f3a60e0f274f917129e434ada023f9e1372dff8fbb70413a67405f9c4da3f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@CombatBehaviorDodgeThreat@@QEAAXXZ",
+        "?Exit@CombatBehaviorDodgeThreat@@QEAAXXZ",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?IsTargetIncapacitated@CombatUtilities@@SA_NPEAVActor@@@Z",
+        "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "?Update@CombatPath@@QEAAXXZ",
+        "?Fail@CombatBehaviorAccessors@@SAXXZ",
+        "?g_clock324430c@@3MA",
+        "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?BuildFollowPath@Pathing@@QEAA?AVBSPathingLocation@@PEAVActor@@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Function6a56b0@Actor@@QEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@@Z"
+      ]
+    }
+  ]
+}

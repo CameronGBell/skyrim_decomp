@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/279fbbff368b3bcc8e938e09c5767a7c90f3861d5ab366f6628cf20c31db711c.json",
+  "versions": [
+    {
+      "sha256": "279fbbff368b3bcc8e938e09c5767a7c90f3861d5ab366f6628cf20c31db711c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddTopic@TESQuest@@QEAAXPEAVTESTopic@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_dialogueSubtypeTable209ce50@@3PAUDialogueSubtypeInfo@@A",
+        "?GetTopicArray@TESQuest@@QEAAPEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@W4DIALOGUE_TYPE@@PEAVBGSDialogueBranch@@@Z",
+        "??2?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@SAPEAX_K@Z",
+        "??0?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "?Function3dd510@?$PointerMapTable@PEAVBGSDialogueBranch@@PEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@@@QEAA_NAEBQEAVBGSDialogueBranch@@AEBQEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@PEA_N@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

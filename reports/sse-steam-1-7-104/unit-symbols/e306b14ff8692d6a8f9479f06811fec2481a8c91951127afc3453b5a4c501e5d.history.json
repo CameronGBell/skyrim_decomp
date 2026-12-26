@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e306b14ff8692d6a8f9479f06811fec2481a8c91951127afc3453b5a4c501e5d.json",
+  "versions": [
+    {
+      "sha256": "e306b14ff8692d6a8f9479f06811fec2481a8c91951127afc3453b5a4c501e5d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MarketplaceDataProducer@@UEAA@XZ",
+        "??_7MarketplaceDataProducer@@6B@",
+        "?Callee596750@@YAXXZ",
+        "?Callee5a7780@@YAXXZ",
+        "?Callee586990@@YAXXZ",
+        "?Callee59b760@@YAXXZ",
+        "?Callee585f00@@YAXXZ",
+        "?Callee582830@@YAXXZ",
+        "?g_unk590ff0_0@@3_KA",
+        "?Callee5f3ce0@@YAX_K@Z",
+        "?Calleecf3250@@YAXPEAX@Z",
+        "??1MarketplaceList585690@@QEAA@XZ"
+      ]
+    }
+  ]
+}

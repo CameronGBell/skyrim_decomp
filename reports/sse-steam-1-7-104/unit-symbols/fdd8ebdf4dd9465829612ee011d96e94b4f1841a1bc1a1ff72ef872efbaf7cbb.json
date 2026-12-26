@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@40c90fdb": {
+      "rva": 25089696,
+      "size": null
+    },
+    "__real@3e22f983": {
+      "rva": 26331052,
+      "size": null
+    },
+    "?SetupGraphTweener@Actor@@QEAAXAEBUNiPoint3@@0@Z": {
+      "rva": 7039264,
+      "size": 349
+    },
+    "fmodf": {
+      "rva": 22714510,
+      "size": null
+    },
+    "?GetSingleton@FixedStrings@@SAPEAV1@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z": {
+      "rva": 5584288,
+      "size": null
+    },
+    "?ComputeRotationFromEulerAngles@MovementUtils@@YAXMMMAEAUNiMatrix3@@@Z": {
+      "rva": 18932560,
+      "size": null
+    },
+    "?FromRotation@NiQuaternion@@QEAAXAEBUNiMatrix3@@@Z": {
+      "rva": 15700560,
+      "size": null
+    },
+    "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@AEBUNiPoint3@@@Z": {
+      "rva": 5584320,
+      "size": null
+    },
+    "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@AEBUNiQuaternion@@@Z": {
+      "rva": 5584336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@40c90fdb",
+        "rva": "0x17ed6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3e22f983",
+        "rva": "0x191c7ac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetupGraphTweener@Actor@@QEAAXAEBUNiPoint3@@0@Z",
+        "rva": "0x6b6920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "fmodf",
+        "rva": "0x15a988e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z",
+        "rva": "0x5535a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeRotationFromEulerAngles@MovementUtils@@YAXMMMAEAUNiMatrix3@@@Z",
+        "rva": "0x120e350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FromRotation@NiQuaternion@@QEAAXAEBUNiMatrix3@@@Z",
+        "rva": "0xef9250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@AEBUNiPoint3@@@Z",
+        "rva": "0x5535c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@AEBUNiQuaternion@@@Z",
+        "rva": "0x5535d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

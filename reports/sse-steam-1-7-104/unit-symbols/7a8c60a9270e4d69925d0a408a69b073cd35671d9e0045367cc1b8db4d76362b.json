@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?CreateAnimationGraph@QueuedReference@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1656960,
+      "size": 381
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?HasAnimationGraphManager@IAnimationGraphManagerHolder@@QEBA_NXZ": {
+      "rva": 5582512,
+      "size": null
+    },
+    "??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBV?$NiPointer@VTESObjectREFR@@@@PEBV?$BSStaticStringT@$0BAE@@@IW4IO_TASK_PRIORITY@@@Z": {
+      "rva": 5531168,
+      "size": null
+    },
+    "?AttemptForceProcess@IAnimationGraphManagerLoadingTask@@QEAA_NXZ": {
+      "rva": 5589392,
+      "size": null
+    },
+    "?LoadBipedAnimationGraphs@BipedAnim@@QEAAXXZ": {
+      "rva": 2204128,
+      "size": null
+    },
+    "??1BipedAnim@@QEAA@XZ": {
+      "rva": 2194736,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1IAnimationGraphManagerLoadingTask@@UEAA@XZ": {
+      "rva": 5588864,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1QueuedReferenceAnimationTask@AnimationSystemUtils@@UEAA@XZ": {
+      "rva": 1685072,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ": {
+      "rva": 1682976,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateAnimationGraph@QueuedReference@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x194880",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasAnimationGraphManager@IAnimationGraphManagerHolder@@QEBA_NXZ",
+        "rva": "0x552eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedReferenceAnimationTask@AnimationSystemUtils@@QEAA@AEBV?$NiPointer@VTESObjectREFR@@@@PEBV?$BSStaticStringT@$0BAE@@@IW4IO_TASK_PRIORITY@@@Z",
+        "rva": "0x546620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AttemptForceProcess@IAnimationGraphManagerLoadingTask@@QEAA_NXZ",
+        "rva": "0x554990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadBipedAnimationGraphs@BipedAnim@@QEAAXXZ",
+        "rva": "0x21a1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BipedAnim@@QEAA@XZ",
+        "rva": "0x217d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IAnimationGraphManagerLoadingTask@@UEAA@XZ",
+        "rva": "0x554780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1QueuedReferenceAnimationTask@AnimationSystemUtils@@UEAA@XZ",
+        "rva": "0x19b650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "rva": "0x19ae20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

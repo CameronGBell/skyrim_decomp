@@ -364,6 +364,28 @@ class LintTests(unittest.TestCase):
                             source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
         self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
         self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
+        # VS 2005 is admitted for the XAPOBase range only; SOURCE compares 0x1000, the first RVA of it.
+        (self.root / 'reconstruction/recipes/msvc-14.00.50727-o1-gs.json').write_text('{}\n')
+        vs2005 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-14.00.50727-o1-gs.json\n#include', 1)
+        self.write(source=vs2005)
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        for outside in ('0xfff', '0x7870', '0x140001000'):
+            self.assert_problem('XAPOBase range', source=vs2005.replace('0x1000 Widget::Get', f'{outside} Widget::Get'))
+        self.assert_problem('XAPOBase range', source=vs2005 + '// CI hash: 0x9000 ?f@@YAXXZ\n')
+        # Every spelling the CI hash job reads as a claim is held to the range too.
+        for claim in ('// compared at RVA 0x1000, 0x9000', '// Compared at RVAs 0x9000',
+                      '// RVA  0x9000, 40 bytes', '  // 0x9000 Widget::Other'):
+            changed = vs2005.replace('#include', claim + '\n#include', 1)
+            self.assert_problem('XAPOBase range', source=changed)
+        self.assert_problem('XAPOBase range', source='\ufeff// 0x9000 Widget::Other\n' + vs2005)
+        # Prose about an address outside the range is no claim.
+        self.write(source=vs2005 + '// calls the function at RVA 0x9000\n')
+        self.assertFalse(any('XAPOBase range' in p for p in self.problems()))
+        header = self.root / 'reconstruction/skyrim_shared/combat/Widget.h'
+        for path in self.root.glob('reconstruction/**/Widget.h'):
+            header = path
+        header.write_text(header.read_text() + '// compared at RVA 0x9000\n')
+        self.assertTrue(any('XAPOBase range' in p for p in self.problems()))
         self.write(source=SOURCE)
         self.assert_problem('name origin', header=HEADER.replace('GUESS(low)', 'guessed'))
         # The legacy form of the compared-function line still passes.

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SetPositionImpl@bhkCharProxyController@@UEAAXAEBUhkVector4@@_N1@Z": {
+      "rva": 17401856,
+      "size": 269
+    },
+    "?GetPositionImpl@bhkCharProxyController@@UEBAXAEAUhkVector4@@_N@Z": {
+      "rva": 17402144,
+      "size": 261
+    },
+    "?g_zeroVector@@3UhkVector4@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?TransformDirection_aa7180@VectorTransforms@@SAXPEAT__m128@@PEBUBasis@TransformData@@PEBT2@@Z": {
+      "rva": 11170176,
+      "size": null
+    },
+    "?LockForWrite@bhkWorld@@QEAAXXZ": {
+      "rva": 17104096,
+      "size": null
+    },
+    "?SetPosition@hkpCharacterProxy@@QEAAXAEBUhkVector4@@@Z": {
+      "rva": 12180896,
+      "size": null
+    },
+    "?GetManifold@hkpCharacterProxy@@QEAAAEAUProxyManifold@@XZ": {
+      "rva": 12180848,
+      "size": null
+    },
+    "?UnlockForWrite@bhkWorld@@QEAAXXZ": {
+      "rva": 17104128,
+      "size": null
+    },
+    "??1WorldLock@@QEAA@XZ": {
+      "rva": 1781856,
+      "size": null
+    },
+    "?LockForRead@bhkWorld@@QEAAXXZ": {
+      "rva": 17104032,
+      "size": null
+    },
+    "?GetPosition@hkpCharacterProxy@@QEBAAEBUhkVector4@@XZ": {
+      "rva": 12180864,
+      "size": null
+    },
+    "?UnlockForRead@bhkWorld@@QEAAXXZ": {
+      "rva": 17104064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPositionImpl@bhkCharProxyController@@UEAAXAEBUhkVector4@@_N1@Z",
+        "rva": "0x1098800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPositionImpl@bhkCharProxyController@@UEBAXAEAUhkVector4@@_N@Z",
+        "rva": "0x1098920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroVector@@3UhkVector4@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformDirection_aa7180@VectorTransforms@@SAXPEAT__m128@@PEBUBasis@TransformData@@PEBT2@@Z",
+        "rva": "0xaa7180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPosition@hkpCharacterProxy@@QEAAXAEBUhkVector4@@@Z",
+        "rva": "0xb9dda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetManifold@hkpCharacterProxy@@QEAAAEAUProxyManifold@@XZ",
+        "rva": "0xb9dd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WorldLock@@QEAA@XZ",
+        "rva": "0x1b3060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPosition@hkpCharacterProxy@@QEBAAEBUhkVector4@@XZ",
+        "rva": "0xb9dd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@bhkWorld@@QEAAXXZ",
+        "rva": "0x104fcc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1bf12c021683dfe4a84ead8f6d73b0b8a8cdb910f97b0f71ba1448870d8cbdf.json",
+  "versions": [
+    {
+      "sha256": "c1bf12c021683dfe4a84ead8f6d73b0b8a8cdb910f97b0f71ba1448870d8cbdf",
+      "base": null,
+      "added": [
+        "?Function397640@BGSPerk@@QEAAXPEAVActor@@EE@Z",
+        "?GetPerkEventSource@@YAPEAXXZ",
+        "?DispatchPerkRankEvent@@YAXPEAXPEBUPerkRankEvent@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4daef30a618c5511a0bd5fe4e5b800fdd78326249159f7ef6618d8f19d43d6f0.json",
+  "versions": [
+    {
+      "sha256": "4daef30a618c5511a0bd5fe4e5b800fdd78326249159f7ef6618d8f19d43d6f0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Queue@AnimationFileManagerSingleton_be87d0@@UEAAHAEBVhkbContext@@PEAVhkbClipGenerator@@PEAX@Z",
+        "?Load@AnimationFileManagerSingleton_be87d0@@UEAA_NAEBVhkbContext@@PEAVhkbClipGenerator@@PEAX@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Functionbe8cc0@AnimationFileManagerSingleton_be87d0@@AEAA_NAEBVhkbContext@@GPEAXPEAUAnimationFileInfo@1@PEAH@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?Functionbe8f30@AnimationFileManagerSingleton_be87d0@@AEAAHAEBUAnimationFileInfo@1@@Z",
+        "?Functionbca110@@YAXPEAVBShkbAnimationGraph@@GPEAXAEAVHandlebeb180@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSAutoLock@VBSSpinLock@@@@QEAA@XZ",
+        "?Functionbe94d0@AnimationFileManagerSingleton_be87d0@@AEAAXXZ",
+        "?Functionbe9260@AnimationFileManagerSingleton_be87d0@@AEAAXAEBUAnimationFileInfo@1@@Z"
+      ]
+    }
+  ]
+}

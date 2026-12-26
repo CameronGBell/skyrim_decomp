@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4ffd9356e33d6b79ef8470ce3ded51e439f9454d9f503029e531261f555dbd00.json",
+  "versions": [
+    {
+      "sha256": "4ffd9356e33d6b79ef8470ce3ded51e439f9454d9f503029e531261f555dbd00",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateLandingPath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@PEBVTESObjectREFR@@W4LANDING_TYPE@@I@Z",
+        "?g_defaultRadius19675c0@@3MB",
+        "?GetWorldLocation@TESObjectREFR@@QEBA?AUBGSWorldLocation@@XZ",
+        "??0CombatPathRequestLanding@@QEAA@PEBVTESObjectREFR@@MW4LANDING_TYPE@@M@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPath@@QEAA@PEAVActor@@@Z",
+        "??_7?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@6B@",
+        "?Function8da190@CombatPath@@QEAAXXZ",
+        "?Function8d95e0@CombatPath@@QEAAXI@Z",
+        "??1CombatPathRequestLanding@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

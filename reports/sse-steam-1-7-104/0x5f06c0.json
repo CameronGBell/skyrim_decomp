@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "575311471f296a76eed7818a0b3c95dc047ec7f45dace46570620a1d5abdffb1",
+        "object_sha256": "3be482e2b8e1531128ecc35de8196bd289d97d34f6da064bfbb539cbca6b2f16",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "ba528e983b5aab0192eeceed98464514c94a28f6",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "38c4e393b8f65e82352c413b079f7192b5d21966",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51862121206,
     "rva": "0x5f06c0",
     "schema": 2,
-    "source_sha256": "cb63ead18947eaec668bbabaafbeef71cb513f47fa8f33ce3cbc0ff5e41fd525",
+    "source_sha256": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3",
     "status": "pass",
     "symbols": [
       "?GetSpeaker@MenuTopicManager_5f06c0@@QEBAPEAVTESObjectREFR@@XZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "6111d5fe9c0a495bb837d50946e17cb81f475ec303f569dd28742a4d1b0e48e8",
           "code_sections": 2,
-          "object_sha256": "575311471f296a76eed7818a0b3c95dc047ec7f45dace46570620a1d5abdffb1"
+          "object_sha256": "3be482e2b8e1531128ecc35de8196bd289d97d34f6da064bfbb539cbca6b2f16"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
-          "source_revision": "cb63ead18947eaec668bbabaafbeef71cb513f47fa8f33ce3cbc0ff5e41fd525"
+          "source_revision": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3"
         },
         "symbol_map_sha256": "caccfb3bf3d18b0c3b972fbcb0b6834b42799b04bf45f7307e469e6e4c81b503",
         "target": {
@@ -203,7 +203,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",
-    "digest": "cb63ead18947eaec668bbabaafbeef71cb513f47fa8f33ce3cbc0ff5e41fd525",
+    "digest": "240321e62f24f6b647023828ffbd5452fd4d812f946ac03f069f355a08833fa3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/interface/MenuTopicManager_5f06c0.cpp",

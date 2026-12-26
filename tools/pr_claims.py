@@ -35,6 +35,10 @@ class ClaimLimit(ClaimError):
     pass
 
 
+class ClaimHeld(ClaimError):
+    """A live claim prevented a take, as distinct from a lookup or assignment race."""
+
+
 @dataclass(frozen=True)
 class Claim:
     holder: str
@@ -144,11 +148,15 @@ class Claims:
                 return active[0], False
             if active and not steal:
                 holders = ', '.join(claim.holder for claim in active)
-                raise ClaimError(f'PR #{number} claimed by {holders}')
-            count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in existing)
-                        for pr, existing in self.list(self.operator) if pr != number)
-            if count >= self.cap:
-                raise ClaimLimit(f'{self.operator} holds {count} PR claims (limit {self.cap})')
+                raise ClaimHeld(f'PR #{number} claimed by {holders}')
+            # Each other assigned PR counts at most once. Only expiry can bring a full list below the cap.
+            assigned = self.assigned_pull_requests(self.operator)
+            assigned.pop(number, None)
+            if len(assigned) >= self.cap:
+                count = sum(any(c.holder == self.operator and c.expires > self.clock() for c in self.claims(row))
+                            for row in assigned.values())
+                if count >= self.cap:
+                    raise ClaimLimit(f'{self.operator} holds {count} PR claims (limit {self.cap})')
             if claims:
                 # Count/lookups can take time. Check again before removing the old assignments.
                 if self.inspect(number)[1] != claims:

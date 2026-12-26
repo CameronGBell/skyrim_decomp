@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/141208cd9462559d394eb3f11f61ce033ce08be8886369e8298d2fda58d03dde.json",
+  "versions": [
+    {
+      "sha256": "141208cd9462559d394eb3f11f61ce033ce08be8886369e8298d2fda58d03dde",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveRagdollFromWorld@BShkbAnimationGraph@@UEAA_NXZ",
+        "?Functionac6cb0@hkbRagdollDriver@@QEAAPEAVhkaRagdollInstance@@XZ",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?sub_140B15F20@hkaRagdollInstance@@QEAAXXZ",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "??1WorldLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}

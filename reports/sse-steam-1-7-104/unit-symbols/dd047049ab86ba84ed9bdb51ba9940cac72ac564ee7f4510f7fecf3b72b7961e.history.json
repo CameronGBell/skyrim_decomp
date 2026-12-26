@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dd047049ab86ba84ed9bdb51ba9940cac72ac564ee7f4510f7fecf3b72b7961e.json",
+  "versions": [
+    {
+      "sha256": "dd047049ab86ba84ed9bdb51ba9940cac72ac564ee7f4510f7fecf3b72b7961e",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VBundle@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@U?$ContentReplyHandler133a130@VBundle@Mods@bnet@@$0CN@@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VBundle@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@VBundle@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VContent@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@U?$ContentReplyHandler133a130@VContent@Mods@bnet@@$0CE@@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@VContent@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@V?$UniquePtr@VContent@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z",
+        "??0?$ContentReply133a130@VBundle@Mods@bnet@@@@QEAA@$$QEAU?$CallbackParams@V?$UniquePtr@VBundle@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z",
+        "?NoteReply12b1ec0@@YAX_KPEBX1@Z",
+        "?Function12b2b60@@YAPEAX_K@Z",
+        "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@@BSPlatform@@@8",
+        "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "?Function12b4840@@YAIPEBX@Z",
+        "??0ReplyUserContent133a130@@QEAA@XZ",
+        "?ReadStatic12b4b20@StaticDataReaders@@SA_KXZ",
+        "?SetFrom@ReplyUserContent133a130@@QEAAXPEBVBundle@Mods@bnet@@@Z",
+        "??1BSUserContent@BSPlatform@@UEAA@XZ",
+        "?RemoveRequest12b2ef0@@YA_N_K@Z",
+        "??1?$ContentReply133a130@VBundle@Mods@bnet@@@@QEAA@XZ",
+        "??1ReplyUserContent133a130@@UEAA@XZ",
+        "??0?$ContentReply133a130@VContent@Mods@bnet@@@@QEAA@$$QEAU?$CallbackParams@V?$UniquePtr@VContent@Mods@bnet@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z",
+        "?SetFrom@ReplyUserContent133a130@@QEAAXPEBVContent@Mods@bnet@@@Z",
+        "??1?$ContentReply133a130@VContent@Mods@bnet@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -889,7 +889,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         if not same_file(wrapper['BINDIR'], tool['bin']):
             second = SECOND_TOOLCHAINS.get(recipe_toolset(root, recipe_rel))
             raise Stop(MISSING, 'the compiler wrapper selects a different toolset from the recipe pin',
-                       f'{ctx.cli} setup --toolchain {second["alias"]} --accept-vs2015-license   '
+                       f'{ctx.cli} setup --toolchain {second["alias"]} {second["flag"]}   '
                        '(reinstalls it; a person accepts the licence first)' if second else f'{ctx.cli} doctor')
         problem = unit_build.include_problem(wrapper['INCLUDE'], wrapper['BASE'])
         if problem:
@@ -918,7 +918,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
-    problem = object_problem(obj.read_bytes())
+    problem = object_problem(obj.read_bytes(), vs2005=recipe_toolset(root, recipe_rel) == '14.00.50727')
     if problem:
         obj.unlink()
         raise Stop(COMPILE, f'the compiled object has {problem}',
@@ -1740,7 +1740,7 @@ def cmd_doctor(ctx, args):
         add(f'compiler {tid} ({info["alias"]})', second['status'] == 'ok',
             f'cl {tid} at {second.get("bin")} matches its pin file' if second['status'] == 'ok'
             else f'not installed; only units whose Recipe: line names msvc-{tid}-* need it',
-            f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (a person accepts the licence first)',
+            f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   (a person accepts the licence first)',
             required=False)
     objdump = find_objdump(ctx)
     add('llvm-objdump (readable listing)', bool(objdump), objdump or 'not found; byte listing only',
@@ -2193,15 +2193,22 @@ def install_toolchain(ctx, accept):
 
 
 # Compilers other than the default one that a recipe may name: toolset id -> alias, the recipe a new unit gets,
-# what it builds, and the licence of the packages (tools/verifier/vs2015_u2.py installs both from Microsoft's
-# own images).
+# what it builds, the licence of the packages and the setup flag that accepts it, and the installer under
+# tools/verifier/ (each reads Microsoft's own image) with what it reads and what unpacks it outside Windows.
+VS2015_LICENCE = 'https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'
+# Microsoft gives no web page for these terms: they are on the image the compiler comes from.
+VISTA_SDK_LICENCE = ('License/License.htm on https://download.microsoft.com/download/4/2/6/'
+                     '42684501-9ec5-43dd-9dfe-c8c9dfa6a66f/6.1.6000.16384.10.WindowsSDK_Vista_Feb2007Update_rtm.DVD.Rel.iso')
 SECOND_TOOLCHAINS = {
     '19.00.23918': dict(alias='havok', recipe='reconstruction/recipes/msvc-19.00.23918-o2.json',
                         what='the Visual Studio 2015 Update 2 compiler (Havok code)',
-                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+                        licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
     '19.00.23506': dict(alias='vs2015u1', recipe='reconstruction/recipes/msvc-19.00.23506-o2-gs.json',
                         what='the Visual Studio 2015 Update 1 compiler (code of recorded libraries)',
-                        licence='https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/'),
+                        licence=VS2015_LICENCE, flag='--accept-vs2015-license', installer='vs2015_u2.py'),
+    '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
+                        what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
+                        licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
 }
 
 
@@ -2227,7 +2234,7 @@ def second_toolchain_missing(ctx, repo, recipe):
         return None
     return Stop(MISSING, f'toolset {toolset} not installed: the unit\'s recipe {recipe} names a compiler that is not '
                 'installed here', f'{ctx.cli} setup --toolchain {SECOND_TOOLCHAINS[toolset]["alias"]} '
-                '--accept-vs2015-license   (a person accepts the licence first)', toolset=toolset)
+                f'{SECOND_TOOLCHAINS[toolset]["flag"]}   (a person accepts the licence first)', toolset=toolset)
 
 
 def install_second_toolchain(ctx, toolset, accept):
@@ -2244,27 +2251,31 @@ def install_second_toolchain(ctx, toolset, accept):
     if not accept:
         if not ctx.interactive:
             raise Stop(CONSENT, f'installing {info["what"]} accepts Microsoft\'s licence ({info["licence"]})',
-                       f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   '
+                       f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   '
                        '(only after a person has read and accepted it)', licence=info['licence'])
         if input('Do you accept this licence? Type "yes": ').strip().lower() != 'yes':
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
-    if not ctx.windows and not ctx.which('msiextract'):
-        raise Stop(MISSING, 'msiextract (msitools) is needed to unpack the compiler packages',
-                   'install msitools (brew install msitools, or apt install msitools) and rerun')
+    sdk = info['installer'] == 'vs2005_sdk.py'
+    unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if not ctx.windows and not ctx.which(unpacker):
+        raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
+                   f'install {package} (brew install {package}, or apt install {package}) and rerun')
     dest = ctx.shared_local / 'toolchains' / f'msvc-{toolset}'
     if dest.exists():
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier/vs2015_u2.py'), 'install', '--accept-license',
-           '--toolset', toolset, '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
+    cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier' / info['installer']), 'install', '--accept-license',
+           *([] if sdk else ['--toolset', toolset]), '--root', str(dest), '--sdk-from', pinned['root'],
+           '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about 16 MB read, about 1.5 GB on disk)')
+    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
+            'about 1.5 GB on disk)')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
         raise Stop(FAILED, 'the compiler install failed: ' + (proc.stderr or proc.stdout).strip()[-200:],
-                   f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (resumes)')
+                   f'{ctx.cli} setup --toolchain {info["alias"]} {info["flag"]}   (resumes)')
     return check_toolchain(ctx, ctx.repo, info['recipe'])
 
 
@@ -2404,11 +2415,12 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
-            second = install_second_toolchain(ctx, wanted_second, getattr(args, 'accept_vs2015_license', False))
+            flag = SECOND_TOOLCHAINS[wanted_second]['flag']
+            second = install_second_toolchain(ctx, wanted_second, getattr(args, flag[2:].replace('-', '_'), False))
         if second['status'] != 'ok':
             raise Stop(MISSING, f'toolchain {wanted_second} after install: {second["status"]} '
                        f'{second.get("differing", "")}', f'{ctx.cli} doctor', steps=steps)
@@ -3549,7 +3561,7 @@ def start(ctx, args, quiet=False):
         second = second_toolchain_id(args.toolchain)
         if second is None:
             raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                       '(VS2015 Update 2) and `vs2015u1` (Update 1)')
+                       '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
     recipe = args.recipe or (SECOND_TOOLCHAINS[second]['recipe'] if second else None) \
         or old.get('recipe') or DEFAULT_RECIPE
     sibling = sibling_section(ctx, cls, sorted(functions)) if cls and hints else []
@@ -4155,6 +4167,56 @@ def refused_headers(root, names):
     return out
 
 
+def refused_source(root, names, header_lines=()):
+    """The findings of the source screen that `submit` applies to these files.
+
+    An include that `header_lines` (from refused_headers) already names gets no second line: the screen's advice
+    there is for a path that leaves reconstruction/. Other includes of the same file are still reported.
+    """
+    from contrib_validation import screen_diagnostics
+    include, out = 'deterministic screen: include-outside-roots;', []
+    for name in names:
+        if not (Path(root) / name).is_file():
+            continue
+        blob = (Path(root) / name).read_bytes()
+        lines, rest = screen_diagnostics(blob, name), blob
+        for header in header_lines:
+            if m := re.match(re.escape(name) + r': <([^>]+)>', header):
+                rest = re.sub(rb'(?m)^[ \t]*#[ \t]*include[ \t]*<' + re.escape(m[1].encode()) + rb'>', b'', rest)
+        if rest != blob:  # the screen gives one line per code, so ask again without the named includes
+            lines = ([line for line in lines if include not in line]
+                     + [line for line in screen_diagnostics(rest, name) if include in line])
+        out += lines
+    return out
+
+
+def stale_ci_hashes(root, task, candidate):
+    """A line per `// CI hash:` line of a compared function whose symbol the compiled object does not define.
+
+    `compare` binds such a function by its header name and passes, while the CI hash job takes the line at its
+    word and fails the function. The lines are read with that job's pattern: the binder's own is stricter. A lambda's
+    name depends on the path it was compiled under, so it is left out.
+    """
+    import bind
+    from ci_target_hash_check import REQUEST
+    defined = {s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values() if s.section > 0}
+    bound = {parse_rva(fn['rva']): fn['symbol'] for fn in task['functions']}
+    out = []
+    text = bind.hint_window((Path(root) / task['compiled']).read_text(encoding='utf-8-sig', errors='replace'))
+    for rva, symbol in REQUEST.findall(text):
+        rva = int(rva, 16)
+        if rva in bound and symbol not in defined and '<lambda_' not in symbol:
+            if '<lambda_' in bound[rva] or '?A0x' in bound[rva]:  # the CI job's compile path gives another name
+                fix = 'drop the line'
+            elif bound[rva] in defined:
+                fix = f'write {bound[rva]}'
+            else:
+                fix = 'write the decorated name of the function, or drop the line'
+            out.append(f'{task["compiled"]}: the CI hash line of {rva:#x} names a symbol the compiled unit does not '
+                       f'define, so the CI hash job can fail the function; fix: {fix}')
+    return out
+
+
 def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
@@ -4187,8 +4249,11 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     warnings = pdb_warnings(ctx, task, root)
     for w in warnings:
         say(f'PDB warning (advisory; a byte match decides): {w}')
-    refused = refused_headers(root, sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())}))
-    for line in refused:
+    own_files = sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())})
+    refused = refused_headers(root, own_files)
+    own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
+    refused_code = refused_source(root, own_files, refused) if own_unit else []
+    for line in refused + [f'submit refuses {line}' for line in refused_code]:
         say('warning: ' + line)
     recipe = unit_recipe(root, task['compiled'], task['recipe'])
     if recipe != task['recipe']:
@@ -4207,6 +4272,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     task = json.loads((tdir / 'task.json').read_text())
     name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
+    stale_hashes = stale_ci_hashes(root, task, out / 'candidate.obj') if own_unit else []
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
         rva = parse_rva(fn['rva'])
@@ -4256,7 +4322,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused, 'name_advisories': name_advisories,
+               'refused_headers': refused, 'refused_source': refused_code, 'stale_ci_hashes': stale_hashes,
+               'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4273,7 +4340,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
             # Printed, not said: `say` keeps its lines, and they reach --json output.
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
-    own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
+    for line in stale_hashes:
+        say(f'  FAIL {line}')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
@@ -4289,7 +4357,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             if not (out / r['rva'] / 'side-by-side.txt').is_file():
                 continue
             say(f'private side-by-side: {out / r["rva"] / "side-by-side.txt"} (read locally; never paste it anywhere)')
-    nxt = f'{ctx.cli} submit --dry-run' if passed == len(results) else f'revise the source, then {ctx.cli} compare'
+    ok = passed == len(results) and not stale_hashes
+    nxt = f'{ctx.cli} submit --dry-run' if ok else f'revise the source, then {ctx.cli} compare'
     summary['profile'], summary['max_tries'] = prof['name'], prof['contrib_max_tries']
     for rva, metric in progress.items():
         say(attempt_progress.describe(rva, metric, prof['stuck_after']))
@@ -4316,7 +4385,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         nxt = f'{ctx.cli} next'
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (tdir / 'last-compare.json').write_text(json.dumps(summary, indent=2) + '\n')
-    return (OK if passed == len(results) else FAILED), summary, nxt
+    return (OK if ok else FAILED), summary, nxt
 
 
 NOTE_ATTEMPTS = 4  # a pass that took this many compares is a hard-won one
@@ -4885,14 +4954,23 @@ def select_tasks(ctx, args):
         if names:
             raise Stop(USAGE, 'name tasks or pass --all-dirty, not both')
         changed = changed_paths(ctx)
-        picked = []
+        picked, earlier = [], []
         for path in task_files(ctx):
             task = json.loads(path.read_text())
             contrib = task.get('contrib', {})
-            if contrib.get('practice') or contrib.get('submitted'):
+            if contrib.get('practice') or not (task.get('compiled') in changed
+                                               or set(contrib.get('unit', [])) & changed):
                 continue
-            if task.get('compiled') in changed or set(contrib.get('unit', [])) & changed:
+            if contrib.get('submitted'):
+                earlier.append(path.parent.name)
+            else:
                 picked.append((path.parent, task))
+        if earlier and not picked:
+            raise Stop(USAGE, 'every changed task was submitted before; --all-dirty takes only new ones',
+                       f'name the tasks to take again: {ctx.cli} {args.command} {" ".join(earlier)}')
+        if earlier:
+            ctx.say(f'warning: --all-dirty leaves out {len(earlier)} changed task(s) that were submitted before; to '
+                    'include them, name every task instead: ' + ', '.join(earlier))
         if not picked:
             raise Stop(USAGE, 'no task has uncommitted changes in its unit', f'{ctx.cli} start 0x<rva>')
         return picked
@@ -4904,6 +4982,24 @@ def select_tasks(ctx, args):
         if all(item[0] != d for d, _t in picked):
             picked.append(item)
     return picked
+
+
+def left_out_headers(ctx, picked, unit):
+    """A line per changed header that the submitted units include and that no selected task holds: the commit takes
+    only the tasks' own files, so the pull request would compile another version than `compare` did."""
+    from check_source_digest import include_closure, source_digest_cache
+    changed = {n for n in changed_paths(ctx) if n.startswith('reconstruction/') and n.endswith('.h')} - set(unit)
+    if not changed:
+        return []
+    used = set()
+    with source_digest_cache():
+        for _tdir, task in picked:
+            try:
+                used |= changed.intersection(include_closure(ctx.repo, task['compiled']))
+            except (OSError, ValueError):
+                continue  # submit_task_blockers reports the unreadable closure
+    return [f'{name} is included by a submitted unit and has uncommitted changes, but it belongs to no selected '
+            'task, so it stays out of the commit; commit it on this branch first' for name in sorted(used)]
 
 
 def submit_task_blockers(ctx, tdir, task):
@@ -4919,6 +5015,11 @@ def submit_task_blockers(ctx, tdir, task):
         digest = tu_digest(ctx.repo, include_closure(ctx.repo, task['compiled']))
         if digest != summary['source_revision']:
             blockers.append(f'{task["compiled"]}:1: the unit changed since the last compare; fix: run compare again')
+        elif (candidate := Path(summary['private_dir']) / 'candidate.obj').is_file():
+            # Read again: the digest ignores the `// CI hash:` lines, so one may have changed since the compare.
+            blockers += stale_ci_hashes(ctx.repo, task, candidate)
+        else:
+            blockers += summary.get('stale_ci_hashes', ())
     except (OSError, ValueError):
         blockers.append(f'{task["compiled"]}:1: comparison source closure cannot be resolved; '
                         'fix: repair the include findings below, then run compare again')
@@ -5041,7 +5142,7 @@ def submit(ctx, args):
         up = push
     preflight = submit_preflight(ctx, push, internal)
     blockers += preflight['blockers']
-    warnings += preflight['actions']
+    warnings += preflight['actions'] + left_out_headers(ctx, picked, unit)
     base = args.base or (f'{up}/main' if up else 'origin/main')
     if ctx.run(['git', 'rev-parse', '--verify', '--quiet', base], cwd=ctx.repo, capture_output=True).returncode != 0:
         base = 'HEAD'
@@ -5209,8 +5310,29 @@ def body_addresses(text):
     return {parse_rva(row) for row in rows} | {start for start, _end in held}
 
 
-def updated_body(ctx, previous, draft):
-    """Keep edits outside the generated block, including claims, code fences and checked boxes."""
+def branch_claims(ctx, files, unit):
+    """The functions claimed by the units this submission's branch changes, as the commit will hold them: the
+    submitted `unit` files from disk, the others from HEAD. A claim may stand in the unit's unchanged other file, and
+    the CI hash job also takes a `// CI hash:` line of a .cpp for one."""
+    from bind import hint_window
+    from ci_target_hash_check import REQUEST
+    from self_review import UNIT_SUFFIXES
+    texts, requested = [], set()
+    for name in {name.rsplit('.', 1)[0] + suffix for _status, name in files
+                 if name.startswith('reconstruction/') and name.endswith(UNIT_SUFFIXES) for suffix in UNIT_SUFFIXES}:
+        path = ctx.repo / name
+        blob = (path.read_bytes() if path.is_file() else None) if name in unit else git_blob(ctx, 'HEAD', name)
+        texts.append((blob or b'').decode('utf-8', 'replace'))
+        if name.endswith('.cpp'):
+            requested.update(int(rva, 16) for rva, _symbol in REQUEST.findall(hint_window(texts[-1])))
+    return rva_headers.claimed_rvas(texts) | requested
+
+
+def updated_body(ctx, previous, draft, claimed=None):
+    """Keep edits outside the generated block, including claims, code fences and checked boxes.
+
+    The new block may leave out a function of the old one only when the branch gave it up: `claimed()` returns the
+    functions its sources still claim. Without it, no function may be left out."""
     previous = previous.replace('\r\n', '\n')
     replacement = draft.split('<!-- sr:end -->', 1)[0] + '<!-- sr:end -->'
     managed = re.compile(r'^<!-- sr:begin ([a-f0-9]{64}) -->\n(.*?)\n<!-- sr:end -->$', re.M | re.S)
@@ -5239,8 +5361,13 @@ def updated_body(ctx, previous, draft):
             raise Stop(USAGE, 'unrecognized or edited PR description; reconcile the generated section manually')
         section = matches[0]
         json.loads(section[1])
-    if body_addresses(section[0]) - body_addresses(replacement):
-        raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this branch')
+    if omitted := body_addresses(section[0]) - body_addresses(replacement):
+        kept = omitted if claimed is None else omitted & claimed()
+        if kept:
+            raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this '
+                       'branch, or delete the address and CI hash lines of a function you dropped: '
+                       + ', '.join(f'{rva:#x}' for rva in sorted(kept)))
+        ctx.say('no longer in this pull request: ' + ', '.join(f'{rva:#x}' for rva in sorted(omitted)))
     merged = previous[:section.start()] + replacement + previous[section.end():]
     if len(merged) > GITHUB_BODY_LIMIT:
         raise Stop(USAGE, f'the updated PR description would be {len(merged)} characters; GitHub allows '
@@ -5343,7 +5470,12 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     data['pr_action'] = action[0]
     if pr:
         data['pr_number'] = pr['number']
-        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'))
+        # What the branch gave up is read against main, not --base: a narrower base leaves earlier units out. Without
+        # a base, nothing may be left out.
+        main = preflight_base(ctx, None)
+        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'),
+                              None if 'HEAD' in (base, main) else
+                              lambda: branch_claims(ctx, submission_files(ctx, main, unit), unit))
         ctx.say(f"PR #{pr['number']}: replace the title and generated section; keep surrounding notes and checklist.")
     if data['dry_run']:
         plan = [f'git push --dry-run {push or "<your fork remote>"} {refspec}']
@@ -5587,6 +5719,17 @@ def self_review_expected(reader, number, pull, head, root=None, run=subprocess.r
     return self_review.expected_functions(texts)
 
 
+def unpublished_head(ctx, pull):
+    """This checkout's HEAD when it is on the PR's branch and ahead of the head GitHub reports, else None."""
+    if git(ctx, 'symbolic-ref', '--quiet', '--short', 'HEAD', check=False) != (pull['head'].get('ref') or ''):
+        return None
+    local, head = git(ctx, 'rev-parse', 'HEAD', check=False), pull['head']['sha']
+    if not local or local == head:
+        return None
+    ahead = ctx.run(['git', 'merge-base', '--is-ancestor', head, local], cwd=ctx.repo, capture_output=True)
+    return local if ahead.returncode == 0 else None
+
+
 def cmd_self_review(ctx, args):
     from contrib_feedback import Reader, Unavailable
     import self_review
@@ -5612,6 +5755,12 @@ def cmd_self_review(ctx, args):
             raise ValueError('invalid head')
         if result is not None and result.head != head:
             raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
+        if args.post is None and (local := unpublished_head(ctx, pull)):
+            # A review of the older head cannot be posted once GitHub shows the newer one.
+            raise Stop(FAILED, f'GitHub reports PR head {head[:12]}, but this branch is ahead at {local[:12]}',
+                       f'push the branch; if you just did, wait a few seconds, then run {ctx.cli} self-review '
+                       f'{args.pr} again. To review the published head and keep the other commits unpushed, run '
+                       f'git checkout --detach {head} first')
         expected = self_review_expected(reader, args.pr, pull, head, root=ctx.repo, run=ctx.run)
         if args.post is None:
             brief = self_review.brief(reader.repo, args.pr, head, expected)
@@ -5692,7 +5841,8 @@ def cmd_go(ctx, args):
                                     steamcmd=False, no_sibling=args.no_sibling, decompiler=getattr(args, 'decompiler', True),
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
-                                    accept_vs2015_license=getattr(args, 'accept_vs2015_license', False))
+                                    accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -5716,7 +5866,8 @@ def cmd_go(ctx, args):
             # submit's dry run still refuses it if the unit changed since that compare.
             try:
                 last = json.loads((path.parent / 'last-compare.json').read_text())
-                passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+                passed = (bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+                          and not last.get('stale_ci_hashes'))
             except (OSError, ValueError, KeyError, TypeError):
                 passed = False
             data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}
@@ -5842,9 +5993,13 @@ def parser():
     s.add_argument('--accept-microsoft-license', action='store_true',
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
-                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*) or `vs2015u1` (Update 1, msvc-19.00.23506-*)')
+                   '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
+                   'or `vs2005` (msvc-14.00.50727-*)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
+    s.add_argument('--accept-vs2005-license', action='store_true',
+                   help='a person has read and accepted the Windows SDK Update for Windows Vista licence '
+                   '(for --toolchain vs2005)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
     s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
@@ -5889,7 +6044,7 @@ def parser():
                    help='use this owner for members or Function<rva> placeholders (label inferred names GUESS)')
     s.add_argument('--recipe')
     s.add_argument('--toolchain', help='build the unit with a second compiler: `havok` (VS 2015 Update 2) or '
-                   '`vs2015u1` (Update 1); writes its recipe on the unit\'s Recipe: line')
+                   '`vs2015u1` (Update 1) or `vs2005`; writes its recipe on the unit\'s Recipe: line')
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
@@ -5954,8 +6109,10 @@ def parser():
     s.add_argument('--exe')
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
-    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2) or `vs2015u1` (Update 1)')
+    s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
+                   'or `vs2005`')
     s.add_argument('--accept-vs2015-license', action='store_true')
+    s.add_argument('--accept-vs2005-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

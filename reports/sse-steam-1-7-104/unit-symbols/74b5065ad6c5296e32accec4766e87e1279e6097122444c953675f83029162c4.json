@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Update@bhkBlendCollisionObject@@UEAAXAEBVNiUpdateData@@@Z": {
+      "rva": 17355536,
+      "size": 279
+    },
+    "?g_updatePhase_tls_0x9e8@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 2536,
+      "size": null
+    },
+    "?GetRigidBody@bhkCollisionObject@@QEAAPEAVbhkRigidBody@@XZ": {
+      "rva": 3121552,
+      "size": null
+    },
+    "?Function105d0e0@bhkCollisionObject@@QEAAXXZ": {
+      "rva": 17158368,
+      "size": null
+    },
+    "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ": {
+      "rva": 15647136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@bhkBlendCollisionObject@@UEAAXAEBVNiUpdateData@@@Z",
+        "rva": "0x108d310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updatePhase_tls_0x9e8@@3IA",
+        "tls_offset": "0x9e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRigidBody@bhkCollisionObject@@QEAAPEAVbhkRigidBody@@XZ",
+        "rva": "0x2fa190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function105d0e0@bhkCollisionObject@@QEAAXXZ",
+        "rva": "0x105d0e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ",
+        "rva": "0xeec1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

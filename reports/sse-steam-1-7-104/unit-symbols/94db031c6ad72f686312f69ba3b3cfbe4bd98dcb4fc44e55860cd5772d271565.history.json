@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94db031c6ad72f686312f69ba3b3cfbe4bd98dcb4fc44e55860cd5772d271565.json",
+  "versions": [
+    {
+      "sha256": "94db031c6ad72f686312f69ba3b3cfbe4bd98dcb4fc44e55860cd5772d271565",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?HasRecord@SynchronizedAnimations@@QEAA_NAEBUSyncedReference5503f0@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?HasRecord@BGSSynchronizedAnimationInstance@@QEAA_NAEBI@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?FunctionTiny10f3c70@@YAXPEAVhkgpConvexHull10f3c70@@PEAM1@Z": {
+      "rva": 17775728,
+      "size": 183
+    },
+    "?GetOrientedBox@hkgpConvexHull10f3c70@@QEAAXAEAUhkVector4@@AEAUTransform10f3c70@@@Z": {
+      "rva": 17773712,
+      "size": null
+    },
+    "?getDimensions@hkgpConvexHull10f3c70@@QEAAHXZ": {
+      "rva": 17773104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?FunctionTiny10f3c70@@YAXPEAVhkgpConvexHull10f3c70@@PEAM1@Z",
+        "rva": "0x10f3c70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOrientedBox@hkgpConvexHull10f3c70@@QEAAXAEAUhkVector4@@AEAUTransform10f3c70@@@Z",
+        "rva": "0x10f3490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?getDimensions@hkgpConvexHull10f3c70@@QEAAHXZ",
+        "rva": "0x10f3230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

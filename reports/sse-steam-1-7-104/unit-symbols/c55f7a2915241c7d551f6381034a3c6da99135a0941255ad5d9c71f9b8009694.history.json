@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c55f7a2915241c7d551f6381034a3c6da99135a0941255ad5d9c71f9b8009694.json",
+  "versions": [
+    {
+      "sha256": "c55f7a2915241c7d551f6381034a3c6da99135a0941255ad5d9c71f9b8009694",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CopyTo@NavMeshInfo4c28c0@@QEBAXPEAV1@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1SmartPointer4c28c0@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??_V@YAXPEAX_K@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "??0SmartPointer4c28c0@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??0CompressedBounds4c28c0@@QEAA@XZ",
+        "?CopyInto@CompressedBounds4c28c0@@QEBAXPEAV1@@Z",
+        "??1CompressedBounds4c28c0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

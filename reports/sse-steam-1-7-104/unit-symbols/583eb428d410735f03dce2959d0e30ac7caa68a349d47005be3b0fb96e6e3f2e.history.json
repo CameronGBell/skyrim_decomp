@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/583eb428d410735f03dce2959d0e30ac7caa68a349d47005be3b0fb96e6e3f2e.json",
+  "versions": [
+    {
+      "sha256": "583eb428d410735f03dce2959d0e30ac7caa68a349d47005be3b0fb96e6e3f2e",
+      "base": null,
+      "added": [
+        "?UpdateNode@BoundsTree16@@QEAAXPEAUTreeNode16@@GG@Z",
+        "?Get@NodePool16@@QEAAPEAUTreeNode16@@G@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3727c5ac": {
+      "rva": 25334788,
+      "size": null
+    },
+    "?Operate@HighActorCuller@@UEAAXPEAVActor@@@Z": {
+      "rva": 7587264,
+      "size": 338
+    },
+    "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ": {
+      "rva": 3063008,
+      "size": null
+    },
+    "?Function1514ce0@@YA_NAEBVNiPoint3@@AEAVNiCullingProcess@@PEAVBSMultiBound@@@Z": {
+      "rva": 22105312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3727c5ac",
+        "rva": "0x1829404",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Operate@HighActorCuller@@UEAAXPEAVActor@@@Z",
+        "rva": "0x73c5c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "rva": "0x2ebce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1514ce0@@YA_NAEBVNiPoint3@@AEAVNiCullingProcess@@PEAVBSMultiBound@@@Z",
+        "rva": "0x1514ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

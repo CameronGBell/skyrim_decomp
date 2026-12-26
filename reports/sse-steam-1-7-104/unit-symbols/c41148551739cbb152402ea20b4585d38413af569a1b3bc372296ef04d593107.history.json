@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c41148551739cbb152402ea20b4585d38413af569a1b3bc372296ef04d593107.json",
+  "versions": [
+    {
+      "sha256": "c41148551739cbb152402ea20b4585d38413af569a1b3bc372296ef04d593107",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UnloadAll@BGSTerrainManager@@QEAAX_N0@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?UnloadDataRecurse@BGSTerrainNode@@QEAAXI@Z",
+        "?g_updateManager3203350@@3PEAVBGSTerrainUpdateManager@@EA",
+        "?CancelAllUpdates@BGSTerrainUpdateManager@@QEAAXXZ",
+        "?g_queuedTaskManager31fd0e8@@3PEAV?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@EA",
+        "?g_queuedTaskManager31eeb80@@3PEAV?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@EA",
+        "?g_subsystemC31f4e38@@3PEAV?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@EA",
+        "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@QEAAX_N@Z",
+        "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtoDB@@@BSResource@@QEAAX_N@Z",
+        "?ReleaseEntries@?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@QEAAX_N@Z",
+        "?DeallocateStaticData@BGSTerrainChunk@@SAX_N@Z",
+        "?DeallocateStaticData@BGSDistantTreeBlock@@SAXXZ",
+        "?g_object3203520@@3V?$NiPointer@VNiNode@@@@A",
+        "?DetachAllChildren@NiNode@@QEAAXXZ",
+        "?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

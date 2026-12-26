@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32b4c0c4118de04b9d45b5797b5e4820bdde04b35e4d48300ec552a57eda65a7.json",
+  "versions": [
+    {
+      "sha256": "32b4c0c4118de04b9d45b5797b5e4820bdde04b35e4d48300ec552a57eda65a7",
+      "base": null,
+      "added": [
+        "?Append@GeometryUtil@@SAXPEAXAEAUhkGeometry@@AEBU2@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?AppendTrianglesTo@@YAXAEAU?$hkArray@UTriangle@@@@AEAVhkMemoryAllocator@@PEBUTriangle@@H@Z",
+        "?AppendVerticesTo@@YAXAEAU?$hkArray@UVector4@@@@AEAVhkMemoryAllocator@@PEBUVector4@@H@Z"
+      ]
+    }
+  ]
+}

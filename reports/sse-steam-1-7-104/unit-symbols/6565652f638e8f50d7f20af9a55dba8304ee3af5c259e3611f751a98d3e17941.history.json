@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6565652f638e8f50d7f20af9a55dba8304ee3af5c259e3611f751a98d3e17941.json",
+  "versions": [
+    {
+      "sha256": "6565652f638e8f50d7f20af9a55dba8304ee3af5c259e3611f751a98d3e17941",
+      "base": null,
+      "added": [
+        "__real@42c80000",
+        "__CxxFrameHandler3",
+        "?UpdateCraftingInfo@CraftingSubMenu@CraftingSubMenus@@QEAAXW4ActorValue@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetSkillData@PlayerSkills@@QEBAXW4ActorValue@@AEAM11PEAI@Z",
+        "?GetActorValueName@ActorValueList@@SAPEBDW4ActorValue@@@Z",
+        "?g_string19739e0@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z"
+      ]
+    }
+  ]
+}

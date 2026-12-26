@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cd171b1361c32d0beba7b5d16f3eb91eb5fed75525b39d0582a076dba7ea2fa6.json",
+  "versions": [
+    {
+      "sha256": "cd171b1361c32d0beba7b5d16f3eb91eb5fed75525b39d0582a076dba7ea2fa6",
+      "base": null,
+      "added": [
+        "?CheckSuspicionsVsForm@GuardUtils@@YA_NPEAVTESForm@@AEAVActor@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?Function69d3c0@Actor@@QEAAHPEAVTESFaction@@_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function965d00@MistMenu@@QEAAXXZ": {
+      "rva": 9854208,
+      "size": 373
+    },
+    "?g_mistModelAngleSetting20bb470@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34321520,
+      "size": null
+    },
+    "?Functionef9110@@YAXPEAVNiQuaternion@@MMM@Z": {
+      "rva": 15700240,
+      "size": null
+    },
+    "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z": {
+      "rva": 3128816,
+      "size": null
+    },
+    "?g_mistModelXSetting20bb428@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34321448,
+      "size": null
+    },
+    "?g_mistModelYSetting20bb440@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34321472,
+      "size": null
+    },
+    "?g_mistModelZSetting20bb458@@3V?$SettingT@VINISettingCollection@@@@A": {
+      "rva": 34321496,
+      "size": null
+    },
+    "?CreateBackgroundSimpleManager@SimpleAnimationGraphManagerHolder@@QEAA_N_KPEAVNiAVObject@@W4IO_TASK_PRIORITY@@@Z": {
+      "rva": 5596000,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0NiNode@@QEAA@G@Z": {
+      "rva": 15604032,
+      "size": null
+    },
+    "?Update@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "?g_uiSceneManager3230a00@@3PEAVUI3DSceneManager@@EA": {
+      "rva": 52627968,
+      "size": null
+    },
+    "?AttachChild@UI3DSceneManager@@QEAAXPEAVNiAVObject@@@Z": {
+      "rva": 10005040,
+      "size": null
+    },
+    "?g_emptyString@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?InitLoadScreen3D@MistMenu@@QEAAXPEBD@Z": {
+      "rva": 9855776,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function965d00@MistMenu@@QEAAXXZ",
+        "rva": "0x965d00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mistModelAngleSetting20bb470@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bb470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionef9110@@YAXPEAVNiQuaternion@@MMM@Z",
+        "rva": "0xef9110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
+        "rva": "0x2fbdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mistModelXSetting20bb428@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bb428",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mistModelYSetting20bb440@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bb440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mistModelZSetting20bb458@@3V?$SettingT@VINISettingCollection@@@@A",
+        "rva": "0x20bb458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateBackgroundSimpleManager@SimpleAnimationGraphManagerHolder@@QEAA_N_KPEAVNiAVObject@@W4IO_TASK_PRIORITY@@@Z",
+        "rva": "0x556360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiNode@@QEAA@G@Z",
+        "rva": "0xee1940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_uiSceneManager3230a00@@3PEAVUI3DSceneManager@@EA",
+        "rva": "0x3230a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AttachChild@UI3DSceneManager@@QEAAXPEAVNiAVObject@@@Z",
+        "rva": "0x98aa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyString@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitLoadScreen3D@MistMenu@@QEAAXPEBD@Z",
+        "rva": "0x966320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

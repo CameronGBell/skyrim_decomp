@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/22a375cc61b94bd38f3aa05dc5614c588acbda3f9c70078e0ce7b25fe2399c7a.json",
+  "versions": [
+    {
+      "sha256": "22a375cc61b94bd38f3aa05dc5614c588acbda3f9c70078e0ce7b25fe2399c7a",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "?SetPositionOnAxis@TESObjectREFR@@SAXPEAV1@DM@Z",
+        "?SetPositionBase@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "__RTDynamicCast",
+        "?Function675310@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ",
+        "?UpdateCollisionObject@NiAVObject@@QEAAX_N@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z"
+      ]
+    }
+  ]
+}

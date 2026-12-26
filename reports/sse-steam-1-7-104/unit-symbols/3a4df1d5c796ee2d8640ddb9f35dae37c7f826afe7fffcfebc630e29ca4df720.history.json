@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a4df1d5c796ee2d8640ddb9f35dae37c7f826afe7fffcfebc630e29ca4df720.json",
+  "versions": [
+    {
+      "sha256": "3a4df1d5c796ee2d8640ddb9f35dae37c7f826afe7fffcfebc630e29ca4df720",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@AEBV?$BSScrapArray@U?$BSTTuple@V?$BSPointerHandle@VTESObjectREFR@@@@M@@@@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?CreatePathToRef@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@PEAVTESObjectREFR@@MI@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPathDestinationRefs@@QEAA@AEBV?$BSScrapArray@U?$BSTTuple@V?$BSPointerHandle@VTESObjectREFR@@@@M@@@@@Z",
+        "??0CombatPath@@QEAA@PEAVActor@@@Z",
+        "??0CombatPathDestinationRefs@@QEAA@AEBV0@@Z",
+        "??_7?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationRefs@@@@6B@",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Function8da190@CombatPath@@QEAAXXZ",
+        "?Function8d95e0@CombatPath@@QEAAXI@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1CombatPathDestinationRefs@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1CombatPath@@UEAA@XZ",
+        "??1CombatPathRequestMultiGoal@@QEAA@XZ"
+      ]
+    }
+  ]
+}

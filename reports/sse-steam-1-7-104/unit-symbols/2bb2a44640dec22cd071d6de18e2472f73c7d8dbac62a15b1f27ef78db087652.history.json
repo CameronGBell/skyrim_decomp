@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2bb2a44640dec22cd071d6de18e2472f73c7d8dbac62a15b1f27ef78db087652.json",
+  "versions": [
+    {
+      "sha256": "2bb2a44640dec22cd071d6de18e2472f73c7d8dbac62a15b1f27ef78db087652",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Attach@SceneBlock505710@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_sceneNode3203540@@3PEAVSceneNode505710@@EA",
+        "?Function505970@SceneBlock505710@@QEAAXXZ",
+        "?Function518fa0@BlockSource505710@@QEAAXXZ",
+        "?UpdateObject@SceneNode505710@@QEAAXAEAUUpdateData505710@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
