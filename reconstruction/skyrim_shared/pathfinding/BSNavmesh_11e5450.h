@@ -26,8 +26,8 @@ inline bool operator!=(const NiPoint3& a_left, const NiPoint3& a_right)
     return a_left.x != a_right.x || a_left.y != a_right.y || a_left.z != a_right.z;
 }
 
-// Finds where two segments cross, seen from above. Declared again here, because the header of 0x11fb4b0 brings a second
-// definition of NiPoint3 with it.
+// Finds where two segments cross; the accepted unit of 0x11fb4b0 says: seen from above.
+// Declared again here, because the header of that unit brings a second definition of NiPoint3 with it.
 bool IntersectSegments11fb4b0(const NiPoint3& a_firstStart, const NiPoint3& a_firstEnd, const NiPoint3& a_secondStart,
                               const NiPoint3& a_secondEnd, NiPoint3& a_intersection);  // callee at 0x11fb4b0
 

@@ -5,7 +5,7 @@
 // Function1568ab0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
 // flags, name, capacity: GUESS(low)
 // Unlock118990, Function118990: from reconstruction/bscore/Unlock118990.h, labelled there
-// kText_1b4abd0, kText_1b474c4, kText_1a33108, kText_1b474c8, kText_18c0bb0, kText_1ae9a28, kText_1a33110, kText_1b48ba0, kText_1b4abdc, kText_1b4abe4, kText_1b4abec, kText_1b4abf4, kText_1b4abfc, kText_17f0bd8, kText_1b4ac04, kText_1b4ac08, kText_1b4ac10, kText_1b4ac18, kText_1b4ac20, kText_1b4ac28, kText_1b4ac30, kText_1b4ac38, kText_1b4ac40, kText_1b4ac50, kText_1b4ac60, kText_1b4ac70, kText_1b4ac78, kText_1b47860, kText_1b4ac88, kText_1b4ac98, kText_1b47534: OBSERVED; texts of the game at those addresses
+// kText_1b4abd0, kText_1b474c4, kText_1a33108, kText_1b474c8, kText_18c0bb0, kText_1ae9a28, kText_1a33110, kText_1b48ba0, kText_1b4abdc, kText_1b4abe4, kText_1b4abec, kText_1b4abf4, kText_1b4abfc, kText_17f0bd8, kText_1b4ac04, kText_1b4ac08, kText_1b4ac10, kText_1b4ac18, kText_1b4ac20, kText_1b4ac28, kText_1b4ac30, kText_1b4ac38, kText_1b4ac40, kText_1b4ac50, kText_1b4ac60, kText_1b4ac70, kText_1b4ac78, kText_1b47860, kText_1b4ac88, kText_1b4ac98, kText_1b47534: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,7 @@
 
 #include "../../bscore/Unlock118990.h"
 
-// The game's words: one for the base name, the others for flags and for combinations of two flags.
+// Texts of the game; each name carries its address. One is copied first, the others are added for flags and for some states of two flags.
 extern const char kText_1b4abd0[];
 extern const char kText_1b474c4[];
 extern const char kText_1a33108[];

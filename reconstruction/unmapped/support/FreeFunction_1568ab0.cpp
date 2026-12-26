@@ -10,7 +10,7 @@
 #include "FreeFunction_1568ab0.h"
 
 // 0x1568ab0
-// Writes a shader's name (a guess from the words): a base word, then the words of the flags. Most flags add one word when they are set.
+// guess: writes a name: a base word, then the words of the flags. Most flags add one word when they are set.
 // 0x200 and 0x1000 have a word each for being set alone and a third one for both together; 0x10000 adds a second word when 0x4000 is not set.
 void Function1568ab0(std::uint32_t flags, char* name, std::uint32_t capacity)
 {

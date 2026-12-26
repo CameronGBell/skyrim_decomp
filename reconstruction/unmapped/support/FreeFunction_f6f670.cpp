@@ -12,6 +12,7 @@
 // Turns each key to the side of the one before it and clamps w to -1..1.
 void Functionf6f670(NiRotKey* keys, std::uint32_t count, std::uint8_t stride)
 {
+    // NOTE: original does not test for an empty list; with no keys, count - 1 wraps and the first loop runs far past the array.
     for (std::uint32_t i = 0; i < count - 1; ++i) {
         NiRotKey* current = KeyAt_f6f670(keys, i, stride);
         NiRotKey* next = KeyAt_f6f670(keys, i + 1, stride);
