@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "13502fb523f24907afd86307bbef7bac1aaafd4bda9aae7f57fc47b34d01d44e",
+        "object_sha256": "51359a309973714d919de1a849c16463eb0f913c4bf861d2860598239e60f212",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h",
           "reconstruction/bssystem/NiStream_ee4c80.cpp",
           "reconstruction/bssystem/NiStream_ee4c80.h"
@@ -39,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cab2743bca054ca29be7e61b7c4760d0dc6b71d7",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "2b69cd1ae4e17ddb7874a80263c113e31ffad81c",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51867353164,
+    "run_id": 51945031547,
     "rva": "0xee4c80",
     "schema": 2,
-    "source_sha256": "a0cd5146fcd4002b9d4ae0708e305ce38f3782149b63808b43f29473c8400bdb",
+    "source_sha256": "b7fd99c9cbe80b5e7999e79232808305ad6261e6c320149065a739a1cec42c6d",
     "status": "pass",
     "symbols": [
       "?RegisterFixedString@NiStream@@UEAA_NAEBVBSFixedString@@@Z"
@@ -95,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e088f5eee747c1950ea69276216e8e662f32bf5b3d028970ba231c8c4311e34f",
           "code_sections": 1,
-          "object_sha256": "13502fb523f24907afd86307bbef7bac1aaafd4bda9aae7f57fc47b34d01d44e"
+          "object_sha256": "51359a309973714d919de1a849c16463eb0f913c4bf861d2860598239e60f212"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/NiStream_ee4c80.cpp",
-          "source_revision": "a0cd5146fcd4002b9d4ae0708e305ce38f3782149b63808b43f29473c8400bdb"
+          "source_revision": "b7fd99c9cbe80b5e7999e79232808305ad6261e6c320149065a739a1cec42c6d"
         },
         "symbol_map_sha256": "d619e8cf1ffe0844326a297fbc44efa341d11140364187fae778f2e7890aeaa4",
         "target": {
@@ -179,10 +180,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/NiStream_ee4c80.cpp",
-    "digest": "a0cd5146fcd4002b9d4ae0708e305ce38f3782149b63808b43f29473c8400bdb",
+    "digest": "b7fd99c9cbe80b5e7999e79232808305ad6261e6c320149065a739a1cec42c6d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h",
       "reconstruction/bssystem/NiStream_ee4c80.cpp",
       "reconstruction/bssystem/NiStream_ee4c80.h"

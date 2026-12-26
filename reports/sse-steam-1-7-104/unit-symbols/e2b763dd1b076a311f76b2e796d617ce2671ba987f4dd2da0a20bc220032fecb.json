@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?PushInputContext@ControlMap_cef8a0@@QEAAXW4InputContextID@@@Z": {
+      "rva": 13564064,
+      "size": 210
+    },
+    "?Functioncf2a40@ContextStackcf2a40@@QEAA_NIAEBW4InputContextID@@@Z": {
+      "rva": 13576768,
+      "size": null
+    },
+    "??_7?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?Functionce0a20@ArrayBasecef8a0@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "??1?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushInputContext@ControlMap_cef8a0@@QEAAXW4InputContextID@@@Z",
+        "rva": "0xcef8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functioncf2a40@ContextStackcf2a40@@QEAA_NIAEBW4InputContextID@@@Z",
+        "rva": "0xcf2a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionce0a20@ArrayBasecef8a0@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ArrayAllocatorFunctorcef8a0@VArrayHeapAllocatorcef8a0@@@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

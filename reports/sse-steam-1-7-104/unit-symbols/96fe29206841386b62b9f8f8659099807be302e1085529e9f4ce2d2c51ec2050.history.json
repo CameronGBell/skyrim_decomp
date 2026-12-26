@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/96fe29206841386b62b9f8f8659099807be302e1085529e9f4ce2d2c51ec2050.json",
+  "versions": [
+    {
+      "sha256": "96fe29206841386b62b9f8f8659099807be302e1085529e9f4ce2d2c51ec2050",
+      "base": null,
+      "added": [
+        "??1BSGrassShader@@UEAA@XZ",
+        "??_7BSGrassShader@@6BNiRefObject@@@",
+        "??_7BSGrassShader@@6BNiBoneMatrixSetterI@@@",
+        "??_7BSGrassShader@@6BBSReloadShaderI@@@",
+        "?g_BSGrassShaderInstance@@3PEAVBSGrassShader@@EA",
+        "??1BSShader@@UEAA@XZ"
+      ]
+    }
+  ]
+}

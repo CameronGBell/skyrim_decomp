@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e67c79259fc6e0cc99becde7d59b8c8ae0f9a39ed4dbe905afc6d8fbf3be61d6.json",
+  "versions": [
+    {
+      "sha256": "e67c79259fc6e0cc99becde7d59b8c8ae0f9a39ed4dbe905afc6d8fbf3be61d6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?StartSaveLoadListLoading@UISaveLoadManager@@QEAAXAEAV?$GPtr@VGFxMovieView@@@@@Z",
+        "?RemoveElements@ObjectInterface@GFxValue@@QEAA_NPEAXIH@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?GetSaveFileEntries@BGSSaveLoadManager@@QEAAPEAV?$BSTArray@PEAVBGSSaveLoadFileEntry@@VBSTArrayHeapAllocator@@@@XZ",
+        "?PushBack@ObjectInterface@GFxValue@@QEAA_NPEAXAEBV2@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?Function991670@UISaveLoadManager@@SAXAEAV?$GPtr@VGFxMovieView@@@@_NII@Z",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

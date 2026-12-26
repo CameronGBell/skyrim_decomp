@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/817228ce7db59776e547da91195f9bab69bc85800386fd07179d7693b688b185.json",
+  "versions": [
+    {
+      "sha256": "817228ce7db59776e547da91195f9bab69bc85800386fd07179d7693b688b185",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$NativeFunction1@VActor@@_NPEAV1@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "??0?$NativeFunction1@VActor@@_NPEAVSpellItem@@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "??0?$NativeFunction1@VActor@@_NPEAVTESForm@@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "??0?$NativeFunction1@VActor@@_NPEAVTESShout@@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "??0?$NativeFunction1@VTESObjectREFR@@_NPEAV1@@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0NativeFunctionBase@NF_util@BSScript@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction1@VActor@@_NPEAV1@@BSScript@@6B@",
+        "??$GetRawType@PEAVActor@@@BSScript@@YA?AVTypeInfo@0@PEAVIVirtualMachine@0@@Z",
+        "??1NativeFunctionBase@NF_util@BSScript@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??_7?$NativeFunction1@VActor@@_NPEAVSpellItem@@@BSScript@@6B@",
+        "??$GetRawType@PEAVSpellItem@@@BSScript@@YA?AVTypeInfo@0@PEAVIVirtualMachine@0@@Z",
+        "??_7?$NativeFunction1@VActor@@_NPEAVTESForm@@@BSScript@@6B@",
+        "??$GetRawType@PEAVTESForm@@@BSScript@@YA?AVTypeInfo@0@PEAVIVirtualMachine@0@@Z",
+        "??_7?$NativeFunction1@VActor@@_NPEAVTESShout@@@BSScript@@6B@",
+        "??$GetRawType@PEAVTESShout@@@BSScript@@YA?AVTypeInfo@0@PEAVIVirtualMachine@0@@Z",
+        "??_7?$NativeFunction1@VTESObjectREFR@@_NPEAV1@@BSScript@@6B@",
+        "??$GetRawType@PEAVTESObjectREFR@@@BSScript@@YA?AVTypeInfo@0@PEAVIVirtualMachine@0@@Z"
+      ]
+    }
+  ]
+}

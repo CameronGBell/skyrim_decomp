@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f63287ebf14c098a207ee2ce7b6409eaf21ae9d115599f5b62b57a5951f43aa.json",
+  "versions": [
+    {
+      "sha256": "2f63287ebf14c098a207ee2ce7b6409eaf21ae9d115599f5b62b57a5951f43aa",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?OptimizeEndPoints@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBMQEBUINTEndPntPair@2@QEAU42@@Z",
+        "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "?g_aPartitionTable@DirectX@@3QAY1EA@BA@$$CBEA",
+        "?OptimizeOne@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBVINTColor@2@_KMAEBUINTEndPntPair@2@AEAU52@@Z"
+      ]
+    }
+  ]
+}

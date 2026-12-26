@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function3c3ec0@TESNPC@@QEAAXAEAV?$NiPointer@VNiRefObject@@@@@Z": {
+      "rva": 3948224,
+      "size": 222
+    },
+    "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?g_references209c958@@3V?$BSTHashMap@PEBVTESNPC@@V?$NiPointer@VNiRefObject@@@@@@A": {
+      "rva": 34195800,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function3c3ec0@TESNPC@@QEAAXAEAV?$NiPointer@VNiRefObject@@@@@Z",
+        "rva": "0x3c3ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_references209c958@@3V?$BSTHashMap@PEBVTESNPC@@V?$NiPointer@VNiRefObject@@@@@@A",
+        "rva": "0x209c958",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ad1af7c48dd410bded3b6a6d877e21e808a83652b1c4fc5598dc33a8a6de915.json",
+  "versions": [
+    {
+      "sha256": "3ad1af7c48dd410bded3b6a6d877e21e808a83652b1c4fc5598dc33a8a6de915",
+      "base": null,
+      "added": [
+        "?Functiona240a0@@YAXPEAUVm_a240a0@@IPEAXPEAURef_a240a0@@@Z",
+        "?g_nullHandle_a240a0@@3IA",
+        "?GetWorldSpace@Ref_a240a0@@QEAAPEAXXZ",
+        "?CreateRefHandle@Ref_a240a0@@QEAAPEAIPEAI@Z",
+        "?g_player_a240a0@@3PEAUPlayer_a240a0@@EA",
+        "?RequestTeleport@Player_a240a0@@QEAAXPEBUTeleportParams_a240a0@@@Z",
+        "?g_errMsg_a240a0@@3QBDB"
+      ]
+    }
+  ]
+}

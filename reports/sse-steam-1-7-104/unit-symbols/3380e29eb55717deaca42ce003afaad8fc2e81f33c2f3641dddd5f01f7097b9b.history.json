@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3380e29eb55717deaca42ce003afaad8fc2e81f33c2f3641dddd5f01f7097b9b.json",
+  "versions": [
+    {
+      "sha256": "3380e29eb55717deaca42ce003afaad8fc2e81f33c2f3641dddd5f01f7097b9b",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "?FindNamedState@ObjectTypeInfo@BSScript@@QEBAPEBUNamedStateInfo@12@PEBD@Z"
+      ]
+    }
+  ]
+}

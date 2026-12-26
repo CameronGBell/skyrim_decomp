@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,32 +27,34 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "857cb923d6747d73d6f201c703835209643dd55dffa59ecfbfef4ba87f3140d5",
+        "object_sha256": "6c96532a96e2d5937234d15329210996c3c900db2b9b2d38c2ba8db38f349793",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/AbstractHeap_cebe70.h",
           "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
           "reconstruction/bsshader/BSImagespaceShader_1544ab0.h",
           "reconstruction/bsshader/BSImagespaceShader_1565090.h",
           "reconstruction/bsshader/Renderer_1008c40.h",
           "reconstruction/bsshader/ShaderTargetPass_1540fc0.h",
-          "reconstruction/gamebryo/nimain/NiPoint3.h"
+          "reconstruction/gamebryo/nimain/NiPoint3.h",
+          "reconstruction/unmapped/support/FreeFunction_10149a0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4437446b07a9473449051872a231756cfbfbc8d",
+    "base_sha": "0a674b8a028a9876669488f55b117ce3d6656631",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8781939d64879837f718342f8aef331fcccf48c4",
+    "head_sha": "6b288efcec5ff549bab5327a03337888b8a50c79",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51895630393,
+    "run_id": 51920357511,
     "rva": "0x1544ab0",
     "schema": 2,
-    "source_sha256": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363",
+    "source_sha256": "63bc2003e8ecc6f4771fc6c673b2b01b5522efbc5b516f850ea798ad96b4d94a",
     "status": "pass",
     "symbols": [
       "?Function1544ab0@SnowPass_1544ab0@@QEAAHHH@Z"
@@ -97,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f24faf3ea6e8d947187ba5ff353034bcb49bf5f710d4cf5c99d7c3261ef6669a",
           "code_sections": 1,
-          "object_sha256": "857cb923d6747d73d6f201c703835209643dd55dffa59ecfbfef4ba87f3140d5"
+          "object_sha256": "6c96532a96e2d5937234d15329210996c3c900db2b9b2d38c2ba8db38f349793"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
-          "source_revision": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363"
+          "source_revision": "63bc2003e8ecc6f4771fc6c673b2b01b5522efbc5b516f850ea798ad96b4d94a"
         },
         "symbol_map_sha256": "8a305ea97b15f992433b5cb431bbe832a04fd37140e67b3c44951a30b174a9ae",
         "target": {
@@ -183,15 +185,17 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
-    "digest": "3a3c66ad2b8e4d3609b84c4e029b51034e9283cd1690da1a0e982de404d14363",
+    "digest": "63bc2003e8ecc6f4771fc6c673b2b01b5522efbc5b516f850ea798ad96b4d94a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/AbstractHeap_cebe70.h",
       "reconstruction/bsshader/BSImagespaceShader_1544ab0.cpp",
       "reconstruction/bsshader/BSImagespaceShader_1544ab0.h",
       "reconstruction/bsshader/BSImagespaceShader_1565090.h",
       "reconstruction/bsshader/Renderer_1008c40.h",
       "reconstruction/bsshader/ShaderTargetPass_1540fc0.h",
-      "reconstruction/gamebryo/nimain/NiPoint3.h"
+      "reconstruction/gamebryo/nimain/NiPoint3.h",
+      "reconstruction/unmapped/support/FreeFunction_10149a0.h"
     ]
   },
   "submitter": "bencorbin91",

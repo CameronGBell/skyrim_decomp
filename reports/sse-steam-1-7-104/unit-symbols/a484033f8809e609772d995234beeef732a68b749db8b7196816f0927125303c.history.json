@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a484033f8809e609772d995234beeef732a68b749db8b7196816f0927125303c.json",
+  "versions": [
+    {
+      "sha256": "a484033f8809e609772d995234beeef732a68b749db8b7196816f0927125303c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function356aa0@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?SendAssaultAlarm@Actor@@QEAAXPEAVPlayerCharacter@@_N@Z",
+        "?Function6f5520@AIProcess@@QEAAXPEAVActor@@PEAVPlayerCharacter@@I@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?Function77fc80@ProcessLists@@QEAAAEAV?$BSPointerHandle@VActor@@@@AEAV2@PEAVTESFaction@@_N2@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

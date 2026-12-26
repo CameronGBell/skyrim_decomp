@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "908090400fc7ca4ffe411b61364577bae74240ce0e5fa01568df56f76f46a9dd",
+        "object_sha256": "c3af89b405d2bc827197282af19ecd6166fa5428a36219236ef6ed75a2ca124a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/pathfinding/PathingDoor_4e0f60.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x4e1200",
     "schema": 2,
-    "source_sha256": "ccd4c6e372025cb569556b5aeb65662f4effecbd56289e6a13ed0599d6ebc68d",
+    "source_sha256": "94fd27df8c17bc2c56bbcabb97398145f116d310ae6ef9603211ef3f567d1d57",
     "status": "pass",
     "symbols": [
       "?IsDoorClosing@PathingDoor@@UEAA_NXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "7c30e11fbbf4dfaeead0ba042eb876b870a7946371f1f55b5d1c12e66c5cb4b9",
           "code_sections": 3,
-          "object_sha256": "908090400fc7ca4ffe411b61364577bae74240ce0e5fa01568df56f76f46a9dd"
+          "object_sha256": "c3af89b405d2bc827197282af19ecd6166fa5428a36219236ef6ed75a2ca124a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathingDoor_4e0f60.cpp",
-          "source_revision": "ccd4c6e372025cb569556b5aeb65662f4effecbd56289e6a13ed0599d6ebc68d"
+          "source_revision": "94fd27df8c17bc2c56bbcabb97398145f116d310ae6ef9603211ef3f567d1d57"
         },
         "symbol_map_sha256": "69ba00805f7a577e6dc6ffa526a983935d33c553663160536827dff29e3343d4",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathingDoor_4e0f60.cpp",
-    "digest": "ccd4c6e372025cb569556b5aeb65662f4effecbd56289e6a13ed0599d6ebc68d",
+    "digest": "94fd27df8c17bc2c56bbcabb97398145f116d310ae6ef9603211ef3f567d1d57",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/pathfinding/PathingDoor_4e0f60.cpp",

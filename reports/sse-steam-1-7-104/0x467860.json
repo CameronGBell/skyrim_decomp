@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "01e29f922927de558c83807621504caf43b7dbec79d67196fead48976a9c6c68",
+        "object_sha256": "058ff151ec276df47fd8013bb51334c2e4a79c748720187725e811a18abf3d3b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51889973957,
+    "run_id": 51938618002,
     "rva": "0x467860",
     "schema": 2,
-    "source_sha256": "f6906f138912ff9263d20b3de6691232236918d13a4b04982f9a96adaee6045d",
+    "source_sha256": "c3eb1d4177441ca3607b5464e3abb5ed6d7fe5fec07d329a4084e5573b123dda",
     "status": "pass",
     "symbols": [
       "?InitLoadGame@BGSProcedureEscortExecState@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "7d823fb135f9ff3abb0cc2d10329cc6dc5984423abe9ec6269303a1a4bc31f2d",
           "code_sections": 1,
-          "object_sha256": "01e29f922927de558c83807621504caf43b7dbec79d67196fead48976a9c6c68"
+          "object_sha256": "058ff151ec276df47fd8013bb51334c2e4a79c748720187725e811a18abf3d3b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureEscortExecState_467860.cpp",
-          "source_revision": "f6906f138912ff9263d20b3de6691232236918d13a4b04982f9a96adaee6045d"
+          "source_revision": "c3eb1d4177441ca3607b5464e3abb5ed6d7fe5fec07d329a4084e5573b123dda"
         },
         "symbol_map_sha256": "eb6129a09f1ee0d1d20e468ae06250143272a1e7d3b3a5bf2ec65fa8a1ebd7bf",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureEscortExecState_467860.cpp",
-    "digest": "f6906f138912ff9263d20b3de6691232236918d13a4b04982f9a96adaee6045d",
+    "digest": "c3eb1d4177441ca3607b5464e3abb5ed6d7fe5fec07d329a4084e5573b123dda",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

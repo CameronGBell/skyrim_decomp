@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e809be0ece94dc9253f65898b6b7b81561700be5419c596361d66d1ee3017a3c.json",
+  "versions": [
+    {
+      "sha256": "e809be0ece94dc9253f65898b6b7b81561700be5419c596361d66d1ee3017a3c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1SoundMessageStack@@QEAA@XZ",
+        "?Clear@SoundMessageStack@@QEAAXXZ",
+        "?Pop@SoundMessageStack@@QEAAPEAVSoundMessage@@XZ",
+        "?QueueNiRefObjectForDeferredRelease@@YAXAEBV?$NiPointer@VNiRefObject@@@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

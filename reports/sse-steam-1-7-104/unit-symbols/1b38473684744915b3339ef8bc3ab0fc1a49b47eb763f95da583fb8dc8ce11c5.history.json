@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b38473684744915b3339ef8bc3ab0fc1a49b47eb763f95da583fb8dc8ce11c5.json",
+  "versions": [
+    {
+      "sha256": "1b38473684744915b3339ef8bc3ab0fc1a49b47eb763f95da583fb8dc8ce11c5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateAnimationChannels@Actor@@UEAA_NAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?SetAllocSize_ce0c10@@YA_NPEAVBSTArrayBase@@AEBVIAllocatorFunctor@1@III@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7BSAnimationGraphChannel@@6B@",
+        "?Function1544f0@Owner1544f0@@SAPEAV1@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??0?$ActorSpeedChannel@VActor@@M@@IEAA@XZ",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorSpeedChannel@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?kText_191c3b8@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTargetSpeedChannel@@@@6B@",
+        "??1BSFixedString@@QEAA@XZ",
+        "?kText_191c3c4@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchChannel@@@@6B@",
+        "?kText_191c3cc@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorRollChannel@@@@6B@",
+        "??0?$ActorDirectionChannel@VActor@@M@@IEAA@XZ",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorDirectionChannel@@@@6B@",
+        "??0?$ActorTurnDeltaChannel@VActor@@M@@IEAA@XZ",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTurnDeltaChannel@@@@6B@",
+        "?kText_191c3d8@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchDeltaChannel@@@@6B@",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorWeaponSpeedChannel@@@@6B@",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorLeftWeaponSpeedChannel@@@@6B@",
+        "?kText_191c3e8@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@@@6B@",
+        "?kText_191c3f8@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@_NVActorLookAtChannel@@@@6B@",
+        "?SetValue@BSAnimationGraphChannel@@QEAAXAEB_N@Z",
+        "?kText_191c408@@3QBDB",
+        "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTimeDeltaChannel@@@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedStringCI@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??1BSAnimationGraphChannel@@UEAA@XZ"
+      ]
+    }
+  ]
+}

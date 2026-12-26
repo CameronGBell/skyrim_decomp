@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7b2e84a6cfdb12cef0c39d3ce71cc7c7d22724bb420b412a66248d8acf537d2c",
+        "object_sha256": "f95d01a5960274725d41552f5440248b96698c46a548a8fa9728b5f8c6a34e95",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h",
           "reconstruction/gamebryo/nimain/NiMorphData_f81210.cpp",
           "reconstruction/gamebryo/nimain/NiMorphData_f81210.h",
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bec85acc79514b38864c58f899946751854a1454",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "b56138f259e3dd631943485713c5bf46813233d8",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51880527577,
+    "run_id": 51945031547,
     "rva": "0xf81210",
     "schema": 2,
-    "source_sha256": "9d9698db38baec4b378bc6429217cdf9d1e581a62b049764570accea84e42294",
+    "source_sha256": "4d3e083f93ebfab27eb98cac2080440985308f25324c386ed45eac2b1cc1c499",
     "status": "pass",
     "symbols": [
       "?LoadBinary@NiMorphData@@UEAAXAEAVNiStream@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8d9d2ce7c20d3985a98ccc10d7d52f3377918cc31628d6e817f94f8ba0a1d107",
           "code_sections": 2,
-          "object_sha256": "7b2e84a6cfdb12cef0c39d3ce71cc7c7d22724bb420b412a66248d8acf537d2c"
+          "object_sha256": "f95d01a5960274725d41552f5440248b96698c46a548a8fa9728b5f8c6a34e95"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiMorphData_f81210.cpp",
-          "source_revision": "9d9698db38baec4b378bc6429217cdf9d1e581a62b049764570accea84e42294"
+          "source_revision": "4d3e083f93ebfab27eb98cac2080440985308f25324c386ed45eac2b1cc1c499"
         },
         "symbol_map_sha256": "5e18cc9c136651907179082de338802fff42511d1d9cf72589849eefaee1e7a1",
         "target": {
@@ -194,10 +195,11 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiMorphData_f81210.cpp",
-    "digest": "9d9698db38baec4b378bc6429217cdf9d1e581a62b049764570accea84e42294",
+    "digest": "4d3e083f93ebfab27eb98cac2080440985308f25324c386ed45eac2b1cc1c499",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h",
       "reconstruction/gamebryo/nimain/NiMorphData_f81210.cpp",
       "reconstruction/gamebryo/nimain/NiMorphData_f81210.h",

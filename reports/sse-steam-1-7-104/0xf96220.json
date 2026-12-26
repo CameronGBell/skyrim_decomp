@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8503d3ad5e61e7dd64f9b25fe5a99c492239a515390721f844d9d12a36689ff7",
+        "object_sha256": "9301e85c15e7b9dd8f2f4c5fda8d1cb2a65eeb2dae7a1774769efde2c7880424",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -35,27 +35,26 @@
           "reconstruction/gamebryo/nianimation/NiTCBRotKey_f95ba0.h",
           "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.cpp",
           "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.h",
+          "reconstruction/gamebryo/nimain/NiQuaternion.h",
           "reconstruction/generated/crashlogger_pdb/types/NiColorA.h",
-          "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
-          "reconstruction/generated/crashlogger_pdb/types/NiQuaternion.h",
           "reconstruction/unmapped/support/FreeFunction_f60810.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "a6cc50fc263ebb1c8a2ab71e2f2388fa1d7d16ba",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "39b744d82a975336c5e73509ceeccd689d0857a8",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51876253529,
+    "run_id": 51945031547,
     "rva": "0xf96220",
     "schema": 2,
-    "source_sha256": "6df16de79d7dc328fb5af1e7f8515169342c042c23cfd2c24bcb65ba9e59ac52",
+    "source_sha256": "02cfda5769d8ca1b4d62b484feb0275b3e2e50e3012951291e16ffaca54fd762",
     "status": "pass",
     "symbols": [
       "?Insert@NiTCBRotKey_f95ba0@@KA_NMPEAPEAVNiAnimationKey@@PEAI@Z"
@@ -100,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "bcff9c1694ac0ceedb2aa4c7234a77c5168639182c63621f36da83e8ee5864f5",
+          "code_section_sha256": "e8f7699927b93ad7ffa3a6b587960e07b26450fb36d03f7c91db4cc27b887884",
           "code_sections": 2,
-          "object_sha256": "8503d3ad5e61e7dd64f9b25fe5a99c492239a515390721f844d9d12a36689ff7"
+          "object_sha256": "9301e85c15e7b9dd8f2f4c5fda8d1cb2a65eeb2dae7a1774769efde2c7880424"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,9 +193,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.cpp",
-          "source_revision": "6df16de79d7dc328fb5af1e7f8515169342c042c23cfd2c24bcb65ba9e59ac52"
+          "source_revision": "02cfda5769d8ca1b4d62b484feb0275b3e2e50e3012951291e16ffaca54fd762"
         },
-        "symbol_map_sha256": "ea3d51ccd8e8c94dfca569982a63256aabf3e62a3fc287c751d4a05e57930df5",
+        "symbol_map_sha256": "2ab2708a6a1e46b143d29ffedcacda1eb8659880ba0c0f69493b289db64c84be",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -207,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.cpp",
-    "digest": "6df16de79d7dc328fb5af1e7f8515169342c042c23cfd2c24bcb65ba9e59ac52",
+    "digest": "02cfda5769d8ca1b4d62b484feb0275b3e2e50e3012951291e16ffaca54fd762",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -216,16 +215,15 @@
       "reconstruction/gamebryo/nianimation/NiTCBRotKey_f95ba0.h",
       "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.cpp",
       "reconstruction/gamebryo/nianimation/NiTCBRotKey_f96220.h",
+      "reconstruction/gamebryo/nimain/NiQuaternion.h",
       "reconstruction/generated/crashlogger_pdb/types/NiColorA.h",
-      "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
-      "reconstruction/generated/crashlogger_pdb/types/NiQuaternion.h",
       "reconstruction/unmapped/support/FreeFunction_f60810.h"
     ]
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/ea3d51ccd8e8c94dfca569982a63256aabf3e62a3fc287c751d4a05e57930df5.json",
-    "sha256": "ea3d51ccd8e8c94dfca569982a63256aabf3e62a3fc287c751d4a05e57930df5"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2ab2708a6a1e46b143d29ffedcacda1eb8659880ba0c0f69493b289db64c84be.json",
+    "sha256": "2ab2708a6a1e46b143d29ffedcacda1eb8659880ba0c0f69493b289db64c84be"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

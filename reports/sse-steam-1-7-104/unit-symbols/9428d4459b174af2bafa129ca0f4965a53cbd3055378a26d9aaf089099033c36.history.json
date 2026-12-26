@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9428d4459b174af2bafa129ca0f4965a53cbd3055378a26d9aaf089099033c36.json",
+  "versions": [
+    {
+      "sha256": "9428d4459b174af2bafa129ca0f4965a53cbd3055378a26d9aaf089099033c36",
+      "base": null,
+      "added": [
+        "local-t7snakdn-rtgv6xcm-rsjd6npy-xpctshkr-frdn5dil-cfv6oz76-vz6q",
+        "?Owner472940TypeCRC@@3IA",
+        "?Owner472940TypeName@@3QBDB",
+        "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@6B@",
+        "local-2hukrbly-yjkofpq5-5dweezgj-w4zhy672-p4vybuwc-encyy25u-eodq",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@SAPEAV1@XZ",
+        "?Function792b90@Function_792b90@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterSmartPtrDerivedPathingType_a8000@VMovementParameters@@VIMovementParameters@@$0EA@@@6B@",
+        "local-ffy7bmic-t7osotak-dpqljbu7-y3224v3s-oeo277yo-zhgrk7q6-aweq",
+        "atexit",
+        "??1?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

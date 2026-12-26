@@ -17,6 +17,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "executed stages as the shared BSSimpleList with an out-of-line AddTail and AddHead by value (by value is needed)",
+        "early return; while versus for; branch order; permuter 150 s"
+      ],
+      "still_differs": "the second inlined AddHead keeps its new node in its own stack slot instead of sharing the parameter's",
+      "suspected_cause": "list helper shape; also needs AddHead by value in bscore/BSSimpleList.h, a non-additive change",
+      "best_similarity": 91.4,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

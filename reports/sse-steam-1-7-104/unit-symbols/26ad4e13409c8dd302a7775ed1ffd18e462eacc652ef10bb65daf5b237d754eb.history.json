@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26ad4e13409c8dd302a7775ed1ffd18e462eacc652ef10bb65daf5b237d754eb.json",
+  "versions": [
+    {
+      "sha256": "26ad4e13409c8dd302a7775ed1ffd18e462eacc652ef10bb65daf5b237d754eb",
+      "base": null,
+      "added": [
+        "?Function1571550@@YAXPEAUOwner_1571550@@PEAUVec3_1571550@@_N@Z",
+        "?g_converter_1571550@@3PEAUConverter_1571550@@EA",
+        "?ComputeFromData@Bound_1571550@@QEAAXIPEBUVec3_1571550@@@Z"
+      ]
+    }
+  ]
+}

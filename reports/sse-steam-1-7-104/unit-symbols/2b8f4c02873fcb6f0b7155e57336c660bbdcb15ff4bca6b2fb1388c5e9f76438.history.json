@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b8f4c02873fcb6f0b7155e57336c660bbdcb15ff4bca6b2fb1388c5e9f76438.json",
+  "versions": [
+    {
+      "sha256": "2b8f4c02873fcb6f0b7155e57336c660bbdcb15ff4bca6b2fb1388c5e9f76438",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function11eff00@BSNavmeshInfoMap@@QEAAXPEBUBSNavmeshInfo@@AEBUNiPoint3@@MAEAV?$BSTArray@PEBUBSNavmeshInfo@@VBSScrapArrayAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@6B@",
+        "?TraverseConnectedNavmeshInfos@BSNavmeshInfoMap@@QEAAXAEBUBSNavmeshInfo@@AEAUIRecursiveVisitor@1@@Z",
+        "??1FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@UEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

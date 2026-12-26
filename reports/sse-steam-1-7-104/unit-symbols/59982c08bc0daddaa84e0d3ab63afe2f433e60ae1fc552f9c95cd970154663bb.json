@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond91b00@@YAXPEAULoadProcess_d91b00@@PEBUTagInfo_d91b00@@@Z": {
+      "rva": 14228224,
+      "size": 286
+    },
+    "?ReadU16_d91b00@@YAGPEAULoadProcess_d91b00@@@Z": {
+      "rva": 13957792,
+      "size": null
+    },
+    "??_7ResourceBase_d91b00@@6B@": {
+      "rva": 27441464,
+      "size": null
+    },
+    "??_7EditTextDef_d91b00@@6B@": {
+      "rva": 27456136,
+      "size": null
+    },
+    "??0String_d91b00@@QEAA@XZ": {
+      "rva": 13619632,
+      "size": null
+    },
+    "?g_logFmt_d91b00@@3QBDB": {
+      "rva": 27460376,
+      "size": null
+    },
+    "?LogTag_d91b00@@YAXPEAULogger_d91b00@@PEBDI@Z": {
+      "rva": 13809840,
+      "size": null
+    },
+    "?ReadEditText_d91b00@@YAXPEAVEditTextDef_d91b00@@PEAULoadProcess_d91b00@@I@Z": {
+      "rva": 14254752,
+      "size": null
+    },
+    "?AddResource_d91b00@@YAXPEAULoadData_d91b00@@PEBIPEAVEditTextDef_d91b00@@@Z": {
+      "rva": 14146192,
+      "size": null
+    },
+    "?ReleaseResource_d91b00@@YAXPEAVEditTextDef_d91b00@@@Z": {
+      "rva": 13664176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond91b00@@YAXPEAULoadProcess_d91b00@@PEBUTagInfo_d91b00@@@Z",
+        "rva": "0xd91b00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadU16_d91b00@@YAGPEAULoadProcess_d91b00@@@Z",
+        "rva": "0xd4faa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ResourceBase_d91b00@@6B@",
+        "rva": "0x1a2b938",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7EditTextDef_d91b00@@6B@",
+        "rva": "0x1a2f288",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0String_d91b00@@QEAA@XZ",
+        "rva": "0xcfd1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_logFmt_d91b00@@3QBDB",
+        "rva": "0x1a30318",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogTag_d91b00@@YAXPEAULogger_d91b00@@PEBDI@Z",
+        "rva": "0xd2b8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadEditText_d91b00@@YAXPEAVEditTextDef_d91b00@@PEAULoadProcess_d91b00@@I@Z",
+        "rva": "0xd982a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddResource_d91b00@@YAXPEAULoadData_d91b00@@PEBIPEAVEditTextDef_d91b00@@@Z",
+        "rva": "0xd7da90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseResource_d91b00@@YAXPEAVEditTextDef_d91b00@@@Z",
+        "rva": "0xd07fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

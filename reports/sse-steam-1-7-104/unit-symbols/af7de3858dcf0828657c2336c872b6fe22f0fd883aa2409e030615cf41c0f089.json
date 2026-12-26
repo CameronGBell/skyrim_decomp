@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z": {
+      "rva": 8537616,
+      "size": 346
+    },
+    "?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItem@@PEAVBGSEquipSlot@@@Z": {
+      "rva": 8546720,
+      "size": 496
+    },
+    "?RemoveItems_82c610@@YAXAEAV?$BSTArray@UCombatEquippedItem@@VBSTArrayHeapAllocator@@@@II@Z": {
+      "rva": 8570384,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?g_currentTime324430c@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    },
+    "?GetHands_825340@@YAIPEAVCombatInventory@@PEBVBGSEquipSlot@@@Z": {
+      "rva": 8540992,
+      "size": null
+    },
+    "?CompareItems_82a100@@YAHPEBV?$NiPointer@VCombatInventoryItem@@@@0@Z": {
+      "rva": 8560896,
+      "size": null
+    },
+    "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@PEAXIII@Z": {
+      "rva": 13503152,
+      "size": null
+    },
+    "??1?$NiPointer@VCombatInventoryItem@@@@QEAA@XZ": {
+      "rva": 8566576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Equip@CombatInventory@@QEAAXIPEAVCombatInventoryItem@@@Z",
+        "rva": "0x824610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddItem@CombatInventory@@QEAA_NPEAVCombatInventoryItem@@PEAVBGSEquipSlot@@@Z",
+        "rva": "0x8269a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveItems_82c610@@YAXAEAV?$BSTArray@UCombatEquippedItem@@VBSTArrayHeapAllocator@@@@II@Z",
+        "rva": "0x82c610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentTime324430c@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHands_825340@@YAIPEAVCombatInventory@@PEBVBGSEquipSlot@@@Z",
+        "rva": "0x825340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareItems_82a100@@YAHPEBV?$NiPointer@VCombatInventoryItem@@@@0@Z",
+        "rva": "0x82a100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@PEAXIII@Z",
+        "rva": "0xce0ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VCombatInventoryItem@@@@QEAA@XZ",
+        "rva": "0x82b730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

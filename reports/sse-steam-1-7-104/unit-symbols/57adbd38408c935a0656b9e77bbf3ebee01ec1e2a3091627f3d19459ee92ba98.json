@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?BuildForwardRequest@MovementPlannerAgentWarp@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingRequest@@@Z": {
+      "rva": 8037360,
+      "size": 500
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4HA": {
+      "rva": 52356520,
+      "size": null
+    },
+    "?HashKey@@YAXPEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4V2@A": {
+      "rva": 52354944,
+      "size": null
+    },
+    "??1BSPathingAvoidNodeArray@@QEAA@XZ": {
+      "rva": 4640608,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?g_forwardRadius20b8210@@3VSetting450e00@@A": {
+      "rva": 34308624,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Sentinel_20b32b8@@3PAPEAXA": {
+      "rva": 34288312,
+      "size": null
+    },
+    "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ@YAXXZ": {
+      "rva": 24698176,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?BuildForwardRequest@MovementPlannerAgentWarp@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingRequest@@@Z",
+        "rva": "0x7aa3f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4HA",
+        "rva": "0x31ee5a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HashKey@@YAXPEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4V2@A",
+        "rva": "0x31edf80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSPathingAvoidNodeArray@@QEAA@XZ",
+        "rva": "0x46cf60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_forwardRadius20b8210@@3VSetting450e00@@A",
+        "rva": "0x20b8210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_20b32b8@@3PAPEAXA",
+        "rva": "0x20b32b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ@YAXXZ",
+        "rva": "0x178dd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

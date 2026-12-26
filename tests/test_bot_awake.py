@@ -30,10 +30,13 @@ class KeepAwakeTests(unittest.TestCase):
             raise FileNotFoundError('no caffeinate')
         self.assertEqual(self.ask({}, 'darwin', broken)[0], 'not kept awake: FileNotFoundError: no caffeinate')
 
-    def test_the_mac_helper_ends_with_the_bot(self):
+    def test_the_mac_helper_outlives_the_bot_by_a_few_minutes(self):
         with patch.object(bot_awake.subprocess, 'Popen') as start, patch.object(bot_awake, '_helper', None):
             bot_awake.macos_request()
-        self.assertEqual(start.call_args.args[0], ['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())])
+        *holder, script = start.call_args.args[0]
+        self.assertEqual(holder, ['/usr/bin/caffeinate', '-i', '/bin/sh', '-c'])
+        self.assertEqual(script, f'/usr/bin/caffeinate -i -w {os.getpid()}; exec /bin/sleep 600')
+        self.assertTrue(start.call_args.kwargs['start_new_session'])
 
 
 if __name__ == '__main__':

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d1916b98b5d8765bec8c40c6a01f058deba6fd7a68e00bc483230aec34a9a43e",
+        "object_sha256": "ad417cd4ab17ae16865059fcb2cea9a36349228a6f31cb51e198c9f6a91cc523",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/actors/PlayerCharacter_756e50.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c7c9780d3b1ffddc681a60883e469e205f1b19be",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6d5ec9fb01895eeb8542707013a0b78f37fd1ffc",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51875746406,
+    "run_id": 51938618002,
     "rva": "0x756e50",
     "schema": 2,
-    "source_sha256": "b0a8c17d088c7f69dd5425770c326d1316f96e4872e670903f4fb81b75f9278d",
+    "source_sha256": "aa94d0aee6d9205d96b7ff7bce82792363ea11df2a8b9b1268b9c50f2fa0c4f6",
     "status": "pass",
     "symbols": [
       "?RemoveTracked@PlayerCharacter_756e50@@QEAAXHPEAVReference_756e50@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "3e2de888ffc3b5a1894e58b22cd0ad8994b9f9a354799e2619b412dad474ba34",
           "code_sections": 2,
-          "object_sha256": "d1916b98b5d8765bec8c40c6a01f058deba6fd7a68e00bc483230aec34a9a43e"
+          "object_sha256": "ad417cd4ab17ae16865059fcb2cea9a36349228a6f31cb51e198c9f6a91cc523"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter_756e50.cpp",
-          "source_revision": "b0a8c17d088c7f69dd5425770c326d1316f96e4872e670903f4fb81b75f9278d"
+          "source_revision": "aa94d0aee6d9205d96b7ff7bce82792363ea11df2a8b9b1268b9c50f2fa0c4f6"
         },
         "symbol_map_sha256": "1b42210ec4d08981727d09fe148718bea70aa1964240bbc949999d4b33ceb134",
         "target": {
@@ -201,7 +201,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter_756e50.cpp",
-    "digest": "b0a8c17d088c7f69dd5425770c326d1316f96e4872e670903f4fb81b75f9278d",
+    "digest": "aa94d0aee6d9205d96b7ff7bce82792363ea11df2a8b9b1268b9c50f2fa0c4f6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/actors/PlayerCharacter_756e50.cpp",

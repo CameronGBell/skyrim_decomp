@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "402fa16a11dbd929887fa11fd06c01d03cfc92351ec6a24ca96b9bb27aa798df",
+        "object_sha256": "cd9b1a877c1c22f0215169d138957ed0b1e73148775ced67c4a3b150f19ca858",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTHashMap_bda0f0.h",
@@ -36,13 +36,14 @@
           "reconstruction/bshavok/FindEventFunctor_bda0f0.h",
           "reconstruction/bshavok/MapEventFindFunctor_be4c40.cpp",
           "reconstruction/bshavok/MapEventFindFunctor_be4c40.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51945031547,
     "rva": "0xbe4c40",
     "schema": 2,
-    "source_sha256": "10a4ea8a4b706fe6753f308c2574ab8ab2e87e9f80380270d6134a3a624158a6",
+    "source_sha256": "ed2681626b985a9fb92e2baaaece78c9ffcf1a1a0c7f4d555b300ddccd197d0f",
     "status": "pass",
     "symbols": [
       "??RMapEventFindFunctor@@UEAAHPEBD@Z"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "130fe4582b8fc2c202ccf077402804ca594716efd5eb740b0ff952f0c74fedd0",
           "code_sections": 3,
-          "object_sha256": "402fa16a11dbd929887fa11fd06c01d03cfc92351ec6a24ca96b9bb27aa798df"
+          "object_sha256": "cd9b1a877c1c22f0215169d138957ed0b1e73148775ced67c4a3b150f19ca858"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/MapEventFindFunctor_be4c40.cpp",
-          "source_revision": "10a4ea8a4b706fe6753f308c2574ab8ab2e87e9f80380270d6134a3a624158a6"
+          "source_revision": "ed2681626b985a9fb92e2baaaece78c9ffcf1a1a0c7f4d555b300ddccd197d0f"
         },
         "symbol_map_sha256": "41e4ae239cc493e21f37eae8045d3f657d9b833e06eb6d408edd5744d34adb94",
         "target": {
@@ -199,7 +200,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/MapEventFindFunctor_be4c40.cpp",
-    "digest": "10a4ea8a4b706fe6753f308c2574ab8ab2e87e9f80380270d6134a3a624158a6",
+    "digest": "ed2681626b985a9fb92e2baaaece78c9ffcf1a1a0c7f4d555b300ddccd197d0f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTHashMap_bda0f0.h",
@@ -208,6 +209,7 @@
       "reconstruction/bshavok/FindEventFunctor_bda0f0.h",
       "reconstruction/bshavok/MapEventFindFunctor_be4c40.cpp",
       "reconstruction/bshavok/MapEventFindFunctor_be4c40.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h"
     ]
   },

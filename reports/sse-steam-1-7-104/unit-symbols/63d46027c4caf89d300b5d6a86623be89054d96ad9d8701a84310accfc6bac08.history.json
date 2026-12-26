@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63d46027c4caf89d300b5d6a86623be89054d96ad9d8701a84310accfc6bac08.json",
+  "versions": [
+    {
+      "sha256": "63d46027c4caf89d300b5d6a86623be89054d96ad9d8701a84310accfc6bac08",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetLocationCoord@TESPackage@@QEAA?BVNiPoint3@@PEAVActor@@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?Function4a3480@PackageLocation@@QEAAHXZ",
+        "?Function4a35f0@PackageLocation@@QEAAPEAXXZ",
+        "?GetCellForm@TESObjectCELL@@QEBAPEAVTESForm@@XZ",
+        "?GetWorldCoordinates@TESObjectCELL@@QEBAXAEAM0@Z",
+        "?Function4a3550@PackageLocation@@QEBAPEAVTESObjectREFR@@XZ",
+        "?GetLinkedRef@TESObjectREFR@@QEAAPEAV1@PEAVBGSKeyword@@@Z",
+        "?GetPackageThatIsRunning@ActorProcess@@QEAAPEAVTESPackage@@XZ",
+        "?Function6ea950@ActorProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetLocationReference@TESPackage@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z",
+        "?Function303b60@TESObjectREFR@@QEAAAEBVNiPoint3@@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

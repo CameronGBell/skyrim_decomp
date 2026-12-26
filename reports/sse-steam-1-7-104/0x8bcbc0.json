@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6baae08b0fb4927594a2e8acdac4ea26683bc655d80c65c22f879719331f028d",
+        "object_sha256": "586026768ae501f9db2c809baf64fc8efb26abc8e1a5bebf16afe874dc3d42f8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcbc0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x8bcbc0",
     "schema": 2,
-    "source_sha256": "590b6178087b09449989d6434f541ef63b9dff55b3a243d8cdcbd32640198b2e",
+    "source_sha256": "34eeb322a146b1d4e8c4db16bfb7e8f2ac8a4a651790e8233be63c9dde6ff5b6",
     "status": "pass",
     "symbols": [
       "??1CombatDisableActionController@@UEAA@XZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "48d2f4adf21b182a5ac62dea0f53fb57e3b0d62efb16091377966d13cef97fb8",
           "code_sections": 1,
-          "object_sha256": "6baae08b0fb4927594a2e8acdac4ea26683bc655d80c65c22f879719331f028d"
+          "object_sha256": "586026768ae501f9db2c809baf64fc8efb26abc8e1a5bebf16afe874dc3d42f8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcbc0.cpp",
-          "source_revision": "590b6178087b09449989d6434f541ef63b9dff55b3a243d8cdcbd32640198b2e"
+          "source_revision": "34eeb322a146b1d4e8c4db16bfb7e8f2ac8a4a651790e8233be63c9dde6ff5b6"
         },
         "symbol_map_sha256": "62e488baa839ba1a3d2da68579227b687ddd6eb3271c8f296156c32c0030b0fe",
         "target": {
@@ -193,7 +193,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcbc0.cpp",
-    "digest": "590b6178087b09449989d6434f541ef63b9dff55b3a243d8cdcbd32640198b2e",
+    "digest": "34eeb322a146b1d4e8c4db16bfb7e8f2ac8a4a651790e8233be63c9dde6ff5b6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatDisableActionController_8bcbc0.cpp",

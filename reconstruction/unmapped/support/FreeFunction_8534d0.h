@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateRefHandleId_8534d0: CRASHLOGGER_PDB(59818@2026.10.24); external 0x17e4b0, called there CreateRefHandleId
-// Function8534d0, ReadWriteLock_8534d0, writerThread, lockWord, WriteLockGuard_8534d0, lock, HandleSource_8534d0, flags28, g_nullHandle_219e55c, HashKey_8534d0, Handle_8534d0, value, FlagEntry_8534d0, FlagMap_8534d0, FlagState_8534d0, FlagOwner_8534d0, PreviousValue_8534d0, GetHandle_8534d0, HashOf, Find, SetAt, key, flags, next, capacity04, sentinel10, entries20, map08, lock18, state20: GUESS(low)
+// Function8534d0, Function852a80, a_owner, a_source, a_bit, a_flags, ReadWriteLock_8534d0, writerThread, lockWord, WriteLockGuard_8534d0, lock, HandleSource_8534d0, flags28, g_nullHandle_219e55c, HashKey_8534d0, Handle_8534d0, value, FlagEntry_8534d0, FlagMap_8534d0, FlagState_8534d0, FlagOwner_8534d0, PreviousValue_8534d0, GetHandle_8534d0, HashOf, Find, SetAt, key, flags, next, capacity04, sentinel10, entries20, map08, lock18, state20: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -88,21 +88,23 @@ struct FlagMap_8534d0
         return hash;
     }
 
-    FlagEntry_8534d0* Find(Handle_8534d0 a_key) const
+    // Copies the flags kept for the key to a_flags; tells whether there are any.
+    bool Find(Handle_8534d0 a_key, std::uint64_t& a_flags) const
     {
         const std::uint32_t hash = HashOf(a_key.value);
         if (entries20) {
-            FlagEntry_8534d0* entry = &entries20[hash & (capacity04 - 1)];
+            const FlagEntry_8534d0* entry = &entries20[hash & (capacity04 - 1)];
             if (entry->next) {
                 do {
                     if (entry->key == a_key.value) {
-                        return entry;
+                        a_flags = entry->flags;
+                        return true;
                     }
                     entry = entry->next;
                 } while (entry != sentinel10);
             }
         }
-        return nullptr;
+        return false;
     }
 
     bool SetAt(const Handle_8534d0& a_key, const std::uint64_t& a_flags, PreviousValue_8534d0& a_previous);  // external: 0x854650
@@ -133,3 +135,6 @@ struct FlagOwner_8534d0
 static_assert(offsetof(FlagOwner_8534d0, state20) == 0x20, "state20 offset");
 
 void Function8534d0(FlagOwner_8534d0* a_owner, HandleSource_8534d0* a_source, const std::uint32_t& a_bit);  // compared: 0x8534d0
+
+// The same with the last two parameters in the other order.
+void Function852a80(FlagOwner_8534d0* a_owner, const std::uint32_t& a_bit, HandleSource_8534d0* a_source);  // compared: 0x852a80

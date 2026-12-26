@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "43a4f114d5333bf62b7e7dd738d5767db048db5fd19ee3684b2e7638899a6cd7",
+        "object_sha256": "6aa624ca7148724e3f1cee86a47e6a2a5d6f476ec36741805bf16ef739769182",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h",
           "reconstruction/skyrim/camera/World_997f50.cpp",
           "reconstruction/skyrim/camera/World_997f50.h"
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51945031547,
     "rva": "0x997f50",
     "schema": 2,
-    "source_sha256": "f521324a165c0c42c0e0b1861f020dd37456ef8e1c571a878d12b69999ae66f5",
+    "source_sha256": "586295d4cb7123a0f4b396082aa17b6e0a8c6790079647f17682bf434d47cdbb",
     "status": "pass",
     "symbols": [
       "?Begin@World@MapCameraStates@@UEAAXXZ"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "6ffabb5967bb19d38690e1e0adff66ea3ccc5e8e702d1ca7c4322a18dae46665",
           "code_sections": 2,
-          "object_sha256": "43a4f114d5333bf62b7e7dd738d5767db048db5fd19ee3684b2e7638899a6cd7"
+          "object_sha256": "6aa624ca7148724e3f1cee86a47e6a2a5d6f476ec36741805bf16ef739769182"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/World_997f50.cpp",
-          "source_revision": "f521324a165c0c42c0e0b1861f020dd37456ef8e1c571a878d12b69999ae66f5"
+          "source_revision": "586295d4cb7123a0f4b396082aa17b6e0a8c6790079647f17682bf434d47cdbb"
         },
         "symbol_map_sha256": "982a9eca3732b26cbc17d54cfbb3a846c6e6216f021022188917a888ad70b70d",
         "target": {
@@ -202,10 +203,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/World_997f50.cpp",
-    "digest": "f521324a165c0c42c0e0b1861f020dd37456ef8e1c571a878d12b69999ae66f5",
+    "digest": "586295d4cb7123a0f4b396082aa17b6e0a8c6790079647f17682bf434d47cdbb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h",
       "reconstruction/skyrim/camera/World_997f50.cpp",
       "reconstruction/skyrim/camera/World_997f50.h"

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Collect@ItemFilter_ac1780@@QEBAXAEBUKeyMap_ac1780@@HAEAUItemArray_ac1780@@@Z": {
+      "rva": 11278208,
+      "size": 186
+    },
+    "?GetWithDefault@KeyMap_ac1780@@QEBA_JPEAX_J@Z": {
+      "rva": 11168096,
+      "size": null
+    },
+    "?g_heapAllocator_ac1780@@3UAllocator_ac1780@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveMore_ac1780@@YAXAEAUAllocator_ac1780@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Collect@ItemFilter_ac1780@@QEBAXAEBUKeyMap_ac1780@@HAEAUItemArray_ac1780@@@Z",
+        "rva": "0xac1780",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWithDefault@KeyMap_ac1780@@QEBA_JPEAX_J@Z",
+        "rva": "0xaa6960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAllocator_ac1780@@3UAllocator_ac1780@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveMore_ac1780@@YAXAEAUAllocator_ac1780@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

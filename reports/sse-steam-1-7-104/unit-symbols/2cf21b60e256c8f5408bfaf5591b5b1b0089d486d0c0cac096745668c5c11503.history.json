@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2cf21b60e256c8f5408bfaf5591b5b1b0089d486d0c0cac096745668c5c11503.json",
+  "versions": [
+    {
+      "sha256": "2cf21b60e256c8f5408bfaf5591b5b1b0089d486d0c0cac096745668c5c11503",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3b96d0@TESObjectREFR@@QEAA_NAEBV?$BSScrapArray@PEBVTESIdleForm@@@@AEBVTESIdleForm@@AEAUNiPoint3@@2AEAM2222I@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?Function3bb0e0@@YAXAEBV?$BSScrapArray@PEBVTESIdleForm@@@@AEAV?$BSScrapArray@VBSFixedString@@@@@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?Function547910@@YA_NPEAVTESObjectREFR@@AEBV?$BSScrapArray@VBSFixedString@@@@IAEAV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@@Z",
+        "?GetAnimationEndpoint@AnimationSystemUtils@@YA_NPEAVTESObjectREFR@@AEBV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AEAUNiPoint3@@2AEAM2222@Z",
+        "??1UtilsClipData@AnimationSystemUtils@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$BSScrapArray@VBSFixedString@@@@QEAA@XZ",
+        "??1?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

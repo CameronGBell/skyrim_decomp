@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6b15fa275ddb266765a5f1ac796c230bf42eea73f254142a71509575af8725f.json",
+  "versions": [
+    {
+      "sha256": "d6b15fa275ddb266765a5f1ac796c230bf42eea73f254142a71509575af8725f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0UISaveLoadManager_98ee80@@QEAA@XZ",
+        "?g_instance31e0140@?$SingletonBase98ee80@VUISaveLoadManager_98ee80@@@@2PEAVUISaveLoadManager_98ee80@@EA",
+        "??_7UISaveLoadManager_98ee80@@6BSaveLoadSink98ee80@@@",
+        "??_7UISaveLoadManager_98ee80@@6BCallbacks98ee80@@@",
+        "??0ExternalTexture116f410@@QEAA@XZ",
+        "??0Stringeb0f90@@QEAA@PEBD@Z",
+        "?Function159a8d0@@YAPEAUSaveLoadEvents159a8d0@@XZ",
+        "?Function62f900@SaveLoadSource62f900@@QEAAXPEAVSaveLoadSink98ee80@@@Z",
+        "??1?$SingletonBase98ee80@VUISaveLoadManager_98ee80@@@@QEAA@XZ",
+        "??1SaveLoadSink98ee80@@UEAA@XZ",
+        "??1Callbacks98ee80@@UEAA@XZ",
+        "??1ExternalTexture116f410@@QEAA@XZ",
+        "??1SaveEntries98ee80@@QEAA@XZ",
+        "??1Stringeb0f90@@QEAA@XZ"
+      ]
+    }
+  ]
+}

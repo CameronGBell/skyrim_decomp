@@ -1,0 +1,206 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a516917d8e94dcc6e0427c7bf85080ba258c316c151a89cd18ef6e2ac758d291",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GFxEditTextCharacterDef_d945c0.h",
+          "reconstruction/thirdparty/scaleform/GMatrix2D.h",
+          "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
+          "reconstruction/thirdparty/scaleform/LineStylee03c90.h",
+          "reconstruction/thirdparty/scaleform/Ownere03710_e03710.h",
+          "reconstruction/thirdparty/scaleform/ResourceBinding_d80f00.h",
+          "reconstruction/thirdparty/scaleform/ScaleformHeape43af0_e43af0.h",
+          "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.cpp",
+          "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ebcb99ae6e5afbab95574cd40d909e200d3d2d8e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "ec5321afc5927af4ac41a4b4001ca66345d92d93",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6a32b751b0a9ac657702835528b7dedfce07c925ada88384b8473536398b2388",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5b15fa417537bd8780ef9be173bc5409f339cc32db963ead1b56bdff64634f8c",
+    "os": "windows",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51928066481,
+    "rva": "0xe073c0",
+    "schema": 2,
+    "source_sha256": "6a13813fce49228eff9e3ed8f8db3ee07a54595929a3a5722b5bcb0fccc4cbb8",
+    "status": "pass",
+    "symbols": [
+      "?SetLineStyle@ShapeDrawere073c0@@QEAAXMVGColor@@_NIIIM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6a32b751b0a9ac657702835528b7dedfce07c925ada88384b8473536398b2388",
+      "normalized_sha256": "5b15fa417537bd8780ef9be173bc5409f339cc32db963ead1b56bdff64634f8c",
+      "rva": 14709696,
+      "size": 191
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xe073c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "6941866221f58a58747a656c21d8e16b7f157a4271c1fd4cf2b4d6d6984b1b75",
+          "code_sections": 1,
+          "object_sha256": "a516917d8e94dcc6e0427c7bf85080ba258c316c151a89cd18ef6e2ac758d291"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 187,
+          "code_bytes_total": 191,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14709696,
+          "size": 191,
+          "symbol": "?SetLineStyle@ShapeDrawere073c0@@QEAAXMVGColor@@_NIIIM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.cpp",
+          "source_revision": "6a13813fce49228eff9e3ed8f8db3ee07a54595929a3a5722b5bcb0fccc4cbb8"
+        },
+        "symbol_map_sha256": "2df9ab088952880f2c094dabee9d56092f93d48f933eec94a99878a99fdd87af",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xe073c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.cpp",
+    "digest": "6a13813fce49228eff9e3ed8f8db3ee07a54595929a3a5722b5bcb0fccc4cbb8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GFxEditTextCharacterDef_d945c0.h",
+      "reconstruction/thirdparty/scaleform/GMatrix2D.h",
+      "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
+      "reconstruction/thirdparty/scaleform/LineStylee03c90.h",
+      "reconstruction/thirdparty/scaleform/Ownere03710_e03710.h",
+      "reconstruction/thirdparty/scaleform/ResourceBinding_d80f00.h",
+      "reconstruction/thirdparty/scaleform/ScaleformHeape43af0_e43af0.h",
+      "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.cpp",
+      "reconstruction/thirdparty/scaleform/ShapeDrawere073c0.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2df9ab088952880f2c094dabee9d56092f93d48f933eec94a99878a99fdd87af.json",
+    "sha256": "2df9ab088952880f2c094dabee9d56092f93d48f933eec94a99878a99fdd87af"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

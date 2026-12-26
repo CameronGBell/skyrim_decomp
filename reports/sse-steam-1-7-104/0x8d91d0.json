@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "43eb7d937da2c33954b82111993302ba4604b0aa176c09355ce9d022935b49c4",
+        "object_sha256": "08f2b8dc65d734f80d6dfcad2a662d218ebdd2569264ce90d588363fa07310f1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51889973957,
+    "run_id": 51938618002,
     "rva": "0x8d91d0",
     "schema": 2,
-    "source_sha256": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67",
+    "source_sha256": "deb25aa4c8752e944162965e3e1d6fca4a1304ead15153088a281a14650fe79d",
     "status": "pass",
     "symbols": [
       "?Stop@CombatPath_8d91d0@@QEAAXXZ"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "1509f97c008b2cff8195eec47d184163658cb96115f8bfb07d62a6e9a88e4b80",
           "code_sections": 3,
-          "object_sha256": "43eb7d937da2c33954b82111993302ba4604b0aa176c09355ce9d022935b49c4"
+          "object_sha256": "08f2b8dc65d734f80d6dfcad2a662d218ebdd2569264ce90d588363fa07310f1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
-          "source_revision": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67"
+          "source_revision": "deb25aa4c8752e944162965e3e1d6fca4a1304ead15153088a281a14650fe79d"
         },
         "symbol_map_sha256": "b9ed2725109f0a149ecc358651898bc0e9872f7125e6e9e50828681d42399968",
         "target": {
@@ -211,7 +211,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPath_8d91d0.cpp",
-    "digest": "2bfa5d345d0244ec4675d2459619ce9f0d55b292781c60b7f39d409a4d929d67",
+    "digest": "deb25aa4c8752e944162965e3e1d6fca4a1304ead15153088a281a14650fe79d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",

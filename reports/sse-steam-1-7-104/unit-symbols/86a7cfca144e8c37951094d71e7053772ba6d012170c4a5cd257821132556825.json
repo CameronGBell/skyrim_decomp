@@ -1,0 +1,849 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterQuestNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z": {
+      "rva": 10878656,
+      "size": 4715
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_instance32590b0@@3PEAVSingleton_32590b0@@EA": {
+      "rva": 52793520,
+      "size": null
+    },
+    "?g_instanceStorage_325a2b0@@3VSingleton_32590b0@@A": {
+      "rva": 52798128,
+      "size": null
+    },
+    "?MakeInstance_9c6260@@YAPEAVSingleton_32590b0@@PEAX@Z": {
+      "rva": 10248800,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UTESQuest@@X@BSScript@@6B@": {
+      "rva": 26937272,
+      "size": null
+    },
+    "?kQuestScriptName_18454bc@@3QBDB": {
+      "rva": 25449660,
+      "size": null
+    },
+    "?kCompleteAllObjectivesName_184f860@@3QBDB": {
+      "rva": 25491552,
+      "size": null
+    },
+    "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z": {
+      "rva": 21668080,
+      "size": null
+    },
+    "?QuestCompleteAllObjectives_a62520@@YAXXZ": {
+      "rva": 10888480,
+      "size": null
+    },
+    "?kCompleteQuestName_184d508@@3QBDB": {
+      "rva": 25482504,
+      "size": null
+    },
+    "?QuestCompleteQuest_a5f480@@YAXXZ": {
+      "rva": 10876032,
+      "size": null
+    },
+    "?kFailAllObjectivesName_184ce78@@3QBDB": {
+      "rva": 25480824,
+      "size": null
+    },
+    "?QuestFailAllObjectives_a62530@@YAXXZ": {
+      "rva": 10888496,
+      "size": null
+    },
+    "?kGetAliasName_19b0ff0@@3QBDB": {
+      "rva": 26939376,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UTESQuest@@PEAVBGSBaseAlias@@I@BSScript@@6B@": {
+      "rva": 26937464,
+      "size": null
+    },
+    "?Functiona62540@@YAXPEAVNativeVMa62540@@IPEAVNativeTargeta62540@@I@Z": {
+      "rva": 10888512,
+      "size": null
+    },
+    "??1ObjectTypeInfo@BSScript@@QEAA@XZ": {
+      "rva": 21569024,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?kGetCurrentStageIDName_19b1000@@3QBDB": {
+      "rva": 26939392,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UTESQuest@@I@BSScript@@6B@": {
+      "rva": 26937656,
+      "size": null
+    },
+    "?QuestGetCurrentStageID_a62550@@YAXXZ": {
+      "rva": 10888528,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UTESQuest@@_N@BSScript@@6B@": {
+      "rva": 26937848,
+      "size": null
+    },
+    "?kIsActiveName_19b1018@@3QBDB": {
+      "rva": 26939416,
+      "size": null
+    },
+    "?QuestIsActive_a62560@@YAXXZ": {
+      "rva": 10888544,
+      "size": null
+    },
+    "?kIsCompletedName_19b1028@@3QBDB": {
+      "rva": 26939432,
+      "size": null
+    },
+    "?Functiona62570@@YA_NPEAX0PEBUHosta62570@@@Z": {
+      "rva": 10888560,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UTESQuest@@_NI@BSScript@@6B@": {
+      "rva": 26938040,
+      "size": null
+    },
+    "?kIsObjectiveCompletedName_19b1038@@3QBDB": {
+      "rva": 26939448,
+      "size": null
+    },
+    "?IsObjectiveCompleted@@YA_NPEAXIPEAUTESQuest@@I@Z": {
+      "rva": 10876256,
+      "size": null
+    },
+    "?kIsObjectiveDisplayedName_19b1050@@3QBDB": {
+      "rva": 26939472,
+      "size": null
+    },
+    "?QuestIsObjectiveDisplayed_a5f600@@YAXXZ": {
+      "rva": 10876416,
+      "size": null
+    },
+    "?kIsObjectiveFailedName_19b1068@@3QBDB": {
+      "rva": 26939496,
+      "size": null
+    },
+    "?QuestIsObjectiveFailed_a5f6a0@@YAXXZ": {
+      "rva": 10876576,
+      "size": null
+    },
+    "?kIsRunningName_184e7a8@@3QBDB": {
+      "rva": 25487272,
+      "size": null
+    },
+    "?QuestIsRunning_a62580@@YAXXZ": {
+      "rva": 10888576,
+      "size": null
+    },
+    "?kIsStageDoneName_19b1080@@3QBDB": {
+      "rva": 26939520,
+      "size": null
+    },
+    "?QuestIsStageDone_a5f4e0@@YAXXZ": {
+      "rva": 10876128,
+      "size": null
+    },
+    "?kIsStartingName_19b1090@@3QBDB": {
+      "rva": 26939536,
+      "size": null
+    },
+    "?QuestIsStarting_a625b0@@YAXXZ": {
+      "rva": 10888624,
+      "size": null
+    },
+    "?kIsStoppingName_19b10a0@@3QBDB": {
+      "rva": 26939552,
+      "size": null
+    },
+    "?QuestIsStopping_a625f0@@YAXXZ": {
+      "rva": 10888688,
+      "size": null
+    },
+    "?kIsStoppedName_19b10b0@@3QBDB": {
+      "rva": 26939568,
+      "size": null
+    },
+    "?Functiona625e0@@YA_NPEAX0PEBUHosta625e0@@@Z": {
+      "rva": 10888672,
+      "size": null
+    },
+    "?kResetName_197fb20@@3QBDB": {
+      "rva": 26737440,
+      "size": null
+    },
+    "?QuestReset_a5f740@@YAXXZ": {
+      "rva": 10876736,
+      "size": null
+    },
+    "?kSetActiveName_19b10c0@@3QBDB": {
+      "rva": 26939584,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UTESQuest@@X_N@BSScript@@6B@": {
+      "rva": 26938232,
+      "size": null
+    },
+    "?Functiona62610@@YAXPEAVNativeVMa62610@@IPEAVNativeTargeta62610@@_N@Z": {
+      "rva": 10888720,
+      "size": null
+    },
+    "?kSetCurrentStageIDName_19b10d0@@3QBDB": {
+      "rva": 26939600,
+      "size": null
+    },
+    "?QuestSetCurrentStageID_a5fb50@@YAXXZ": {
+      "rva": 10877776,
+      "size": null
+    },
+    "??_7?$NativeLatentFunction1@UTESQuest@@_NI@BSScript@@6B@": {
+      "rva": 26938424,
+      "size": null
+    },
+    "??_7?$NativeFunction2@UTESQuest@@XI_N@BSScript@@6B@": {
+      "rva": 26938616,
+      "size": null
+    },
+    "?kSetObjectiveCompletedName_184f680@@3QBDB": {
+      "rva": 25491072,
+      "size": null
+    },
+    "?QuestSetObjectiveCompleted_a5f7e0@@YAXXZ": {
+      "rva": 10876896,
+      "size": null
+    },
+    "?kSetObjectiveDisplayedName_184f6c8@@3QBDB": {
+      "rva": 25491144,
+      "size": null
+    },
+    "??_7?$NativeFunction3@UTESQuest@@XI_N_N@BSScript@@6B@": {
+      "rva": 26938808,
+      "size": null
+    },
+    "?QuestSetObjectiveDisplayed_a5f8f0@@YAXXZ": {
+      "rva": 10877168,
+      "size": null
+    },
+    "?kSetObjectiveFailedName_184f230@@3QBDB": {
+      "rva": 25489968,
+      "size": null
+    },
+    "?QuestSetObjectiveFailed_a5fa20@@YAXXZ": {
+      "rva": 10877472,
+      "size": null
+    },
+    "?kStartName_185b090@@3QBDB": {
+      "rva": 25538704,
+      "size": null
+    },
+    "?QuestStart_a5fd00@@YAXXZ": {
+      "rva": 10878208,
+      "size": null
+    },
+    "??_7?$NativeLatentFunction0@UTESQuest@@_N@BSScript@@6B@": {
+      "rva": 26939000,
+      "size": null
+    },
+    "?kStopName_199c798@@3QBDB": {
+      "rva": 26855320,
+      "size": null
+    },
+    "?QuestStop_a5fe30@@YAXXZ": {
+      "rva": 10878512,
+      "size": null
+    },
+    "?kUpdateCurrentInstanceGlobalName_19b10e8@@3QBDB": {
+      "rva": 26939624,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UTESQuest@@_NPEAVTESGlobal@@@BSScript@@6B@": {
+      "rva": 26939192,
+      "size": null
+    },
+    "?Functiona62620@@YAXPEAVNativeVMa62620@@IPEAVNativeTargeta62620@@PEAVNativeArga62620@@@Z": {
+      "rva": 10888736,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ": {
+      "rva": 21668672,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ": {
+      "rva": 3409088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterQuestNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "rva": "0xa5fec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_instance32590b0@@3PEAVSingleton_32590b0@@EA",
+        "rva": "0x32590b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_instanceStorage_325a2b0@@3VSingleton_32590b0@@A",
+        "rva": "0x325a2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeInstance_9c6260@@YAPEAVSingleton_32590b0@@PEAX@Z",
+        "rva": "0x9c6260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UTESQuest@@X@BSScript@@6B@",
+        "rva": "0x19b07b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kQuestScriptName_18454bc@@3QBDB",
+        "rva": "0x18454bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCompleteAllObjectivesName_184f860@@3QBDB",
+        "rva": "0x184f860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "rva": "0x14aa0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestCompleteAllObjectives_a62520@@YAXXZ",
+        "rva": "0xa62520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCompleteQuestName_184d508@@3QBDB",
+        "rva": "0x184d508",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestCompleteQuest_a5f480@@YAXXZ",
+        "rva": "0xa5f480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFailAllObjectivesName_184ce78@@3QBDB",
+        "rva": "0x184ce78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestFailAllObjectives_a62530@@YAXXZ",
+        "rva": "0xa62530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetAliasName_19b0ff0@@3QBDB",
+        "rva": "0x19b0ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UTESQuest@@PEAVBGSBaseAlias@@I@BSScript@@6B@",
+        "rva": "0x19b0878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona62540@@YAXPEAVNativeVMa62540@@IPEAVNativeTargeta62540@@I@Z",
+        "rva": "0xa62540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "rva": "0x1491e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetCurrentStageIDName_19b1000@@3QBDB",
+        "rva": "0x19b1000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UTESQuest@@I@BSScript@@6B@",
+        "rva": "0x19b0938",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestGetCurrentStageID_a62550@@YAXXZ",
+        "rva": "0xa62550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UTESQuest@@_N@BSScript@@6B@",
+        "rva": "0x19b09f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsActiveName_19b1018@@3QBDB",
+        "rva": "0x19b1018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsActive_a62560@@YAXXZ",
+        "rva": "0xa62560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsCompletedName_19b1028@@3QBDB",
+        "rva": "0x19b1028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona62570@@YA_NPEAX0PEBUHosta62570@@@Z",
+        "rva": "0xa62570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UTESQuest@@_NI@BSScript@@6B@",
+        "rva": "0x19b0ab8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsObjectiveCompletedName_19b1038@@3QBDB",
+        "rva": "0x19b1038",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsObjectiveCompleted@@YA_NPEAXIPEAUTESQuest@@I@Z",
+        "rva": "0xa5f560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsObjectiveDisplayedName_19b1050@@3QBDB",
+        "rva": "0x19b1050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsObjectiveDisplayed_a5f600@@YAXXZ",
+        "rva": "0xa5f600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsObjectiveFailedName_19b1068@@3QBDB",
+        "rva": "0x19b1068",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsObjectiveFailed_a5f6a0@@YAXXZ",
+        "rva": "0xa5f6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsRunningName_184e7a8@@3QBDB",
+        "rva": "0x184e7a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsRunning_a62580@@YAXXZ",
+        "rva": "0xa62580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsStageDoneName_19b1080@@3QBDB",
+        "rva": "0x19b1080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsStageDone_a5f4e0@@YAXXZ",
+        "rva": "0xa5f4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsStartingName_19b1090@@3QBDB",
+        "rva": "0x19b1090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsStarting_a625b0@@YAXXZ",
+        "rva": "0xa625b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsStoppingName_19b10a0@@3QBDB",
+        "rva": "0x19b10a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestIsStopping_a625f0@@YAXXZ",
+        "rva": "0xa625f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kIsStoppedName_19b10b0@@3QBDB",
+        "rva": "0x19b10b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona625e0@@YA_NPEAX0PEBUHosta625e0@@@Z",
+        "rva": "0xa625e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kResetName_197fb20@@3QBDB",
+        "rva": "0x197fb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestReset_a5f740@@YAXXZ",
+        "rva": "0xa5f740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetActiveName_19b10c0@@3QBDB",
+        "rva": "0x19b10c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UTESQuest@@X_N@BSScript@@6B@",
+        "rva": "0x19b0b78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona62610@@YAXPEAVNativeVMa62610@@IPEAVNativeTargeta62610@@_N@Z",
+        "rva": "0xa62610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetCurrentStageIDName_19b10d0@@3QBDB",
+        "rva": "0x19b10d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestSetCurrentStageID_a5fb50@@YAXXZ",
+        "rva": "0xa5fb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeLatentFunction1@UTESQuest@@_NI@BSScript@@6B@",
+        "rva": "0x19b0c38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction2@UTESQuest@@XI_N@BSScript@@6B@",
+        "rva": "0x19b0cf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetObjectiveCompletedName_184f680@@3QBDB",
+        "rva": "0x184f680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestSetObjectiveCompleted_a5f7e0@@YAXXZ",
+        "rva": "0xa5f7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetObjectiveDisplayedName_184f6c8@@3QBDB",
+        "rva": "0x184f6c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction3@UTESQuest@@XI_N_N@BSScript@@6B@",
+        "rva": "0x19b0db8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestSetObjectiveDisplayed_a5f8f0@@YAXXZ",
+        "rva": "0xa5f8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetObjectiveFailedName_184f230@@3QBDB",
+        "rva": "0x184f230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestSetObjectiveFailed_a5fa20@@YAXXZ",
+        "rva": "0xa5fa20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStartName_185b090@@3QBDB",
+        "rva": "0x185b090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestStart_a5fd00@@YAXXZ",
+        "rva": "0xa5fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeLatentFunction0@UTESQuest@@_N@BSScript@@6B@",
+        "rva": "0x19b0e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStopName_199c798@@3QBDB",
+        "rva": "0x199c798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QuestStop_a5fe30@@YAXXZ",
+        "rva": "0xa5fe30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kUpdateCurrentInstanceGlobalName_19b10e8@@3QBDB",
+        "rva": "0x19b10e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UTESQuest@@_NPEAVTESGlobal@@@BSScript@@6B@",
+        "rva": "0x19b0f38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona62620@@YAXPEAVNativeVMa62620@@IPEAVNativeTargeta62620@@PEAVNativeArga62620@@@Z",
+        "rva": "0xa62620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ",
+        "rva": "0x14aa340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "rva": "0x3404c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

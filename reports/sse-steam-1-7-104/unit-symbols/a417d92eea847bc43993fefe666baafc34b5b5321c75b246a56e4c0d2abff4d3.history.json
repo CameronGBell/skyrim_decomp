@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a417d92eea847bc43993fefe666baafc34b5b5321c75b246a56e4c0d2abff4d3.json",
+  "versions": [
+    {
+      "sha256": "a417d92eea847bc43993fefe666baafc34b5b5321c75b246a56e4c0d2abff4d3",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "?Function295e90@@YA_NPEAUTableOwner_295e90@@PEBUItem_295e90@@@Z",
+        "??0BSCRC32_295e90@@QEAA@I@Z",
+        "?g_stamp_295e90@@3IA",
+        "??1LockGuard_295e90@@QEAA@XZ"
+      ]
+    }
+  ]
+}

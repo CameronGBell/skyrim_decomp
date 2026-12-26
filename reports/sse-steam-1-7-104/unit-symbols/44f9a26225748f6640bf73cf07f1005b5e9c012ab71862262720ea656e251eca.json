@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Start@Deadline_1306c10@@QEAAXXZ": {
+      "rva": 19950608,
+      "size": 102
+    },
+    "?g_timeout20d5e40@@3V?$Duration1448790@$0DOI@@@A": {
+      "rva": 34430528,
+      "size": null
+    },
+    "_Query_perf_frequency": {
+      "rva": 22703850,
+      "size": null
+    },
+    "_Query_perf_counter": {
+      "rva": 22703844,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Start@Deadline_1306c10@@QEAAXXZ",
+        "rva": "0x1306c10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timeout20d5e40@@3V?$Duration1448790@$0DOI@@@A",
+        "rva": "0x20d5e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_frequency",
+        "rva": "0x15a6eea",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Query_perf_counter",
+        "rva": "0x15a6ee4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

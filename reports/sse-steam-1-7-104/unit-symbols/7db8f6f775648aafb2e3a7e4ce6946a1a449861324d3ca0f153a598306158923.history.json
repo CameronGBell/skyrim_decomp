@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7db8f6f775648aafb2e3a7e4ce6946a1a449861324d3ca0f153a598306158923.json",
+  "versions": [
+    {
+      "sha256": "7db8f6f775648aafb2e3a7e4ce6946a1a449861324d3ca0f153a598306158923",
+      "base": null,
+      "added": [
+        "?MakeRequest1430f50@@YA?AURequest1430f50@@$$QEAV?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0LoginTokenRequest1414380@@QEAA@V?$shared_ptr@VSession@@@std@@$$QEAU?$RequestCallback@UReply1414630@@@@@Z",
+        "?Release1430f50@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

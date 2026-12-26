@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "39ef8c28edc66dea235abde5d68704acb51e78bc0e1d585a3e834891600d2b09",
+        "object_sha256": "de74bd08e29e1440e5c5ead686e9f95394e8c04f7efb9b228900f573ce51d30b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bscore/NonNullFixedString_bda0f0.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BSTEventSink_1797dc0.h",
@@ -44,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51945031547,
     "rva": "0x66d430",
     "schema": 2,
-    "source_sha256": "f1195835bbb78f072473373bd84a5d59dc4cdabaf8069b318aac47fb644aacf8",
+    "source_sha256": "876ea32c06ea6ef31798f9b045cc4ac56eff6511723039880a63325ea9ba5edf",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@LevelIncreaseToMiscStatHandler@@UEAA?AW4BSEventNotifyControl@@PEBUEvent@LevelIncrease@@PEAV?$BSTEventSource@UEvent@LevelIncrease@@@@@Z"
@@ -107,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "cb24b6309b33bf6d0555534dcb6931eb436380b4312c6c9b370e6c35395b470d",
           "code_sections": 4,
-          "object_sha256": "39ef8c28edc66dea235abde5d68704acb51e78bc0e1d585a3e834891600d2b09"
+          "object_sha256": "de74bd08e29e1440e5c5ead686e9f95394e8c04f7efb9b228900f573ce51d30b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/controls/LevelIncreaseToMiscStatHandler_66d430.cpp",
-          "source_revision": "f1195835bbb78f072473373bd84a5d59dc4cdabaf8069b318aac47fb644aacf8"
+          "source_revision": "876ea32c06ea6ef31798f9b045cc4ac56eff6511723039880a63325ea9ba5edf"
         },
         "symbol_map_sha256": "7bb7fcd2f7f8a3403e906dc2c35e743aa9e00cb28cddca4d87998a917c3e5c09",
         "target": {
@@ -205,12 +206,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/controls/LevelIncreaseToMiscStatHandler_66d430.cpp",
-    "digest": "f1195835bbb78f072473373bd84a5d59dc4cdabaf8069b318aac47fb644aacf8",
+    "digest": "876ea32c06ea6ef31798f9b045cc4ac56eff6511723039880a63325ea9ba5edf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bscore/NonNullFixedString_bda0f0.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BSTEventSink_1797dc0.h",

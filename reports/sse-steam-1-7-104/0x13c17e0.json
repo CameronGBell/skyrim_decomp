@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5b8c13d7aec054e3d27bfb082cabb80049a1b78bfbdee394fa26e04c2b761354",
+        "object_sha256": "08529fc22e661213ad5206a830736c4562d36a25059ed22166effd30c448cef9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/support/FixedString_1349f30.h",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "603fba1e74f51bb52ef343a5787feb2c87607802",
+    "base_sha": "9f2ea300a6cbfafe831e1359749f6d8d8655f51f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "58c2499b9b32b8dfbd8727051c6ffa35e05a0c7e",
+    "head_sha": "a3f80bb73cd609ae0df0951c79a89f780a5e77ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863209155,
+    "run_id": 51946425966,
     "rva": "0x13c17e0",
     "schema": 2,
-    "source_sha256": "c17a74fae92b7c095766378b2f22f6b0541e54ff2fcf61dc7e4de27deed6503d",
+    "source_sha256": "65f3ad4edce33ce32d1e1dac341bf8e245462ff7af4a38558cc3fd137f94cb25",
     "status": "pass",
     "symbols": [
       "??$_Push_heap_by_index@PEAVTextRecord13c24f0@@V1@UTextOrder13c17e0@@@std@@YAXPEAVTextRecord13c24f0@@_J1$$QEAV1@UTextOrder13c17e0@@@Z"
@@ -83,9 +83,17 @@
     "unit": "reconstruction/unmapped/support/TextOrder13c17e0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-5",
   "function_id": "sse-steam-1-7-104-0x13c17e0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "computergiraffics"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -96,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b805c692153a2e46d12c77be86629912a0fb914c2648b1ba0d2962a181f1d2b8",
           "code_sections": 1,
-          "object_sha256": "5b8c13d7aec054e3d27bfb082cabb80049a1b78bfbdee394fa26e04c2b761354"
+          "object_sha256": "08529fc22e661213ad5206a830736c4562d36a25059ed22166effd30c448cef9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/TextOrder13c17e0.cpp",
-          "source_revision": "c17a74fae92b7c095766378b2f22f6b0541e54ff2fcf61dc7e4de27deed6503d"
+          "source_revision": "65f3ad4edce33ce32d1e1dac341bf8e245462ff7af4a38558cc3fd137f94cb25"
         },
         "symbol_map_sha256": "3d94c4bbc1c53b9e3ea614d4f3f98cf2f318265f97e79a5ec82799379cdde242",
         "target": {
@@ -196,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/TextOrder13c17e0.cpp",
-    "digest": "c17a74fae92b7c095766378b2f22f6b0541e54ff2fcf61dc7e4de27deed6503d",
+    "digest": "65f3ad4edce33ce32d1e1dac341bf8e245462ff7af4a38558cc3fd137f94cb25",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/support/FixedString_1349f30.h",
@@ -207,7 +215,7 @@
       "reconstruction/unmapped/support/TextRecord1378d60.h"
     ]
   },
-  "submitter": "computergiraffics",
+  "submitter": "schmuck176",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/3d94c4bbc1c53b9e3ea614d4f3f98cf2f318265f97e79a5ec82799379cdde242.json",
     "sha256": "3d94c4bbc1c53b9e3ea614d4f3f98cf2f318265f97e79a5ec82799379cdde242"

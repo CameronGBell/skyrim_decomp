@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39505e14b35961e41c74a0d83139d6a8f437e6c2c7298160c322d016623e1c85.json",
+  "versions": [
+    {
+      "sha256": "39505e14b35961e41c74a0d83139d6a8f437e6c2c7298160c322d016623e1c85",
+      "base": null,
+      "added": [
+        "?ProcessArrays_110d420@@YAXPEAX0@Z",
+        "?RunStep_110d420@@YAXPEAX0HPEAUArrayScratch_110d420@@1@Z",
+        "?g_allocator_110d420@@3UMemoryAllocator_110d420@@A"
+      ]
+    }
+  ]
+}

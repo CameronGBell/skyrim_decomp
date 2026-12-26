@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e9f0726b8b50e4c06bce0c440dc235a53a01b40f0d8e04ad94756b29b05633b.json",
+  "versions": [
+    {
+      "sha256": "9e9f0726b8b50e4c06bce0c440dc235a53a01b40f0d8e04ad94756b29b05633b",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__real@3f800000",
+        "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z",
+        "?Clamp@NiColor@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReallocInPlace@Granulator_11a5080@@QEAA_NPEAX_K11@Z": {
+      "rva": 18501760,
+      "size": 579
+    },
+    "?FindLeEq@?$RadixTree_11a5080@UTreeSeg_11a5080@@@@QEBAPEBUTreeSeg_11a5080@@_K@Z": {
+      "rva": 18501424,
+      "size": null
+    },
+    "?ReallocInPlace@AllocLite_11a5080@@QEAA?AW4ReallocResult@1@PEAUTreeSeg_11a5080@@PEAX_K22@Z": {
+      "rva": 18551184,
+      "size": null
+    },
+    "?TrimAt@AllocLite_11a5080@@QEAA_NPEAUTreeSeg_11a5080@@PEAE@Z": {
+      "rva": 18552144,
+      "size": null
+    },
+    "?Extend@AllocLite_11a5080@@QEAAXPEAUTreeSeg_11a5080@@_K@Z": {
+      "rva": 18549488,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReallocInPlace@Granulator_11a5080@@QEAA_NPEAX_K11@Z",
+        "rva": "0x11a5080",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindLeEq@?$RadixTree_11a5080@UTreeSeg_11a5080@@@@QEBAPEBUTreeSeg_11a5080@@_K@Z",
+        "rva": "0x11a4f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReallocInPlace@AllocLite_11a5080@@QEAA?AW4ReallocResult@1@PEAUTreeSeg_11a5080@@PEAX_K22@Z",
+        "rva": "0x11b1190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TrimAt@AllocLite_11a5080@@QEAA_NPEAUTreeSeg_11a5080@@PEAE@Z",
+        "rva": "0x11b1550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Extend@AllocLite_11a5080@@QEAAXPEAUTreeSeg_11a5080@@_K@Z",
+        "rva": "0x11b0af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

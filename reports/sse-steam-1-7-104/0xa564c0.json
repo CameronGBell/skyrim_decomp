@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "947449a4d811153d8d25062f93d3381e4db7a9ac8a85b420cf18b6018666541a",
+        "object_sha256": "2fe4c14519f69e51318eed9ba521ae2a3c76b5af1740d9ad1de98073886019c3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/DelayFunctor_a48340.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0xa564c0",
     "schema": 2,
-    "source_sha256": "adffeb84cf3d9eea546d559636b163e5c33f939d90619c69979b8fb594be2b9c",
+    "source_sha256": "3c579fa5943e93a91fa1ff4c35c953149eca7ec058ada5ebc1dca579b8df81b5",
     "status": "pass",
     "symbols": [
       "?AddRefItem@@YAXPEAVTESObjectREFR@@0_NIPEAVVM@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "5fda02259d43b5c9c05c371547d2173586877b5cec8abc10c22454591a163c1e",
           "code_sections": 3,
-          "object_sha256": "947449a4d811153d8d25062f93d3381e4db7a9ac8a85b420cf18b6018666541a"
+          "object_sha256": "2fe4c14519f69e51318eed9ba521ae2a3c76b5af1740d9ad1de98073886019c3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_a564c0.cpp",
-          "source_revision": "adffeb84cf3d9eea546d559636b163e5c33f939d90619c69979b8fb594be2b9c"
+          "source_revision": "3c579fa5943e93a91fa1ff4c35c953149eca7ec058ada5ebc1dca579b8df81b5"
         },
         "symbol_map_sha256": "d26a159384bbb1c9964693360a22a4e10b7387f3112369a6384f70365751e23e",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_a564c0.cpp",
-    "digest": "adffeb84cf3d9eea546d559636b163e5c33f939d90619c69979b8fb594be2b9c",
+    "digest": "3c579fa5943e93a91fa1ff4c35c953149eca7ec058ada5ebc1dca579b8df81b5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/DelayFunctor_a48340.h",

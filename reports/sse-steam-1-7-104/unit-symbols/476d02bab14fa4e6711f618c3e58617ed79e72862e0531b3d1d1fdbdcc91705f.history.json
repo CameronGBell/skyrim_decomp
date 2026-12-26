@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/476d02bab14fa4e6711f618c3e58617ed79e72862e0531b3d1d1fdbdcc91705f.json",
+  "versions": [
+    {
+      "sha256": "476d02bab14fa4e6711f618c3e58617ed79e72862e0531b3d1d1fdbdcc91705f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ShowAutoSaveNotice935aa0@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_menuManager219e5c0@@3PEAVMenuManager@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?g_interfaceStrings21a05c8@@3PEAUInterfaceStrings@@EA",
+        "?g_showHudMessages20bc2c8@@3_NA",
+        "?IsMenuOpen@MenuManager@@QEAA_NAEBUBSFixedString@@@Z",
+        "?HasMessage116e0d0@UIMessageQueue@@QEAA_NAEBUBSFixedString@@W4UI_MESSAGE_TYPE@@@Z",
+        "?g_isAutoSaveNoticeWaiting32566a2@@3_NA",
+        "?g_autoSavingText20ac500@@3PEBDEB",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

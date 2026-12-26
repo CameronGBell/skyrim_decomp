@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0aa0a50901882c69f9e3835ed4da57113b9b411e12113cbae33636eead873098.json",
+  "versions": [
+    {
+      "sha256": "0aa0a50901882c69f9e3835ed4da57113b9b411e12113cbae33636eead873098",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3bfd30@TESNPC@@QEAAXAEAV?$NiPointer@VNiSourceTexture@@@@@Z",
+        "?GetFaceTint_1403602B0@TESNPC@@QEAA_NPEADI@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?CreateTextureImage@TES@@QEAAXPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2@Z",
+        "??1?$NiPointer@VNiSourceTexture@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

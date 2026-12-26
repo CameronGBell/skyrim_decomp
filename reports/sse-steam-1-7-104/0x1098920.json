@@ -27,13 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "eb767c573c6efaf5c5c2b1f3e90f8c095c9d30899a529bcc8c0f68fa6f226648",
+        "object_sha256": "e4974af6989cb6cb57cc12ce1dce95ea606370f776ced6b290530a0db270fd22",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bshavok/bhkCharProxyController_1098800.cpp",
           "reconstruction/bshavok/bhkCharProxyController_1098800.h",
           "reconstruction/bshavok/hkVector4.h",
+          "reconstruction/bssystem/FreeFunction_eaed40.h",
           "reconstruction/bssystem/NiStream_ee3980.h",
           "reconstruction/leaves/VectorTransforms.h"
         ]
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e7727ef12a3a39116b437f81010c0f11f47bcc5c",
+    "base_sha": "69f9719c8ff9d04c20df07f4f3ac6a44ca719dcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9602ecc711756640e4d10f429e1d5caa92dddd7c",
+    "head_sha": "fad0274e3b40bdd86f8a35f744b20f2f74a297f2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51887779028,
+    "run_id": 51945031547,
     "rva": "0x1098920",
     "schema": 2,
-    "source_sha256": "8dd0c8d2926d907110d84f8d15031cac83472e29cc3c014d721d007be64ff5e6",
+    "source_sha256": "0af0f27807ffb2875d5548111f9dd0130d6c53906ccda19b435049e52661dd35",
     "status": "pass",
     "symbols": [
       "?GetPositionImpl@bhkCharProxyController@@UEBAXAEAUhkVector4@@_N@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "5b0e0f6a0e56d214e0fdaa02b21288da060627e99d595d61f4775890370b078b",
           "code_sections": 2,
-          "object_sha256": "eb767c573c6efaf5c5c2b1f3e90f8c095c9d30899a529bcc8c0f68fa6f226648"
+          "object_sha256": "e4974af6989cb6cb57cc12ce1dce95ea606370f776ced6b290530a0db270fd22"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/bhkCharProxyController_1098800.cpp",
-          "source_revision": "8dd0c8d2926d907110d84f8d15031cac83472e29cc3c014d721d007be64ff5e6"
+          "source_revision": "0af0f27807ffb2875d5548111f9dd0130d6c53906ccda19b435049e52661dd35"
         },
         "symbol_map_sha256": "6028f1919c590f28cdcba17f257224fdb0f9b67d2d4e0e686d52b59f2cc40ec5",
         "target": {
@@ -204,13 +205,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/bhkCharProxyController_1098800.cpp",
-    "digest": "8dd0c8d2926d907110d84f8d15031cac83472e29cc3c014d721d007be64ff5e6",
+    "digest": "0af0f27807ffb2875d5548111f9dd0130d6c53906ccda19b435049e52661dd35",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bshavok/bhkCharProxyController_1098800.cpp",
       "reconstruction/bshavok/bhkCharProxyController_1098800.h",
       "reconstruction/bshavok/hkVector4.h",
+      "reconstruction/bssystem/FreeFunction_eaed40.h",
       "reconstruction/bssystem/NiStream_ee3980.h",
       "reconstruction/leaves/VectorTransforms.h"
     ]

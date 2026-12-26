@@ -53,6 +53,9 @@ class Classification(unittest.TestCase):
                                                                    'host2': 'bytes differ'}}), 'mismatch')
         self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'layout-or-source',
                                                                    'host2': 'host-include'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'not-in-run'}}), 'needs_review')
+        self.assertEqual(self.kind('fail:host1', host_why={0x10: {'host1': 'not-in-run', 'host2': 'bytes differ'}}),
+                         'mismatch')
         self.assertEqual(self.kind('fail:missing'), 'needs_review')
         self.assertEqual(self.kind('fail:record'), 'needs_review')
 

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Substring@ASConstStringd0ab60@@QEBA?AVASConstString@@HH@Z": {
+      "rva": 13675360,
+      "size": 219
+    },
+    "?DecodeNextCharacterd048a0@@YAIPEAPEBD@Z": {
+      "rva": 13650080,
+      "size": null
+    },
+    "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z": {
+      "rva": 13672752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Substring@ASConstStringd0ab60@@QEBA?AVASConstString@@HH@Z",
+        "rva": "0xd0ab60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DecodeNextCharacterd048a0@@YAIPEAPEBD@Z",
+        "rva": "0xd048a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateNode_d0a130@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z",
+        "rva": "0xd0a130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

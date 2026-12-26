@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Initialize@GFxLoader_df2e60@@QEAAXAEBULoaderConfig_df2e60@@@Z": {
+      "rva": 14626400,
+      "size": 404
+    },
+    "?g_globalHeap_df2e60@@3PEAVHeap_df2e60@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "??0ResourceLib_df2e60@@QEAA@_N@Z": {
+      "rva": 13658512,
+      "size": null
+    },
+    "??0LoaderImpl_df2e60@@QEAA@PEAVResourceLib_df2e60@@_N@Z": {
+      "rva": 14628432,
+      "size": null
+    },
+    "??_7CountedCore_df2e60@@6B@": {
+      "rva": 26145680,
+      "size": null
+    },
+    "??_7ParseControl_df2e60@@6B@": {
+      "rva": 27507928,
+      "size": null
+    },
+    "?Release@CountedCore_df2e60@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "??0MeshCacheManager_df2e60@@QEAA@_N@Z": {
+      "rva": 14618976,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Initialize@GFxLoader_df2e60@@QEAAXAEBULoaderConfig_df2e60@@@Z",
+        "rva": "0xdf2e60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_df2e60@@3PEAVHeap_df2e60@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ResourceLib_df2e60@@QEAA@_N@Z",
+        "rva": "0xd06990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LoaderImpl_df2e60@@QEAA@PEAVResourceLib_df2e60@@_N@Z",
+        "rva": "0xdf3650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7CountedCore_df2e60@@6B@",
+        "rva": "0x18ef390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ParseControl_df2e60@@6B@",
+        "rva": "0x1a3bcd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@CountedCore_df2e60@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MeshCacheManager_df2e60@@QEAA@_N@Z",
+        "rva": "0xdf1160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0d7746656e853c30f8af66e1446c66d441ed73591fff08228a2f107b1ea2cb24.json",
+  "versions": [
+    {
+      "sha256": "0d7746656e853c30f8af66e1446c66d441ed73591fff08228a2f107b1ea2cb24",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1418040@@YA?AUResult1418040@@V?$shared_ptr@UOwner1418040@@@std@@PEAX@Z",
+        "?MakeShared1418040@@YA?AV?$shared_ptr@UElement1418040@@@std@@AEBUAllocTag1418040@@AEBV?$shared_ptr@UOwner1418040@@@2@PEAXAEBG33@Z",
+        "?g_allocator1418040@@3UAllocatorHooks1418040@@A",
+        "?DeleteBoxed1418040@@YAXPEAX@Z",
+        "??4OwnedHandle1418040@@QEAAAEAU0@$$QEAU0@@Z",
+        "??1?$shared_ptr@UOwner1418040@@@std@@QEAA@XZ",
+        "??1Result1418040@@QEAA@XZ",
+        "??1?$shared_ptr@UElement1418040@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

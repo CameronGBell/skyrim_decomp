@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetHighestPriority@@YAHPEAVNiAVObject@@0@Z": {
+      "rva": 2242416,
+      "size": 107
+    },
+    "?ms_RTTI@NiMultiTargetTransformController@@2VNiRTTI@@A": {
+      "rva": 53599672,
+      "size": null
+    },
+    "?GetController@NiObjectNET@@QEBAPEAVNiTimeController@@PEBVNiRTTI@@@Z": {
+      "rva": 15644576,
+      "size": null
+    },
+    "?INVALID_INDEX@NiInterpController@@2GB": {
+      "rva": 27603340,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetHighestPriority@@YAHPEAVNiAVObject@@0@Z",
+        "rva": "0x223770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_RTTI@NiMultiTargetTransformController@@2VNiRTTI@@A",
+        "rva": "0x331ddb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetController@NiObjectNET@@QEBAPEAVNiTimeController@@PEBVNiRTTI@@@Z",
+        "rva": "0xeeb7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?INVALID_INDEX@NiInterpController@@2GB",
+        "rva": "0x1a5318c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

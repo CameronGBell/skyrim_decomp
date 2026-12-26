@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14255b1a0.cpp:1
 // CRC32Calculator, CRC32Calculator::SizeOf32, CRC32Calculator::SizeOf64, BSTScatterTable4b6800::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTHashMap4b6800, BSTHashMap4b6800::RemoveAt, unk0C, BSTScatterTable4b6800, HashToEntry, DestructEntry, Entry, Entry::key, Entry::held, Key, Value, table, unk00, unk18, capacity, freeCount, sentinel, entries, HashKey, a_key, a_removed, a_held, a_onRemove, a_hash, a_entry, a_entries, a_crc, a_data: GUESS(low) STANDIN
+// BSTHashMap4b6800, BSTHashMap4b6800::RemoveAt, Lookup, a_value, hash, found, entry, unk0C, BSTScatterTable4b6800, HashToEntry, DestructEntry, Entry, Entry::key, Entry::held, Key, Value, table, unk00, unk18, capacity, freeCount, sentinel, entries, HashKey, a_key, a_removed, a_held, a_onRemove, a_hash, a_entry, a_entries, a_crc, a_data: GUESS(low) STANDIN
 // NiPointer, NiRefObject: declared in the included header
 // Adapted bodies: HashKey is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544
@@ -54,6 +54,28 @@ public:
     bool RemoveAt(const Key& a_key, const F& a_onRemove)
     {
         return RemoveAt(entries, HashKey(a_key), a_key, a_onRemove);
+    }
+
+    // Copies the value of a key to a_value; tells whether the key is there.
+    bool Lookup(const Key& a_key, Value& a_value) const
+    {
+        const std::uint32_t hash = HashKey(a_key);
+        Entry* const table = entries;
+        bool found = false;
+        if (table) {
+            const Entry* entry = HashToEntry(table, hash);
+            if (entry->next) {
+                do {
+                    if (entry->key == a_key) {
+                        a_value = entry->held;
+                        found = true;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry != sentinel);
+            }
+        }
+        return found;
     }
 
     std::uint32_t unk00;      // 00
@@ -125,6 +147,9 @@ public:
     {
         return table.RemoveAt(a_key, [&a_removed](const Value& a_held) { a_removed = a_held; });
     }
+
+    // Copies the value of a key to a_value; tells whether the key is there.
+    bool Lookup(const Key& a_key, Value& a_value) const { return table.Lookup(a_key, a_value); }
 
 protected:
     std::uint64_t                     unk00;  // 00

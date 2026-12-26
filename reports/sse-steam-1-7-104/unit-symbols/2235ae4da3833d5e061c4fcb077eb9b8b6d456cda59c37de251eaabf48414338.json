@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond658f0@GFxSprite@@QEAAXXZ": {
+      "rva": 14047472,
+      "size": 109
+    },
+    "?MarkCharactersCreatedAfter@GFxDisplayList@@QEAAXI@Z": {
+      "rva": 13872832,
+      "size": null
+    },
+    "?Functiond5dff0@GFxSprite@@QEAAXI@Z": {
+      "rva": 14016496,
+      "size": null
+    },
+    "?Functiond3bd30@GFxDisplayList@@QEAAXXZ": {
+      "rva": 13876528,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond658f0@GFxSprite@@QEAAXXZ",
+        "rva": "0xd658f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkCharactersCreatedAfter@GFxDisplayList@@QEAAXI@Z",
+        "rva": "0xd3aec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond5dff0@GFxSprite@@QEAAXI@Z",
+        "rva": "0xd5dff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond3bd30@GFxDisplayList@@QEAAXXZ",
+        "rva": "0xd3bd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

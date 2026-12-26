@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a41f41bcbb21c2a28f321018057488854dd2832ca020a3c871bc552631b4332.json",
+  "versions": [
+    {
+      "sha256": "6a41f41bcbb21c2a28f321018057488854dd2832ca020a3c871bc552631b4332",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?MakeRange@Obj1429d70@@QEBA?AVRangeOwner1429d70@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?Function14261c0@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

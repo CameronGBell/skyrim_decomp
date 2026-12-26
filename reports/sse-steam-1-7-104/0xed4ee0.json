@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bc53d7029363b8b9fb9fbf7b9dba4fc49316b7032a5468abc341875ca7049aae",
+        "object_sha256": "8e6592e41010a8d39e8248425d730ed78d2f9d65ce3b4a3f102c35909ff5d764",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/BSSystemFileStorage_ec3260.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "base_sha": "c4885369f8df1ee06e0fb430e9c0520fe226e951",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "head_sha": "3762ae5874aa97468b1280c28d5636e87ca61cee",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51889973957,
+    "run_id": 51934766160,
     "rva": "0xed4ee0",
     "schema": 2,
-    "source_sha256": "b2f553538ac5c61f17bc071dfc37f95ac3b01c26c6fac4ffd6d8d922f0e259e9",
+    "source_sha256": "8578553f79e98d67854b76c8318eb7ed29c4b0f1023763a5a4656902b79d49c0",
     "status": "pass",
     "symbols": [
       "?DoGetInfo1@LooseFileLocation_ed4da0@BSResource@@UEAA?AW4ErrorCode@2@PEBDAEAUInfo@2@AEAPEAVLocation@2@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "9b7168b2382ab0ade8f423cbe4c6c1bb0575c71ce6df6dd9a0f5b1ac14aca9c8",
           "code_sections": 2,
-          "object_sha256": "bc53d7029363b8b9fb9fbf7b9dba4fc49316b7032a5468abc341875ca7049aae"
+          "object_sha256": "8e6592e41010a8d39e8248425d730ed78d2f9d65ce3b4a3f102c35909ff5d764"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +178,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/LooseFileLocation_ed4da0.cpp",
-          "source_revision": "b2f553538ac5c61f17bc071dfc37f95ac3b01c26c6fac4ffd6d8d922f0e259e9"
+          "source_revision": "8578553f79e98d67854b76c8318eb7ed29c4b0f1023763a5a4656902b79d49c0"
         },
         "symbol_map_sha256": "40349a8dfb9dd63ca52e7ffbdaaab3bfc055c2543f47459091877b3038294b60",
         "target": {
@@ -191,7 +191,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/LooseFileLocation_ed4da0.cpp",
-    "digest": "b2f553538ac5c61f17bc071dfc37f95ac3b01c26c6fac4ffd6d8d922f0e259e9",
+    "digest": "8578553f79e98d67854b76c8318eb7ed29c4b0f1023763a5a4656902b79d49c0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/BSSystemFileStorage_ec3260.h",

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/833a09a57927c30c676e2260100d9efd713732fbbeb53fe752d934fef3db626f.json",
+  "versions": [
+    {
+      "sha256": "833a09a57927c30c676e2260100d9efd713732fbbeb53fe752d934fef3db626f",
+      "base": null,
+      "added": [
+        "?OpenTag@TagStream_d78420@@QEAAHXZ",
+        "?PopulateBuffer@TagStream_d78420@@QEAAXH@Z",
+        "?g_tagFormatd78420@@3QBDB",
+        "?LogParse@LogBase_d78420@@QEBAXPEBDZZ"
+      ]
+    }
+  ]
+}

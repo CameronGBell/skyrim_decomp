@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9f9de14b219bc0e8b9dba59a9a724146bd3a492e2d1938395ccb80e2a56ba3f7",
+        "object_sha256": "7f34aa1f7b7c94a6bb04f8cf4835611515e399b1d1f361e86e628726fbe1d258",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_4485f0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "68bad4c07aa79f0498de6f9e156f2589bf13bc1f",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "5ea0742cd5d24fd91866f8b00054745ebc1c6c8e",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51902677610,
+    "run_id": 51938618002,
     "rva": "0x4485f0",
     "schema": 2,
-    "source_sha256": "27cfb68d103bf5fae62189dfb81e0e268c0a32fa5bb22fdc0fdc365a0b5f2727",
+    "source_sha256": "80059a1afbd9dfd36f9560804a4c7e09c125a50d361b7b5837a51c352456901c",
     "status": "pass",
     "symbols": [
       "?GetLocation4485f0@BGSAIWorldLocationRefRadius@@QEBA_NAEAUWorldPlace@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "6f6b42281a3ed252a24f1cfb7fd59fa81f0a7852ed8260b184805ac3a57644bf",
           "code_sections": 3,
-          "object_sha256": "9f9de14b219bc0e8b9dba59a9a724146bd3a492e2d1938395ccb80e2a56ba3f7"
+          "object_sha256": "7f34aa1f7b7c94a6bb04f8cf4835611515e399b1d1f361e86e628726fbe1d258"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_4485f0.cpp",
-          "source_revision": "27cfb68d103bf5fae62189dfb81e0e268c0a32fa5bb22fdc0fdc365a0b5f2727"
+          "source_revision": "80059a1afbd9dfd36f9560804a4c7e09c125a50d361b7b5837a51c352456901c"
         },
         "symbol_map_sha256": "2aa77ea36fe14464bcbb4c71997e22423b86d114c917189d30cb944ac00242cd",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_4485f0.cpp",
-    "digest": "27cfb68d103bf5fae62189dfb81e0e268c0a32fa5bb22fdc0fdc365a0b5f2727",
+    "digest": "80059a1afbd9dfd36f9560804a4c7e09c125a50d361b7b5837a51c352456901c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/BGSAIWorldLocationRefRadius_4485f0.cpp",

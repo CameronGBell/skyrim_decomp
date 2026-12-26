@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strncmp": {
+      "rva": 24940832,
+      "size": null
+    },
+    "?RecurseAndGetObjectIndexInSceneGraph@@YA_NPEAVNiAVObject@@0AEAH_N2@Z": {
+      "rva": 2253104,
+      "size": 267
+    },
+    "?g_decalNamePrefix1803850@@3QBDB": {
+      "rva": 25180240,
+      "size": null
+    },
+    "?g_blockNamePrefix1803858@@3QBDB": {
+      "rva": 25180248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strncmp",
+        "rva": "0x17c9120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecurseAndGetObjectIndexInSceneGraph@@YA_NPEAVNiAVObject@@0AEAH_N2@Z",
+        "rva": "0x226130",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_decalNamePrefix1803850@@3QBDB",
+        "rva": "0x1803850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blockNamePrefix1803858@@3QBDB",
+        "rva": "0x1803858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "d8e416f59e8b78f0f8c718b0dc734182af5d2f482d8a59122230159d41aa2371",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/leaves/StaticZeroTable.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df20.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df30.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df40.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df50.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df60.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df70.h",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+          "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.h",
+          "reconstruction/skyrim_shared/pathfinding/PathBuilderFactoryManager.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ad1858612f3fd4f817d993af71c5097e21276899",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "967470444c868b3557861bea8e8237505f9ff3e7",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "4948c5a83b4b20de3692ee9844167edb12827256ec88e2afa3536a55f4f0ec72",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "7792805fe6b28fdb28bfcb232798c36645323c4fe18feeecdaf64a083991fef7",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51924660641,
+    "rva": "0x8a340",
+    "schema": 2,
+    "source_sha256": "7fec8b3aea70a37c9e8995f9875f55f77ec80293a597ca6e1067b1687e38005a",
+    "status": "pass",
+    "symbols": [
+      "??__Eg_PathingRequestFlyOrbitBuilderRegistration@@YAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "4948c5a83b4b20de3692ee9844167edb12827256ec88e2afa3536a55f4f0ec72",
+      "normalized_sha256": "7792805fe6b28fdb28bfcb232798c36645323c4fe18feeecdaf64a083991fef7",
+      "rva": 566080,
+      "size": 94
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x8a340",
+  "match_record_schema": 3,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "unwit1"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "121456a12b8f722f99bb4c2871122ac8712e19308517ad48e7cd0ce4982c43f5",
+          "code_sections": 2,
+          "object_sha256": "d8e416f59e8b78f0f8c718b0dc734182af5d2f482d8a59122230159d41aa2371"
+        },
+        "comparator": {
+          "source_sha256": "cf7e68c444f92558792952b6032ed3f9aeb48a6264d881ef2946a025bd1ca643",
+          "version": "0.7.1-internal"
+        },
+        "contract_version": 3,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 62,
+          "code_bytes_total": 94,
+          "eh": {
+            "bytes": 80,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 4,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23548288,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 10
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v3 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "internal_identity": {
+            "entry_offset": 0,
+            "identity_schema": 1,
+            "map_key": "local-sghpnagm-w3kbjxq3-uqypgij2-uqnoiyw4-4rc42zgs-cyjaw4xq-6inq",
+            "object_sha256": "d8e416f59e8b78f0f8c718b0dc734182af5d2f482d8a59122230159d41aa2371",
+            "section_name": ".text$di",
+            "section_number": 60,
+            "source_digest_method": "tu-sha256-v1",
+            "source_path": "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+            "source_revision": "7fec8b3aea70a37c9e8995f9875f55f77ec80293a597ca6e1067b1687e38005a",
+            "storage_class": 3,
+            "symbol_type": 32
+          },
+          "rva": 566080,
+          "size": 94,
+          "symbol": "??__Eg_PathingRequestFlyOrbitBuilderRegistration@@YAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 2,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+          "source_revision": "7fec8b3aea70a37c9e8995f9875f55f77ec80293a597ca6e1067b1687e38005a"
+        },
+        "symbol_map_sha256": "86bb4dae37b05b0993f5edbae27c01b47ddc9916de91b82ce8740d8d26326a87",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8a340"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+    "digest": "7fec8b3aea70a37c9e8995f9875f55f77ec80293a597ca6e1067b1687e38005a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/leaves/StaticZeroTable.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df20.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df30.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df40.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df50.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df60.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_178df70.h",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.cpp",
+      "reconstruction/skyrim_shared/pathfinding/AutoRegisterPathBuilderFactory_8a220.h",
+      "reconstruction/skyrim_shared/pathfinding/PathBuilderFactoryManager.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/86bb4dae37b05b0993f5edbae27c01b47ddc9916de91b82ce8740d8d26326a87.json",
+    "sha256": "86bb4dae37b05b0993f5edbae27c01b47ddc9916de91b82ce8740d8d26326a87"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

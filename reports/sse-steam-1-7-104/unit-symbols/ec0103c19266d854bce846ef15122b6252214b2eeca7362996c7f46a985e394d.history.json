@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec0103c19266d854bce846ef15122b6252214b2eeca7362996c7f46a985e394d.json",
+  "versions": [
+    {
+      "sha256": "ec0103c19266d854bce846ef15122b6252214b2eeca7362996c7f46a985e394d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?SetMotionDriven@MovementControllerNPC@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_flyingSet3242398@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "?ActivateSet@MovementControllerAI@@QEAA_NAEBUMovementControllerActiveSetDescription@@@Z",
+        "?DoSetMotionDrivenControlsWithTweener@MovementControllerNPC@@QEAAXXZ",
+        "?DoSetMotionDrivenControls@MovementControllerNPC@@QEAAXXZ",
+        "?g_directControlSet3242378@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "?g_plannerDirectControlSet3242370@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "?IsBlocked@MovementAgent@@QEAA_NXZ",
+        "?g_handlerKey3350f88@@3VBSFixedString@@B",
+        "?DoSetStaticPathing@MovementControllerNPC@@QEAAXXZ",
+        "?Function798900@MovementControllerNPC@@QEAAXXZ",
+        "?Function798450@MovementControllerNPC@@QEAAXXZ",
+        "?g_smallFlyingSet3242338@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "?g_smallSet3242340@@3PEBUMovementControllerActiveSetDescription@@EB",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

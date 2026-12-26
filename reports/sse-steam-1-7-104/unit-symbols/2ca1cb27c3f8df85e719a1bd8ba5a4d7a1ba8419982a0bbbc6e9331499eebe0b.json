@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function4494c0@TESObjectCELL@@QEAAPEAUCellInfoNode@@XZ": {
+      "rva": 4494528,
+      "size": 81
+    },
+    "?FillInfo@TESObjectCELL@@QEAAXPEAPEAXAEBUCellInfoSeed@@@Z": {
+      "rva": 2897600,
+      "size": null
+    },
+    "?g_interiorCellCreator_31e7780@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA": {
+      "rva": 52328320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function4494c0@TESObjectCELL@@QEAAPEAUCellInfoNode@@XZ",
+        "rva": "0x4494c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillInfo@TESObjectCELL@@QEAAXPEAPEAXAEBUCellInfoSeed@@@Z",
+        "rva": "0x2c36c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interiorCellCreator_31e7780@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA",
+        "rva": "0x31e7780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

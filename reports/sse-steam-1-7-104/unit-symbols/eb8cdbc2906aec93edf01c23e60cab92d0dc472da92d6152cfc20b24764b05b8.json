@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function9139b0@@YAXPEAUMenu_9139b0@@@Z": {
+      "rva": 9517488,
+      "size": 266
+    },
+    "?GetSelectedItem@ItemList_9139b0@@QEAAPEAUSelectedItem_9139b0@@XZ": {
+      "rva": 9458320,
+      "size": null
+    },
+    "?CanFavorite@Form_9139b0@@QEBA_NXZ": {
+      "rva": 9703248,
+      "size": null
+    },
+    "?g_player_9139b0@@3PEAUPlayer_9139b0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetInventoryChanges@Player_9139b0@@QEAAPEAUInventoryChanges_9139b0@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?GetFavoriteExtra@EntryData_9139b0@@QEBAPEAXXZ": {
+      "rva": 2264160,
+      "size": null
+    },
+    "?RemoveFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z": {
+      "rva": 2325024,
+      "size": null
+    },
+    "?SetFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z": {
+      "rva": 2323648,
+      "size": null
+    },
+    "?UpdateEquip@Process_9139b0@@QEAAXI@Z": {
+      "rva": 7489024,
+      "size": null
+    },
+    "?g_soundName_9139b0@@3PADA": {
+      "rva": 26680264,
+      "size": null
+    },
+    "?PlaySound_9139b0@@YAXPEBD@Z": {
+      "rva": 10035360,
+      "size": null
+    },
+    "?Update@ItemList_9139b0@@QEAAXPEAUPlayer_9139b0@@@Z": {
+      "rva": 9460016,
+      "size": null
+    },
+    "?g_message_9139b0@@3PEADEA": {
+      "rva": 34270400,
+      "size": null
+    },
+    "?g_errorFmt_9139b0@@3PADA": {
+      "rva": 28675968,
+      "size": null
+    },
+    "?ShowMessage_9139b0@@YAXPEBD0_N@Z": {
+      "rva": 10033712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function9139b0@@YAXPEAUMenu_9139b0@@@Z",
+        "rva": "0x9139b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSelectedItem@ItemList_9139b0@@QEAAPEAUSelectedItem_9139b0@@XZ",
+        "rva": "0x905290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanFavorite@Form_9139b0@@QEBA_NXZ",
+        "rva": "0x940f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_9139b0@@3PEAUPlayer_9139b0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@Player_9139b0@@QEAAPEAUInventoryChanges_9139b0@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFavoriteExtra@EntryData_9139b0@@QEBAPEAXXZ",
+        "rva": "0x228c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z",
+        "rva": "0x237a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z",
+        "rva": "0x2374c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateEquip@Process_9139b0@@QEAAXI@Z",
+        "rva": "0x724600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_soundName_9139b0@@3PADA",
+        "rva": "0x1971bc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaySound_9139b0@@YAXPEBD@Z",
+        "rva": "0x9920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@ItemList_9139b0@@QEAAXPEAUPlayer_9139b0@@@Z",
+        "rva": "0x905930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_message_9139b0@@3PEADEA",
+        "rva": "0x20aecc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errorFmt_9139b0@@3PADA",
+        "rva": "0x1b58f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShowMessage_9139b0@@YAXPEBD0_N@Z",
+        "rva": "0x991a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

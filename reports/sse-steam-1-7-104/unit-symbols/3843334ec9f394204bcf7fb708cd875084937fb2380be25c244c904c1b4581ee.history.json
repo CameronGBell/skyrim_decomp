@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3843334ec9f394204bcf7fb708cd875084937fb2380be25c244c904c1b4581ee.json",
+  "versions": [
+    {
+      "sha256": "3843334ec9f394204bcf7fb708cd875084937fb2380be25c244c904c1b4581ee",
+      "base": null,
+      "added": [
+        "__imp_strncpy_s",
+        "__CxxFrameHandler3",
+        "?Initialize@BSSystemUtility@@QEAAXPEBD0I_N1PEBX2@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Op159dfc0@BSSysInfoSystemUtility@@SAPEAV1@XZ",
+        "?Destroy@BSSysInfoSystemUtility@@QEAAXXZ",
+        "?Op159efb0@BSDiscBootSystemUtility@@SAPEAV1@XZ",
+        "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ",
+        "?GetSingleton@BSSystemUtilitiesStrings@@SAPEAV1@XZ",
+        "?Op15999d0@BSGameDataSystemUtility@@SAPEAV1@XZ",
+        "?Function1599b80@BSGameDataSystemUtility@@QEAAXXZ",
+        "?Op159edf0@BSCacheDriveSystemUtility@@SAPEAV1@XZ",
+        "?Function159ef00@BSCacheDriveSystemUtility@@QEAAXXZ",
+        "memset",
+        "?Function159e070@BSSysInfoSystemUtility@@QEAAXXZ",
+        "?Function1599ab0@BSGameDataSystemUtility@@QEAAXXZ",
+        "?Initialize@BSCacheDriveSystemUtility@@QEAAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

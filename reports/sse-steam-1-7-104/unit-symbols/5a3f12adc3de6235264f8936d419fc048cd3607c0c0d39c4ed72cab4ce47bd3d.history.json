@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5a3f12adc3de6235264f8936d419fc048cd3607c0c0d39c4ed72cab4ce47bd3d.json",
+  "versions": [
+    {
+      "sha256": "5a3f12adc3de6235264f8936d419fc048cd3607c0c0d39c4ed72cab4ce47bd3d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1327fe0@@YA?AVAsyncOperationProxy@bnet@@$$QEAV?$UniquePtr@V?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@2@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@_K@Z",
+        "?GetCallbackQueues_133f250@@YA?AVCallbackQueues@@XZ",
+        "?Add@CallbackQueues@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "??1AsyncOperationProxy@bnet@@UEAA@XZ",
+        "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Update@BSTempEffectWeaponBlood_4b60a0@@QEAA_NM@Z": {
+      "rva": 4939936,
+      "size": 195
+    },
+    "?Function4a9910@BSTempEffect4a9910@@QEAA_NM@Z": {
+      "rva": 4888848,
+      "size": null
+    },
+    "?g_unk20b2fe0@@3MA": {
+      "rva": 34287584,
+      "size": null
+    },
+    "?g_unk20b2fc8@@3MA": {
+      "rva": 34287560,
+      "size": null
+    },
+    "?Function1558820@@YAXMM@Z": {
+      "rva": 22382624,
+      "size": null
+    },
+    "?g_fadeTime20b2fb0@@3MA": {
+      "rva": 34287536,
+      "size": null
+    },
+    "?Function15153e0@NiObject15153e0@@QEAAXM@Z": {
+      "rva": 22107104,
+      "size": null
+    },
+    "?g_bloodyWeapons20b2f60@@3VBloodyWeapons20b2f60@@A": {
+      "rva": 34287456,
+      "size": null
+    },
+    "?Function4b6800@BloodyWeapons20b2f60@@QEAAXAEBQEAVNiObject15153e0@@@Z": {
+      "rva": 4941824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@BSTempEffectWeaponBlood_4b60a0@@QEAA_NM@Z",
+        "rva": "0x4b60a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4a9910@BSTempEffect4a9910@@QEAA_NM@Z",
+        "rva": "0x4a9910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20b2fe0@@3MA",
+        "rva": "0x20b2fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20b2fc8@@3MA",
+        "rva": "0x20b2fc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1558820@@YAXMM@Z",
+        "rva": "0x1558820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeTime20b2fb0@@3MA",
+        "rva": "0x20b2fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function15153e0@NiObject15153e0@@QEAAXM@Z",
+        "rva": "0x15153e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bloodyWeapons20b2f60@@3VBloodyWeapons20b2f60@@A",
+        "rva": "0x20b2f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4b6800@BloodyWeapons20b2f60@@QEAAXAEBQEAVNiObject15153e0@@@Z",
+        "rva": "0x4b6800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

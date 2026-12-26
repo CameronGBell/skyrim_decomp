@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5e8ce7f7d0271493aa9815abf275031187affac276a63d2161a9aef354567ee1",
+        "object_sha256": "9c306f5ce4ff8c249956b9f460e91bfea8d433e75c50e58f512fd0d2e3dee706",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5e7570",
     "schema": 2,
-    "source_sha256": "8816c0ad6f258d4e96501acb2d348bcfd7a783eab146f73079031946b8b49bed",
+    "source_sha256": "63539e22346888e30aaa658b97df1f7d3e6f685cdc4d79f0af7ec020fd5d7219",
     "status": "pass",
     "symbols": [
       "?Finish@ValueModifierEffect@@UEAAXXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "864caa8ccdc74e660584a8497d28229b9edf100631be1606de4616ef2938ef48",
           "code_sections": 3,
-          "object_sha256": "5e8ce7f7d0271493aa9815abf275031187affac276a63d2161a9aef354567ee1"
+          "object_sha256": "9c306f5ce4ff8c249956b9f460e91bfea8d433e75c50e58f512fd0d2e3dee706"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.cpp",
-          "source_revision": "8816c0ad6f258d4e96501acb2d348bcfd7a783eab146f73079031946b8b49bed"
+          "source_revision": "63539e22346888e30aaa658b97df1f7d3e6f685cdc4d79f0af7ec020fd5d7219"
         },
         "symbol_map_sha256": "c12dd3f7e253936abee82d2053f1abddee7fdee2e0ed5109d50679daf645afad",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.cpp",
-    "digest": "8816c0ad6f258d4e96501acb2d348bcfd7a783eab146f73079031946b8b49bed",
+    "digest": "63539e22346888e30aaa658b97df1f7d3e6f685cdc4d79f0af7ec020fd5d7219",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/ValueModifierEffect_5e7570.cpp",

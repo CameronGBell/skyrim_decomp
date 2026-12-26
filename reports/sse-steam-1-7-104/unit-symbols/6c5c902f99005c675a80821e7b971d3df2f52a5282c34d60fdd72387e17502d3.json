@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Init3D@Projectile@@QEAAXXZ": {
+      "rva": 8363648,
+      "size": 304
+    },
+    "?SetEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z": {
+      "rva": 15595776,
+      "size": null
+    },
+    "?HasAddonMarkerFlag@BSFadeNode@@SA_NPEAVNiNode@@@Z": {
+      "rva": 3040176,
+      "size": null
+    },
+    "?AddMasterParticleAddonNodes@TESObjectREFR@@SAXPEAVNiNode@@@Z": {
+      "rva": 3038736,
+      "size": null
+    },
+    "?StartAnimations@NiTimeController@@SAXPEAVNiObjectNET@@@Z": {
+      "rva": 15697120,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ": {
+      "rva": 1555504,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init3D@Projectile@@QEAAXXZ",
+        "rva": "0x7f9e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEulerAnglesZXY@NiMatrix3@@QEAAXMMM@Z",
+        "rva": "0xedf900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasAddonMarkerFlag@BSFadeNode@@SA_NPEAVNiNode@@@Z",
+        "rva": "0x2e63b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMasterParticleAddonNodes@TESObjectREFR@@SAXPEAVNiNode@@@Z",
+        "rva": "0x2e5e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartAnimations@NiTimeController@@SAXPEAVNiObjectNET@@@Z",
+        "rva": "0xef84e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBSAnimationGraphManager@@@@QEAA@XZ",
+        "rva": "0x17bc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a05d7d76f335927395a82512349af3fde73ce5fab220f18d4d60e6f50257f650.json",
+  "versions": [
+    {
+      "sha256": "a05d7d76f335927395a82512349af3fde73ce5fab220f18d4d60e6f50257f650",
+      "base": null,
+      "added": [
+        "?End@BleedoutCameraState@@UEAAXXZ",
+        "?gCameraMotionState@@3PEAXEA",
+        "?ResetCameraMotion@@YAXPEAXMM@Z",
+        "?Stop@BSSoundHandle@@QEAA_NXZ",
+        "?kVatsPlaybackName@@3QBDB",
+        "?NotifyVatsPlayback@@YAXPEBD@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0abb139f1c592f7baaedad239c4c0e07d13d4d0fbb847f33efbd2baec837a4f.json",
+  "versions": [
+    {
+      "sha256": "b0abb139f1c592f7baaedad239c4c0e07d13d4d0fbb847f33efbd2baec837a4f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsTargetAtSecondLocation@TESPackage@@QEAA_NPEAVActor@@M@Z",
+        "?GetCurrentTarget@Actor@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?GetLocationWorld@TESPackage@@QEAAPEAVTESWorldSpace@@PEAVActor@@@Z",
+        "?GetLocationCell@TESPackage@@QEAAPEAVTESObjectCELL@@PEAVActor@@@Z",
+        "?GetProcedureDataPointer@TESPackage@@QEBAPEAXXZ",
+        "?IsRefAtLocationTrigger@PackageLocation@@QEBA_NPEAVActor@@PEAVTESObjectREFR@@AEA_N@Z",
+        "?GetLocationRadius@TESPackage@@QEAAIXZ",
+        "?GetSecondLocationReference@TESPackage@@QEAAPEAVTESObjectREFR@@PEAVActor@@@Z",
+        "?Function2eeba0@TESObjectREFR@@QEAAMXZ",
+        "?g_minLocationRadius@@3VSetting450e00@@A",
+        "?GetSecondLocationCoord@TESPackage@@QEAA?AUNiPoint3@@PEAVActor@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EndPointsFit@D3DX_BC6H@DirectX@@CA_NPEBUEncodeParams@12@QEBUINTEndPntPair@2@@Z": {
+      "rva": 17020528,
+      "size": 794
+    },
+    "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B": {
+      "rva": 34411792,
+      "size": null
+    },
+    "?NBits@DirectX@@YAHH_N@Z": {
+      "rva": 17058752,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EndPointsFit@D3DX_BC6H@DirectX@@CA_NPEBUEncodeParams@12@QEBUINTEndPntPair@2@@Z",
+        "rva": "0x103b670",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "rva": "0x20d1510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NBits@DirectX@@YAHH_N@Z",
+        "rva": "0x1044bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

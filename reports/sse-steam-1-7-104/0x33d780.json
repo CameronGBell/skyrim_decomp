@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c322bb5a76d7f88e4f29c7a169d2f0daccf1a6be0e72d91c1e5c755a982f619a",
+        "object_sha256": "24dfb7fa3e58974c086c511628fcdbca4551571f2bea8b277a6b4fab7cab443f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x33d780",
     "schema": 2,
-    "source_sha256": "02a9aff1b3b760b232f02cad8ad41bb3224cb09f0652ddd58666a96a768539b3",
+    "source_sha256": "71b70430c6a93a955a165604e5afad8d138b21ee8bdf6a3b9284047b98393606",
     "status": "pass",
     "symbols": [
       "?GetPathingCurrentSpeedAngle@GameFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "10434e1e8bc756d2fb42eb318c67aa230e529da1bda5149e8ad663d9df795d28",
           "code_sections": 1,
-          "object_sha256": "c322bb5a76d7f88e4f29c7a169d2f0daccf1a6be0e72d91c1e5c755a982f619a"
+          "object_sha256": "24dfb7fa3e58974c086c511628fcdbca4551571f2bea8b277a6b4fab7cab443f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_33d780.cpp",
-          "source_revision": "02a9aff1b3b760b232f02cad8ad41bb3224cb09f0652ddd58666a96a768539b3"
+          "source_revision": "71b70430c6a93a955a165604e5afad8d138b21ee8bdf6a3b9284047b98393606"
         },
         "symbol_map_sha256": "9f56bdb0375aa1c580e122e98b48922e29c142cae070b00d74ffa729dc40c5a4",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_33d780.cpp",
-    "digest": "02a9aff1b3b760b232f02cad8ad41bb3224cb09f0652ddd58666a96a768539b3",
+    "digest": "71b70430c6a93a955a165604e5afad8d138b21ee8bdf6a3b9284047b98393606",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c26e9a842216a88043ddf576892024ccf14379afd191228c4a422c50ffd08859",
+        "object_sha256": "6146b19114b79fae05a8f3e0d0c65fe9a1976250197944f1e815f660edd0e288",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/BGSProcedureSandboxExecState_47f670.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "68bad4c07aa79f0498de6f9e156f2589bf13bc1f",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "5ea0742cd5d24fd91866f8b00054745ebc1c6c8e",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51902677610,
+    "run_id": 51938618002,
     "rva": "0x47f670",
     "schema": 2,
-    "source_sha256": "b7e2a3f6af2142fb96f7ebb4a90c8500edc437f16ab0d98c7cb458cf40bd190d",
+    "source_sha256": "7af8f0ef25314123642cf4c43bfa8c303c0a015d842ee37fc8bcd5dd8bb524df",
     "status": "pass",
     "symbols": [
       "?NextLinkedReference@BGSProcedureSandboxExecState@@QEAA_NXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "def4f9c6768b6515da9758810a4c5949b95b48910f245ce471e5ebe23580a0ee",
           "code_sections": 3,
-          "object_sha256": "c26e9a842216a88043ddf576892024ccf14379afd191228c4a422c50ffd08859"
+          "object_sha256": "6146b19114b79fae05a8f3e0d0c65fe9a1976250197944f1e815f660edd0e288"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureSandboxExecState_47f670.cpp",
-          "source_revision": "b7e2a3f6af2142fb96f7ebb4a90c8500edc437f16ab0d98c7cb458cf40bd190d"
+          "source_revision": "7af8f0ef25314123642cf4c43bfa8c303c0a015d842ee37fc8bcd5dd8bb524df"
         },
         "symbol_map_sha256": "5737e97a6d8a6e6d9294e269f39dcd836dc0e4c9b262be8580c07e58b40b6cae",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureSandboxExecState_47f670.cpp",
-    "digest": "b7e2a3f6af2142fb96f7ebb4a90c8500edc437f16ab0d98c7cb458cf40bd190d",
+    "digest": "7af8f0ef25314123642cf4c43bfa8c303c0a015d842ee37fc8bcd5dd8bb524df",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/BGSProcedureSandboxExecState_47f670.cpp",

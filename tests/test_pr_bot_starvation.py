@@ -103,6 +103,8 @@ class FifoQueueTests(unittest.TestCase):
                                     state={n: {'failure': waiting} for n in (1, 2, 3)})[0], [9])
         with mock.patch.object(pr_bot.os, 'cpu_count', return_value=2):
             self.assertEqual(self.taken([urgent | {'changedFiles': 301}], by)[0], [9])
+        # and a priority PR in flight takes no place away from the others
+        self.assertEqual(self.taken([[urgent], [urgent, _pr(1, 'alice')]], by, at_once=1)[0], [1, 9])
 
     def test_priority_prs_go_first_and_a_second_one_takes_a_free_pool_slot(self):
         rows = [_pr(1, 'alice')] + [_pr(n, 'dave') | {'labels': [{'name': pr_bot.PRIORITY_LABEL}]} for n in (9, 10)]

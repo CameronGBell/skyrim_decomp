@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6a3caa6d83b0998f1fc5afb07ed8a9231c12cf22be212fb740be1952c623beae.json",
+  "versions": [
+    {
+      "sha256": "6a3caa6d83b0998f1fc5afb07ed8a9231c12cf22be212fb740be1952c623beae",
+      "base": null,
+      "added": [
+        "?GetClosestPoints@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdPointCollector@@@Z",
+        "?GetPenetrations@CollisionDispatcherb35b10@@QEBAXPEBUhkpShape_c7b2b0@@PEBX01MAEAVhkpCdBodyPairCollector@@@Z",
+        "??0hkpCollisionFilter@@QEAA@XZ",
+        "??_7NullCollisionFilterb35b10@@6BhkReferencedObjectInlineView@@@",
+        "??_7NullCollisionFilterb35b10@@6BCollidableFilterLayout@ResearchLayouts@@@",
+        "??_7NullCollisionFilterb35b10@@6BShapeCollectionFilterLayout@ResearchLayouts@@@",
+        "??_7NullCollisionFilterb35b10@@6BRayShapeCollectionFilterLayout@ResearchLayouts@@@",
+        "??_7NullCollisionFilterb35b10@@6BRayCollidableFilterLayout@ResearchLayouts@@@",
+        "??_7ConvexListFilterb35b10@@6B@",
+        "?Functionb3b520@@YAPEAUTinyLeafObjb3b520@@PEAU1@@Z",
+        "??_7hkBaseObject@@6B@",
+        "??1hkpCollisionFilter@@UEAA@XZ"
+      ]
+    }
+  ]
+}

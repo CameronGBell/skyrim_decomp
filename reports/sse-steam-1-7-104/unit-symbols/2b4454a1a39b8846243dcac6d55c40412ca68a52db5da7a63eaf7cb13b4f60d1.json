@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "?SetDialogueWithPlayer@TESObjectREFR@@UEAA_N_N0PEAVTESTopicInfo@@@Z": {
+      "rva": 3016816,
+      "size": 276
+    },
+    "?g_menuTopicManager31df408@@3PEAVMenuTopicManager@@EA": {
+      "rva": 52294664,
+      "size": null
+    },
+    "?Function5f0250@MenuTopicManager@@QEAAPEAVBGSDialogueBranch@@PEAVTESObjectREFR@@@Z": {
+      "rva": 6226512,
+      "size": null
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_storyTeller21a36e8@@3PEAVBGSStoryTeller@@EA": {
+      "rva": 35272424,
+      "size": null
+    },
+    "?GetRunningQuestTopicInfo@BGSStoryTeller@@QEAAPEAVTESTopicInfo@@W4DIALOGUE_TYPE@@W4Subtype@DIALOGUE_DATA@@PEAVTESObjectREFR@@2PEAVTESTopic@@PEAVBGSDialogueBranch@@@Z": {
+      "rva": 5488080,
+      "size": null
+    },
+    "?GetMatchingInfo@TESTopic@@QEAAPEAVTESTopicInfo@@AEA_NPEAVTESObjectREFR@@1_NPEAX3@Z": {
+      "rva": 4125632,
+      "size": null
+    },
+    "?BeginDialogueWithPlayer@MenuTopicManager@@QEAA_NPEAVTESObjectREFR@@_NPEAVTESTopicInfo@@1@Z": {
+      "rva": 6223040,
+      "size": null
+    },
+    "?g_fAIInDialogueModewithPlayerTimer@@3VSetting@@A": {
+      "rva": 34210568,
+      "size": null
+    },
+    "?Function749e90@PlayerCharacter@@QEAAXM@Z": {
+      "rva": 7642768,
+      "size": null
+    },
+    "?Function749eb0@PlayerCharacter@@QEBAMXZ": {
+      "rva": 7642800,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDialogueWithPlayer@TESObjectREFR@@UEAA_N_N0PEAVTESTopicInfo@@@Z",
+        "rva": "0x2e0870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_menuTopicManager31df408@@3PEAVMenuTopicManager@@EA",
+        "rva": "0x31df408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5f0250@MenuTopicManager@@QEAAPEAVBGSDialogueBranch@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x5f0250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_storyTeller21a36e8@@3PEAVBGSStoryTeller@@EA",
+        "rva": "0x21a36e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRunningQuestTopicInfo@BGSStoryTeller@@QEAAPEAVTESTopicInfo@@W4DIALOGUE_TYPE@@W4Subtype@DIALOGUE_DATA@@PEAVTESObjectREFR@@2PEAVTESTopic@@PEAVBGSDialogueBranch@@@Z",
+        "rva": "0x53bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMatchingInfo@TESTopic@@QEAAPEAVTESTopicInfo@@AEA_NPEAVTESObjectREFR@@1_NPEAX3@Z",
+        "rva": "0x3ef3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BeginDialogueWithPlayer@MenuTopicManager@@QEAA_NPEAVTESObjectREFR@@_NPEAVTESTopicInfo@@1@Z",
+        "rva": "0x5ef4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fAIInDialogueModewithPlayerTimer@@3VSetting@@A",
+        "rva": "0x20a0308",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function749e90@PlayerCharacter@@QEAAXM@Z",
+        "rva": "0x749e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function749eb0@PlayerCharacter@@QEBAMXZ",
+        "rva": "0x749eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

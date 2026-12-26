@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?FinishLoadGame@SummonPlacementEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 6179936,
+      "size": 317
+    },
+    "?FinishLoadGame@ReferenceEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z": {
+      "rva": 6142688,
+      "size": null
+    },
+    "??0SummonLoadBufBase@@QEAA@XZ": {
+      "rva": 6518816,
+      "size": null
+    },
+    "??0SummonLoadSubBuf@@QEAA@XZ": {
+      "rva": 6517616,
+      "size": null
+    },
+    "??_7SummonLoadBuf@@6B@": {
+      "rva": 25125824,
+      "size": null
+    },
+    "?ReadIntoBuffer@SummonLoadSlot@@QEAAXPEAUSummonLoadBuf@@I@Z": {
+      "rva": 6522496,
+      "size": null
+    },
+    "??_7SummonLoadVisitor@@6B@": {
+      "rva": 25336080,
+      "size": null
+    },
+    "?VisitTarget@@YA_NAEAVIAnimationGraphManagerHolder@@PEAUSummonLoadVisitor@@@Z": {
+      "rva": 5583200,
+      "size": null
+    },
+    "?g_summonApplyScale@@3MA": {
+      "rva": 25045024,
+      "size": null
+    },
+    "?ApplyLoadBuffer@@YAXPEAXPEAUSummonLoadBuf@@M@Z": {
+      "rva": 3027568,
+      "size": null
+    },
+    "??1SummonLoadVisitor@@UEAA@XZ": {
+      "rva": 8229568,
+      "size": null
+    },
+    "??1SummonLoadBufBase@@UEAA@XZ": {
+      "rva": 6518864,
+      "size": null
+    },
+    "?g_summonMemState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_summonMemMgr@@3USummonMemMgr@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?InitSingleton@SummonMemMgr@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?FreeBlock@SummonMemMgr@@QEAAXPEAX_N@Z": {
+      "rva": 13493920,
+      "size": null
+    },
+    "??1SummonLoadBuf@@UEAA@XZ": {
+      "rva": 1862032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishLoadGame@SummonPlacementEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x5e4c60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FinishLoadGame@ReferenceEffect@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "rva": "0x5dbae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SummonLoadBufBase@@QEAA@XZ",
+        "rva": "0x637820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SummonLoadSubBuf@@QEAA@XZ",
+        "rva": "0x637370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SummonLoadBuf@@6B@",
+        "rva": "0x17f63c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadIntoBuffer@SummonLoadSlot@@QEAAXPEAUSummonLoadBuf@@I@Z",
+        "rva": "0x638680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SummonLoadVisitor@@6B@",
+        "rva": "0x1829910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?VisitTarget@@YA_NAEAVIAnimationGraphManagerHolder@@PEAUSummonLoadVisitor@@@Z",
+        "rva": "0x553160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_summonApplyScale@@3MA",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyLoadBuffer@@YAXPEAXPEAUSummonLoadBuf@@M@Z",
+        "rva": "0x2e3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SummonLoadVisitor@@UEAA@XZ",
+        "rva": "0x7d92c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SummonLoadBufBase@@UEAA@XZ",
+        "rva": "0x637850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_summonMemState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_summonMemMgr@@3USummonMemMgr@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitSingleton@SummonMemMgr@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeBlock@SummonMemMgr@@QEAAXPEAX_N@Z",
+        "rva": "0xcde6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SummonLoadBuf@@UEAA@XZ",
+        "rva": "0x1c6990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

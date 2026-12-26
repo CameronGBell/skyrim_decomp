@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7659d37c11a4fd82fe217b0757a9a406d6dbe842c4efbd370a85735046423418.json",
+  "versions": [
+    {
+      "sha256": "7659d37c11a4fd82fe217b0757a9a406d6dbe842c4efbd370a85735046423418",
+      "base": null,
+      "added": [
+        "??1?$BGSNamedPackageData@VIPackageData@@@@UEAA@XZ",
+        "??_7?$BGSNamedPackageData@VIPackageData@@@@6B@",
+        "??1TaggedPackageValue@@QEAA@XZ",
+        "??_7IPackageData@@6B@"
+      ]
+    }
+  ]
+}
