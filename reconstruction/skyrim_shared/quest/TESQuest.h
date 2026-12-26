@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared out of line, the target's deleting destructor calls the plain one
-// TESQuest::unk28, ::unk70, ::unkF8, ::unk110, ::unk220: GUESS(low); regions outside the compared access paths.
+// TESQuest::unk28, ::unk70, ::unkF8, ::unk208, ::unk220: GUESS(low); regions outside the compared access paths.
+// TESQuest::storyManagerConditions, ::branchedDialogue, ::topics, BGSDialogueBranch, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest::kBranchedTotal, ::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the DIALOGUE_TYPE enumerators kBranchedTotal and kTotal, as plain constants here
+// TESQuest::TopicArray, ::ForEachBranchedTopicArray, ::CollectTopicsWithoutInfos, forBranch, a_functor, a_topics, i: GUESS(low)
+// BSTHashMap, HashMapTable::ForEach, BSScrapArrayAllocator: declared and labelled in the included bscore/BSTHashMap_3d5c70.h and bscore/BSTArray_ce0a20.h
 // TESQuest::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer<QueuedPromoteQuestTask>, a raw pointer here
 // QUEST_DATA, QUEST_DATA::flags, ::priority, ::questType, ::questDelayTime, QuestFlag, QuestFlag::kRunOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 // BGSBaseAlias, BGSBaseAlias::aliasName, ::owningQuest, ::aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,6 +29,7 @@
 #include <cstdint>
 
 #include "bscore/BSTArray_ce0a20.h"
+#include "bscore/BSTHashMap_3d5c70.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -69,6 +74,8 @@ public:
 static_assert(sizeof(BSString) == 0x10, "layout");
 
 class TESQuest;
+class BGSDialogueBranch;
+class TESTopic;
 
 class BGSBaseAlias {
 public:
@@ -116,6 +123,13 @@ public:
         StageEntry* next;
     };
 
+    // The topics of one dialogue type.
+    using TopicArray = BSTArray<TESTopic*, BSTArrayHeapAllocator>;
+
+    // How many dialogue types there are, and how many of them file their topics by branch.
+    static constexpr std::uint32_t kBranchedTotal = 2;
+    static constexpr std::uint32_t kTotal = 8;
+
     TESQuest();
     ~TESQuest() override;  // 00
 
@@ -124,6 +138,18 @@ public:
     const char*   GetFormEditorID() const override;                // 32
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
+
+    // Calls a_functor with each topic array that the branch maps hold.
+    template <class F>
+    void ForEachBranchedTopicArray(const F& a_functor)
+    {
+        const auto forBranch = [&](BGSDialogueBranch*, TopicArray* a_topics) { a_functor(a_topics); };
+        for (std::uint32_t i = 0; i < kBranchedTotal; ++i) {
+            branchedDialogue[i].table.ForEach(forBranch);
+        }
+    }
+
+    void CollectTopicsWithoutInfos(BSTArray<TESTopic*, BSScrapArrayAllocator>* a_topics);  // 0x3da250
 
     // members
     std::uint8_t            unk28[0x10];      // 28
@@ -138,7 +164,10 @@ public:
     StageEntry              executedStages;   // E8
     std::uint8_t            unkF8[0x10];       // F8
     TESCondition            objConditions;    // 108
-    std::uint8_t            unk110[0x110];    // 110
+    TESCondition            storyManagerConditions;  // 110
+    BSTHashMap<BGSDialogueBranch*, TopicArray*> branchedDialogue[kBranchedTotal];  // 118
+    TopicArray              topics[kTotal - kBranchedTotal];  // 178
+    std::uint8_t            unk208[0x18];     // 208
     void*                   unk220;           // 220
     std::uint16_t           currentStage;     // 228
     bool                    alreadyRun;       // 22A
