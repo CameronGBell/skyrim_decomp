@@ -9,6 +9,8 @@
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
 // MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
+// RefCount, RefCount::RefCount, RefCount::count: GUESS(low)
+// RaceSexMenu::ZoomPC, RaceSexMenu::ShowVirtualKeyboard, RaceSexMenu::ChangeName, RaceSexMenu::ChangeRace, RaceSexMenu::ChangeSex, RaceSexMenu::ChangeWeight, RaceSexMenu::ChangeFaceDetails, RaceSexMenu::ChangeMorph, RaceSexMenu::ChangeDoubleMorph, RaceSexMenu::ChangePreset, RaceSexMenu::ChangeHeadPreset, RaceSexMenu::ChangeHeadPart, RaceSexMenu::ChangeHairColorPreset, RaceSexMenu::ChangeTintingMask, RaceSexMenu::ChangeMask, RaceSexMenu::ChangeMaskColor, RaceSexMenu::SetAllowTextInput, RaceSexMenu::ConfirmDone: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
 #pragma once
@@ -19,6 +21,23 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+// How many owners a shared object has. Several threads may take and drop references, so it changes atomically.
+class RefCount
+{
+public:
+    explicit RefCount(std::int32_t a_count) : count(a_count) {}
+
+    // Takes one owner away and gives the count from before. The result is a RefCount again, the usual form of a postfix
+    // operator on a class.
+    RefCount operator--(int) { return RefCount(_InterlockedExchangeAdd(&count, -1)); }
+
+    bool operator==(std::int32_t a_count) const { return count == a_count; }
+
+private:
+    long count;  // 00, a long as the interlocked intrinsics take it
+};
+static_assert(sizeof(RefCount) == 0x4, "RefCount size");
 
 // A shared Scaleform string.
 class MethodName
@@ -32,15 +51,13 @@ public:
         // The last string to let go frees the descriptor.
         void Release()
         {
-            // Descriptors are shared between threads, so the count drops atomically.
-            if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
+            if (refCount-- == 1) {
                 GMemory::pGlobalHeap->Free(this);
             }
         }
 
-        std::size_t   capacity;  // 00
-        // volatile: changed only through the interlocked intrinsics
-        volatile long refCount;  // 08
+        std::size_t capacity;  // 00
+        RefCount    refCount;  // 08
     };
 
     MethodName(const char* a_text);  // callee at 0xcfc860
@@ -196,6 +213,30 @@ public:
     RaceSexMenu();
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
+
+    // Registers the functions the movie of this menu calls.
+    void Accept(CallbackProcessor* a_processor) override;  // 01
+
+    // What the movie calls, under the type the processor takes. Where a merged unit holds the body under another name or type,
+    // the line names its header.
+    static void ZoomPC(const FxDelegateArgs& a_params);  // callee at 0x9691e0, declared only
+    static void ShowVirtualKeyboard(const FxDelegateArgs& a_params);  // callee at 0x969360, declared only; unmapped/support/FreeFunction_969360.h has it as void Function969360(const Context_969360* a_ctx)
+    static void ChangeName(const FxDelegateArgs& a_params);  // callee at 0x969430, declared only; unmapped/support/FreeFunction_969430.h has it as void Function969430(const Params969430& a_params)
+    static void ChangeRace(const FxDelegateArgs& a_params);  // callee at 0x9694c0, declared only
+    static void ChangeSex(const FxDelegateArgs& a_params);  // callee at 0x969710, declared only
+    static void ChangeWeight(const FxDelegateArgs& a_params);  // callee at 0x969860, declared only
+    static void ChangeFaceDetails(const FxDelegateArgs& a_params);  // callee at 0x969af0, declared only; unmapped/support/FreeFunction_969af0.h has it as void Function969af0(const Request_969af0* request)
+    static void ChangeMorph(const FxDelegateArgs& a_params);  // callee at 0x969b80, declared only; unmapped/support/FreeFunction_969b80.h has it as void Function969b80(Request_969b80* request)
+    static void ChangeDoubleMorph(const FxDelegateArgs& a_params);  // callee at 0x969c10, declared only; unmapped/support/FreeFunction_969c10.h has it as void Function969c10(const Event_969c10* event)
+    static void ChangePreset(const FxDelegateArgs& a_params);  // callee at 0x969d80, declared only
+    static void ChangeHeadPreset(const FxDelegateArgs& a_params);  // callee at 0x969ea0, declared only
+    static void ChangeHeadPart(const FxDelegateArgs& a_params);  // callee at 0x969ca0, declared only; unmapped/support/FreeFunction_969ca0.h has it as void Function969ca0(const Args_969ca0* args)
+    static void ChangeHairColorPreset(const FxDelegateArgs& a_params);  // callee at 0x96a120, declared only; unmapped/support/FreeFunction_96a120.h has it as void Function96a120(Request96a120* request)
+    static void ChangeTintingMask(const FxDelegateArgs& a_params);  // callee at 0x96a1e0, declared only
+    static void ChangeMask(const FxDelegateArgs& a_params);  // callee at 0x96a320, declared only; unmapped/support/FreeFunction_96a320.h has it as void Function96a320(Event96a320* event)
+    static void ChangeMaskColor(const FxDelegateArgs& a_params);  // callee at 0x96a390, declared only; unmapped/support/FreeFunction_96a390.h has it as void Function96a390(const Request_96a390* request)
+    static void SetAllowTextInput(const FxDelegateArgs& a_params);  // callee at 0x96a400, declared only; unmapped/wrappers/FreeFunction_96a400.h has it as void Function96a400()
+    static void ConfirmDone(const FxDelegateArgs& a_params);  // callee at 0x96a420, declared only
 
     std::uint64_t unk30;  // 30
     std::uint64_t unk38[46];  // 38
