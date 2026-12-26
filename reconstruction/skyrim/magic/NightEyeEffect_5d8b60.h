@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers and the community address database; declarations of skyrim/magic/ValueModifierEffect_5e6dd0.h, bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted from LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
+// Code origin: adapted from 0x5c92f0 LightEffect::Allocate (reconstruction/skyrim/magic/LightEffect_5c92b0.cpp); checked against the pinned image listing.
 // NightEyeEffect: EXE_RTTI STANDIN; a partial view, main's class lacks the constructor and Allocate
 // NightEyeEffect::Allocate: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
