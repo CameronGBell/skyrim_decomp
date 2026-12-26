@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9352ba2ed8feddd22adefdfa14d98a56dfc0ea427e95db3355c63bec284ae7ee.json",
+  "versions": [
+    {
+      "sha256": "9352ba2ed8feddd22adefdfa14d98a56dfc0ea427e95db3355c63bec284ae7ee",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveEmptyChanges@BGSSaveLoadGame@@QEAAXPEBVTESForm@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

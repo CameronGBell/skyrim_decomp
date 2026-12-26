@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/735c1a5827a1d6a2453925c97e8c390f3193da51b0471a9ff1d618e5549be017.json",
+  "versions": [
+    {
+      "sha256": "735c1a5827a1d6a2453925c97e8c390f3193da51b0471a9ff1d618e5549be017",
+      "base": null,
+      "added": [
+        "?FillPathSegments_123cf20@@YAXPEAUSegmentStorage_123cf20@@IIAEBUPathSegment_123cf20@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e475b9a6059d00b8274f939b04a86e53157027d495a95e82a8f582f33ff8f21.json",
+  "versions": [
+    {
+      "sha256": "6e475b9a6059d00b8274f939b04a86e53157027d495a95e82a8f582f33ff8f21",
+      "base": null,
+      "added": [
+        "?_ConvertFromR32G32B32A32@DirectX@@YAHPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z",
+        "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z"
+      ]
+    }
+  ]
+}

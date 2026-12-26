@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/38cee4790db1227f758403270cd239db39401507316d450c1094ed3b5c464729.json",
+  "versions": [
+    {
+      "sha256": "38cee4790db1227f758403270cd239db39401507316d450c1094ed3b5c464729",
+      "base": null,
+      "added": [
+        "?Function29c030@@YAXPEAUReader29c030@@PEA_K@Z"
+      ]
+    }
+  ]
+}

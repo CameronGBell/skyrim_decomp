@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/42228b84bf2916d282ca6a7fa8141ba90fe2d10e14024babdcec7da2e7c6eecc.json",
+  "versions": [
+    {
+      "sha256": "42228b84bf2916d282ca6a7fa8141ba90fe2d10e14024babdcec7da2e7c6eecc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?_DecodeMultiframe@DirectX@@YAHIAEBUTexMetadata@1@PEAUIWICBitmapDecoder_1026f80@1@AEAVScratchImage@1@@Z",
+        "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "?_GetWIC@DirectX@@YAPEAUIWICImagingFactory_1026f80@1@XZ",
+        "?_DXGIToWIC@DirectX@@YA_NW4DXGI_FORMAT@@AEAUGUID@1@@Z",
+        "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "?_GetWICInterp@DirectX@@YA?AW4WICBitmapInterpolationMode@1@I@Z",
+        "?_GetWICDither@DirectX@@YA?AW4WICBitmapDitherType@1@I@Z",
+        "??1?$ComPtr@UIWICBitmapFrameDecode@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmapScaler@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICFormatConverter_1026f80@DirectX@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

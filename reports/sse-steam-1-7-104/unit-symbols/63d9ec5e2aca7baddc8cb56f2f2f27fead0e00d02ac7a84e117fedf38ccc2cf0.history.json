@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63d9ec5e2aca7baddc8cb56f2f2f27fead0e00d02ac7a84e117fedf38ccc2cf0.json",
+  "versions": [
+    {
+      "sha256": "63d9ec5e2aca7baddc8cb56f2f2f27fead0e00d02ac7a84e117fedf38ccc2cf0",
+      "base": null,
+      "added": [
+        "?DispatchPair_f25c60@@YAXMPEAUPairOperand_f25c60@@PEAX0111E11@Z",
+        "?g_pairHandlers_f25c60@@3PEAP6AXMPEAUPairOperand_f25c60@@PEAX0111E11@ZEA"
+      ]
+    }
+  ]
+}

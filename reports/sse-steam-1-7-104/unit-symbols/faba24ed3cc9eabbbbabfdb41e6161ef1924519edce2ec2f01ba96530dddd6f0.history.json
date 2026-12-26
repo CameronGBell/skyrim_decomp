@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/faba24ed3cc9eabbbbabfdb41e6161ef1924519edce2ec2f01ba96530dddd6f0.json",
+  "versions": [
+    {
+      "sha256": "faba24ed3cc9eabbbbabfdb41e6161ef1924519edce2ec2f01ba96530dddd6f0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText_1395f90@@@bnet@@@Z@detail@bnet_std@@UReplyHandler_1395f90@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText_1395f90@@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@Uvoid_t@bnet_std@@VReplyText_1395f90@@@bnet@@@Z",
+        "??0ReplyText_1395f90@@QEAA@$$QEAV0@@Z",
+        "?GetShared_1305a30@Holder_1395f90@@QEBA?AV?$shared_ptr@UElement_1395f90@@@std@@XZ",
+        "?GetTarget_1308a40@Element_1395f90@@QEBAPEAUTarget_1395f90@@XZ",
+        "?Function1398430@@YAXPEAUTarget_1395f90@@@Z",
+        "_Query_perf_frequency",
+        "_Query_perf_counter",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "??1?$CallbackParams@Uvoid_t@bnet_std@@VReplyText_1395f90@@@bnet@@QEAA@XZ",
+        "??1?$shared_ptr@UElement_1395f90@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

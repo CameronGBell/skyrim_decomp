@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0ba3c07775a555eaa0a524c8a0a8761806fea4c37508f810c0ba6f8e19c45a6d.json",
+  "versions": [
+    {
+      "sha256": "0ba3c07775a555eaa0a524c8a0a8761806fea4c37508f810c0ba6f8e19c45a6d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?_EncodeMultiframe@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@PEAUIStream@1@@Z",
+        "?_GetWIC@DirectX@@YAPEAUIWICImagingFactory_1026f80@1@XZ",
+        "?_EncodeImage@DirectX@@YAHAEBUImage@1@IPEAUIWICBitmapFrameEncode_1026f80@1@PEAUIPropertyBag2@1@@Z",
+        "??1?$ComPtr@UIWICBitmapEncoder_1026f80@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmapEncoderInfo@DirectX@@@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmapFrameEncode_1026f80@DirectX@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

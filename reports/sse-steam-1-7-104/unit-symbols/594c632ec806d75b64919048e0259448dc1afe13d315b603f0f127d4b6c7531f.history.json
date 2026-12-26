@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/594c632ec806d75b64919048e0259448dc1afe13d315b603f0f127d4b6c7531f.json",
+  "versions": [
+    {
+      "sha256": "594c632ec806d75b64919048e0259448dc1afe13d315b603f0f127d4b6c7531f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadScreenshotRGBA@@YAXAEAV?$NiPointer@VNiSourceTexture@@@@PEAVWin32FileType@@III@Z",
+        "?LoadScreenshotRGB@@YAXAEAV?$NiPointer@VNiSourceTexture@@@@PEAVWin32FileType@@III@Z",
+        "?g_seekOrigin1a41400@@3HB",
+        "??0AutoScrapBuffer@@QEAA@_K0@Z",
+        "?g_screenshotName20b53f8@@3PEBDEB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?CreateSourceTexture@@YAPEAVNiSourceTexture@@AEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_renderer@@3VRenderer@@A",
+        "?CreateTextureFromData@Renderer@@QEAAPEAVRendererTexture@@IIPEBXII_N@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ"
+      ]
+    }
+  ]
+}

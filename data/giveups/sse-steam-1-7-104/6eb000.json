@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "five other forms of the element copy"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs a memberwise assignment operator that no Skyrim source has",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/950a3d3dc0f7763e045ebea53ff4690826b4878066c74ba0660efb678bd63607.json",
+  "versions": [
+    {
+      "sha256": "950a3d3dc0f7763e045ebea53ff4690826b4878066c74ba0660efb678bd63607",
+      "base": null,
+      "added": [
+        "?HandleUnrevertibleChanges@BGSSaveLoadGame@@QEAA_NAEAPEAVTESForm@@UBGSChangeFlags@@_N@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?IsTemporaryFormID@TESDataHandler@@QEAA_NI@Z",
+        "?MoveToEditorLocation@TESObjectREFR@@QEAA_NPEAVTESObjectCELL@@_N@Z",
+        "?IsPersistent@TESObjectREFR@@QEBA_NXZ",
+        "?DeleteForm@BGSSaveLoadGame@@QEAAXPEAVTESForm@@@Z",
+        "?g_editorIDQueryBusy21a3788@@3_NA",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ",
+        "?gFormTypeTable@@3PAUFormTypeEntry@@A",
+        "?g_format1908610@@3QBDB",
+        "?LogLoadGameError@@YAXPEBDZZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle@@YAXAEAIPEAVActor@@@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UQueuedActorMapTraits@@@@QEAA_NAEBI0AEAUNoOpPreviousValueFunctor@@@Z"
+      ]
+    }
+  ]
+}

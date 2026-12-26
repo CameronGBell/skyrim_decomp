@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/269bc182c86e3213cc3bed9c29c1420c8fb8bd99ede38f174bf60fd2f4815bc5.json",
+  "versions": [
+    {
+      "sha256": "269bc182c86e3213cc3bed9c29c1420c8fb8bd99ede38f174bf60fd2f4815bc5",
+      "base": null,
+      "added": [
+        "?Load@BGSSaveLoadFormIDMap@@QEAAXPEAVWin32FileType@@@Z",
+        "?DestroyFormIDEntry@@YAXPEAU?$ScatterTableEntry@II@@PEAI@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?AddFormID@BGSSaveLoadFormIDMap@@QEAAII@Z",
+        "?Read@Win32FileType@@QEAA_NPEAXI@Z",
+        "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?GetCurrentFormID@BGSSaveLoadGame@@QEAAII@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@U?$FormIDTableTraits@I@@@@QEAA_NAEBI0AEAUNoOpPreviousValueFunctor@@@Z"
+      ]
+    }
+  ]
+}

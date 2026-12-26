@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/992dfc5a81536aad4a0ee5c95c44751cb77fd00653371888afbfe9fb979b01a8.json",
+  "versions": [
+    {
+      "sha256": "992dfc5a81536aad4a0ee5c95c44751cb77fd00653371888afbfe9fb979b01a8",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?PrecacheTextures@BSEffectShaderProperty_11890d0@@QEAAXI@Z",
+        "__security_cookie",
+        "?g_effectConsts_11890d0@@3UEffectConsts_11890d0@@B",
+        "__security_check_cookie"
+      ]
+    }
+  ]
+}

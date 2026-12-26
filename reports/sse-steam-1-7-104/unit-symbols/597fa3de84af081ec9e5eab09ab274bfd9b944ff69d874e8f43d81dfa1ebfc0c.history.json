@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/597fa3de84af081ec9e5eab09ab274bfd9b944ff69d874e8f43d81dfa1ebfc0c.json",
+  "versions": [
+    {
+      "sha256": "597fa3de84af081ec9e5eab09ab274bfd9b944ff69d874e8f43d81dfa1ebfc0c",
+      "base": null,
+      "added": [
+        "?_DecodeMetadata@DirectX@@YAHIPEAUIWICBitmapDecoder_1026f80@1@PEAUIWICBitmapFrameDecode@1@AEAUTexMetadata@1@PEAUGUID@1@@Z",
+        "?_DetermineFormat@DirectX@@YA?AW4DXGI_FORMAT@@AEBUGUID@1@IPEAU31@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17c8e633723ce358feb6b2902b5e66dc52de33ff9a26d4d1e3b33563b2570c96.json",
+  "versions": [
+    {
+      "sha256": "17c8e633723ce358feb6b2902b5e66dc52de33ff9a26d4d1e3b33563b2570c96",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BGSSaveLoadGame@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??0BGSSaveLoadFormIDMap@@QEAA@XZ",
+        "?g_queuedActorSentinel20b52dc@@3U?$ScatterTableEntry@II@@A",
+        "??0BGSSaveLoadReferencesMap@@QEAA@XZ",
+        "?g_changedFormSentinel207b65c@@3U?$ScatterTableEntry@II@@A",
+        "??0BGSConstructFormsInAllFilesMap@@QEAA@XZ",
+        "??0BGSSaveLoadQueuedSubBufferMap@@QEAA@XZ",
+        "??0BGSSaveLoadHistory@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BGSSaveLoadChangesMap@@QEAA@XZ",
+        "??1TESFileCollection@@QEAA@XZ",
+        "??1BGSSaveLoadFormIDMap@@QEAA@XZ",
+        "??1QueuedActorMap@@QEAA@XZ",
+        "??1BGSSaveLoadReferencesMap@@QEAA@XZ",
+        "??1ChangedFormIDMap@@QEAA@XZ",
+        "??1BGSConstructFormsInAllFilesMap@@QEAA@XZ",
+        "??1BGSSaveLoadQueuedSubBufferMap@@QEAA@XZ",
+        "??1BGSSaveLoadHistory@@QEAA@XZ",
+        "??1LoadFormDataArray@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1SavedFileArray@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

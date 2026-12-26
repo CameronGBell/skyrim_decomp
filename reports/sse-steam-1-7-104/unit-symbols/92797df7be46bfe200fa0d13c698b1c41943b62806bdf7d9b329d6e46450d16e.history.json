@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92797df7be46bfe200fa0d13c698b1c41943b62806bdf7d9b329d6e46450d16e.json",
+  "versions": [
+    {
+      "sha256": "92797df7be46bfe200fa0d13c698b1c41943b62806bdf7d9b329d6e46450d16e",
+      "base": null,
+      "added": [
+        "__imp_tolower",
+        "?HashFileName_ec4350@@YAXPEBE0PEAUFileNameHash_ec4350@@@Z",
+        "?g_extensions_ec4350@@3QAY09$$CBDA"
+      ]
+    }
+  ]
+}

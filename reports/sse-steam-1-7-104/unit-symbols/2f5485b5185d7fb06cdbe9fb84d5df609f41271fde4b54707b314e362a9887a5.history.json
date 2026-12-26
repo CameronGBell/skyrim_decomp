@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f5485b5185d7fb06cdbe9fb84d5df609f41271fde4b54707b314e362a9887a5.json",
+  "versions": [
+    {
+      "sha256": "2f5485b5185d7fb06cdbe9fb84d5df609f41271fde4b54707b314e362a9887a5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Init@BGSProcedureDialogueActivateExecState@@QEAAXAEAV?$BSPointerHandle@VActor@@@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_waitRadius1820e34@@3MB",
+        "?Allocate@BGSAIWorldLocationRefRadius@@SAPEAV1@AEBV?$NiPointer@VTESObjectREFR@@@@M@Z",
+        "??1ActorPointer18ff80@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

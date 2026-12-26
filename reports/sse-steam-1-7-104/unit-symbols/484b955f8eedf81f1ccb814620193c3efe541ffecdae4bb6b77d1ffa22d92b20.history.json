@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/484b955f8eedf81f1ccb814620193c3efe541ffecdae4bb6b77d1ffa22d92b20.json",
+  "versions": [
+    {
+      "sha256": "484b955f8eedf81f1ccb814620193c3efe541ffecdae4bb6b77d1ffa22d92b20",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?QueueAnimationsForProject@AnimationSystemUtils@@YA_NPEBDAEAVQueuedHandles@BShkbHkxDB@@AEAVBSFixedString@@@Z",
+        "?AddRequest@QueuedHandles@BShkbHkxDB@@QEAAXPEBDI_N1@Z",
+        "?SplitPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?SplitExt@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_animationFiles31e09f0@@3PEAUStore_53fbb0@@EA",
+        "?Function53fbb0@@YAPEAXPEAUStore_53fbb0@@PEBX@Z",
+        "?Join@FilePathUtilities@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@@@Z",
+        "?NormPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@_N@Z",
+        "?Set@?$BSStaticStringT@$0BAE@@@QEAA_NPEBDI@Z",
+        "??1?$BSStaticStringT@$0BAE@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

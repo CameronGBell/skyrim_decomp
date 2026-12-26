@@ -363,6 +363,12 @@ identifiers, extensions, path parts, format specifiers) whose characters or leng
 UI or other prose, script or shader source, part of a string table or bulk list, a placeholder, or spelled in
 character or integer constants, `\\x` escapes or split strings. Reject (hygiene) one the code uses only by address:
 that is an `extern const char`.
+A function has at most 8 distinct literals of game text. By a recorded exception (#5173) 0x3803a0 and 0x9cfa60 may have
+9; the other limits and grounds hold for them. No other function has the exception.
+A table that a function fills (#5173): entries that are only references (`extern` texts and tables, addresses of other
+declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
+length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
+table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or

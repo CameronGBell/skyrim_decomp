@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadGame@CombatBehaviorLand_8ab810@@QEAAXPEAULoadBuffer_8ab810@@@Z": {
+      "rva": 9091088,
+      "size": 164
+    },
+    "?LoadObject@LoadBuffer_8ab810@@QEAAPEAUCountedObject_8ab810@@XZ": {
+      "rva": 8736912,
+      "size": null
+    },
+    "?LoadDataEndian@LoadBuffer_8ab810@@QEAAXPEAXII@Z": {
+      "rva": 6520432,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadGame@CombatBehaviorLand_8ab810@@QEAAXPEAULoadBuffer_8ab810@@@Z",
+        "rva": "0x8ab810",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadObject@LoadBuffer_8ab810@@QEAAPEAUCountedObject_8ab810@@XZ",
+        "rva": "0x855090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadDataEndian@LoadBuffer_8ab810@@QEAAXPEAXII@Z",
+        "rva": "0x637e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

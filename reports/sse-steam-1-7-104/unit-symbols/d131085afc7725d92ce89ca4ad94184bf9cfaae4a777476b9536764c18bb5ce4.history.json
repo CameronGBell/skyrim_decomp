@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d131085afc7725d92ce89ca4ad94184bf9cfaae4a777476b9536764c18bb5ce4.json",
+  "versions": [
+    {
+      "sha256": "d131085afc7725d92ce89ca4ad94184bf9cfaae4a777476b9536764c18bb5ce4",
+      "base": null,
+      "added": [
+        "__imp_CreateStreamOnHGlobal",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveToWICMemory@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@AEAVBlob@1@@Z",
+        "?Release@Blob@DirectX@@QEAAXXZ",
+        "?_EncodeMultiframe@DirectX@@YAHPEBUImage@1@_KIAEBUGUID@1@PEAUIStream@1@@Z",
+        "?_EncodeSingleFrame@DirectX@@YAHAEBUImage@1@IAEBUGUID@1@PEAUIStream@1@@Z",
+        "?Initialize@Blob@DirectX@@QEAAH_K@Z",
+        "??1?$ComPtr@UIStream@DirectX@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

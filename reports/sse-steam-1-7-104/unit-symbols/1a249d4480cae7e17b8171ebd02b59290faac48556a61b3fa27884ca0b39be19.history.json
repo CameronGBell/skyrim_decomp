@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a249d4480cae7e17b8171ebd02b59290faac48556a61b3fa27884ca0b39be19.json",
+  "versions": [
+    {
+      "sha256": "1a249d4480cae7e17b8171ebd02b59290faac48556a61b3fa27884ca0b39be19",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1399f50@Owner_1399f50@@QEAA?AVAsyncOperationProxy@bnet@@PEAXG0UPayload_1399f50@@00@Z",
+        "_Lock_shared_ptr_spin_lock",
+        "_Unlock_shared_ptr_spin_lock",
+        "?ReportError_13977f0@Owner_1399f50@@QEAA?AVAsyncOperationProxy@bnet@@PEAX0@Z",
+        "?Detach@PeerLink1284e80@@QEAAXXZ",
+        "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "?Call_139a790@Target_1399f50@@QEAA?AVAsyncOperationProxy@bnet@@PEAXG0UPayload_1399f50@@00@Z",
+        "??1?$shared_ptr@UTarget_1399f50@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41eb2842a1973ad18952b10563d8da2958032493913293485d63cacb7e4fe577.json",
+  "versions": [
+    {
+      "sha256": "41eb2842a1973ad18952b10563d8da2958032493913293485d63cacb7e4fe577",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PickRandomTeleportDoorInSpace@TESObjectCELL@@SAPEAVTESObjectREFR@@PEAVTESForm@@0PEAPEAV2@@Z",
+        "_Init_thread_epoch",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_R0?AVTESObjectCELL@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESWorldSpace@@@8",
+        "?GetPersistentCell@TESWorldSpace@@QEAAPEAVTESObjectCELL@@XZ",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?ForEachReference2cfda0@TESObjectCELL@@QEAAXAEBUTeleportDoorVisitor2c0aa0@@@Z",
+        "?ExitReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "?$TSS0@?1??GetRandomBelow@@YAII@Z@4HA",
+        "?generator@?1??GetRandomBelow@@YAII@Z@4VGenerator_ce4400@@A",
+        "?Functionce44e0@Generator_ce4400@@QEAAII@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "_Init_thread_header",
+        "??0Generator_ce4400@@QEAA@XZ",
+        "??__Fgenerator@?1??GetRandomBelow@@YAII@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1?$BSScrapArray@PEAVTESObjectREFR@@@@QEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

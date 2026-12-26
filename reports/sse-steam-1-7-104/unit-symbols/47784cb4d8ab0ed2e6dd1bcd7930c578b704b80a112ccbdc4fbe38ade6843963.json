@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadGame@SavedHolder_8d3c40@@QEAAXPEAULoadBuffer_8d3c40@@@Z": {
+      "rva": 9256000,
+      "size": 208
+    },
+    "?LoadObject@LoadBuffer_8d3c40@@QEAAPEAUCountedObject_8d3c40@@XZ": {
+      "rva": 8736912,
+      "size": null
+    },
+    "?LoadGame@Timer_8d3c40@@QEAAXPEAULoadBuffer_8d3c40@@@Z": {
+      "rva": 7565088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadGame@SavedHolder_8d3c40@@QEAAXPEAULoadBuffer_8d3c40@@@Z",
+        "rva": "0x8d3c40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadObject@LoadBuffer_8d3c40@@QEAAPEAUCountedObject_8d3c40@@XZ",
+        "rva": "0x855090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadGame@Timer_8d3c40@@QEAAXPEAULoadBuffer_8d3c40@@@Z",
+        "rva": "0x736f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

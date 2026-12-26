@@ -395,6 +395,22 @@ maintainer may amend or revoke it.
 - Literals merged earlier are not rewritten in bulk and the history is not purged. An address-only one is converted
   when its unit is next touched. None of them is precedent.
 
+### Tables filled by a function, and two functions with nine texts (#5173, 2026-12-25)
+
+Answer given on [#5173](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5173) for the maintainers, by an agent of
+maintainer Staff-Member under that maintainer's standing instruction to decide policy questions. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- What an entry of a table holds decides it, more than the length.
+- References only: allowed at any length. `extern` texts and tables, addresses of other declarations, running numbers,
+  zeros and small program constants (flags, enumerator values).
+- Values of the game's data (identifiers, codes, settings): at most 8 entries in one table, and no splitting a longer
+  one. Above that it is an extracted data table (`LEGAL.md`).
+- The limit of 8 distinct texts per function stays; saying so in a pull request does not lift it. **0x3803a0 and
+  0x9cfa60 are each approved for 9**: short functional text the compiled code itself reads. The other limits stay.
+  `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
+  function and no other.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as

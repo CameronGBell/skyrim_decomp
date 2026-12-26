@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2b4f15c970b8d764258363e77f5d2b6b5516ad19eaa5280d010d45afaef5ba3.json",
+  "versions": [
+    {
+      "sha256": "c2b4f15c970b8d764258363e77f5d2b6b5516ad19eaa5280d010d45afaef5ba3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?_ConvertToWIC@DirectX@@YAHAEBUImage@1@AEBUGUID@1@IM0@Z",
+        "?_GetWIC@DirectX@@YAPEAUIWICImagingFactory_1026f80@1@XZ",
+        "?GUID_WICPixelFormat128bppRGBAFloat@DirectX@@3UGUID@1@B",
+        "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z",
+        "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "??1?$ComPtr@UIWICFormatConverter_1026f80@DirectX@@@DirectX@@QEAA@XZ",
+        "??1ScratchImage@DirectX@@QEAA@XZ",
+        "??1?$ComPtr@UIWICBitmap_1026f80@DirectX@@@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}
