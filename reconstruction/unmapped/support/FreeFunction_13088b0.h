@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Lock_13088b0, AcquireShared_13088b0, ReleaseShared_13088b0, SharedLockGuard_13088b0, DefaultSub_13088b0, Inner_13088b0, Owner_13088b0, Function13088b0, ptr, lock, unk00, unk000, sub9C0, lock18, ptr20, a_lock, a_val, a_self: GUESS(low) STANDIN
+// Lock_13088b0, AcquireShared_13088b0, ReleaseShared_13088b0, SharedLockGuard_13088b0, DefaultSub_13088b0, Inner_13088b0, Owner_13088b0, Function13088b0, ptr, lock, unk00, unk000, sub9C0, lock18, ptr20, a_lock, a_val, a_self, s_default, guard: GUESS(low) STANDIN
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Socket_1481210, TaskOwner_1481210, TextCallback_1481210, Inner_1481210, InnerHolder_1481210, Allocator_1481210, UniquePtr_1481210, g_allocator_1481210, Construct_14812c0, ConditionalCallAt147e300, Release_147e400, MakeUnique_1481210, Delete, Unk_00, acquire, release, object, ptr, mem, a_tasks, a_queue, a_callback, a_mem, a_object, a_release, a_other, a_args, holder, task, inner: GUESS(low) STANDIN
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
@@ -81,7 +82,7 @@ inline UniquePtr_1481210<Inner_1481210> MakeUnique_1481210(void (*a_release)(Inn
 class Socket_1481210
 {
 public:
-    Socket_1481210(TaskOwner_1481210& a_tasks, void* const& a_queue, const TextCallback_1481210& a_callback);  // target: 0x1481210
+    Socket_1481210(TaskOwner_1481210& a_tasks, void* const& a_queue, const TextCallback_1481210& a_callback);  // compared: 0x1481210
 
     void* object;            // 00
     void (*release)(void*);  // 08

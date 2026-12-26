@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// bnet_1423a40, Function1423a40, MakeOp_14236a0, ConditionalCallAt12eded0, ReadStatic12fc5f0, AsyncOperationBase_1423a40, AsyncOperationProxy_1423a40, UniquePtr_1423a40, PrimaryBase_1423a40, Operation_1423a40, OperationList_1423a40, ClientBase00_1423a40, ClientBase08_1423a40, OnlineClient_1423a40, OnlineContext_1423a40, Service_1423a40, Arg_1423a40, Delete, Start, Slot00, AsyncSlot00, AsyncSlot01, AsyncSlot02, ClientSlot00, ServiceSlot00, object, release, unk08, unk10, unk0000, operations, client, a_service, a_arg, a_operation, a_object, a_release, a_other, a_child, proxy, op: GUESS(low) STANDIN
+// bnet_1423a40, Function1423a40, MakeOp_14236a0, ConditionalCallAt12eded0, ReadStatic12fc5f0, AsyncOperationBase_1423a40, AsyncOperationProxy_1423a40, UniquePtr_1423a40, PrimaryBase_1423a40, Operation_1423a40, OperationList_1423a40, ClientBase00_1423a40, ClientBase08_1423a40, OnlineClient_1423a40, OnlineContext_1423a40, Service_1423a40, Arg_1423a40, Delete, Start, Slot00, AsyncSlot00, AsyncSlot01, AsyncSlot02, ClientSlot00, ServiceSlot00, object, release, unk08, unk10, unk18, unk20, unk0000, operations, client, a_service, a_arg, a_operation, a_object, a_release, a_other, a_child, proxy, op: GUESS(low) STANDIN
+// Adapted bodies: none.
 #pragma once
 
 #include <cstddef>
@@ -31,7 +32,9 @@ public:
     float AsyncSlot01() override;
     ~AsyncOperationProxy_1423a40() override;
 
-    std::uint64_t unk10[3];  // 10
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
 };
 static_assert(sizeof(AsyncOperationProxy_1423a40) == 0x28, "AsyncOperationProxy_1423a40 size");
 
@@ -148,7 +151,7 @@ struct Arg_1423a40;
 struct Service_1423a40
 {
     // Creates an async operation and starts it on the online client's operation list.
-    bnet_1423a40::AsyncOperationProxy_1423a40 Function1423a40(const Arg_1423a40& a_arg);  // target: 0x1423a40
+    bnet_1423a40::AsyncOperationProxy_1423a40 Function1423a40(const Arg_1423a40& a_arg);  // compared: 0x1423a40
 };
 
 Operation_1423a40*     MakeOp_14236a0(Service_1423a40* a_service, const Arg_1423a40& a_arg);  // external: 0x14236a0

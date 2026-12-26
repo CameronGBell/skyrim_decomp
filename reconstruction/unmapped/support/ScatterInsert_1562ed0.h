@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Object_1562ed0, KeepValueFunctor_1562ed0, ScatterTable_1562ed0, TableHolder_1562ed0, Pool_1562ed0, ScatterInsert_1562ed0, g_pool_1562ed0, uiID, ConditionalSetAt, unk00, table, GetNext, ClearNext, Release, unk28, Function1562ed0, PopFront_1562ed0, a_key, a_value, a_functor, a_item, a_zero, a_out, a_list, a_head, item, key, functor: GUESS(low) STANDIN
+// Object_1562ed0, KeepValueFunctor_1562ed0, ScatterTable_1562ed0, TableHolder_1562ed0, Pool_1562ed0, ScatterInsert_1562ed0, g_pool_1562ed0, uiID, ConditionalSetAt, unk00, table, GetNext, ClearNext, Release, unk28, Function1562ed0, PopFront_1562ed0, a_key, a_value, a_functor, a_item, a_zero, a_out, a_list, a_head, item, value, key, functor: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 

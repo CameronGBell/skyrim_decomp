@@ -10,7 +10,7 @@ namespace
     constexpr std::uint32_t kMode_13427c0 = 2;
 }
 
-// Constructs the request base with mode 2, obtains member state from a_provider, and sets content type when requested.
+// Constructs the base with mode 2, obtains member state from a_provider, and sets g_contentType_13427c0 when requested.
 Derived_13427c0::Derived_13427c0(
     const char*       a_host,
     std::uint16_t     a_port,
@@ -18,12 +18,12 @@ Derived_13427c0::Derived_13427c0(
     void*             a_context,
     Provider_13427c0* a_provider,
     bool              a_flag,
-    bool              a_useOctetStream) :
+    bool              a_setContentType) :
     Base_13427c0(kMode_13427c0, a_host, a_port, a_arg4, a_flag),
     member(a_provider->MakeMember()),
     context(a_context)
 {
-    if (a_useOctetStream) {
+    if (a_setContentType) {
         SetContentType_13d4050(g_contentType_13427c0);
     }
 }

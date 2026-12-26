@@ -5,13 +5,13 @@
 // Adapted bodies: none.
 #include "CallbackDispatch_12bd020.h"
 
-// Initializes a local record, logs its fields, looks up its status code, and invokes callback.
+// Initializes a local record, passes its fields to three helpers, and invokes callback.
 void CallbackDispatch_12bd020::Function12bd020()
 {
     Record_12bd020 storage;
     Record_12bd020* const rec = storage.Init();
     Leaf_12bd020(rec->unk00, rec->unk10, rec->unk18);
-    Log_12bd020(rec->unk00);
-    const std::uint32_t code = Lookup_12bd020(rec->unk10);
+    Helper_12b2ef0(rec->unk00);
+    const std::uint32_t code = Compute_12b4840(rec->unk10);
     callback(code, rec->unk00, rec->unk08);
 }
