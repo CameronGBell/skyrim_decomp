@@ -5,7 +5,7 @@
 // 0x1419870 std::_Move_unchecked1<TextRecord141aaf0*, TextRecord141aaf0*>
 // TextRecord141aaf0: from TextRecord141aaf0.h, labelled there
 // std::_Move_unchecked1: GUESS(low); the loop of the toolchain's own header, whose code this is when used with the record
-// Adapted bodies: none
+// Adapted bodies: none in this unit; the moves of the record stand in TextRecord141aaf0.h, credited there.
 #pragma once
 
 #include <algorithm>

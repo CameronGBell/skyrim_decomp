@@ -5,7 +5,7 @@
 // 0x1419870 std::_Move_unchecked1<TextRecord141aaf0*, TextRecord141aaf0*>
 // CI hash: 0x1419870 ??$_Move_unchecked1@PEAVTextRecord141aaf0@@PEAV1@@std@@YAPEAVTextRecord141aaf0@@PEAV1@00U_General_ptr_iterator_tag@0@@Z
 // TextRecord141aaf0: from TextRecord141aaf0.h, labelled there
-// Adapted bodies: none
+// Adapted bodies: none in this unit; the moves of the record stand in TextRecord141aaf0.h, credited there.
 #include "TextRecord141aaf0_1419870.h"
 
 // guess: the loop that moves a run of these records towards the front.

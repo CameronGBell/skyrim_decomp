@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the body adapted from the sibling decompilation; community headers through the included ones; gamebryo/nianimation/NiAnimationKey_f602e0.h and gamebryo/nimain/Unlockef8b10.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the body adapted from the sibling decompilation; gamebryo/nianimation/NiAnimationKey_f602e0.h and gamebryo/nimain/Unlockef8b10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf6f670.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

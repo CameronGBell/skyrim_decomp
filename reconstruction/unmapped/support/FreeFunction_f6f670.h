@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the body adapted from the sibling decompilation; community headers through the included ones; gamebryo/nianimation/NiAnimationKey_f602e0.h and gamebryo/nimain/Unlockef8b10.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the body adapted from the sibling decompilation; gamebryo/nianimation/NiAnimationKey_f602e0.h and gamebryo/nimain/Unlockef8b10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf6f670.
 // Functionf6f670, keys, count, stride, current, next, key, rotation, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
