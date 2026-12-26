@@ -1,7 +1,10 @@
 """Recheck accepted functions in units that include edited reconstruction source."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+import os
 from pathlib import Path
+import posixpath
+import re
 import shutil
 import subprocess
 import tarfile
@@ -77,6 +80,35 @@ def source_tree(ctx, head, work):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target, follow_symlinks=False)
     yield root
+
+
+INCLUDE = re.compile(rb'#\s*include\s*(?:"([^"]+)"|<([^>]+)>)')
+
+
+def unused_additions(ctx, head, changes):
+    """True when every change is a new file and no file outside the change names one of them in an include.
+
+    No accepted unit can then see the change, and that is the usual batch of new functions. Loading every accepted
+    record and copying the whole source tree out, which the full recheck needs, would take minutes to say so.
+    `affected_units` matches includes by file name as well, so a name that is not found here has no user there.
+    """
+    if not all(status == 'A' for status in changes.values()):
+        return False
+    added = {posixpath.basename(name).encode() for name in changes}
+    # A file outside `changes` is the same in the working tree as in the commit it is read from here.
+    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', r'^[[:space:]]*#[[:space:]]*include', head or 'HEAD',
+                            '--', 'reconstruction'], cwd=ctx.repo, capture_output=True)
+    if found.returncode > 1:
+        return False
+    for line in found.stdout.splitlines():
+        where, _, text = line.partition(b'\0')
+        include = INCLUDE.search(text)
+        if not include:  # an include spelled through a macro or a continued line: let the full recheck resolve it
+            return False
+        name = posixpath.basename(posixpath.normpath(include[1] or include[2]))
+        if name in added and os.fsdecode(where.partition(b':')[2]) not in changes:
+            return False
+    return True
 
 
 def affected_units(root, records, changes):
@@ -173,6 +205,8 @@ class _MsvcNameScanner:
         self.pos = 0
         self.tags = set()
         self.returns = None  # (start, end) of the return type
+        self.has_function_pointer = False
+        self.params = []  # (start, end) of each parameter of the function itself
 
     def _peek(self):
         return self.s[self.pos] if self.pos < self.n else ''
@@ -298,6 +332,7 @@ class _MsvcNameScanner:
             self.pos += 1
             if self._peek() == '6':
                 # Function pointer: P6<cc><ret><params>@Z
+                self.has_function_pointer = True
                 self.pos += 1
                 if self._peek() not in self._CC_CHARS:
                     return False
@@ -324,7 +359,7 @@ class _MsvcNameScanner:
             return True
         return False
 
-    def _parse_params(self):
+    def _parse_params(self, spans=None):
         if self._eat('X'):
             return self._eat('Z')
         while self.pos < self.n:
@@ -332,8 +367,11 @@ class _MsvcNameScanner:
                 return self._eat('Z')
             if self._eat('Z'):
                 return True
+            start = self.pos
             if not self._parse_type():
                 return False
+            if spans is not None:
+                spans.append((start, self.pos))
         return False
 
     def parse_function(self):
@@ -349,7 +387,7 @@ class _MsvcNameScanner:
             if not self._parse_type():
                 return None
             self.returns = (start, self.pos)
-        if not self._parse_params():
+        if not self._parse_params(self.params):
             return None
         return self.tags if self.pos == self.n else None
 
@@ -394,13 +432,49 @@ def _is_return_type_only_variant(old_symbol, new_symbol):
     return head == new_head and tail == new_tail and old != new and {old, new} <= _PLAIN_TYPES
 
 
+def _is_added_parameters_variant(old_symbol, new_symbol):
+    """True when the new name only has more trailing parameters than the old one (#4699).
+
+    Added parameters are plain types, pointers or references: none that the callee would have to destroy.
+    """
+    found = []
+    nested = False  # a function pointer's own parameters are numbered too, so `seen` below cannot resolve a digit
+    for symbol in (old_symbol, new_symbol):
+        scanner = _MsvcNameScanner(symbol)
+        if scanner.parse_function() is None:
+            return False
+        params = [symbol[start:end] for start, end in scanner.params]
+        start = scanner.params[0][0] if params else len(symbol) - 2  # no parameters: 'XZ'
+        if symbol[start + sum(map(len, params)):] != ('@Z' if params else 'XZ'):
+            return False  # variadic
+        nested = nested or scanner.has_function_pointer
+        found.append((symbol[:start], params))
+    (head, old), (new_head, new) = found
+    if head != new_head or len(new) <= len(old) or new[:len(old)] != old:
+        return False
+    # A digit repeats an earlier parameter type that is longer than one letter, counted in order.
+    seen = [p for p in new if len(p) > 1 and not p.isdigit()]
+    for param in new[len(old):]:
+        if param.isdigit():
+            if nested or int(param) >= len(seen):
+                return False
+            param = seen[int(param)]
+        if param not in _PLAIN_TYPES - {'X'} and param[0] not in 'PQRSA':
+            return False
+    return True
+
+
 def _is_allowed_symbol_change(old_symbol, new_symbol):
     """A recorded symbol of an accepted function may move this way, if the bytes still match."""
-    return _is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+    return (_is_keyword_only_variant(old_symbol, new_symbol) or _is_return_type_only_variant(old_symbol, new_symbol)
+            or _is_added_parameters_variant(old_symbol, new_symbol))
 
 
-def _moved_symbol_match(blob, symbol, target, hashes):
-    """The unique code-section symbol that is an allowed change of `symbol` and still hash-matches, else None."""
+def _moved_symbol_match(blob, symbol, target, hashes, recorded=()):
+    """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None.
+
+    `recorded` symbols belong to the unit's accepted functions already and are no candidates.
+    """
     from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
     try:
         obj = CoffObject(blob)
@@ -410,18 +484,13 @@ def _moved_symbol_match(blob, symbol, target, hashes):
                 continue
             if not (obj.section(sym.section).flags & SCN_CNT_CODE):
                 continue
-            if _is_allowed_symbol_change(symbol, sym.name):
+            if sym.name not in recorded and _is_allowed_symbol_change(symbol, sym.name):
                 matches.append(sym.name)
+        # An unrelated overload can be an allowed change too; only the bytes tell them apart.
+        matches = [name for name in matches if hashes.candidate(blob, name, target) == 'hash-match']
     except (ValueError, Reject):
         return None
-    if len(matches) != 1:
-        return None
-    alt = matches[0]
-    try:
-        verdict = hashes.candidate(blob, alt, target)
-    except (ValueError, Reject):
-        return None
-    return alt if verdict == 'hash-match' else None
+    return matches[0] if len(matches) == 1 else None
 
 
 def compare_units(ctx, root, work, units, manifest):
@@ -466,6 +535,8 @@ def compare_units(ctx, root, work, units, manifest):
                 lacking = getattr(exc, 'data', {}).get('toolset')
                 failure = f'toolset {lacking} not installed' if lacking else 'compile or include check failed'
         rows = []
+        recorded = {run['report'].get('function', {}).get('symbol')
+                    for _fn, record in refs for run in (record.get('runs') or [])[:1]}
         for fn, record in refs:
             rva = fn['rva']
             row = dict(rva=hex(rva), name=fn.get('name'), unit=unit, includes=causes,
@@ -484,12 +555,12 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject) as exc:
-                        alt = (_moved_symbol_match(blob, symbol, target, hashes)
+                        alt = (_moved_symbol_match(blob, symbol, target, hashes, recorded)
                                if isinstance(exc, Reject) and exc.reason == 'function-symbol-missing'
                                else None)
                         if alt is not None:
                             row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
-                                       reason='symbol changed (class/struct keyword or return type); bytes match')
+                                       reason='symbol changed (keyword, return type or added parameters); bytes match')
                         else:
                             row['reason'] = 'accepted symbol or object layout changed'
                     else:
@@ -512,7 +583,7 @@ def recheck(ctx, files, head):
                and Path(name).suffix in ('.h', '.hpp', '.inl', '.inc', '.cpp')}
     started = time.monotonic()
     units, rows = [], []
-    if changes:
+    if changes and not unused_additions(ctx, head, changes):
         records = accepted_records(ctx.repo)
         if records:
             ctx.private.mkdir(parents=True, exist_ok=True)
