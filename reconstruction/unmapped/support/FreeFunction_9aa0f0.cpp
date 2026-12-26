@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations of skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h, leaves/ScriptParseCommands_01.h, bsmain/SettingT_c3a80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/interface/FxDelegateArgs_94bb30.h and skyrim/interface/GFxValue_9a8880.h, labelled there; the names of two values as the merged leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h give them, neither of which is included).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // 0x9aa0f0 Function9aa0f0
