@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9b056da2c58647efcd32af747be5ca1ecf84cc6f8e93940901a745d0fa33fd2.json",
+  "versions": [
+    {
+      "sha256": "b9b056da2c58647efcd32af747be5ca1ecf84cc6f8e93940901a745d0fa33fd2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load@TESFurniture_26e170@@QEAA_NPEAVTESFile_26e170@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?InitLoad_1e6900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z",
+        "?SetFormFlag_1e60b0@TESFurniture_26e170@@QEAAX_N@Z",
+        "?GetCurrentSubRecordType@TESFile_26e170@@QEAAHXZ",
+        "?ReadData@TESFile_26e170@@QEAA_NPEAXI@Z",
+        "?LoadActivatorPart_279900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z",
+        "?SetMarkerEntryPoints_26efc0@TESFurniture_26e170@@QEAAXII@Z",
+        "?SetMarkerDisabledPoints_26ee20@TESFurniture_26e170@@QEAAXII@Z",
+        "?SeekNextSubrecord@TESFile_26e170@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

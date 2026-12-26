@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1225bf7f964385141fe3500c3cc6395903ad011bda2b2632c3a73d3db4c0294e.json",
+  "versions": [
+    {
+      "sha256": "1225bf7f964385141fe3500c3cc6395903ad011bda2b2632c3a73d3db4c0294e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ExecuteCompareEqual@CodeTasklet_14d1e60@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteArrayLength@CodeTasklet_14d1e60@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?ExecuteArraySetElement@CodeTasklet_14d1e60@Internal@BSScript@@QEAAXAEAVInstructionReader@23@@Z",
+        "?Read@Operand@Internal@BSScript@@QEAA_NAEAVInstructionReader@23@EE@Z",
+        "?LoadOperand@CodeTasklet@Internal@BSScript@@QEAA_NAEBVOperand@23@AEAVVariable@3@@Z",
+        "?g_str_1b2c060@@3QBDB",
+        "?WriteTrace@Stack@BSScript@@QEAAXPEBDW4Severity@ErrorLogger@2@PEADI@Z",
+        "?PostError@ErrorLogger@BSScript@@QEAAXPEBDW4Severity@12@@Z",
+        "?IsNoneValue@CodeTasklet_14d1e60@Internal@BSScript@@SA_NAEBVVariable@3@@Z",
+        "?StoreValue@CodeTasklet@Internal@BSScript@@QEAAXAEBVOperand@23@AEBVVariable@3@_N2I@Z",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "?CompareValues@CodeTasklet_14d1e60@Internal@BSScript@@QEAAHAEBVVariable@3@0@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1Operand@Internal@BSScript@@QEAA@XZ",
+        "??1Variable@BSScript@@QEAA@XZ",
+        "?g_str_1b2c2a0@@3QBDB",
+        "?GetArray@Variable@BSScript@@QEBAAEBV?$BSTSmartPointer@VArray@BSScript@@@@XZ",
+        "??1Array@BSScript@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1?$BSTSmartPointer@VArray@BSScript@@@@QEAA@XZ",
+        "?g_str_1b2c2d8@@3QBDB"
+      ]
+    }
+  ]
+}

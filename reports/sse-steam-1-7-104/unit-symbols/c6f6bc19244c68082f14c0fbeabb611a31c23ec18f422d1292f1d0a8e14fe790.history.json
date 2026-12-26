@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6f6bc19244c68082f14c0fbeabb611a31c23ec18f422d1292f1d0a8e14fe790.json",
+  "versions": [
+    {
+      "sha256": "c6f6bc19244c68082f14c0fbeabb611a31c23ec18f422d1292f1d0a8e14fe790",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReturnToMainMenu@MainMenu_95a8f0@@SAX_N@Z",
+        "?GetProcessUtility@BSWin32SystemUtility_95a8f0@@SAPEAV1@XZ",
+        "?Function1599440@BSWin32SystemUtility_95a8f0@@QEBA_NXZ",
+        "?g_unk_3258220@@3PEAXEA",
+        "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA",
+        "?g_menuManager_95a8f0@@3PEAVMenuManager_95a8f0@@EA",
+        "?IsMenuOpen@MenuManager_95a8f0@@QEBA_NAEBVBSFixedString@@@Z",
+        "?Function98dd00@@YAXPEAX_NM1M@Z",
+        "?SendMenuMessage@@YAXAEBVBSFixedString@@W4UIMessageType_95a8f0@@_N@Z",
+        "?g_unk_3258208@@3_NA",
+        "?Function15993d0@BSWin32SystemUtility_95a8f0@@QEAA_NXZ",
+        "?g_dataHandler_95a8f0@@3PEAVTESDataHandler_95a8f0@@EA",
+        "?Function1bfa00@TESDataHandler_95a8f0@@QEAA_N_N@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?ReadPluginsTxt@TESDataHandler_95a8f0@@SAXAEAV?$OwningArray5b6ed0@VBSFixedString@@VBSTArrayHeapAllocator@@@@_N@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?FindModByFileName@TESDataHandler_95a8f0@@QEBAPEAVTESFile_95a8f0@@PEBD@Z",
+        "?SetChecked@TESFile_95a8f0@@QEAAX_N@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?WritePluginsTxt@TESDataHandler_95a8f0@@SAXAEAV?$OwningArray5b6ed0@PEAVTESFile_95a8f0@@VBSTArrayHeapAllocator@@@@@Z",
+        "?g_main_95a8f0@@3PEAVMain_95a8f0@@EA",
+        "?FreeStorage@@YAXAEAVBSTArrayHeapAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@VBSFixedString@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@PEAVTESFile_95a8f0@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

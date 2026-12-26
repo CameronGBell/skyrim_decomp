@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Load@TESFurniture_26e170@@QEAA_NPEAVTESFile_26e170@@@Z": {
+      "rva": 2548080,
+      "size": 603
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?InitLoad_1e6900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z": {
+      "rva": 1992960,
+      "size": null
+    },
+    "?SetFormFlag_1e60b0@TESFurniture_26e170@@QEAAX_N@Z": {
+      "rva": 1990832,
+      "size": null
+    },
+    "?GetCurrentSubRecordType@TESFile_26e170@@QEAAHXZ": {
+      "rva": 1891344,
+      "size": null
+    },
+    "?ReadData@TESFile_26e170@@QEAA_NPEAXI@Z": {
+      "rva": 1891600,
+      "size": null
+    },
+    "?LoadActivatorPart_279900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z": {
+      "rva": 2595072,
+      "size": null
+    },
+    "?SetMarkerEntryPoints_26efc0@TESFurniture_26e170@@QEAAXII@Z": {
+      "rva": 2551744,
+      "size": null
+    },
+    "?SetMarkerDisabledPoints_26ee20@TESFurniture_26e170@@QEAAXII@Z": {
+      "rva": 2551328,
+      "size": null
+    },
+    "?SeekNextSubrecord@TESFile_26e170@@QEAA_NXZ": {
+      "rva": 1891424,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@TESFurniture_26e170@@QEAA_NPEAVTESFile_26e170@@@Z",
+        "rva": "0x26e170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitLoad_1e6900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z",
+        "rva": "0x1e6900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFormFlag_1e60b0@TESFurniture_26e170@@QEAAX_N@Z",
+        "rva": "0x1e60b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentSubRecordType@TESFile_26e170@@QEAAHXZ",
+        "rva": "0x1cdc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadData@TESFile_26e170@@QEAA_NPEAXI@Z",
+        "rva": "0x1cdd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadActivatorPart_279900@TESFurniture_26e170@@QEAAXPEAVTESFile_26e170@@@Z",
+        "rva": "0x279900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMarkerEntryPoints_26efc0@TESFurniture_26e170@@QEAAXII@Z",
+        "rva": "0x26efc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMarkerDisabledPoints_26ee20@TESFurniture_26e170@@QEAAXII@Z",
+        "rva": "0x26ee20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SeekNextSubrecord@TESFile_26e170@@QEAA_NXZ",
+        "rva": "0x1cdc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

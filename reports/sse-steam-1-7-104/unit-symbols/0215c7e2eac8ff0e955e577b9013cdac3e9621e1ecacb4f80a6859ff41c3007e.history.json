@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0215c7e2eac8ff0e955e577b9013cdac3e9621e1ecacb4f80a6859ff41c3007e.json",
+  "versions": [
+    {
+      "sha256": "0215c7e2eac8ff0e955e577b9013cdac3e9621e1ecacb4f80a6859ff41c3007e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadGame@TESLeveledList_1ea490@@QEAAXPEAVBGSLoadFormBuffer_1ea490@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?ClearScriptAddedObjects_1e9ff0@TESLeveledList_1ea490@@QEAAXXZ",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadFormID@BGSLoadFormBuffer_1ea490@@QEAAXAEAI@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "?GetForm@BGSLoadFormData_1ea490@@QEAAPEAVTESForm@@XZ",
+        "?CreateScriptAddedObject_1e8a60@TESLeveledList_1ea490@@QEAAPEAULEVELED_OBJECT_1ea490@@GGPEAVTESForm@@PEAX@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
