@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1d8fb7c67d2d150e6888c3034e5dd4b91dc62b4ed46518c1e983d5829590d61.json",
+  "versions": [
+    {
+      "sha256": "f1d8fb7c67d2d150e6888c3034e5dd4b91dc62b4ed46518c1e983d5829590d61",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?allocSegmentLocked@AllocEngine_1194c00@HeapPT@Scaleform@@QEAAPEAUHeapSegment_1194c00@Heap@3@I_K00PEA_N@Z",
+        "?g_heapRoot_1194c00@@3PEAUHeapRoot_1194c00@HeapPT@Scaleform@@EA",
+        "?allocSegment@AllocEngine_1194c00@HeapPT@Scaleform@@AEAAPEAUHeapSegment_1194c00@Heap@3@I_K00PEA_N@Z"
+      ]
+    }
+  ]
+}
