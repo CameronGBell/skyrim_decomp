@@ -217,7 +217,7 @@ extern const char kText_1804458[17];
 extern const char kText_1804470[15];
 extern const char kText_1b54478[5];
 
-// The text of bsFaceGenNiNodeSkinned, kept in a variable of the game rather than written here.
+// The constructor takes the text of bsFaceGenNiNodeSkinned from this pointer; the other texts are arrays.
 extern const char* g_skinnedNodeName;
 
 // Texts that are constants of the game, declared here and defined elsewhere.

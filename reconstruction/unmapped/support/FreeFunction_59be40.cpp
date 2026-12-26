@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: StbImageA::stbi__idct_block, StbImageA::stbi__YCbCr_to_RGB_row, stb_image.h at 21866938, MIT
+// Adapted bodies: StbImageA::stbi__idct_block, StbImageA::stbi__YCbCr_to_RGB_row, stb_image.h at 21866938, MIT; lines that changed after version 2.05 are in the form of nothings/stb@947bdcd0
 // stbi__clamp, stbi__f2f, stbi__fsh, STBI__IDCT_1D: COMMUNITY(nothings/stb@21866938, MIT)
 // x, s0, s1, s2, s3, s4, s5, s6, s7, t0, t1, t2, t3, p1, p2, p3, p4, p5, x0, x1, x2, x3, i, val, v, o, d, dcterm, y_fixed, r, g, b, cr, cb: COMMUNITY(nothings/stb@21866938, MIT)
 // stbi__float2fixed: from unmapped/support/FreeFunction_5a37c0.h, labelled there
