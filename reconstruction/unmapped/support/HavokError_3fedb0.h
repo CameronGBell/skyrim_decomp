@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// HavokError_3fedb0::enableReport, hkFileLine, m_file, m_line, m_disabledReports, m_disabledAssertIds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// HavokError_3fedb0::enableReport, hkFileLine, m_file, m_line, m_disabledReports: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // HavokError_3fedb0, hkError_3fedb0, hkArray_3fedb0, hkMemoryAllocator_3fedb0, hkMemoryRouter_3fedb0, CompareIgnoringCase_3fedb0, g_hkMemoryRouterTlsSlot: GUESS(low); removes a matching file/line entry from the disabled Havok reports array
 #pragma once
 

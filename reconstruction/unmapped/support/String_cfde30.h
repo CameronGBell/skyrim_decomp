@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Scaleform::String_cfde30::AppendString, DataDesc, GetSize, AddRef, Release, GetHeapType, GetData, SetData, GetHeap, AllocDataCopy1, HeapType, HT_Global, HT_Local, HT_Dynamic, HT_Mask, Size, RefCount, Data, pData, HeapTypeBits, pHeap, GetEncodeStringSize, EncodeString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Scaleform::String_cfde30::AppendString, DataDesc, GetSize, Release, GetHeapType, GetData, SetData, GetHeap, AllocDataCopy1, HeapType, HT_Global, HT_Local, HT_Dynamic, HT_Mask, Size, RefCount, pData, HeapTypeBits, pHeap, GetEncodeStringSize, EncodeString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // Scaleform, String_cfde30, MemoryHeap_cfde30, g_globalHeap_cfde30: GUESS(low); appends a wide string encoded as UTF-8 to a Scaleform string
 #pragma once
 
@@ -63,7 +63,8 @@ public:
 
         UPInt Size;
         int RefCount;
-        char Data[1];
+        // Returns pointer to the UTF-8 character storage immediately following the header.
+        char* GetChars() { return reinterpret_cast<char*>(this) + sizeof(UPInt) + sizeof(int); }
     };
 
     // Extracts the two-bit heap type tag from HeapTypeBits.

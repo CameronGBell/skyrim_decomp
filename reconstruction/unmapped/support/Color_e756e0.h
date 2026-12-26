@@ -2,28 +2,11 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::Render::Color_e756e0::GetHSV, GetRed, GetGreen, GetBlue, GetRGBFloat, Rgb32, Channels, Red, Green, Blue, Alpha: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Scaleform, Render, Color_e756e0, Alg: GUESS(low); converts packed BGRA color channels to hue, saturation, and value floats
+// Scaleform, Render, Color_e756e0: GUESS(low); converts packed BGRA color channels to hue, saturation, and value floats
 #pragma once
 
 namespace Scaleform
 {
-namespace Alg
-{
-// Returns the lesser of a and b.
-template <class T>
-inline T Min(T a, T b)
-{
-    return (a < b) ? a : b;
-}
-
-// Returns the greater of a and b.
-template <class T>
-inline T Max(T a, T b)
-{
-    return (a > b) ? a : b;
-}
-}
-
 namespace Render
 {
 class Color_e756e0

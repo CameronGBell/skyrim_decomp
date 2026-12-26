@@ -5,6 +5,8 @@
 // 0xcfde30 Scaleform::String_cfde30::AppendString
 // CI hash: 0xcfde30 ?AppendString@String_cfde30@Scaleform@@QEAAXPEB_W_J@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_4_o2.cpp:158
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::GetSize (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1 resembles DataDesc::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: Scaleform::String_cfde30::AppendString.
 #include "String_cfde30.h"
 
@@ -20,8 +22,8 @@ void String_cfde30::AppendString(const wchar_t* pstr, __int64 len)
     UPInt oldSize = pdata->GetSize();
     UPInt encodeSize = (UPInt)UTF8Util::GetEncodeStringSize(pstr, len);
 
-    DataDesc* pnewData = AllocDataCopy1(GetHeap(), oldSize + encodeSize, 0, pdata->Data, oldSize);
-    UTF8Util::EncodeString(pnewData->Data + oldSize, pstr, len);
+    DataDesc* pnewData = AllocDataCopy1(GetHeap(), oldSize + encodeSize, 0, pdata->GetChars(), oldSize);
+    UTF8Util::EncodeString(pnewData->GetChars() + oldSize, pstr, len);
     SetData(pnewData);
     pdata->Release();
 }

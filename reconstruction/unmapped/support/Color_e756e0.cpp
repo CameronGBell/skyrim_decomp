@@ -17,8 +17,10 @@ void Color_e756e0::GetHSV(float* ph, float* ps, float* pv) const
 {
     float red, green, blue;
     GetRGBFloat(&red, &green, &blue);
-    float lowest = Alg::Min(red, Alg::Min(green, blue));
-    float highest = Alg::Max(red, Alg::Max(green, blue));
+    float minGB = (green < blue) ? green : blue;
+    float lowest = (red < minGB) ? red : minGB;
+    float maxGB = (green > blue) ? green : blue;
+    float highest = (red > maxGB) ? red : maxGB;
     float range = highest - lowest;
     *pv = highest;
     if (highest == 0)
