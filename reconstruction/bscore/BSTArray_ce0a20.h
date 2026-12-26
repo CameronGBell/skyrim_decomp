@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling game-code names and bodies, through matched units; 2013 map names; the image's type information; CrashLogger PDB names; community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
+// Source exposure: mixed (sibling game-code names and bodies, through matched units; 2013 map names; the image's type information; CrashLogger PDB names; community headers; the pinned image listing; locations in the FO4 sibling, reported by the origin check and not opened while drafting; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the community array header was read before drafting. Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, BSTSmallArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
@@ -40,6 +40,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140030000_f_o2.cpp:1033 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_e_o2.cpp:838 resembles BSTArray::CopyTo (found in a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() and BSTArray::AddUnchecked after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140240000_1_f4.cpp:109 resembles BSTArray::ClearAndFree (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:562 resembles BSTArray::RemoveFast (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// ClearAndFree, RemoveFast, SetRoom, AddCopies, BSTArrayHeapAllocator::Deallocate, a_start, tail, moved, wanted, ok: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -102,6 +105,8 @@ public:
 
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce0cd0, declared only
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize);  // callee at 0xce0d50, declared only
+
+    void Deallocate();  // callee at 0xce0ed0, declared only
 
     void* QBuffer() const { return pBuffer; }
 
@@ -369,6 +374,41 @@ public:
             DestructItems(0, this->QSize());
             this->iSize = 0;
         }
+    }
+
+    // Destroys all elements and gives the storage back.
+    void ClearAndFree()
+    {
+        if (QItems()) {
+            DestructItems(0, this->QSize());
+            this->Deallocate();
+            this->iSize = 0;
+        }
+    }
+
+    // Removes elements by moving the array's last ones into the gap; the order is not kept.
+    void RemoveFast(std::uint32_t a_start, std::uint32_t a_count)
+    {
+        const std::uint32_t tail = this->QSize() - a_start - a_count;
+        const std::uint32_t moved = tail < a_count ? tail : a_count;
+        DestructItems(a_start, a_count);
+        this->MoveItems(QItems(), a_start, this->QSize() - moved, moved, sizeof(T));
+        this->iSize -= a_count;
+    }
+
+    // Asks for room for a_count elements whatever the room is now; false without memory.
+    bool SetRoom(std::uint32_t a_count) { return this->SetAllocSize(Functor(this), this->iAllocSize, a_count, sizeof(T)); }
+
+    // Appends a_count copies of a_item; false without memory.
+    bool AddCopies(std::uint32_t a_count, const T& a_item)
+    {
+        const std::uint32_t wanted = this->QSize() + a_count;
+        const bool ok = SetRoom(wanted);
+        if (ok) {
+            ConstructItems(this->QSize(), a_count, a_item);
+            this->iSize += a_count;
+        }
+        return ok;
     }
 
     // Makes room for a_count elements; false without memory.

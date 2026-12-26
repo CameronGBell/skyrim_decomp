@@ -1,11 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private and other sibling decompilations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Pathing: EXE_RTTI; the class whose virtual table holds the functions
 // NavigationCell, PathingCells, CellNavigation, PathingEvent, g_pathingCells: GUESS(low) STANDIN; the loaded world, its cells and what a cell keeps for pathing
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Update02, Update03, Update04, Update05, Update06, GetNavigation, GetLoadedCellCount: GUESS(low)
+// CellNavigation::meshes, ForEachNavigation: GUESS(low)
+// NavMesh: CRASHLOGGER_PDB(59818@2026.10.24)
 // interiorCell, loadedCells, unk00, unkC8, a_item: GUESS(low)
 #pragma once
+
+#include "../../bscore/BSScrapArray.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -13,14 +17,18 @@
 // What the pathing functions are told about; it is only handed on.
 class PathingEvent;
 
+class NavMesh;
+
 class CellNavigation
 {
 public:
-    void Update02(PathingEvent* const& a_item);  // callee at 0x4de010
+    void Update02(PathingEvent* const& a_item);  // compared: 0x4de010
     void Update03(PathingEvent* const& a_item);  // callee at 0x4ddb10
     void Update04(PathingEvent* const& a_item);  // callee at 0x4ddc50
     void Update05(PathingEvent* const& a_item);  // callee at 0x4ddd90
     void Update06(PathingEvent* const& a_item);  // callee at 0x4dded0
+
+    BSTArray<BSTSmartPointer<NavMesh>> meshes;  // 00
 };
 
 // Its data is not known; only the accessor is used.

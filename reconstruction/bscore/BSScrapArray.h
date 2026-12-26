@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit; other sibling decompilations, one body read for comparison, else only as the names and places cited below).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; names and one body from the sibling fo4-private, through a solved unit; other sibling decompilations, one body read for comparison, else only as the names and places cited below; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The counted pointer and the arrays with their constructors and growth step. bscore/BSTArray.h and bscore/BSTSmartPointer.h
@@ -39,7 +39,9 @@
 // BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const
 // BSTArrayHeapAllocator::Free: GUESS(low); as in bscore/BSTArray.h. The merged unit skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h defines the function as Clear of a keyword array
+// BSTSmartPointer(const BSTSmartPointer<Y>&): GUESS(low); the converting constructor of the community class
 // BSTSmartPointer::operator=, Functionce0c10, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124dd50.cpp:65 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -109,6 +111,15 @@ public:
     {
         if (_ptr) {
             _ptr->IncRef();
+        }
+    }
+
+    // Takes a reference to the object of a pointer to a derived type.
+    template <class Y>
+    BSTSmartPointer(const BSTSmartPointer<Y>& a_rhs) : _ptr(a_rhs.get())
+    {
+        if (a_rhs.get()) {
+            a_rhs.get()->IncRef();
         }
     }
 
