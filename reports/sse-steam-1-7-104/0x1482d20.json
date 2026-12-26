@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5ea6122ab62e6f15e381848d92bd4b714055f0f037ab391a0f117cbca7154160",
+        "object_sha256": "c875e015301bfbb621083fb6d951e6bd8998dba18f86338518c16a476c6d98c9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/unmapped/leaves/DeletingLeaf13826f0.h",
@@ -49,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "83e305e914c819d2624146c814f67d906a68f5a7",
+    "base_sha": "9f2ea300a6cbfafe831e1359749f6d8d8655f51f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e19689009f9ee63839cb502a98979c498609c30c",
+    "head_sha": "a3f80bb73cd609ae0df0951c79a89f780a5e77ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51914668634,
+    "run_id": 51946425966,
     "rva": "0x1482d20",
     "schema": 2,
-    "source_sha256": "ce61c127345d97a92e58d54fc08ad7c0bc344af7b3bf270b0b583f074a8ab5dd",
+    "source_sha256": "0d1c7a039ac9f10bcdc941662c5e89ed7a424038e96335860d56da62bebbe312",
     "status": "pass",
     "symbols": [
       "?AsyncSlot00@OnlineTask_1482d20@@UEAAXXZ"
@@ -112,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "23d7ea789ef9ed2a2539609ab537d0e9155b505bb895adef1521fc43880bd92d",
           "code_sections": 1,
-          "object_sha256": "5ea6122ab62e6f15e381848d92bd4b714055f0f037ab391a0f117cbca7154160"
+          "object_sha256": "c875e015301bfbb621083fb6d951e6bd8998dba18f86338518c16a476c6d98c9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/OnlineTask_1482d20.cpp",
-          "source_revision": "ce61c127345d97a92e58d54fc08ad7c0bc344af7b3bf270b0b583f074a8ab5dd"
+          "source_revision": "0d1c7a039ac9f10bcdc941662c5e89ed7a424038e96335860d56da62bebbe312"
         },
         "symbol_map_sha256": "cb85e002a69a270e80d6a835a425293ce8d277ee01f6ec22e8cfa9d9a255c22b",
         "target": {
@@ -188,7 +188,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/OnlineTask_1482d20.cpp",
-    "digest": "ce61c127345d97a92e58d54fc08ad7c0bc344af7b3bf270b0b583f074a8ab5dd",
+    "digest": "0d1c7a039ac9f10bcdc941662c5e89ed7a424038e96335860d56da62bebbe312",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/unmapped/leaves/DeletingLeaf13826f0.h",
