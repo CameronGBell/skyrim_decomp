@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "flag test spellings",
+        "single exit form",
+        "early-return guard",
+        "result declaration order",
+        "permuter 150 s"
+      ],
+      "still_differs": "the two pointer parameters and the result sit in rotated callee-saved registers and one register save is placed earlier, merging a return tail",
+      "suspected_cause": "unknown; also needs a one-argument condition check on skyrim_shared/conditions/TESCondition.h",
+      "best_similarity": 67.85,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

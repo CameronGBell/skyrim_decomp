@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f1c85acde848027e515a188f812d3796e6b91d69a30cd4c240c374c3805d880.json",
+  "versions": [
+    {
+      "sha256": "5f1c85acde848027e515a188f812d3796e6b91d69a30cd4c240c374c3805d880",
+      "base": null,
+      "added": [
+        "?BaseRowBlockFree@bhkThreadMemorySource_10e3910@@QEAAXAEAURow_10e3910@@PEAX@Z",
+        "?FreeBlockPage@bhkThreadMemorySource_10e3910@@QEAAXPEAUBlockPage_10e3910@@PEAUMegaBlockPage_10e3910@@@Z"
+      ]
+    }
+  ]
+}

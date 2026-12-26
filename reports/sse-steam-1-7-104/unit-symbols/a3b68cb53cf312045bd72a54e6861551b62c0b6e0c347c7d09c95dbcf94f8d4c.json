@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function4a6380@@YAXPEBUTarget_4a6380@@PEAVSaveBuffer_4a6380@@@Z": {
+      "rva": 4875136,
+      "size": 308
+    },
+    "?SaveDataEndian@SaveBuffer_4a6380@@QEAAXPEBXIII@Z": {
+      "rva": 6528768,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VRefObject_4a6380@@@@SA_NAEBV?$BSPointerHandle@VRefObject_4a6380@@@@AEAV?$NiPointer@VRefObject_4a6380@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?SaveForm@SaveBuffer_4a6380@@QEAAXPEBVForm_4a6380@@I@Z": {
+      "rva": 6527744,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRefObject_4a6380@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VRefObject_4a6380@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4a6380@@YAXPEBUTarget_4a6380@@PEAVSaveBuffer_4a6380@@@Z",
+        "rva": "0x4a6380",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveDataEndian@SaveBuffer_4a6380@@QEAAXPEBXIII@Z",
+        "rva": "0x639f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VRefObject_4a6380@@@@SA_NAEBV?$BSPointerHandle@VRefObject_4a6380@@@@AEAV?$NiPointer@VRefObject_4a6380@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveForm@SaveBuffer_4a6380@@QEAAXPEBVForm_4a6380@@I@Z",
+        "rva": "0x639b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRefObject_4a6380@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VRefObject_4a6380@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

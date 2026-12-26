@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e63901cea82f02146d05ddfb64386983d28ebab044b45bf0bf4950130e5fdfc2.json",
+  "versions": [
+    {
+      "sha256": "e63901cea82f02146d05ddfb64386983d28ebab044b45bf0bf4950130e5fdfc2",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?AllocSystemMemory@SystemHeap117c4b0@@QEAAPEAX_K@Z",
+        "?g_heapRoot333fdf0@@3PEAUSystemHeapRoot117c4b0@@EA"
+      ]
+    }
+  ]
+}

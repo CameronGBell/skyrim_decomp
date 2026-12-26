@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondf2d50@@YA_NPEAUGString_df2d50@@@Z": {
+      "rva": 14626128,
+      "size": 150
+    },
+    "?GetLength_df2d50@@YA_KPEAUGString_df2d50@@@Z": {
+      "rva": 13626176,
+      "size": null
+    },
+    "?GetCharAt_df2d50@@YAIPEAUGString_df2d50@@_J@Z": {
+      "rva": 13625856,
+      "size": null
+    },
+    "?Substring_df2d50@@YAPEBUGString_df2d50@@PEAU1@0I_K@Z": {
+      "rva": 13628720,
+      "size": null
+    },
+    "?CopyString_df2d50@@YAXPEAUGString_df2d50@@PEBU1@@Z": {
+      "rva": 13619696,
+      "size": null
+    },
+    "?g_globalHeap_df2d50@@3_KA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondf2d50@@YA_NPEAUGString_df2d50@@@Z",
+        "rva": "0xdf2d50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength_df2d50@@YA_KPEAUGString_df2d50@@@Z",
+        "rva": "0xcfeb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharAt_df2d50@@YAIPEAUGString_df2d50@@_J@Z",
+        "rva": "0xcfea00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Substring_df2d50@@YAPEBUGString_df2d50@@PEAU1@0I_K@Z",
+        "rva": "0xcff530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyString_df2d50@@YAXPEAUGString_df2d50@@PEBU1@@Z",
+        "rva": "0xcfd1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_df2d50@@3_KA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

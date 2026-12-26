@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab46f0c782241ed06333589e62eb503a46d90d6b14e2f2b07ddf883b489bdc87.json",
+  "versions": [
+    {
+      "sha256": "ab46f0c782241ed06333589e62eb503a46d90d6b14e2f2b07ddf883b489bdc87",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0TrainingMenu@@QEAA@XZ",
+        "??0IMenu116ed40@@QEAA@XZ",
+        "??_7TrainingMenu@@6BIMenu116ed40@@@",
+        "??_7TrainingMenu@@6BMenuEventSink985390@@@",
+        "?g_movieName19811b8@@3QBDB",
+        "?g_scaleform369b060@@3PEAVBSScaleformManager116fda0@@EA",
+        "?Function116fda0@BSScaleformManager116fda0@@QEAA_NPEAVIMenu116ed40@@AEAPEAVGFxMovieView985390@@PEBDIM@Z",
+        "?g_input3204b30@@3PEAVBSInputDeviceManagercf97b0@@EA",
+        "?Functioncf97b0@BSInputDeviceManagercf97b0@@QEAA_NXZ",
+        "?g_menuMode19811c8@@3QBDB",
+        "?Function935090@@YAXPEBD@Z",
+        "?g_menuEvents219e5c0@@3PEAUMenuEvents985390@@EA",
+        "?Function3ccde0@MenuEventSource3ccde0@@QEAAXPEAVMenuEventSink985390@@@Z",
+        "??1IMenu116ed40@@UEAA@XZ",
+        "??1MenuEventSink985390@@UEAA@XZ",
+        "??1TrainerPtr985390@@QEAA@XZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

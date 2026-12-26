@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8b27bf6620f7c4e1906b2e135913198d7870abeeb6a9531cb6461a681c2b3e06.json",
+  "versions": [
+    {
+      "sha256": "8b27bf6620f7c4e1906b2e135913198d7870abeeb6a9531cb6461a681c2b3e06",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function8d07e0@@YAXPEAXPEBUStack8d07e0@@PEAVBGSSaveGameBuffer@@@Z",
+        "?SaveReference@BGSSaveGameBuffer@@QEAAXPEAUReference8d07e0@@@Z",
+        "?Save@Area8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+        "?Save@Timer8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+        "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
+        "?Function11b8320@@YAXPEBUData_11b8320@@PEAUWriter_11b8320@@@Z",
+        "??1PathingStreamSaveGame@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fce383da7731e6bef246dc4fbb4f8325a995d4938c37f25f27f89848492ee083.json",
+  "versions": [
+    {
+      "sha256": "fce383da7731e6bef246dc4fbb4f8325a995d4938c37f25f27f89848492ee083",
+      "base": null,
+      "added": [
+        "?Arbitrate@?$MovementArbitrationAverage@M@@UEAA_NAEAV?$MovementArbitrationSource@M@@AEAM@Z"
+      ]
+    }
+  ]
+}

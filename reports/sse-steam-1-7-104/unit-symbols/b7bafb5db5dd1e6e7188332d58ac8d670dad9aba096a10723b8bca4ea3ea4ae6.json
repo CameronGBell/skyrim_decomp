@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function12bed50@@YA?AW4BNetResult@BSPlatform@@PEAVSearchOwner_12bed50@@PEBUSubject_12bed50@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z": {
+      "rva": 19656016,
+      "size": 307
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??_7?$_Func_impl_no_alloc@V<lambda_a82358fb221806301c421592459b0943>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@": {
+      "rva": 28175216,
+      "size": null
+    },
+    "?Start12c0980@SearchOwner_12bed50@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@PEBUSubject_12bed50@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z": {
+      "rva": 19663232,
+      "size": null
+    },
+    "?Wait_12b2be0@@YAH_K@Z": {
+      "rva": 19606496,
+      "size": null
+    },
+    "??1?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@QEAA@XZ": {
+      "rva": 19669056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12bed50@@YA?AW4BNetResult@BSPlatform@@PEAVSearchOwner_12bed50@@PEBUSubject_12bed50@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "rva": "0x12bed50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$_Func_impl_no_alloc@V<lambda_a82358fb221806301c421592459b0943>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "rva": "0x1adeb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Start12c0980@SearchOwner_12bed50@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@PEBUSubject_12bed50@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z",
+        "rva": "0x12c0980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Wait_12b2be0@@YAH_K@Z",
+        "rva": "0x12b2be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@QEAA@XZ",
+        "rva": "0x12c2040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

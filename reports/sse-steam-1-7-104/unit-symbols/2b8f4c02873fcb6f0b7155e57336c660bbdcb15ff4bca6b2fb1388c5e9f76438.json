@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function11eff00@BSNavmeshInfoMap@@QEAAXPEBUBSNavmeshInfo@@AEBUNiPoint3@@MAEAV?$BSTArray@PEBUBSNavmeshInfo@@VBSScrapArrayAllocator@@@@@Z": {
+      "rva": 18808576,
+      "size": 251
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "??_7FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@6B@": {
+      "rva": 28050200,
+      "size": null
+    },
+    "?TraverseConnectedNavmeshInfos@BSNavmeshInfoMap@@QEAAXAEBUBSNavmeshInfo@@AEAUIRecursiveVisitor@1@@Z": {
+      "rva": 18807072,
+      "size": null
+    },
+    "??1FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@UEAA@XZ": {
+      "rva": 18809264,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11eff00@BSNavmeshInfoMap@@QEAAXPEBUBSNavmeshInfo@@AEBUNiPoint3@@MAEAV?$BSTArray@PEBUBSNavmeshInfo@@VBSScrapArrayAllocator@@@@@Z",
+        "rva": "0x11eff00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@6B@",
+        "rva": "0x1ac0318",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TraverseConnectedNavmeshInfos@BSNavmeshInfoMap@@QEAAXAEBUBSNavmeshInfo@@AEAUIRecursiveVisitor@1@@Z",
+        "rva": "0x11ef920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FindPreferredConnectedNavmeshInfosWithinRadiusVisitor@@UEAA@XZ",
+        "rva": "0x11f01b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

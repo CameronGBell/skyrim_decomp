@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function692800@Actor@@QEAAMHH@Z": {
+      "rva": 6891520,
+      "size": 282
+    },
+    "?GetMovementType@TESRace@@QEAAPEAVBGSMovementType@@H@Z": {
+      "rva": 4088992,
+      "size": null
+    },
+    "?Function3e6390@TESRace@@QEAA_NPEAVBGSMovementType@@AEAUMaxSpeeds@Movement@@@Z": {
+      "rva": 4088720,
+      "size": null
+    },
+    "?CanRun@Actor@@QEAA_NXZ": {
+      "rva": 6767504,
+      "size": null
+    },
+    "?Function6bdda0@Actor@@QEAAMXZ": {
+      "rva": 7069088,
+      "size": null
+    },
+    "?GetMovementWeightEffect@Actor@@SAMM_N@Z": {
+      "rva": 4327584,
+      "size": null
+    },
+    "?GetScale@TESObjectREFR@@QEBAMXZ": {
+      "rva": 3043120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function692800@Actor@@QEAAMHH@Z",
+        "rva": "0x692800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMovementType@TESRace@@QEAAPEAVBGSMovementType@@H@Z",
+        "rva": "0x3e64a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3e6390@TESRace@@QEAA_NPEAVBGSMovementType@@AEAUMaxSpeeds@Movement@@@Z",
+        "rva": "0x3e6390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CanRun@Actor@@QEAA_NXZ",
+        "rva": "0x674390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6bdda0@Actor@@QEAAMXZ",
+        "rva": "0x6bdda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMovementWeightEffect@Actor@@SAMM_N@Z",
+        "rva": "0x4208a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetScale@TESObjectREFR@@QEBAMXZ",
+        "rva": "0x2e6f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

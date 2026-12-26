@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec6b1598e379be731afcde9c9e5f4e1f5e6121a5aba087cb521a716b95797472.json",
+  "versions": [
+    {
+      "sha256": "ec6b1598e379be731afcde9c9e5f4e1f5e6121a5aba087cb521a716b95797472",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5c3850@@YAXPEAUEffect_5c3850@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetOwner5d26e0@MagicTarget_5c3850@@QEAAPEAUActor_5c3850@@XZ",
+        "?GetSetting5bb090@Effect_5c3850@@QEAAPEAUEffectSetting_5c3850@@XZ",
+        "?Notify728540@Process_5c3850@@QEAAXPEAX@Z",
+        "?GetLeft6eb4a0@Process_5c3850@@QEAAPEAUForm_5c3850@@XZ",
+        "?GetRight6eb4b0@Process_5c3850@@QEAAPEAUForm_5c3850@@XZ",
+        "?g_equipMgr31a42f8@@3PEAUEquipMgr_5c3850@@EA",
+        "?UnequipObject6dcb00@EquipMgr_5c3850@@QEAAXPEAUActor_5c3850@@PEAUForm_5c3850@@PEAXI2_N3332@Z",
+        "?Unequip6dcfc0@EquipMgr_5c3850@@QEAAXPEAUActor_5c3850@@PEAX@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

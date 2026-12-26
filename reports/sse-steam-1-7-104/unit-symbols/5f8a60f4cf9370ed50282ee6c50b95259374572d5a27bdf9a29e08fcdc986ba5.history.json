@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f8a60f4cf9370ed50282ee6c50b95259374572d5a27bdf9a29e08fcdc986ba5.json",
+  "versions": [
+    {
+      "sha256": "5f8a60f4cf9370ed50282ee6c50b95259374572d5a27bdf9a29e08fcdc986ba5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0NavMeshSearch_8e1d60@@QEAA@PEAXAEBUSmartPtr_8e1d60@@@Z",
+        "??_7AStarSearchBase_8e1d60@@6B@",
+        "?g_closedTableEnd_8e1d60@@3IA",
+        "memset",
+        "??0ArrayBase_8e1d60@@QEAA@XZ",
+        "??_7NavMeshSearch_8e1d60@@6B@",
+        "?ReserveArrayA_8e1d60@@YAXPEAXI@Z",
+        "??0ReservedArrayB_8e1d60@@QEAA@I@Z",
+        "??1AStarSearchBase_8e1d60@@UEAA@XZ",
+        "??1SmartPtr_8e1d60@@QEAA@XZ",
+        "??1ReservedArrayA_8e1d60@@QEAA@XZ",
+        "??1ReservedArrayB_8e1d60@@QEAA@XZ",
+        "??1SearchOpenList_8e1d60@@QEAA@XZ",
+        "??1SearchClosedTable_8e1d60@@QEAA@XZ"
+      ]
+    }
+  ]
+}

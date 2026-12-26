@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4de6170a8b7b6111826caaec4bdeef1b9ff66d2d2cb153e446b27381394d7161.json",
+  "versions": [
+    {
+      "sha256": "4de6170a8b7b6111826caaec4bdeef1b9ff66d2d2cb153e446b27381394d7161",
+      "base": null,
+      "added": [
+        "?Functiondf2d50@@YA_NPEAUGString_df2d50@@@Z",
+        "?GetLength_df2d50@@YA_KPEAUGString_df2d50@@@Z",
+        "?GetCharAt_df2d50@@YAIPEAUGString_df2d50@@_J@Z",
+        "?Substring_df2d50@@YAPEBUGString_df2d50@@PEAU1@0I_K@Z",
+        "?CopyString_df2d50@@YAXPEAUGString_df2d50@@PEBU1@@Z",
+        "?g_globalHeap_df2d50@@3_KA"
+      ]
+    }
+  ]
+}

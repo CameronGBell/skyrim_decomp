@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84c55936eeee90faf2e764c94164cf7b5419dd9e5850c55fe33977e3677ac90f.json",
+  "versions": [
+    {
+      "sha256": "84c55936eeee90faf2e764c94164cf7b5419dd9e5850c55fe33977e3677ac90f",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Rehash@?$BSTScatterTable@UScatterTableTraits_450b70@@@@QEAAXXZ",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z"
+      ]
+    }
+  ]
+}

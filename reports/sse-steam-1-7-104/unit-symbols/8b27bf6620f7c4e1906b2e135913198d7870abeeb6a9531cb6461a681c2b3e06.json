@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function8d07e0@@YAXPEAXPEBUStack8d07e0@@PEAVBGSSaveGameBuffer@@@Z": {
+      "rva": 9242592,
+      "size": 117
+    },
+    "?SaveReference@BGSSaveGameBuffer@@QEAAXPEAUReference8d07e0@@@Z": {
+      "rva": 8736672,
+      "size": null
+    },
+    "?Save@Area8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z": {
+      "rva": 2756720,
+      "size": null
+    },
+    "?Save@Timer8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z": {
+      "rva": 7564944,
+      "size": null
+    },
+    "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z": {
+      "rva": 8045200,
+      "size": null
+    },
+    "?Function11b8320@@YAXPEBUData_11b8320@@PEAUWriter_11b8320@@@Z": {
+      "rva": 18580256,
+      "size": null
+    },
+    "??1PathingStreamSaveGame@@QEAA@XZ": {
+      "rva": 8045232,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8d07e0@@YAXPEAXPEBUStack8d07e0@@PEAVBGSSaveGameBuffer@@@Z",
+        "rva": "0x8d07e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveReference@BGSSaveGameBuffer@@QEAAXPEAUReference8d07e0@@@Z",
+        "rva": "0x854fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Save@Area8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+        "rva": "0x2a1070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Save@Timer8d07e0@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
+        "rva": "0x736e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
+        "rva": "0x7ac290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11b8320@@YAXPEBUData_11b8320@@PEAUWriter_11b8320@@@Z",
+        "rva": "0x11b8320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathingStreamSaveGame@@QEAA@XZ",
+        "rva": "0x7ac2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

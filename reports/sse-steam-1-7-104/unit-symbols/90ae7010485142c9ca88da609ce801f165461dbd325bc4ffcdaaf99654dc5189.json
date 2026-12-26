@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondb9bc0@@YA_NPEAUEnv_db9bc0@@PEAUObj_db9bc0@@1@Z": {
+      "rva": 14392256,
+      "size": 316
+    },
+    "?ToRefObject@Value_db9bc0@@QEAAPEAURefObject_db9bc0@@PEAUEnv_db9bc0@@@Z": {
+      "rva": 13689776,
+      "size": null
+    },
+    "?ToObject@Value_db9bc0@@QEAAPEAUObj_db9bc0@@PEAUEnv_db9bc0@@@Z": {
+      "rva": 13690352,
+      "size": null
+    },
+    "?ReleaseSlow@RefBase_db9bc0@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    },
+    "??1Value_db9bc0@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?RemoveElements@ArrayObj_db9bc0@@QEAAXHH@Z": {
+      "rva": 14078608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondb9bc0@@YA_NPEAUEnv_db9bc0@@PEAUObj_db9bc0@@1@Z",
+        "rva": "0xdb9bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToRefObject@Value_db9bc0@@QEAAPEAURefObject_db9bc0@@PEAUEnv_db9bc0@@@Z",
+        "rva": "0xd0e3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToObject@Value_db9bc0@@QEAAPEAUObj_db9bc0@@PEAUEnv_db9bc0@@@Z",
+        "rva": "0xd0e5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSlow@RefBase_db9bc0@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Value_db9bc0@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveElements@ArrayObj_db9bc0@@QEAAXHH@Z",
+        "rva": "0xd6d290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

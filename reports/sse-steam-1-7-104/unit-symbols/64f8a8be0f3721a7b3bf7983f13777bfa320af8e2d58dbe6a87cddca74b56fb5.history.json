@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64f8a8be0f3721a7b3bf7983f13777bfa320af8e2d58dbe6a87cddca74b56fb5.json",
+  "versions": [
+    {
+      "sha256": "64f8a8be0f3721a7b3bf7983f13777bfa320af8e2d58dbe6a87cddca74b56fb5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Predestroy@Actor@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?ClearUniqueActor@TESNPC@@SAXPEAVActor@@@Z",
+        "?Function164a40@ExtraDataList@@QEAAXPEAVBSSoundHandle@@@Z",
+        "?IsValid@BSSoundHandle@@QEBA_NXZ",
+        "?Functioncc9dd0@BSSoundHandle@@QEAA_NXZ",
+        "?Function164b30@ExtraDataList@@QEAAXPEAVBSSoundHandle@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?RemoveActorFromPlayercombatList@PlayerCharacter@@QEAAXPEAVActor@@@Z",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?IsClearingData@TESDataHandler@@QEAA_NXZ",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?RemoveReferenceMuzzleFlash@ProcessLists@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?Dispel@MagicTarget@@QEAAX_N@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?RemoveHeadTrackTarget@AIProcess@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?ReferDestructorNullOut@ProcessLists@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?NullOutTargetRef@ProcessLists@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?NullOutActorInCrimeList@ProcessLists@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?UnloadPermanentMagic@Actor@@QEAAXXZ",
+        "?CheckSummonedActor@Actor@@QEAAPEAVActiveEffect@@_N@Z",
+        "?DeleteCastPowers@Actor@@QEAAXXZ",
+        "?Set3D17fcd0@@YAXPEAVTESObjectREFR@@PEAVNiAVObject@@_N@Z",
+        "??1AIProcess@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?ClearMagicCasters@Actor@@QEAAXXZ",
+        "?Free@?$BSTSmallArrayHeapAllocator@$07@@QEAAXXZ",
+        "?Predestroy@TESObjectREFR@@UEAAXXZ",
+        "?Unload@MagicItem@@QEAAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

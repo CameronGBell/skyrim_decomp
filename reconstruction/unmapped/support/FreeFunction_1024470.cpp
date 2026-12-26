@@ -294,7 +294,7 @@ HRESULT GetMetadataFromTGAFile( LPCWSTR szFile, TexMetadata& metadata )
     return _DecodeTGAHeader( header, bytesRead, metadata, offset, 0 );
 }
 
-// Loads a picture from a TGA file in memory.
+// Decodes a TGA file held in memory into a new scratch image and, when metadata is not null, returns its size and format.
 HRESULT LoadFromTGAMemory( LPCVOID pSource, std::size_t size, TexMetadata* metadata, ScratchImage& image )
 {
     if ( !pSource || size == 0 )

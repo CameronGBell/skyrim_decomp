@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "__real@41200000": {
+      "rva": 28688000,
+      "size": null
+    },
+    "?Function11da7e0@@YAXPEBUCurvePath_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z3M43@Z": {
+      "rva": 18720736,
+      "size": 783
+    },
+    "?g_unsetPoint20ced88@@3UNiPoint3@@A": {
+      "rva": 34401672,
+      "size": null
+    },
+    "?g_pointOrigin331c458@@3UNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?Function190410@@YAXAEAUHermiteSegment_11da7e0@@AEBUNiPoint3@@111@Z": {
+      "rva": 1639440,
+      "size": null
+    },
+    "?Function11daaf0@@YAXPEBUHermiteSegment_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z1MI434@Z": {
+      "rva": 18721520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@41200000",
+        "rva": "0x1b5be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11da7e0@@YAXPEBUCurvePath_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z3M43@Z",
+        "rva": "0x11da7e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unsetPoint20ced88@@3UNiPoint3@@A",
+        "rva": "0x20ced88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3UNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function190410@@YAXAEAUHermiteSegment_11da7e0@@AEBUNiPoint3@@111@Z",
+        "rva": "0x190410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11daaf0@@YAXPEBUHermiteSegment_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z1MI434@Z",
+        "rva": "0x11daaf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

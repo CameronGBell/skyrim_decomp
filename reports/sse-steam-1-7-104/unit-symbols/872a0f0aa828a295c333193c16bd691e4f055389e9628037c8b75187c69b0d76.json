@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PushFrame@BSScriptStack_149e660@BSScript@@QEAA?AW4PushResult@12@AEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z": {
+      "rva": 21620320,
+      "size": 382
+    },
+    "?PushBlankFrame@BSScriptStack_149e660@BSScript@@AEAA?AW4PushResult@12@I_N@Z": {
+      "rva": 21628448,
+      "size": null
+    },
+    "?InitFrame@StackFrame_149e660@BSScript@@QEAA_NAEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z": {
+      "rva": 21613168,
+      "size": null
+    },
+    "?PopFrame@BSScriptStack_149e660@BSScript@@QEAA_NXZ": {
+      "rva": 21619744,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PushFrame@BSScriptStack_149e660@BSScript@@QEAA?AW4PushResult@12@AEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z",
+        "rva": "0x149e660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PushBlankFrame@BSScriptStack_149e660@BSScript@@AEAA?AW4PushResult@12@I_N@Z",
+        "rva": "0x14a0620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitFrame@StackFrame_149e660@BSScript@@QEAA_NAEBV?$BSTSmartPointer_149e660@VIFunction_149e660@BSScript@@@2@AEBV?$BSTSmartPointer_149e660@VObjectTypeInfo_149e660@BSScript@@@2@AEBVVariable_149e660@2@AEBV?$BSScrapArray_149e660@VVariable_149e660@BSScript@@@2@@Z",
+        "rva": "0x149ca70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopFrame@BSScriptStack_149e660@BSScript@@QEAA_NXZ",
+        "rva": "0x149e420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

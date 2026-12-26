@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/88c97f5edd9ba3f4250c53e09dab3a92ab524d790b3e4e8f4032b5b5dfac2977.json",
+  "versions": [
+    {
+      "sha256": "88c97f5edd9ba3f4250c53e09dab3a92ab524d790b3e4e8f4032b5b5dfac2977",
+      "base": null,
+      "added": [
+        "?Function15376b0@@YAXXZ",
+        "__xmm@80000000800000008000000080000000",
+        "?g_vec3436328@@3UVec3_15376b0@@A",
+        "?g_obj34362d8@@3PEAUTarget2D8_15376b0@@EA",
+        "?g_vec3436318@@3UVec3_15376b0@@A",
+        "?SetVectors@Target2D8_15376b0@@QEAAXAEBUVec3_15376b0@@0@Z",
+        "?g_obj3436220@@3PEAUTarget220_15376b0@@EA",
+        "?g_vec34362c0@@3UVec3_15376b0@@A",
+        "?g_obj34362e8@@3PEAUHolder2E8_15376b0@@EA",
+        "?g_state20d68b0@@3PEAUState8B0_15376b0@@EA",
+        "?g_vec331c458@@3UVec3_15376b0@@A",
+        "?Function14ec290@@YAXI@Z"
+      ]
+    }
+  ]
+}

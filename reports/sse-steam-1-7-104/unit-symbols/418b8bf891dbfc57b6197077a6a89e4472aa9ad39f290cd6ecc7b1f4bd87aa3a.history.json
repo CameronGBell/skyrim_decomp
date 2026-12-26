@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/418b8bf891dbfc57b6197077a6a89e4472aa9ad39f290cd6ecc7b1f4bd87aa3a.json",
+  "versions": [
+    {
+      "sha256": "418b8bf891dbfc57b6197077a6a89e4472aa9ad39f290cd6ecc7b1f4bd87aa3a",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@2f800000",
+        "__CxxFrameHandler3",
+        "?Function8f3410@@YAMPEAUActor_8f3410@@0@Z",
+        "_Init_thread_epoch",
+        "?GetFactor8f1ad0@@YAMPEAUActor_8f3410@@@Z",
+        "?g_pad20a1bb8@@3MA",
+        "?GetReach8669a0@@YAMPEAUActor_8f3410@@0@Z",
+        "?GetDistanceSq86a730@@YAMPEAUActor_8f3410@@0@Z",
+        "?g_max20a1b70@@3MA",
+        "?g_min20a1b88@@3MA",
+        "?Interpolate8f1b70@@YAMMMM@Z",
+        "?g_low20a1ba0@@3MA",
+        "?$TSS0@?1??Function8f3410@@YAMPEAUActor_8f3410@@0@Z@4HA",
+        "?generator@?1??Function8f3410@@YAMPEAUActor_8f3410@@0@Z@4VGenerator_ce4400@@A",
+        "?Functionce44e0@Generator_ce4400@@QEAAII@Z",
+        "_Init_thread_header",
+        "??0Generator_ce4400@@QEAA@XZ",
+        "??__Fgenerator@?1??Function8f3410@@YAMPEAUActor_8f3410@@0@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

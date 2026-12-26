@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateCollisionObject@BSFadeNode@@QEAAX_N@Z": {
+      "rva": 17216848,
+      "size": 29
+    },
+    "?SetCollisionState@BSFadeNode@@QEAAXAEBI@Z": {
+      "rva": 17217648,
+      "size": null
+    },
+    "??0BSFadeNode@@QEAA@XZ": {
+      "rva": 21912096,
+      "size": 43
+    },
+    "?Function14e6a10@BSFadeNode@@QEAAXE@Z": {
+      "rva": 21916176,
+      "size": 17
+    },
+    "??_7BSFadeNode@@6B@": {
+      "rva": 28503984,
+      "size": null
+    },
+    "?InitRuntimeData@BSFadeNode@@QEAAXXZ": {
+      "rva": 21913264,
+      "size": null
+    },
+    "??0NiNode@@QEAA@G@Z": {
+      "rva": 15604032,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateCollisionObject@BSFadeNode@@QEAAX_N@Z",
+        "rva": "0x106b550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCollisionState@BSFadeNode@@QEAAXAEBI@Z",
+        "rva": "0x106b870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFadeNode@@QEAA@XZ",
+        "rva": "0x14e5a20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function14e6a10@BSFadeNode@@QEAAXE@Z",
+        "rva": "0x14e6a10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSFadeNode@@6B@",
+        "rva": "0x1b2efb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitRuntimeData@BSFadeNode@@QEAAXXZ",
+        "rva": "0x14e5eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiNode@@QEAA@G@Z",
+        "rva": "0xee1940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

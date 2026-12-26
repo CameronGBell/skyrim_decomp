@@ -19,6 +19,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "ternary minimum (fixed the clamp)",
+        "greater-or-equal branch structure (fixed the indoor order)"
+      ],
+      "still_differs": "the compiler merges the two outdoor threshold tests into one select and folds the held-torch flag into the final call",
+      "suspected_cause": "statement shape not found; needs a Calendar GetHour declaration in skyrim_shared/world/Calendar.h and a larger shared character model",
+      "best_similarity": 44.6,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

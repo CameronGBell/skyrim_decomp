@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4da501df4d7e5f6179142ae2cd0f12e85238857adfe75fe3e99bc015a029962e.json",
+  "versions": [
+    {
+      "sha256": "4da501df4d7e5f6179142ae2cd0f12e85238857adfe75fe3e99bc015a029962e",
+      "base": null,
+      "added": [
+        "?Functione0c4b0@@YAXPEAULoadProcess_e0c4b0@@@Z",
+        "??0StringDHcfcc30@@QEAA@PEAX@Z",
+        "?ReadString@Stream_e0c4b0@@QEAAXPEAVName_e0c4b0@@@Z",
+        "?g_heap3275ae0@@3PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

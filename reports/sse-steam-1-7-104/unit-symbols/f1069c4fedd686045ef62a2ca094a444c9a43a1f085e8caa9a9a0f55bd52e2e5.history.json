@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1069c4fedd686045ef62a2ca094a444c9a43a1f085e8caa9a9a0f55bd52e2e5.json",
+  "versions": [
+    {
+      "sha256": "f1069c4fedd686045ef62a2ca094a444c9a43a1f085e8caa9a9a0f55bd52e2e5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function4640a0@@YAXPEAUExecState_4640a0@@PEAUProcessContext_4640a0@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_4640a0@@@@SA_NAEBV?$BSPointerHandle@UActor_4640a0@@@@AEAV?$NiPointer@UActor_4640a0@@@@@Z",
+        "?g_player_4640a0@@3PEAUActor_4640a0@@EA",
+        "?GetCurrentLocation@RefBase_4640a0@@QEBAPEAXXZ",
+        "??0StoryEvent_4640a0@@QEAA@PEAXPEAURefBase_4640a0@@1@Z",
+        "?GetStoryEventManager_36dc90@@YAPEAUStoryEventManager_4640a0@@XZ",
+        "?uiIndex@StoryEvent_4640a0@@2IA",
+        "?SendEvent@StoryEventManager_4640a0@@QEAAIIPEBX@Z",
+        "?IsPathingComplete@Actor_4640a0@@QEAA_NXZ",
+        "?g_pathRadius_4640a0@@3MB",
+        "?PathToReference@Actor_4640a0@@QEAAXPEAURefBase_4640a0@@MPEAX@Z",
+        "?Complete@ProcessContext_4640a0@@QEAAXXZ",
+        "??1?$NiPointer@UActor_4640a0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

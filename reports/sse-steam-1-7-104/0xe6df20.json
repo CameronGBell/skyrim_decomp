@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "92f903d43c4f4f5d0c2839bce526b77f1920f47a2303d3d08741e42ad5e06a97",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GHashSetBase_de8370.h",
+          "reconstruction/unmapped/support/LineMeshContainer_e6df20.cpp",
+          "reconstruction/unmapped/support/LineMeshContainer_e6df20.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "a4dbe6c133ace06890d32ace8238a3c4b7ceeebc",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "160221f9c849f56f7604ed2807c61fbb38f920e5",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "8081d90734d0538b812cbffd349c802f5ba5939076001493bd595f307b917775",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c46e9d4637371dc7a6d6e104c413c6e0a2a6d4d665c75f1edde7620f32787970",
+    "os": "windows",
+    "recipe_sha256": "929086d8f29db0b424a0df7b40092b0ffcf094dfb2f78936f3f3c6a0a4d75f6b",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51958991045,
+    "rva": "0xe6df20",
+    "schema": 2,
+    "source_sha256": "0a60aeddab46520b87cda1777245ee917b7eac2ce7a41a6de53575d3ecdb995a",
+    "status": "pass",
+    "symbols": [
+      "??_GLineMeshContainer_e6df20@@QEAAPEAXI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "8081d90734d0538b812cbffd349c802f5ba5939076001493bd595f307b917775",
+      "normalized_sha256": "c46e9d4637371dc7a6d6e104c413c6e0a2a6d4d665c75f1edde7620f32787970",
+      "rva": 15130400,
+      "size": 247
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/LineMeshContainer_e6df20.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xe6df20",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh-root-includes.json",
+    "sha256": "929086d8f29db0b424a0df7b40092b0ffcf094dfb2f78936f3f3c6a0a4d75f6b"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "db190aa06373fc126bb1a92a279c22b3d5187caa954ada74b7de97ba4f370151",
+          "code_sections": 1,
+          "object_sha256": "92f903d43c4f4f5d0c2839bce526b77f1920f47a2303d3d08741e42ad5e06a97"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 227,
+          "code_bytes_total": 247,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 15130400,
+          "size": 247,
+          "symbol": "??_GLineMeshContainer_e6df20@@QEAAPEAXI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "929086d8f29db0b424a0df7b40092b0ffcf094dfb2f78936f3f3c6a0a4d75f6b"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/LineMeshContainer_e6df20.cpp",
+          "source_revision": "0a60aeddab46520b87cda1777245ee917b7eac2ce7a41a6de53575d3ecdb995a"
+        },
+        "symbol_map_sha256": "4fef57f75e36068b4d6632657d888dd60bfd2e926e598d5af8219e6b80bd0bdc",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xe6df20"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/LineMeshContainer_e6df20.cpp",
+    "digest": "0a60aeddab46520b87cda1777245ee917b7eac2ce7a41a6de53575d3ecdb995a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GHashSetBase_de8370.h",
+      "reconstruction/unmapped/support/LineMeshContainer_e6df20.cpp",
+      "reconstruction/unmapped/support/LineMeshContainer_e6df20.h"
+    ]
+  },
+  "submitter": "flamingdoritos",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4fef57f75e36068b4d6632657d888dd60bfd2e926e598d5af8219e6b80bd0bdc.json",
+    "sha256": "4fef57f75e36068b4d6632657d888dd60bfd2e926e598d5af8219e6b80bd0bdc"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

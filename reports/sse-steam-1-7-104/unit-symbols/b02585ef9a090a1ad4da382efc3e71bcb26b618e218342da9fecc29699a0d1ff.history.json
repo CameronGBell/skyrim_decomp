@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b02585ef9a090a1ad4da382efc3e71bcb26b618e218342da9fecc29699a0d1ff.json",
+  "versions": [
+    {
+      "sha256": "b02585ef9a090a1ad4da382efc3e71bcb26b618e218342da9fecc29699a0d1ff",
+      "base": null,
+      "added": [
+        "?Function1328900@@YAXAEBURequestInfo_1328900@@AEAUPropertyMap_1328900@@@Z",
+        "?GetVal0_1328900@@YAPEBDXZ",
+        "?g_key0_1328900@@3QBDB",
+        "?Add@PropertyMap_1328900@@QEAAXPEBD0@Z",
+        "?GetMgrA_1328900@@YAPEAUMgrA_1328900@@XZ",
+        "?GetVal1@MgrA_1328900@@QEAAPEBDXZ",
+        "?g_key1_1328900@@3QBDB",
+        "?Format_1328900@@YAPEBDPEBX@Z",
+        "?g_key2_1328900@@3QBDB",
+        "?IsEmpty_1328900@@YA_NPEBD@Z",
+        "?g_key3_1328900@@3QBDB",
+        "?GetId@MgrA_1328900@@QEAAIXZ",
+        "?ToString_1328900@@YAPEBDI@Z",
+        "?g_key4_1328900@@3QBDB",
+        "?GetMgrB_1328900@@YAPEAUMgrB_1328900@@XZ",
+        "?GetVal2@MgrB_1328900@@QEAAPEBDXZ",
+        "?g_key5_1328900@@3QBDB",
+        "?GetInt_1328900@@YAIXZ",
+        "?g_key6_1328900@@3QBDB",
+        "?Add@PropertyMap_1328900@@QEAAXPEBDI@Z",
+        "?GetCtx_1328900@@YAPEAUCtxOuter_1328900@@XZ",
+        "?g_key7_1328900@@3QBDB",
+        "?g_key8_1328900@@3QBDB"
+      ]
+    }
+  ]
+}

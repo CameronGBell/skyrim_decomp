@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/755cd58fef6060d780e5c4e207c33d606d29ab1626788703f2a5d3827d5e7b1e.json",
+  "versions": [
+    {
+      "sha256": "755cd58fef6060d780e5c4e207c33d606d29ab1626788703f2a5d3827d5e7b1e",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?RemoveObjectHandle64f2a0@GarbageCollector_64f2a0@@QEAAXAEBI@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?MoveItems@BSTArrayBase@event_source_send@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}

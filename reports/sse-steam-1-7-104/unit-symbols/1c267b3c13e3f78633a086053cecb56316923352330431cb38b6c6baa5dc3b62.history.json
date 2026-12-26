@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c267b3c13e3f78633a086053cecb56316923352330431cb38b6c6baa5dc3b62.json",
+  "versions": [
+    {
+      "sha256": "1c267b3c13e3f78633a086053cecb56316923352330431cb38b6c6baa5dc3b62",
+      "base": null,
+      "added": [
+        "?Partition4bebd0@@YAIAEAUScrapIndexArray4bebd0@@AEBUArrayQuickSortFunctor@@II@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36e91f3a1d4c37a4646f5665ad78403435666409d57a626232ccd0e9265d50eb.json",
+  "versions": [
+    {
+      "sha256": "36e91f3a1d4c37a4646f5665ad78403435666409d57a626232ccd0e9265d50eb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function606750@@YAXPEAX0I@Z",
+        "?ClearOverlay_95b110@@YAXPEAX0@Z",
+        "?g_heapState_606750@@3IA",
+        "?g_heap_606750@@3UHeapAlloc_606750@@A",
+        "?InitOnce_cde810@HeapAlloc_606750@@QEAAXPEAI@Z",
+        "?Allocate_cde250@HeapAlloc_606750@@QEAAPEAX_KH_N@Z",
+        "??0MessageData_606750@@QEAA@XZ",
+        "?g_msgBody_606750@@3PEBDEB",
+        "?Set_10d710@String_606750@@QEAA_NPEBDI@Z",
+        "?g_msgButton_606750@@3PEBDEB",
+        "?Append_1447d0@ButtonList_606750@@QEAAXPEBD@Z",
+        "??_7Callback_606750@@6B@",
+        "?QueueMessage_962a90@@YAXPEAUMessageData_606750@@@Z",
+        "?Finish_607700@@YAXII@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9b04491ffe3372f8fe1106241dff788d47d3d819f1a5c8e15f95b52d858bb8e.json",
+  "versions": [
+    {
+      "sha256": "c9b04491ffe3372f8fe1106241dff788d47d3d819f1a5c8e15f95b52d858bb8e",
+      "base": null,
+      "added": [
+        "__real@41c00000",
+        "__real@3991a2b4",
+        "__real@c1c00000",
+        "__real@3f800000",
+        "__real@41400000",
+        "__real@c1400000",
+        "__real@3d2aaaab",
+        "?Update@Calendar@@QEAAXM@Z",
+        "?Function223420@@YAHH@Z",
+        "??$GetEventSource@UEvent_646e80@@@@YAPEAV?$BSTEventSource@UEvent_646e80@@@@XZ",
+        "?SendEvent@?$BSTEventSource@UEvent_646e80@@@@QEAAXPEBUEvent_646e80@@@Z"
+      ]
+    }
+  ]
+}

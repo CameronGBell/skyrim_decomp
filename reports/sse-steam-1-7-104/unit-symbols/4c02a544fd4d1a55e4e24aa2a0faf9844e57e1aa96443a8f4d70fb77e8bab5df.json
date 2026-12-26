@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Functionfc2e10@@YAXPEAUIOManager_fc2e10@@PEAUTask_fc2e10@@PEAX@Z": {
+      "rva": 16526864,
+      "size": 320
+    },
+    "?g_flag_fc2e10@@3EA": {
+      "rva": 53605740,
+      "size": null
+    },
+    "?RemoveTask_fc2e10@@YAXPEAUIOManager_fc2e10@@PEAUTask_fc2e10@@@Z": {
+      "rva": 16526656,
+      "size": null
+    },
+    "?WaitTask_fc2e10@@YAXPEAXPEAI@Z": {
+      "rva": 16536688,
+      "size": null
+    },
+    "??1SmartPtr_fc2e10@@QEAA@XZ": {
+      "rva": 16531712,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfc2e10@@YAXPEAUIOManager_fc2e10@@PEAUTask_fc2e10@@PEAX@Z",
+        "rva": "0xfc2e10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag_fc2e10@@3EA",
+        "rva": "0x331f56c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveTask_fc2e10@@YAXPEAUIOManager_fc2e10@@PEAUTask_fc2e10@@@Z",
+        "rva": "0xfc2d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WaitTask_fc2e10@@YAXPEAXPEAI@Z",
+        "rva": "0xfc5470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SmartPtr_fc2e10@@QEAA@XZ",
+        "rva": "0xfc4100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond651f0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAX@Z": {
+      "rva": 14045680,
+      "size": 203
+    },
+    "?GetCharacterSourced7f720@GFxMovieDef@@QEAA?AUCharacterSource@@VGFxResourceID@@@Z": {
+      "rva": 14153504,
+      "size": null
+    },
+    "?GetCharacterHandle@GFxASCharacter@@QEAAPEAVGFxCharacterHandle@@XZ": {
+      "rva": 13835408,
+      "size": null
+    },
+    "?g_format1a2c3f0@@3QBDB": {
+      "rva": 27444208,
+      "size": null
+    },
+    "?Functiond63420@GFxLogBase@@QEAAXPEBDZZ": {
+      "rva": 14038048,
+      "size": null
+    },
+    "?Functiond652c0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAVGFxASCharacter@@PEAX@Z": {
+      "rva": 14045888,
+      "size": null
+    },
+    "?Release@GRefCountNTSImpl@@QEAAXXZ": {
+      "rva": 13578864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond651f0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAX@Z",
+        "rva": "0xd651f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharacterSourced7f720@GFxMovieDef@@QEAA?AUCharacterSource@@VGFxResourceID@@@Z",
+        "rva": "0xd7f720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharacterHandle@GFxASCharacter@@QEAAPEAVGFxCharacterHandle@@XZ",
+        "rva": "0xd31c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_format1a2c3f0@@3QBDB",
+        "rva": "0x1a2c3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond63420@GFxLogBase@@QEAAXPEBDZZ",
+        "rva": "0xd63420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond652c0@GFxSprite@@QEAAXAEBUDisplayRecordd651f0@@PEAVGFxASCharacter@@PEAX@Z",
+        "rva": "0xd652c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "rva": "0xcf3270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

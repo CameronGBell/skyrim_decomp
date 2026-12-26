@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27402a01c9f314b05ce05f544a39a2d202bb3411f83ec5a15c2a9c26be5dc917.json",
+  "versions": [
+    {
+      "sha256": "27402a01c9f314b05ce05f544a39a2d202bb3411f83ec5a15c2a9c26be5dc917",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function49dca0@@YA_NPEBVTESForm@@W4PACKAGE_OBJECT_TYPE@@@Z",
+        "?CanSleep@TESFurniture@@QEBA_NXZ",
+        "?CanSit@TESFurniture@@QEBA_NXZ",
+        "?IsSpellOrScrollForm@@YA_NPEBVTESForm@@@Z"
+      ]
+    }
+  ]
+}

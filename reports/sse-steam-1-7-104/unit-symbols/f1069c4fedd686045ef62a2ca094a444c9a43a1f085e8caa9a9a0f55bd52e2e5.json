@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function4640a0@@YAXPEAUExecState_4640a0@@PEAUProcessContext_4640a0@@@Z": {
+      "rva": 4604064,
+      "size": 306
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_4640a0@@@@SA_NAEBV?$BSPointerHandle@UActor_4640a0@@@@AEAV?$NiPointer@UActor_4640a0@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?g_player_4640a0@@3PEAUActor_4640a0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetCurrentLocation@RefBase_4640a0@@QEBAPEAXXZ": {
+      "rva": 3095408,
+      "size": null
+    },
+    "??0StoryEvent_4640a0@@QEAA@PEAXPEAURefBase_4640a0@@1@Z": {
+      "rva": 5440592,
+      "size": null
+    },
+    "?GetStoryEventManager_36dc90@@YAPEAUStoryEventManager_4640a0@@XZ": {
+      "rva": 3595408,
+      "size": null
+    },
+    "?uiIndex@StoryEvent_4640a0@@2IA": {
+      "rva": 34290288,
+      "size": null
+    },
+    "?SendEvent@StoryEventManager_4640a0@@QEAAIIPEBX@Z": {
+      "rva": 5454256,
+      "size": null
+    },
+    "?IsPathingComplete@Actor_4640a0@@QEAA_NXZ": {
+      "rva": 6973760,
+      "size": null
+    },
+    "?g_pathRadius_4640a0@@3MB": {
+      "rva": 25045024,
+      "size": null
+    },
+    "?PathToReference@Actor_4640a0@@QEAAXPEAURefBase_4640a0@@MPEAX@Z": {
+      "rva": 6969520,
+      "size": null
+    },
+    "?Complete@ProcessContext_4640a0@@QEAAXXZ": {
+      "rva": 4810208,
+      "size": null
+    },
+    "??1?$NiPointer@UActor_4640a0@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4640a0@@YAXPEAUExecState_4640a0@@PEAUProcessContext_4640a0@@@Z",
+        "rva": "0x4640a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_4640a0@@@@SA_NAEBV?$BSPointerHandle@UActor_4640a0@@@@AEAV?$NiPointer@UActor_4640a0@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_4640a0@@3PEAUActor_4640a0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentLocation@RefBase_4640a0@@QEBAPEAXXZ",
+        "rva": "0x2f3b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0StoryEvent_4640a0@@QEAA@PEAXPEAURefBase_4640a0@@1@Z",
+        "rva": "0x530450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStoryEventManager_36dc90@@YAPEAUStoryEventManager_4640a0@@XZ",
+        "rva": "0x36dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?uiIndex@StoryEvent_4640a0@@2IA",
+        "rva": "0x20b3a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@StoryEventManager_4640a0@@QEAAIIPEBX@Z",
+        "rva": "0x5339b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsPathingComplete@Actor_4640a0@@QEAA_NXZ",
+        "rva": "0x6a6940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathRadius_4640a0@@3MB",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PathToReference@Actor_4640a0@@QEAAXPEAURefBase_4640a0@@MPEAX@Z",
+        "rva": "0x6a58b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Complete@ProcessContext_4640a0@@QEAAXXZ",
+        "rva": "0x4965e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@UActor_4640a0@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -7,10 +7,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:6
 // Adapted bodies: the small accessors of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // NiPlane, NiSegment, NiCapsule, NiTrigon, NiBoundingVolume, NiStream, NiTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// FindIntersect, a_time, a_volume0, a_velocity0, a_volume1, a_velocity1, a_intersectTime, a_intersectPoint, a_calcNormals, a_normal0, a_normal1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in gamebryo/nimain/NiUnionBV_f3dfd0.h
 // NiBoxBV, NiCapsuleBV, GetNormal, Distance, GetCenter, GetBox, GetAxis, GetExtent, GetCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LoadBinary, SaveBinary, Type, WhichObjectIntersect, UpdateWorldData, Create, Clone, Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kNormal, m_fConstant, m_kCenter, m_fRadius, m_kOrigin, m_kDirection, m_kSegment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kEdge0, m_kEdge1, m_kBox, m_kAxis, m_fExtent, m_kCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPoint3: from gamebryo/nimain/NiPoint3_f23b90.h, labelled there
 // Adapted bodies: GetAxis follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_e_f2.cpp:6 (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_5_f2.cpp:134 resembles GetAxis (found by a comparison after drafting; not opened while drafting; nothing was adapted from it; comments there attribute macros of that text to the library).
 // Adapted bodies: Distance is treated as adapted; the source cited next has a body of the same shape.
@@ -70,6 +72,11 @@ public:
     virtual NiBoundingVolume* Create() const;                                                        // 07
     virtual void              Copy(const NiBoundingVolume& a_source);                                // 08
     virtual bool              operator==(const NiBoundingVolume& a_other) const;                     // 09
+
+    // Whether two moving volumes of any kind touch within the time span; fills in the contact when they do.
+    static bool FindIntersect(float a_time, const NiBoundingVolume& a_volume0, const NiPoint3& a_velocity0, const NiBoundingVolume& a_volume1,
+        const NiPoint3& a_velocity1, float& a_intersectTime, NiPoint3& a_intersectPoint, bool a_calcNormals, NiPoint3& a_normal0,
+        NiPoint3& a_normal1);  // callee at 0xf25c60, declared only
 };
 
 class NiBoxBV : public NiBoundingVolume

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Step@Stepper_afe840@@SAXPEAX000HM@Z": {
+      "rva": 11528256,
+      "size": 269
+    },
+    "?g_monitorStreamSlot_afe840@@3IA": {
+      "rva": 52799712,
+      "size": null
+    },
+    "?g_timerBeginList_afe840@@3QBDB": {
+      "rva": 27148368,
+      "size": null
+    },
+    "?g_timerBeginStep_afe840@@3QBDB": {
+      "rva": 27148416,
+      "size": null
+    },
+    "?GenerateStep_afe840@@YAXPEAX00H@Z": {
+      "rva": 11526448,
+      "size": null
+    },
+    "?g_timerNextStep_afe840@@3QBDB": {
+      "rva": 27148344,
+      "size": null
+    },
+    "?ApplyStep_afe840@@YAXPEAX0HM@Z": {
+      "rva": 11530352,
+      "size": null
+    },
+    "?g_timerEndList_afe840@@3QBDB": {
+      "rva": 26976832,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Step@Stepper_afe840@@SAXPEAX000HM@Z",
+        "rva": "0xafe840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_monitorStreamSlot_afe840@@3IA",
+        "rva": "0x325a8e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerBeginList_afe840@@3QBDB",
+        "rva": "0x19e4050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerBeginStep_afe840@@3QBDB",
+        "rva": "0x19e4080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateStep_afe840@@YAXPEAX00H@Z",
+        "rva": "0xafe130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerNextStep_afe840@@3QBDB",
+        "rva": "0x19e4038",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyStep_afe840@@YAXPEAX0HM@Z",
+        "rva": "0xaff070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerEndList_afe840@@3QBDB",
+        "rva": "0x19ba240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

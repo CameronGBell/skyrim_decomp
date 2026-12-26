@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4ab510d908d9fd35571b91453eba47054d83187e5d8c4476dbb3972f3544adb8.json",
+  "versions": [
+    {
+      "sha256": "4ab510d908d9fd35571b91453eba47054d83187e5d8c4476dbb3972f3544adb8",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_write_init@@YAXPEAUpng_struct_def@@@Z",
+        "?png_write_init_2@@YAXPEAUpng_struct_def@@PEBD_K2@Z",
+        "?png_write_init_3@@YAXPEAPEAUpng_struct_def@@PEBD_K@Z",
+        "__security_cookie",
+        "??_C@_0BB@MDLEEGBF@1?40?46?5or?5earlier?$AA@",
+        "??_C@_0DG@OGOEMJOC@Application?5was?5compiled?5with?5pn@",
+        "?FormatString226ba0@@YAHPEADPEBDZZ",
+        "?Function11a16f0@@YAXPEAUHandler_11a16f0@@PEBD@Z",
+        "?png_libpng_ver@@3QBDB",
+        "??_C@_0DG@CCNLMKFB@Application?5?5is?5?5running?5with?5pn@",
+        "??_C@_0EG@BNADKHNF@The?5png?5struct?5allocated?5by?5the?5@",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "??_C@_0EH@CHJEHECM@The?5info?5struct?5allocated?5by?5the@",
+        "__security_check_cookie",
+        "??_C@_0EH@POAHBPLA@Application?5uses?5deprecated?5png_@",
+        "?Function11a6e60@@YAXPEAX@Z",
+        "allocate11972c0",
+        "memset",
+        "?Function11a17d0@@YAXPEAUState_11a17d0@@PEAXP6AX1@Z2@Z",
+        "?Function11a6f40@@YAPEAXPEAUContext_11a6f40@@I@Z",
+        "?png_set_filter_heuristics@@YAXPEAUpng_struct_def@@HHPEAN1@Z"
+      ]
+    }
+  ]
+}

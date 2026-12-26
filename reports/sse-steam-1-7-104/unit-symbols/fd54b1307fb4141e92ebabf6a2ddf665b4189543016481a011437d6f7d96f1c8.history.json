@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd54b1307fb4141e92ebabf6a2ddf665b4189543016481a011437d6f7d96f1c8.json",
+  "versions": [
+    {
+      "sha256": "fd54b1307fb4141e92ebabf6a2ddf665b4189543016481a011437d6f7d96f1c8",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function7935f0@@YAXPEAUTarget_7935f0@@@Z",
+        "?g_mgr_7935f0@@3PEAUManager_7935f0@@EA",
+        "??0ArrayBase_7935f0@@QEAA@XZ",
+        "??_7AllocFunctor_7935f0@@6B@",
+        "?InitialReserve@ArrayBase_7935f0@@QEAA_NPEAUIAllocFunctor_7935f0@@I_K@Z",
+        "??_7IAllocFunctor_7935f0@@6B@",
+        "?Visit_7945f0@Manager_7935f0@@QEAAXPEAUVisitor_7935f0@@@Z",
+        "?g_handle_7935f0@@3IA",
+        "?Add_7948d0@Visitor_7935f0@@QEAAXPEBI@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?ApplyItems_794390@@YAXPEAVScrapArray_7935f0@@PEAX@Z",
+        "?Deallocate@ScrapAlloc_7935f0@@QEAAXXZ",
+        "??1ArrayBase_7935f0@@QEAA@XZ",
+        "??1ScrapArray_7935f0@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1AllocFunctor_7935f0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

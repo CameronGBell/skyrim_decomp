@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c8413b3dcadc8e575d7b67eee7ff3b6928f71c4ea91f51cb2e2c92f242c88d81.json",
+  "versions": [
+    {
+      "sha256": "c8413b3dcadc8e575d7b67eee7ff3b6928f71c4ea91f51cb2e2c92f242c88d81",
+      "base": null,
+      "added": [
+        "?Function96a1e0@@YAXPEAUCallbackParams_96a1e0@@@Z",
+        "?UpdateSlider_96c340@Menu_96a1e0@@QEAAXII@Z",
+        "?g_player_96a1e0@@3PEAUPlayer_96a1e0@@EA",
+        "?GetTintMask_75ceb0@Player_96a1e0@@QEAAPEAUTintMask_96a1e0@@II@Z",
+        "?GetBaseNPC_69dcd0@Player_96a1e0@@QEAAPEAUBaseNPC_96a1e0@@XZ",
+        "?UpdateTint_3bfe40@BaseNPC_96a1e0@@QEAAXPEAUTintState_96a1e0@@PEAUTintMask_96a1e0@@_N2@Z",
+        "?ApplyTint_43d430@Player_96a1e0@@QEAAXPEAUTintState_96a1e0@@@Z",
+        "?Refresh_96be70@Menu_96a1e0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

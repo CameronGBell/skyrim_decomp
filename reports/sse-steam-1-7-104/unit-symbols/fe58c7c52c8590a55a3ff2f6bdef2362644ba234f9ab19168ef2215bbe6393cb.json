@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function8e5cd0@@YA_NPEAXAEBV?$SmartPtr_8e5cd0@VRequest_8e5cd0@@@@AEAUSolutionPtr_8e5cd0@@@Z": {
+      "rva": 9329872,
+      "size": 332
+    },
+    "?GetTaskletMgr_ec3870@@YAPEAVTaskletMgr_8e5cd0@@XZ": {
+      "rva": 15480944,
+      "size": null
+    },
+    "?GetTaskTable_4d45c0@@YAPEAVTaskTable_8e5cd0@@XZ": {
+      "rva": 5064128,
+      "size": null
+    },
+    "?Find_11f3ed0@TaskTable_8e5cd0@@QEAAPEAVResult_8e5cd0@@AEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@@Z": {
+      "rva": 18824912,
+      "size": null
+    },
+    "?Insert_11f3dd0@TaskTable_8e5cd0@@QEAAXAEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@PEAVResult_8e5cd0@@@Z": {
+      "rva": 18824656,
+      "size": null
+    },
+    "?CopyTo_11d9f40@Solution_8e5cd0@@QEBAXPEAV1@@Z": {
+      "rva": 18718528,
+      "size": null
+    },
+    "??1?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@QEAA@XZ": {
+      "rva": 4593440,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8e5cd0@@YA_NPEAXAEBV?$SmartPtr_8e5cd0@VRequest_8e5cd0@@@@AEAUSolutionPtr_8e5cd0@@@Z",
+        "rva": "0x8e5cd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTaskletMgr_ec3870@@YAPEAVTaskletMgr_8e5cd0@@XZ",
+        "rva": "0xec3870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTaskTable_4d45c0@@YAPEAVTaskTable_8e5cd0@@XZ",
+        "rva": "0x4d45c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find_11f3ed0@TaskTable_8e5cd0@@QEAAPEAVResult_8e5cd0@@AEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@@Z",
+        "rva": "0x11f3ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert_11f3dd0@TaskTable_8e5cd0@@QEAAXAEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@PEAVResult_8e5cd0@@@Z",
+        "rva": "0x11f3dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyTo_11d9f40@Solution_8e5cd0@@QEBAXPEAV1@@Z",
+        "rva": "0x11d9f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@QEAA@XZ",
+        "rva": "0x461720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

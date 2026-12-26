@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionece330@@YAXXZ": {
+      "rva": 15524656,
+      "size": 301
+    },
+    "?g_entries_ece330@@3UPtrArray_ece330@@A": {
+      "rva": 53589272,
+      "size": null
+    },
+    "?Deallocate@PtrArray_ece330@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?GetLocations_ec3870@@YAPEAULocations_ece330@@XZ": {
+      "rva": 15480944,
+      "size": null
+    },
+    "?g_rootLoc_ece330@@3_KA": {
+      "rva": 53589264,
+      "size": null
+    },
+    "?Unregister@Locations_ece330@@QEAAXPEAX0@Z": {
+      "rva": 15481504,
+      "size": null
+    },
+    "?g_obj38_ece330@@3PEAUDestroyable_ece330@@EA": {
+      "rva": 53589304,
+      "size": null
+    },
+    "?g_obj48_ece330@@3PEAUDestroyable_ece330@@EA": {
+      "rva": 53589320,
+      "size": null
+    },
+    "?g_obj50_ece330@@3PEAUDestroyable_ece330@@EA": {
+      "rva": 53589328,
+      "size": null
+    },
+    "?ShutdownA_edb870@@YAXXZ": {
+      "rva": 15579248,
+      "size": null
+    },
+    "?ShutdownB_ed7a40@@YAXXZ": {
+      "rva": 15563328,
+      "size": null
+    },
+    "?g_holder40_ece330@@3PEAUHolder_ece330@@EA": {
+      "rva": 53589312,
+      "size": null
+    },
+    "?Shutdown@Sub_ece330@@QEAAXXZ": {
+      "rva": 15533680,
+      "size": null
+    },
+    "?g_obj58_ece330@@3PEAUDestroyable_ece330@@EA": {
+      "rva": 53589336,
+      "size": null
+    },
+    "?ShutdownTail_ec8040@@YAXXZ": {
+      "rva": 15499328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionece330@@YAXXZ",
+        "rva": "0xece330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_entries_ece330@@3UPtrArray_ece330@@A",
+        "rva": "0x331b518",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@PtrArray_ece330@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocations_ec3870@@YAPEAULocations_ece330@@XZ",
+        "rva": "0xec3870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rootLoc_ece330@@3_KA",
+        "rva": "0x331b510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Unregister@Locations_ece330@@QEAAXPEAX0@Z",
+        "rva": "0xec3aa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj38_ece330@@3PEAUDestroyable_ece330@@EA",
+        "rva": "0x331b538",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj48_ece330@@3PEAUDestroyable_ece330@@EA",
+        "rva": "0x331b548",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj50_ece330@@3PEAUDestroyable_ece330@@EA",
+        "rva": "0x331b550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShutdownA_edb870@@YAXXZ",
+        "rva": "0xedb870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShutdownB_ed7a40@@YAXXZ",
+        "rva": "0xed7a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_holder40_ece330@@3PEAUHolder_ece330@@EA",
+        "rva": "0x331b540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Shutdown@Sub_ece330@@QEAAXXZ",
+        "rva": "0xed0670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj58_ece330@@3PEAUDestroyable_ece330@@EA",
+        "rva": "0x331b558",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShutdownTail_ec8040@@YAXXZ",
+        "rva": "0xec8040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

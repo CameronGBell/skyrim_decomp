@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6d056a885b174aa6fa5d3c4082e6aad9b9fcf9d5a6322c456d4bc66368ec5066.json",
+  "versions": [
+    {
+      "sha256": "6d056a885b174aa6fa5d3c4082e6aad9b9fcf9d5a6322c456d4bc66368ec5066",
+      "base": null,
+      "added": [
+        "?SetSegmentInRange@PageTable_1190a30@@QEAAX_K0PEAUHeapSegment_1190a30@@@Z"
+      ]
+    }
+  ]
+}
