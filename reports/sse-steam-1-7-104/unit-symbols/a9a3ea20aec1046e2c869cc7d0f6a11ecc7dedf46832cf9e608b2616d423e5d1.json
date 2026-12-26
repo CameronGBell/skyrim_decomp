@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1375e80@@YAXPEAURequest_1375e80@@IPEBXI@Z": {
+      "rva": 20405888,
+      "size": 305
+    },
+    "__imp_WinHttpWriteData_1375e80": {
+      "rva": 24939216,
+      "size": null
+    },
+    "__imp_GetLastError_1375e80": {
+      "rva": 24937104,
+      "size": null
+    },
+    "?OnError_1375120@Request_1375e80@@QEAAXXZ": {
+      "rva": 20402464,
+      "size": null
+    },
+    "?OnSendRequestComplete_1375500@Request_1375e80@@QEAAXXZ": {
+      "rva": 20403456,
+      "size": null
+    },
+    "?OnReadComplete_13757f0@Request_1375e80@@QEAAXI@Z": {
+      "rva": 20404208,
+      "size": null
+    },
+    "__imp_WinHttpReceiveResponse_1375e80": {
+      "rva": 24939240,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1375e80@@YAXPEAURequest_1375e80@@IPEBXI@Z",
+        "rva": "0x1375e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_WinHttpWriteData_1375e80",
+        "rva": "0x17c8ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetLastError_1375e80",
+        "rva": "0x17c8290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnError_1375120@Request_1375e80@@QEAAXXZ",
+        "rva": "0x1375120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnSendRequestComplete_1375500@Request_1375e80@@QEAAXXZ",
+        "rva": "0x1375500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnReadComplete_13757f0@Request_1375e80@@QEAAXI@Z",
+        "rva": "0x13757f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_WinHttpReceiveResponse_1375e80",
+        "rva": "0x17c8ae8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

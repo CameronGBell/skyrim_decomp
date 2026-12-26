@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5709079194008f1e12f5716c0b4ef91d550f23d91320985c2487ddb2b9c1f91b.json",
+  "versions": [
+    {
+      "sha256": "5709079194008f1e12f5716c0b4ef91d550f23d91320985c2487ddb2b9c1f91b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0PathingTaskData_11f4070@@QEAA@AEBUSmartPtrA_11f4070@@AEBUSmartPtrC_11f4070@@@Z",
+        "??_7PathingTaskData_11f4070@@6B@",
+        "??0TaskArrayHeap_11f4070@@QEAA@XZ",
+        "??0TaskArrayCount_11f4070@@QEAA@XZ",
+        "?ClearSmallArray_11f7ba0@@YAXPEAUSmallArrayStorage_11f4070@@_N@Z",
+        "??1SmallArrayCount_11f4070@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1TaskletBase_11f4070@@UEAA@XZ",
+        "??1SmartPtrA_11f4070@@QEAA@XZ",
+        "??1SmartPtrB_11f4070@@QEAA@XZ",
+        "??1TaskArrayFirst_11f4070@@QEAA@XZ",
+        "??1TaskArrayHeap_11f4070@@QEAA@XZ"
+      ]
+    }
+  ]
+}

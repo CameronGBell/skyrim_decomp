@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b7bafb5db5dd1e6e7188332d58ac8d670dad9aba096a10723b8bca4ea3ea4ae6.json",
+  "versions": [
+    {
+      "sha256": "b7bafb5db5dd1e6e7188332d58ac8d670dad9aba096a10723b8bca4ea3ea4ae6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12bed50@@YA?AW4BNetResult@BSPlatform@@PEAVSearchOwner_12bed50@@PEBUSubject_12bed50@@AEAV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??_7?$_Func_impl_no_alloc@V<lambda_a82358fb221806301c421592459b0943>@@XW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@std@@6B@",
+        "?Start12c0980@SearchOwner_12bed50@@QEAA?AV?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@PEBUSubject_12bed50@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@@@@Z@3@@Z",
+        "?Wait_12b2be0@@YAH_K@Z",
+        "??1?$shared_ptr@VsearchResultHandler@BSPlatform@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

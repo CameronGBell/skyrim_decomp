@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/408ad3a96f13ceefff68830caf41ee9f8e74c4139270e7f48406f225f0ccbe7c.json",
+  "versions": [
+    {
+      "sha256": "408ad3a96f13ceefff68830caf41ee9f8e74c4139270e7f48406f225f0ccbe7c",
+      "base": null,
+      "added": [
+        "?Functionece330@@YAXXZ",
+        "?g_entries_ece330@@3UPtrArray_ece330@@A",
+        "?Deallocate@PtrArray_ece330@@QEAAXXZ",
+        "?GetLocations_ec3870@@YAPEAULocations_ece330@@XZ",
+        "?g_rootLoc_ece330@@3_KA",
+        "?Unregister@Locations_ece330@@QEAAXPEAX0@Z",
+        "?g_obj38_ece330@@3PEAUDestroyable_ece330@@EA",
+        "?g_obj48_ece330@@3PEAUDestroyable_ece330@@EA",
+        "?g_obj50_ece330@@3PEAUDestroyable_ece330@@EA",
+        "?ShutdownA_edb870@@YAXXZ",
+        "?ShutdownB_ed7a40@@YAXXZ",
+        "?g_holder40_ece330@@3PEAUHolder_ece330@@EA",
+        "?Shutdown@Sub_ece330@@QEAAXXZ",
+        "?g_obj58_ece330@@3PEAUDestroyable_ece330@@EA",
+        "?ShutdownTail_ec8040@@YAXXZ"
+      ]
+    }
+  ]
+}

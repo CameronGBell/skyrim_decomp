@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/caead291c535ff48211fae81fd9b9e23e32fd695bb519c157943f5cfe3390c38.json",
+  "versions": [
+    {
+      "sha256": "caead291c535ff48211fae81fd9b9e23e32fd695bb519c157943f5cfe3390c38",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SubmitOperation@JobSubmitter_146d810@@QEAA?AVAsyncOperationProxy_146d810@@AEBUBufferSpan_146d810@@_NPEAX2@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0OperationJob_146d810@@QEAA@V?$shared_ptr@VTarget_146d810@@@std@@UBufferSpan_146d810@@_NPEAX3@Z",
+        "?ReleaseOperation_146d810@@YAXPEAVOperationJob_146d810@@@Z",
+        "??0AsyncOperationProxy_146d810@@QEAA@PEAVAsyncOperation@impl@bnet@@@Z",
+        "??1?$UniquePtr@VOperationJob_146d810@@@bnet@@QEAA@XZ",
+        "??1AsyncOperationProxy_146d810@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bb8464c39ff0cb3951fe54fd6d86181cbe4a826ea35f75f00729c5ea66ea232.json",
+  "versions": [
+    {
+      "sha256": "0bb8464c39ff0cb3951fe54fd6d86181cbe4a826ea35f75f00729c5ea66ea232",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1387040@@YAXPEAUHolder_1387040@@@Z",
+        "?Lock@WeakAccountRef_1387040@@QEBA?AV?$shared_ptr@UAccount_1387040@@@std@@XZ",
+        "?AcquireLock_1387040@@YAXPEAULock_1387040@@@Z",
+        "?GetTimeToRefresh@Account_1387040@@QEAA?AUTime_1387040@@XZ",
+        "?GetTimeToExpire@Account_1387040@@QEAA?AUTime_1387040@@XZ",
+        "?ReleaseLock_1387040@@YAXPEAULock_1387040@@@Z",
+        "??1?$shared_ptr@UAccount_1387040@@@std@@QEAA@XZ",
+        "??1LockGuard_1387040@@QEAA@XZ"
+      ]
+    }
+  ]
+}

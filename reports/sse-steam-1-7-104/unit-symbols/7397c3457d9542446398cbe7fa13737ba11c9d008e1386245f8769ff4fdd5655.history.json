@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7397c3457d9542446398cbe7fa13737ba11c9d008e1386245f8769ff4fdd5655.json",
+  "versions": [
+    {
+      "sha256": "7397c3457d9542446398cbe7fa13737ba11c9d008e1386245f8769ff4fdd5655",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ShowMessageBox_5b5470@@YAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MessageBoxData_5b5470@@QEAA@XZ",
+        "?g_bodyText_5b5470@@3PEBDEB",
+        "?Set@String_5b5470@@QEAA_NPEBDI@Z",
+        "?g_buttonA_5b5470@@3PEBDEB",
+        "?Add@ButtonList_5b5470@@QEAAXPEBD@Z",
+        "?g_buttonB_5b5470@@3PEBDEB",
+        "??_7MessageCallback_5b5470@@6B@",
+        "?QueueMessageBox_5b5470@@YAXPEAVMessageBoxData_5b5470@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

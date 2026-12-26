@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afa9beb625b3e8572dfbef25d47e47ed77d8d34da90bf42b33edbd323fdbed17.json",
+  "versions": [
+    {
+      "sha256": "afa9beb625b3e8572dfbef25d47e47ed77d8d34da90bf42b33edbd323fdbed17",
+      "base": null,
+      "added": [
+        "?Functione8ea00@@YA_NPEAUTessellator_e8ea00@@III@Z",
+        "?AllocatePage@TriangleArray_e8ea00@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}

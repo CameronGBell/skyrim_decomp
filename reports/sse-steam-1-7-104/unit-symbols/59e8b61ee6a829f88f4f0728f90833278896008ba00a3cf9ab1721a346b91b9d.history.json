@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/59e8b61ee6a829f88f4f0728f90833278896008ba00a3cf9ab1721a346b91b9d.json",
+  "versions": [
+    {
+      "sha256": "59e8b61ee6a829f88f4f0728f90833278896008ba00a3cf9ab1721a346b91b9d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function959770@@YAXXZ",
+        "?g_dataHandler219ded8@@3PEAXEA",
+        "?HasMods_1c1040@@YAIPEAX@Z",
+        "?g_saveLoad3223e18@@3PEAUSaveLoad_959770@@EA",
+        "?g_player_959770@@3PEAVPlayer_959770@@EA",
+        "?Call_69fa00@@YAXPEAVPlayer_959770@@@Z",
+        "?Call_1bec90@@YAXPEAX_N@Z",
+        "?Call_1c2170@@YAXPEAX@Z",
+        "?Call_1b7260@@YAXPEAX@Z",
+        "?g_mgr32309c8@@3PEAXEA",
+        "?Call_7371a0@@YAXPEAX@Z",
+        "?g_mgr21a05f8@@3PEAXEA",
+        "?Call_208cc0@@YAXPEAX@Z",
+        "?Call_eb73b0@@YAXXZ",
+        "??_7InvokeArgs_959770@@6B@",
+        "??1GFxValue_959770@@QEAA@XZ",
+        "??0GFxValue_959770@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_menu3258220@@3PEAUMenu_959770@@EA",
+        "?g_invokeName197bb38@@3QBDB",
+        "?Invoke_117a9d0@@YAXPEAXPEBDAEAVInvokeArgsBase_959770@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1InvokeArgs_959770@@UEAA@XZ",
+        "??1InvokeArgsBase_959770@@UEAA@XZ"
+      ]
+    }
+  ]
+}

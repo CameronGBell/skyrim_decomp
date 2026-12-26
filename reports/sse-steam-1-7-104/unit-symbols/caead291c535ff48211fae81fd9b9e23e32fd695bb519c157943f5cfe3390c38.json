@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SubmitOperation@JobSubmitter_146d810@@QEAA?AVAsyncOperationProxy_146d810@@AEBUBufferSpan_146d810@@_NPEAX2@Z": {
+      "rva": 21420048,
+      "size": 274
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0OperationJob_146d810@@QEAA@V?$shared_ptr@VTarget_146d810@@@std@@UBufferSpan_146d810@@_NPEAX3@Z": {
+      "rva": 21369360,
+      "size": null
+    },
+    "?ReleaseOperation_146d810@@YAXPEAVOperationJob_146d810@@@Z": {
+      "rva": 21352832,
+      "size": null
+    },
+    "??0AsyncOperationProxy_146d810@@QEAA@PEAVAsyncOperation@impl@bnet@@@Z": {
+      "rva": 19846320,
+      "size": null
+    },
+    "??1?$UniquePtr@VOperationJob_146d810@@@bnet@@QEAA@XZ": {
+      "rva": 21372368,
+      "size": null
+    },
+    "??1AsyncOperationProxy_146d810@@UEAA@XZ": {
+      "rva": 19406720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SubmitOperation@JobSubmitter_146d810@@QEAA?AVAsyncOperationProxy_146d810@@AEBUBufferSpan_146d810@@_NPEAX2@Z",
+        "rva": "0x146d810",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0OperationJob_146d810@@QEAA@V?$shared_ptr@VTarget_146d810@@@std@@UBufferSpan_146d810@@_NPEAX3@Z",
+        "rva": "0x1461210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseOperation_146d810@@YAXPEAVOperationJob_146d810@@@Z",
+        "rva": "0x145d180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AsyncOperationProxy_146d810@@QEAA@PEAVAsyncOperation@impl@bnet@@@Z",
+        "rva": "0x12ed4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@VOperationJob_146d810@@@bnet@@QEAA@XZ",
+        "rva": "0x1461dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AsyncOperationProxy_146d810@@UEAA@XZ",
+        "rva": "0x1281f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

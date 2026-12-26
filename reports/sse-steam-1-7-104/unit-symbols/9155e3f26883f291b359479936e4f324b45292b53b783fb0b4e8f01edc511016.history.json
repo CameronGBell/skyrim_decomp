@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9155e3f26883f291b359479936e4f324b45292b53b783fb0b4e8f01edc511016.json",
+  "versions": [
+    {
+      "sha256": "9155e3f26883f291b359479936e4f324b45292b53b783fb0b4e8f01edc511016",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindInventoryEntryByRefFormID_234120@@YAPEAUInventoryEntry_234120@@PEAUInventoryChanges_234120@@PEAUBoundObject_234120@@II@Z",
+        "?GetRefHandle@ExtraDataList_234120@@QEBA?AVRefHandle_234120@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VRef_234120@@@@SA_NAEBV?$BSPointerHandle@VRef_234120@@@@AEAV?$NiPointer@VRef_234120@@@@@Z",
+        "??1?$NiPointer@VRef_234120@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

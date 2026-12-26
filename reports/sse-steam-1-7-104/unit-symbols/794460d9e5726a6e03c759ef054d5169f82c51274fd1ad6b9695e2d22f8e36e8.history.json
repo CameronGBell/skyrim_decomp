@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/794460d9e5726a6e03c759ef054d5169f82c51274fd1ad6b9695e2d22f8e36e8.json",
+  "versions": [
+    {
+      "sha256": "794460d9e5726a6e03c759ef054d5169f82c51274fd1ad6b9695e2d22f8e36e8",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?Function10130f0@@YAXPEAUObj10130f0@@@Z",
+        "?g_default3334970@@3_KA",
+        "?g_table3331ab0@@3PAPEAXA",
+        "?g_table3331b50@@3PAPEAXA",
+        "?g_table3331ba0@@3PAPEAXA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function6e2110@@YA_NPEAXPEAUActionData_6e2110@@@Z": {
+      "rva": 7217424,
+      "size": 307
+    },
+    "?GetAttackData@AttackDataMap_6e2110@@QEAA_NPEBXAEAVAttackDataPtr_6e2110@@@Z": {
+      "rva": 4500240,
+      "size": null
+    },
+    "?GetStaminaCost@ActorValueOwner_6e2110@@QEAAMPEAVAttackData_6e2110@@@Z": {
+      "rva": 4323168,
+      "size": null
+    },
+    "?g_player_31df300@@3PEAVActor_6e2110@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?Function98dbe0@@YAXI@Z": {
+      "rva": 10017760,
+      "size": null
+    },
+    "??1AttackDataPtr_6e2110@@QEAA@XZ": {
+      "rva": 4109920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6e2110@@YA_NPEAXPEAUActionData_6e2110@@@Z",
+        "rva": "0x6e2110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAttackData@AttackDataMap_6e2110@@QEAA_NPEBXAEAVAttackDataPtr_6e2110@@@Z",
+        "rva": "0x44ab10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStaminaCost@ActorValueOwner_6e2110@@QEAAMPEAVAttackData_6e2110@@@Z",
+        "rva": "0x41f760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_31df300@@3PEAVActor_6e2110@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function98dbe0@@YAXI@Z",
+        "rva": "0x98dbe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AttackDataPtr_6e2110@@QEAA@XZ",
+        "rva": "0x3eb660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
