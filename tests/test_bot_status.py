@@ -356,6 +356,13 @@ class CommandTests(BoardCase):
         board.tick()
         self.assertFalse(board.hurry)
 
+    def test_an_approved_update_that_waits_for_the_running_prs_is_shown(self):
+        board = self.ready()
+        self.assertNotIn('an update is approved', self.status())
+        self.watcher.pin = NEW
+        board.tick()
+        self.assertIn('an update is approved', self.status())
+
     def test_the_answer_comes_after_the_restart_with_the_revision_that_runs(self):
         board = self.ready()
         self.hub.say('writer', '/update')

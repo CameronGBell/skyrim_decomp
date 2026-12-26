@@ -33,7 +33,8 @@ Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
 
 `max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
-`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2, which the bot
+`init` writes half the machine's logical cores, from 2 to 16; one written while the most was 8 can be raised by
+hand, and the next compare uses the new number without a restart. A file written before that rule says 2, which the bot
 reads as the same number, so it needs no edit. Any other number is used as written; to really run 2 at once, add
 `"max_parallel_fixed": true` beside it.
 
@@ -51,16 +52,19 @@ refused function of them are reviewed again with the earlier answers shown. A re
 own new approval. If the approved one is now refused too, the others like it are refused with it. Otherwise the first answers stand.
 Only plausibility and hygiene refusals of units with one function are settled this way.
 
-A bot works on up to three PRs at a time. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
+A bot works on up to three PRs at a time unless its operator sets another number. One that waits for an outside job, such as the hash run or a paused reviewer, gives its
 place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
-tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides the three in
-work, so a bot has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
-machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
-ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
+work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
+machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
+says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
-and if other PRs are waiting it opens one issue that names the PR and the reason.
+and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
+later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
-A PR that waits for its author holds nothing up. To work on fewer at once, set `SR_PRS_AT_ONCE` to `"1"` or `"2"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
+A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
+rises with it to two more than that number. Every PR at once has its own checkout on disk, and all of them share the account's
+5,000 GitHub requests an hour and the reviewer's own rate limit, at which all reviews pause: raise it only on a machine whose cores and memory are mostly free with three. The third and later ones start only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
 
 The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
@@ -125,7 +129,14 @@ python3.13 tools/pr_bot_service.py status
 ~~~
 
 The installer loads a LaunchAgent in the current user's login session. Launchd
-keeps it alive and throttles restarts. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+keeps it alive and throttles restarts. By default the job runs as `ProcessType` `Interactive`, so launchd does not hold
+back its CPU and disk use while the machine is busy.
+
+If compiles slow down other work on a shared Mac, put `macos_interactive = false` at the top of `service.toml`,
+before any table such as `[extra_env]`. This omits `ProcessType` and restores launchd's default throttling for the bot
+and its children. Remove the line to restore interactive priority. To apply either change, let active PRs finish,
+then run `python3.13 tools/pr_bot_service.py uninstall` followed by `python3.13 tools/pr_bot_service.py install`.
+Updates and restarts leave the installed job unchanged. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ## Updates, logs and handover
 
@@ -170,10 +181,14 @@ While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, se
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
 and can be older than the bot it starts, so it cannot be what enables the watch. If the watch cannot run the
 log says `poll: NOT watching origin/main`, and an unreadable `origin/main` is logged once. A new
-head whose start check passes is pinned; the poll loop sees the pin change within a tick,
-takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
-A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
-the 30-second restart delay and startup), not at the next hourly restart. A head that does not start is
+head whose start check passes is pinned; the poll loop sees the pin change within a tick. When no PR is running it
+exits, and the service restarts it on the new revision, about two minutes after the merge (one poll interval,
+the 30-second restart delay and startup). A busy bot keeps taking PRs, because a restart leaves its slots empty until the
+last running PR is done: it restarts once it has run for three hours (`UPDATE_EVERY`) or five new revisions have been pinned
+since it started (`UPDATES_AT_MOST`), whichever comes first, onto the newest one. It then takes no new PR and lets the running ones finish. When a fix cannot wait, comment `/update` on
+[the status board](#status-board). Do that too after merging a change to both `pr_bot.py` and a script it runs from a PR's
+tree (such as `record.py`): those come from `main`, so until the restart an old bot calls the new script. A pin written by
+hand, on a bot that does not watch `main`, takes effect at once. A head that does not start is
 tried again after 30 minutes, or as soon as `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
@@ -198,7 +213,9 @@ replacing the comment. An older bot revision never overwrites a newer peer's sti
 identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
 
 The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
-cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
+cause. Reads through `gh api` name the ETag of their previous answer (`tools/gh_reads.py`, shared with `tools/claims.py`
+and `tools/contrib.py`); the ones listed as unchanged do not count toward the 5,000 an hour of the account. The kept
+answers are in `gh-reads/` of the work folder and can be deleted at any time. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. GitHub keeps more than one counter for an account and `gh api rate_limit` does not show
 them all, so when it shows quota left the bot asks the refused endpoint itself: its headers name the reset, and if it
@@ -208,7 +225,9 @@ When Codex reports an account or capacity failure (out of credits, rate limit, e
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
 10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
 the PR back until a new push or a deploy. A timeout makes only
-that PR wait, while other PRs go on. The `agy` backend has no pause.
+that PR wait, while other PRs go on. The `agy` backend pauses the same way after an account or capacity failure, until
+the reset its error names (at most 2 hours, then it is asked again) or for 30 minutes when it names none. PRs that need
+no review go on meanwhile.
 
 ### One PR from a desktop session
 
@@ -273,7 +292,12 @@ self-review, files out of scope, functions already on main, the limits per PR, a
 without a finding is left alone and waits for its slot. On a finding the bot takes the claim, repairs the PR or posts its
 usual comment, and gives the claim back. The comment is the ordinary status comment, so the other bots read it too and do
 not repeat the check. It does not look at failed CI jobs, nor at the source of a PR whose target rows the bot still has to
-publish; a normal slot does.
+publish; a normal slot does. A PR first held for its self-review is not looked at again when the review arrives: its
+source problems wait for a normal slot, unless the author pushes. A repair here may compile, beside the normal workers.
+
+An early comment is an ordinary hold or rejection, so the 24 hours to fix it start then, also when no slot would have
+reached the PR for hours. While a fault keeps other PRs from starting, no early check starts either. A GitHub failure in
+an early check backs off the whole bot, as in any slot.
 
 ### Status board
 
@@ -339,9 +363,9 @@ contributor before you offer their functions.
 An accepted function is also recorded again when a PR changes a header its unit includes. The new record keeps everyone
 the old one credited. The PR's author is added only if the function's own code changed, or if the bot could not tell.
 
-The service logs to `.local/pr-bot/service.log`. The `status` command reports
-whether the service is loaded and running, the most recently recorded sticky
-edit and the last log line.
+The service logs to `.local/pr-bot/service.log`. Each step of a PR is a `progress pr<number>` line with its time.
+The `status` command reports whether the service is loaded and running, the most recently recorded sticky edit and the
+last log line.
 
 For a handover, finish the current work or stop the service before releasing
 your claims as described in [the watcher runbook](watcher.md#running-the-bot-as-any-maintainer).

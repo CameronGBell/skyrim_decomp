@@ -16,6 +16,7 @@ import sys
 import time
 import tempfile
 
+import gh_reads
 import progress_io
 import record_store
 import agent_advice
@@ -340,8 +341,9 @@ def gh_timeout(args):
 
 
 class GitHub:
-    def __init__(self, root=ROOT, runner=None):
+    def __init__(self, root=ROOT, runner=None, reads=None):
         self.root, self.runner = Path(root), runner or subprocess.run
+        self.reads = reads or gh_reads.Store(gh_reads.shared_folder(self.root))
 
     def run(self, *args, body=None):
         # Body text goes through stdin, never shell interpolation or a command-line argument.
@@ -350,10 +352,14 @@ class GitHub:
             if len(body) >= BODY_LIMIT:
                 raise ValueError('refusing issue body at or above 60,000 characters')
             cmd += ['--body-file', '-']
+
+        def call(argv):
+            # The answer is kept for other runs, so it must not depend on this one's locale.
+            return self.runner(argv, cwd=self.root, input=body, capture_output=True, text=True, encoding='utf-8',
+                               timeout=gh_timeout(argv))
         for attempt in range(2):
             try:
-                p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True,
-                                timeout=gh_timeout(cmd))
+                p = gh_reads.read(cmd, call, self.reads) or call(cmd)
             except subprocess.TimeoutExpired as exc:
                 raise RuntimeError('gh command timed out: ' + ' '.join(map(str, args[:2]))) from exc
             if p.returncode == 0:

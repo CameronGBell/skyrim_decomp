@@ -93,6 +93,78 @@ class FindingTests(EarlyCheck):
         self.assertEqual({number for number, _ in self.w.compiled}, {7})
         self.assertNotIn(8, self.claims.held)
 
+    def test_a_running_look_takes_no_place_from_a_normal_slot(self):
+        for number, rva in ((7, 0x1000), (8, 0x2000), (9, 0x3000)):
+            self.w.make_pr(number, {unit_path(rva): unit(rva)})
+        looking, nine, ended = threading.Event(), threading.Event(), threading.Event()
+        started, looked, work = [], [], pr_bot.work_one
+
+        def attempt(bot, pr, now=None):
+            started.append(pr['number'])
+            if pr['number'] == 9:
+                nine.set()
+            else:
+                looking.wait(10)
+
+        def early(slots, gh, pr):
+            looking.set()
+            looked.append((pr['number'], nine.wait(10)))
+
+        def work_one(*args):
+            work(*args)
+            ended.set()
+
+        def sleep(seconds):
+            ended.wait(10)
+            time.sleep(0.2)  # until the ended work also shows as done
+        with mock.patch.object(ReplayBot, 'attempt', attempt), mock.patch.object(pr_bot, 'early_check', early), \
+                mock.patch.object(pr_bot, 'work_one', work_one), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pr_bot.poll(self.bot, 1, workers=1, at_once=1, sleep=sleep, rounds=2)
+        self.assertEqual((started, looked), ([7, 9], [(8, True)]))  # and 8 did not start during its look
+
+    def test_no_early_check_starts_during_a_fault(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(8, NO_FUNCTIONS)
+        for faults, looks in (({}, 1), ({7: 'disk full'}, 0)):
+            with self.subTest(faults=faults), mock.patch.object(ReplayBot, 'attempt', return_value=None), \
+                    mock.patch.object(pr_bot, 'open_work', return_value=(faults, set(), set())), \
+                    mock.patch.object(pr_bot, 'announce_fault'), \
+                    mock.patch.object(pr_bot, 'early_check') as early, \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                pr_bot.poll(self.bot, 1, workers=1, at_once=1, sleep=lambda s: None, rounds=1)
+                self.assertEqual(early.call_count, looks)
+
+    def test_a_conflict_that_went_away_is_looked_for_again(self):
+        self.w.make_pr(8, {unit_path(0x1000): unit(0x1000)})
+        clean = self.w.github.view(8)
+        listed = {**clean, 'mergeable': 'CONFLICTING'}
+        for now in ('UNKNOWN', 'MERGEABLE'):  # GitHub may still be working it out
+            with self.subTest(now=now):
+                with mock.patch.object(self.w.github, 'view', side_effect=[listed, {**clean, 'mergeable': now}]):
+                    self.early(8)
+                self.assertEqual((self.w.sticky(8), self.claims.log), ([], []))
+                self.assertTrue(self.due(8))  # its other checks have not run yet
+        self.assertIn('nothing found', self.early(8))
+        self.assertFalse(self.due(8))
+        self.assertTrue(self.due(8, mergeable='CONFLICTING'))
+
+    def test_a_conflict_that_went_away_at_the_claim_limit_is_forgotten(self):
+        self.w.make_pr(8, {unit_path(0x1000): unit(0x1000)})
+        self.claims.full = True
+        self.w.github.prs[8]['mergeable'] = 'CONFLICTING'
+        self.early(8)
+        self.assertEqual(self.w.state(self.bot, 8).get('early')['found'], 'conflict')
+        self.w.github.prs[8]['mergeable'] = 'MERGEABLE'
+        self.assertIn('nothing found', self.early(8))
+        self.assertTrue(self.due(8, mergeable='CONFLICTING'))
+
+    def test_the_claim_stays_while_another_process_has_the_pr(self):
+        self.w.make_pr(8, NO_FUNCTIONS)
+        with mock.patch.object(ReplayBot, 'pr_lock', lambda bot, number: contextlib.nullcontext(False)):
+            self.early(8)
+        self.assertEqual((self.w.sticky(8), self.claims.held), ([], {8}))
+
     def test_a_finding_is_said_once_and_ends_like_a_normal_rejection(self):
         self.w.make_pr(8, NO_FUNCTIONS)
         self.assertTrue(self.due(8))
@@ -170,7 +242,8 @@ class NoFindingTests(EarlyCheck):
         self.bot.maintainers = frozenset({self.bot.login, 'peer'})
         self.assertTrue(self.due(8, assignees=[{'login': 'someone'}]))
         self.assertFalse(self.due(8, assignees=[{'login': 'peer'}]))
-        for key, value in (('failure', dict(signature='x')), ('decision', dict(merge=True))):
+        for key, value in (('failure', dict(signature='x')), ('bot_error', dict(signature='x', count=1)),
+                           ('decision', dict(merge=True))):
             state = self.w.state(self.bot, 8)
             state.set(key, value)
             self.assertFalse(self.due(8), key)
@@ -195,9 +268,10 @@ class UnpublishedRowTests(EarlyCheck):
 
     def test_an_answer_that_was_no_longer_needed_leaves_nothing_for_the_normal_slot(self):
         self.w.make_pr(8, {unit_path(rva): unit(rva) for rva in (0x1000, 0x2000)})
-        pr = {**self.w.github.view(8), 'mergeable': 'CONFLICTING'}  # listed so, and mergeable when read again
-        with mock.patch.object(self.w.github, 'view', side_effect=[pr, self.w.github.view(8)]):
+        with mock.patch.object(ReplayBot, 'early_probe', return_value='conflict'):  # gone by the time of the answer
             self.early(8)
+        self.assertEqual(self.claims.log, [('take', 8), ('release', 8)])
+        self.assertTrue(self.due(8, mergeable='CONFLICTING'))
         self.assertEqual(set(self.w.state(self.bot, 8).data), {'early'})
         self.assertEqual((self.w.sticky(8), self.claims.held), ([], set()))
         self.w.poll(self.bot)
@@ -205,7 +279,77 @@ class UnpublishedRowTests(EarlyCheck):
         self.assertEqual({int(r) for r in self.w.state(self.bot, 8).get('decision')['verdicts']}, {0x1000, 0x2000})
 
 
+class PublishedRowTests(EarlyCheck):
+    """With its target rows on main a PR passes every early stage, so only the early stops keep it from going on."""
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.object(ReplayBot, 'target_rvas', lambda bot: {0x1000, 0x3000})
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def answer_goes_no_further(self, number):
+        """Run the live answer although nothing is wrong, as when the finding is gone by then."""
+        with mock.patch.object(ReplayBot, 'early_probe', return_value='conflict'), \
+                mock.patch.object(ReplayBot, 'leak_scan') as scan, \
+                mock.patch.object(ReplayBot, 'process_deletion') as deletion, \
+                mock.patch.object(ReplayBot, 'process_comment_only') as comment:
+            log = self.early(number)
+        self.assertIn('early check found conflict', log)
+        self.assertEqual([m.called for m in (scan, deletion, comment)], [False] * 3)
+        self.assertEqual((self.w.compiled, self.w.reviewers.calls, self.w.github.merges, self.w.sticky(number)),
+                         ([], [], [], []))
+        self.assertEqual(set(self.w.state(self.bot, number).data), {'early'})
+        self.assertEqual(self.claims.held, set())
+
+    def test_a_clean_pr_is_neither_scanned_nor_compiled(self):
+        self.w.make_pr(8, {unit_path(0x1000): unit(0x1000)})
+        with mock.patch.object(ReplayBot, 'leak_scan') as scan:
+            self.assertIn('nothing found', self.early(8))
+        self.assertFalse(scan.called)
+        self.answer_goes_no_further(8)
+
+    def test_a_comment_change_is_left_to_a_slot(self):
+        self.w.move_main({unit_path(0x3000): unit(0x3000)})
+        self.w.make_pr(8, {unit_path(0x3000): unit(0x3000).replace('Original', 'The original')})
+        with mock.patch.object(ReplayBot, 'comment_lane', return_value='comment'):
+            self.answer_goes_no_further(8)
+
+    def test_a_deletion_is_left_to_a_slot(self):
+        self.w.move_main({unit_path(0x3000): unit(0x3000)})
+        self.w.make_pr(8, {unit_path(0x3000): unit(0x3000).replace('Original', 'The original')})
+        with mock.patch.object(pr_bot, 'deletion_lane', return_value=True):
+            self.answer_goes_no_further(8)
+
+    def test_a_header_problem_is_said_early(self):
+        self.w.make_pr(8, {unit_path(0x1000): unit(0x1000)})
+        with mock.patch.object(ReplayBot, 'header_problems', return_value=['fixture problem']):
+            self.assertIn('early check found header', self.early(8))
+        self.assertEqual(self.w.state(self.bot, 8).get('rejected')['reason'], 'header')
+        self.assertEqual((len(self.w.sticky(8)), self.w.compiled, self.claims.held), (1, [], set()))
+
+    def test_a_claim_left_over_from_before_is_given_back_and_a_slots_own_is_kept(self):
+        for number, saved, held in ((8, {}, set()), (9, {'first_tried': 1.0}, {9})):
+            with self.subTest(saved=saved):
+                self.w.make_pr(number, {unit_path(0x1000): unit(0x1000)})
+                self.claims.held = {number}
+                for key, value in saved.items():
+                    self.w.state(self.bot, number).set(key, value)
+                listed = {**self.w.github.view(number), 'assignees': [{'login': self.bot.login}]}
+                with mock.patch.object(ReplayBot, 'early_probe', return_value='conflict'), \
+                        mock.patch.object(self.w.github, 'view', return_value=listed):
+                    self.early(number)
+                self.assertEqual(self.claims.held, held)
+
+
 class FaultTests(EarlyCheck):
+    def test_a_state_that_cannot_be_saved_or_read_costs_no_slot(self):
+        self.w.make_pr(8, NO_FUNCTIONS)
+        for broken in ('set', '__init__'):
+            with self.subTest(broken=broken), mock.patch.object(pr_bot.State, broken, side_effect=OSError('disk full')):
+                self.assertIn('disk full', self.early(8))  # `early` checks that the slot came back
+        self.assertEqual((self.w.sticky(8), self.claims.held), ([], set()))
+
     def test_a_failed_answer_leaves_no_saved_steps(self):
         self.w.make_pr(8, NO_FUNCTIONS)
         with mock.patch.object(ReplayBot, 'tell_rejection', side_effect=pr_bot.GhFailure('x', 'server')):
