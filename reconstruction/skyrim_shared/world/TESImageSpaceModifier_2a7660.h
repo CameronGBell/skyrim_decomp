@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (CrashLogger PDB names; community declarations via skyrim_shared/forms/TESForm.h, bscore/MemoryManager.h and gamebryo/nimain/NiPointer.h, whose sibling bodies it cites; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; names from a sibling symbol file (the fo4-pdb Fallout 4 program database); community declarations via skyrim_shared/forms/TESForm.h, bscore/MemoryManager.h and gamebryo/nimain/NiPointer.h, whose sibling bodies it cites; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // TESImageSpaceModifier_2a7660, ImageSpaceModifierData_2a7660, NiObject_2a7660, NiFloatData_2a7660, NiColorData_2a7660, NiFloatInterpolator_2a7660, NiColorInterpolator_2a7660, NiLinFloatKey_2a7660, NiLinColorKey_2a7660: GUESS(low) STANDIN
 // RemoveFloatKey, RemoveColorKey, GetKeys, operator new, a_size, a_interpolator, a_numKeys, a_type, a_keySize, a_keys, time, oldCount, keyType, stride, oldKeys, index, newNumKeys, newKeys, size, g_keyTime_31a5810, unk10: GUESS(low)
