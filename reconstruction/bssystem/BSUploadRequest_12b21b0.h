@@ -102,7 +102,7 @@ extern template void std::_Func_class<void, BSPlatform::BNetResult, std::uint64_
 
 namespace BSPlatform
 {
-    // A request to an online service that ends on another thread.
+    // A request to an online service. Its name comes from the run-time type information.
     class BSAsyncRequestBase
     {
     public:
@@ -149,7 +149,7 @@ namespace BSPlatform
     using UploadCallback = std::function<void(BNetResult, std::uint64_t)>;
     using DownloadCallback = std::function<void(BNetResult, std::uint64_t, const char*)>;
 
-    // Sends data to the service.
+    // A request that sends data, by its name.
     class BSUploadRequest : public BSAsyncRequest<UploadCallback>
     {
     public:
@@ -166,7 +166,7 @@ namespace BSPlatform
     };
     static_assert(sizeof(BSUploadRequest) == 0xC0, "BSUploadRequest size");
 
-    // Gets data from the service.
+    // A request that gets data, by its name.
     class BSDownloadRequest : public BSAsyncRequest<DownloadCallback>
     {
     public:
@@ -183,7 +183,7 @@ namespace BSPlatform
     };
     static_assert(sizeof(BSDownloadRequest) == 0xC8, "BSDownloadRequest size");
 
-    // Sends data to the service and reports how far it is.
+    // A request that sends data and reports its progress, by its name.
     class BSUploadWithProgressRequest : public BSAsyncRequest<UploadCallback>
     {
     public:

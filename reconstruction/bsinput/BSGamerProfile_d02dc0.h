@@ -93,7 +93,7 @@ struct Entries_d02dc0
     std::uint64_t unk10;  // 10
 };
 
-// The signed-in player of the machine.
+// The profile of a player, by its name.
 class BSGamerProfile : public BSTEventSink<BSSaveDataEvent>, public BSTEventSource<BSGamerProfileEvent>
 {
 public:
