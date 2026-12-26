@@ -14,9 +14,9 @@ bool TESObjectLAND::AllocateLoadedData()
 {
     TESObjectLANDLoadScope scope;
     if (loaded) {
-        if (TESObjectLANDLoadReplace) {
+        if (TESObjectLANDLoadReplace_tls_0x5d9) {
             TESObjectLANDLoadRelease(this);
-            TESObjectLANDLoadReplaced = true;
+            TESObjectLANDLoadReplaced_tls_0x5da = true;
         } else {
             return false;
         }

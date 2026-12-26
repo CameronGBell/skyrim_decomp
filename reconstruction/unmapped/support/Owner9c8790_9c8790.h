@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner9c8790, Owner9c93a0, Entry9c8790: GUESS(low) STANDIN; two objects that keep a list of the same kind of entry, whose classes are not known
-// SkyrimVM_9c8790: GUESS(low) STANDIN; partial view of SkyrimVM (bsscript/SkyrimVM.h), a class the image's type information names; the pointer class of that header cannot be copied with a reference added, as an entry here is
-// g_skyrimVM21a36e0: GUESS(low); as bsscript/ConsoleFunctions_3711f0.h names it, not yet defined in this repository
+// SkyrimVM_9c8790: STANDIN EXE_RTTI; the class is SkyrimVM (bsscript/SkyrimVM.h), seen only as far as its virtual machine; the pointer class of that header cannot be copied with a reference added, as an entry here is
+// g_skyrimVM21a36e0: GUESS(low); as the header of 0x3711f0 names it, not yet defined in this repository
 // Load, LoadEntries, virtualMachine, vm, entries, unk000, unk00, unk04, unk08, a_storage, flag, read, count, loaded, i, entry: GUESS(low)
 // BSStorage, BSStorage::ReadValue, BSStorageDefs, BSStorageDefs::ErrorCode, kNone: from bscore/BSStorage.h, labelled there
 // List6b7650, Add, Reference6b7650: from unmapped/support/List6b7650.h and unmapped/support/Reference6b7650.h, labelled there
