@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/84135ea2b64866463270ba387d9457225eacb99c521fd6687b4273cbab5913d1.json",
+  "versions": [
+    {
+      "sha256": "84135ea2b64866463270ba387d9457225eacb99c521fd6687b4273cbab5913d1",
+      "base": null,
+      "added": [
+        "?Function1227060@@YAXPEAUMovementState_1227060@@PEAUSpeedProvider_1227060@@PEAUTarget_1227060@@PEBULimits_1227060@@AEAM4@Z",
+        "?CheckSample_1227060@@YA_NPEBUSpeedSample_1227060@@@Z",
+        "?CheckTarget_1227060@@YA_NPEBX@Z",
+        "?g_threshold_1227060@@3MA",
+        "?CalcClampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z",
+        "?CalcUnclampedSpeed_1227060@@YAMPEAUMovementState_1227060@@M@Z"
+      ]
+    }
+  ]
+}

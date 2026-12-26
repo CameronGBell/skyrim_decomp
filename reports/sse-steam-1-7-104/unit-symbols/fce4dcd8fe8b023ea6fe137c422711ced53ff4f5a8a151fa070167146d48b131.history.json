@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fce4dcd8fe8b023ea6fe137c422711ced53ff4f5a8a151fa070167146d48b131.json",
+  "versions": [
+    {
+      "sha256": "fce4dcd8fe8b023ea6fe137c422711ced53ff4f5a8a151fa070167146d48b131",
+      "base": null,
+      "added": [
+        "?ApplyPointImpulse@RigidBodyImpulse_b4d1a0@@QEAAXAEBT__m128@@0@Z",
+        "?g_tlsIndex_b4d1a0@@3IA",
+        "?g_tlsGetValue_b4d1a0@@3P6APEAXI@ZEA",
+        "?QueueOperation@World_b4d1a0@@QEAAXPEAUDeferredOp_b4d1a0@@@Z",
+        "?Activate@RigidBodyImpulse_b4d1a0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

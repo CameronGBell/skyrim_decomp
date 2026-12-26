@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86d24804af44f6aca0f9f518374d9a408e01cd7a1316e13dd583138ae33a6b35.json",
+  "versions": [
+    {
+      "sha256": "86d24804af44f6aca0f9f518374d9a408e01cd7a1316e13dd583138ae33a6b35",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?StopCombatandAlarmonPlayerTeammates@ProcessLists@@QEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_combatManager3254a78@@3PEAVCombatManager@@EA",
+        "?StopCombatWithActor@CombatManager@@QEAAXPEAVActor@@@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?ClearTarget@AIProcess@@QEAAXPEAX@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?SetPursuer@PlayerCharacter@@QEAAXPEAX0@Z",
+        "?EndAlarm@AIProcess@@QEAAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

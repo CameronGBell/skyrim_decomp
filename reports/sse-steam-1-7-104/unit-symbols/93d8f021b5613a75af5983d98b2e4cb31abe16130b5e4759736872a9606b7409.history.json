@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93d8f021b5613a75af5983d98b2e4cb31abe16130b5e4759736872a9606b7409.json",
+  "versions": [
+    {
+      "sha256": "93d8f021b5613a75af5983d98b2e4cb31abe16130b5e4759736872a9606b7409",
+      "base": null,
+      "added": [
+        "?Unquantize_1047710@@YA?AVLDRColorA@DirectX@@AEBV12@0@Z"
+      ]
+    }
+  ]
+}

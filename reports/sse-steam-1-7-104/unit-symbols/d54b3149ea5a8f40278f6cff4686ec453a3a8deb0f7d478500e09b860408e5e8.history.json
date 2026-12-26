@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d54b3149ea5a8f40278f6cff4686ec453a3a8deb0f7d478500e09b860408e5e8.json",
+  "versions": [
+    {
+      "sha256": "d54b3149ea5a8f40278f6cff4686ec453a3a8deb0f7d478500e09b860408e5e8",
+      "base": null,
+      "added": [
+        "?WakeWaitingThread@JobQueuebf9d00@@QEAAXPEAUQueueStatebf9d00@@@Z",
+        "?ReleaseSemaphoreCountc03c60@@YAHPEAVhkSemaphore@@H@Z"
+      ]
+    }
+  ]
+}

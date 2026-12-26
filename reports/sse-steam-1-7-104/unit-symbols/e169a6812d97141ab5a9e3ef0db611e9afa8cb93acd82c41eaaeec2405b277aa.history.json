@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e169a6812d97141ab5a9e3ef0db611e9afa8cb93acd82c41eaaeec2405b277aa.json",
+  "versions": [
+    {
+      "sha256": "e169a6812d97141ab5a9e3ef0db611e9afa8cb93acd82c41eaaeec2405b277aa",
+      "base": null,
+      "added": [
+        "??1GASActionBuffer@@UEAA@XZ",
+        "??_7GASActionBuffer@@6B@",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??1GASStringArray@@QEAA@XZ",
+        "?Release@GRefCountImpl@@QEAAXXZ",
+        "??1GRefCountImplCore@@UEAA@XZ"
+      ]
+    }
+  ]
+}

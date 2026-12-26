@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0825cb47e0e2b47249b5aec2e640552d8eaf30197d10f8c793a5a5ce4a6a82e.json",
+  "versions": [
+    {
+      "sha256": "b0825cb47e0e2b47249b5aec2e640552d8eaf30197d10f8c793a5a5ce4a6a82e",
+      "base": null,
+      "added": [
+        "?Functiondcbda0@@YAXPEAUOwner_dcbda0@@PEAUCollector_dcbda0@@@Z",
+        "?BaseDecrement_dcbda0@@YAXPEAUOwner_dcbda0@@PEAUCollector_dcbda0@@@Z"
+      ]
+    }
+  ]
+}

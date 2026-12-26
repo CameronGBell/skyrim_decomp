@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f932f63884cd4682c2ce692a92cb20d65f2a1f9c6d13a968398ee8cfce633999.json",
+  "versions": [
+    {
+      "sha256": "f932f63884cd4682c2ce692a92cb20d65f2a1f9c6d13a968398ee8cfce633999",
+      "base": null,
+      "added": [
+        "?Function11c4ee0@@YAHPEAUVisitor_11c4ee0@@PEAUNavmesh_11c4ee0@@GI@Z",
+        "?GetEdgeVertices@Navmesh_11c4ee0@@QEAA_NGIAEAUVec3_11c4ee0@@0@Z",
+        "?ClosestPointOnSegment_11f8f00@@YAXAEBUVec3_11c4ee0@@00AEAU1@@Z",
+        "?GetHandle@Navmesh_11c4ee0@@QEAA_KXZ"
+      ]
+    }
+  ]
+}

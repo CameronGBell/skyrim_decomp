@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a3c30579de39291db98f8cab5c2825b561d1e5ff5a3f70c6eb0ac2ad1eb46162.json",
+  "versions": [
+    {
+      "sha256": "a3c30579de39291db98f8cab5c2825b561d1e5ff5a3f70c6eb0ac2ad1eb46162",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_SetEvent",
+        "__imp_LeaveCriticalSection",
+        "?Functione14680@@YAXPEAUQueueHolder_e14680@@@Z"
+      ]
+    }
+  ]
+}

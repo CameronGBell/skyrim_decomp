@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58fc826a7aed830d35dc66da6d8738640b88622d24f432bf6d98e05cd5f9a570.json",
+  "versions": [
+    {
+      "sha256": "58fc826a7aed830d35dc66da6d8738640b88622d24f432bf6d98e05cd5f9a570",
+      "base": null,
+      "added": [
+        "?CheckShapeKey@hkpCompressedMeshShape_10e6550@@QEBA?AW4ShapeKeyError10e6550@@I@Z",
+        "?NextTriangle@MeshChunk10e6550@@QEBAHHPEAH@Z"
+      ]
+    }
+  ]
+}

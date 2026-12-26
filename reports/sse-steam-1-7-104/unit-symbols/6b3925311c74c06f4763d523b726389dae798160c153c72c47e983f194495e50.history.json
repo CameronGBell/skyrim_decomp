@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b3925311c74c06f4763d523b726389dae798160c153c72c47e983f194495e50.json",
+  "versions": [
+    {
+      "sha256": "6b3925311c74c06f4763d523b726389dae798160c153c72c47e983f194495e50",
+      "base": null,
+      "added": [
+        "?Unk_0B@MovementControllerNPC@@UEAA_NXZ",
+        "?GetInterfaceName79ad20@@YAPEBXXZ"
+      ]
+    }
+  ]
+}

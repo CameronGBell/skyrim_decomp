@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a84d1c6e74486a29d83a6f4715269ca64cebf22b6ddbbd6f2f1cf45eee5e09b1.json",
+  "versions": [
+    {
+      "sha256": "a84d1c6e74486a29d83a6f4715269ca64cebf22b6ddbbd6f2f1cf45eee5e09b1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1List14e8530@@QEAA@XZ",
+        "?DestroyNode14e8530@@YAXPEAUNode14e8530@@@Z"
+      ]
+    }
+  ]
+}

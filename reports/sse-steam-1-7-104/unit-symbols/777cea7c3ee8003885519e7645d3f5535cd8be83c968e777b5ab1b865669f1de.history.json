@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/777cea7c3ee8003885519e7645d3f5535cd8be83c968e777b5ab1b865669f1de.json",
+  "versions": [
+    {
+      "sha256": "777cea7c3ee8003885519e7645d3f5535cd8be83c968e777b5ab1b865669f1de",
+      "base": null,
+      "added": [
+        "local-lgeg4xm6-vxwoq4i7-r7lrqe45-q5lgprit-cjywwdaa-udlhkyr2-kp3q",
+        "?g_baseRTTI331f520@@3VNiRTTI@@A",
+        "?s_NiPSysAirFieldSpreadCtlr@@3QBDB",
+        "?rttiNiPSysAirFieldSpreadCtlr@Obje76c0@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

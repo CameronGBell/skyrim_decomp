@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearCloneStates@hkbBehaviorGraph_accaa0@@QEAAXXZ": {
+      "rva": 11324064,
+      "size": 144
+    },
+    "?Functionaef720@@YAXPEAVhkbGenerator@@PEAVhkbBehaviorGraph_accaa0@@HAEAU?$hkArray@UhkbNodeInfo_accaa0@@@@PEAX@Z": {
+      "rva": 11466528,
+      "size": null
+    },
+    "?unk@Global20bce08@@2VHeapAllocator20bce08@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearCloneStates@hkbBehaviorGraph_accaa0@@QEAAXXZ",
+        "rva": "0xaccaa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaef720@@YAXPEAVhkbGenerator@@PEAVhkbBehaviorGraph_accaa0@@HAEAU?$hkArray@UhkbNodeInfo_accaa0@@@@PEAX@Z",
+        "rva": "0xaef720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global20bce08@@2VHeapAllocator20bce08@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

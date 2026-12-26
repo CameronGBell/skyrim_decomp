@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a007090fa77f6e1d38b5f85e254049a01808071b69defa2f1f92d398e4e7275d.json",
+  "versions": [
+    {
+      "sha256": "a007090fa77f6e1d38b5f85e254049a01808071b69defa2f1f92d398e4e7275d",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function105e0a0@@YAXPEAUOwner_105e0a0@@PEAUWorldHolder_105e0a0@@PEBUVec3_105e0a0@@PEAUCollector_105e0a0@@@Z",
+        "?SetPosition@RigidBody_105e0a0@@QEAAXAEBUVec4_105e0a0@@@Z",
+        "?Lock@WorldLock_105e0a0@@QEAAXXZ",
+        "?GetPenetrations@HavokWorld_105e0a0@@QEAAXPEAX0PEAUCollector_105e0a0@@@Z",
+        "?Unlock@WorldLock_105e0a0@@QEAAXXZ",
+        "??1WorldReadLock_105e0a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

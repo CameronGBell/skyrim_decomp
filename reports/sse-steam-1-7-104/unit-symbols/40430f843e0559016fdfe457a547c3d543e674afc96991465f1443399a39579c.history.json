@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/40430f843e0559016fdfe457a547c3d543e674afc96991465f1443399a39579c.json",
+  "versions": [
+    {
+      "sha256": "40430f843e0559016fdfe457a547c3d543e674afc96991465f1443399a39579c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$allocate_shared@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@AEBV?$shared_ptr@UDep_1417890@@@std@@AEBQEAUCounter_1417890@@AEBGAEBG@std@@YA?AV?$shared_ptr@UItem_1417890@@@0@AEBU?$Alloc_1417890@UItem_1417890@@@@AEBV?$shared_ptr@UDep_1417890@@@0@AEBQEAUCounter_1417890@@AEBG3@Z",
+        "?g_allocFn_1417890@@3P6APEAX_K@ZEA",
+        "??_7?$_Ref_count_obj_alloc@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@@std@@6B@",
+        "?deallocate@?$_Normal_allocator_traits@U?$Alloc_1417890@V?$_Ref_count_obj_alloc@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@@std@@@@@std@@SAXAEAU?$Alloc_1417890@V?$_Ref_count_obj_alloc@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@UItem_1417890@@U?$Alloc_1417890@UItem_1417890@@@@@2@_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PrintTrace@TraceDb_ab2b50@@QEBAXHAEAVStream_ab2b50@@@Z": {
+      "rva": 11217744,
+      "size": 179
+    },
+    "?GetSymbolTable_ab2b50@@YAPEAVRefObj_ab2b50@@XZ": {
+      "rva": 11218560,
+      "size": null
+    },
+    "?AddReference@RefObj_ab2b50@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?RemoveReference@RefObj_ab2b50@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    },
+    "?GetTrace@TraceDb_ab2b50@@QEBAHHPEA_KH@Z": {
+      "rva": 11217344,
+      "size": null
+    },
+    "?TraceCallback_ab2b50@@YAXPEBDPEAX@Z": {
+      "rva": 11219376,
+      "size": null
+    },
+    "?DumpTrace@RefObj_ab2b50@@QEAAXPEB_KHP6AXPEBDPEAX@Z2@Z": {
+      "rva": 11218608,
+      "size": null
+    },
+    "?g_noStackText_ab2b50@@3QBDB": {
+      "rva": 26998304,
+      "size": null
+    },
+    "?WriteText@Stream_ab2b50@@QEAAAEAV1@PEBD@Z": {
+      "rva": 11202560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PrintTrace@TraceDb_ab2b50@@QEBAXHAEAVStream_ab2b50@@@Z",
+        "rva": "0xab2b50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSymbolTable_ab2b50@@YAPEAVRefObj_ab2b50@@XZ",
+        "rva": "0xab2e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@RefObj_ab2b50@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveReference@RefObj_ab2b50@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTrace@TraceDb_ab2b50@@QEBAHHPEA_KH@Z",
+        "rva": "0xab29c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TraceCallback_ab2b50@@YAXPEBDPEAX@Z",
+        "rva": "0xab31b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DumpTrace@RefObj_ab2b50@@QEAAXPEB_KHP6AXPEBDPEAX@Z2@Z",
+        "rva": "0xab2eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noStackText_ab2b50@@3QBDB",
+        "rva": "0x19bf620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteText@Stream_ab2b50@@QEAAAEAV1@PEBD@Z",
+        "rva": "0xaaf000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadAndPatch@TagfilePatch_c2c330@@SAHPEAX0PEAUErrorInfo_c2c330@@0@Z": {
+      "rva": 12763952,
+      "size": 182
+    },
+    "??0BinaryReader_c2c330@@QEAA@XZ": {
+      "rva": 13009920,
+      "size": null
+    },
+    "?Read@BinaryReader_c2c330@@QEAA?AUReadResult_c2c330@@PEAX0@Z": {
+      "rva": 13009952,
+      "size": null
+    },
+    "??1ReadResult_c2c330@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?g_patchManager_c2c330@@3PEAUPatchManager_c2c330@@EA": {
+      "rva": 52900304,
+      "size": null
+    },
+    "?PrePatch_c2c330@@YAHPEAXPEAUErrorInfo_c2c330@@PEAUPatchManager_c2c330@@0@Z": {
+      "rva": 12763152,
+      "size": null
+    },
+    "?ApplyPatches@PatchManager_c2c330@@QEAAHPEAX0@Z": {
+      "rva": 13052656,
+      "size": null
+    },
+    "?g_patchError_c2c330@@3QBDB": {
+      "rva": 27330144,
+      "size": null
+    },
+    "?Assign@StringPtr_c2c330@@QEAAXPEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadAndPatch@TagfilePatch_c2c330@@SAHPEAX0PEAUErrorInfo_c2c330@@0@Z",
+        "rva": "0xc2c330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BinaryReader_c2c330@@QEAA@XZ",
+        "rva": "0xc68400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@BinaryReader_c2c330@@QEAA?AUReadResult_c2c330@@PEAX0@Z",
+        "rva": "0xc68420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReadResult_c2c330@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_patchManager_c2c330@@3PEAUPatchManager_c2c330@@EA",
+        "rva": "0x32731d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrePatch_c2c330@@YAHPEAXPEAUErrorInfo_c2c330@@PEAUPatchManager_c2c330@@0@Z",
+        "rva": "0xc2c010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyPatches@PatchManager_c2c330@@QEAAHPEAX0@Z",
+        "rva": "0xc72af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_patchError_c2c330@@3QBDB",
+        "rva": "0x1a10660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@StringPtr_c2c330@@QEAAXPEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

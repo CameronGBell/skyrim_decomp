@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df2c0fb4a2af144a0a57f5c79d219052064aafcfeacf9ecbee126947fab418a9.json",
+  "versions": [
+    {
+      "sha256": "df2c0fb4a2af144a0a57f5c79d219052064aafcfeacf9ecbee126947fab418a9",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f800000000000003f800000",
+        "__real@3f800000",
+        "__xmm@3f8000003f8000000000000000000000",
+        "__CxxFrameHandler3",
+        "?Function1574930@@YAXPEAUCurve_1574930@@PEAPEAUNode_1574930@@MIM@Z",
+        "??0ShapeBuilder_1574930@@QEAA@PEAUNode_1574930@@@Z",
+        "?g_defaultOptions_20ced98@@3UDrawOptions_1574930@@B",
+        "?AddSphere@ShapeBuilder_1574930@@QEAAXMAEBUVec3_1574930@@AEBUColor4_1574930@@AEBUDrawOptions_1574930@@I@Z",
+        "?Eval_1574590@Curve_1574930@@QEAA?AUVec3_1574930@@M@Z",
+        "?SetAll@ShapeBuilder_1574930@@QEAAX_N@Z",
+        "?Update_ee0930@Node_1574930@@QEAAXAEAUUpdateData_1574930@@@Z",
+        "??1ShapeBuilder_1574930@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?HasEdge@TriangleEdgeCheck_b394d0@@SA?AUBoolResult_b394d0@@AEBT__m128@@0AEBUTriangle_b394d0@@@Z": {
+      "rva": 11769040,
+      "size": 183
+    },
+    "?g_absMask_b394d0@@3T__m128@@B": {
+      "rva": 25116080,
+      "size": null
+    },
+    "?g_epsilon_b394d0@@3T__m128@@B": {
+      "rva": 25117264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?HasEdge@TriangleEdgeCheck_b394d0@@SA?AUBoolResult_b394d0@@AEBT__m128@@0AEBUTriangle_b394d0@@@Z",
+        "rva": "0xb394d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_absMask_b394d0@@3T__m128@@B",
+        "rva": "0x17f3db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_epsilon_b394d0@@3T__m128@@B",
+        "rva": "0x17f4250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

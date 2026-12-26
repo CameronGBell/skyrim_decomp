@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f41456c020f9b61c9427556f71ce84ec57eb4ddc64b341c2e9575b9f1f5991a3.json",
+  "versions": [
+    {
+      "sha256": "f41456c020f9b61c9427556f71ce84ec57eb4ddc64b341c2e9575b9f1f5991a3",
+      "base": null,
+      "added": [
+        "??0GASArrayObjectd6aa50@@QEAA@PEAVGASStringContext@@PEAVGASObject@@@Z",
+        "??0GASObject@@QEAA@PEAVGASStringContext@@@Z",
+        "??_7GASArrayObjectd6aa50@@6BCollectedBase@@@",
+        "??_7GASArrayObjectd6aa50@@6BGASObjectInterface@@@",
+        "??0StringLH@Scaleform@@QEAA@XZ",
+        "?Set__proto__@GASObjectInterface@@UEAAXPEAVGASStringContext@@PEAVGASObject@@@Z"
+      ]
+    }
+  ]
+}

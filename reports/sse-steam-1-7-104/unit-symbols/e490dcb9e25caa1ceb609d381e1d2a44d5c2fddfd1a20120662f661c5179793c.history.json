@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e490dcb9e25caa1ceb609d381e1d2a44d5c2fddfd1a20120662f661c5179793c.json",
+  "versions": [
+    {
+      "sha256": "e490dcb9e25caa1ceb609d381e1d2a44d5c2fddfd1a20120662f661c5179793c",
+      "base": null,
+      "added": [
+        "?CalculateCurrentForm@TESLevSpell@@QEAAXW4School@MagicSystem@@GAEAPEAVTESForm@@AEAG_N@Z",
+        "?Function273390@@YAIXZ",
+        "??_R0?AVMagicItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?Function153940@@YAHH@Z",
+        "?GetCalcAllBelow@TESLeveledList@@QEAA_NXZ",
+        "??_R0?AVTESLevSpell@@@8"
+      ]
+    }
+  ]
+}

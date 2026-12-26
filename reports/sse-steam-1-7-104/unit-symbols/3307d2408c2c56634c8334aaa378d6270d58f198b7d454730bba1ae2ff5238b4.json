@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?RemoveCollisionPair@MtBroadPhaseListener_10dcc30@@QEAAXAEBUBroadPhasePair_10dcc30@@@Z": {
+      "rva": 17681456,
+      "size": 204
+    },
+    "?gAllocator_10dcc30@@3UAllocator_10dcc30@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?ReserveMore_10dcc30@@YAXAEAUAllocator_10dcc30@@PEAUPairArray_10dcc30@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?FindSharedLink_10dcc30@@YAPEAXPEAUWorldObject_10dcc30@@0@Z": {
+      "rva": 12611600,
+      "size": null
+    },
+    "?RemoveAgent_10dcc30@@YAXPEAX@Z": {
+      "rva": 12054288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?RemoveCollisionPair@MtBroadPhaseListener_10dcc30@@QEAAXAEBUBroadPhasePair_10dcc30@@@Z",
+        "rva": "0x10dcc30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gAllocator_10dcc30@@3UAllocator_10dcc30@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReserveMore_10dcc30@@YAXAEAUAllocator_10dcc30@@PEAUPairArray_10dcc30@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindSharedLink_10dcc30@@YAPEAXPEAUWorldObject_10dcc30@@0@Z",
+        "rva": "0xc07010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAgent_10dcc30@@YAXPEAX@Z",
+        "rva": "0xb7ef10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

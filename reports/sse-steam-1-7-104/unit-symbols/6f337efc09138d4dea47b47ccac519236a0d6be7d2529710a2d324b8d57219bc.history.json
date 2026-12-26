@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f337efc09138d4dea47b47ccac519236a0d6be7d2529710a2d324b8d57219bc.json",
+  "versions": [
+    {
+      "sha256": "6f337efc09138d4dea47b47ccac519236a0d6be7d2529710a2d324b8d57219bc",
+      "base": null,
+      "added": [
+        "?AddActionsTo@hkpWorld_b5cf30@@QEAAXPEAVReferenceListb7af40@@@Z",
+        "?Add@ReferenceListb7af40@@QEAAXPEAVhkReferencedObject@@@Z"
+      ]
+    }
+  ]
+}

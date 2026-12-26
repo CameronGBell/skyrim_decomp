@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e35fb48f074c978dc1823a98cdba4be7e6e81af58b462779965354e1827e4c0c.json",
+  "versions": [
+    {
+      "sha256": "e35fb48f074c978dc1823a98cdba4be7e6e81af58b462779965354e1827e4c0c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Revert@ProcessLists@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "??1Crime@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??_G?$BSSimpleList@PEAVCrime@@@@QEAAPEAXI@Z"
+      ]
+    }
+  ]
+}
