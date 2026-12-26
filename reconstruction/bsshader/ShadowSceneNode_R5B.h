@@ -230,14 +230,14 @@ inline bool BSTArray<T, A>::SetSize(std::uint32_t aiSize)
     return bResult;
 }
 
-// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock, BSSpinLock::Lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
 class BSSpinLock
 {
 public:
-    void Lock();
+    void Lock(std::uint32_t a_pauseAttempts = 0);
     void Unlock();
 
     std::uint32_t owningThread;

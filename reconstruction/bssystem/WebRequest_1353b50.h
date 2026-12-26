@@ -138,9 +138,23 @@ struct OptionalValue
 };
 
 // A yes or no that may be missing. Unlike OptionalValue it forgets the value when it is destroyed.
+// Its destructor is the function at 0x1310b10, which the exception data of the callers 0x1310da0 and 0x13115a0 names.
 struct OptionalFlag
 {
-    OptionalFlag(const OptionalFlag& a_other);  // declared only; the compiler copies the argument for the callee because of it
+    // Starts without a value.
+    OptionalFlag() :
+        hasValue(false)
+    {
+    }
+
+    // Takes the value over when there is one.
+    OptionalFlag(const OptionalFlag& a_other) :
+        hasValue(a_other.hasValue)
+    {
+        if (a_other.hasValue) {
+            value = a_other.value;
+        }
+    }
 
     ~OptionalFlag()
     {
