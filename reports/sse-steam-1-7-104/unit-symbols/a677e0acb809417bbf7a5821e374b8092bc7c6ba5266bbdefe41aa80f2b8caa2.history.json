@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a677e0acb809417bbf7a5821e374b8092bc7c6ba5266bbdefe41aa80f2b8caa2.json",
+  "versions": [
+    {
+      "sha256": "a677e0acb809417bbf7a5821e374b8092bc7c6ba5266bbdefe41aa80f2b8caa2",
+      "base": null,
+      "added": [
+        "?IsCellInLoadedArea@TES_1a2100@@QEAA_NPEAVTESObjectCELL@@_N@Z",
+        "?GetCoordinates@TESObjectCELL@@QEAAXAEAH0@Z",
+        "?g_uGridsToLoad_2079ea8@@3V?$SettingT@VINIPrefSettingCollection@@@@A"
+      ]
+    }
+  ]
+}
