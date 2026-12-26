@@ -8,8 +8,6 @@
 // formID, index, FindFrom, a_array, a_start, found, count, i: GUESS(low)
 #include "BGSListForm_320650.h"
 
-#include "../../unmapped/wrappers/BSTArrayEraseUnordered1.h"
-
 // Returns the position of a form at or after a start position, or kNotFound.
 inline std::uint32_t FindFrom(const BSTArray<TESForm*, BSTArrayHeapAllocator>& a_array, std::uint32_t a_start, const TESForm* a_form)
 {
@@ -44,8 +42,7 @@ void BGSListForm::Function320650(TESForm* a_form)
 
     const std::uint32_t index = FindFrom(forms, forms.iSize - scriptAddedFormCount, a_form);
     if (index != kNotFound) {
-        // The erase for eight byte elements is kept out of line and is declared on the raw array header.
-        BSTArrayEraseUnordered1::Op286180(reinterpret_cast<BSTArrayHeap*>(&forms), index, 1);
+        forms.Erase(index, 1);
         --scriptAddedFormCount;
         AddChange(kAddedForm);
     }

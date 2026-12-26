@@ -7,7 +7,7 @@
 // BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard, BSSpinLockGuard::_lock, potions, poisons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor's null test is as the listing has it
 // BSTSingletonSDM, weaponEnchantments, armorEnchantments: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCreatedObjectManager::BGSCreatedObjectManager: GUESS(low)
-// BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, CreatedItemTable::CreatedItemTable, BGSCreatedObjectManager::unk00, a_sentinel, g_createdObjectManager, g_potionSentinel, g_queuedSentinel: GUESS(low)
+// BSTSingletonSDM::BSTSingletonSDM, BSTSingletonSDM::~BSTSingletonSDM, CreatedItemTable::CreatedItemTable, BGSCreatedObjectManager::unk00, a_sentinel, BSTSingletonSDM::singleton, g_potionSentinel, g_queuedSentinel: GUESS(low)
 // AlchemyItem: CRASHLOGGER_PDB(59818@2026.10.24); only forward-declared; the callee's result type as CrashLogger gives it
 // CreatedItemTable, Function6404d0, Function640180, ItemFactory, a_effects, a_count, a_table, a_factory, a_isPoison, effects, count, unk00, unk08, capacity, free, good, sentinel, unk20, entries, unk98: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:205 resembles BSTSingletonSDM::BSTSingletonSDM (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -68,18 +68,17 @@ AlchemyItem* Function6404d0(void* a_effects, CreatedItemTable& a_table, void* a_
 extern char g_potionSentinel[];  // chain end of the two item tables
 extern char g_queuedSentinel[];  // chain end of the third table
 
-class BGSCreatedObjectManager;
-extern BGSCreatedObjectManager* g_createdObjectManager;
-
 // The singleton base: keeps the global pointer to the one instance.
 template <class T>
 class BSTSingletonSDM
 {
 public:
     // Records the one instance.
-    BSTSingletonSDM() { g_createdObjectManager = static_cast<T*>(this); }
+    BSTSingletonSDM() { singleton = static_cast<T*>(this); }
     // Forgets the instance.
-    ~BSTSingletonSDM() { g_createdObjectManager = nullptr; }
+    ~BSTSingletonSDM() { singleton = nullptr; }
+
+    static T* singleton;
 };
 
 class BGSCreatedObjectManager : public BSTSingletonSDM<BGSCreatedObjectManager>

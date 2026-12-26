@@ -12,17 +12,13 @@
 // BUG: original writes through the index even when the growth step returns 0xFFFFFFFF.
 void Function55a7d0(Records55a7d0& a_list, std::uint32_t a_type, const Point55a7d0& a_position, float a_value, const Rotation55a7d0& a_rotation)
 {
-    const float          x = a_position.x;
-    const float          y = a_position.y;
-    const float          z = a_position.z;
+    const Point55a7d0    position = a_position;
     const Rotation55a7d0 rotation = a_rotation;
 
     const std::uint32_t index = a_list.AddUninitialized(
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&a_list), a_list.QAllocSize(), sizeof(Record55a7d0));
     Record55a7d0& record = static_cast<Record55a7d0*>(a_list.QBuffer())[index];
-    record.position.x = x;
-    record.position.y = y;
-    record.position.z = z;
+    record.position = position;
     record.type = a_type;
     record.value = a_value;
     record.rotation = rotation;

@@ -12,12 +12,22 @@
 
 #include "../../bscore/BSTArray_3aa130.h"
 
-// Three coordinates, copied one at a time.
+// Three coordinates; a copy takes them one at a time.
 struct Point55a7d0
 {
     float x;  // 00
     float y;  // 04
     float z;  // 08
+
+    Point55a7d0() {}
+    Point55a7d0(const Point55a7d0& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
+    Point55a7d0& operator=(const Point55a7d0& a_other)
+    {
+        x = a_other.x;
+        y = a_other.y;
+        z = a_other.z;
+        return *this;
+    }
 };
 
 // Nine numbers that are copied as one block.

@@ -14,6 +14,9 @@
 // The change flag of a list whose script added forms changed.
 constexpr std::uint32_t kAddedForm = 0x80000000;
 
+// The erase for eight byte elements stands out of line in the game.
+extern template void BSTArray<TESForm*, BSTArrayHeapAllocator>::Erase(std::uint32_t, std::uint32_t);  // callee at 0x286180
+
 // A form list: its own forms, with the ones scripts add at run time.
 class BGSListForm : public TESForm
 {
