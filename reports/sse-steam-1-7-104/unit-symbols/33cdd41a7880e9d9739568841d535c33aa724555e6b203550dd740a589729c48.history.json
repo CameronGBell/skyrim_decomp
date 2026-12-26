@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33cdd41a7880e9d9739568841d535c33aa724555e6b203550dd740a589729c48.json",
+  "versions": [
+    {
+      "sha256": "33cdd41a7880e9d9739568841d535c33aa724555e6b203550dd740a589729c48",
+      "base": null,
+      "added": [
+        "?Function1607240@UI_Dialog@@UEAAXPEAUInputState1607240@@@Z",
+        "?Press@UI_button2@@QEAAXXZ",
+        "?Function1607460@UI_Dialog@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

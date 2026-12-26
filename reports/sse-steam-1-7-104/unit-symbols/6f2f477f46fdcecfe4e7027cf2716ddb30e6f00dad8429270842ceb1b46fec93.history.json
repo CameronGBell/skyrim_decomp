@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6f2f477f46fdcecfe4e7027cf2716ddb30e6f00dad8429270842ceb1b46fec93.json",
+  "versions": [
+    {
+      "sha256": "6f2f477f46fdcecfe4e7027cf2716ddb30e6f00dad8429270842ceb1b46fec93",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Render@BSImagespaceShader@@UEAAXPEAVBSTriShape@@PEAVImageSpaceEffectParam@@@Z",
+        "?g_defaultShaderParam3698ab0@@3VImageSpaceShaderParam@@A",
+        "?g_shaderParam3698a80@@3PEAVImageSpaceShaderParam@@EA",
+        "?Function15550b0@ImageSpaceTexture@@QEAAHXZ",
+        "?g_clearMainTarget3336401@@3_NA",
+        "?g_renderer3331f40@@3VRenderer@BSGraphics@@A",
+        "?SetClearColors@Renderer@BSGraphics@@QEAAXMMMM@Z",
+        "?g_renderTargetManager3335600@@3VRenderTargetManager@BSGraphics@@A",
+        "?SetRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHI_N@Z",
+        "?SetDepthStencilRenderTarget@RenderTargetManager@BSGraphics@@QEAAXHII_N@Z",
+        "?UpdateViewPort@Renderer@BSGraphics@@QEAAXII_N@Z",
+        "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "?g_shadowState20cfc00@@3URendererShadowState@BSGraphics@@A",
+        "?SetScissorRect@Renderer@BSGraphics@@QEAAXHHHH@Z",
+        "?GetThreadRenderContextLock@BSGraphics@@YAPEAVBSSpinLock@@XZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?MakeRenderPass@BSShader@@QEAAPEAUBSRenderPass@@PEAVBSShaderProperty@@PEAVBSGeometry@@IEPEAPEAVBSLight@@@Z",
+        "?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z",
+        "?ClearRenderPass@BSRenderPass@@SAXPEAU1@@Z",
+        "?SetClearColorFromArray@Renderer@BSGraphics@@QEAAXXZ",
+        "?ClearBSShaders@BSBatchRenderer@@SAX_N@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}
