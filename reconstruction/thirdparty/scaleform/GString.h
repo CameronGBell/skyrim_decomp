@@ -4,6 +4,7 @@
 // GString, GString::GString, GString::DataDesc, GString::DataDesc::AddRef, GString::BernsteinHashFunction, GString::BernsteinHashFunctionCIS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GString::BernsteinHashFunctionCIS: CRASHLOGGER_PDB(59818@2026.10.24)
 // GString::assign: CRASHLOGGER_PDB(59818@2026.10.24)
+// GString::HeapType, ::kGlobal, ::kLocal, ::kDynamic, ::kMask, GStringDH, GStringDH::heap, GMemoryHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_data, a_size: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1049 resembles DataDesc::AddRef (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GString::NullData: GUESS(low); the shared empty string descriptor a default string points at.
@@ -14,9 +15,20 @@
 #include <cstdint>
 #include <cstddef>
 
+class GMemoryHeap;
+
 class GString
 {
 public:
+    // Where the memory of the text comes from; kept in the two low bits of the text pointer.
+    enum class HeapType
+    {
+        kGlobal = 0,
+        kLocal = 1,
+        kDynamic = 2,
+        kMask = 3
+    };
+
     struct DataDesc
     {
         void AddRef()
@@ -43,3 +55,11 @@ public:
     DataDesc* pData;  // 00
 };
 static_assert(sizeof(GString) == 0x8, "GString size");
+
+// A string that keeps the heap of its text after the text pointer.
+class GStringDH : public GString
+{
+public:
+    GMemoryHeap* heap;  // 08
+};
+static_assert(sizeof(GStringDH) == 0x10, "GStringDH size");
