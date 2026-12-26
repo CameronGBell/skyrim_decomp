@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e4211a69a0d1e95ed04786475bc01d07ce26d2f3cc872d7c7e8c27b12e89f3c9.json",
+  "versions": [
+    {
+      "sha256": "e4211a69a0d1e95ed04786475bc01d07ce26d2f3cc872d7c7e8c27b12e89f3c9",
+      "base": null,
+      "added": [
+        "?GetCollisionFilterInfo@MeshShapec56530@@UEBAII@Z"
+      ]
+    }
+  ]
+}

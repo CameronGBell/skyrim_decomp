@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4eeba249b8d8885364370988c42af3d3d78c64aacbc76634e8578e4e00ed65a7.json",
+  "versions": [
+    {
+      "sha256": "4eeba249b8d8885364370988c42af3d3d78c64aacbc76634e8578e4e00ed65a7",
+      "base": null,
+      "added": [
+        "?Add@ContactListc90180@@QEAAHPEBX0AEBUContactPointc90180@@@Z"
+      ]
+    }
+  ]
+}

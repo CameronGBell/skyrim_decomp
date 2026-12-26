@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f92344ebec9889d2e91c86ebd9f65233ebc395fcc342aa9d33e4d3c0262eb325.json",
+  "versions": [
+    {
+      "sha256": "f92344ebec9889d2e91c86ebd9f65233ebc395fcc342aa9d33e4d3c0262eb325",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function53d230@@YAIPEAUStoryEventArray53d230@@AEBVBGSStoryEvent@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@UBSTArrayHeapAllocator@array_reserve@@@array_reserve@@6B@",
+        "?AppendIndex@StoryEventCount53d230@@QEAAIAEBUIAllocatorFunctor@array_reserve@@II@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "??0BGSStoryEvent@@QEAA@AEBV0@@Z",
+        "??1?$BSTArrayAllocatorFunctor@UBSTArrayHeapAllocator@array_reserve@@@array_reserve@@UEAA@XZ"
+      ]
+    }
+  ]
+}

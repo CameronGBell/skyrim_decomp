@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c909fa5e4eacf13f4085bf7df0d03095df3ca9f923d7bf7b4d394e0d9a52e414.json",
+  "versions": [
+    {
+      "sha256": "c909fa5e4eacf13f4085bf7df0d03095df3ca9f923d7bf7b4d394e0d9a52e414",
+      "base": null,
+      "added": [
+        "?GetImageSpaceData2bf340@TESObjectCELL2bf340@@QEAAPEAUImageSpaceBaseData@@XZ",
+        "?g_imageSpaceData31df470@@3UImageSpaceBaseData@@A",
+        "?Function16fa80@ExtraDataList@@QEAAPEAVTESImageSpace@@XZ",
+        "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESImageSpace@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast"
+      ]
+    }
+  ]
+}
