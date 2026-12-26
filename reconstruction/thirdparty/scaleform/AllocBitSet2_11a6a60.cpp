@@ -29,13 +29,13 @@ void* AllocBitSet2_11a6a60::ReallocInPlace(HeapSegment_11a6a60* seg, void* oldPt
     if (newBytes > oldBytes) {
         nextAdj = reinterpret_cast<std::uint8_t*>(oldPtr) + oldBytes;
         if (nextAdj < end && BitSet2_11a6a60::GetValue(bitSet, start + blocks) == 0) {
-            std::uint64_t nextBytes = Bin.GetSize(nextAdj) << shift;
+            std::uint64_t nextBytes = FreeBin_11a6a60::GetSize(nextAdj) << shift;
             if (newBytes <= oldBytes + nextBytes) {
                 Bin.Pull(nextAdj);
                 std::uint64_t tailBytes = oldBytes + nextBytes - newBytes;
                 if (tailBytes >= Heap_MinSize) {
                     std::uint8_t* tailBlock = reinterpret_cast<std::uint8_t*>(oldPtr) + newBytes;
-                    Bin.MakeNode(seg, tailBlock, tailBytes >> shift, shift);
+                    FreeBin_11a6a60::MakeNode(seg, tailBlock, tailBytes >> shift, shift);
                     Bin.Push(tailBlock);
                     BitSet2_11a6a60::MarkFree(bitSet, (tailBlock - base) >> shift, tailBytes >> shift);
                 } else {
@@ -54,7 +54,7 @@ void* AllocBitSet2_11a6a60::ReallocInPlace(HeapSegment_11a6a60* seg, void* oldPt
 
         nextAdj = reinterpret_cast<std::uint8_t*>(oldPtr) + oldBytes;
         if (nextAdj < end && BitSet2_11a6a60::GetValue(bitSet, start + blocks) == 0) {
-            nextTail = Bin.GetSize(nextAdj) << shift;
+            nextTail = FreeBin_11a6a60::GetSize(nextAdj) << shift;
         }
         if (thisTail + nextTail >= Heap_MinSize) {
             if (nextTail) {
@@ -63,7 +63,7 @@ void* AllocBitSet2_11a6a60::ReallocInPlace(HeapSegment_11a6a60* seg, void* oldPt
             nextAdj = reinterpret_cast<std::uint8_t*>(oldPtr) + newBytes;
             thisTail += nextTail;
 
-            Bin.MakeNode(seg, nextAdj, thisTail >> shift, shift);
+            FreeBin_11a6a60::MakeNode(seg, nextAdj, thisTail >> shift, shift);
             Bin.Push(nextAdj);
             BitSet2_11a6a60::MarkBusy(bitSet, start, newBytes >> shift, alignSh);
             BitSet2_11a6a60::MarkFree(bitSet, (nextAdj - base) >> shift, thisTail >> shift);

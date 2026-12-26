@@ -60,7 +60,7 @@ class FreeBin_11a6a60
 public:
     enum { BinSize = 8 * sizeof(std::uint64_t) };
 
-    // Inlined to match the caller's compiled free-block size check.
+    // Compiler does not inline this helper at /O2 without __forceinline.
     __forceinline static std::uint64_t GetSize(const void* node)
     {
         std::uint64_t size = reinterpret_cast<const BinLNode_11a6a60*>(node)->ShortSize;
@@ -70,7 +70,7 @@ public:
         return *reinterpret_cast<const std::uint64_t*>(reinterpret_cast<const std::uint8_t*>(node) + sizeof(BinLNode_11a6a60));
     }
 
-    // Inlined to match the caller's compiled free-block size update.
+    // Compiler does not inline this helper at /O2 without __forceinline.
     __forceinline static void SetSize(std::uint8_t* node, std::uint64_t blocks, std::uint64_t shift)
     {
         std::uint64_t bytes = blocks << shift;
@@ -86,7 +86,7 @@ public:
         }
     }
 
-    // Inlined to match the caller's compiled free-node initialization.
+    // Compiler does not inline this helper at /O2 without __forceinline.
     __forceinline static void MakeNode(HeapSegment_11a6a60* seg, std::uint8_t* data, std::uint64_t blocks, std::uint64_t shift)
     {
         SetSize(data, blocks, shift);
