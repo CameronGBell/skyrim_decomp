@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the contributor-owned pack).
 // Code origin: original implementations based on the pinned game build, with the cited declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GString, GString::GString, GString::DataDesc, GString::DataDesc::AddRef, GString::BernsteinHashFunction, GString::BernsteinHashFunctionCIS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GString::BernsteinHashFunctionCIS: CRASHLOGGER_PDB(59818@2026.10.24)
+// GString::assign: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_data, a_size: GUESS(low)
 // GString::NullData: GUESS(low); the shared empty string descriptor a default string points at.
 // GString::pData: GUESS(low)
 #pragma once
@@ -30,6 +32,7 @@ public:
     static_assert(sizeof(DataDesc) == 0x10, "GString::DataDesc size");
 
     GString();
+    void assign(const char* a_data, std::size_t a_size);  // compared: 0xcfe110
 
     static std::size_t BernsteinHashFunction(const void* dataIn, std::size_t size, std::size_t seed = 5381);
     static std::size_t BernsteinHashFunctionCIS(const void* dataIn, std::size_t size, std::size_t seed = 5381);

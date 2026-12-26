@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // PortalVisibilityEntry, key, value, next: GUESS(low)
 // Function3dd510, Owner3dd510: GUESS(low) STANDIN
-// SetEntry, GetNewEntry, Grow, capacity, freeCount, lastFree, sentinel, entries, unrecovered00, unrecovered18: GUESS(low) STANDIN
+// SetEntry, GetNewEntry, Grow, capacity, freeCount, lastFree, sentinel, entries, unrecovered00, unrecovered18, ForEachValue, a_functor: GUESS(low) STANDIN
 #pragma once
 #include "BSPortalGraph_fdadd0.h"
 
@@ -39,6 +39,11 @@ struct Owner3dd510
 
     void Grow();
     bool Function3dd510(void* const& a_key, void* const& a_value, bool* a_replaced);
+
+    // Calls a_functor with the value of each entry that holds a key.
+    // noinline: the target calls the instantiation for each functor out of line; the one 0x3da250 calls is at 0x3dca70.
+    template <class F>
+    void ForEachValue(const F& a_functor);
 
     std::uint32_t unrecovered00;    // 00
     std::uint32_t capacity;         // 04
