@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "3772532a45f3bbc699e738e81130b3747ae8dfc4354a0cecc6cecc26d7896ef4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.cpp",
+          "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c8e5a1f6ea53b673b3256b95b65ddd4bec198264",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "996cbf19a2cc3b7f7957e30b639fe66d07bc6b59",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "951aab9e4599d8e6b5a1beb7d24f0411d9d0ce7bccd80e8acd04df3138e2e19b",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c68b40c93fda0112c2c2e08aed5297a4323805b367fb066a61fbe02e4a89e6d4",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51911105239,
+    "rva": "0x5da080",
+    "schema": 2,
+    "source_sha256": "1e8510284f4c89704edbfde97ba454e9e629ecdc8b416b6a5633de815dbada5e",
+    "status": "pass",
+    "symbols": [
+      "?OnRemove@PeakValueModifierEffect@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "951aab9e4599d8e6b5a1beb7d24f0411d9d0ce7bccd80e8acd04df3138e2e19b",
+      "normalized_sha256": "c68b40c93fda0112c2c2e08aed5297a4323805b367fb066a61fbe02e4a89e6d4",
+      "rva": 6135936,
+      "size": 288
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x5da080",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "76706cba873bba2117e1c9b2290f2be7bc3bc0052f7a5af59de06a565e1931fe",
+          "code_sections": 1,
+          "object_sha256": "3772532a45f3bbc699e738e81130b3747ae8dfc4354a0cecc6cecc26d7896ef4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 276,
+          "code_bytes_total": 288,
+          "eh": {
+            "bytes": 52,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 6135936,
+          "size": 288,
+          "symbol": "?OnRemove@PeakValueModifierEffect@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.cpp",
+          "source_revision": "1e8510284f4c89704edbfde97ba454e9e629ecdc8b416b6a5633de815dbada5e"
+        },
+        "symbol_map_sha256": "92aa32c7a8308254793938b42127fcbacb136e3f2c1d74c5bf62185be24c86ba",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x5da080"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.cpp",
+    "digest": "1e8510284f4c89704edbfde97ba454e9e629ecdc8b416b6a5633de815dbada5e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.cpp",
+      "reconstruction/skyrim/magic/PeakValueModifierEffect_5da080.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/92aa32c7a8308254793938b42127fcbacb136e3f2c1d74c5bf62185be24c86ba.json",
+    "sha256": "92aa32c7a8308254793938b42127fcbacb136e3f2c1d74c5bf62185be24c86ba"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

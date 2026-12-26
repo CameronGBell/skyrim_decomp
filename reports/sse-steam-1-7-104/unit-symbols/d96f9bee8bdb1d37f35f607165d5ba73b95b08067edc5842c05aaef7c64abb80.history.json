@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d96f9bee8bdb1d37f35f607165d5ba73b95b08067edc5842c05aaef7c64abb80.json",
+  "versions": [
+    {
+      "sha256": "d96f9bee8bdb1d37f35f607165d5ba73b95b08067edc5842c05aaef7c64abb80",
+      "base": null,
+      "added": [
+        "local-r4puquni-2vx3dwj4-k4a7pbad-n6dgut5k-c64fztpv-i4pqctgq-sfhq",
+        "?Owner1218050TypeCRC@@3IA",
+        "?Owner1218050TypeName@@3QBDB",
+        "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VMovementMessageWarpToMultiple@@VMovementMessage@@@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@",
+        "local-6rskyrst-6cah3smj-ccpdyvqp-sxs6whrh-p2pjkkls-hvwfttbx-lqna",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@SAPEAV1@XZ",
+        "?Function7a6be0@Function_7a6be0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterPathing_a8000@VMovementMessageWarpToMultiple@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@",
+        "local-owgp72kn-kw763hef-346hl3ir-5u4u7rvz-t6i6vfju-dg6k4dbu-u5zq",
+        "atexit",
+        "??1?$BSTDerivedCreator@VMovementMessageWarpToMultiple@@VMovementMessage@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

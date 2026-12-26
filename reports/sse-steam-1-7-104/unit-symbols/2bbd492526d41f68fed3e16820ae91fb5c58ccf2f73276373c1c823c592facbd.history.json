@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2bbd492526d41f68fed3e16820ae91fb5c58ccf2f73276373c1c823c592facbd.json",
+  "versions": [
+    {
+      "sha256": "2bbd492526d41f68fed3e16820ae91fb5c58ccf2f73276373c1c823c592facbd",
+      "base": null,
+      "added": [
+        "??4ConvexPiece@hkpCompressedMeshShape@@QEAAAEAV01@AEBV01@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+      ]
+    }
+  ]
+}

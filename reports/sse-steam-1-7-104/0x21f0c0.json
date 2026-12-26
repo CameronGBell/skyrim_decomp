@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "17fdccef00ca8ba2f6d1bcf120f0bd17110df77cca46e4f37950db2737b99110",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.cpp",
+          "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.h",
+          "reconstruction/unmapped/support/FreeFunction_549640.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "0a674b8a028a9876669488f55b117ce3d6656631",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6b288efcec5ff549bab5327a03337888b8a50c79",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6f222095c1644047c6787b1e4073516489f65d1b7213ab8129da79d12195562a",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "23cc0871d4ff75b4a7ed2904efcdd23af1bbec6b318f6b5ab34c90d93b4b6055",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51920357511,
+    "rva": "0x21f0c0",
+    "schema": 2,
+    "source_sha256": "3a33cead376ad737ddb56bfc4bb16d06e08e7465281457d5b8cdbf0a3f538fb8",
+    "status": "pass",
+    "symbols": [
+      "??_GBSAnimationGraphChannel@@UEAAPEAXI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6f222095c1644047c6787b1e4073516489f65d1b7213ab8129da79d12195562a",
+      "normalized_sha256": "23cc0871d4ff75b4a7ed2904efcdd23af1bbec6b318f6b5ab34c90d93b4b6055",
+      "rva": 2224320,
+      "size": 66
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x21f0c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "953ab1cae16d803d602bcbea5adbc562aedfef3da0bf783724450114e241c484",
+          "code_sections": 1,
+          "object_sha256": "17fdccef00ca8ba2f6d1bcf120f0bd17110df77cca46e4f37950db2737b99110"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 54,
+          "code_bytes_total": 66,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2224320,
+          "size": 66,
+          "symbol": "??_GBSAnimationGraphChannel@@UEAAPEAXI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.cpp",
+          "source_revision": "3a33cead376ad737ddb56bfc4bb16d06e08e7465281457d5b8cdbf0a3f538fb8"
+        },
+        "symbol_map_sha256": "4cf0d3d3a50df9c44d9c5e2d7d7259adf216ba14763f74b7619f6546a6100c52",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x21f0c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.cpp",
+    "digest": "3a33cead376ad737ddb56bfc4bb16d06e08e7465281457d5b8cdbf0a3f538fb8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.cpp",
+      "reconstruction/gamebryo/nianimation/BSAnimationGraphChannel.h",
+      "reconstruction/unmapped/support/FreeFunction_549640.h"
+    ]
+  },
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4cf0d3d3a50df9c44d9c5e2d7d7259adf216ba14763f74b7619f6546a6100c52.json",
+    "sha256": "4cf0d3d3a50df9c44d9c5e2d7d7259adf216ba14763f74b7619f6546a6100c52"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

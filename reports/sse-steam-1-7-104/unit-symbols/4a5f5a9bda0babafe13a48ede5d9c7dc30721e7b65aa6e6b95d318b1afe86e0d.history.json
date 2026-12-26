@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4a5f5a9bda0babafe13a48ede5d9c7dc30721e7b65aa6e6b95d318b1afe86e0d.json",
+  "versions": [
+    {
+      "sha256": "4a5f5a9bda0babafe13a48ede5d9c7dc30721e7b65aa6e6b95d318b1afe86e0d",
+      "base": null,
+      "added": [
+        "__imp_mbstowcs",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateTextureWithResource@TextureLoader100e980@@QEAAPEAUTexture@BSGraphics@@PEBDW4TextureFileFormat@3@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LoadFromDDSFile@DirectX@@YAJPEB_WIPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "?LoadFromTGAFile@DirectX@@YAJPEB_WPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "?LoadFromWICFile@DirectX@@YAJPEB_WIPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "?g_rendererData3330188@@3PEAURendererData@BSGraphics@@EA",
+        "?CreateShaderResourceView@DirectX@@YAJPEAUID3D11Device@@PEBUImage@1@_KAEBUTexMetadata@1@PEAPEAUID3D11ShaderResourceView@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?CreateTexture@DirectX@@YAJPEAUID3D11Device@@PEBUImage@1@_KAEBUTexMetadata@1@PEAPEAUID3D11Resource@@@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1ScratchImage@DirectX@@QEAA@XZ"
+      ]
+    }
+  ]
+}

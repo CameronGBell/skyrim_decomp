@@ -71,7 +71,7 @@ BACKENDS = ('boat', 'local', 'ssh', 'ci-hash')
 # either name addresses the same hash job.
 LOADERS = ('wine', 'native')
 HOST_ID = re.compile(r'[a-z0-9][a-z0-9-]{1,39}')
-TOOLSET_ID = re.compile(r'19\.\d+\.\d+')
+TOOLSET_ID = re.compile(r'(?:19|14)\.\d+\.\d+')
 # Everything on an ssh command line must survive PowerShell, cmd and POSIX shells unquoted.
 SAFE_TOKEN = re.compile(r'[A-Za-z0-9_:/\\.+=@-]+')
 RUN_NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,80}-[0-9a-f]{12}')
@@ -596,6 +596,7 @@ class AgentHost:
         self.waited = 0.0
         self.facts = None
         self._run = None
+        self.last_spec = None
         # When set and the host names an llvm-objdump, the run also aligns the failing functions there
         # (tools/verifier/host_agent.py), so the caller reads the summaries instead of computing them.
         self.align = False
@@ -611,6 +612,8 @@ class AgentHost:
         spec = pipeline.unit_spec(self.task, files, self.label)
         if self.fresh_prep:
             spec['fresh_prep'] = True
+        # Bind a name-only recompare to the actual snapshot sent to this host.
+        self.last_spec = spec
         return make_bundle(stage, name, {f'repo/{rel}': src for rel, src in files.items()},
                            {'repo/.unit/spec.json': json.dumps(spec, sort_keys=True).encode()})
 

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Erase@?$ItemArray202d20@UElement202d20@@@@QEAA?AU?$ArrayPlace202d20@UElement202d20@@@@U2@@Z": {
+      "rva": 2108704,
+      "size": 107
+    },
+    "?Erase@?$ItemArray202d20@UElement82c710@@@@QEAA?AU?$ArrayPlace202d20@UElement82c710@@@@U2@@Z": {
+      "rva": 8570640,
+      "size": 107
+    },
+    "?Erase@?$ItemArray202d20@UElement9f74f0@@@@QEAA?AU?$ArrayPlace202d20@UElement9f74f0@@@@U2@@Z": {
+      "rva": 10450160,
+      "size": 107
+    },
+    "?Erase@?$ItemArray202d20@UElement1051860@@@@QEAA?AU?$ArrayPlace202d20@UElement1051860@@@@U2@@Z": {
+      "rva": 17111136,
+      "size": 107
+    },
+    "?Erase@?$ItemArray202d20@UElement105cbc0@@@@QEAA?AU?$ArrayPlace202d20@UElement105cbc0@@@@U2@@Z": {
+      "rva": 17157056,
+      "size": 107
+    },
+    "?Erase@?$ItemArray202d20@UElement1514630@@@@QEAA?AU?$ArrayPlace202d20@UElement1514630@@@@U2@@Z": {
+      "rva": 22103600,
+      "size": 107
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement202d20@@@@QEAAXII@Z": {
+      "rva": 2108816,
+      "size": null
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement82c710@@@@QEAAXII@Z": {
+      "rva": 8570128,
+      "size": null
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement9f74f0@@@@QEAAXII@Z": {
+      "rva": 10450272,
+      "size": null
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement1051860@@@@QEAAXII@Z": {
+      "rva": 17110880,
+      "size": null
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement105cbc0@@@@QEAAXII@Z": {
+      "rva": 17156800,
+      "size": null
+    },
+    "?RemoveRange@?$ItemArray202d20@UElement1514630@@@@QEAAXII@Z": {
+      "rva": 22103344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement202d20@@@@QEAA?AU?$ArrayPlace202d20@UElement202d20@@@@U2@@Z",
+        "rva": "0x202d20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement82c710@@@@QEAA?AU?$ArrayPlace202d20@UElement82c710@@@@U2@@Z",
+        "rva": "0x82c710",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement9f74f0@@@@QEAA?AU?$ArrayPlace202d20@UElement9f74f0@@@@U2@@Z",
+        "rva": "0x9f74f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement1051860@@@@QEAA?AU?$ArrayPlace202d20@UElement1051860@@@@U2@@Z",
+        "rva": "0x1051860",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement105cbc0@@@@QEAA?AU?$ArrayPlace202d20@UElement105cbc0@@@@U2@@Z",
+        "rva": "0x105cbc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$ItemArray202d20@UElement1514630@@@@QEAA?AU?$ArrayPlace202d20@UElement1514630@@@@U2@@Z",
+        "rva": "0x1514630",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement202d20@@@@QEAAXII@Z",
+        "rva": "0x202d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement82c710@@@@QEAAXII@Z",
+        "rva": "0x82c510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement9f74f0@@@@QEAAXII@Z",
+        "rva": "0x9f7560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement1051860@@@@QEAAXII@Z",
+        "rva": "0x1051760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement105cbc0@@@@QEAAXII@Z",
+        "rva": "0x105cac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveRange@?$ItemArray202d20@UElement1514630@@@@QEAAXII@Z",
+        "rva": "0x1514530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

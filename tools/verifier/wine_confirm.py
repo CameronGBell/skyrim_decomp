@@ -86,7 +86,7 @@ def run_unit(directories):
         names = {hex(rva) for rva in functions}
         for task, files in jobs:
             others = names - {hex(task['functions'][0]['rva'])}
-            reuse_confirms.adopt(source, task, files, label,
+            reuse_confirms.adopt(source, task, files, label, expected_files=common['files'],
                                  ignore=lambda path, _: others if Path(path) == source else set())
     return 0
 
@@ -100,7 +100,8 @@ def main():
         parser.error('supply a task directory or --unit')
     try:
         return run_unit(json.load(sys.stdin)) if args.unit else run(args.task)
-    except Exception:
+    except Exception as exc:
+        print(f'{type(exc).__name__}: {exc}', file=sys.stderr)  # the caller's private log
         print('ERROR: first-host preparation infrastructure failed; see private runner diagnostics.')
         return 2
 

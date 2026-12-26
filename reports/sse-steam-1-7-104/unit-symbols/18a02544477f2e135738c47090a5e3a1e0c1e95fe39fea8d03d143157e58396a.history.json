@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18a02544477f2e135738c47090a5e3a1e0c1e95fe39fea8d03d143157e58396a.json",
+  "versions": [
+    {
+      "sha256": "18a02544477f2e135738c47090a5e3a1e0c1e95fe39fea8d03d143157e58396a",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__real@3f800000",
+        "?CalculateCrimeGold@Actor_69dab0@@QEAAGW4CRIME_TYPE@@PEAVTESFaction@@I@Z",
+        "?GetCrimeFaction_1405DA660@Character@@QEAAPEAVTESFaction@@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6bc02c6313bae8b87122eb9c1023986264e6ac6b71b9b1851f7e6f800c339a55.json",
+  "versions": [
+    {
+      "sha256": "6bc02c6313bae8b87122eb9c1023986264e6ac6b71b9b1851f7e6f800c339a55",
+      "base": null,
+      "added": [
+        "__real@3d4ccccd",
+        "__real@41a00000",
+        "?SetLineStyle@GFxSprite_d65ec0@@QEAAXMI_NIIIM@Z",
+        "??0ShapeDrawing@@QEAA@XZ",
+        "?Release_cf3270@RefCountBase@@QEAAXXZ",
+        "?SetLineStyle_e07230@@YA_NPEAVShapeDrawing@@MI_NIIIM@Z",
+        "?PrepareDrawing_d5b600@GFxSprite@@QEAAX_N@Z",
+        "?ChangeLineStyle_e073c0@@YAXPEAVShapeDrawing@@MI_NIIIM@Z",
+        "?SetNoLine_e070c0@@YA_NPEAVShapeDrawing@@@Z",
+        "?ChangeNoLine_e074f0@@YAXPEAVShapeDrawing@@@Z"
+      ]
+    }
+  ]
+}

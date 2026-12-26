@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function13961a0@Owner_13961a0@@QEAAX$$QEAUParams_13961a0@@@Z": {
+      "rva": 20537760,
+      "size": 336
+    },
+    "??0?$RecordText@$0CAA@$00@@QEAA@$$QEAV0@@Z": {
+      "rva": 20473632,
+      "size": null
+    },
+    "?GetReporter_13961a0@@YAPEAUReporter_13961a0@@PEAX@Z": {
+      "rva": 19958336,
+      "size": null
+    },
+    "??$_Setpda@$$TU?$MemoryDeleter@VUserWebSocket@Notification@bnet@@@impl@bnet@@V?$StdAllocator12dba20@VUserWebSocket@Notification@bnet@@@@@?$shared_ptr@VUserWebSocket@Notification@bnet@@@std@@AEAAX$$TU?$MemoryDeleter@VUserWebSocket@Notification@bnet@@@impl@bnet@@V?$StdAllocator12dba20@VUserWebSocket@Notification@bnet@@@@@Z": {
+      "rva": 20511104,
+      "size": null
+    },
+    "?Set@SocketHolder_13961a0@@QEAAXV?$shared_ptr@VUserWebSocket@Notification@bnet@@@std@@@Z": {
+      "rva": 20512656,
+      "size": null
+    },
+    "?Report@Reporter_13961a0@@QEAAX_KPEBD@Z": {
+      "rva": 20543104,
+      "size": null
+    },
+    "?g_msg_13961a0@@3QBDB": {
+      "rva": 28313576,
+      "size": null
+    },
+    "?g_name_13961a0@@3PEBDEB": {
+      "rva": 28390560,
+      "size": null
+    },
+    "?ReportFull@Reporter_13961a0@@QEAAXPEBDG_K0@Z": {
+      "rva": 20542160,
+      "size": null
+    },
+    "?PostProcess@Reporter_13961a0@@QEAAXXZ": {
+      "rva": 20534912,
+      "size": null
+    },
+    "?gGlobalAllocFn@@3P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?gGlobalFreeFn@@3P6AXPEAX@ZEA": {
+      "rva": 53830512,
+      "size": null
+    },
+    "??1Params_13961a0@@QEAA@XZ": {
+      "rva": 20515344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13961a0@Owner_13961a0@@QEAAX$$QEAUParams_13961a0@@@Z",
+        "rva": "0x13961a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$RecordText@$0CAA@$00@@QEAA@$$QEAV0@@Z",
+        "rva": "0x1386720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetReporter_13961a0@@YAPEAUReporter_13961a0@@PEAX@Z",
+        "rva": "0x1308a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Setpda@$$TU?$MemoryDeleter@VUserWebSocket@Notification@bnet@@@impl@bnet@@V?$StdAllocator12dba20@VUserWebSocket@Notification@bnet@@@@@?$shared_ptr@VUserWebSocket@Notification@bnet@@@std@@AEAAX$$TU?$MemoryDeleter@VUserWebSocket@Notification@bnet@@@impl@bnet@@V?$StdAllocator12dba20@VUserWebSocket@Notification@bnet@@@@@Z",
+        "rva": "0x138f980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@SocketHolder_13961a0@@QEAAXV?$shared_ptr@VUserWebSocket@Notification@bnet@@@std@@@Z",
+        "rva": "0x138ff90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Report@Reporter_13961a0@@QEAAX_KPEBD@Z",
+        "rva": "0x1397680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_msg_13961a0@@3QBDB",
+        "rva": "0x1b007e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_name_13961a0@@3PEBDEB",
+        "rva": "0x1b134a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReportFull@Reporter_13961a0@@QEAAXPEBDG_K0@Z",
+        "rva": "0x13972d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PostProcess@Reporter_13961a0@@QEAAXXZ",
+        "rva": "0x1395680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "rva": "0x3356370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Params_13961a0@@QEAA@XZ",
+        "rva": "0x1390a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

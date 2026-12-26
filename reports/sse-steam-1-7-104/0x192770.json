@@ -1,0 +1,208 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "17b579c306b312400acae31806954a5df0972056fa1b3f3111fa5cc4c516203c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bssystem/QueuedHelmet_192770.cpp",
+          "reconstruction/bssystem/QueuedHelmet_192770.h",
+          "reconstruction/bssystem/QueuedHelmet_19c130.h",
+          "reconstruction/bssystem/QueuedReference.h",
+          "reconstruction/unmapped/support/NiPointer.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea4d921d715dd57d4078597657fb4c18c69588ad",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "517640dbc4a96784f2b1a3d2ba02a62e5a1ed6f1",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2ef1ed16972a843a6751d398ce0fd3e1b42f611f917fda165f7093a105fa3bdb",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "411785d656afbf86d2e3e2001118c998c3d059c811b0b4533529de858608164a",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51905968327,
+    "rva": "0x192770",
+    "schema": 2,
+    "source_sha256": "801f21c6924a1ea37e5ee9ec4ab1823afb93dfbd1312105491107b10331fd4e0",
+    "status": "pass",
+    "symbols": [
+      "??1QueuedHelmet@@UEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2ef1ed16972a843a6751d398ce0fd3e1b42f611f917fda165f7093a105fa3bdb",
+      "normalized_sha256": "411785d656afbf86d2e3e2001118c998c3d059c811b0b4533529de858608164a",
+      "rva": 1648496,
+      "size": 199
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bssystem/QueuedHelmet_192770.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x192770",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1d5c5b69f80c35262507818fe2f0ea19c1a736679e34d437246519350c0a7e11",
+          "code_sections": 1,
+          "object_sha256": "17b579c306b312400acae31806954a5df0972056fa1b3f3111fa5cc4c516203c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 155,
+          "code_bytes_total": 199,
+          "eh": {
+            "bytes": 72,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 7,
+            "ref_fields": 7,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 11
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1648496,
+          "size": 199,
+          "symbol": "??1QueuedHelmet@@UEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bssystem/QueuedHelmet_192770.cpp",
+          "source_revision": "801f21c6924a1ea37e5ee9ec4ab1823afb93dfbd1312105491107b10331fd4e0"
+        },
+        "symbol_map_sha256": "661b8bc35be625720b56900cbfb615090b3d46933104fde4897cf95be5dade59",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x192770"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bssystem/QueuedHelmet_192770.cpp",
+    "digest": "801f21c6924a1ea37e5ee9ec4ab1823afb93dfbd1312105491107b10331fd4e0",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bssystem/QueuedHelmet_192770.cpp",
+      "reconstruction/bssystem/QueuedHelmet_192770.h",
+      "reconstruction/bssystem/QueuedHelmet_19c130.h",
+      "reconstruction/bssystem/QueuedReference.h",
+      "reconstruction/unmapped/support/NiPointer.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/661b8bc35be625720b56900cbfb615090b3d46933104fde4897cf95be5dade59.json",
+    "sha256": "661b8bc35be625720b56900cbfb615090b3d46933104fde4897cf95be5dade59"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

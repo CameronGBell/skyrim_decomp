@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d964a1b2dab3af9ec54a76de330ab672f05a0716e7da20496af51ffe787c36ca.json",
+  "versions": [
+    {
+      "sha256": "d964a1b2dab3af9ec54a76de330ab672f05a0716e7da20496af51ffe787c36ca",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?GetPosition@BSBezierCurve@@QEBA?AVNiPoint3@@M@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?g_factorials20d91e0@@3QBMB",
+        "powf"
+      ]
+    }
+  ]
+}

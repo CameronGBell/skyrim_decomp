@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2716d1a801f848a9b206980fb0a21a6ba1ad71c9eb8d2f271d79562f9bd4eff.json",
+  "versions": [
+    {
+      "sha256": "b2716d1a801f848a9b206980fb0a21a6ba1ad71c9eb8d2f271d79562f9bd4eff",
+      "base": null,
+      "added": [
+        "?getFutureTime@hkaDefaultAnimationControl@@QEBAXMAEAMAEAH@Z"
+      ]
+    }
+  ]
+}

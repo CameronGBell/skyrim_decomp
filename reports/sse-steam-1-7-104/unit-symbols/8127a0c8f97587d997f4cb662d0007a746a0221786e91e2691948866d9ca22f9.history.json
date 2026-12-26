@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8127a0c8f97587d997f4cb662d0007a746a0221786e91e2691948866d9ca22f9.json",
+  "versions": [
+    {
+      "sha256": "8127a0c8f97587d997f4cb662d0007a746a0221786e91e2691948866d9ca22f9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8127e0@@YA_NPEAUSelf_8127e0@@PEAUArg_8127e0@@@Z",
+        "?LockForWrite_ce32d0@@YAXPEAULock_8127e0@@@Z",
+        "?Hash32_ce2570@@YAXPEAII@Z",
+        "?g_memMgrState_8127e0@@3IA",
+        "?g_memMgr_8127e0@@3UMemMgr_8127e0@@A",
+        "?InitMemMgr_cde810@@YAXPEAUMemMgr_8127e0@@PEAI@Z",
+        "?AllocMem_cde250@@YAPEAXPEAUMemMgr_8127e0@@_KI_N@Z",
+        "??0Item_8127e0@@QEAA@PEBX@Z",
+        "?Insert_812900@@YAXPEAUTable_8127e0@@PEBIPEBQEAUItem_8127e0@@PEAUNoOpFunctor_8127e0@@@Z",
+        "?Process_811d10@@YA_NPEAUItem_8127e0@@PEAUArg_8127e0@@@Z",
+        "?UnlockForWrite_ce3520@@YAXPEAULock_8127e0@@@Z",
+        "??1WriteLockGuard_8127e0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

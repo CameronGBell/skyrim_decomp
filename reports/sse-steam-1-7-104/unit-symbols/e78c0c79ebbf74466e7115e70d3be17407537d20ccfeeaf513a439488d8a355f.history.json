@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e78c0c79ebbf74466e7115e70d3be17407537d20ccfeeaf513a439488d8a355f.json",
+  "versions": [
+    {
+      "sha256": "e78c0c79ebbf74466e7115e70d3be17407537d20ccfeeaf513a439488d8a355f",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReleaseDeferredObjects@@YAX_N@Z",
+        "?g_deferredReleaseLock331c630@@3VSpinLock6437f0@@A",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?g_releasingDeferred331c628@@3_NA",
+        "?g_deferredReleases20cee08@@3VDeferredReleaseQueue_eec730@@A",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

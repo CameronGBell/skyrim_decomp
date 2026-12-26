@@ -9,8 +9,10 @@ on:
 # A newer push to a PR supersedes its older run. On main a started run finishes, so a steady stream of
 # merges still gets results, and only the newest waiting commit is kept: it holds all the ones before it.
 # The commits in between show as cancelled, which says nothing about main (pr_bot.red_run).
+# A squash commit that is not checked (see `changes`) has a group of its own: in main's group it would
+# cancel the waiting commit and then check nothing.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (startsWith(github.event.head_commit.message, 'Reconstruct ') && github.sha) || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a5c5ac1aadb2568bde1eb6f8e98addc78c6090e0229dd59e3e4b620087159433.json",
+  "versions": [
+    {
+      "sha256": "a5c5ac1aadb2568bde1eb6f8e98addc78c6090e0229dd59e3e4b620087159433",
+      "base": null,
+      "added": [
+        "__real@3fb504f3",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ForEachEdgeWithinRadius@@YA_NP6A_NPEAVBSNavmesh@@GHAEBUBSNavmeshTriangle@@@ZAEBV?$BSTSmartPointer@VBSNavmesh@@@@AEBVNiPoint3@@MAEAUEdgeFoundVisitor@BSPathing@@@Z",
+        "??0PathingArrayCount@@QEAA@XZ",
+        "?GetTrianglesForAABB@BSNavmesh@@QEBAXAEBVNiPoint3@@0AEAV?$PathingScrapArray@G@@@Z",
+        "?Free@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??1?$PathingScrapArray@G@@QEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

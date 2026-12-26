@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5e136d6d7f860934ccc011afe5d86d624e8fecf02fb40162c9f9e9556dd8c0a7.json",
+  "versions": [
+    {
+      "sha256": "5e136d6d7f860934ccc011afe5d86d624e8fecf02fb40162c9f9e9556dd8c0a7",
+      "base": null,
+      "added": [
+        "?WaitForFrame@GFxMovieDefImpl_d83400@@QEAAXI@Z",
+        "?Lock@Mutex_d83400@@QEAAXXZ",
+        "?Wait@WaitCondition_d83400@@QEAA_NPEAUMutex_d83400@@I@Z",
+        "?Unlock@Mutex_d83400@@QEAAXXZ"
+      ]
+    }
+  ]
+}

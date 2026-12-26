@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/355f038c080cdfc816b7f49c9ed7d7eac9f2c51c3de7278604f2da99dea71b43.json",
+  "versions": [
+    {
+      "sha256": "355f038c080cdfc816b7f49c9ed7d7eac9f2c51c3de7278604f2da99dea71b43",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CollectEventClipsbdfd10@@YA_NPEAVhkbCharacter@@PEAVEventListbdfd10@@PEAV?$BSScrapArray@UActiveClip@@@@@Z",
+        "??_7ProspectiveEventClipAddingFunctor@BShkbUtils@@6B@",
+        "?Run@GraphInspectionbdfd10@@QEAA_NPEAVhkbCharacter@@AEAVGraphInspectionFunctor@BShkbUtils@@@Z",
+        "??1ProspectiveEventClipAddingFunctor@BShkbUtils@@UEAA@XZ"
+      ]
+    }
+  ]
+}

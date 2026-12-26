@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8a955b558b82deb2d49f0132c8532a83d51eea5c5230766cdeaeb5400d694e63.json",
+  "versions": [
+    {
+      "sha256": "8a955b558b82deb2d49f0132c8532a83d51eea5c5230766cdeaeb5400d694e63",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@URagdollOwnershipVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAURagdollOwnershipVisitor@@@Z",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ"
+      ]
+    }
+  ]
+}

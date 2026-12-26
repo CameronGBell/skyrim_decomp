@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5c0ed7b9e8c13f4e92ca93f0ee11c78187a787227edfcb39d26496d5227f5636.json",
+  "versions": [
+    {
+      "sha256": "5c0ed7b9e8c13f4e92ca93f0ee11c78187a787227edfcb39d26496d5227f5636",
+      "base": null,
+      "added": [
+        "?Function3e19b0@TESQuestStage@@QEAA_NPEAVTESQuest@@_N@Z",
+        "?SetKeepInstance@TESQuest@@QEAAX_N@Z",
+        "?g_storyTeller@@3PEAVBGSStoryTeller@@EA",
+        "?Function53c0c0@BGSStoryTeller@@QEAAXIGE@Z",
+        "?Function3e1f60@TESQuestStageItem3e19b0@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

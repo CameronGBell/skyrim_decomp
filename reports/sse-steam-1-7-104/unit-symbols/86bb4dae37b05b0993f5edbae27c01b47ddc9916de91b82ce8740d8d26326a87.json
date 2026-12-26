@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-sghpnagm-w3kbjxq3-uqypgij2-uqnoiyw4-4rc42zgs-cyjaw4xq-6inq": {
+      "rva": 566080,
+      "size": 94
+    },
+    "?PathingRequestFlyOrbitType_4f7530@@YAIXZ": {
+      "rva": 5207344,
+      "size": null
+    },
+    "??_7?$AutoRegisterPathBuilderFactory_8a010@VPathingRequestFlyOrbit@@VPathBuilderFlyOrbitPath@PathBuilderFlight@@@@6B@": {
+      "rva": 26085744,
+      "size": null
+    },
+    "local-2umvnuwn-usklhljz-gkbsccdx-eowat4v5-tnm2bzoz-csnu4c6u-jl6q": {
+      "rva": 52357712,
+      "size": null
+    },
+    "?GetSingleton@PathBuilderFactoryManager@@SAPEAV1@XZ": {
+      "rva": 5218736,
+      "size": null
+    },
+    "?SetAtImpl@PathBuilderFactoryTable@@QEAA_NAEBIAEBQEAVIPathBuilderFactoryBase@@AEAUPreviousFactoryIgnorer@@@Z": {
+      "rva": 5190816,
+      "size": null
+    },
+    "local-nou434b5-yjntgpul-fvsv3xr6-5455knot-gofe6l5s-omtiuu7w-xtiq": {
+      "rva": 24698704,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1PathBuilderFlyOrbitPath@PathBuilderFlight@@UEAA@XZ": {
+      "rva": 5191760,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-sghpnagm-w3kbjxq3-uqypgij2-uqnoiyw4-4rc42zgs-cyjaw4xq-6inq",
+        "rva": "0x8a340",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PathingRequestFlyOrbitType_4f7530@@YAIXZ",
+        "rva": "0x4f7530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterPathBuilderFactory_8a010@VPathingRequestFlyOrbit@@VPathBuilderFlyOrbitPath@PathBuilderFlight@@@@6B@",
+        "rva": "0x18e0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-2umvnuwn-usklhljz-gkbsccdx-eowat4v5-tnm2bzoz-csnu4c6u-jl6q",
+        "rva": "0x31eea50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@PathBuilderFactoryManager@@SAPEAV1@XZ",
+        "rva": "0x4fa1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl@PathBuilderFactoryTable@@QEAA_NAEBIAEBQEAVIPathBuilderFactoryBase@@AEAUPreviousFactoryIgnorer@@@Z",
+        "rva": "0x4f34a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-nou434b5-yjntgpul-fvsv3xr6-5455knot-gofe6l5s-omtiuu7w-xtiq",
+        "rva": "0x178df50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathBuilderFlyOrbitPath@PathBuilderFlight@@UEAA@XZ",
+        "rva": "0x4f3850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

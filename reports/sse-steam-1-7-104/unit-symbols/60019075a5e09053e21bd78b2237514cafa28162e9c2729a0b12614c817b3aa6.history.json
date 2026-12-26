@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60019075a5e09053e21bd78b2237514cafa28162e9c2729a0b12614c817b3aa6.json",
+  "versions": [
+    {
+      "sha256": "60019075a5e09053e21bd78b2237514cafa28162e9c2729a0b12614c817b3aa6",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "?AddFrameName@LoadTaskData_d7d900@@QEAAXAEBVGString@@PEAX@Z",
+        "?FindIndex@FrameLabels_d7d900@@QEAA_JAEBULabelKey_d7d900@@@Z",
+        "?BernsteinHashFunctionCIS@GString@@SA_KPEBX_K1@Z",
+        "?Add@FrameLabels_d7d900@@QEAAXPEAXAEBULabelRef_d7d900@@_K@Z"
+      ]
+    }
+  ]
+}

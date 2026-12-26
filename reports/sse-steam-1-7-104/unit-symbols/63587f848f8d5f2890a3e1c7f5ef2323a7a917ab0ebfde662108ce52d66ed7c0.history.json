@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63587f848f8d5f2890a3e1c7f5ef2323a7a917ab0ebfde662108ce52d66ed7c0.json",
+  "versions": [
+    {
+      "sha256": "63587f848f8d5f2890a3e1c7f5ef2323a7a917ab0ebfde662108ce52d66ed7c0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??$RemoveDependentManagerHelper@VBSScrapArrayAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z",
+        "??$RemoveDependentManagerHelper@VBSTArrayHeapAllocator@@@BSAnimationGraphManager@@QEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?RemoveItems_bc40b0@@YAXAEAV?$BSTArray@VDependentManager@BSAnimationGraphManager@@VBSTArrayHeapAllocator@@@@II@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@AEAV2@@Z",
+        "?FreeStorage@@YAXAEAVBSScrapArrayAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "?UnregisterChannels@BSAnimationGraphManager@@AEAAXAEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@VBSScrapArrayAllocator@@@@@Z"
+      ]
+    }
+  ]
+}

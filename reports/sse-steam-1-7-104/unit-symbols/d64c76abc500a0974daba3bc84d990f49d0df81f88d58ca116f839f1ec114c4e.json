@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?UpdateBones@RagDollData@@QEAA_NPEAVNiNode@@AEAI_N@Z": {
+      "rva": 2407888,
+      "size": 462
+    },
+    "?UpdateNodeFromRagDollData@RagDollData@@QEAA_NPEAVNiNode@@AEAI@Z": {
+      "rva": 2408368,
+      "size": 553
+    },
+    "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z": {
+      "rva": 15588400,
+      "size": null
+    },
+    "?SetEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z": {
+      "rva": 15590016,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?UpdateBones@RagDollData@@QEAA_NPEAVNiNode@@AEAI_N@Z",
+        "rva": "0x24bdd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateNodeFromRagDollData@RagDollData@@QEAA_NPEAVNiNode@@AEAI@Z",
+        "rva": "0x24bfb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
+        "rva": "0xeddc30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z",
+        "rva": "0xede280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

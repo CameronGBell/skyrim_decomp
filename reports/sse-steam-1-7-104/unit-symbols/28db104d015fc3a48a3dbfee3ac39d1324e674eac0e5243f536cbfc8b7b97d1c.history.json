@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28db104d015fc3a48a3dbfee3ac39d1324e674eac0e5243f536cbfc8b7b97d1c.json",
+  "versions": [
+    {
+      "sha256": "28db104d015fc3a48a3dbfee3ac39d1324e674eac0e5243f536cbfc8b7b97d1c",
+      "base": null,
+      "added": [
+        "?Functiond85180@@YA_JPEBUHashSet_d85180@@AEBUStringHandle_d85180@@@Z",
+        "?HashString_d85180@@YA_KPEBX_K1@Z"
+      ]
+    }
+  ]
+}

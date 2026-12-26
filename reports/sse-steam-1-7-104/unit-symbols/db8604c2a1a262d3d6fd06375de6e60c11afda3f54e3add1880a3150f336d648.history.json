@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db8604c2a1a262d3d6fd06375de6e60c11afda3f54e3add1880a3150f336d648.json",
+  "versions": [
+    {
+      "sha256": "db8604c2a1a262d3d6fd06375de6e60c11afda3f54e3add1880a3150f336d648",
+      "base": null,
+      "added": [
+        "?ConvertFloatToHalfStream@@YAPEAGPEAG_KPEBM11@Z"
+      ]
+    }
+  ]
+}

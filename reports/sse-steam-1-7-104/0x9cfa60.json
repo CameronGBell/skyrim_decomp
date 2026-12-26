@@ -1,0 +1,692 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "05506171e4e746362e4a777f934825ab04dadef78e830bc6051dc114c7941de4",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bsscript/IFunctionArguments.h",
+          "reconstruction/bsscript/NativeFunctionBase.h",
+          "reconstruction/bsscript/StoryEventArguments.h",
+          "reconstruction/bsscript/TESForm.h",
+          "reconstruction/unmapped/support/FreeFunction_9cfa60.cpp",
+          "reconstruction/unmapped/support/FreeFunction_9cfa60.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "7fb18d0f77c95c0ee03cd85a6ec7ee57c697cb53",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "249a2733f755c77e2d34ebc40f07f9bd519a2c84",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "d8d8df5f855f0a59d9fe4e711f753a386927d159717634915d843aaf359f9b54",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b16fa5bb3d362c61853fe127610d5750493e41626aac6644f472c3b38262110d",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51916678206,
+    "rva": "0x9cfa60",
+    "schema": 2,
+    "source_sha256": "212a75505bca4e15f3630623032bd4812d0441e951627110771a645ac1f7a7e7",
+    "status": "pass",
+    "symbols": [
+      "?SendStoryEvent_9cfa60@SkyrimScript@@YAX_KPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "d8d8df5f855f0a59d9fe4e711f753a386927d159717634915d843aaf359f9b54",
+      "normalized_sha256": "b16fa5bb3d362c61853fe127610d5750493e41626aac6644f472c3b38262110d",
+      "rva": 10287712,
+      "size": 8064
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_9cfa60.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x9cfa60",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "2b7bc05d6d6d3ada34e39f2fab8f293669e86a8681f2691ebf9d1f95e0f8f9dc",
+          "code_sections": 119,
+          "object_sha256": "05506171e4e746362e4a777f934825ab04dadef78e830bc6051dc114c7941de4"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 2620,
+          "code_bytes_exact": 5444,
+          "code_bytes_total": 8064,
+          "eh": {
+            "bytes": 1964,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 242,
+            "ref_fields": 242,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 118,
+              "unwind_map_entry": 118
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 712,
+          "funclet_bytes_exact": 704,
+          "funclet_bytes_total": 1416,
+          "funclet_end_evidence": {
+            "compared-code": 117,
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23896088,
+              12
+            ],
+            [
+              23896100,
+              12
+            ],
+            [
+              23896112,
+              12
+            ],
+            [
+              23896124,
+              12
+            ],
+            [
+              23896136,
+              12
+            ],
+            [
+              23896148,
+              12
+            ],
+            [
+              23896160,
+              12
+            ],
+            [
+              23896172,
+              12
+            ],
+            [
+              23896184,
+              12
+            ],
+            [
+              23896196,
+              12
+            ],
+            [
+              23896208,
+              12
+            ],
+            [
+              23896220,
+              12
+            ],
+            [
+              23896232,
+              12
+            ],
+            [
+              23896244,
+              12
+            ],
+            [
+              23896256,
+              12
+            ],
+            [
+              23896268,
+              12
+            ],
+            [
+              23896280,
+              12
+            ],
+            [
+              23896292,
+              12
+            ],
+            [
+              23896304,
+              12
+            ],
+            [
+              23896316,
+              12
+            ],
+            [
+              23896328,
+              12
+            ],
+            [
+              23896340,
+              12
+            ],
+            [
+              23896352,
+              12
+            ],
+            [
+              23896364,
+              12
+            ],
+            [
+              23896376,
+              12
+            ],
+            [
+              23896388,
+              12
+            ],
+            [
+              23896400,
+              12
+            ],
+            [
+              23896412,
+              12
+            ],
+            [
+              23896424,
+              12
+            ],
+            [
+              23896436,
+              12
+            ],
+            [
+              23896448,
+              12
+            ],
+            [
+              23896460,
+              12
+            ],
+            [
+              23896472,
+              12
+            ],
+            [
+              23896484,
+              12
+            ],
+            [
+              23896496,
+              12
+            ],
+            [
+              23896508,
+              12
+            ],
+            [
+              23896520,
+              12
+            ],
+            [
+              23896532,
+              12
+            ],
+            [
+              23896544,
+              12
+            ],
+            [
+              23896556,
+              12
+            ],
+            [
+              23896568,
+              12
+            ],
+            [
+              23896580,
+              12
+            ],
+            [
+              23896592,
+              12
+            ],
+            [
+              23896604,
+              12
+            ],
+            [
+              23896616,
+              12
+            ],
+            [
+              23896628,
+              12
+            ],
+            [
+              23896640,
+              12
+            ],
+            [
+              23896652,
+              12
+            ],
+            [
+              23896664,
+              12
+            ],
+            [
+              23896676,
+              12
+            ],
+            [
+              23896688,
+              12
+            ],
+            [
+              23896700,
+              12
+            ],
+            [
+              23896712,
+              12
+            ],
+            [
+              23896724,
+              12
+            ],
+            [
+              23896736,
+              12
+            ],
+            [
+              23896748,
+              12
+            ],
+            [
+              23896760,
+              12
+            ],
+            [
+              23896772,
+              12
+            ],
+            [
+              23896784,
+              12
+            ],
+            [
+              23896796,
+              12
+            ],
+            [
+              23896808,
+              12
+            ],
+            [
+              23896820,
+              12
+            ],
+            [
+              23896832,
+              12
+            ],
+            [
+              23896844,
+              12
+            ],
+            [
+              23896856,
+              12
+            ],
+            [
+              23896868,
+              12
+            ],
+            [
+              23896880,
+              12
+            ],
+            [
+              23896892,
+              12
+            ],
+            [
+              23896904,
+              12
+            ],
+            [
+              23896916,
+              12
+            ],
+            [
+              23896928,
+              12
+            ],
+            [
+              23896940,
+              12
+            ],
+            [
+              23896952,
+              12
+            ],
+            [
+              23896964,
+              12
+            ],
+            [
+              23896976,
+              12
+            ],
+            [
+              23896988,
+              12
+            ],
+            [
+              23897000,
+              12
+            ],
+            [
+              23897012,
+              12
+            ],
+            [
+              23897024,
+              12
+            ],
+            [
+              23897036,
+              12
+            ],
+            [
+              23897048,
+              12
+            ],
+            [
+              23897060,
+              12
+            ],
+            [
+              23897072,
+              12
+            ],
+            [
+              23897084,
+              12
+            ],
+            [
+              23897096,
+              12
+            ],
+            [
+              23897108,
+              12
+            ],
+            [
+              23897120,
+              12
+            ],
+            [
+              23897132,
+              12
+            ],
+            [
+              23897144,
+              12
+            ],
+            [
+              23897156,
+              12
+            ],
+            [
+              23897168,
+              12
+            ],
+            [
+              23897180,
+              12
+            ],
+            [
+              23897192,
+              12
+            ],
+            [
+              23897204,
+              12
+            ],
+            [
+              23897216,
+              12
+            ],
+            [
+              23897228,
+              12
+            ],
+            [
+              23897240,
+              12
+            ],
+            [
+              23897252,
+              12
+            ],
+            [
+              23897264,
+              12
+            ],
+            [
+              23897276,
+              12
+            ],
+            [
+              23897288,
+              12
+            ],
+            [
+              23897300,
+              12
+            ],
+            [
+              23897312,
+              12
+            ],
+            [
+              23897324,
+              12
+            ],
+            [
+              23897336,
+              12
+            ],
+            [
+              23897348,
+              12
+            ],
+            [
+              23897360,
+              12
+            ],
+            [
+              23897372,
+              12
+            ],
+            [
+              23897384,
+              12
+            ],
+            [
+              23897396,
+              12
+            ],
+            [
+              23897408,
+              12
+            ],
+            [
+              23897420,
+              12
+            ],
+            [
+              23897432,
+              12
+            ],
+            [
+              23897444,
+              12
+            ],
+            [
+              23897456,
+              12
+            ],
+            [
+              23897468,
+              12
+            ],
+            [
+              23897480,
+              12
+            ],
+            [
+              23897492,
+              12
+            ]
+          ],
+          "funclet_sections": 118,
+          "relocations_by_type": {
+            "REL32": 773,
+            "REL32_1": 30,
+            "SECREL": 30
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10287712,
+          "size": 8064,
+          "symbol": "?SendStoryEvent_9cfa60@SkyrimScript@@YAX_KPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_9cfa60.cpp",
+          "source_revision": "212a75505bca4e15f3630623032bd4812d0441e951627110771a645ac1f7a7e7"
+        },
+        "symbol_map_sha256": "40f353268a72cfbc454fce90025efeb34feaf8d3d6fad898beeba69dc18b7a1a",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x9cfa60"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_9cfa60.cpp",
+    "digest": "212a75505bca4e15f3630623032bd4812d0441e951627110771a645ac1f7a7e7",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bsscript/IFunctionArguments.h",
+      "reconstruction/bsscript/NativeFunctionBase.h",
+      "reconstruction/bsscript/StoryEventArguments.h",
+      "reconstruction/bsscript/TESForm.h",
+      "reconstruction/unmapped/support/FreeFunction_9cfa60.cpp",
+      "reconstruction/unmapped/support/FreeFunction_9cfa60.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/40f353268a72cfbc454fce90025efeb34feaf8d3d6fad898beeba69dc18b7a1a.json",
+    "sha256": "40f353268a72cfbc454fce90025efeb34feaf8d3d6fad898beeba69dc18b7a1a"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

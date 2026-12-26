@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CopyFrom@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXAEBV?$BSScrapArray@VSharedReference630200@@@@@Z": {
+      "rva": 21544736,
+      "size": 296
+    },
+    "?Clear@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXXZ": {
+      "rva": 21549776,
+      "size": null
+    },
+    "?Allocate121170@@YAPEAX_K@Z": {
+      "rva": 1184112,
+      "size": null
+    },
+    "?ReleaseSharedObject630200@@YAXPEAUSharedObject630200@@@Z": {
+      "rva": 6488576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CopyFrom@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXAEBV?$BSScrapArray@VSharedReference630200@@@@@Z",
+        "rva": "0x148bf20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXXZ",
+        "rva": "0x148d2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate121170@@YAPEAX_K@Z",
+        "rva": "0x121170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSharedObject630200@@YAXPEAUSharedObject630200@@@Z",
+        "rva": "0x630200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

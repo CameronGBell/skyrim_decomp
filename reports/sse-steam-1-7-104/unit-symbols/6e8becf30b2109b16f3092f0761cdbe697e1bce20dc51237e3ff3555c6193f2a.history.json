@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6e8becf30b2109b16f3092f0761cdbe697e1bce20dc51237e3ff3555c6193f2a.json",
+  "versions": [
+    {
+      "sha256": "6e8becf30b2109b16f3092f0761cdbe697e1bce20dc51237e3ff3555c6193f2a",
+      "base": null,
+      "added": [
+        "?InvokeEventHandlers@GFxASCharacter_d35d60@@QEAA_NPEAUGASEnvironment_d35d60@@AEBUEventKey_d35d60@@@Z",
+        "?FindIndex_d30130@EventHandlerHash_d35d60@@QEBA_JAEBUEventKey_d35d60@@@Z",
+        "?Invoke_d26750@@YA_NAEBUGASValue_d35d60@@PEAU1@PEAVGASObjectInterface@@PEAUGASEnvironment_d35d60@@HHPEBD@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1ccf784110101ead637d01674070b1cebc369444281893904a935ec060a3d2e9.json",
+  "versions": [
+    {
+      "sha256": "1ccf784110101ead637d01674070b1cebc369444281893904a935ec060a3d2e9",
+      "base": null,
+      "added": [
+        "?Functionabd180@HavokObj_abd180@@QEBAPEBURangeEntry_abd180@@_K@Z"
+      ]
+    }
+  ]
+}

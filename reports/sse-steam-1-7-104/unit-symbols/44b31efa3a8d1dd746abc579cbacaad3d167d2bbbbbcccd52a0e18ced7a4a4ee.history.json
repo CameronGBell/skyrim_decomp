@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44b31efa3a8d1dd746abc579cbacaad3d167d2bbbbbcccd52a0e18ced7a4a4ee.json",
+  "versions": [
+    {
+      "sha256": "44b31efa3a8d1dd746abc579cbacaad3d167d2bbbbbcccd52a0e18ced7a4a4ee",
+      "base": null,
+      "added": [
+        "?Erase@?$ItemArray202d20@UElement202d20@@@@QEAA?AU?$ArrayPlace202d20@UElement202d20@@@@U2@@Z",
+        "?Erase@?$ItemArray202d20@UElement82c710@@@@QEAA?AU?$ArrayPlace202d20@UElement82c710@@@@U2@@Z",
+        "?Erase@?$ItemArray202d20@UElement9f74f0@@@@QEAA?AU?$ArrayPlace202d20@UElement9f74f0@@@@U2@@Z",
+        "?Erase@?$ItemArray202d20@UElement1051860@@@@QEAA?AU?$ArrayPlace202d20@UElement1051860@@@@U2@@Z",
+        "?Erase@?$ItemArray202d20@UElement105cbc0@@@@QEAA?AU?$ArrayPlace202d20@UElement105cbc0@@@@U2@@Z",
+        "?Erase@?$ItemArray202d20@UElement1514630@@@@QEAA?AU?$ArrayPlace202d20@UElement1514630@@@@U2@@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement202d20@@@@QEAAXII@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement82c710@@@@QEAAXII@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement9f74f0@@@@QEAAXII@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement1051860@@@@QEAAXII@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement105cbc0@@@@QEAAXII@Z",
+        "?RemoveRange@?$ItemArray202d20@UElement1514630@@@@QEAAXII@Z"
+      ]
+    }
+  ]
+}

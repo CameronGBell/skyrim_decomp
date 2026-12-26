@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2fff8cef9f06cff93fb53cd63b462f71e14c717cab06336eddb574ea62e86d8a.json",
+  "versions": [
+    {
+      "sha256": "2fff8cef9f06cff93fb53cd63b462f71e14c717cab06336eddb574ea62e86d8a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUPayload12affa0@@@Z@detail@bnet_std@@UHandler12affa0@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAUPayload12affa0@@@Z@detail@bnet_std@@UEAAX$$QEAUPayload12affa0@@@Z",
+        "??0Payload12affa0@@QEAA@$$QEAU0@@Z",
+        "?FindRequest_12b2b60@@YAPEAX_K@Z",
+        "??_R0?AV?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@BSPlatform@@@8",
+        "??_R0?AVBSAsyncRequestBase@BSPlatform@@@8",
+        "__RTDynamicCast",
+        "?LookupCode_12b4840@@YAIPEBX@Z",
+        "?UpdateEntitlements_12a60a0@@YA_KPEAUAccountAgent@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "?Forward_1257f80@@YAXPEAVObj1252f90@@_K@Z",
+        "??1Payload12affa0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

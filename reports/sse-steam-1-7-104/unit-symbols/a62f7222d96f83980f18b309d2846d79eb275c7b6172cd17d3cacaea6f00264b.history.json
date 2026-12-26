@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a62f7222d96f83980f18b309d2846d79eb275c7b6172cd17d3cacaea6f00264b.json",
+  "versions": [
+    {
+      "sha256": "a62f7222d96f83980f18b309d2846d79eb275c7b6172cd17d3cacaea6f00264b",
+      "base": null,
+      "added": [
+        "?ApplyCameraShake@PlayerCamera@@QEAA?AVNiQuaternion@@AEBV2@@Z",
+        "?g_unk20cf010@@3VNiQuaternion@@B",
+        "?g_updateTime219e5f0@@3MA",
+        "?GetCameraShake@@YAMMAEAVNiMatrix3@@@Z",
+        "?ToEulerAnglesXYZ@NiMatrix3@@QEBA_NAEAM00@Z",
+        "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z"
+      ]
+    }
+  ]
+}

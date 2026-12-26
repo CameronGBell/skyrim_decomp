@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a5d25b27a67554a3991e3c910c2cdfe2c4329d3585b04e4f26b33cb7aa68c0b5.json",
+  "versions": [
+    {
+      "sha256": "a5d25b27a67554a3991e3c910c2cdfe2c4329d3585b04e4f26b33cb7aa68c0b5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateCombat@Actor@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsBeingRidden@Actor@@QEBA_NXZ",
+        "?QMountCanEnterCombat@Actor@@QEBA_NXZ",
+        "?CacheActorHandles@CombatController@@QEAAXXZ",
+        "?UpdateTarget@CombatController@@QEAAXXZ",
+        "?ShouldStopCombat@CombatController@@QEAA_NXZ",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",
+        "?GetHeadtrackTarget@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@W4HeadtrackType@@@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?SetCombatHeadtrackTarget@AIProcess@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?ClearCombatHeadtrackTarget@AIProcess@@QEAAXXZ",
+        "?Function6af250@Actor@@QEAAHXZ",
+        "?Update@CombatController@@QEAAXXZ",
+        "?UpdateLow@CombatController@@QEAAXXZ",
+        "?ReleaseCachedActors@CombatController@@QEAAXXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueActorStopCombat@TaskQueueInterface@@QEAAXPEAVActor@@@Z",
+        "?UpdateCombatData@Actor@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1CachedActorsScope@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

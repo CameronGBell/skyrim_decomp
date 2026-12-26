@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f51dae2f028419d19e0eb553203586aef08fc862703208bf9928c9d54e457f3.json",
+  "versions": [
+    {
+      "sha256": "1f51dae2f028419d19e0eb553203586aef08fc862703208bf9928c9d54e457f3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@BSWin32TaskletManager@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@BSWin32TaskletManager@@SAPEAV2@XZ@4V2@A",
+        "_Init_thread_header",
+        "??0BSWin32TaskletManager@@QEAA@I@Z",
+        "??__Fsingleton@?1??GetSingleton@BSWin32TaskletManager@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

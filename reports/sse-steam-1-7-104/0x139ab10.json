@@ -1,0 +1,225 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "dddb21d3f25286b5a7c95050be09f495f34bdab8286ec15ba63968bad79458ff",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/FreeFunction_13052c0.h",
+          "reconstruction/unmapped/support/WebSocketOwner139aa40.h",
+          "reconstruction/unmapped/support/WebSocketSender139ab10.cpp",
+          "reconstruction/unmapped/support/WebSocketSender139ab10.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "69827fa2f28846d83fa6a9e54f535e55ca21c11d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "f6805d7ae3632aba4ec8ad27671f421513be67c9",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "0a989d424bfcef5537a247c3ee53d1898b58a3560f0aabe93aba4093b40d1d8b",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "561ff95e5f65a68daec9c3658f8c57764cf326b776ef107c7cc402031d84ea65",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51924137294,
+    "rva": "0x139ab10",
+    "schema": 2,
+    "source_sha256": "7ec438da9f6a3a4348c1b4c2dd12790077324ca203d17cb4d0494cd7512d609a",
+    "status": "pass",
+    "symbols": [
+      "?Send139ab10@WebSocketSender139ab10@@QEAA?AVRequest139aa40@@GGUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "0a989d424bfcef5537a247c3ee53d1898b58a3560f0aabe93aba4093b40d1d8b",
+      "normalized_sha256": "561ff95e5f65a68daec9c3658f8c57764cf326b776ef107c7cc402031d84ea65",
+      "rva": 20556560,
+      "size": 236
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/WebSocketSender139ab10.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x139ab10",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "a921480fc35bc943e17a83f76615e73b2b35872199c60e67726dcd16402a2822",
+          "code_sections": 2,
+          "object_sha256": "dddb21d3f25286b5a7c95050be09f495f34bdab8286ec15ba63968bad79458ff"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 208,
+          "code_bytes_total": 236,
+          "eh": {
+            "bytes": 148,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 16,
+            "ref_fields": 16,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 7,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              24214880,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 20556560,
+          "size": 236,
+          "symbol": "?Send139ab10@WebSocketSender139ab10@@QEAA?AVRequest139aa40@@GGUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/WebSocketSender139ab10.cpp",
+          "source_revision": "7ec438da9f6a3a4348c1b4c2dd12790077324ca203d17cb4d0494cd7512d609a"
+        },
+        "symbol_map_sha256": "a65a62f3882357d7e7f4e73fdf5e5bc07b1b241f353f63041ea5bb0039015bda",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x139ab10"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/WebSocketSender139ab10.cpp",
+    "digest": "7ec438da9f6a3a4348c1b4c2dd12790077324ca203d17cb4d0494cd7512d609a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/FreeFunction_13052c0.h",
+      "reconstruction/unmapped/support/WebSocketOwner139aa40.h",
+      "reconstruction/unmapped/support/WebSocketSender139ab10.cpp",
+      "reconstruction/unmapped/support/WebSocketSender139ab10.h"
+    ]
+  },
+  "submitter": "flamingdoritos",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a65a62f3882357d7e7f4e73fdf5e5bc07b1b241f353f63041ea5bb0039015bda.json",
+    "sha256": "a65a62f3882357d7e7f4e73fdf5e5bc07b1b241f353f63041ea5bb0039015bda"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

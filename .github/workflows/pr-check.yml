@@ -143,6 +143,12 @@ jobs:
         id: u1
         shell: pwsh
         run: python tools/verifier/vs2015_u2.py install --accept-license --toolset 19.00.23506 --root "$env:RUNNER_TEMP/msvc-v140u1" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u1-work"
+      # The same for VS 2005 (XAPOBase range), from the Windows SDK update for Windows Vista.
+      - name: Install the VS2005 compiler when a recipe names it
+        if: steps.prepare.outputs.mode == 'check' && contains(steps.prepare.outputs.toolsets, '14.00.50727')
+        id: vs2005
+        shell: pwsh
+        run: python tools/verifier/vs2005_sdk.py install --accept-license --root "$env:RUNNER_TEMP/msvc-v80" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/vs2005-work"
       - name: Compile at base and head; block only on regressions
         if: steps.prepare.outputs.mode == 'check'
         shell: pwsh
@@ -150,6 +156,7 @@ jobs:
           MSVC_BIN: ${{ steps.setup.outputs.bin }}
           U2_BIN: ${{ steps.u2.outputs.bin }}
           U1_BIN: ${{ steps.u1.outputs.bin }}
+          VS2005_BIN: ${{ steps.vs2005.outputs.bin }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -158,6 +165,7 @@ jobs:
           $extra = @()
           if ($env:U2_BIN) { $extra += @('--toolchain', "19.00.23918=$env:U2_BIN") }
           if ($env:U1_BIN) { $extra += @('--toolchain', "19.00.23506=$env:U1_BIN") }
+          if ($env:VS2005_BIN) { $extra += @('--toolchain', "14.00.50727=$env:VS2005_BIN") }
           python tools/ci_target_hash_check.py regress --base "$env:BASE_SHA" --head "$env:PR_HEAD" --bin "$env:MSVC_BIN" @extra --work "$env:RUNNER_TEMP/target-hash" --out "$env:RUNNER_TEMP/target-result.json" --map-out "$env:RUNNER_TEMP/hash-result.json"
       # Statuses and fixed reason codes only: no compiler diagnostics, objects or game bytes.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

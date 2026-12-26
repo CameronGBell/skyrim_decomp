@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cd40fe1fb256db4b290346b4d2cca4773610a7d9d3a0bcad0ef551aabcd3f02b.json",
+  "versions": [
+    {
+      "sha256": "cd40fe1fb256db4b290346b4d2cca4773610a7d9d3a0bcad0ef551aabcd3f02b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DoSummon@SummonCreatureEffect@@QEAAXXZ",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?GetBaseObject@ActiveEffect@@QEBAPEBVEffectSetting@@XZ",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?CreateReferenceAtLocation@TESDataHandler@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESBoundObject@@AEBUNiPoint3@@1PEAVTESObjectCELL@@PEAVTESWorldSpace@@PEAVTESObjectREFR@@PEAVBGSPrimitive@@PEAX_N7@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXPEAIPEAVTESObjectREFR@@@Z",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "?UpdateProcessLevel@Actor@@QEAAXPEA_N_N1@Z",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?g_dynamicPersistence219e5b8@@3PEAVBGSDynamicPersistenceManager@@EA",
+        "?PromoteReference@BGSDynamicPersistenceManager@@QEAA_NPEAVTESObjectREFR@@PEAVTESForm@@@Z",
+        "?GetSoundLevelValue@AIFormulas@@YAHW4SOUND_LEVEL@@@Z",
+        "?SetActorsDetectionEvent@AIProcess@@QEAAXPEAVActor@@AEBUNiPoint3@@HPEAVTESObjectREFR@@@Z",
+        "?SetDelete@TESObjectREFR@@UEAAX_N@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

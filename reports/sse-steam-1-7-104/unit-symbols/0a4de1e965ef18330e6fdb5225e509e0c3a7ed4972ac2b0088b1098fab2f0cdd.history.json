@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a4de1e965ef18330e6fdb5225e509e0c3a7ed4972ac2b0088b1098fab2f0cdd.json",
+  "versions": [
+    {
+      "sha256": "0a4de1e965ef18330e6fdb5225e509e0c3a7ed4972ac2b0088b1098fab2f0cdd",
+      "base": null,
+      "added": [
+        "?Function1530c50@@YAPEAUConfig_1530c50@@XZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Function1530c50@@YAPEAUConfig_1530c50@@XZ@4HA",
+        "?instance@?1??Function1530c50@@YAPEAUConfig_1530c50@@XZ@4U2@A",
+        "_Init_thread_header",
+        "?g_in0_1530c50@@3MA",
+        "??__Finstance@?1??Function1530c50@@YAPEAUConfig_1530c50@@XZ@YAXXZ",
+        "?g_in1_1530c50@@3MA",
+        "?g_vec_1530c50@@3UVec3_1530c50@@A",
+        "?g_in2_1530c50@@3MA",
+        "?g_in3_1530c50@@3MA",
+        "?g_in4_1530c50@@3MA",
+        "?g_in5_1530c50@@3MA",
+        "?g_in6_1530c50@@3MA",
+        "?g_in7_1530c50@@3MA",
+        "?g_in8_1530c50@@3MA",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

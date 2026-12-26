@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85f8c347753218ac51cf6886c30a9accfb7935fed89ab6652e5406d8ca79e6b5.json",
+  "versions": [
+    {
+      "sha256": "85f8c347753218ac51cf6886c30a9accfb7935fed89ab6652e5406d8ca79e6b5",
+      "base": null,
+      "added": [
+        "?SortRecords@@YAXPEAUConstraintRecord_10a22d0@@HP6A_NAEBU1@1@Z@Z",
+        "?IsOrderedBefore@@YA_NAEBUConstraintRecord_10a22d0@@0@Z",
+        "??0ConstraintRecord_10a22d0@@QEAA@AEBU0@@Z",
+        "??4ConstraintRecord_10a22d0@@QEAAAEAU0@AEBU0@@Z",
+        "?GetPivotsInWorld@hkpConstraintInstance@@QEBAXAEAUhkVector4@@0@Z"
+      ]
+    }
+  ]
+}

@@ -150,7 +150,8 @@ class MainRuns(unittest.TestCase):
 
     def test_main_finishes_a_started_run_and_keeps_only_the_newest_waiting_commit(self):
         concurrency = self.text.split('\nconcurrency:\n', 1)[1].split('\npermissions:', 1)[0]
-        self.assertIn('github.event.pull_request.number || github.ref }}', concurrency)
+        self.assertIn('github.event.pull_request.number || (startsWith', concurrency)
+        self.assertIn('&& github.sha) || github.ref }}', concurrency)
         self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", concurrency)
 
     def test_only_the_squash_commit_that_a_record_commit_follows_is_not_checked(self):
@@ -158,6 +159,8 @@ class MainRuns(unittest.TestCase):
         prefix = re.search(r"if: github\.event_name != 'push' \|\| "
                            r"!startsWith\(github\.event\.head_commit\.message, '([^']+)'\)", changes)[1]
         self.assertTrue(pr_bot.squash_message(1, 'someone', 1, [0x1000])[0].startswith(prefix))
+        # A run that checks nothing must not take the waiting commit's place in main's group.
+        self.assertIn(f"(startsWith(github.event.head_commit.message, '{prefix}') && github.sha)", self.text)
         for job in ('check', 'tests'):  # a job that does not need `changes` would run on that commit all the same
             self.assertIn('needs: changes\n', self.text.split(f'\n  {job}:\n', 1)[1].split('steps:', 1)[0])
 

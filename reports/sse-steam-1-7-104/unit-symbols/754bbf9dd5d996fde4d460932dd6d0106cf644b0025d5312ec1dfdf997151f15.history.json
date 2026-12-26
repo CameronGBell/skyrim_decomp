@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/754bbf9dd5d996fde4d460932dd6d0106cf644b0025d5312ec1dfdf997151f15.json",
+  "versions": [
+    {
+      "sha256": "754bbf9dd5d996fde4d460932dd6d0106cf644b0025d5312ec1dfdf997151f15",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetTargetLastVisibleLocation@CombatAimController@@QEBA_NAEAUNiPoint3@@@Z",
+        "?g_clock324430c@@3MA",
+        "?g_lastSeenMaxAge20a30b0@@3VSetting450e00@@A",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function6a2300@@YAPEAVDetectionState@@PEAVActor@@0W4DETECTION_PRIORITY@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

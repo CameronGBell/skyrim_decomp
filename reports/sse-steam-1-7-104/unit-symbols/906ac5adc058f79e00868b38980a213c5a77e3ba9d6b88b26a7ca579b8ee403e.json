@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strncmp": {
+      "rva": 24940832,
+      "size": null
+    },
+    "??$TraverseScenegraphObjects@UNamedTriangleVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUNamedTriangleVisitor@@@Z": {
+      "rva": 17348864,
+      "size": 380
+    },
+    "?GetLength@PooledName_1054aa0@@QEBAIXZ": {
+      "rva": 15405952,
+      "size": null
+    },
+    "?NiRTTI_NiTriShape@@3UNiRTTILink@@B": {
+      "rva": 53599128,
+      "size": null
+    },
+    "?NiRTTI_NiTriStrips@@3UNiRTTILink@@B": {
+      "rva": 53599160,
+      "size": null
+    },
+    "?AddTriangles108b3e0@@YAXPEAX0I@Z": {
+      "rva": 17347552,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strncmp",
+        "rva": "0x17c9120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$TraverseScenegraphObjects@UNamedTriangleVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUNamedTriangleVisitor@@@Z",
+        "rva": "0x108b900",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLength@PooledName_1054aa0@@QEBAIXZ",
+        "rva": "0xeb1380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_NiTriShape@@3UNiRTTILink@@B",
+        "rva": "0x331db98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiRTTI_NiTriStrips@@3UNiRTTILink@@B",
+        "rva": "0x331dbb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddTriangles108b3e0@@YAXPEAX0I@Z",
+        "rva": "0x108b3e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

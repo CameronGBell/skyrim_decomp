@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cff434755082800e8de6a8c08e679a77d53fae1d96461e7fb594ad4b87952388.json",
+  "versions": [
+    {
+      "sha256": "cff434755082800e8de6a8c08e679a77d53fae1d96461e7fb594ad4b87952388",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsRunning@OperationProxy_12ed8d0@@QEBA_NXZ",
+        "?EnterShared12ed490@@YAXPEAUCriticalSection@@@Z",
+        "?LeaveShared12ed4a0@@YAXPEAUCriticalSection@@@Z"
+      ]
+    }
+  ]
+}

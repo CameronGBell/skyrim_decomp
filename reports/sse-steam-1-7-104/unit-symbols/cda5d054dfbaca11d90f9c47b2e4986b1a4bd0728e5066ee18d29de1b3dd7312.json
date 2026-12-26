@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SeekPos@BasicFilebuf_a75350@@QEAA?AUFpos_a75350@@U2@H@Z": {
+      "rva": 10965840,
+      "size": 147
+    },
+    "?EndWrite@BasicFilebuf_a75350@@QEAA_NXZ": {
+      "rva": 10964096,
+      "size": null
+    },
+    "g_fsetpos_a75350": {
+      "rva": 24940688,
+      "size": null
+    },
+    "?ResetBack@BasicFilebuf_a75350@@QEAAXXZ": {
+      "rva": 10964480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SeekPos@BasicFilebuf_a75350@@QEAA?AUFpos_a75350@@U2@H@Z",
+        "rva": "0xa75350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EndWrite@BasicFilebuf_a75350@@QEAA_NXZ",
+        "rva": "0xa74c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_fsetpos_a75350",
+        "rva": "0x17c9090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetBack@BasicFilebuf_a75350@@QEAAXXZ",
+        "rva": "0xa74e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

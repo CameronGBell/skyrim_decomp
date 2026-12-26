@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5804556b713be956dbae3844c55d0a1c8880953e86f4c01fd85de34d10af7982.json",
+  "versions": [
+    {
+      "sha256": "5804556b713be956dbae3844c55d0a1c8880953e86f4c01fd85de34d10af7982",
+      "base": null,
+      "added": [
+        "?WriteFixedString@WritableStringTable@@QEAA_NPEAUStorage14ab550@@AEBUFixedString14ab550@@@Z",
+        "?Hash64_14ab550@@YAXAEAI_K@Z",
+        "?WriteUInt32@Storage14ab550@@QEAAII@Z",
+        "?WriteUInt16@Storage14ab550@@QEAAIG@Z"
+      ]
+    }
+  ]
+}

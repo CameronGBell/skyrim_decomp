@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee5d4b27562d803584c1def0831c6d80f97aa85143920621ec5f99248ea63967.json",
+  "versions": [
+    {
+      "sha256": "ee5d4b27562d803584c1def0831c6d80f97aa85143920621ec5f99248ea63967",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CopyEntries@IdTextSource610850@@QEBAIAEAV?$BSTArray@UIdTextEntry610850@@VBSTArrayHeapAllocator@@@@@Z",
+        "?g_platform31e0138@@3PEAVPlatform610850@@EA",
+        "?g_idTexts_3220b70@@3QBUIdTextEntry610850@@B",
+        "?g_idTexts_3220c70@@3QBUIdTextEntry610850@@B",
+        "?g_idTexts_3220d70@@3QBUIdTextEntry610850@@B",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0TextPairKey@BSPlatform@@QEAA@AEBU01@@Z",
+        "??0IdText_97f40@@QEAA@AEBV0@@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "??1TextPairKey@BSPlatform@@QEAA@XZ"
+      ]
+    }
+  ]
+}

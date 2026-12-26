@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4034148c6f2c77c9fdf33d7b394584ee27f1009f57b86316c7ca791c3629cd3.json",
+  "versions": [
+    {
+      "sha256": "c4034148c6f2c77c9fdf33d7b394584ee27f1009f57b86316c7ca791c3629cd3",
+      "base": null,
+      "added": [
+        "local-agm3ik7p-4spbdxgr-gto3flb7-g6ug6koj-mozqzqda-nkck3d7r-avoq",
+        "?GetCombatTrackTargetAimControllerClassKey_80dc00@@YAIXZ",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VCombatTrackTargetAimController@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "local-w6o2gff3-t3z5yaab-7ur4bzu6-yld5y7hm-icvzlzbs-cv3mkw4o-iqqq",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@SAPEAV1@XZ",
+        "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterCombatObject_ad750@VCombatTrackTargetAimController@@@@6B@",
+        "local-pj4wn7n2-g5z7zdwh-vcfadtj7-zubworrg-terjas32-a6jteean-xmtq",
+        "atexit",
+        "??1?$BSTDerivedCreator@VCombatTrackTargetAimController@@VCombatObject@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

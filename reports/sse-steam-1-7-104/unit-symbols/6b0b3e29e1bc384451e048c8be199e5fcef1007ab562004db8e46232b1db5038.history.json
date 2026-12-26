@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b0b3e29e1bc384451e048c8be199e5fcef1007ab562004db8e46232b1db5038.json",
+  "versions": [
+    {
+      "sha256": "6b0b3e29e1bc384451e048c8be199e5fcef1007ab562004db8e46232b1db5038",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?DispelWornItemEnchantments@Actor@@QEAAXXZ",
+        "??_7DispelWornItemEnchantsVisitor@?A0x1be51616@@6B@",
+        "?GetInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?VisitWornItems@InventoryChanges@@QEAAXAEAVIItemChangeVisitor@1@@Z",
+        "??1DispelWornItemEnchantsVisitor@?A0x1be51616@@UEAA@XZ"
+      ]
+    }
+  ]
+}

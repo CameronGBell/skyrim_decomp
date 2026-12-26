@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a86b726637b3a6e3127cc3a2d1f78eb678c3073c84f49d30d4a52530b953d846.json",
+  "versions": [
+    {
+      "sha256": "a86b726637b3a6e3127cc3a2d1f78eb678c3073c84f49d30d4a52530b953d846",
+      "base": null,
+      "added": [
+        "??$SetValue@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@@AEBU?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@Z",
+        "??$SetValue@UAITimeStamp@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@UAITimeStamp@@@@AEBUAITimeStamp@@@Z",
+        "??0BSCRC32_64@@QEAA@PEBX@Z",
+        "?Allocate@CombatBehaviorStack@@QEAA?AUObjectPtr@1@I@Z",
+        "?Insert@CombatBlackboardOffsets@@QEAA_NAEBQEBVCombatBlackboardKeyBase@@AEBIPEA_N@Z"
+      ]
+    }
+  ]
+}

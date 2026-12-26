@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2173343ae174c7f291d6539d900fab4f7d2e63e78e4342da5ffb2ae56a34b7a9.json",
+  "versions": [
+    {
+      "sha256": "2173343ae174c7f291d6539d900fab4f7d2e63e78e4342da5ffb2ae56a34b7a9",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f000000",
+        "?BlendWith@BSFaceGenKeyframeExclusive@@UEAA_NPEAVBSFaceGenKeyframe@@0M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@30000000": {
+      "rva": 25163716,
+      "size": null
+    },
+    "__real@42800000": {
+      "rva": 25424836,
+      "size": null
+    },
+    "?FindRandomPointWithinRadius@BSNavmesh@@QEAA_NAEBUNiPoint3@@MPEAU2@@Z": {
+      "rva": 18760656,
+      "size": 504
+    },
+    "?g_zeroPoint331c458@@3UNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    },
+    "?GetSingleton@RandomGenerator@@SAPEAV1@XZ": {
+      "rva": 2009168,
+      "size": null
+    },
+    "?GetRandomNumber@RandomGenerator@@QEAAII@Z": {
+      "rva": 13518048,
+      "size": null
+    },
+    "?g_pathing31ec8d8@@3PEAVBSPathing@@EA": {
+      "rva": 52349144,
+      "size": null
+    },
+    "?Function11e2ed0@BSNavmesh@@QEAAGAEBUNiPoint3@@AEBUFindTriangleForLocationFilter@@@Z": {
+      "rva": 18755280,
+      "size": null
+    },
+    "?MoveAwayFromEdge@BSNavmesh@@QEAA?AUNiPoint3@@AEBU2@M@Z": {
+      "rva": 18761168,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@30000000",
+        "rva": "0x17ff7c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42800000",
+        "rva": "0x183f3c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindRandomPointWithinRadius@BSNavmesh@@QEAA_NAEBUNiPoint3@@MPEAU2@@Z",
+        "rva": "0x11e43d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@RandomGenerator@@SAPEAV1@XZ",
+        "rva": "0x1ea850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRandomNumber@RandomGenerator@@QEAAII@Z",
+        "rva": "0xce44e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathing31ec8d8@@3PEAVBSPathing@@EA",
+        "rva": "0x31ec8d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11e2ed0@BSNavmesh@@QEAAGAEBUNiPoint3@@AEBUFindTriangleForLocationFilter@@@Z",
+        "rva": "0x11e2ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveAwayFromEdge@BSNavmesh@@QEAA?AUNiPoint3@@AEBU2@M@Z",
+        "rva": "0x11e45d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

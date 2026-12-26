@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8221ca80c0610ba9587d7c428f07d4ffa7377f39d06e8a9337d3fdda952f32e1.json",
+  "versions": [
+    {
+      "sha256": "8221ca80c0610ba9587d7c428f07d4ffa7377f39d06e8a9337d3fdda952f32e1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function629600@BGSSaveLoadManager@@QEAAXPEBVOwner159af30@@PEAVBGSSaveLoadFileEntry@@@Z",
+        "?Function159af30@Owner159af30@@QEBAAEBVBSFixedString@@XZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?LookupByEditorID@@YAPEAVTESForm@@PEBD@Z",
+        "?GetFullName@TESForm@@QEBAPEBDXZ",
+        "?MoveAssigneb1250@@YAAEAVBSFixedString@@AEAV1@$$QEAV1@@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?IsEmptyeb1270@@YA_NAEBVBSFixedString@@@Z",
+        "?PopulateFileEntryData@BGSSaveLoadFileEntry@@QEAAXXZ",
+        "?HasValue@BSFixedString@@QEBAHXZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor_62b560@@@ScatterTable_62b560@@QEAA_NAEBVBSFixedString@@0AEAUNoOpPreviousValueFunctor_62b560@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z"
+      ]
+    }
+  ]
+}

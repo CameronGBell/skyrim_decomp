@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d1a9a63a18eaf719f50c0d925870a0f30a6b896878d9190b52d52a68d32ae170.json",
+  "versions": [
+    {
+      "sha256": "d1a9a63a18eaf719f50c0d925870a0f30a6b896878d9190b52d52a68d32ae170",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetSequenceData@NiTransformData_f710d0@@QEAAXMMAEAV?$NiPointer@VNiTransformData_f710d0@@@@@Z",
+        "?CreateDeepCopy@NiTransformData_f710d0@@QEAAXAEAV?$NiPointer@VNiRefObject@@@@@Z",
+        "?CopyKeySequence_f602e0@NiTransformData_f710d0@@SAXW4KeyContent@1@HPEBXIMMAEAPEAXAEAI@Z",
+        "?ReplaceRotKeys@NiTransformData_f710d0@@QEAAXPEAXIH@Z",
+        "?ReplacePosKeys@NiTransformData_f710d0@@QEAAXPEAXIH@Z",
+        "?ReplaceScaleKeys@NiTransformData_f710d0@@QEAAXPEAXIH@Z",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiTransformData_f710d0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

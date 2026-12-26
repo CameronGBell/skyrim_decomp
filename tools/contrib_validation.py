@@ -351,6 +351,9 @@ def _slim(record):
     return dict(source=record['source'], runs=runs)
 
 
+NAMES_PER_CALL = 100  # Windows refuses a command line over 32,767 characters; a large PR names over 500 files
+
+
 def accepted_users(root, names, base=None):
     """(function, source) of every accepted function whose translation unit holds one of `names`.
 
@@ -359,10 +362,15 @@ def accepted_users(root, names, base=None):
     """
     root, names = Path(root), set(names)
     if base is not None and names:
-        listed = subprocess.run(['git', '--literal-pathspecs', 'ls-tree', '-r', '-z', '--name-only', base, '--',
-                                 *sorted(names)], cwd=root, capture_output=True)
-        if listed.returncode == 0:
-            names.intersection_update(os.fsdecode(listed.stdout).split('\0'))
+        asked, held = sorted(names), set()
+        for start in range(0, len(asked), NAMES_PER_CALL):
+            listed = subprocess.run(['git', '--literal-pathspecs', 'ls-tree', '-r', '-z', '--name-only', base, '--',
+                                     *asked[start:start + NAMES_PER_CALL]], cwd=root, capture_output=True)
+            if listed.returncode:
+                break
+            held.update(os.fsdecode(listed.stdout).split('\0'))
+        else:
+            names &= held
     if not names:
         return
     for fn, record in accepted_records(root):

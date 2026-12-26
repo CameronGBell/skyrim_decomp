@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf4599d8e9f8d6b8a6fac1708c58278712b6a0817929b40c9fd38d06ed640155.json",
+  "versions": [
+    {
+      "sha256": "bf4599d8e9f8d6b8a6fac1708c58278712b6a0817929b40c9fd38d06ed640155",
+      "base": null,
+      "added": [
+        "?CopyFrom@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXAEBV?$BSScrapArray@VSharedReference630200@@@@@Z",
+        "?Clear@?$BSTSmallSharedArray@VSharedReference630200@@@@QEAAXXZ",
+        "?Allocate121170@@YAPEAX_K@Z",
+        "?ReleaseSharedObject630200@@YAXPEAUSharedObject630200@@@Z"
+      ]
+    }
+  ]
+}

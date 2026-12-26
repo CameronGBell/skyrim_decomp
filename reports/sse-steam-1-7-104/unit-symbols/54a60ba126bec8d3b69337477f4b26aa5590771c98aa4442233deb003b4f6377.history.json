@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/54a60ba126bec8d3b69337477f4b26aa5590771c98aa4442233deb003b4f6377.json",
+  "versions": [
+    {
+      "sha256": "54a60ba126bec8d3b69337477f4b26aa5590771c98aa4442233deb003b4f6377",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessMessage@KinectMenu@@UEAA?AW4UI_MESSAGE_RESULTS@@PEAVUIMessage@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_kinectOff20b47c8@@3VSetting@@A",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?GetEmptyString17eed0@@YAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?sub_14053BBA0@KinectMenu@@QEAAXXZ",
+        "?Function5b8770@KinectMenu@@QEAAXPEAVIUIMessageData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

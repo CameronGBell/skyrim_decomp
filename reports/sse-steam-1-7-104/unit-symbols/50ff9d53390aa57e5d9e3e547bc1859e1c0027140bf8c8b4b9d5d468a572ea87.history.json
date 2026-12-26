@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50ff9d53390aa57e5d9e3e547bc1859e1c0027140bf8c8b4b9d5d468a572ea87.json",
+  "versions": [
+    {
+      "sha256": "50ff9d53390aa57e5d9e3e547bc1859e1c0027140bf8c8b4b9d5d468a572ea87",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function24a2a0@MiscStatManager_24a2a0@@SAHAEBVBSFixedString@@_N@Z",
+        "?g_miscStatsInitialized@@3_NA",
+        "?g_miscStats@@3V?$BSTArray@UMiscStat@MiscStatManager@@@@A",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESTrackedStatsEvent@@@@QEAAXPEBUTESTrackedStatsEvent@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1StatName24a2a0@@QEAA@XZ",
+        "??1TESTrackedStatsEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

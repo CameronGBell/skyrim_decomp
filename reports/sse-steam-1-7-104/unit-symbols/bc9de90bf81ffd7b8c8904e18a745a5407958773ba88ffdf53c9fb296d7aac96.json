@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1Obj_7f5a50@@QEAA@XZ": {
+      "rva": 8346192,
+      "size": 274
+    },
+    "?ShouldQueueDetach_7f5a50@@YA_NXZ": {
+      "rva": 7227872,
+      "size": null
+    },
+    "?g_taskQueue_7f5a50@@3PEAUTaskQueue_7f5a50@@EA": {
+      "rva": 52700752,
+      "size": null
+    },
+    "?QueueNodeDetach_7f5a50@@YAXPEAUTaskQueue_7f5a50@@PEAUSceneNode_7f5a50@@@Z": {
+      "rva": 6716112,
+      "size": null
+    },
+    "?g_shadowScene_7f5a50@@3PEAUShadowSceneNode_7f5a50@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?DetachShadowNode_7f5a50@@YAXPEAUShadowSceneNode_7f5a50@@PEAURefObject_7f5a50@@@Z": {
+      "rva": 22073328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Obj_7f5a50@@QEAA@XZ",
+        "rva": "0x7f5a50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShouldQueueDetach_7f5a50@@YA_NXZ",
+        "rva": "0x6e49e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_taskQueue_7f5a50@@3PEAUTaskQueue_7f5a50@@EA",
+        "rva": "0x3242650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueNodeDetach_7f5a50@@YAXPEAUTaskQueue_7f5a50@@PEAUSceneNode_7f5a50@@@Z",
+        "rva": "0x667ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowScene_7f5a50@@3PEAUShadowSceneNode_7f5a50@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DetachShadowNode_7f5a50@@YAXPEAUShadowSceneNode_7f5a50@@PEAURefObject_7f5a50@@@Z",
+        "rva": "0x150cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

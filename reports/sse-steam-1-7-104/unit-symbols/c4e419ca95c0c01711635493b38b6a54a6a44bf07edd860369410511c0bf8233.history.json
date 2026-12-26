@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c4e419ca95c0c01711635493b38b6a54a6a44bf07edd860369410511c0bf8233.json",
+  "versions": [
+    {
+      "sha256": "c4e419ca95c0c01711635493b38b6a54a6a44bf07edd860369410511c0bf8233",
+      "base": null,
+      "added": [
+        "__imp_InitializeCriticalSection",
+        "??0RendererData@BSGraphics@@QEAA@XZ",
+        "memset",
+        "??1Group10149a0@@QEAA@XZ",
+        "??0Group10149a0@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z"
+      ]
+    }
+  ]
+}

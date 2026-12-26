@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1875bd81ecd08f30d55e819245460c8d12ad3a09b71669a7ed44e4a58ccf191f.json",
+  "versions": [
+    {
+      "sha256": "1875bd81ecd08f30d55e819245460c8d12ad3a09b71669a7ed44e4a58ccf191f",
+      "base": null,
+      "added": [
+        "?Visit@UnequipArmorFunctor_23f9f0@@UEAAIPEAUInventoryEntry_23f9f0@@@Z",
+        "?FillsBipedSlot@BGSBipedObjectForm_23f9f0@@QEBA_NI@Z",
+        "?g_actorEquipManager_23f9f0@@3PEAVActorEquipManager_23f9f0@@EA",
+        "?GetDefaultSlot_23f9f0@@YAPEAXXZ",
+        "?UnequipObject@ActorEquipManager_23f9f0@@QEAAXPEAXPEAUArmorForm_23f9f0@@0I0_N2220@Z"
+      ]
+    }
+  ]
+}

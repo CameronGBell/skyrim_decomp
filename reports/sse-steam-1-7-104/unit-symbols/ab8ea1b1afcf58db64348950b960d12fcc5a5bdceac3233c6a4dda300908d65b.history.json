@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab8ea1b1afcf58db64348950b960d12fcc5a5bdceac3233c6a4dda300908d65b.json",
+  "versions": [
+    {
+      "sha256": "ab8ea1b1afcf58db64348950b960d12fcc5a5bdceac3233c6a4dda300908d65b",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Functionecc1d0@@YAXPEAUOwner_ecc1d0@@PEBUVec3_ecc1d0@@PEAX@Z",
+        "?AcquireSlot@Pool_ecc1d0@@QEAA_NAEAPEAURecord_ecc1d0@@AEAPEAX@Z",
+        "memset"
+      ]
+    }
+  ]
+}

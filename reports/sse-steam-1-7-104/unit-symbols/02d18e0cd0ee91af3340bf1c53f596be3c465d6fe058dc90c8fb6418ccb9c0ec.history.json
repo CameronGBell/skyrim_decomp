@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/02d18e0cd0ee91af3340bf1c53f596be3c465d6fe058dc90c8fb6418ccb9c0ec.json",
+  "versions": [
+    {
+      "sha256": "02d18e0cd0ee91af3340bf1c53f596be3c465d6fe058dc90c8fb6418ccb9c0ec",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@UScaleMassVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUScaleMassVisitor@@@Z",
+        "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "?GetStoredMotion@hkpRigidBody@@QEAAPEAVhkpMotion@@XZ",
+        "?GetMass@hkpMotion@@QEAAMXZ",
+        "?SetMass@hkpRigidBody@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

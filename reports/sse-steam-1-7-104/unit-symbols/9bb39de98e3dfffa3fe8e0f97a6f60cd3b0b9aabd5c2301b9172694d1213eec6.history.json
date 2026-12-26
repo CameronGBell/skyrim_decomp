@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bb39de98e3dfffa3fe8e0f97a6f60cd3b0b9aabd5c2301b9172694d1213eec6.json",
+  "versions": [
+    {
+      "sha256": "9bb39de98e3dfffa3fe8e0f97a6f60cd3b0b9aabd5c2301b9172694d1213eec6",
+      "base": null,
+      "added": [
+        "?GetResult1245af0@PathFollowerStatePlayIdle_1245af0@@UEAAIXZ"
+      ]
+    }
+  ]
+}

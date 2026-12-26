@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57adbd38408c935a0656b9e77bbf3ebee01ec1e2a3091627f3d19459ee92ba98.json",
+  "versions": [
+    {
+      "sha256": "57adbd38408c935a0656b9e77bbf3ebee01ec1e2a3091627f3d19459ee92ba98",
+      "base": null,
+      "added": [
+        "?BuildForwardRequest@MovementPlannerAgentWarp@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingRequest@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4HA",
+        "?HashKey@@YAXPEAII@Z",
+        "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4V2@A",
+        "??1BSPathingAvoidNodeArray@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?g_forwardRadius20b8210@@3VSetting450e00@@A",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b32b8@@3PAPEAXA",
+        "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}
