@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the body is the one of 0x2a3290 (reconstruction/skyrim_shared/world/ExteriorCellScatterTable_2a3290.cpp).
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ModelLoaderScatterTable::RemoveAtImpl: SYMBOLS(tesv-2013-map) STANDIN
+// RemoveAtImpl: SYMBOLS(tesv-2013-map) STANDIN; the name of the method only, the name of the class is a guess
 // uiSize, uiFree, pNext, Key, Value: GUESS(low); the names of the same members in the included ExteriorCellLoader_2a1aa0.h
 // ModelLoaderScatterTable, ModelLoaderEntry, Iterator, cur, end, unk00, uiLastFree, pSentinel, unk18, pTable, a_it: GUESS(low) STANDIN
 #pragma once

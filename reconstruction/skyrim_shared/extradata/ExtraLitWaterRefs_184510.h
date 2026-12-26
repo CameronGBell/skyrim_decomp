@@ -24,7 +24,7 @@ public:
     // Empties the list inside its own memory context.
     void Clear();
 
-    // Puts a reference in front of the list unless the list has it already.
+    // Puts a reference in front of the list. Does nothing for null or for a reference that the list has already.
     void Add(TESObjectREFR* a_ref);
 
     BSSimpleList<TESObjectREFR*> refs;  // 10
