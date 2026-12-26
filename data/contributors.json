@@ -262,6 +262,15 @@
       "verified_matches": 878,
       "matched_bytes": 25789
     },
+    "realfakenerd": {
+      "handle": "realfakenerd",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 171
+    },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
       "false_claims": 0,
