@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function521920@@YAXPEAXII0@Z": {
+      "rva": 5380384,
+      "size": 284
+    },
+    "?g_texture_521920@@3UTexturePtr_521920@@A": {
+      "rva": 54345312,
+      "size": null
+    },
+    "??0ScratchBuf_521920@@QEAA@_K0@Z": {
+      "rva": 13492032,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?g_renderer_521920@@3URenderer_521920@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?CreateTexture@Renderer_521920@@QEAAPEAXIIPEAXII_N@Z": {
+      "rva": 16834144,
+      "size": null
+    },
+    "?RegisterTexture@Renderer_521920@@QEAAXPEAXII@Z": {
+      "rva": 16840048,
+      "size": null
+    },
+    "?g_texName_521920@@3QBDB": {
+      "rva": 26098688,
+      "size": null
+    },
+    "??0FixedString_521920@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?Functionef3b40@@YAPEAUNiSourceTexture_521920@@AEBUFixedString_521920@@@Z": {
+      "rva": 15678272,
+      "size": null
+    },
+    "??1FixedString_521920@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??1ScratchBuf_521920@@QEAA@XZ": {
+      "rva": 13492176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function521920@@YAXPEAXII0@Z",
+        "rva": "0x521920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texture_521920@@3UTexturePtr_521920@@A",
+        "rva": "0x33d3e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ScratchBuf_521920@@QEAA@_K0@Z",
+        "rva": "0xcddf40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer_521920@@3URenderer_521920@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateTexture@Renderer_521920@@QEAAPEAXIIPEAXII_N@Z",
+        "rva": "0x100de60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTexture@Renderer_521920@@QEAAXPEAXII@Z",
+        "rva": "0x100f570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texName_521920@@3QBDB",
+        "rva": "0x18e3c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FixedString_521920@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionef3b40@@YAPEAUNiSourceTexture_521920@@AEBUFixedString_521920@@@Z",
+        "rva": "0xef3b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FixedString_521920@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScratchBuf_521920@@QEAA@XZ",
+        "rva": "0xcddfd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

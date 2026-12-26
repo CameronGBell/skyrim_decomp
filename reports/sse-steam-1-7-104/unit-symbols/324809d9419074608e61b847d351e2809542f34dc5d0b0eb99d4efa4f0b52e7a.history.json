@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/324809d9419074608e61b847d351e2809542f34dc5d0b0eb99d4efa4f0b52e7a.json",
+  "versions": [
+    {
+      "sha256": "324809d9419074608e61b847d351e2809542f34dc5d0b0eb99d4efa4f0b52e7a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0hkpSafeEaseConstraintsAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@M@Z",
+        "??1hkpSafeEaseConstraintsAction@@UEAA@XZ",
+        "??0hkpEaseConstraintsAction@@QEAA@AEBU?$hkArray@PEAVhkpEntity@@@@M@Z",
+        "??_7hkpSafeEaseConstraintsAction@@6BhkpEaseConstraintsAction@@@",
+        "??_7hkpSafeEaseConstraintsAction@@6BhkpConstraintListener@@@",
+        "?AddConstraintListener@@YAXPEAVhkpConstraintInstance@@PEAVhkpConstraintListener@@@Z",
+        "??1hkpEaseConstraintsAction@@UEAA@XZ",
+        "??1hkpConstraintListener@@UEAA@XZ",
+        "?RemoveConstraintListener@hkpConstraintInstance@@QEAAXPEAVhkpConstraintListener@@@Z",
+        "??_7hkpConstraintListener@@6B@"
+      ]
+    }
+  ]
+}

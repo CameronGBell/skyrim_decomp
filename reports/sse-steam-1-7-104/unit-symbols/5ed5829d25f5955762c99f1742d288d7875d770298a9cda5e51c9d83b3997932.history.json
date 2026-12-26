@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ed5829d25f5955762c99f1742d288d7875d770298a9cda5e51c9d83b3997932.json",
+  "versions": [
+    {
+      "sha256": "5ed5829d25f5955762c99f1742d288d7875d770298a9cda5e51c9d83b3997932",
+      "base": null,
+      "added": [
+        "?ExportNativeWorld_c2b500@@YAHPEAXPEBX00I@Z",
+        "??0DataWorldNative_c2b500@@QEAA@_N@Z",
+        "?SetContents@DataWorldNative_c2b500@@QEAAXPEAXPEBX@Z",
+        "??_7WorldVisitor_c2b500@@6B@",
+        "?GetTopLevelObject@DataWorldNative_c2b500@@QEBA?AUHandle_c2b500@@XZ",
+        "?ConvertWorld_c2b500@@YAHAEBUHandle_c2b500@@PEAXPEAVWorldVisitor_c2b500@@PEAI@Z",
+        "??1Handle_c2b500@@QEAA@XZ",
+        "??_7BaseVisitor_c2b500@@6B@",
+        "??1DataWorldNative_c2b500@@QEAA@XZ"
+      ]
+    }
+  ]
+}

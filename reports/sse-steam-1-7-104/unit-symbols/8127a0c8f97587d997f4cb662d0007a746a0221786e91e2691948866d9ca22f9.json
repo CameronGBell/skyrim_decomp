@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function8127e0@@YA_NPEAUSelf_8127e0@@PEAUArg_8127e0@@@Z": {
+      "rva": 8464352,
+      "size": 276
+    },
+    "?LockForWrite_ce32d0@@YAXPEAULock_8127e0@@@Z": {
+      "rva": 13513424,
+      "size": null
+    },
+    "?Hash32_ce2570@@YAXPEAII@Z": {
+      "rva": 13510000,
+      "size": null
+    },
+    "?g_memMgrState_8127e0@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memMgr_8127e0@@3UMemMgr_8127e0@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?InitMemMgr_cde810@@YAXPEAUMemMgr_8127e0@@PEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?AllocMem_cde250@@YAPEAXPEAUMemMgr_8127e0@@_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0Item_8127e0@@QEAA@PEBX@Z": {
+      "rva": 8459824,
+      "size": null
+    },
+    "?Insert_812900@@YAXPEAUTable_8127e0@@PEBIPEBQEAUItem_8127e0@@PEAUNoOpFunctor_8127e0@@@Z": {
+      "rva": 8464640,
+      "size": null
+    },
+    "?Process_811d10@@YA_NPEAUItem_8127e0@@PEAUArg_8127e0@@@Z": {
+      "rva": 8461584,
+      "size": null
+    },
+    "?UnlockForWrite_ce3520@@YAXPEAULock_8127e0@@@Z": {
+      "rva": 13514016,
+      "size": null
+    },
+    "??1WriteLockGuard_8127e0@@QEAA@XZ": {
+      "rva": 1553840,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8127e0@@YA_NPEAUSelf_8127e0@@PEAUArg_8127e0@@@Z",
+        "rva": "0x8127e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite_ce32d0@@YAXPEAULock_8127e0@@@Z",
+        "rva": "0xce32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Hash32_ce2570@@YAXPEAII@Z",
+        "rva": "0xce2570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgrState_8127e0@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgr_8127e0@@3UMemMgr_8127e0@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitMemMgr_cde810@@YAXPEAUMemMgr_8127e0@@PEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocMem_cde250@@YAPEAXPEAUMemMgr_8127e0@@_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Item_8127e0@@QEAA@PEBX@Z",
+        "rva": "0x811630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert_812900@@YAXPEAUTable_8127e0@@PEBIPEBQEAUItem_8127e0@@PEAUNoOpFunctor_8127e0@@@Z",
+        "rva": "0x812900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Process_811d10@@YA_NPEAUItem_8127e0@@PEAUArg_8127e0@@@Z",
+        "rva": "0x811d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite_ce3520@@YAXPEAULock_8127e0@@@Z",
+        "rva": "0xce3520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1WriteLockGuard_8127e0@@QEAA@XZ",
+        "rva": "0x17b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

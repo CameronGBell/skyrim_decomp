@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ConvertTriShapes@@YAXPEAVNiAVObject@@_N@Z": {
+      "rva": 16880864,
+      "size": 301
+    },
+    "?g_rttiNiControllerManager331dd58@@3UNiRTTILink@@B": {
+      "rva": 53599576,
+      "size": null
+    },
+    "?CollectEmitterMeshes@NiAVObject@@QEAAXPEAUEmitterMeshPair@@PEAI@Z": {
+      "rva": 16886240,
+      "size": null
+    },
+    "?ConvertTriShapesToBSTriShape@NiNode@@QEAAXPEBUEmitterMeshPair@@IPEAVNiDefaultAVObjectPalette@@_N@Z": {
+      "rva": 16890336,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ConvertTriShapes@@YAXPEAVNiAVObject@@_N@Z",
+        "rva": "0x10194e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rttiNiControllerManager331dd58@@3UNiRTTILink@@B",
+        "rva": "0x331dd58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectEmitterMeshes@NiAVObject@@QEAAXPEAUEmitterMeshPair@@PEAI@Z",
+        "rva": "0x101a9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertTriShapesToBSTriShape@NiNode@@QEAAXPEBUEmitterMeshPair@@IPEAVNiDefaultAVObjectPalette@@_N@Z",
+        "rva": "0x101b9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

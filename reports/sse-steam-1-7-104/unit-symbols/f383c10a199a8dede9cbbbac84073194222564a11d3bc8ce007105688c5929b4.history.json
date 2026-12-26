@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f383c10a199a8dede9cbbbac84073194222564a11d3bc8ce007105688c5929b4.json",
+  "versions": [
+    {
+      "sha256": "f383c10a199a8dede9cbbbac84073194222564a11d3bc8ce007105688c5929b4",
+      "base": null,
+      "added": [
+        "?Functionf10460@Object_f10460@@QEAAXAEAVNiCullingProcess@@@Z",
+        "?Cull@NiAVObject@@QEAAXPEAVNiCullingProcess@@H@Z"
+      ]
+    }
+  ]
+}

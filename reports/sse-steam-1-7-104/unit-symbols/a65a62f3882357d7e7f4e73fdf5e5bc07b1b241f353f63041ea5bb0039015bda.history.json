@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a65a62f3882357d7e7f4e73fdf5e5bc07b1b241f353f63041ea5bb0039015bda.json",
+  "versions": [
+    {
+      "sha256": "a65a62f3882357d7e7f4e73fdf5e5bc07b1b241f353f63041ea5bb0039015bda",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Send139ab10@WebSocketSender139ab10@@QEAA?AVRequest139aa40@@GGUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z",
+        "?Send139acf0@WebSocketSender139ab10@@QEAA?AVRequest139aa40@@GGPEAXUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z",
+        "?AcquireSRWLockShared@@YAXPEAULock13052c0@@@Z",
+        "?RefuseDisconnected1397980@WebSocketSender139ab10@@AEAAXPEAUUnk1397980@@PEAUCompletion1397980@@@Z",
+        "??0Request139aa40@@QEAA@XZ",
+        "?ReleaseSRWLockShared@@YAXPEAULock13052c0@@@Z",
+        "?NoteActivity139adf0@WebSocketSender139ab10@@AEAAXXZ",
+        "?Send1420530@Connection139ab10@@QEAA?AVRequest139aa40@@GGUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z",
+        "??1SharedLockGuard13052c0@@QEAA@XZ",
+        "?Send1420850@Connection139ab10@@QEAA?AVRequest139aa40@@GGPEAXUValue139ab10@@PEAUUnk1397980@@PEAUCompletion1397980@@@Z"
+      ]
+    }
+  ]
+}

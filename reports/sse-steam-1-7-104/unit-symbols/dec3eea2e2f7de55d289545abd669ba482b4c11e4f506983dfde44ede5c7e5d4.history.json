@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dec3eea2e2f7de55d289545abd669ba482b4c11e4f506983dfde44ede5c7e5d4.json",
+  "versions": [
+    {
+      "sha256": "dec3eea2e2f7de55d289545abd669ba482b4c11e4f506983dfde44ede5c7e5d4",
+      "base": null,
+      "added": [
+        "?Functionfec690@@YAXPEAXPEAUNode_fec690@@PEAUMap_fec690@@AEAI@Z",
+        "?SetAt@Map_fec690@@QEAAXPEAUNode_fec690@@I@Z"
+      ]
+    }
+  ]
+}

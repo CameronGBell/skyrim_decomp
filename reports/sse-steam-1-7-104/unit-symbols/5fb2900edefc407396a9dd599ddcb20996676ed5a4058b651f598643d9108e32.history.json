@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5fb2900edefc407396a9dd599ddcb20996676ed5a4058b651f598643d9108e32.json",
+  "versions": [
+    {
+      "sha256": "5fb2900edefc407396a9dd599ddcb20996676ed5a4058b651f598643d9108e32",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Function1562bf0@@YAXPEAUQueueOwner_1562bf0@@@Z",
+        "?g_tlsMemCtx_1562bf0_tls_0x768@@3IA",
+        "?ProcessPending@QueueOwner_1562bf0@@QEAAXPEAX0@Z",
+        "?g_pool_1562bf0@@3UNodePool_1562bf0@@A",
+        "?GetNext@NodePool_1562bf0@@QEAAPEAUNode_1562bf0@@PEAU2@@Z",
+        "?SetNext@NodePool_1562bf0@@QEAAXPEAUNode_1562bf0@@0@Z",
+        "?InsertImpl@Map_1562bf0@@QEAA_NAEBIAEBQEAUNode_1562bf0@@AEAE@Z",
+        "?FreeNode@NodePool_1562bf0@@QEAAXPEAUNode_1562bf0@@@Z",
+        "??1MemCtxScope_1562bf0@@QEAA@XZ",
+        "??1LockGuard_1562bf0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a85da6e173f1bdab33afe7e91cd9902b5c6f71d8a1c0821552195ca027c8cd8.json",
+  "versions": [
+    {
+      "sha256": "9a85da6e173f1bdab33afe7e91cd9902b5c6f71d8a1c0821552195ca027c8cd8",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee",
+        "__xmm@ff7fffeeff7fffeeff7fffeeff7fffee",
+        "?CreateShape@CompressedMeshBuilder_10e7000@@QEAAXMHH@Z",
+        "?g_tlsSlot_10e7000@@3KA",
+        "?g_defaultRadius_10e7000@@3MA",
+        "??0CompressedMeshShape_10e7000@@QEAA@HM@Z"
+      ]
+    }
+  ]
+}

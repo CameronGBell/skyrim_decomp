@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CollectActiveAabbs@Sweep3Axis_c0d060@@QEBAXAEAUSweepAabbArray_c0d060@@@Z": {
+      "rva": 12636256,
+      "size": 189
+    },
+    "?g_allocator_c0d060@@3UAllocator_c0d060@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?Reserve_c0d060@@YAXPEAUAllocator_c0d060@@PEAUSweepAabbArray_c0d060@@HH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?ConvertNode@Sweep3Axis_c0d060@@QEBAXPEBUSweepNode_c0d060@@PEAUSweepAabb_c0d060@@@Z": {
+      "rva": 12656256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CollectActiveAabbs@Sweep3Axis_c0d060@@QEBAXAEAUSweepAabbArray_c0d060@@@Z",
+        "rva": "0xc0d060",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_c0d060@@3UAllocator_c0d060@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve_c0d060@@YAXPEAUAllocator_c0d060@@PEAUSweepAabbArray_c0d060@@HH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertNode@Sweep3Axis_c0d060@@QEBAXPEBUSweepNode_c0d060@@PEAUSweepAabb_c0d060@@@Z",
+        "rva": "0xc11e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

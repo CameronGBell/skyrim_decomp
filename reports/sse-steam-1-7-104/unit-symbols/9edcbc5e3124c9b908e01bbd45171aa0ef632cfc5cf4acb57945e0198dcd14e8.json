@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function106afd0@@YAXPEAUObj_106afd0@@PEBUContext_106afd0@@@Z": {
+      "rva": 17215440,
+      "size": 275
+    },
+    "?g_mode_106afd0_tls_0x9e8@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 2536,
+      "size": null
+    },
+    "?RecalculateWorldTransform@Node_106afd0@@QEAAXXZ": {
+      "rva": 15647136,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function106afd0@@YAXPEAUObj_106afd0@@PEBUContext_106afd0@@@Z",
+        "rva": "0x106afd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mode_106afd0_tls_0x9e8@@3IA",
+        "tls_offset": "0x9e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RecalculateWorldTransform@Node_106afd0@@QEAAXXZ",
+        "rva": "0xeec1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67f3dcac8dcda31ebe02c5bba8eae788ba8903d017d0d4f3064f1d900362bfaa.json",
+  "versions": [
+    {
+      "sha256": "67f3dcac8dcda31ebe02c5bba8eae788ba8903d017d0d4f3064f1d900362bfaa",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?TakeFirst@LockedList992a70@@QEAAPEAVItem992a70@@XZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

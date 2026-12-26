@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4e064ff91a092c43d887b32d111541c21da13c74ed0095c74e041342f45647f.json",
+  "versions": [
+    {
+      "sha256": "a4e064ff91a092c43d887b32d111541c21da13c74ed0095c74e041342f45647f",
+      "base": null,
+      "added": [
+        "__imp_strncmp",
+        "?RecurseAndGetObjectIndexInSceneGraph@@YA_NPEAVNiAVObject@@0AEAH_N2@Z",
+        "?g_decalNamePrefix1803850@@3QBDB",
+        "?g_blockNamePrefix1803858@@3QBDB"
+      ]
+    }
+  ]
+}

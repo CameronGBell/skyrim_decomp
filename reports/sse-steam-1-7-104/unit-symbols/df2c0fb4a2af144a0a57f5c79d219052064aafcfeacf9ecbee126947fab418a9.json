@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3f8000003f800000000000003f800000": {
+      "rva": 27720704,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@3f8000003f8000000000000000000000": {
+      "rva": 28688768,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function1574930@@YAXPEAUCurve_1574930@@PEAPEAUNode_1574930@@MIM@Z": {
+      "rva": 22497584,
+      "size": 369
+    },
+    "??0ShapeBuilder_1574930@@QEAA@PEAUNode_1574930@@@Z": {
+      "rva": 22487776,
+      "size": null
+    },
+    "?g_defaultOptions_20ced98@@3UDrawOptions_1574930@@B": {
+      "rva": 34401688,
+      "size": null
+    },
+    "?AddSphere@ShapeBuilder_1574930@@QEAAXMAEBUVec3_1574930@@AEBUColor4_1574930@@AEBUDrawOptions_1574930@@I@Z": {
+      "rva": 22487952,
+      "size": null
+    },
+    "?Eval_1574590@Curve_1574930@@QEAA?AUVec3_1574930@@M@Z": {
+      "rva": 22496656,
+      "size": null
+    },
+    "?SetAll@ShapeBuilder_1574930@@QEAAX_N@Z": {
+      "rva": 22492672,
+      "size": null
+    },
+    "?Update_ee0930@Node_1574930@@QEAAXAEAUUpdateData_1574930@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "??1ShapeBuilder_1574930@@QEAA@XZ": {
+      "rva": 22487872,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3f8000003f800000000000003f800000",
+        "rva": "0x1a6fc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f8000003f8000000000000000000000",
+        "rva": "0x1b5c180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1574930@@YAXPEAUCurve_1574930@@PEAPEAUNode_1574930@@MIM@Z",
+        "rva": "0x1574930",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ShapeBuilder_1574930@@QEAA@PEAUNode_1574930@@@Z",
+        "rva": "0x15722e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultOptions_20ced98@@3UDrawOptions_1574930@@B",
+        "rva": "0x20ced98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddSphere@ShapeBuilder_1574930@@QEAAXMAEBUVec3_1574930@@AEBUColor4_1574930@@AEBUDrawOptions_1574930@@I@Z",
+        "rva": "0x1572390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Eval_1574590@Curve_1574930@@QEAA?AUVec3_1574930@@M@Z",
+        "rva": "0x1574590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAll@ShapeBuilder_1574930@@QEAAX_N@Z",
+        "rva": "0x1573600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update_ee0930@Node_1574930@@QEAAXAEAUUpdateData_1574930@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ShapeBuilder_1574930@@QEAA@XZ",
+        "rva": "0x1572340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

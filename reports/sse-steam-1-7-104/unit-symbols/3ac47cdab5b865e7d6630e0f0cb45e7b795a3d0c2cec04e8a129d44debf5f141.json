@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??$allocate_shared@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@std@@YA?AV?$shared_ptr@VSharedObject_138fe30@@@0@AEBU?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@Z": {
+      "rva": 20512304,
+      "size": 347
+    },
+    "?g_memoryHooks3356368@@3UMemoryHooks@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??_7?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@6B@": {
+      "rva": 28314328,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "??_7?$InstanceCounted@UCounted3356648@@@@6B@": {
+      "rva": 28312640,
+      "size": null
+    },
+    "?live@?$InstanceCounted@UCounted3356648@@@@2VInstanceCounter@@A": {
+      "rva": 53831240,
+      "size": null
+    },
+    "??_7SharedObject_138fe30@@6B@": {
+      "rva": 28312648,
+      "size": null
+    },
+    "??0Lock_138fe30@@QEAA@XZ": {
+      "rva": 20455888,
+      "size": null
+    },
+    "??0AsyncOperationProxy@bnet@@QEAA@XZ": {
+      "rva": 19846512,
+      "size": null
+    },
+    "?deallocate@?$_Normal_allocator_traits@U?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@@std@@SAXAEAU?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@2@_K@Z": {
+      "rva": 20560544,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    },
+    "??1?$InstanceCounted@UCounted3356648@@@@UEAA@XZ": {
+      "rva": 20516224,
+      "size": null
+    },
+    "??1?$enable_shared_from_this@VSharedObject_138fe30@@@std@@IEAA@XZ": {
+      "rva": 20516992,
+      "size": null
+    },
+    "??1Holder_138fe30@@QEAA@XZ": {
+      "rva": 20516928,
+      "size": null
+    },
+    "??1AsyncOperationProxy@bnet@@UEAA@XZ": {
+      "rva": 19406720,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$allocate_shared@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@std@@YA?AV?$shared_ptr@VSharedObject_138fe30@@@0@AEBU?$Allocator_138fe30@VSharedObject_138fe30@@@@AEBQEAX@Z",
+        "rva": "0x138fe30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryHooks3356368@@3UMemoryHooks@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@6B@",
+        "rva": "0x1b00ad8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$InstanceCounted@UCounted3356648@@@@6B@",
+        "rva": "0x1b00440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?live@?$InstanceCounted@UCounted3356648@@@@2VInstanceCounter@@A",
+        "rva": "0x3356648",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7SharedObject_138fe30@@6B@",
+        "rva": "0x1b00448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Lock_138fe30@@QEAA@XZ",
+        "rva": "0x13821d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "rva": "0x12ed570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$_Normal_allocator_traits@U?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@@std@@SAXAEAU?$Allocator_138fe30@V?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@std@@@@PEAV?$_Ref_count_obj_alloc@VSharedObject_138fe30@@U?$Allocator_138fe30@VSharedObject_138fe30@@@@@2@_K@Z",
+        "rva": "0x139baa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$InstanceCounted@UCounted3356648@@@@UEAA@XZ",
+        "rva": "0x1390d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$enable_shared_from_this@VSharedObject_138fe30@@@std@@IEAA@XZ",
+        "rva": "0x1391080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Holder_138fe30@@QEAA@XZ",
+        "rva": "0x1391040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AsyncOperationProxy@bnet@@UEAA@XZ",
+        "rva": "0x1281f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

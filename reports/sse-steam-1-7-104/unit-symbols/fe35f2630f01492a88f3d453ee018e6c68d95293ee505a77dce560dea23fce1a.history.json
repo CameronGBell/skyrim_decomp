@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe35f2630f01492a88f3d453ee018e6c68d95293ee505a77dce560dea23fce1a.json",
+  "versions": [
+    {
+      "sha256": "fe35f2630f01492a88f3d453ee018e6c68d95293ee505a77dce560dea23fce1a",
+      "base": null,
+      "added": [
+        "?OnLoaded@WeaponAnimationLoadedCallback_7342c0@@UEAAXPEAXPEAUAnimRequest_7342c0@@@Z",
+        "?HandleAnimationSource_7342c0@@YAXPEAX@Z",
+        "?ReleaseRequest_7342c0@@YAXPEAUAnimRequest_7342c0@@_N@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/97c74db177e162c465c035ae5cd8b85b3e55f571315a91d582dce381de53c9ec.json",
+  "versions": [
+    {
+      "sha256": "97c74db177e162c465c035ae5cd8b85b3e55f571315a91d582dce381de53c9ec",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "__real@3a800000",
+        "?Functione6fba0@@YA_NPEBUCache_e6fba0@@PEBUGlyphRect_e6fba0@@IMPEBUParam_e6fba0@@M@Z",
+        "?g_fontSizes_e6fba0@@3QBIB",
+        "ceilf",
+        "floorf"
+      ]
+    }
+  ]
+}

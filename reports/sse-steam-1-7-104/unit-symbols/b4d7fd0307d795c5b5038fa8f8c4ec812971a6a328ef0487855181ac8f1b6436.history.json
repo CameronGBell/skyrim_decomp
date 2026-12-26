@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4d7fd0307d795c5b5038fa8f8c4ec812971a6a328ef0487855181ac8f1b6436.json",
+  "versions": [
+    {
+      "sha256": "b4d7fd0307d795c5b5038fa8f8c4ec812971a6a328ef0487855181ac8f1b6436",
+      "base": null,
+      "added": [
+        "?InternString@HavokObj_c617b0@@QEAA?AUStringResult_c617b0@@PEBD@Z",
+        "?GetWithDefault@StringMap_c617b0@@QEAAPEBDPEBD0@Z",
+        "?DuplicateString_c617b0@@YAPEBDPEBD@Z",
+        "?Insert@StringMap_c617b0@@QEAAXPEBD0@Z"
+      ]
+    }
+  ]
+}

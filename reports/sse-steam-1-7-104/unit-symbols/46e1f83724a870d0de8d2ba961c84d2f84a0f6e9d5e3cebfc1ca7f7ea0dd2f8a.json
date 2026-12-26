@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Functiona77660@@YA_NPEBUSrcArray_a77660@@PEAUDstArray_a77660@@@Z": {
+      "rva": 10974816,
+      "size": 278
+    },
+    "?Assign@FixedStr_a77660@@QEAAAEAU1@AEBU1@@Z": {
+      "rva": 15405536,
+      "size": null
+    },
+    "?Resize@DstArray_a77660@@QEAAXI@Z": {
+      "rva": 5776928,
+      "size": null
+    },
+    "??_7HeapAllocFunctor_a77660@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?SetAllocSize@ArrayBase_a77660@@QEAA_NAEBUAllocInterface_a77660@@III@Z": {
+      "rva": 13503504,
+      "size": null
+    },
+    "?Add@DstArray_a77660@@QEAAIAEBUFixedStr_a77660@@@Z": {
+      "rva": 6481040,
+      "size": null
+    },
+    "??1HeapAllocFunctor_a77660@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona77660@@YA_NPEBUSrcArray_a77660@@PEAUDstArray_a77660@@@Z",
+        "rva": "0xa77660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@FixedStr_a77660@@QEAAAEAU1@AEBU1@@Z",
+        "rva": "0xeb11e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Resize@DstArray_a77660@@QEAAXI@Z",
+        "rva": "0x582620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7HeapAllocFunctor_a77660@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAllocSize@ArrayBase_a77660@@QEAA_NAEBUAllocInterface_a77660@@III@Z",
+        "rva": "0xce0c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@DstArray_a77660@@QEAAIAEBUFixedStr_a77660@@@Z",
+        "rva": "0x62e490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1HeapAllocFunctor_a77660@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

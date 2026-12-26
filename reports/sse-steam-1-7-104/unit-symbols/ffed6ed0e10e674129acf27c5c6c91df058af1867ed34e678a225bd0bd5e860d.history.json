@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffed6ed0e10e674129acf27c5c6c91df058af1867ed34e678a225bd0bd5e860d.json",
+  "versions": [
+    {
+      "sha256": "ffed6ed0e10e674129acf27c5c6c91df058af1867ed34e678a225bd0bd5e860d",
+      "base": null,
+      "added": [
+        "?Functionb00310@hkbBlendingTransitionEffect_b00310@@QEAAXPEAXPEAUNode_b00310@@@Z",
+        "?g_classA_b00310@@3UClassDesc_b00310@@B",
+        "?g_classB_b00310@@3UClassDesc_b00310@@B",
+        "?g_typeRegistry_b00310@@3PEAVTypeRegistry_b00310@@EA",
+        "?ProcessNode_b00310@@YAXPEAXPEAUNode_b00310@@@Z"
+      ]
+    }
+  ]
+}

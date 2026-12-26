@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionec2310@@YAIPEAUStorage_ec2310@@PEBUEntryArray_ec2310@@@Z": {
+      "rva": 15475472,
+      "size": 270
+    },
+    "?EnsureSpace@Storage_ec2310@@QEAAI_K@Z": {
+      "rva": 3140608,
+      "size": null
+    },
+    "?WriteUInt16@Storage_ec2310@@QEAAIG@Z": {
+      "rva": 10203904,
+      "size": null
+    },
+    "?WriteEntry_ec2310@@YAIPEAUStorage_ec2310@@PEBUEntry_ec2310@@@Z": {
+      "rva": 15478640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionec2310@@YAIPEAUStorage_ec2310@@PEBUEntryArray_ec2310@@@Z",
+        "rva": "0xec2310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureSpace@Storage_ec2310@@QEAAI_K@Z",
+        "rva": "0x2fec00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteUInt16@Storage_ec2310@@QEAAIG@Z",
+        "rva": "0x9bb300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteEntry_ec2310@@YAIPEAUStorage_ec2310@@PEBUEntry_ec2310@@@Z",
+        "rva": "0xec2f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

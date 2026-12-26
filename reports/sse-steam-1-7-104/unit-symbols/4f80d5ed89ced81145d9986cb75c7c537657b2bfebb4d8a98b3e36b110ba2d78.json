@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3a83126f3a83126f3a83126f3a83126f": {
+      "rva": 25117264,
+      "size": null
+    },
+    "?Functionb39460@HavokObj_b39460@@SA?AUBoolResult_b39460@@AEBUTriangle_b39460@@0@Z": {
+      "rva": 11768928,
+      "size": 106
+    },
+    "?kAbsMask_b39460@@3T__m128@@B": {
+      "rva": 25116080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "rva": "0x17f4250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb39460@HavokObj_b39460@@SA?AUBoolResult_b39460@@AEBUTriangle_b39460@@0@Z",
+        "rva": "0xb39460",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAbsMask_b39460@@3T__m128@@B",
+        "rva": "0x17f3db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

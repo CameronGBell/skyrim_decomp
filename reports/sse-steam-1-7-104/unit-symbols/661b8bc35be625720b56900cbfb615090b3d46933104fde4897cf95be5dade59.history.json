@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/661b8bc35be625720b56900cbfb615090b3d46933104fde4897cf95be5dade59.json",
+  "versions": [
+    {
+      "sha256": "661b8bc35be625720b56900cbfb615090b3d46933104fde4897cf95be5dade59",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1QueuedHelmet@@UEAA@XZ",
+        "??_7QueuedHelmet@@6BQueuedFile@@@",
+        "??_7QueuedHelmet@@6BQueuedReferenceSecondaryBase@@@",
+        "??1?$NiPointer@VFaceGenNode@@@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1SubObj@@QEAA@XZ",
+        "??1QueuedReferenceSecondaryBase@@UEAA@XZ",
+        "??1QueuedFile@@UEAA@XZ"
+      ]
+    }
+  ]
+}

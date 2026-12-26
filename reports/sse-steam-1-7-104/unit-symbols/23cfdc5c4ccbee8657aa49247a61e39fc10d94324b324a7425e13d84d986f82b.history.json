@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23cfdc5c4ccbee8657aa49247a61e39fc10d94324b324a7425e13d84d986f82b.json",
+  "versions": [
+    {
+      "sha256": "23cfdc5c4ccbee8657aa49247a61e39fc10d94324b324a7425e13d84d986f82b",
+      "base": null,
+      "added": [
+        "?MakeSwappedInputc9d180@@YAXAEBUSwapInputc9d180@@AEAU1@@Z",
+        "?g_signBits18ea790@@3T__m128@@B",
+        "?SetInverse@@YAXAEAUhkTransform@@AEBU1@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aaa6a7b762ce720c6444e55aae967589d6aaec4db8e8cdc1f22c6b42982c2217.json",
+  "versions": [
+    {
+      "sha256": "aaa6a7b762ce720c6444e55aae967589d6aaec4db8e8cdc1f22c6b42982c2217",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function615570@@YAXXZ",
+        "?g_manager_615570@@3PEAUManager_615570@@EA",
+        "??1OwnedChild_615570@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Free@HeapStorage_615570@@QEAAXXZ",
+        "??1ArrayCount_615570@@QEAA@XZ",
+        "??1HeapStorage_615570@@QEAA@XZ",
+        "??1Member300_615570@@QEAA@XZ",
+        "??1Member30_615570@@QEAA@XZ",
+        "??1Member208_615570@@QEAA@XZ",
+        "??1Member188_615570@@QEAA@XZ",
+        "??1Member160_615570@@QEAA@XZ",
+        "??1MemberC8_615570@@QEAA@XZ",
+        "??1MemberA0_615570@@QEAA@XZ",
+        "??1Base_615570@@QEAA@XZ"
+      ]
+    }
+  ]
+}

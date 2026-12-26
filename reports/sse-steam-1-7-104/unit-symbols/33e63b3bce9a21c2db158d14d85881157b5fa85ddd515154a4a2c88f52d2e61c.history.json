@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33e63b3bce9a21c2db158d14d85881157b5fa85ddd515154a4a2c88f52d2e61c.json",
+  "versions": [
+    {
+      "sha256": "33e63b3bce9a21c2db158d14d85881157b5fa85ddd515154a4a2c88f52d2e61c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Invoke@Handler_1337a90@@QEAAXH_KAEBUInputArray_1337a90@@@Z",
+        "??$_Global_new@V?$_Func_impl_no_alloc@V<lambda_01066c925c9e8b1a79aa65ee648387e9>@@XHAEBVArray_1337a90@@@std@@V<lambda_01066c925c9e8b1a79aa65ee648387e9>@@@std@@YAPEAV?$_Func_impl_no_alloc@V<lambda_01066c925c9e8b1a79aa65ee648387e9>@@XHAEBVArray_1337a90@@@0@$$QEAV<lambda_01066c925c9e8b1a79aa65ee648387e9>@@@Z",
+        "??0ArrayHeapAllocator_1337a90@@QEAA@XZ",
+        "??0ArrayBase_1337a90@@QEAA@XZ",
+        "?Free@ArrayHeapAllocator_1337a90@@QEAAXXZ",
+        "??1ArrayBase_1337a90@@QEAA@XZ",
+        "??1ArrayHeapAllocator_1337a90@@QEAA@XZ",
+        "?_Xbad_function_call@std@@YAXXZ",
+        "??1Array_1337a90@@QEAA@XZ",
+        "??1?$_Func_class@XH_KAEBVArray_1337a90@@@std@@QEAA@XZ",
+        "??1<lambda_01066c925c9e8b1a79aa65ee648387e9>@@QEAA@XZ",
+        "??1?$_Func_class@XHAEBVArray_1337a90@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

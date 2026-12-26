@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/55073593e6a43e3cb4878cdb50e6f8bd60e28b65ffb8190ae87cc29eef90972f.json",
+  "versions": [
+    {
+      "sha256": "55073593e6a43e3cb4878cdb50e6f8bd60e28b65ffb8190ae87cc29eef90972f",
+      "base": null,
+      "added": [
+        "local-2pkcb5rq-rcnx3riv-zr5dr6hq-hs3x6hvh-4kzsrpo5-6einykct-qwca",
+        "?GetCombatPathingRequestMultiGoalClassKey_8e7c60@@YAIXZ",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VCombatPathingRequestMultiGoal@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@",
+        "local-2dl27i7c-ibkgk5wo-6cw4nxzj-aea2oin4-frcjvrpz-qrpy5v7b-xuha",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ",
+        "?Function4e33a0@Function_4e33a0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterSmartPtrDerivedPathingType_a8000@VCombatPathingRequestMultiGoal@@VBSPathingRequest@@$0EA@@@6B@",
+        "local-fe2uybjg-afuovrch-rb25rlcq-whytsnvn-rac3xpt6-n44eav3f-7ntq",
+        "atexit",
+        "??1?$BSTDerivedCreator@VCombatPathingRequestMultiGoal@@VBSPathingRequest@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

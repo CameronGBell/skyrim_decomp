@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ResolveAnnotation@EventLookup_bbc570@@QEAAHPEBDPEAUPayloadOut_bbc570@@@Z": {
+      "rva": 12305776,
+      "size": 200
+    },
+    "?Clear@PayloadOut_bbc570@@QEAAXXZ": {
+      "rva": 11197664,
+      "size": null
+    },
+    "?SplitAnnotation_bbc570@@YAHPEBDPEAUStringBuf_bbc570@@PEAUPayloadOut_bbc570@@@Z": {
+      "rva": 11711968,
+      "size": null
+    },
+    "?g_stringAllocator_bbc570@@3UStringAllocator_bbc570@@A": {
+      "rva": 34328064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ResolveAnnotation@EventLookup_bbc570@@QEAAHPEBDPEAUPayloadOut_bbc570@@@Z",
+        "rva": "0xbbc570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@PayloadOut_bbc570@@QEAAXXZ",
+        "rva": "0xaadce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SplitAnnotation_bbc570@@YAHPEBDPEAUStringBuf_bbc570@@PEAUPayloadOut_bbc570@@@Z",
+        "rva": "0xb2b5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stringAllocator_bbc570@@3UStringAllocator_bbc570@@A",
+        "rva": "0x20bce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

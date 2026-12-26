@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_free": {
+      "rva": 24939864,
+      "size": null
+    },
+    "?Functionea7eb0@@YAXXZ": {
+      "rva": 15367856,
+      "size": 279
+    },
+    "?g_pending_ea7eb0@@3PAUPendingEntry_ea7eb0@@A": {
+      "rva": 52955120,
+      "size": null
+    },
+    "?g_slots_ea7eb0@@3PAUSlotEntry_ea7eb0@@A": {
+      "rva": 52951152,
+      "size": null
+    },
+    "?CheckSlot_ea7eb0@@YA_NGGI@Z": {
+      "rva": 15353936,
+      "size": null
+    },
+    "?LockSlots_ea7eb0@@YAHXZ": {
+      "rva": 15354288,
+      "size": null
+    },
+    "?UnlockSlots_ea7eb0@@YAXXZ": {
+      "rva": 15354336,
+      "size": null
+    },
+    "?g_freeFn_ea7eb0@@3P6AXPEAX@ZEA": {
+      "rva": 52956560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_free",
+        "rva": "0x17c8d58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionea7eb0@@YAXXZ",
+        "rva": "0xea7eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pending_ea7eb0@@3PAUPendingEntry_ea7eb0@@A",
+        "rva": "0x32807f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_slots_ea7eb0@@3PAUSlotEntry_ea7eb0@@A",
+        "rva": "0x327f870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckSlot_ea7eb0@@YA_NGGI@Z",
+        "rva": "0xea4850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockSlots_ea7eb0@@YAHXZ",
+        "rva": "0xea49b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockSlots_ea7eb0@@YAXXZ",
+        "rva": "0xea49e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_freeFn_ea7eb0@@3P6AXPEAX@ZEA",
+        "rva": "0x3280d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

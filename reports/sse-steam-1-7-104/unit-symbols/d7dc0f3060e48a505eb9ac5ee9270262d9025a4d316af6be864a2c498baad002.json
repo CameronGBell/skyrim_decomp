@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Function1013410@@YAXPEAUShader1013410@@@Z": {
+      "rva": 16856080,
+      "size": 291
+    },
+    "?g_fallbackConstants3334bf0@@3PAMA": {
+      "rva": 53693424,
+      "size": null
+    },
+    "?g_constantBuffers3331c80@@3PAPEAUConstantBuffer1013410@@A": {
+      "rva": 53681280,
+      "size": null
+    },
+    "?g_constantBuffers3331d20@@3PAPEAUConstantBuffer1013410@@A": {
+      "rva": 53681440,
+      "size": null
+    },
+    "?g_constantBuffers3331dc0@@3PAPEAUConstantBuffer1013410@@A": {
+      "rva": 53681600,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1013410@@YAXPEAUShader1013410@@@Z",
+        "rva": "0x1013410",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fallbackConstants3334bf0@@3PAMA",
+        "rva": "0x3334bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_constantBuffers3331c80@@3PAPEAUConstantBuffer1013410@@A",
+        "rva": "0x3331c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_constantBuffers3331d20@@3PAPEAUConstantBuffer1013410@@A",
+        "rva": "0x3331d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_constantBuffers3331dc0@@3PAPEAUConstantBuffer1013410@@A",
+        "rva": "0x3331dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

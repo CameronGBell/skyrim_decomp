@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?CreateAnimationChannels@Actor@@UEAA_NAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@@@@Z": {
+      "rva": 7013968,
+      "size": 2824
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "?SetAllocSize_ce0c10@@YA_NPEAVBSTArrayBase@@AEBVIAllocatorFunctor@1@III@Z": {
+      "rva": 13503504,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??_7BSAnimationGraphChannel@@6B@": {
+      "rva": 25177968,
+      "size": null
+    },
+    "?Function1544f0@Owner1544f0@@SAPEAV1@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@AEBV0@@Z": {
+      "rva": 15405120,
+      "size": null
+    },
+    "??0?$ActorSpeedChannel@VActor@@M@@IEAA@XZ": {
+      "rva": 8153584,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorSpeedChannel@@@@6B@": {
+      "rva": 26329664,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?kText_191c3b8@@3QBDB": {
+      "rva": 26330040,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTargetSpeedChannel@@@@6B@": {
+      "rva": 26329696,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?kText_191c3c4@@3QBDB": {
+      "rva": 26330052,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchChannel@@@@6B@": {
+      "rva": 26329728,
+      "size": null
+    },
+    "?kText_191c3cc@@3QBDB": {
+      "rva": 26330060,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorRollChannel@@@@6B@": {
+      "rva": 26329760,
+      "size": null
+    },
+    "??0?$ActorDirectionChannel@VActor@@M@@IEAA@XZ": {
+      "rva": 8154448,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorDirectionChannel@@@@6B@": {
+      "rva": 26329792,
+      "size": null
+    },
+    "??0?$ActorTurnDeltaChannel@VActor@@M@@IEAA@XZ": {
+      "rva": 8154064,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTurnDeltaChannel@@@@6B@": {
+      "rva": 26329824,
+      "size": null
+    },
+    "?kText_191c3d8@@3QBDB": {
+      "rva": 26330072,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchDeltaChannel@@@@6B@": {
+      "rva": 26329856,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorWeaponSpeedChannel@@@@6B@": {
+      "rva": 26329888,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorLeftWeaponSpeedChannel@@@@6B@": {
+      "rva": 26329920,
+      "size": null
+    },
+    "?kText_191c3e8@@3QBDB": {
+      "rva": 26330088,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@@@6B@": {
+      "rva": 26329952,
+      "size": null
+    },
+    "?kText_191c3f8@@3QBDB": {
+      "rva": 26330104,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@_NVActorLookAtChannel@@@@6B@": {
+      "rva": 26329984,
+      "size": null
+    },
+    "?SetValue@BSAnimationGraphChannel@@QEAAXAEB_N@Z": {
+      "rva": 12503088,
+      "size": null
+    },
+    "?kText_191c408@@3QBDB": {
+      "rva": 26330120,
+      "size": null
+    },
+    "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTimeDeltaChannel@@@@6B@": {
+      "rva": 26330016,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1BSFixedStringCI@@QEAA@XZ": {
+      "rva": 1862128,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    },
+    "??1BSAnimationGraphChannel@@UEAA@XZ": {
+      "rva": 2223456,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateAnimationChannels@Actor@@UEAA_NAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@@@@@@Z",
+        "rva": "0x6b0650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAllocSize_ce0c10@@YA_NPEAVBSTArrayBase@@AEBVIAllocatorFunctor@1@III@Z",
+        "rva": "0xce0c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSAnimationGraphChannel@@6B@",
+        "rva": "0x1802f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1544f0@Owner1544f0@@SAPEAV1@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "rva": "0xeb1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ActorSpeedChannel@VActor@@M@@IEAA@XZ",
+        "rva": "0x7c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorSpeedChannel@@@@6B@",
+        "rva": "0x191c240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3b8@@3QBDB",
+        "rva": "0x191c3b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTargetSpeedChannel@@@@6B@",
+        "rva": "0x191c260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3c4@@3QBDB",
+        "rva": "0x191c3c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchChannel@@@@6B@",
+        "rva": "0x191c280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3cc@@3QBDB",
+        "rva": "0x191c3cc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorRollChannel@@@@6B@",
+        "rva": "0x191c2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ActorDirectionChannel@VActor@@M@@IEAA@XZ",
+        "rva": "0x7c6d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorDirectionChannel@@@@6B@",
+        "rva": "0x191c2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$ActorTurnDeltaChannel@VActor@@M@@IEAA@XZ",
+        "rva": "0x7c6bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTurnDeltaChannel@@@@6B@",
+        "rva": "0x191c2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3d8@@3QBDB",
+        "rva": "0x191c3d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorPitchDeltaChannel@@@@6B@",
+        "rva": "0x191c300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorWeaponSpeedChannel@@@@6B@",
+        "rva": "0x191c320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorLeftWeaponSpeedChannel@@@@6B@",
+        "rva": "0x191c340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3e8@@3QBDB",
+        "rva": "0x191c3e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@HVActorWantBlockChannel@@@@6B@",
+        "rva": "0x191c360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c3f8@@3QBDB",
+        "rva": "0x191c3f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@_NVActorLookAtChannel@@@@6B@",
+        "rva": "0x191c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetValue@BSAnimationGraphChannel@@QEAAXAEB_N@Z",
+        "rva": "0xbec830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_191c408@@3QBDB",
+        "rva": "0x191c408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTAnimationGraphDataChannel@VActor@@MVActorTimeDeltaChannel@@@@6B@",
+        "rva": "0x191c3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedStringCI@@QEAA@XZ",
+        "rva": "0x1c69f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSAnimationGraphChannel@@UEAA@XZ",
+        "rva": "0x21ed60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function5f77a0@@YA_NPEAUList_5f77a0@@PEAUKey_5f77a0@@@Z": {
+      "rva": 6256544,
+      "size": 273
+    },
+    "?CheckKey_5f77a0@@YA_NPEAUKey_5f77a0@@@Z": {
+      "rva": 6284960,
+      "size": null
+    },
+    "?NotifyKey_5f77a0@@YAXPEAUKey_5f77a0@@UPayload_5f77a0@@PEA_K@Z": {
+      "rva": 6278320,
+      "size": null
+    },
+    "?g_mgr_5f77a0@@3PEAUGlobalMgr_5f77a0@@EA": {
+      "rva": 52298040,
+      "size": null
+    },
+    "?NotifyMgr_5f77a0@@YAXPEAUGlobalMgr_5f77a0@@PEAUKey_5f77a0@@@Z": {
+      "rva": 19234672,
+      "size": null
+    },
+    "?DeleteNode_5f77a0@@YAXPEAUNode_5f77a0@@I@Z": {
+      "rva": 6278176,
+      "size": null
+    },
+    "??1LockGuard_5f77a0@@QEAA@XZ": {
+      "rva": 6234400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5f77a0@@YA_NPEAUList_5f77a0@@PEAUKey_5f77a0@@@Z",
+        "rva": "0x5f77a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckKey_5f77a0@@YA_NPEAUKey_5f77a0@@@Z",
+        "rva": "0x5fe6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyKey_5f77a0@@YAXPEAUKey_5f77a0@@UPayload_5f77a0@@PEA_K@Z",
+        "rva": "0x5fccb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_mgr_5f77a0@@3PEAUGlobalMgr_5f77a0@@EA",
+        "rva": "0x31e0138",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyMgr_5f77a0@@YAXPEAUGlobalMgr_5f77a0@@PEAUKey_5f77a0@@@Z",
+        "rva": "0x1257f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeleteNode_5f77a0@@YAXPEAUNode_5f77a0@@I@Z",
+        "rva": "0x5fcc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockGuard_5f77a0@@QEAA@XZ",
+        "rva": "0x5f2120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

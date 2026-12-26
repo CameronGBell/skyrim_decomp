@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bd785cd07a7766a4bd93af5477aa02436eeda3edf934d47ff4a1770442eefd09.json",
+  "versions": [
+    {
+      "sha256": "bd785cd07a7766a4bd93af5477aa02436eeda3edf934d47ff4a1770442eefd09",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?Function9cc5c0@@YA_NPEAUTable_9cc5c0@@AEBI@Z",
+        "?CalcCrc32_9cc5c0@@YAXAEAII@Z",
+        "?Destroy@Entry_9cc5c0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

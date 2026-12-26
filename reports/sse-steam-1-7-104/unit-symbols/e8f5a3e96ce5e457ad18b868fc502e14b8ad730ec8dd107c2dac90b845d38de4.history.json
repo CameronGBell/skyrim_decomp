@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e8f5a3e96ce5e457ad18b868fc502e14b8ad730ec8dd107c2dac90b845d38de4.json",
+  "versions": [
+    {
+      "sha256": "e8f5a3e96ce5e457ad18b868fc502e14b8ad730ec8dd107c2dac90b845d38de4",
+      "base": null,
+      "added": [
+        "?Functiond79150@@YAXPEAUBitStream_d79150@@PEAURect_d79150@@@Z",
+        "?ReadUInt@BitStream_d79150@@QEAAII@Z"
+      ]
+    }
+  ]
+}

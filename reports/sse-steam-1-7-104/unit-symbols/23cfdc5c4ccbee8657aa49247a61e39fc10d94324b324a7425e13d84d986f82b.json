@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MakeSwappedInputc9d180@@YAXAEBUSwapInputc9d180@@AEAU1@@Z": {
+      "rva": 13226368,
+      "size": 67
+    },
+    "?g_signBits18ea790@@3T__m128@@B": {
+      "rva": 26126224,
+      "size": null
+    },
+    "?SetInverse@@YAXAEAUhkTransform@@AEBU1@@Z": {
+      "rva": 11158320,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MakeSwappedInputc9d180@@YAXAEBUSwapInputc9d180@@AEAU1@@Z",
+        "rva": "0xc9d180",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_signBits18ea790@@3T__m128@@B",
+        "rva": "0x18ea790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetInverse@@YAXAEAUhkTransform@@AEBU1@@Z",
+        "rva": "0xaa4330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

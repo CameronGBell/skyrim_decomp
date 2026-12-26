@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/169d0765054dc55c39d2ed8f29819c5b38f7d01532a1b2791777cecdb1ddcce8.json",
+  "versions": [
+    {
+      "sha256": "169d0765054dc55c39d2ed8f29819c5b38f7d01532a1b2791777cecdb1ddcce8",
+      "base": null,
+      "added": [
+        "?FindByPooledName@EntryTable_125e2a0@@QEBA?AV?$shared_ptr@UEntryPayload_125e2a0@@@std@@PEBD@Z",
+        "??_C@_00CNPNBAHC@@"
+      ]
+    }
+  ]
+}

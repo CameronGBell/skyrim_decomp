@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/58899679218f0c12fc6eafef44dbf919eefeddd19f5218e8cfafb6aad4783376.json",
+  "versions": [
+    {
+      "sha256": "58899679218f0c12fc6eafef44dbf919eefeddd19f5218e8cfafb6aad4783376",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Grow@SmallArray_c02080@@QEAAXH@Z",
+        "?g_tlsSlot_c02080@@3IA",
+        "memcpy"
+      ]
+    }
+  ]
+}

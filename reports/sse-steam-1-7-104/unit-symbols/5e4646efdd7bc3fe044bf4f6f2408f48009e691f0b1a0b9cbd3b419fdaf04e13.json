@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function1518370@Collector1518370@@QEAAIPEAVTarget1518370@@@Z": {
+      "rva": 22119280,
+      "size": 362
+    },
+    "?g_rtti33d49d8@@3EB": {
+      "rva": 54348248,
+      "size": null
+    },
+    "??_7ScrapFunctor1518370@@6B@": {
+      "rva": 25099072,
+      "size": null
+    },
+    "??_7AllocatorFunctorBase1518370@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "?AddUninitialized@ArrayBase1518370@@QEAAIAEBVAllocatorFunctorBase1518370@@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?Call1518520@Item1518370@@QEAAXE@Z": {
+      "rva": 22119712,
+      "size": null
+    },
+    "??1?$SmartPtr1518370@VItem1518370@@@@QEAA@XZ": {
+      "rva": 1780176,
+      "size": null
+    },
+    "??1ScrapFunctor1518370@@UEAA@XZ": {
+      "rva": 1113248,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1518370@Collector1518370@@QEAAIPEAVTarget1518370@@@Z",
+        "rva": "0x1518370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rtti33d49d8@@3EB",
+        "rva": "0x33d49d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ScrapFunctor1518370@@6B@",
+        "rva": "0x17efb40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7AllocatorFunctorBase1518370@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@ArrayBase1518370@@QEAAIAEBVAllocatorFunctorBase1518370@@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Call1518520@Item1518370@@QEAAXE@Z",
+        "rva": "0x1518520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$SmartPtr1518370@VItem1518370@@@@QEAA@XZ",
+        "rva": "0x1b29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ScrapFunctor1518370@@UEAA@XZ",
+        "rva": "0x10fca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

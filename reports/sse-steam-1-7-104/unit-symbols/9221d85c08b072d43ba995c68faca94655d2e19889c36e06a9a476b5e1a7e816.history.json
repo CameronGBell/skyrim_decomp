@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9221d85c08b072d43ba995c68faca94655d2e19889c36e06a9a476b5e1a7e816.json",
+  "versions": [
+    {
+      "sha256": "9221d85c08b072d43ba995c68faca94655d2e19889c36e06a9a476b5e1a7e816",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0DoorPosition1203d20@@QEAA@AEBVPathingLocation12037e0@@AEBU?$BSTSmartPointer@UMovementDoorData@@@@AEBUPoint1203d20@@@Z",
+        "??0PathingLocation12037e0@@QEAA@AEBV0@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MovementMessageActivateDoor@@QEAA@AEBU?$BSTSmartPointer@UMovementDoorData@@@@@Z",
+        "??1PathingLocation12037e0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

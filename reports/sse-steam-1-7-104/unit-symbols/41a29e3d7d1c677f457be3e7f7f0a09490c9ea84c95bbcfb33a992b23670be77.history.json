@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41a29e3d7d1c677f457be3e7f7f0a09490c9ea84c95bbcfb33a992b23670be77.json",
+  "versions": [
+    {
+      "sha256": "41a29e3d7d1c677f457be3e7f7f0a09490c9ea84c95bbcfb33a992b23670be77",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Clear@EffectQueueOwner64eab0@@QEAAXXZ",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

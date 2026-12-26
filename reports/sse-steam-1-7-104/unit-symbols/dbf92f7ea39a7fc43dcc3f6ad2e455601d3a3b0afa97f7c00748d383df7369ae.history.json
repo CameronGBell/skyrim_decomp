@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dbf92f7ea39a7fc43dcc3f6ad2e455601d3a3b0afa97f7c00748d383df7369ae.json",
+  "versions": [
+    {
+      "sha256": "dbf92f7ea39a7fc43dcc3f6ad2e455601d3a3b0afa97f7c00748d383df7369ae",
+      "base": null,
+      "added": [
+        "?Functiond79730@@YAPEADPEAUBitStream_d79730@@PEAUHeap_d79730@@@Z",
+        "?PopulateBuffer@BitStream_d79730@@QEAA_NH@Z"
+      ]
+    }
+  ]
+}

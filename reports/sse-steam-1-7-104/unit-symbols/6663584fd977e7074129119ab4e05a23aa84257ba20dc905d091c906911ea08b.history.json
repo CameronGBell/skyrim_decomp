@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6663584fd977e7074129119ab4e05a23aa84257ba20dc905d091c906911ea08b.json",
+  "versions": [
+    {
+      "sha256": "6663584fd977e7074129119ab4e05a23aa84257ba20dc905d091c906911ea08b",
+      "base": null,
+      "added": [
+        "local-gnxbgbwq-qhcbferp-22duou5b-ja5xsjsb-wpba4ctk-ehyjlrs6-oama",
+        "_Init_thread_epoch",
+        "?PathingRequestSafeStraightLineType_4f93e0@@YAIXZ",
+        "??_7?$AutoRegisterPathBuilderFactory_89f20@VPathingRequestSafeStraightLine@@VPathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@@@6B@",
+        "local-ldaq4jbg-xinig3b2-6ch4viax-2fghjmet-xv2kks3g-qgm75eul-aniq",
+        "?$TSS0@?1??GetSingleton@PathBuilderFactoryManager@@SAPEAV2@XZ@4HA",
+        "?instance@?1??GetSingleton@PathBuilderFactoryManager@@SAPEAV2@XZ@4V2@A",
+        "?SetAtImpl@PathBuilderFactoryTable@@QEAA_NAEBIAEBQEAVIPathBuilderFactoryBase@@AEAUPreviousFactoryIgnorer@@@Z",
+        "local-z3s54aea-6eul7gqu-5bwf4wvj-qtlpcsaa-qffwfdcs-fmuish3r-rbwq",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b32e4@@3PAPEAXA",
+        "??__Finstance@?1??GetSingleton@PathBuilderFactoryManager@@SAPEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1PathBuilderSafeStraightLinePath@PathBuilderSafeStraightLine@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

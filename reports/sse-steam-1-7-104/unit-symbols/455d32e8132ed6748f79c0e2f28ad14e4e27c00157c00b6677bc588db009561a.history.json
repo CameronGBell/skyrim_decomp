@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/455d32e8132ed6748f79c0e2f28ad14e4e27c00157c00b6677bc588db009561a.json",
+  "versions": [
+    {
+      "sha256": "455d32e8132ed6748f79c0e2f28ad14e4e27c00157c00b6677bc588db009561a",
+      "base": null,
+      "added": [
+        "local-4on6osez-56uuaelp-zfzp5hvg-ysbueh5f-brlwkiep-e477dxpc-tjyq",
+        "?g_baseRTTI331f520@@3VNiRTTI@@A",
+        "?s_NiPSysFieldMaxDistanceCtlr@@3QBDB",
+        "?rttiNiPSysFieldMaxDistanceCtlr@Obje7940@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

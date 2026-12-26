@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c7a8fc4518cd1723ebfacbde82a2ff8111683a1196c4563372652e7ffcb0a2e.json",
+  "versions": [
+    {
+      "sha256": "8c7a8fc4518cd1723ebfacbde82a2ff8111683a1196c4563372652e7ffcb0a2e",
+      "base": null,
+      "added": [
+        "local-xddxztgm-h4gat5w3-z75n6vf3-2okjntk7-uw5ib7q2-3qncufvs-knzq",
+        "?GetCombatCoverLocationClassKey_816c80@@YAIXZ",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VCombatCoverLocation@@VCombatObject@@@@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@6B@",
+        "local-weby4zyc-yruk2gub-2okqqekb-hc7cycim-i72p45j3-xovdwytd-xi5a",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVCombatObject@@$0BAA@@@@@SAPEAV1@XZ",
+        "?Function80d6f0@Function_80d6f0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterCombatObject_ad750@VCombatCoverLocation@@@@6B@",
+        "local-7gs76uu3-tjirszcf-c7gt4s52-hy7dbb5t-p3dqaw35-5whgu3ag-qp4a",
+        "atexit",
+        "??1?$BSTDerivedCreator@VCombatCoverLocation@@VCombatObject@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

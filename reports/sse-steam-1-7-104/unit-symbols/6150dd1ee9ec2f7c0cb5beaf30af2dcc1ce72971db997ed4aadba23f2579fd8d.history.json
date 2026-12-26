@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6150dd1ee9ec2f7c0cb5beaf30af2dcc1ce72971db997ed4aadba23f2579fd8d.json",
+  "versions": [
+    {
+      "sha256": "6150dd1ee9ec2f7c0cb5beaf30af2dcc1ce72971db997ed4aadba23f2579fd8d",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "?Functionf517e0@@YAXPEAUManager_f517e0@@PEBUQuatTransform_f517e0@@@Z",
+        "?g_rttiTransformController_f517e0@@3URtti_f517e0@@B",
+        "?GetController@Target_f517e0@@QEBAPEAUController_f517e0@@PEBURtti_f517e0@@@Z",
+        "?g_rttiTransformInterpolator_f517e0@@3URtti_f517e0@@B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?DumpAlloc@Tracker_abd370@@QEBAXAEBUAllocInfo_abd370@@AEAVStream_abd370@@@Z": {
+      "rva": 11260784,
+      "size": 194
+    },
+    "?g_strAlloc_abd370@@3QBDB": {
+      "rva": 27000832,
+      "size": null
+    },
+    "?WriteText@Stream_abd370@@QEAAAEAV1@PEBD@Z": {
+      "rva": 11202560,
+      "size": null
+    },
+    "?FindType@Tracker_abd370@@QEBAPEBUTypeNode_abd370@@PEBX@Z": {
+      "rva": 11260288,
+      "size": null
+    },
+    "?g_strUnknown_abd370@@3QBDB": {
+      "rva": 26997288,
+      "size": null
+    },
+    "?g_strAt_abd370@@3QBDB": {
+      "rva": 27000840,
+      "size": null
+    },
+    "?WritePtr@Stream_abd370@@QEAAAEAV1@PEBX@Z": {
+      "rva": 11202368,
+      "size": null
+    },
+    "?g_strSize_abd370@@3QBDB": {
+      "rva": 27000848,
+      "size": null
+    },
+    "?WriteSize@Stream_abd370@@QEAAAEAV1@AEBUSizeFormat_abd370@@@Z": {
+      "rva": 11273776,
+      "size": null
+    },
+    "?g_strNewline_abd370@@3QBDB": {
+      "rva": 27000856,
+      "size": null
+    },
+    "?PrintTrace@TraceSub_abd370@@QEBAXHAEAVStream_abd370@@@Z": {
+      "rva": 11217744,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?DumpAlloc@Tracker_abd370@@QEBAXAEBUAllocInfo_abd370@@AEAVStream_abd370@@@Z",
+        "rva": "0xabd370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_strAlloc_abd370@@3QBDB",
+        "rva": "0x19c0000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteText@Stream_abd370@@QEAAAEAV1@PEBD@Z",
+        "rva": "0xaaf000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindType@Tracker_abd370@@QEBAPEBUTypeNode_abd370@@PEBX@Z",
+        "rva": "0xabd180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_strUnknown_abd370@@3QBDB",
+        "rva": "0x19bf228",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_strAt_abd370@@3QBDB",
+        "rva": "0x19c0008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WritePtr@Stream_abd370@@QEAAAEAV1@PEBX@Z",
+        "rva": "0xaaef40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_strSize_abd370@@3QBDB",
+        "rva": "0x19c0010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteSize@Stream_abd370@@QEAAAEAV1@AEBUSizeFormat_abd370@@@Z",
+        "rva": "0xac0630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_strNewline_abd370@@3QBDB",
+        "rva": "0x19c0018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PrintTrace@TraceSub_abd370@@QEBAXHAEAVStream_abd370@@@Z",
+        "rva": "0xab2b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

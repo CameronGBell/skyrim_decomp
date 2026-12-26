@@ -369,6 +369,9 @@ A table that a function fills (#5173): entries that are only references (`extern
 declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
 length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
 table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
+A code from the program's own enum (a result or kind number the code computes or tests, not a form ID or other
+identifier taken from the game's data) is an enumerator value, not a code of the game's data; a default-object slot
+number the code looks up at run time is an enumerator value.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or
@@ -1299,8 +1302,12 @@ def old_base_only(refused):
 
 def bot_side_verdicts(decision):
     """The verdicts of `decision` that the bot may still change by itself. A precheck that only needs main in the
-    author's branch is not one once the bot found that it cannot merge it (`author_must_merge`)."""
-    found = BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values())
+    author's branch is not one once the bot found that it cannot merge it (`author_must_merge`). Accepted functions
+    that failed before the PR too are nothing its author can repair, so a hold for them alone is the bot's."""
+    verdicts = set((decision.get('verdicts') or {}).values())
+    found = BOT_SIDE_VERDICTS & verdicts
+    if decision.get('blocked') in ('companion', 'stale') and verdicts <= {'debt', 'matched'}:
+        found |= {'debt'} & verdicts
     return found - {'fail:precheck'} if decision.get('author_must_merge') else found
 
 
@@ -1780,7 +1787,8 @@ secret, host-path or steering. Never quote the notes in your answer.
 
 
 def include_rejection(exc, files):
-    """The sticky comment when `exc` is an include that does not resolve and the PR's files are why; else None.
+    """The sticky comment when `exc` is a unit's source that cannot be read (an include that does not resolve, or a
+    construct the digest refuses) and the PR's files are why; else None.
 
     The PR's files are why when the message names one of them (the including file, or a second candidate that
     makes the name ambiguous), or when the missing header is one the PR deletes or renames, which a unit main
@@ -1796,10 +1804,15 @@ def include_rejection(exc, files):
     if not (any(name in str(exc) for name in names)
             or target and any(Path(name).name == Path(target).name for name in gone)):
         return None
-    return ('With this PR\'s files on current main, a unit\'s includes do not resolve:\n\n'
+    if target:
+        what = 'a unit\'s includes do not resolve'
+        fix = 'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
+    else:
+        what = 'a unit\'s source cannot be read'
+        fix = 'Change the file the message names, '
+    return (f'With this PR\'s files on current main, {what}:\n\n'
             f'`{str(exc).replace("`", "")}`\n\n'
-            'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
-            'and push; the bot checks the new head.')
+            f'{fix}and push; the bot checks the new head.')
 
 
 def notes_rejection(found):
@@ -2379,7 +2392,9 @@ LAYOUT_OR_SOURCE_FIX = ('the CI hash check bound the function but its relocation
                         '(a call or global the game does not have, or one of another kind or at another offset) or '
                         'the target extraction lacks this shape; compare the unit locally with its recipe, and if '
                         'it matches there, file a tooling issue naming the function')
-CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
+NOT_IN_RUN_FIX = ('the CI hash check of this head has no result for it, which is no mismatch: main got the function after '
+                  'your branch did; merge main into your branch and push, and the next run checks it')
+CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'not-in-run': NOT_IN_RUN_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
                 'host-include': HOST_INCLUDE_FIX,
                 'reference': REFERENCE_FIX, 'layout': LAYOUT_FIX, 'layout-or-source': LAYOUT_OR_SOURCE_FIX}
 # ci_target_hash_check.LAYOUT_DIFFERS: the CI row's reason for a bound function whose layout differs.
@@ -6401,8 +6416,10 @@ class Bot:
         return sorted(out)
 
     @staticmethod
-    def host_failures(state, sfx, functions, host1, host2):
-        """{rva: {host: category}} for each function that failed a host; unseen rows count as missing."""
+    def host_failures(state, sfx, functions, host1, host2, unseen=()):
+        """{rva: {host: category}} for each function that failed a host; unseen rows count as missing.
+
+        `unseen` are the functions of units that main got after the branch, which no run of this head can check."""
         rows = (state.get('ci') or {}).get('rows') or {}
         mac = state.get('host2_why' + sfx) or {}
         out = {}
@@ -6411,7 +6428,9 @@ class Bot:
             if host1.get(r) not in (None, 'pass', 'preexisting-fail'):
                 ci = rows.get(str(r)) or {}
                 reason = str(ci.get('reason') or '').partition('\n')[0]
-                if reason == 'compile-failed':
+                if r in unseen and not ci:
+                    row['host1'] = 'not-in-run'
+                elif reason == 'compile-failed':
                     row['host1'] = 'compile'
                 elif ci.get('result') == 'no-target' and reason == LAYOUT_DIFFERS:
                     # Only host 2's byte match makes the layout gap ours; without it the source may differ.
@@ -7175,7 +7194,7 @@ class Bot:
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
-    def merge_main_if_ci_is_older(self, pr, state, ci, units):
+    def merge_main_if_ci_is_older(self, pr, state, ci, units, accepted=()):
         """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
 
         `precheck` refuses such a function after the compare, and the merge then throws the compare away. `ci` is the
@@ -7192,6 +7211,10 @@ class Bot:
             return
         from check_source_digest import fresh_closure
         from digest_v2 import tu_digest
+        if (self.units_ci_never_saw(pr['headRefOid'], state, units)
+                or self.old_rules_failed(pr, state, verdicts, accepted)):
+            self.merge_newer_main(pr, state)
+            return
         rows = (state.get('ci') or {}).get('rows') or {}
         for cpp, rvas in sorted(units.items()):
             compiled = {rows[str(r)].get('source_sha256') for r in rvas
@@ -7199,6 +7222,29 @@ class Bot:
             if compiled and compiled != {tu_digest(self.tree, fresh_closure(self.tree, cpp))}:
                 self.merge_newer_main(pr, state)
                 return
+
+    def old_rules_failed(self, pr, state, verdicts, accepted):
+        """True when CI fails an `accepted` function at base and head alike, by tools that main has changed since.
+
+        The run takes its tools from the main the branch has, so a repaired check reaches it only with a newer main.
+        Once per PR: a function that still fails then has another cause."""
+        return (not self.dry_run and not state.get('old_base_merges')
+                and any(verdicts.get(str(r)) == 'preexisting-fail' for r in accepted)
+                and self.rules_moved(pr['number'], pr['headRefOid']))
+
+    def units_ci_never_saw(self, head, state, units):
+        """The units with a function that the finished CI run has no row for, because main got the unit after the branch.
+
+        The bot's own tree has today's main, so it finds accepted functions there that the PR's change reaches and that
+        a run of the older branch could not compile. No row is no mismatch: a run of a newer head has one."""
+        ci = state.get('ci') or {}
+        seen = ci.get('map')
+        if not seen or ci.get('skipped') or self.dry_run:
+            return []
+        return [cpp for cpp, rvas in sorted(units.items()) if any(str(r) not in seen for r in rvas)
+                and (self.tree / cpp).is_file()
+                and self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode == 0
+                and self.run(['git', 'cat-file', '-e', f'{head}:{cpp}'], check=False).returncode]
 
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
@@ -8238,7 +8284,7 @@ class Bot:
             f_ci = pool.submit(ci)
             if not self.dry_run and state.get('host2' + sfx) is None:
                 # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
-                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units)
+                self.merge_main_if_ci_is_older(pr, state, f_ci, check_units, {*extra, *stale})
             f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
@@ -8273,6 +8319,10 @@ class Bot:
                                                             state, unchanged=unchanged).items()}).items()}
             passed = [r for r in passed if r not in refused]
         behind = old_base_only(refused)
+        if 'regressed' not in host1.values() and (
+                self.units_ci_never_saw(head, state, check_units)
+                or self.old_rules_failed(pr, state, state.get('host1' + sfx) or {}, {*extra, *stale})):
+            self.merge_newer_main(pr, state)  # the CI run was not finished at the look before the compare
         # Before the review: the new head is compared and reviewed as a whole.
         author_must_merge = bool(behind) and self.merge_newer_main(pr, state) is None
         # A session fixes what the precheck refused before the review, so one review covers those functions too.
@@ -8365,7 +8415,9 @@ class Bot:
         decision['leak_places'] = places
         decision['review_ref'] = review_ref(number, head)
         decision['unit_files'] = {r: u for u, rs in check_units.items() for r in rs}
-        decision['host_why'] = self.host_failures(state, sfx, everything, host1, host2)
+        decision['host_why'] = self.host_failures(
+            state, sfx, everything, host1, host2,
+            {r for u in self.units_ci_never_saw(head, state, check_units) for r in check_units[u]})
         decision['removed'] = removed
         decision['base_rules'] = self.base_rules(base)
         decision['pdb_advisory'] = self.pdb_advisory(check_units)
@@ -8444,6 +8496,13 @@ class Bot:
                for f in files if f.get('status') != 'added'} if base else {}
         return now, {name: text for name, text in old.items() if text is not None}
 
+    def changed_on_main(self, files, base):
+        """The files main changed between the PR's base and the main under this tree, without the PR's own."""
+        if not base:
+            return set()
+        out = self.run(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'], cwd=self.tree).stdout
+        return set(out.decode(errors='replace').split('\0')) - {''} - {f['filename'] for f in files}
+
     def base_text(self, base, name):
         """`name` as the commit `base` has it, or None."""
         shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
@@ -8482,6 +8541,7 @@ class Bot:
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side, image = {}, [], self.vtable_image()
         sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
+        moved = functools.cache(lambda: self.changed_on_main(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
@@ -8494,6 +8554,10 @@ class Bot:
                     continue
                 facts, _report = self.binding_facts(cpp, digest, evidence.get(rva, {}))
                 mine, theirs = prereview.binding_split(facts)
+                # A compare kept from an earlier try binds the unit as main then was; main has changed it since. That
+                # is an old base, which merging main cures, not a fault of the bot (#5300: it held every other PR).
+                if theirs and set(theirs) <= set(prereview.DIGEST_FACTS) and moved().intersection(closure):
+                    mine, theirs = [prereview.DIGEST_FACTS[1]], []
                 bot_side += [f'0x{rva:x}: {fact}' for fact in theirs]
                 lines = ([] if rva in unchanged else list(unit_lines)) + [
                     f'0x{rva:x}: {prereview.BINDING_ADVICE[fact]}' for fact in mine]

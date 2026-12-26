@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CopyBodyCinfo@bhkRigidBody_105a8a0@@QEAAXAEAUbhkRigidBodyCinfo@@@Z": {
+      "rva": 17148064,
+      "size": 260
+    },
+    "?CopyCinfo@bhkWorldObject@@QEAAXPEAUbhkWorldObjectCinfo@@@Z": {
+      "rva": 17073328,
+      "size": null
+    },
+    "?GetCinfo@hkpRigidBody@@QEAAXAEAUHavokBodySettings@@@Z": {
+      "rva": 11848656,
+      "size": null
+    },
+    "?GetStoredMotion@hkpRigidBody@@QEAAPEAVhkpMotion@@XZ": {
+      "rva": 11850848,
+      "size": null
+    },
+    "?GetMass@hkpMotion@@QEAAMXZ": {
+      "rva": 11859120,
+      "size": null
+    },
+    "?Function105ca70@bhkRigidBody@@QEAAMXZ": {
+      "rva": 17156720,
+      "size": null
+    },
+    "?Function105ca20@bhkRigidBody@@QEAAMXZ": {
+      "rva": 17156640,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CopyBodyCinfo@bhkRigidBody_105a8a0@@QEAAXAEAUbhkRigidBodyCinfo@@@Z",
+        "rva": "0x105a8a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyCinfo@bhkWorldObject@@QEAAXPEAUbhkWorldObjectCinfo@@@Z",
+        "rva": "0x10484b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCinfo@hkpRigidBody@@QEAAXAEAUHavokBodySettings@@@Z",
+        "rva": "0xb4cbd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetStoredMotion@hkpRigidBody@@QEAAPEAVhkpMotion@@XZ",
+        "rva": "0xb4d460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMass@hkpMotion@@QEAAMXZ",
+        "rva": "0xb4f4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function105ca70@bhkRigidBody@@QEAAMXZ",
+        "rva": "0x105ca70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function105ca20@bhkRigidBody@@QEAAMXZ",
+        "rva": "0x105ca20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/39b7bc97e93b1c959a504f9929c0f63fabe4d1f4b83b344b71eb6056df4712fd.json",
+  "versions": [
+    {
+      "sha256": "39b7bc97e93b1c959a504f9929c0f63fabe4d1f4b83b344b71eb6056df4712fd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?KillSDM@TESAudio@@YAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_cellAcousticSpaceListener20b4be0@@3V?$BSTEventSink@UBGSActorCellEvent@@@@A",
+        "?g_playerCellSource32119e8@@3PEAV?$BSTEventSource@UBGSActorCellEvent@@@@EA",
+        "?RemoveEventSink@?$BSTEventSource@UBGSActorCellEvent@@@@QEAAXPEAV?$BSTEventSink@UBGSActorCellEvent@@@@@Z",
+        "?g_regionSounds20b4a00@@3V?$BSTScatterTableBase@PEAUKey5e8720@@PEAURegionSound5e8720@@@@A",
+        "??3@YAXPEAX_K@Z",
+        "?g_current32119d8@@3PEAXEA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?g_menuModeChangeListener20b4be8@@3V?$BSTEventSink@VMenuModeChangeEvent@@@@A",
+        "?RemoveEventSink@?$BSTEventSource@VMenuModeChangeEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuModeChangeEvent@@@@@Z",
+        "?g_loadMenuOpenCloseListener20b4bf8@@3V?$BSTEventSink@VMenuOpenCloseEvent@@@@A",
+        "?RemoveEventSink@?$BSTEventSource@VMenuOpenCloseEvent@@@@QEAAXPEAV?$BSTEventSink@VMenuOpenCloseEvent@@@@@Z",
+        "?g_object31dfd80@@3PEAVObject31dfd80@@EA",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

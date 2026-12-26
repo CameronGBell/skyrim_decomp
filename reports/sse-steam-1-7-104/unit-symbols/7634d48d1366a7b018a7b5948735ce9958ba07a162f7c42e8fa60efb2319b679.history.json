@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7634d48d1366a7b018a7b5948735ce9958ba07a162f7c42e8fa60efb2319b679.json",
+  "versions": [
+    {
+      "sha256": "7634d48d1366a7b018a7b5948735ce9958ba07a162f7c42e8fa60efb2319b679",
+      "base": null,
+      "added": [
+        "local-sbmbfvrz-pheff7ll-xy77h3jw-ryld25g3-a62xw54g-hppdthsl-vssa",
+        "?g_rttiNiObject@@3VNiRTTI@@A",
+        "?s_NiPSysEmitterCtlrData@@3QBDB",
+        "?rttiNiPSysEmitterCtlrData@Obje7800@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

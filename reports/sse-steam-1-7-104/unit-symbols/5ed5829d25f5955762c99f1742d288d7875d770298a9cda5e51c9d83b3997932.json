@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ExportNativeWorld_c2b500@@YAHPEAXPEBX00I@Z": {
+      "rva": 12760320,
+      "size": 209
+    },
+    "??0DataWorldNative_c2b500@@QEAA@_N@Z": {
+      "rva": 12992384,
+      "size": null
+    },
+    "?SetContents@DataWorldNative_c2b500@@QEAAXPEAXPEBX@Z": {
+      "rva": 12993872,
+      "size": null
+    },
+    "??_7WorldVisitor_c2b500@@6B@": {
+      "rva": 27330392,
+      "size": null
+    },
+    "?GetTopLevelObject@DataWorldNative_c2b500@@QEBA?AUHandle_c2b500@@XZ": {
+      "rva": 12992800,
+      "size": null
+    },
+    "?ConvertWorld_c2b500@@YAHAEBUHandle_c2b500@@PEAXPEAVWorldVisitor_c2b500@@PEAI@Z": {
+      "rva": 12762640,
+      "size": null
+    },
+    "??1Handle_c2b500@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "??_7BaseVisitor_c2b500@@6B@": {
+      "rva": 25299864,
+      "size": null
+    },
+    "??1DataWorldNative_c2b500@@QEAA@XZ": {
+      "rva": 12992576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ExportNativeWorld_c2b500@@YAHPEAXPEBX00I@Z",
+        "rva": "0xc2b500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0DataWorldNative_c2b500@@QEAA@_N@Z",
+        "rva": "0xc63f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetContents@DataWorldNative_c2b500@@QEAAXPEAXPEBX@Z",
+        "rva": "0xc64550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7WorldVisitor_c2b500@@6B@",
+        "rva": "0x1a10758",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTopLevelObject@DataWorldNative_c2b500@@QEBA?AUHandle_c2b500@@XZ",
+        "rva": "0xc64120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertWorld_c2b500@@YAHAEBUHandle_c2b500@@PEAXPEAVWorldVisitor_c2b500@@PEAI@Z",
+        "rva": "0xc2be10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Handle_c2b500@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BaseVisitor_c2b500@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1DataWorldNative_c2b500@@QEAA@XZ",
+        "rva": "0xc64040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
