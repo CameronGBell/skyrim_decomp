@@ -113907,7 +113907,8 @@
 {"id":"sse-steam-1-7-104-0x13d05d0","build_id":"sse-steam-1-7-104","rva":20776400,"size":242,"status":"matched","name":"Function13d05d0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x13d05d0.json","report":"reports/sse-steam-1-7-104/0x13d05d0.json"},
 {"id":"sse-steam-1-7-104-0x1420330","build_id":"sse-steam-1-7-104","rva":21103408,"size":194,"status":"matched","name":"Function1420330","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1420330.json","report":"reports/sse-steam-1-7-104/0x1420330.json"},
 {"id":"sse-steam-1-7-104-0x1452340","build_id":"sse-steam-1-7-104","rva":21308224,"size":94,"status":"matched","name":"Function1452340","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1452340.json","report":"reports/sse-steam-1-7-104/0x1452340.json"},
-{"id":"sse-steam-1-7-104-0x15dd6c0","build_id":"sse-steam-1-7-104","rva":22927040,"size":95,"status":"matched","name":"Function15dd6c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x15dd6c0.json","report":"reports/sse-steam-1-7-104/0x15dd6c0.json"}
+{"id":"sse-steam-1-7-104-0x15dd6c0","build_id":"sse-steam-1-7-104","rva":22927040,"size":95,"status":"matched","name":"Function15dd6c0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x15dd6c0.json","report":"reports/sse-steam-1-7-104/0x15dd6c0.json"},
+{"id":"sse-steam-1-7-104-0x666370","build_id":"sse-steam-1-7-104","rva":6710128,"size":38,"status":"matched","name":"Function666370","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x666370.json","report":"reports/sse-steam-1-7-104/0x666370.json"}
   ],
   "milestones": [
     {
@@ -113949,7 +113950,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-26T12:41:20Z",
+  "updated_at": "2026-12-26T12:41:58Z",
   "work_items": [
     {
       "id": "pin-target",

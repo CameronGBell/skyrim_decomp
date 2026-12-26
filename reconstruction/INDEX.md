@@ -39418,6 +39418,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_666010` | `Function666010` (GUESS) | `sse-steam-1-7-104` / `0x666010` / 150 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x666010.json` | matched | full | - |
 | `skyrim/ai/Owner666320` | `Function666320` (GUESS) | `sse-steam-1-7-104` / `0x666320` / 32 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x666320.json` | matched | full | - |
 | `unmapped/support/Obj666350` | `Function666350` (GUESS) | `sse-steam-1-7-104` / `0x666350` / 11 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x666350.json` | matched | full | - |
+| `unmapped/support/FreeFunction_666370` | `Function666370` (GUESS) | `sse-steam-1-7-104` / `0x666370` / 38 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x666370.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6663a0` | `Function6663a0` (GUESS) | `sse-steam-1-7-104` / `0x6663a0` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6663a0.json` | matched | full | - |
 | `unmapped/support/Obj666470` | `Function666470` (GUESS) | `sse-steam-1-7-104` / `0x666470` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x666470.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6665a0` | `Function6665a0` (GUESS) | `sse-steam-1-7-104` / `0x6665a0` / 97 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6665a0.json` | matched | full | - |
