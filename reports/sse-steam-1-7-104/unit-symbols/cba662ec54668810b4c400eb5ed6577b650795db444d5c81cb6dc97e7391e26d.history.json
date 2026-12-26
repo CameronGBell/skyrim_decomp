@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cba662ec54668810b4c400eb5ed6577b650795db444d5c81cb6dc97e7391e26d.json",
+  "versions": [
+    {
+      "sha256": "cba662ec54668810b4c400eb5ed6577b650795db444d5c81cb6dc97e7391e26d",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "??$GetValue@VAITimeStamp@@@CombatBlackboard@@QEBA?AVAITimeStamp@@AEBV?$CombatBlackboardKey@VAITimeStamp@@@@@Z",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}

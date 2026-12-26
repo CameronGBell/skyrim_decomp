@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a450f3a4fdc9603cf52482867878e45038b62c2418fba2f32fee0641b369cc2b.json",
+  "versions": [
+    {
+      "sha256": "a450f3a4fdc9603cf52482867878e45038b62c2418fba2f32fee0641b369cc2b",
+      "base": null,
+      "added": [
+        "?Function14ca20@@YAPEAV?$BSSimpleList@PEAUEffectSetting_14ca20@@@@PEBUEffectFilter_14ca20@@_NI1@Z",
+        "MemMgrGuard_369ac98",
+        "MemMgrInst_369a810",
+        "MemMgrEnsure_cde810",
+        "MemMgrAlloc_cde250",
+        "?g_object2076650@@3V?$BSSimpleList@PEAUEffectSetting_14ca20@@@@A",
+        "?Function14b390@@YA_NPEAUEffectSetting_14ca20@@PEBUEffectFilter_14ca20@@_NI@Z"
+      ]
+    }
+  ]
+}

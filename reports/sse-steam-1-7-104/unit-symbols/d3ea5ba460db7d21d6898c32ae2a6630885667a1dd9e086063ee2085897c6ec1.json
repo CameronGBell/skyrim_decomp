@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetProjectedUV1517ec0@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUProjectedUVData1517ec0@@@Z": {
+      "rva": 22118080,
+      "size": 326
+    },
+    "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B": {
+      "rva": 54348248,
+      "size": null
+    },
+    "?rtti@BSGrassShaderProperty@@2VNiRTTI@@B": {
+      "rva": 54348304,
+      "size": null
+    },
+    "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z": {
+      "rva": 21921520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetProjectedUV1517ec0@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUProjectedUVData1517ec0@@@Z",
+        "rva": "0x1517ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B",
+        "rva": "0x33d49d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?rtti@BSGrassShaderProperty@@2VNiRTTI@@B",
+        "rva": "0x33d4a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z",
+        "rva": "0x14e7ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

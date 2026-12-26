@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1fc678a5d924aaa6f9a0a4625bfbf9ad1f4cdfb60abb49d4f8a3d74dc121a6c1.json",
+  "versions": [
+    {
+      "sha256": "1fc678a5d924aaa6f9a0a4625bfbf9ad1f4cdfb60abb49d4f8a3d74dc121a6c1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0LoginRequest1437000@@QEAA@V?$shared_ptr@UState1305850@@@std@@PEBD1AEAUResponseHolder@@@Z",
+        "??0GameAccountLoginRequest14378b0@@QEAA@V?$shared_ptr@UState1305850@@@std@@PEBD1AEAUResponseHolder@@@Z",
+        "?Text_1b1688c@@3QBDB",
+        "??0JsonServiceRequest@@QEAA@PEBD_NAEAUResponseHolder@@H@Z",
+        "??_7LoginRequest1437000@@6B@",
+        "?Text_1b04038@@3QBDB",
+        "?AddQuotedName@JsonServiceRequest@@QEAAXPEBD@Z",
+        "?Text_1a29988@@3QBDB",
+        "?GetSessionValue1305380@@YA_KPEAUState1305850@@@Z",
+        "?Function13d70e0@SessionRequest1437000@@QEAAX_K@Z",
+        "?BeginJsonObject@@YAXPEAVRequestBody@@@Z",
+        "?AddJsonText@@YAXPEAVRequestBody@@PEBD1@Z",
+        "?Function1305850@@YAIPEAUState1305850@@@Z",
+        "?Callee128f360@@YAPEBDI@Z",
+        "?Text_1a398c0@@3QBDB",
+        "?EndJsonObject@@YAXPEAVRequestBody@@@Z",
+        "??1?$shared_ptr@UState1305850@@@std@@QEAA@XZ",
+        "??1SessionRequest1437000@@UEAA@XZ",
+        "?Text_1b16bf0@@3QBDB",
+        "??_7GameAccountLoginRequest14378b0@@6B@"
+      ]
+    }
+  ]
+}

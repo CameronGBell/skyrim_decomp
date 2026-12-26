@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f418177bcb5b2db26e723b9842a1cd63433fbbcf3ebed1ecef9a590265d20a9.json",
+  "versions": [
+    {
+      "sha256": "5f418177bcb5b2db26e723b9842a1cd63433fbbcf3ebed1ecef9a590265d20a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@TESActorBase_3b05d0@@QEAAXPEAVLoadBuffer3b05d0@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function1e5770@TESForm1e5770@@QEAAXPEAVLoadBuffer3b05d0@@@Z",
+        "?Function1ddaf0@TESActorBaseData1ddaf0@@QEAAXPEAVLoadBuffer3b05d0@@@Z",
+        "?Function1f2280@TESSpellList1f2280@@QEAAXPEAVLoadBuffer3b05d0@@@Z",
+        "?Function1defb0@TESAIForm1defb0@@QEAAXPEAVLoadBuffer3b05d0@@@Z",
+        "?Function637b30@LoadBuffer3b05d0@@QEAAXPEAD@Z",
+        "?Function20d150@TESFullName20d150@@QEAAXPEBD@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

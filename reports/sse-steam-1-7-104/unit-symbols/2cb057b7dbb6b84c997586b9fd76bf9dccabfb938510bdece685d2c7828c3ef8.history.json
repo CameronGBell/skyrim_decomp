@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2cb057b7dbb6b84c997586b9fd76bf9dccabfb938510bdece685d2c7828c3ef8.json",
+  "versions": [
+    {
+      "sha256": "2cb057b7dbb6b84c997586b9fd76bf9dccabfb938510bdece685d2c7828c3ef8",
+      "base": null,
+      "added": [
+        "__real@42960000",
+        "__CxxFrameHandler3",
+        "?SetCameraRoot@RaceSexCamera_9677d0@@QEAAXPEAVNiNode9677d0@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Functionef9250@Quaternionef9250@@QEAAXAEBUMatrix9677d0@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
