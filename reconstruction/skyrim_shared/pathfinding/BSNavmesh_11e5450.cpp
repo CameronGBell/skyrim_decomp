@@ -6,7 +6,6 @@
 // 0x11e5450 BSNavmesh::FindCrossedEdge11e5450
 // CI hash: 0x11e5450 ?FindCrossedEdge11e5450@BSNavmesh@@QEBAXAEAUNavmeshEdgeHit11e5450@@GHAEBVNiPoint3@@1@Z
 // Labels: BSNavmesh_11e5450.h.
-// BSNavmesh::FindCrossedEdge11e5450: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body is adapted from the cited function, the name is ours
 // Adapted bodies: BSNavmesh::FindCrossedEdge11e5450, from src/f4staging/f4blk_1424b0000_4_f2.cpp (0x1424b4a60) of momusdigital/f4_decomp@ac7151ed (CC0-1.0); operator!=, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:22 (MIT)
 #include "BSNavmesh_11e5450.h"
 
