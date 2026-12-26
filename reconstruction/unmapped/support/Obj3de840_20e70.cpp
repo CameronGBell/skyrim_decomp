@@ -8,8 +8,8 @@
 // Adapted bodies: none.
 #include "Obj3de840_20e70.h"
 
-// Starts empty when the game starts. Used by 0x3d2d10 and 0x3d5ef0.
+// Starts empty when the game starts.
 Obj3de840_174c540 g_unk31e0850;
 
-// Starts empty when the game starts. Used by 0x3d2ec0 and 0x3d5ef0.
+// Starts empty when the game starts.
 Obj3de840_174c540 g_unk31e07a0;

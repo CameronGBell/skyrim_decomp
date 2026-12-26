@@ -85,6 +85,8 @@ public:
         unkA2(false),
         unkA3(false)
     {
+        // NOTE: the original sets this pointer twice. It is null while the arrays are constructed, and points to the first
+        // one only when that array exists.
         unk38 = &first;
     }
 
