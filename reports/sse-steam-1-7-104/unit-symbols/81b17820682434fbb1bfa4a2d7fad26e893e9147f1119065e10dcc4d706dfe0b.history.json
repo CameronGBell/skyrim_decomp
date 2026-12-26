@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81b17820682434fbb1bfa4a2d7fad26e893e9147f1119065e10dcc4d706dfe0b.json",
+  "versions": [
+    {
+      "sha256": "81b17820682434fbb1bfa4a2d7fad26e893e9147f1119065e10dcc4d706dfe0b",
+      "base": null,
+      "added": [
+        "__imp_bsearch_s",
+        "__real@437e0000",
+        "__ImageBase",
+        "?_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z",
+        "?_ConvertCompare@DirectX@@YAHPEAXPEBX1@Z",
+        "?g_ConvertTable@DirectX@@3QBUConvertData@1@B",
+        "?IsSRGB@DirectX@@YA_NW4DXGI_FORMAT@@@Z",
+        "?g_SRGBDecodeTable@DirectX@@3QBMB",
+        "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B",
+        "?g_XMOneHalf@DirectX@@3UXMVECTORF32@1@B",
+        "?g_XMZero@DirectX@@3UXMVECTORF32@1@B",
+        "?g_XMOne@DirectX@@3UXMVECTORF32@1@B",
+        "?two@?DC@??_ConvertScanline@DirectX@@YAXPEAT__m128@@_KW4DXGI_FORMAT@@2I@Z@4UXMVECTORF32@2@A",
+        "?g_XMNegativeOne@DirectX@@3UXMVECTORF32@1@B",
+        "?g_SRGBEncodeTable@DirectX@@3QBMB"
+      ]
+    }
+  ]
+}

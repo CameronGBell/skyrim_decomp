@@ -152,7 +152,7 @@ void D3DX_BC7::Exhaustive(const EncodeParams* pEP, const LDRColorA aColors[], st
     }
 }
 
-// Searches one channel of one end point for a smaller error by halving steps.
+// Searches one channel of one end point in halving steps, returns the smallest error and leaves the better pair in newEndPts.
 float D3DX_BC7::PerturbOne(const EncodeParams* pEP, const LDRColorA aColors[], std::size_t np, std::size_t uIndexMode, std::size_t ch,
                            const LDREndPntPair &oldEndPts, LDREndPntPair &newEndPts, float fOldErr, std::uint8_t do_b) const
 {

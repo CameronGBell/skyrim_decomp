@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b10050ee03e15ddab2466e8763b3af30501ccb84adeb465f747bb1d281dce028.json",
+  "versions": [
+    {
+      "sha256": "b10050ee03e15ddab2466e8763b3af30501ccb84adeb465f747bb1d281dce028",
+      "base": null,
+      "added": [
+        "__imp_CreateFileW",
+        "__imp_GetFileInformationByHandleEx",
+        "__imp_ReadFile",
+        "__imp_GetLastError",
+        "__ImageBase",
+        "__imp_CloseHandle",
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "?GetMetadataFromTGAMemory@DirectX@@YAHPEBX_KAEAUTexMetadata@1@@Z",
+        "?GetMetadataFromTGAFile@DirectX@@YAHPEB_WAEAUTexMetadata@1@@Z",
+        "?LoadFromTGAMemory@DirectX@@YAHPEBX_KPEAUTexMetadata@1@AEAVScratchImage@1@@Z",
+        "?SaveToTGAMemory@DirectX@@YAHAEBUImage@1@AEAVBlob@1@@Z",
+        "?_EncodeTGAHeader@DirectX@@YAHAEBUImage@1@AEAUTGA_HEADER@1@AEAI@Z",
+        "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "?_UncompressPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z",
+        "?_CopyPixels@DirectX@@YAHPEBX_KPEBUImage@1@I@Z",
+        "?Function1020770@@YAXPEAUBuffer_1020770@@@Z",
+        "?ComputePitch@DirectX@@YAXW4DXGI_FORMAT@@_K1AEA_K2I@Z",
+        "?Function10206d0@Obj10206d0@@QEAAI_K@Z",
+        "memset",
+        "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z"
+      ]
+    }
+  ]
+}
