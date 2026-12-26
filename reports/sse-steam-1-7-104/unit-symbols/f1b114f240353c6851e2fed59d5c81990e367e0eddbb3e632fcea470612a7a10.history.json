@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1b114f240353c6851e2fed59d5c81990e367e0eddbb3e632fcea470612a7a10.json",
+  "versions": [
+    {
+      "sha256": "f1b114f240353c6851e2fed59d5c81990e367e0eddbb3e632fcea470612a7a10",
+      "base": null,
+      "added": [
+        "__real@44160000",
+        "__real@3f800000",
+        "__real@3fc00000",
+        "__real@40000000",
+        "?UpdateFade@BSFadeNode@@QEAA_NMAEBUFadeViewpoint@@@Z",
+        "?ComputeFadeAlpha@BSFadeNode@@QEAAMAEBUFadeViewpoint@@AEAM@Z",
+        "?UpdateFadeLevel@BSFadeNode@@QEAAXM@Z",
+        "?g_fadeFrame20d6690@@3HA",
+        "?g_fadeInAlpha20d6674@@3MA",
+        "?g_fadeOutAlpha20d6678@@3MA",
+        "?g_frameSeconds20d68d4@@3MA",
+        "?g_fadeToTargetSeconds33d3c14@@3MA",
+        "?g_maxFadeStep20d668c@@3MA",
+        "?g_fadeInSeconds20d666c@@3MA",
+        "?g_fadeOutSeconds20d6670@@3MA"
+      ]
+    }
+  ]
+}

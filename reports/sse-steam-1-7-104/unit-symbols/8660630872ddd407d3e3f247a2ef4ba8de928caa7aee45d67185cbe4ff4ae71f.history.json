@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8660630872ddd407d3e3f247a2ef4ba8de928caa7aee45d67185cbe4ff4ae71f.json",
+  "versions": [
+    {
+      "sha256": "8660630872ddd407d3e3f247a2ef4ba8de928caa7aee45d67185cbe4ff4ae71f",
+      "base": null,
+      "added": [
+        "?UpdateCollisionObject@BSFadeNode@@QEAAX_N@Z",
+        "?SetCollisionState@BSFadeNode@@QEAAXAEBI@Z",
+        "??0BSFadeNode@@QEAA@XZ",
+        "?Function14e6a10@BSFadeNode@@QEAAXE@Z",
+        "??_7BSFadeNode@@6B@",
+        "?InitRuntimeData@BSFadeNode@@QEAAXXZ",
+        "??0NiNode@@QEAA@G@Z"
+      ]
+    }
+  ]
+}
