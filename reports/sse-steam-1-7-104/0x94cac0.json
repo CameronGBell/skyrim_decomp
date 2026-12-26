@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "37c19ba53053661ecf379b27d934a1e8179748ab91dcaecaac38ffcd99836071",
+        "object_sha256": "28f86d6da82ad0cd5576c5dd3865c0ef3954e88af811ec077c88af6df027128d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
+    "base_sha": "16045657a2a00740a6fa551d19a783410bd50e0a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
+    "head_sha": "f61b7a16681f69bf53cbc123eb95ab239ee76b1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51941327158,
+    "run_id": 51960277491,
     "rva": "0x94cac0",
     "schema": 2,
-    "source_sha256": "ff6f107a6c841e0a60c8a69bbe3aa9c8ffcfeeaf68e35acc5702b6245f9f8d99",
+    "source_sha256": "93f0e07d0103148a0ea6210c45140931b2ed210fd754d16b2c469c694d0eba43",
     "status": "pass",
     "symbols": [
       "??_GLoadingMenu@@UEAAPEAXI@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "1709e3c2f304e82e701f827cfe06e8ef0c2f6febe144f1686e2c91968e5f7487",
           "code_sections": 1,
-          "object_sha256": "37c19ba53053661ecf379b27d934a1e8179748ab91dcaecaac38ffcd99836071"
+          "object_sha256": "28f86d6da82ad0cd5576c5dd3865c0ef3954e88af811ec077c88af6df027128d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/LoadingMenu_94cac0.cpp",
-          "source_revision": "ff6f107a6c841e0a60c8a69bbe3aa9c8ffcfeeaf68e35acc5702b6245f9f8d99"
+          "source_revision": "93f0e07d0103148a0ea6210c45140931b2ed210fd754d16b2c469c694d0eba43"
         },
         "symbol_map_sha256": "8a416491bd18b56f0e7a082a111a3524a7f76bd2c0b869cfe0928abf34f5f266",
         "target": {
@@ -196,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/LoadingMenu_94cac0.cpp",
-    "digest": "ff6f107a6c841e0a60c8a69bbe3aa9c8ffcfeeaf68e35acc5702b6245f9f8d99",
+    "digest": "93f0e07d0103148a0ea6210c45140931b2ed210fd754d16b2c469c694d0eba43",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",

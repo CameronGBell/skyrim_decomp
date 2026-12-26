@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cfa3774aaeff0a87fa4365f00de02be15a481d8f8ebcfc7da19b203ae40ec4e9.json",
+  "versions": [
+    {
+      "sha256": "cfa3774aaeff0a87fa4365f00de02be15a481d8f8ebcfc7da19b203ae40ec4e9",
+      "base": null,
+      "added": [
+        "?Functiond96610@GFxEditTextCharacter@@QEAA_NAEBUGASString@@@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?DecodeNextCharacterd048a0@@YAIPEAPEBD@Z",
+        "?AddRange@CharRanges_d96610@@QEAAXAEBUCharRange_d96610@@@Z",
+        "?RemoveRange@CharRanges_d96610@@QEAAX_K0@Z"
+      ]
+    }
+  ]
+}

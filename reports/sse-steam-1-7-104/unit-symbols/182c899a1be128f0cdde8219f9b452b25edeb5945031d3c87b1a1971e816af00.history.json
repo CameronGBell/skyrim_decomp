@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/182c899a1be128f0cdde8219f9b452b25edeb5945031d3c87b1a1971e816af00.json",
+  "versions": [
+    {
+      "sha256": "182c899a1be128f0cdde8219f9b452b25edeb5945031d3c87b1a1971e816af00",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitParents@BGSCameraPath@@QEAA_NXZ",
+        "?GetFormFile@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?AddFormCompileIndex@@YAXAEAIPEAVTESFile@@@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVBGSCameraPath@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?CreateChildArray@BGSCameraPath@@QEAAPEAVNiFormArray@@XZ",
+        "?g_cameraPathManager31df558@@3PEAVBGSCameraPathManager@@EA",
+        "?GetRootPathArray@BGSCameraPathManager@@QEAAPEAVNiFormArray@@XZ",
+        "?GetIndexForForm@NiFormArray@@QEBAIPEAVTESForm@@@Z",
+        "?InsertFormAt@NiFormArray@@QEAAXIPEAVTESForm@@@Z",
+        "?FixNextPaths@BGSCameraPath@@QEAAXPEAVNiFormArray@@@Z",
+        "??1ScopedMemoryContext@@QEAA@XZ",
+        "?g_tlsMemoryContext@@3IA"
+      ]
+    }
+  ]
+}
