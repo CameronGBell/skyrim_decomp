@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: PageTable_1190940::RemapRange.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0x1190940 PageTable_1190940::RemapRange
+// 0x1190940 ^\?RemapRange@PageTable_1190940@@
 // CI hash: 0x1190940 ?RemapRange@PageTable_1190940@@QEAA_NPEAX_K1@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_1_o2.cpp:636
 // Adapted bodies: PageTable_1190940::RemapRange.

@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// AllocBitSet2_11a6a60::ReallocInPlace, ReallocInPlace, GetBlockSize, GetAlignShift, MarkBusy, MarkFree, GetValue, ClearValue, GetBitSet, GetSize, SetSize, MakeNode, Push, Pull, pPrev, pNext, SelfSize, SegType, Alignment, UseCount, pHeap, DataSize, pData, pSegment, ShortSize, Filler, Mask, Roots, MinAlignShift, MinAlignMask, Bin, BinSize, Heap_MinSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// AllocBitSet2_11a6a60, HeapSegment_11a6a60, MemoryHeapPT_11a6a60, BitSet2_11a6a60, BinLNode_11a6a60, FreeBin_11a6a60, buf, idx, start, num, alignShift, node, seg, blocks, shift, bytes, listNode, data, oldPtr, newSize, oldSize, newBytes, base, end, bitSet, alignSh, alignMsk, oldBytes, nextAdj, nextBytes, tailBytes, tailBlock, thisTail, nextTail: GUESS(low); reallocates a bitset-tracked block in place
+// AllocBitSet2_11a6a60::ReallocInPlace, ReallocInPlace, GetBlockSize, GetAlignShift, MarkBusy, MarkFree, GetValue, ClearValue, GetBitSet, Push, Pull, pPrev, pNext, SelfSize, SegType, Alignment, UseCount, pHeap, DataSize, pData, pSegment, ShortSize, Filler, Mask, Roots, MinAlignShift, MinAlignMask, Bin, BinSize, Heap_MinSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// AllocBitSet2_11a6a60, HeapSegment_11a6a60, MemoryHeapPT_11a6a60, BitSet2_11a6a60, BinLNode_11a6a60, FreeBin_11a6a60, buf, idx, start, num, alignShift, node, seg, shift, listNode, oldPtr, newSize, oldSize, newBytes, base, end, bitSet, alignSh, alignMsk, oldBytes, nextAdj, nextBlocks, nextBytes, tailBytes, tailBlocks, nodeBytes, tailBlock, thisTail, nextTail: GUESS(low); reallocates a bitset-tracked block in place
 #pragma once
 
 #include <cstdint>
@@ -59,39 +59,6 @@ class FreeBin_11a6a60
 {
 public:
     enum { BinSize = 8 * sizeof(std::uint64_t) };
-
-    // Compiler does not inline this helper at /O2 without __forceinline.
-    __forceinline static std::uint64_t GetSize(const void* node)
-    {
-        std::uint64_t size = reinterpret_cast<const BinLNode_11a6a60*>(node)->ShortSize;
-        if (size < BinSize + 1) {
-            return size;
-        }
-        return *reinterpret_cast<const std::uint64_t*>(reinterpret_cast<const std::uint8_t*>(node) + sizeof(BinLNode_11a6a60));
-    }
-
-    // Compiler does not inline this helper at /O2 without __forceinline.
-    __forceinline static void SetSize(std::uint8_t* node, std::uint64_t blocks, std::uint64_t shift)
-    {
-        std::uint64_t bytes = blocks << shift;
-        BinLNode_11a6a60* listNode = reinterpret_cast<BinLNode_11a6a60*>(node);
-        if (blocks < BinSize + 1) {
-            listNode->ShortSize =
-                *reinterpret_cast<std::uint32_t*>(node + bytes - sizeof(std::uint32_t)) = static_cast<std::uint32_t>(blocks);
-        } else {
-            listNode->ShortSize =
-                *reinterpret_cast<std::uint32_t*>(node + bytes - sizeof(std::uint32_t)) = static_cast<std::uint32_t>(BinSize + 1);
-            *reinterpret_cast<std::uint64_t*>(node + sizeof(BinLNode_11a6a60)) =
-                *reinterpret_cast<std::uint64_t*>(node + bytes - 2 * sizeof(std::uint64_t)) = blocks;
-        }
-    }
-
-    // Compiler does not inline this helper at /O2 without __forceinline.
-    __forceinline static void MakeNode(HeapSegment_11a6a60* seg, std::uint8_t* data, std::uint64_t blocks, std::uint64_t shift)
-    {
-        SetSize(data, blocks, shift);
-        reinterpret_cast<BinLNode_11a6a60*>(data)->pSegment = seg;
-    }
 
     void Push(std::uint8_t* node);  // callee at 0x11920a0
     void Pull(std::uint8_t* node);  // callee at 0x1191880
