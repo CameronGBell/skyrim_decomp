@@ -28,12 +28,6 @@ struct HeapBase {
 };
 }
 
-struct Base_5e6dd0_98 : ScopedEffectFactoryMem::HeapBase {
-    std::uint8_t unk08[0x90];
-    Base_5e6dd0_98(void* a, void* b, void* c);
-    virtual ~Base_5e6dd0_98() = default;
-};
-
 struct Base_5baa30_90 : ScopedEffectFactoryMem::HeapBase {
     std::uint8_t unk08[0x88];
     Base_5baa30_90(void* a, void* b, void* c);
@@ -50,51 +44,11 @@ struct Derived_5c4ed0 : Base_5baa30_90 {
     Derived_5c4ed0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
-struct Derived_5c5620 : Base_5e6dd0_98 {
-    Derived_5c5620(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
 struct Derived_5c5b90 : Base_5e2bc0_90 {
     Derived_5c5b90(void* a, void* b, void* c) : Base_5e2bc0_90(a, b, c) {}
 };
 
-struct Derived_5c6520 : Base_5baa30_90 {
-    Derived_5c6520(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5c6d10 : Base_5baa30_90 {
-    Derived_5c6d10(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5c7db0 : Base_5baa30_90 {
-    Derived_5c7db0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5c8e70 : Base_5e6dd0_98 {
-    Derived_5c8e70(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
-struct Derived_5d8b60 : Base_5e6dd0_98 {
-    Derived_5d8b60(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
-struct Derived_5e2820 : Base_5baa30_90 {
-    Derived_5e2820(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5e2bf0 : Base_5baa30_90 {
-    Derived_5e2bf0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
 struct ScopedEffectFactory {
     static Derived_5c4ed0* Op5c4ed0(void* a, void* b, void* c);
-    static Derived_5c5620* Op5c5620(void* a, void* b, void* c);
     static Derived_5c5b90* Op5c5b90(void* a, void* b, void* c);
-    static Derived_5c6520* Op5c6520(void* a, void* b, void* c);
-    static Derived_5c6d10* Op5c6d10(void* a, void* b, void* c);
-    static Derived_5c7db0* Op5c7db0(void* a, void* b, void* c);
-    static Derived_5c8e70* Op5c8e70(void* a, void* b, void* c);
-    static Derived_5d8b60* Op5d8b60(void* a, void* b, void* c);
-    static Derived_5e2820* Op5e2820(void* a, void* b, void* c);
-    static Derived_5e2bf0* Op5e2bf0(void* a, void* b, void* c);
 };

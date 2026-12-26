@@ -1,0 +1,19 @@
+// Source exposure: mixed (the pinned image listing; declarations of bscore/BSTScatterTable.h and bscore/BSFixedString.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the table code is the shared template in bscore/BSTScatterTable.h.
+// SPDX-License-Identifier: CC0-1.0
+// ScatterTableTraits_45d310: GUESS(low)
+// KeyType, ValueType, EntryType, HashPolicy, StorageType, BSTScatterTable, ScatterTableCRCHash, ScatterTableEntry, ScatterTableFixedStorage: from bscore/BSTScatterTable.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
+#pragma once
+
+#include "../../bscore/BSTScatterTable.h"
+
+// The table of 0x45d310: from a pooled string to a pointer. Its 256 entries lie inside the table itself.
+struct ScatterTableTraits_45d310
+{
+    typedef BSFixedString KeyType;
+    typedef void* ValueType;
+    typedef ScatterTableEntry<KeyType, ValueType> EntryType;
+    typedef ScatterTableCRCHash<KeyType> HashPolicy;
+    typedef ScatterTableFixedStorage<EntryType, 256> StorageType;
+};
