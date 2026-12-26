@@ -25,6 +25,7 @@ static_assert(sizeof(GuardedItem) == 0x20, "GuardedItem size");
 class GuardedItems
 {
 public:
+    // Gives the first item, wherever the items are.
     GuardedItem* QBuffer() { return local ? reinterpret_cast<GuardedItem*>(inPlace) : heap; }
 
     // Destroys a number of items, from an index on.

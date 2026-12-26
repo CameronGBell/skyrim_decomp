@@ -17,7 +17,7 @@ class Holder600cb0;
 extern NiPointer<NiRefObject> g_object3211b58;    // data at 0x3211b58
 extern Holder600cb0*          g_instance3211b68;  // data at 0x3211b68
 
-// Forgets the only instance when that goes away.
+// Clears the pointer to the instance when an instance goes away.
 class HolderBase600cb0
 {
 public:

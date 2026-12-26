@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "ObjectTable_45ab50.h"
 
-// Does nothing without an object or when no handler has its key.
+// Gives the object to the handler of its key. Does nothing without an object or when no handler has its key.
 void ObjectTable::Release(Object45ab50* a_object)
 {
     if (a_object) {

@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "GFxValue_572cc0.h"
 
-// An item without a definition gives an empty text.
+// Gives a_result a member with the definition of the item as a text. An item without a definition gives an empty text.
 void GFxValue572cc0::SetDefinition(const DownloadItem572cc0* a_item, GFxValue* a_result)
 {
-    a_result->SetMember("downloadDefinition", GFxValue(a_item->GetDefinition()));
+    a_result->SetMember(g_definitionName18eee28, GFxValue(a_item->GetDefinition()));
 }

@@ -66,7 +66,7 @@ public:
 class ObjectTable
 {
 public:
-    // Gives the only table.
+    // Gives the table that Release uses.
     static ObjectTable* GetTable();  // callee at 0x45adc0
 
     // Gives an object to the handler of its key.

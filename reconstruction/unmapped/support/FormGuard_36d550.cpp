@@ -19,7 +19,7 @@ FormGuard_36d550::~FormGuard_36d550()
     }
 }
 
-// Runs the destructor of each item. The items after them stay where they are.
+// Runs the destructor of a_count items, the first at a_index. The items after them stay where they are.
 void GuardedItems::Destroy(std::uint32_t a_index, std::uint32_t a_count)
 {
     GuardedItem* item = QBuffer() + a_index;

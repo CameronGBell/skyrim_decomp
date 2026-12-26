@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "NiAVObject_426590.h"
 
+// Starts at a_object and goes up through its parents to the first one with the name text228, or to null.
 // Upper and lower case count as the same.
 NiAVObject* NodeSearch426590::FindParentWithName(NiAVObject* a_object)
 {

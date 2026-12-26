@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "OrderedItems_3242f0.h"
 
-// Trades places with the neighbour, if there is one.
+// Makes a_item trade places with the item before it (a_up) or after it, if there is one.
 // BUG: a neighbour without an item gets a_item too, and this place keeps it, so the list then has it twice.
 void OrderedItems::Move(void* a_item, bool a_up)
 {
