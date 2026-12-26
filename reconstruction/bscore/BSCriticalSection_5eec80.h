@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; sibling symbol map; the pinned image listing).
 // Code origin: the bodies follow the merged unit bscore/BSSmallBlockAllocator_cea540.h.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: BSCriticalSection and BSAutoLock, from that merged unit
+// Adapted bodies: BSCriticalSection and BSAutoLock, from that merged unit (not the constructor from a pointer)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:646 resembles BSCriticalSection::Lock, :647 BSCriticalSection::Unlock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a20000_b_f4.cpp:372 resembles BSAutoLock::BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -43,6 +43,13 @@ class BSAutoLock
 {
 public:
     explicit BSAutoLock(T& a_lock) : lock(&a_lock) { lock->Lock(); }
+    // Takes the lock, if there is one.
+    explicit BSAutoLock(T* a_lock) : lock(a_lock)
+    {
+        if (lock) {
+            lock->Lock();
+        }
+    }
     ~BSAutoLock()
     {
         if (lock) {

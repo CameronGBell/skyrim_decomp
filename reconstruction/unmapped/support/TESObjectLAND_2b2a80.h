@@ -5,6 +5,7 @@
 // TESObjectLANDLoadTag_tls_0x768, TESObjectLANDLoadReplace_tls_0x5d9, TESObjectLANDLoadReplaced_tls_0x5da, TESObjectLANDLoadScope, TESObjectLANDLoadScope::TESObjectLANDLoadScope, TESObjectLANDLoadScope::~TESObjectLANDLoadScope, saved, TESObjectLANDLoadWorld, TESObjectLANDLoadCell, TESObjectLANDLoadData, TESObjectLANDLoadVector, TESObjectLANDLoadNew, TESObjectLANDLoadRelease, TESObjectLANDLoadCoordinates, TESObjectLANDLoadHeight, TESObjectLANDLoadDefaultHeight, unknown00, flags, unknown41, world, x, y, z, heights, weights, colors, normals, unknown4860, textures, unknown4970, cell, unknown38, loaded, scope, height, quadrant, vertex: GUESS(low)
 #pragma once
 
+// The thread's current memory tag. Another unit declares the same slot under a name of its own.
 extern __declspec(thread) unsigned TESObjectLANDLoadTag_tls_0x768;
 extern __declspec(thread) bool TESObjectLANDLoadReplace_tls_0x5d9;
 extern __declspec(thread) bool TESObjectLANDLoadReplaced_tls_0x5da;

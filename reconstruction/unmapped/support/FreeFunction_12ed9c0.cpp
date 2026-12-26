@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing); declarations of unmapped/support/DoubleBuffer_12ff170.h, unmapped/support/FreeFunction_128c1a0.h, unmapped/support/FreeFunction_128c360.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12d7c70.h, unmapped/support/Obj12d7cb0.h and bssystem/Owner128c340.h, labelled there.
+// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/DoubleBuffer_12ff170.h, unmapped/support/FreeFunction_128c1a0.h, unmapped/support/FreeFunction_128c360.h, unmapped/support/FreeFunction_128c380.h, unmapped/support/Obj12d7c70.h, unmapped/support/Obj12d7cb0.h, bssystem/Owner128c340.h and bscore/BSCriticalSection_5eec80.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x133e500 (reconstruction/unmapped/support/FreeFunction_133e500.cpp).
-// Adapted bodies: Function12ed9c0 and Guard12ed9c0, from that reconstruction.
+// Adapted bodies: Function12ed9c0, from that reconstruction.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x12ed9c0 Function12ed9c0
@@ -17,7 +17,7 @@ namespace
 // Starts a valid request once, while holding its lock, and returns a result code.
 std::uint64_t Function12ed9c0(Request12ed9c0* request, void* first, void* second)
 {
-    Guard12ed9c0 guard(&request->lock);
+    BSAutoLock<Lock12ed9c0> guard(&request->lock);
     if (request->started) {
         LogRepeatedRequest();
         return kAlreadyStarted;
