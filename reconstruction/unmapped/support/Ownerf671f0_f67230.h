@@ -206,7 +206,7 @@ NiObject* Functionf764e0();  // callee at 0xf764e0, declared only
 NiObject* Functionf7bd60();  // callee at 0xf7bd60, declared only
 NiObject* Functionf7eb60();  // callee at 0xf7eb60, declared only
 
-// Holds the function that the stream runs after a load, under the type by which the stream calls it. Its body is empty.
+// Holds the function that the stream runs after a load, under the type by which the stream calls it. Its body is empty in unmapped/support/Objf71bb0.cpp.
 class Objf71bb0
 {
 public:

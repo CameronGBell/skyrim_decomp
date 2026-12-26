@@ -8,7 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 resembles LastItem (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: GetData and the index operator of VirtualPathingNodeArray, GetSize, Front, GetLastNode, GetNode and LastItem follow the cited sibling; GetNode and LastItem follow the index operator and Last of its node array (f4blk_142490000_e_f2_mnipoint3copy.cpp:11). The origin check also reports GetNode as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 and LastItem as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 (both CC0-1.0); those two files were not opened while drafting.
 // ComputeApproxLocationForDistance, GetLastNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetNode, LastItem: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names were chosen here, the bodies follow the index operator and Last of the cited node array
+// GetNode, LastItem: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names are chosen here, the bodies are adapted from operator[] and Last of the node array in the cited function (f4blk_142490000_e_f2_mnipoint3copy.cpp:11)
 // tangent, unk44, a_array, a_currentParameter, a_newParameter: GUESS(low)
 // IsVirtualTeleportDoorNode, ComputeVirtualPathLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSVirtualPathingNode: GUESS(low) STANDIN; named as in the cited sibling
@@ -104,6 +104,7 @@ public:
 
     unsigned int GetSize() const { return currentPathingNodes.size; }
 
+    // The node at a place in the path; the place is not checked against the size.
     const BSPathingNode& GetNode(unsigned int a_index) const { return static_cast<const BSPathingNode*>(currentPathingNodes.data)[a_index]; }
 
     // The last node, or none on an empty path.

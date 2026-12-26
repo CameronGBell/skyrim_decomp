@@ -8,8 +8,9 @@
 // Adapted bodies: Ownerf671f0::Callbackf67230, from src/f4staging/f4blk_141c20000_3_o2.cpp (0x141c23d40) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "Ownerf671f0_f67230.h"
 
-// On the first call only, registers the create function of each class under the name of the class, then one function that
-// runs after a load.
+// Does nothing while g_flag331ec18 is set; Callbackf67730 clears it. Otherwise registers each create function under a
+// class name, then one function that runs after a load. The create functions of NiBoolData, NiTransformController and
+// NiTransformData_f70b30 are each registered twice, from two different text addresses.
 void Ownerf671f0::Callbackf67230()
 {
     if (g_flag331ec18) {

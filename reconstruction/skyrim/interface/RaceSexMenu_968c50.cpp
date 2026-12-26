@@ -5,6 +5,7 @@
 // CI hash: 0x968c50 ?Accept@RaceSexMenu@@UEAAXPEAVCallbackProcessor@@@Z
 // IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
 // RaceSexMenu, ZoomPC, ChangeRace, ChangeSex, ChangeWeight, ChangePreset, ChangeHeadPreset, ChangeTintingMask, ConfirmDone, CallbackProcessor, MessageBoxMenu, PlayMenuSound, Process, g_playSoundName184ce08: from skyrim/interface/Console_909ad0.h, labelled there
+// Function969b80: from unmapped/support/FreeFunction_969b80.h, labelled there
 // a_processor: GUESS(low)
 // Adapted bodies: none.
 #include "RaceSexMenu_968c50.h"
@@ -20,7 +21,8 @@ void RaceSexMenu::Accept(CallbackProcessor* a_processor)
     a_processor->Process(g_changeSexName197ef18, ChangeSex);
     a_processor->Process(g_changeWeightName197ef28, ChangeWeight);
     a_processor->Process(g_changeFaceDetailsName197ef38, Function969af0);
-    a_processor->Process(g_changeMorphName197ef50, Function969b80);
+    // The merged unit of this function takes the arguments as a record view of its own.
+    a_processor->Process(g_changeMorphName197ef50, reinterpret_cast<CallbackProcessor::Callback>(Function969b80));
     a_processor->Process(g_changeDoubleMorphName197ef60, Function969c10);
     a_processor->Process(g_changePresetName197ef78, ChangePreset);
     a_processor->Process(g_changeHeadPresetName197ef88, ChangeHeadPreset);

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x958690 MainMenu::Accept
-// MainMenu: EXE_RTTI; the partial view follows MainMenu_957e10.h and has only what the function here uses; that header brings another declaration of IMenu than Console_909ad0.h, so the two cannot stand together
+// MainMenu: EXE_RTTI STANDIN; partial view with only what the function here uses: the merged class of MainMenu_957e10.h declares neither Accept nor these callbacks, and that header brings another declaration of IMenu than Console_909ad0.h, so the two cannot stand together
 // MainMenu::New, MainMenu::DoLoadDLCPlugins, MainMenu::DoDeleteSaveUISanityCheck: GUESS(low); named after the text each callback is registered under
 // MainMenu::Function958de0, MainMenu::Function959270, MainMenu::Function959290, MainMenu::Function9590e0, MainMenu::Function9592e0, MainMenu::Function959310: GUESS(low) STANDIN; the names of the merged MainMenu_<address>.h, each of which declares a MainMenu of its own
 // Obj9592d0, Function9592d0, Obj959760, Function959760, Obj9598b0, Function9598b0, Obj959f10, Function959f10, Obj959af0, Function959af0, Obj959b20, Function959b20, Obj959e40, Function959e40, Obj959f00, Function959f00, Obj959f20, Function959f20, Obj959f30, Function959f30, Obj959f80, Function959f80: GUESS(low) STANDIN; partial views, each follows the merged Obj<address>.h, which declares the function without the parameter that the processor hands over
