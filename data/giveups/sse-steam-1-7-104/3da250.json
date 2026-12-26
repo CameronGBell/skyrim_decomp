@@ -6,7 +6,7 @@
     {
       "category": "other",
       "tried": [
-        "unit-local view of the quest with typed keyed tables and item lists, using the bscore/BSTArray_ce0a20.h family and an out-of-line per-value walk on the Owner3dd510 table (matches)"
+        "unit-local quest view with typed tables and lists (matches)"
       ],
       "still_differs": "matches only with a second declaration of the quest class; the shared skyrim_shared/quest/TESQuest.h keeps these members in filler and defines its own array types, which conflict with the BSTArray_ce0a20.h family; withdrawn before review as a duplicate model",
       "suspected_cause": "the shared quest header needs its tables and lists typed with an array family that can be included together with the others",

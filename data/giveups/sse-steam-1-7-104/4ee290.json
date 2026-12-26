@@ -6,7 +6,7 @@
     {
       "category": "other",
       "tried": [
-        "unit-local views of the search object, the navmesh and its triangle array (matches)"
+        "unit-local search, navmesh and triangle views (matches)"
       ],
       "still_differs": "matches only with a second declaration of the search class next to NavMeshSearchHide_4ede20.h and private navmesh views next to the shared BSNavmesh header; withdrawn before review as a duplicate model",
       "suspected_cause": "the shared navmesh and search-class headers keep the fields this function reads in filler, so the unit has to move onto them once they are typed",
