@@ -9,8 +9,6 @@
 // CrashLogger gives LockpickingMenu 0x110 and RaceSexMenu 0x1b8 bytes; their creators here ask for 0x128 and 0x1a8.
 // g_executeCommandName1970d58, g_hideCompleteName1970d68, g_requestPlayerInfoName1978d98, g_requestLoadingTextName1978db0, g_buttonPressName197c7e8, g_playSoundName184ce08, g_moveCameraName19806e0, g_setFadedInName19806f0, g_trainName19811d4, g_exitName18a7274, g_getButtonFromUserEventName19769d8, g_closeMenuName196f4b0: GUESS(low) STANDIN; named after the texts
 // MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc::Release: GUESS(low)
-// StringRefCount, StringRefCount::StringRefCount, StringRefCount::count: GUESS(low)
-// RaceSexMenu::ZoomPC, RaceSexMenu::ChangeRace, RaceSexMenu::ChangeSex, RaceSexMenu::ChangeWeight, RaceSexMenu::ChangePreset, RaceSexMenu::ChangeHeadPreset, RaceSexMenu::ChangeTintingMask, RaceSexMenu::ConfirmDone: GUESS(low); named after the text each callback is registered under
 // Console::HideComplete, LoadingMenu::RequestPlayerInfo, LoadingMenu::RequestLoadingText, MessageBoxMenu::ButtonPress, MessageBoxMenu::PlayMenuSound, StatsMenu::MoveCamera, StatsMenu::SetFadedIn, TrainingMenu::Train, TrainingMenu::Exit, TutorialMenu::GetButtonFromUserEvent, TutorialMenu::CloseMenu: GUESS(low); named after the text each callback is registered under
 // CrashLogger calls 0x962f50 MessageBoxMenu::ProcessButtonPress; the unit keeps the name of the registered text.
 #pragma once
@@ -21,23 +19,6 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-// How many owners a shared object has. Several threads may take and drop references, so it changes atomically.
-class StringRefCount
-{
-public:
-    explicit StringRefCount(std::int32_t a_count) : count(a_count) {}
-
-    // Takes one owner away and gives the count from before. The result is a StringRefCount again, the usual form of a postfix
-    // operator on a class.
-    StringRefCount operator--(int) { return StringRefCount(_InterlockedExchangeAdd(&count, -1)); }
-
-    bool operator==(std::int32_t a_count) const { return count == a_count; }
-
-private:
-    long count;  // 00, a long as the interlocked intrinsics take it
-};
-static_assert(sizeof(StringRefCount) == 0x4, "StringRefCount size");
 
 // A shared Scaleform string.
 class MethodName
@@ -51,13 +32,15 @@ public:
         // The last string to let go frees the descriptor.
         void Release()
         {
-            if (refCount-- == 1) {
+            // Descriptors are shared between threads, so the count drops atomically.
+            if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
                 GMemory::pGlobalHeap->Free(this);
             }
         }
 
-        std::size_t    capacity;  // 00
-        StringRefCount refCount;  // 08
+        std::size_t   capacity;  // 00
+        // volatile: changed only through the interlocked intrinsics
+        volatile long refCount;  // 08
     };
 
     MethodName(const char* a_text);  // callee at 0xcfc860
@@ -213,19 +196,6 @@ public:
     RaceSexMenu();
     static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, nullptr); }
     static void  operator delete(void* a_menu) { GMemory::pGlobalHeap->Free(a_menu); }
-
-    // Registers the functions the movie of this menu calls.
-    void Accept(CallbackProcessor* a_processor) override;  // 01
-
-    // Functions that the movie calls through the processor.
-    static void ZoomPC(const FxDelegateArgs& a_params);  // callee at 0x9691e0, declared only
-    static void ChangeRace(const FxDelegateArgs& a_params);  // callee at 0x9694c0, declared only
-    static void ChangeSex(const FxDelegateArgs& a_params);  // callee at 0x969710, declared only
-    static void ChangeWeight(const FxDelegateArgs& a_params);  // callee at 0x969860, declared only
-    static void ChangePreset(const FxDelegateArgs& a_params);  // callee at 0x969d80, declared only
-    static void ChangeHeadPreset(const FxDelegateArgs& a_params);  // callee at 0x969ea0, declared only
-    static void ChangeTintingMask(const FxDelegateArgs& a_params);  // callee at 0x96a1e0, declared only
-    static void ConfirmDone(const FxDelegateArgs& a_params);  // callee at 0x96a420, declared only
 
     std::uint64_t unk30;  // 30
     std::uint64_t unk38[46];  // 38

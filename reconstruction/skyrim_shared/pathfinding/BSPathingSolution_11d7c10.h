@@ -8,11 +8,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 resembles LastItem (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: GetData and the index operator of VirtualPathingNodeArray, GetSize, Front, GetLastNode, GetNode and LastItem follow the cited sibling; GetNode and LastItem follow the index operator and Last of its node array (f4blk_142490000_e_f2_mnipoint3copy.cpp:11). The origin check also reports GetNode as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d414f0.cpp:65 and LastItem as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141710ae0.cpp:300 (both CC0-1.0); those two files were not opened while drafting.
 // ComputeApproxLocationForDistance, GetLastNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetNode, LastItem: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names are chosen here, the bodies are adapted from operator[] and Last of the node array in the cited function (f4blk_142490000_e_f2_mnipoint3copy.cpp:11)
-// tangent, unk44, a_array, a_currentParameter, a_newParameter: GUESS(low)
+// GetNode, LastItem: GUESS(low); the names are chosen here, the bodies are adapted from operator[] and Last of the node array in the cited function (f4blk_142490000_e_f2_mnipoint3copy.cpp:11)
+// unk44, a_array, a_currentParameter, a_newParameter: GUESS(low)
 // IsVirtualTeleportDoorNode, ComputeVirtualPathLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSVirtualPathingNode: GUESS(low) STANDIN; named as in the cited sibling
-// BSPathingSolution, BSPathingNode, BSPathingNode::location, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingSolution, BSPathingNode, BSPathingNode::location, BSPathingNode::tangent, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathProjection11da000, point: GUESS(low) STANDIN
 // distance, horizontalDistance, distanceFromStart, distanceToEnd, GetData, GetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ClosestPointFunctor11da7e0, FindClosestPoint11da200, ProjectOnPath11da000, ProjectOnPath11da7e0, ComputePathLength11d8460: GUESS(low) STANDIN

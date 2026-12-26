@@ -63,6 +63,7 @@
 #include "gamebryo/nimain/NiUVData_f89950.h"
 
 // Partial view of NiStream: the registration of create functions by class name, and of functions that run after a load.
+// No merged class of that name declares all four functions; the label line above says which headers have some of them.
 class NiStream;
 using NiStreamCreateObjectFn = NiObject* (*)();
 using NiStreamPostProcessFn = void (*)(NiStream&, NiObject*);
@@ -77,91 +78,106 @@ public:
 };
 
 // Partial views: of each class only the create function that is registered here. The merged header of each defines a class
-// that the headers above define too, so it cannot stand beside them; the label lines name that class.
+// that the headers above define too, itself or through an include, so it cannot stand beside them.
+// Partial view: the merged header brings a second NiBlendInterpolator.
 class NiBlendColorInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf738a0, declared only
 };
 
+// Partial view: the merged header brings a second NiBlendInterpolator.
 class NiBlendFloatInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf68e30, declared only
 };
 
+// Partial view: the merged header brings a second NiBlendInterpolator.
 class NiBlendPoint3Interpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf743e0, declared only
 };
 
+// Partial view: the merged header brings a second NiBlendInterpolator.
 class NiBlendQuaternionInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf74ce0, declared only
 };
 
+// Partial view: the merged header brings a second NiBSplineColorInterpolator.
 class NiBSplineCompColorInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf78a70, declared only
 };
 
+// Partial view: the merged header brings a second NiKeyBasedInterpolator.
 class NiFloatInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf61a70, declared only
 };
 
+// Partial view: the merged header brings a second NiKeyBasedInterpolator.
 class NiPoint3Interpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf851c0, declared only
 };
 
+// Partial view: the merged header brings a second NiKeyBasedInterpolator.
 class NiQuaternionInterpolator
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf85db0, declared only
 };
 
+// Partial view: the merged header brings a second NiBlendInterpolator.
 class BSBlendTreadTransfInterpolator
 {
 public:
     static NiObject* CreateObject();  // callee at 0xf6d650, declared only
 };
 
+// Partial view: the merged header brings a second NiInterpController.
 class BSMultiTargetTreadTransfController
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf5f590, declared only
 };
 
+// Partial view: the merged header brings a second NiTimeController.
 class NiKeyframeManager_f7dc40
 {
 public:
     static NiObject* CreateStreamObject();  // callee at 0xf7dc40, declared only
 };
 
+// Partial view: the merged header brings a second NiTimeController.
 class NiPathController
 {
 public:
     static NiObject* CreateObject();  // callee at 0xf84490, declared only
 };
 
+// Partial view: the merged header brings a second NiKeyBasedInterpolator.
 class NiPathInterpolator
 {
 public:
     static NiObject* CreateObject();  // callee at 0xf66d10, declared only
 };
 
+// Partial view: the merged header brings a second NiObject.
 class NiSequence
 {
 public:
     static NiObject* Create();  // callee at 0xf878d0, declared only
 };
 
+// Partial view: the merged header brings a second NiObject.
 class BSRotAccumTransfInterpolator_f8c0b0
 {
 public:
@@ -169,24 +185,28 @@ public:
 };
 
 // Partial views of create functions that the merged headers declare with another result than the loader takes.
+// Partial view: the merged class gives a NiBoolInterpolator* here, and its header brings a second NiObject.
 class NiBoolInterpolator
 {
 public:
     static NiObject* Functionf75f00();  // callee at 0xf75f00, declared only
 };
 
+// Partial view: the merged class declares the function without a result, and its header brings a second NiObject.
 class Ownerf52d70
 {
 public:
     static NiObject* Functionf52d70();  // callee at 0xf52d70, declared only
 };
 
+// Partial view: the merged class declares the function without a result, and its header brings a second NiObject.
 class Ownerf5add0
 {
 public:
     static NiObject* Functionf5add0();  // callee at 0xf5add0, declared only
 };
 
+// Partial view: the merged class declares the three functions with the result void*.
 class EhContextCreateDerived2
 {
 public:
@@ -195,18 +215,21 @@ public:
     static NiObject* Opf88e80();  // callee at 0xf88e80, declared only
 };
 
+// Partial view: the merged class gives a NiTransformInterpolator* here.
 class NiTransformInterpolator
 {
 public:
     static NiObject* CreateObject();  // callee at 0xf64340, declared only
 };
 
+// The merged headers declare these four with another result; the loader takes functions that give a NiObject*.
 NiObject* Functionf7a8f0();  // callee at 0xf7a8f0, declared only
 NiObject* Functionf764e0();  // callee at 0xf764e0, declared only
 NiObject* Functionf7bd60();  // callee at 0xf7bd60, declared only
 NiObject* Functionf7eb60();  // callee at 0xf7eb60, declared only
 
 // Holds the function that the stream runs after a load, under the type by which the stream calls it. Its body is empty in unmapped/support/Objf71bb0.cpp.
+// Partial view: Objf71bb0.h declares the function without the two arguments.
 class Objf71bb0
 {
 public:

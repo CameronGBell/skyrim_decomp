@@ -12,8 +12,9 @@
 // last node. A place is a node number plus the part of the way to the next node.
 void BSPathingSolution::ComputeApproxLocationForDistance(float a_currentParameter, float a_distance, float& a_newParameter, NiPoint3& a_point) const
 {
+    // BUG: a path without nodes is not caught. size - 1 wraps around to the largest number there, so this test fails and the
+    // nodes at node and node + 1 are read outside the array; GetLastNode() gives null for such a path, which is not checked.
     if (a_currentParameter >= static_cast<float>(currentPathingNodes.size - 1)) {
-        // BUG: an empty path has no last node, and its location is read all the same.
         a_point = GetLastNode()->location.location;
         a_newParameter = static_cast<float>(currentPathingNodes.size - 1);
         return;

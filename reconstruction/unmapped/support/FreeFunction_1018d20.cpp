@@ -12,6 +12,7 @@
 inline std::uint16_t ConvertFloatToHalfInline(float a_value)
 {
     std::uint32_t result;
+    // The bits of the float, read the way XMConvertFloatToHalf reads them.
     std::uint32_t bits = reinterpret_cast<std::uint32_t*>(&a_value)[0];
     const std::uint32_t sign = (bits & 0x80000000u) >> 16;
     bits = bits & 0x7FFFFFFFu;
