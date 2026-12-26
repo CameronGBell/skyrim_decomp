@@ -7,7 +7,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_443660.h"
 
-// Fills the actor value table once; the flag stops a second run.
+// Fills the actor value table once; the flag stops a second run. In each call of Function445550 the first number is the running number of the
+// actor value, the kind and the flags are the program's own enumerator and flag values, and the texts are references.
 void Function443660(ActorValueList* a_list)
 {
     if (g_flag_31e7760 == 0)

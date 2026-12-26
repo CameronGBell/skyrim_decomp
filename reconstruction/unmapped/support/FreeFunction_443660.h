@@ -231,5 +231,6 @@ float Function6c9f20(ActorValueOwner* a_owner, std::int32_t a_id);  // callback 
 ActorValueInfo* Function445550(ActorValueList* a_list, std::int32_t a_id, const char* a_name, std::uint32_t a_type, std::uint32_t a_flags,
     DeriveValue_445550* a_derive, std::int32_t a_count, ...);  // callee at 0x445550, declared only
 
-// Fills the actor value table. The declaration beside its caller, TESDataHandler::CreateHardcodedForms, is the same.
+// Fills the actor value table once; the flag stops a second run. In each call of Function445550 the first number is the running number of the
+// actor value, the kind and the flags are the program's own enumerator and flag values, and the texts are references.
 void Function443660(ActorValueList* a_list);

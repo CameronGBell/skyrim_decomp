@@ -30,7 +30,7 @@
 #include "../../bscore/BSFixedString.h"
 #include "FreeFunction_549640.h"
 
-// The text of bsFaceGenNiNodeSkinned, kept in a variable of the game rather than written here.
+// The strings' texts stand in the game's read-only data; each name carries its address.
 extern const char kText_17e0084[5];
 extern const char kText_17f7cf4[7];
 extern const char kText_17f814c[6];
@@ -216,6 +216,8 @@ extern const char kText_180444c[7];
 extern const char kText_1804458[17];
 extern const char kText_1804470[15];
 extern const char kText_1b54478[5];
+
+// The text of bsFaceGenNiNodeSkinned, kept in a variable of the game rather than written here.
 extern const char* g_skinnedNodeName;
 
 // Texts that are constants of the game, declared here and defined elsewhere.

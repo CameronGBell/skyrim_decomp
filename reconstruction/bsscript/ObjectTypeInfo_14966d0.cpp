@@ -14,7 +14,7 @@
 namespace BSScript
 {
     // 0x14966d0
-    // Binary search: the states of a class are sorted by name, and case does not count.
+    // Looks for the state of that name by halves, without regard to case; null when there is none.
     const ObjectTypeInfo::NamedStateInfo* ObjectTypeInfo::FindNamedState(const char* a_name) const
     {
         const NamedStateInfo* states = GetNamedStateIter();
