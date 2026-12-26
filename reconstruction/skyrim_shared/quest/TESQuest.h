@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the array family through the included bscore/BSTArray_ce0a20.h, which carries sibling, sibling symbol map and CrashLogger PDB labels of its own).
 // Code origin: original declarations incorporating the labelled community types and observed list layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,7 @@
 // TESQuest::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer<QueuedPromoteQuestTask>, a raw pointer here
 // QUEST_DATA, QUEST_DATA::flags, ::priority, ::questType, ::questDelayTime, QuestFlag, QuestFlag::kRunOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 // BGSBaseAlias, BGSBaseAlias::aliasName, ::owningQuest, ::aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the listings, NG wraps it in an allocator
+// BSTArray, BSTArrayHeapAllocator: declared and labelled in the included bscore/BSTArray_ce0a20.h
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer first, the length fields are placeholders
 // BSString::c_str: GUESS(low); NG declares c_str on BSStringT, the stand-in has it on BSString and returns an empty string for a null data pointer as the listing does
 // QueuedPromoteQuestTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -24,6 +24,7 @@
 
 #include <cstdint>
 
+#include "bscore/BSTArray_ce0a20.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -52,17 +53,6 @@ public:
 };
 static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "layout");
 
-
-template <class T>
-class BSTArray {
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "layout");
 
 class BSString {
 public:
@@ -137,10 +127,10 @@ public:
 
     // members
     std::uint8_t            unk28[0x10];      // 28
-    BSTArray<void*>         instanceData;     // 38
+    BSTArray<void*, BSTArrayHeapAllocator>         instanceData;     // 38
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
-    BSTArray<BGSBaseAlias*> aliases;          // 58
+    BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> aliases;          // 58
     std::uint8_t            unk70[0x68];      // 70
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
@@ -157,6 +147,6 @@ public:
     BSString                formEditorID;     // 230
     const void*             startEventData;   // 240
     QueuedPromoteQuestTask* promoteTask;      // 248
-    BSTArray<std::uint32_t> promotedRefs;     // 250
+    BSTArray<std::uint32_t, BSTArrayHeapAllocator> promotedRefs;     // 250
 };
 static_assert(sizeof(TESQuest) == 0x268, "layout");
