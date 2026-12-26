@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7daadb78c0bf0633fe9fd2d21787cda1651f3fa2ccede1146e7a3309a0b0dab2.json",
+  "versions": [
+    {
+      "sha256": "7daadb78c0bf0633fe9fd2d21787cda1651f3fa2ccede1146e7a3309a0b0dab2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function71a600@@YAXPEAXPEAUContext_71a600@@@Z",
+        "?g_dataHandler_71a600@@3PEAXEA",
+        "?CheckHandler_71a600@@YA_NPEAX@Z",
+        "?GetHandle_71a600@@YAAEAV?$BSPointerHandle@URefObj_71a600@@@@PEAXAEAV1@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z",
+        "?ClearMarker_71a600@@YAXPEAURefObj_71a600@@HII_N@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@URefObj_71a600@@@@SA_NAEBV?$BSPointerHandle@URefObj_71a600@@@@AEAV?$NiPointer@URefObj_71a600@@@@@Z",
+        "?g_saveLoad_71a600@@3PEAUSaveLoad_71a600@@EA",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@URefObj_71a600@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@URefObj_71a600@@@@@@QEAA@XZ",
+        "??1?$NiPointer@URefObj_71a600@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

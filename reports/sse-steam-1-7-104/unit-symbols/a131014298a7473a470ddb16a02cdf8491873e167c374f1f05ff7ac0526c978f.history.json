@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a131014298a7473a470ddb16a02cdf8491873e167c374f1f05ff7ac0526c978f.json",
+  "versions": [
+    {
+      "sha256": "a131014298a7473a470ddb16a02cdf8491873e167c374f1f05ff7ac0526c978f",
+      "base": null,
+      "added": [
+        "?Activate@CyclicBlendGen_bb3b60@@QEAAXAEBUContext_bb3b60@@@Z",
+        "?GetExpectedClass_bb3b60@@YAPEAXXZ",
+        "?gTlsIndex_bb3b60@@3IA",
+        "?gTlsGetValue_bb3b60@@3P6APEAUTlsData_bb3b60@@I@ZEA",
+        "?Construct@BlendEffect_bb3b60@@QEAAPEAU1@XZ",
+        "?CloneNode@Graph_bb3b60@@QEAAPEAUClonedNode_bb3b60@@PEAVGenerator_bb3b60@@@Z"
+      ]
+    }
+  ]
+}

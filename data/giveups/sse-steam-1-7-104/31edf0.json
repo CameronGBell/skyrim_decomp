@@ -20,6 +20,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed key probe",
+        "declaration order",
+        "parameter versus local key",
+        "separate versus reused parent cursor"
+      ],
+      "still_differs": "the target passes the material variable itself by reference as the insert key; with a typed key a key/value slot swap and a register swap remain",
+      "suspected_cause": "the insert callee's key is declared as an untyped pointer reference in its shared placeholder",
+      "best_similarity": 69.47,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ProcessArrays_110d420@@YAXPEAX0@Z": {
+      "rva": 17880096,
+      "size": 173
+    },
+    "?RunStep_110d420@@YAXPEAX0HPEAUArrayScratch_110d420@@1@Z": {
+      "rva": 17880288,
+      "size": null
+    },
+    "?g_allocator_110d420@@3UMemoryAllocator_110d420@@A": {
+      "rva": 34328072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ProcessArrays_110d420@@YAXPEAX0@Z",
+        "rva": "0x110d420",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunStep_110d420@@YAXPEAX0HPEAUArrayScratch_110d420@@1@Z",
+        "rva": "0x110d4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_110d420@@3UMemoryAllocator_110d420@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

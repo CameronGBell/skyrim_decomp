@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac8b12ab64c8374522c2f5892dbc0b3e087b1afa74eb40ebc9ce1f313e191cee.json",
+  "versions": [
+    {
+      "sha256": "ac8b12ab64c8374522c2f5892dbc0b3e087b1afa74eb40ebc9ce1f313e191cee",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1ExtraAttachedArrows3D@@UEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??_7ExtraAttachedArrows3D@@6B@",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueNodeDetach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7BSExtraData@@6B@"
+      ]
+    }
+  ]
+}

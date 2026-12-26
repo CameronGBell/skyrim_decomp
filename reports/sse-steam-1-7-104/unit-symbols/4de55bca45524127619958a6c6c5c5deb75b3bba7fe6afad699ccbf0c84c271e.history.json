@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4de55bca45524127619958a6c6c5c5deb75b3bba7fe6afad699ccbf0c84c271e.json",
+  "versions": [
+    {
+      "sha256": "4de55bca45524127619958a6c6c5c5deb75b3bba7fe6afad699ccbf0c84c271e",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@41200000",
+        "?Function11da7e0@@YAXPEBUCurvePath_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z3M43@Z",
+        "?g_unsetPoint20ced88@@3UNiPoint3@@A",
+        "?g_pointOrigin331c458@@3UNiPoint3@@B",
+        "?Function190410@@YAXAEAUHermiteSegment_11da7e0@@AEBUNiPoint3@@111@Z",
+        "?Function11daaf0@@YAXPEBUHermiteSegment_11da7e0@@P6A_NPEAXAEBUNiPoint3@@2AEAU2@AEAM4@Z1MI434@Z"
+      ]
+    }
+  ]
+}

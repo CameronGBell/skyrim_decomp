@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond4f970@@YAXPEAURecord_d4f970@@PEAUStream_d4f970@@I@Z": {
+      "rva": 13957488,
+      "size": 290
+    },
+    "?CreatePayload_d4f970@@YAPEAUPayload_d4f970@@XZ": {
+      "rva": 13758256,
+      "size": null
+    },
+    "?Release@Payload_d4f970@@QEAAXXZ": {
+      "rva": 13578832,
+      "size": null
+    },
+    "?Read@Payload_d4f970@@QEAAXPEAUStream_d4f970@@I@Z": {
+      "rva": 13816272,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond4f970@@YAXPEAURecord_d4f970@@PEAUStream_d4f970@@I@Z",
+        "rva": "0xd4f970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreatePayload_d4f970@@YAPEAUPayload_d4f970@@XZ",
+        "rva": "0xd1ef30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Payload_d4f970@@QEAAXXZ",
+        "rva": "0xcf3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Read@Payload_d4f970@@QEAAXPEAUStream_d4f970@@I@Z",
+        "rva": "0xd2d1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

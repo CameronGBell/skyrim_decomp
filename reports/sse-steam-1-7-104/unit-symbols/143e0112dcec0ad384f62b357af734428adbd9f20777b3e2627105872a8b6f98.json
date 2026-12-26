@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AppendEntity@ChainInstance_bab730@@QEAAXPEAUEntity_bab730@@PEBUVec4_bab730@@@Z": {
+      "rva": 12236592,
+      "size": 192
+    },
+    "?TransformInverse_bab730@@YAXPEAUVec4_bab730@@PEBUTransform_bab730@@PEBU1@@Z": {
+      "rva": 11170304,
+      "size": null
+    },
+    "?AddLink@ChainData_bab730@@QEAAXAEBUVec4_bab730@@0@Z": {
+      "rva": 12020000,
+      "size": null
+    },
+    "?AddEntity@ChainInstance_bab730@@QEAAXPEAUEntity_bab730@@@Z": {
+      "rva": 12027312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AppendEntity@ChainInstance_bab730@@QEAAXPEAUEntity_bab730@@PEBUVec4_bab730@@@Z",
+        "rva": "0xbab730",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TransformInverse_bab730@@YAXPEAUVec4_bab730@@PEBUTransform_bab730@@PEBU1@@Z",
+        "rva": "0xaa7200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddLink@ChainData_bab730@@QEAAXAEBUVec4_bab730@@0@Z",
+        "rva": "0xb76920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEntity@ChainInstance_bab730@@QEAAXPEAUEntity_bab730@@@Z",
+        "rva": "0xb785b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

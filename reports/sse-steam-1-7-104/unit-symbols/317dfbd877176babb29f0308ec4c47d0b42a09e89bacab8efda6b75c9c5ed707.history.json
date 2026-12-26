@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/317dfbd877176babb29f0308ec4c47d0b42a09e89bacab8efda6b75c9c5ed707.json",
+  "versions": [
+    {
+      "sha256": "317dfbd877176babb29f0308ec4c47d0b42a09e89bacab8efda6b75c9c5ed707",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?sub_1404D7880@BGSStoryTeller@@QEAAXPEBUStoryEventPayload@@@Z",
+        "?gStoryMemContext_tls_0x768@@3IA",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?LookupEvent@BGSStoryEventManager@@QEAAPEAUStoryEventEntry@@I@Z",
+        "?Push@StoryEventQueue@@QEAAXPEBUStoryEventPayload@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

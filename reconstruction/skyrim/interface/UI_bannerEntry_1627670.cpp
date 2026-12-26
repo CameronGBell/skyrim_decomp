@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (the pinned image listing; its run-time type information; names from CommonLibSSE-NG and the Fallout 4 program database through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the body repeats the matched UI_listEntry::SetFocus.
+// Code origin: original reconstruction from the pinned image listing; adapted from the merged reconstruction/skyrim/interface/UI_listEntry_16243f0.cpp.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1627670 UI_bannerEntry::SetFocus
-// Adapted bodies: none.
+// Adapted bodies: SetFocus, from the merged 0x16243f0 (reconstruction/skyrim/interface/UI_listEntry_16243f0.cpp).
 #include "UI_bannerEntry_1627670.h"
 
-// The banner tile overrides the focus change with the same steps as a list tile: it records the focus,
-// then moves the highlight and the focus fade to full or to none.
+// Records the focus, then moves the highlight and the focus fade to full or to none.
 void UI_bannerEntry::SetFocus(bool a_focus)
 {
     focused = a_focus;

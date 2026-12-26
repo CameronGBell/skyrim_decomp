@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47fad6472d355fc7603064bfe15e36548d052ae41f17c8cc25d9bddd441047d2.json",
+  "versions": [
+    {
+      "sha256": "47fad6472d355fc7603064bfe15e36548d052ae41f17c8cc25d9bddd441047d2",
+      "base": null,
+      "added": [
+        "?CountDegenerate@MeshShapeC589b0@@QEBAHAEBUSubPartC589b0@@I@Z",
+        "?GetChildShape@ContainerC589b0@@QEBAPEAUChildShapeC589b0@@IAEAUShapeBufferC589b0@@@Z",
+        "?g_weldEpsC589b0@@3MA",
+        "?IsValidTriangleC589b0@@YA?AUBoolResultC589b0@@PEBX00M@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d184cb1b393b481a9ca5c21ac96919e31f74fa250ba2fd029abf8c8f9081200.json",
+  "versions": [
+    {
+      "sha256": "5d184cb1b393b481a9ca5c21ac96919e31f74fa250ba2fd029abf8c8f9081200",
+      "base": null,
+      "added": [
+        "?OpenMenu_Impl@GiftMenu@@SAXPEAVActor@@0PEAV?$BSTSmartPointer@VIGiftMenuScriptCallback@@@@PEAVBGSListForm@@_N3@Z",
+        "?g_callbackFn3256690@@3V?$BSTSmartPointer@VIGiftMenuScriptCallback@@@@A",
+        "?GetActorHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?g_gifterHandle3256688@@3V?$BSPointerHandle@VActor@@@@A",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_receiverHandle325668c@@3V?$BSPointerHandle@VActor@@@@A",
+        "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "?g_showStolenItems32565c0@@3_NA",
+        "?g_filterList32565b8@@3PEAVBGSListForm@@EA",
+        "?g_flag20bac10@@3_NA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z"
+      ]
+    }
+  ]
+}

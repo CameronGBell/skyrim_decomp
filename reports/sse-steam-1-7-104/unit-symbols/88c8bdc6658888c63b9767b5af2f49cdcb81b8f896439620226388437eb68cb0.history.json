@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/88c8bdc6658888c63b9767b5af2f49cdcb81b8f896439620226388437eb68cb0.json",
+  "versions": [
+    {
+      "sha256": "88c8bdc6658888c63b9767b5af2f49cdcb81b8f896439620226388437eb68cb0",
+      "base": null,
+      "added": [
+        "?ClearTracks@hkbGeneratorOutput@@QEAAXXZ",
+        "?g_maxFloats1867480@@3UhkVector4@@B"
+      ]
+    }
+  ]
+}

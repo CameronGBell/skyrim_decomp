@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterWeatherNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z": {
+      "rva": 10894896,
+      "size": 1637
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "?kWeatherScriptName_182af30@@3QBDB": {
+      "rva": 25341744,
+      "size": null
+    },
+    "?kReleaseOverrideName_19b2188@@3QBDB": {
+      "rva": 26943880,
+      "size": null
+    },
+    "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z": {
+      "rva": 21668080,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@X@BSScript@@6B@": {
+      "rva": 26861152,
+      "size": null
+    },
+    "?WeatherReleaseOverride_a651b0@@YAXXZ": {
+      "rva": 10899888,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@PEAVTESWeather@@@BSScript@@6B@": {
+      "rva": 26942736,
+      "size": null
+    },
+    "?kGetCurrentWeatherName_19b2198@@3QBDB": {
+      "rva": 26943896,
+      "size": null
+    },
+    "?WeatherGetCurrentWeather_a65130@@YAXXZ": {
+      "rva": 10899760,
+      "size": null
+    },
+    "?Get@?$ScriptTypeOf@PEAVTESWeather@@@BSScript@@SA?AVScriptType_a30a20@2@PEAVIVirtualMachine@2@@Z": {
+      "rva": 10899536,
+      "size": null
+    },
+    "?kGetOutgoingWeatherName_19b21b0@@3QBDB": {
+      "rva": 26943920,
+      "size": null
+    },
+    "?WeatherGetOutgoingWeather_a65170@@YAXXZ": {
+      "rva": 10899824,
+      "size": null
+    },
+    "?kGetCurrentWeatherTransitionName_19b21c8@@3QBDB": {
+      "rva": 26943944,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@M@BSScript@@6B@": {
+      "rva": 26871832,
+      "size": null
+    },
+    "?WeatherGetCurrentWeatherTransition_a65150@@YAXXZ": {
+      "rva": 10899792,
+      "size": null
+    },
+    "?kGetSkyModeName_19b21e8@@3QBDB": {
+      "rva": 26943976,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@I@BSScript@@6B@": {
+      "rva": 26942928,
+      "size": null
+    },
+    "?WeatherGetSkyMode_a65190@@YAXXZ": {
+      "rva": 10899856,
+      "size": null
+    },
+    "?kFindWeatherName_19b21f8@@3QBDB": {
+      "rva": 26943992,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@PEAVTESWeather@@I@BSScript@@6B@": {
+      "rva": 26943120,
+      "size": null
+    },
+    "?WeatherFindWeather_a65110@@YAXXZ": {
+      "rva": 10899728,
+      "size": null
+    },
+    "?kForceActiveName_19b2208@@3QBDB": {
+      "rva": 26944008,
+      "size": null
+    },
+    "??_7?$NativeFunction1@VTESWeather@@X_N@BSScript@@6B@": {
+      "rva": 26943312,
+      "size": null
+    },
+    "?Functiona63d70@@YAXPEAVNativeVMa63d70@@IPEAVHosta63d70@@_N@Z": {
+      "rva": 10894704,
+      "size": null
+    },
+    "?kSetActiveName_19b10c0@@3QBDB": {
+      "rva": 26939584,
+      "size": null
+    },
+    "??_7?$NativeFunction2@VTESWeather@@X_N_N@BSScript@@6B@": {
+      "rva": 26943504,
+      "size": null
+    },
+    "?WeatherSetActive_a63d90@@YAXXZ": {
+      "rva": 10894736,
+      "size": null
+    },
+    "?kGetClassificationName_19b2218@@3QBDB": {
+      "rva": 26944024,
+      "size": null
+    },
+    "??_7?$NativeFunction0@VTESWeather@@H@BSScript@@6B@": {
+      "rva": 26943696,
+      "size": null
+    },
+    "?WeatherGetClassification_a63dd0@@YAXXZ": {
+      "rva": 10894800,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ": {
+      "rva": 21668672,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterWeatherNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "rva": "0xa63e30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kWeatherScriptName_182af30@@3QBDB",
+        "rva": "0x182af30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kReleaseOverrideName_19b2188@@3QBDB",
+        "rva": "0x19b2188",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "rva": "0x14aa0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@X@BSScript@@6B@",
+        "rva": "0x199de60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherReleaseOverride_a651b0@@YAXXZ",
+        "rva": "0xa651b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@PEAVTESWeather@@@BSScript@@6B@",
+        "rva": "0x19b1d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetCurrentWeatherName_19b2198@@3QBDB",
+        "rva": "0x19b2198",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherGetCurrentWeather_a65130@@YAXXZ",
+        "rva": "0xa65130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Get@?$ScriptTypeOf@PEAVTESWeather@@@BSScript@@SA?AVScriptType_a30a20@2@PEAVIVirtualMachine@2@@Z",
+        "rva": "0xa65050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetOutgoingWeatherName_19b21b0@@3QBDB",
+        "rva": "0x19b21b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherGetOutgoingWeather_a65170@@YAXXZ",
+        "rva": "0xa65170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetCurrentWeatherTransitionName_19b21c8@@3QBDB",
+        "rva": "0x19b21c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@M@BSScript@@6B@",
+        "rva": "0x19a0818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherGetCurrentWeatherTransition_a65150@@YAXXZ",
+        "rva": "0xa65150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetSkyModeName_19b21e8@@3QBDB",
+        "rva": "0x19b21e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@I@BSScript@@6B@",
+        "rva": "0x19b1dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherGetSkyMode_a65190@@YAXXZ",
+        "rva": "0xa65190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFindWeatherName_19b21f8@@3QBDB",
+        "rva": "0x19b21f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@PEAVTESWeather@@I@BSScript@@6B@",
+        "rva": "0x19b1e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherFindWeather_a65110@@YAXXZ",
+        "rva": "0xa65110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kForceActiveName_19b2208@@3QBDB",
+        "rva": "0x19b2208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@VTESWeather@@X_N@BSScript@@6B@",
+        "rva": "0x19b1f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona63d70@@YAXPEAVNativeVMa63d70@@IPEAVHosta63d70@@_N@Z",
+        "rva": "0xa63d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetActiveName_19b10c0@@3QBDB",
+        "rva": "0x19b10c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction2@VTESWeather@@X_N_N@BSScript@@6B@",
+        "rva": "0x19b2010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherSetActive_a63d90@@YAXXZ",
+        "rva": "0xa63d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetClassificationName_19b2218@@3QBDB",
+        "rva": "0x19b2218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@VTESWeather@@H@BSScript@@6B@",
+        "rva": "0x19b20d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WeatherGetClassification_a63dd0@@YAXXZ",
+        "rva": "0xa63dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ",
+        "rva": "0x14aa340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

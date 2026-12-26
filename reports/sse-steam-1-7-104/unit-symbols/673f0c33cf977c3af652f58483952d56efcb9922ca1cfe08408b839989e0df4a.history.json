@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/673f0c33cf977c3af652f58483952d56efcb9922ca1cfe08408b839989e0df4a.json",
+  "versions": [
+    {
+      "sha256": "673f0c33cf977c3af652f58483952d56efcb9922ca1cfe08408b839989e0df4a",
+      "base": null,
+      "added": [
+        "__real@5f800000",
+        "__real@42055554",
+        "__imp_Sleep",
+        "__real@5f000000",
+        "?Function65d160@@YAXXZ",
+        "?GetPerfCounter_65d160@@YA_KXZ",
+        "?g_lastCounter_65d160@@3_KA",
+        "?g_msPerTick_65d160@@3MA",
+        "?g_ticksPerMs_65d160@@3MA"
+      ]
+    }
+  ]
+}

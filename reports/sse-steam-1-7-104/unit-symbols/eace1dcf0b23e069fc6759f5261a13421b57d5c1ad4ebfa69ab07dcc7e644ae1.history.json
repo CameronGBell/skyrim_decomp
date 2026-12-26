@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eace1dcf0b23e069fc6759f5261a13421b57d5c1ad4ebfa69ab07dcc7e644ae1.json",
+  "versions": [
+    {
+      "sha256": "eace1dcf0b23e069fc6759f5261a13421b57d5c1ad4ebfa69ab07dcc7e644ae1",
+      "base": null,
+      "added": [
+        "?GetMachineAndIDFromTransitionInfo@@YA_NAEAVhkbStateMachine@@AEBVhkbBehaviorGraph@@AEBUTransitionInfo@1@AEAU?$BSTTuple@PEAVhkbStateMachine@@PEAVhkbBehaviorGraph@@@@AEAH@Z",
+        "?getStateIndex@hkbStateMachine@@QEBAHH@Z",
+        "?getGlobalTransitionData@hkbBehaviorGraph@@QEBAPEBVGlobalTransitionData@1@XZ",
+        "?getNodeTemplate@hkbBehaviorGraph@@QEBAPEBVhkbNode@@PEBV2@@Z",
+        "?getWithDefault@hkMapUint64@@QEBA_K_K0@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6c70674aabca07941c54d75fa343cc5775b540946a343ddab760045028ba9f21.json",
+  "versions": [
+    {
+      "sha256": "6c70674aabca07941c54d75fa343cc5775b540946a343ddab760045028ba9f21",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsInCombatWithGuard@CombatGroup@@QEBAPEAVActor@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

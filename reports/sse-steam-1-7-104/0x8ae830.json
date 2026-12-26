@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cb71fd9477adffb6f983efa3684789a9bc8ccb34aa0f52526deca051227f84e8",
+        "object_sha256": "991b1712eef1f08b0132bac37f24b43b797fc9eeeabf7756f6ee31913069aad9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51938618002,
     "rva": "0x8ae830",
     "schema": 2,
-    "source_sha256": "fd0508c559d46a10e80f244c873e325c2d1c9659f8de59dc8f03bbdf78d082c5",
+    "source_sha256": "8299fadf5935b1fd0bad19b422acbb1f11d3db31465e93c72008fdea6c5a4eb8",
     "status": "pass",
     "symbols": [
       "?SaveGame@DiveBombSpeedController@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "03cee5d150c1efebe4fcf899dc6e33d722fba95ba2414fd0f6d52b7dde7660fd",
           "code_sections": 3,
-          "object_sha256": "cb71fd9477adffb6f983efa3684789a9bc8ccb34aa0f52526deca051227f84e8"
+          "object_sha256": "991b1712eef1f08b0132bac37f24b43b797fc9eeeabf7756f6ee31913069aad9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
-          "source_revision": "fd0508c559d46a10e80f244c873e325c2d1c9659f8de59dc8f03bbdf78d082c5"
+          "source_revision": "8299fadf5935b1fd0bad19b422acbb1f11d3db31465e93c72008fdea6c5a4eb8"
         },
         "symbol_map_sha256": "4e31d91427720b5497d52b526f579b5e2d8f53f492a4883111400ffce0904f0f",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",
-    "digest": "fd0508c559d46a10e80f244c873e325c2d1c9659f8de59dc8f03bbdf78d082c5",
+    "digest": "8299fadf5935b1fd0bad19b422acbb1f11d3db31465e93c72008fdea6c5a4eb8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.cpp",

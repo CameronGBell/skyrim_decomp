@@ -1,0 +1,235 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "61331aab4c5d9d36d25edcdea9918bfe7b37aa7d9f407180f87a9c04c5519c7c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTArray_675110.h",
+          "reconstruction/gamebryo/nimain/NiAVObject_675110.h",
+          "reconstruction/gamebryo/nimain/NiNode_14e5f60.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_675110.h",
+          "reconstruction/gamebryo/nimain/NiPointer_1ff8e0.h",
+          "reconstruction/gamebryo/nimain/NiRefObject_786350.h",
+          "reconstruction/gamebryo/nimain/NiTArray_3fa4e0.h",
+          "reconstruction/skyrim_shared/extradata/BSExtraData_1872d0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.cpp",
+          "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.h",
+          "reconstruction/skyrim_shared/forms/TaskQueueInterface_189ea0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "1f0b22e8131e7d4c6ad71c73e40e5f0b698f3dc0",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "53d3d3fa7def354810e35cb6fdb7685729d3ea98",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1b8ba312811ead9f4f4f5db1a989c272989f3a11439a2c159d3ebbfbb22b43aa",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "bca392b7be9ab73929c79d0f4ed397040f8290de7773c2f024aaed94d7358210",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51947332287,
+    "rva": "0x189ea0",
+    "schema": 2,
+    "source_sha256": "e85a9fb7bce24a030b7ac5f0882371a5bf5da76fd667c3c878cbb70821f079a6",
+    "status": "pass",
+    "symbols": [
+      "??1ExtraAttachedArrows3D@@UEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1b8ba312811ead9f4f4f5db1a989c272989f3a11439a2c159d3ebbfbb22b43aa",
+      "normalized_sha256": "bca392b7be9ab73929c79d0f4ed397040f8290de7773c2f024aaed94d7358210",
+      "rva": 1613472,
+      "size": 362
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x189ea0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "bb593515a72457e52e8b995ef160a584989146daa6928626c2fdf741a6c0aac4",
+          "code_sections": 1,
+          "object_sha256": "61331aab4c5d9d36d25edcdea9918bfe7b37aa7d9f407180f87a9c04c5519c7c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 40,
+          "code_bytes_exact": 322,
+          "code_bytes_total": 362,
+          "eh": {
+            "bytes": 120,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 9,
+            "SECREL": 1
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1613472,
+          "size": 362,
+          "symbol": "??1ExtraAttachedArrows3D@@UEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.cpp",
+          "source_revision": "e85a9fb7bce24a030b7ac5f0882371a5bf5da76fd667c3c878cbb70821f079a6"
+        },
+        "symbol_map_sha256": "ac8b12ab64c8374522c2f5892dbc0b3e087b1afa74eb40ebc9ce1f313e191cee",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x189ea0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.cpp",
+    "digest": "e85a9fb7bce24a030b7ac5f0882371a5bf5da76fd667c3c878cbb70821f079a6",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTArray_675110.h",
+      "reconstruction/gamebryo/nimain/NiAVObject_675110.h",
+      "reconstruction/gamebryo/nimain/NiNode_14e5f60.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_675110.h",
+      "reconstruction/gamebryo/nimain/NiPointer_1ff8e0.h",
+      "reconstruction/gamebryo/nimain/NiRefObject_786350.h",
+      "reconstruction/gamebryo/nimain/NiTArray_3fa4e0.h",
+      "reconstruction/skyrim_shared/extradata/BSExtraData_1872d0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.cpp",
+      "reconstruction/skyrim_shared/extradata/ExtraAttachedArrows3D_189ea0.h",
+      "reconstruction/skyrim_shared/forms/TaskQueueInterface_189ea0.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/ac8b12ab64c8374522c2f5892dbc0b3e087b1afa74eb40ebc9ce1f313e191cee.json",
+    "sha256": "ac8b12ab64c8374522c2f5892dbc0b3e087b1afa74eb40ebc9ce1f313e191cee"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

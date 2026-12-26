@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ffcd64c67ceb40d7d6bccc6f1b0de29982a13145686d0a37ae9d8658f0a595c0",
+        "object_sha256": "9fe37507af28e37cb7d3727db2c9ba76a27bcb7a8280678909f36ba86ad1c607",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
@@ -38,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51940260264,
     "rva": "0x203310",
     "schema": 2,
-    "source_sha256": "cdb2fadcbb388ee5cbed18a8556dc16998cab1f48a51a874cc241f92faa8e850",
+    "source_sha256": "3d2e326c7e918115b164b806a709d135d40b55a3346766075d80712f4bcedf27",
     "status": "pass",
     "symbols": [
       "?Function203310@BGSDecalNode@@QEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "2724e6b7dd0be1d441d00ee9540f16e8a12fd0e5ad31650d98d6f0991cd12198",
           "code_sections": 1,
-          "object_sha256": "ffcd64c67ceb40d7d6bccc6f1b0de29982a13145686d0a37ae9d8658f0a595c0"
+          "object_sha256": "9fe37507af28e37cb7d3727db2c9ba76a27bcb7a8280678909f36ba86ad1c607"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
-          "source_revision": "cdb2fadcbb388ee5cbed18a8556dc16998cab1f48a51a874cc241f92faa8e850"
+          "source_revision": "3d2e326c7e918115b164b806a709d135d40b55a3346766075d80712f4bcedf27"
         },
         "symbol_map_sha256": "ca783dbeb7668c6802bf5e32236851006542df93ae4a0822aad2ffa0f8246dfd",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
-    "digest": "cdb2fadcbb388ee5cbed18a8556dc16998cab1f48a51a874cc241f92faa8e850",
+    "digest": "3d2e326c7e918115b164b806a709d135d40b55a3346766075d80712f4bcedf27",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00c33527c69be15f373cd9ff9183f186506221924755f7797662e24c0b751f8d.json",
+  "versions": [
+    {
+      "sha256": "00c33527c69be15f373cd9ff9183f186506221924755f7797662e24c0b751f8d",
+      "base": null,
+      "added": [
+        "?FindListPosition@PeakValueModifierEffect@@QEAAXXZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?GetBaseObject@ActiveEffect@@QEBAPEBUEffectSetting@@XZ",
+        "?Function5da3a0@PeakValueModifierEffect@@QEBA_NPEBV1@@Z",
+        "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+        "?Update@ActiveEffect@@UEAAXM@Z"
+      ]
+    }
+  ]
+}

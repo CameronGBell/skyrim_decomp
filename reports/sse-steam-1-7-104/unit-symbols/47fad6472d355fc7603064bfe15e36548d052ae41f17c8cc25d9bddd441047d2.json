@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CountDegenerate@MeshShapeC589b0@@QEBAHAEBUSubPartC589b0@@I@Z": {
+      "rva": 12945840,
+      "size": 167
+    },
+    "?GetChildShape@ContainerC589b0@@QEBAPEAUChildShapeC589b0@@IAEAUShapeBufferC589b0@@@Z": {
+      "rva": 12942176,
+      "size": null
+    },
+    "?g_weldEpsC589b0@@3MA": {
+      "rva": 34352440,
+      "size": null
+    },
+    "?IsValidTriangleC589b0@@YA?AUBoolResultC589b0@@PEBX00M@Z": {
+      "rva": 11790624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CountDegenerate@MeshShapeC589b0@@QEBAHAEBUSubPartC589b0@@I@Z",
+        "rva": "0xc589b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetChildShape@ContainerC589b0@@QEBAPEAUChildShapeC589b0@@IAEAUShapeBufferC589b0@@@Z",
+        "rva": "0xc57b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_weldEpsC589b0@@3MA",
+        "rva": "0x20c2d38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValidTriangleC589b0@@YA?AUBoolResultC589b0@@PEBX00M@Z",
+        "rva": "0xb3e920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

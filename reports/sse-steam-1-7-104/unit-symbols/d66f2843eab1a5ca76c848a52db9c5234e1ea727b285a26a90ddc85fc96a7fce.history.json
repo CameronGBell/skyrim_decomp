@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d66f2843eab1a5ca76c848a52db9c5234e1ea727b285a26a90ddc85fc96a7fce.json",
+  "versions": [
+    {
+      "sha256": "d66f2843eab1a5ca76c848a52db9c5234e1ea727b285a26a90ddc85fc96a7fce",
+      "base": null,
+      "added": [
+        "?Update@BGSProcedureHover_4748b0@@QEAAXPEAUHoverContext_4748b0@@PEAUHoverFlags_4748b0@@@Z",
+        "?GetParam@ProcedureParams_4748b0@@QEAAPEAUFloatParam_4748b0@@IPEAX@Z",
+        "?SetPosition@Actor_4748b0@@QEAAXAEBVNiPoint3@@@Z",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue_3242650@@3PEAVTaskQueue_4748b0@@EA",
+        "?QueueMoveTo@TaskQueue_4748b0@@QEAAXPEAVActor_4748b0@@PEBVNiPoint3@@M_N@Z",
+        "?SetRotationZ@Actor_4748b0@@QEAAXM@Z",
+        "?Function6a4530@Actor_4748b0@@QEAAXH@Z",
+        "?MoveRefToNewSpace@Actor_4748b0@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z"
+      ]
+    }
+  ]
+}

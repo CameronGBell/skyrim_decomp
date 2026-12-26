@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f30d9860bf25d640af0f1751005486a79777a0e2eb41ad6790c0bc5a61e5647.json",
+  "versions": [
+    {
+      "sha256": "1f30d9860bf25d640af0f1751005486a79777a0e2eb41ad6790c0bc5a61e5647",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?Interpolate@NiEulerRotKey_f6e150@@SAXMPEAUNiAnimationKey_f6e150@@PEBU2@PEAX@Z",
+        "?GenInterp@NiFloatKey_f6e150@@SAMMPEAU1@W4KeyType@NiAnimationKey_f6e150@@IAEAIE@Z",
+        "__libm_sse2_sincosf_"
+      ]
+    }
+  ]
+}

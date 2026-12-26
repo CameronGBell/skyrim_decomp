@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e99485404a9cc6b07d470152ec04ae1356e0af1bd6f1c4bee50233dfa5e610f2",
+        "object_sha256": "78b0fe676bf3eb0ec5d785969dca2519995efd738595d06ee20f03e0da261002",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsmain/Setting450e00.h",
           "reconstruction/bsscript/Actor_6b6a90.h",
@@ -53,7 +54,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d6be8cb66a9ca200c487be23dc0c0fa6400837b3",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -64,7 +65,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "5eeed3336e6992d8ec62a6f8f6727d3c33627534",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +78,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51881914603,
+    "run_id": 51938618002,
     "rva": "0x7aa3f0",
     "schema": 2,
-    "source_sha256": "457d12b15afe8ea620fea562d9c9af207836b255062f9ab73e2d6858fe32481b",
+    "source_sha256": "8929658e79428c1872e18d11937fbb0c42c34bfdc071e4c396cfeddf58fa7d9c",
     "status": "pass",
     "symbols": [
       "?BuildForwardRequest@MovementPlannerAgentWarp@@QEAA_NAEAV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingRequest@@@Z"
@@ -116,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "92d1993b627ffa0390bd530c57d479405f8edde1704779f3945e07d77cbb214f",
           "code_sections": 1,
-          "object_sha256": "e99485404a9cc6b07d470152ec04ae1356e0af1bd6f1c4bee50233dfa5e610f2"
+          "object_sha256": "78b0fe676bf3eb0ec5d785969dca2519995efd738595d06ee20f03e0da261002"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementPlannerAgentWarp_7aa3f0.cpp",
-          "source_revision": "457d12b15afe8ea620fea562d9c9af207836b255062f9ab73e2d6858fe32481b"
+          "source_revision": "8929658e79428c1872e18d11937fbb0c42c34bfdc071e4c396cfeddf58fa7d9c"
         },
         "symbol_map_sha256": "57adbd38408c935a0656b9e77bbf3ebee01ec1e2a3091627f3d19459ee92ba98",
         "target": {
@@ -194,11 +195,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementPlannerAgentWarp_7aa3f0.cpp",
-    "digest": "457d12b15afe8ea620fea562d9c9af207836b255062f9ab73e2d6858fe32481b",
+    "digest": "8929658e79428c1872e18d11937fbb0c42c34bfdc071e4c396cfeddf58fa7d9c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsmain/Setting450e00.h",
       "reconstruction/bsscript/Actor_6b6a90.h",

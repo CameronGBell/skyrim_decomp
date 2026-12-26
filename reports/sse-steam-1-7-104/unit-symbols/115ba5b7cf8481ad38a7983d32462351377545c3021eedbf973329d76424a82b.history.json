@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/115ba5b7cf8481ad38a7983d32462351377545c3021eedbf973329d76424a82b.json",
+  "versions": [
+    {
+      "sha256": "115ba5b7cf8481ad38a7983d32462351377545c3021eedbf973329d76424a82b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessRemovedReferences@NavMeshObstacleManager@@QEAAXXZ",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?RemoveFirstEqualFast@@YA_NAEAV?$BSTArray@V?$NiPointer@VBSNavmeshObstacleData@@@@VBSTArrayHeapAllocator@@@@AEBV?$NiPointer@VBSNavmeshObstacleData@@@@@Z",
+        "?ReallyRemoveObstaclesForReference@NavMeshObstacleManager@@QEAAXI@Z",
+        "??1?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

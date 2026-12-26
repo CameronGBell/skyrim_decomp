@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@44160000": {
+      "rva": 28688316,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3fc00000": {
+      "rva": 28687916,
+      "size": null
+    },
+    "__real@40000000": {
+      "rva": 28687940,
+      "size": null
+    },
+    "?UpdateFade@BSFadeNode@@QEAA_NMAEBUFadeViewpoint@@@Z": {
+      "rva": 21913968,
+      "size": 703
+    },
+    "?ComputeFadeAlpha@BSFadeNode@@QEAAMAEBUFadeViewpoint@@AEAM@Z": {
+      "rva": 21917984,
+      "size": null
+    },
+    "?UpdateFadeLevel@BSFadeNode@@QEAAXM@Z": {
+      "rva": 21914688,
+      "size": null
+    },
+    "?g_fadeFrame20d6690@@3HA": {
+      "rva": 34432656,
+      "size": null
+    },
+    "?g_fadeInAlpha20d6674@@3MA": {
+      "rva": 34432628,
+      "size": null
+    },
+    "?g_fadeOutAlpha20d6678@@3MA": {
+      "rva": 34432632,
+      "size": null
+    },
+    "?g_frameSeconds20d68d4@@3MA": {
+      "rva": 34433236,
+      "size": null
+    },
+    "?g_fadeToTargetSeconds33d3c14@@3MA": {
+      "rva": 54344724,
+      "size": null
+    },
+    "?g_maxFadeStep20d668c@@3MA": {
+      "rva": 34432652,
+      "size": null
+    },
+    "?g_fadeInSeconds20d666c@@3MA": {
+      "rva": 34432620,
+      "size": null
+    },
+    "?g_fadeOutSeconds20d6670@@3MA": {
+      "rva": 34432624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@44160000",
+        "rva": "0x1b5bfbc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3fc00000",
+        "rva": "0x1b5be2c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40000000",
+        "rva": "0x1b5be44",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateFade@BSFadeNode@@QEAA_NMAEBUFadeViewpoint@@@Z",
+        "rva": "0x14e6170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeFadeAlpha@BSFadeNode@@QEAAMAEBUFadeViewpoint@@AEAM@Z",
+        "rva": "0x14e7120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateFadeLevel@BSFadeNode@@QEAAXM@Z",
+        "rva": "0x14e6440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeFrame20d6690@@3HA",
+        "rva": "0x20d6690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeInAlpha20d6674@@3MA",
+        "rva": "0x20d6674",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeOutAlpha20d6678@@3MA",
+        "rva": "0x20d6678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameSeconds20d68d4@@3MA",
+        "rva": "0x20d68d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeToTargetSeconds33d3c14@@3MA",
+        "rva": "0x33d3c14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_maxFadeStep20d668c@@3MA",
+        "rva": "0x20d668c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeInSeconds20d666c@@3MA",
+        "rva": "0x20d666c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fadeOutSeconds20d6670@@3MA",
+        "rva": "0x20d6670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

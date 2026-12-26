@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/969cd0f16d451c54915baf8b523a165b43c2d507d448f888d0dcb6effc2fff23.json",
+  "versions": [
+    {
+      "sha256": "969cd0f16d451c54915baf8b523a165b43c2d507d448f888d0dcb6effc2fff23",
+      "base": null,
+      "added": [
+        "?Function53bcf0@BGSStoryTeller@@QEAAXXZ",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?gBGSSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA",
+        "?GetChange@BGSSaveLoadGame@@QEBA_NPEAUTESForm@@I@Z",
+        "?g_storyTeller@@3PEAVBGSStoryTeller@@EA",
+        "?Function539830@BGSStoryTeller@@QEBA_NPEBVTESQuest@@@Z",
+        "?Function3d3d10@TESQuest@@QEAA_NPEAX0PEA_N@Z",
+        "?BeginStartUpQuest@BGSStoryTeller@@QEAAXPEAVTESQuest@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Update@PathFollower_11d4650@@QEAAXPEAX@Z": {
+      "rva": 18695760,
+      "size": 357
+    },
+    "?LockForWrite@BSReadWriteLock@@QEAAXXZ": {
+      "rva": 13513424,
+      "size": null
+    },
+    "??0QueueItem_11d4650@@QEAA@XZ": {
+      "rva": 18819536,
+      "size": null
+    },
+    "?Pop@Queue_11d4650@@QEAA_NPEAUQueueItem_11d4650@@@Z": {
+      "rva": 18820288,
+      "size": null
+    },
+    "?OnSolution@PathFollower_11d4650@@QEAAXPEAVPathingSolutionPtr_11d4650@@@Z": {
+      "rva": 18696832,
+      "size": null
+    },
+    "?Cancel@PathFollower_11d4650@@QEAAX_N@Z": {
+      "rva": 18698432,
+      "size": null
+    },
+    "??1PathingSolution_11d4650@@QEAA@XZ": {
+      "rva": 18707200,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?g_checkTag_11d4650@@3EA": {
+      "rva": 53807440,
+      "size": null
+    },
+    "?Complete@PathFollower_11d4650@@QEAAXXZ": {
+      "rva": 18698080,
+      "size": null
+    },
+    "?UpdateActive@PathFollower_11d4650@@QEAAXPEAX@Z": {
+      "rva": 18696320,
+      "size": null
+    },
+    "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ": {
+      "rva": 13514016,
+      "size": null
+    },
+    "??1BSWriteLockGuard@@QEAA@XZ": {
+      "rva": 1553840,
+      "size": null
+    },
+    "??1QueueItem_11d4650@@QEAA@XZ": {
+      "rva": 7455728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@PathFollower_11d4650@@QEAAXPEAX@Z",
+        "rva": "0x11d4650",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "rva": "0xce32d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueueItem_11d4650@@QEAA@XZ",
+        "rva": "0x11f29d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pop@Queue_11d4650@@QEAA_NPEAUQueueItem_11d4650@@@Z",
+        "rva": "0x11f2cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnSolution@PathFollower_11d4650@@QEAAXPEAVPathingSolutionPtr_11d4650@@@Z",
+        "rva": "0x11d4a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cancel@PathFollower_11d4650@@QEAAX_N@Z",
+        "rva": "0x11d50c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathingSolution_11d4650@@QEAA@XZ",
+        "rva": "0x11d7300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_checkTag_11d4650@@3EA",
+        "rva": "0x3350950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Complete@PathFollower_11d4650@@QEAAXXZ",
+        "rva": "0x11d4f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateActive@PathFollower_11d4650@@QEAAXPEAX@Z",
+        "rva": "0x11d4880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "rva": "0xce3520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSWriteLockGuard@@QEAA@XZ",
+        "rva": "0x17b5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1QueueItem_11d4650@@QEAA@XZ",
+        "rva": "0x71c3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

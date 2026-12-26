@@ -19,6 +19,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline helper with early returns",
+        "match variable with if/else",
+        "ternary and equality spellings",
+        "flat body"
+      ],
+      "still_differs": "the target computes the match flag separately for the failed and the successful lookup; ours merges both into one exclusive-or test",
+      "suspected_cause": "a source shape of the lookup and compare not yet found; the shared BGSLocation.h keeps the needed fields in filler and SpecialRefData is modelled in unmapped/support/BGSLocation_2996b0.h",
+      "best_similarity": 63.3,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

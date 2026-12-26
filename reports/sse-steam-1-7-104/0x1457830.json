@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5e395224f5f3115597ec0c8572e40f2bdf3e542cf154f90c4fb1857b45ee082e",
+        "object_sha256": "4657408a624bfd95e35cac6741065c4347208df719fd1ea1097ff29b5420a7b1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/std/StdVector1457830.cpp",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7fb18d0f77c95c0ee03cd85a6ec7ee57c697cb53",
+    "base_sha": "9f2ea300a6cbfafe831e1359749f6d8d8655f51f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "1ad833c7b33bc16da03580edf3a2fbd1809d8b9d",
+    "head_sha": "a3f80bb73cd609ae0df0951c79a89f780a5e77ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51916808948,
+    "run_id": 51946425966,
     "rva": "0x1457830",
     "schema": 2,
-    "source_sha256": "050d364152c60a99784d5c30f490345379f89a2b1b8dfa7a4b75dd2030fbd4ea",
+    "source_sha256": "dd0c95382d9740b4f4a62dd0c7cbc6247e0de22a6e2e5feed875f478bb46a503",
     "status": "pass",
     "symbols": [
       "?reserve@?$vector@UStdVector1457830@@V?$StdAllocator@UStdVector1457830@@@impl@bnet@@@std@@QEAAX_K@Z"
@@ -83,7 +83,7 @@
     "unit": "reconstruction/std/StdVector1457830.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6, claude-opus-5-5 and claude-sonnet-5-5",
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-5",
   "function_id": "sse-steam-1-7-104-0x1457830",
   "match_record_schema": 2,
   "notes": [
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "0bc3e220d36957eedd431bae00c2ce2449b88ff27174fc6b345ec5e31c008f8a",
           "code_sections": 1,
-          "object_sha256": "5e395224f5f3115597ec0c8572e40f2bdf3e542cf154f90c4fb1857b45ee082e"
+          "object_sha256": "4657408a624bfd95e35cac6741065c4347208df719fd1ea1097ff29b5420a7b1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/std/StdVector1457830.cpp",
-          "source_revision": "050d364152c60a99784d5c30f490345379f89a2b1b8dfa7a4b75dd2030fbd4ea"
+          "source_revision": "dd0c95382d9740b4f4a62dd0c7cbc6247e0de22a6e2e5feed875f478bb46a503"
         },
         "symbol_map_sha256": "ab838f6c3f257383291738bcff29315a07752eb8ad7d711ee9e403d58427824e",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/std/StdVector1457830.cpp",
-    "digest": "050d364152c60a99784d5c30f490345379f89a2b1b8dfa7a4b75dd2030fbd4ea",
+    "digest": "dd0c95382d9740b4f4a62dd0c7cbc6247e0de22a6e2e5feed875f478bb46a503",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/std/StdVector1457830.cpp",

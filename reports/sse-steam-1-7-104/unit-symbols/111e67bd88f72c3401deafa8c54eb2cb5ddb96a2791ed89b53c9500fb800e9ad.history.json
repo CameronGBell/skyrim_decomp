@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/111e67bd88f72c3401deafa8c54eb2cb5ddb96a2791ed89b53c9500fb800e9ad.json",
+  "versions": [
+    {
+      "sha256": "111e67bd88f72c3401deafa8c54eb2cb5ddb96a2791ed89b53c9500fb800e9ad",
+      "base": null,
+      "added": [
+        "?VisitGlyphsB70@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z",
+        "?VisitGlyphsE8@GlyphCache_e9f9a0@@QEBAXPEAVGlyphVisitor_e9f9a0@@@Z"
+      ]
+    }
+  ]
+}

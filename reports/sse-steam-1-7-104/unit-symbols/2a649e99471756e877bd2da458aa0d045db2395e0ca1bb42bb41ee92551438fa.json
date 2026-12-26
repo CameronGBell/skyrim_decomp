@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function851910@CombatManager_851910@@QEAAX_N@Z": {
+      "rva": 8722704,
+      "size": 225
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?Function8197f0@CombatGroup851910@@QEAA_NXZ": {
+      "rva": 8493040,
+      "size": null
+    },
+    "?Function818570@CombatGroup851910@@QEAAXXZ": {
+      "rva": 8488304,
+      "size": null
+    },
+    "?g_timeDelta3275608@@3MA": {
+      "rva": 52909576,
+      "size": null
+    },
+    "?g_processLists3230778@@3PEAVProcessLists776910@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?g_vats31a5720@@3PEAVVATS8082d0@@EA": {
+      "rva": 52057888,
+      "size": null
+    },
+    "?Function8082d0@VATS8082d0@@QEAAMXZ": {
+      "rva": 8422096,
+      "size": null
+    },
+    "?Function776910@ProcessLists776910@@QEAAXM@Z": {
+      "rva": 7825680,
+      "size": null
+    },
+    "?Function864270@Threads864270@@QEAAXXZ": {
+      "rva": 8798832,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function851910@CombatManager_851910@@QEAAX_N@Z",
+        "rva": "0x851910",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8197f0@CombatGroup851910@@QEAA_NXZ",
+        "rva": "0x8197f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function818570@CombatGroup851910@@QEAAXXZ",
+        "rva": "0x818570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timeDelta3275608@@3MA",
+        "rva": "0x3275608",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_processLists3230778@@3PEAVProcessLists776910@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vats31a5720@@3PEAVVATS8082d0@@EA",
+        "rva": "0x31a5720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8082d0@VATS8082d0@@QEAAMXZ",
+        "rva": "0x8082d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function776910@ProcessLists776910@@QEAAXM@Z",
+        "rva": "0x776910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function864270@Threads864270@@QEAAXXZ",
+        "rva": "0x864270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

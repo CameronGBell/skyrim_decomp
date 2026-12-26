@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0845ca99e53e3ef64bf90bb1af4ad73c175ade80cd5a74597bfdf718e7d388d.json",
+  "versions": [
+    {
+      "sha256": "a0845ca99e53e3ef64bf90bb1af4ad73c175ade80cd5a74597bfdf718e7d388d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function450f40@@YA_NPEAUSelf_450f40@@AEBV?$NiPointer@VRefObject_450f40@@@@PEAX@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VRefObject_450f40@@@@SA_NAEBV?$BSPointerHandle@VRefObject_450f40@@@@AEAV?$NiPointer@VRefObject_450f40@@@@@Z",
+        "?g_defaultRadius_20a0280@@3MA",
+        "?GetActorRadius_2ffd70@@YAMPEAVRefObject_450f40@@@Z",
+        "?CheckDistance_449940@@YA_NPEAVRefObject_450f40@@PEAXM@Z",
+        "??1AutoMemContext_450f40@@QEAA@XZ",
+        "??1?$NiPointer@VRefObject_450f40@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

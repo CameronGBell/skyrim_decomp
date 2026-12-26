@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc8c406994b57c9d764134c10e65596f7a3369843cc1d969232a6e60de48a0a1.json",
+  "versions": [
+    {
+      "sha256": "dc8c406994b57c9d764134c10e65596f7a3369843cc1d969232a6e60de48a0a1",
+      "base": null,
+      "added": [
+        "?CheckValidity@PoseValidator_aa0950@@QEBA?AUBool_aa0950@@XZ",
+        "?IsFinite@QsTransform_aa0950@@QEBA?AUBool_aa0950@@XZ"
+      ]
+    }
+  ]
+}

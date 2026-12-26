@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/75f0826b360c7b25e674612cb4ec7a9adf3358306fd0d9cd37230245059a3483.json",
+  "versions": [
+    {
+      "sha256": "75f0826b360c7b25e674612cb4ec7a9adf3358306fd0d9cd37230245059a3483",
+      "base": null,
+      "added": [
+        "?MoveFormatOfEnd@TextParagraph_e45d40@@QEAAXXZ",
+        "?Insert@ParagraphFormats_e45d40@@QEAAX_K0@Z",
+        "?Remove@GFxParagraphFormats@@QEAAX_K0@Z"
+      ]
+    }
+  ]
+}

@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7a7c2cd214c1e0ab925ccb8cb079b53553ebb5e5c22ba6678f6fe0a0fbb957ed",
+        "object_sha256": "713563b066e3a1e234f62cc1c6aabd5a1dca5962dcc3fc15dd1c2658f16c87bc",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/skyrim_shared/world/BGSTerrainManager.h",
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51940260264,
     "rva": "0x3b7b80",
     "schema": 2,
-    "source_sha256": "d0675da4c552c16b68ecaa7aba57b6a6ebb8338a8ec186945146b6c1fe6754da",
+    "source_sha256": "1537220235e0262e939a876f0183110b6993ac43c17abcfd8b1fd132511e75aa",
     "status": "pass",
     "symbols": [
       "?Function3b7b80@Owner3b7b80@@QEAAPEAXPEBX_N@Z"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "5fc24baa99d000278c474379bd12ab93c087148ecfde85bef45dbb7543bd8e8e",
           "code_sections": 1,
-          "object_sha256": "7a7c2cd214c1e0ab925ccb8cb079b53553ebb5e5c22ba6678f6fe0a0fbb957ed"
+          "object_sha256": "713563b066e3a1e234f62cc1c6aabd5a1dca5962dcc3fc15dd1c2658f16c87bc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/Owner3b7b80.cpp",
-          "source_revision": "d0675da4c552c16b68ecaa7aba57b6a6ebb8338a8ec186945146b6c1fe6754da"
+          "source_revision": "1537220235e0262e939a876f0183110b6993ac43c17abcfd8b1fd132511e75aa"
         },
         "symbol_map_sha256": "aeed8306ceee8dc2110ceda70b8d591fb3dc59c36e9146ebde1646ad9c526654",
         "target": {
@@ -179,9 +180,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/Owner3b7b80.cpp",
-    "digest": "d0675da4c552c16b68ecaa7aba57b6a6ebb8338a8ec186945146b6c1fe6754da",
+    "digest": "1537220235e0262e939a876f0183110b6993ac43c17abcfd8b1fd132511e75aa",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/skyrim_shared/world/BGSTerrainManager.h",

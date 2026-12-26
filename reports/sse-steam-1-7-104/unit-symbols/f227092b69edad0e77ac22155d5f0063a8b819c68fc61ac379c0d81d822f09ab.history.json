@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f227092b69edad0e77ac22155d5f0063a8b819c68fc61ac379c0d81d822f09ab.json",
+  "versions": [
+    {
+      "sha256": "f227092b69edad0e77ac22155d5f0063a8b819c68fc61ac379c0d81d822f09ab",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Function5e5380@@YAPEAVValueModifierEffect@@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??2@YAPEAX_K@Z",
+        "??0ValueModifierEffect@@QEAA@PEAVMagicTarget@@PEAVMagicItem@@PEAVEffect@@@Z",
+        "??_7DemoralizeEffect@@6B@",
+        "??_7TurnUndeadEffect@@6B@",
+        "??_7RallyEffect@@6B@",
+        "??_7CalmEffect@@6B@",
+        "??_7FrenzyEffect@@6B@",
+        "??_7BanishEffect@@6B@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

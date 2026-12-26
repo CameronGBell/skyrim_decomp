@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/689e55ff834adc40c5a1749ed0b50c8023e31dc204f310cfa81953df83ea735d.json",
+  "versions": [
+    {
+      "sha256": "689e55ff834adc40c5a1749ed0b50c8023e31dc204f310cfa81953df83ea735d",
+      "base": null,
+      "added": [
+        "local-w5srz3jm-dh2esmh2-5t2ealjg-te2rphd7-e43ygf7m-igor6soc-sxmq",
+        "?Function8e7cf0@Owner8e7cf0@@SAIXZ",
+        "??_7?$AutoRegisterPathBuilderFactory_8a010@VCombatPathingRequestStandard@@VCombatPathingRequestBuilder@@@@6B@",
+        "local-mon5godz-u7qhxlpa-d6ewuly6-ojzvedjo-dgrsqzn2-37zlkqmb-2qra",
+        "?GetSingleton@PathBuilderFactoryManager@@SAPEAV1@XZ",
+        "?SetAtImpl@PathBuilderFactoryTable@@QEAA_NAEBIAEBQEAVIPathBuilderFactoryBase@@AEAUPreviousFactoryIgnorer@@@Z",
+        "local-rwd4lc7d-3fh5hi6k-f4bw5py6-z7omoh6t-iibinbxs-sfkuoydl-pfna",
+        "atexit",
+        "??1CombatPathingRequestBuilder@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

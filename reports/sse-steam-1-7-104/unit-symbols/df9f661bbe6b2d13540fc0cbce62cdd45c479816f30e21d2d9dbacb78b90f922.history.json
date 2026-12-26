@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df9f661bbe6b2d13540fc0cbce62cdd45c479816f30e21d2d9dbacb78b90f922.json",
+  "versions": [
+    {
+      "sha256": "df9f661bbe6b2d13540fc0cbce62cdd45c479816f30e21d2d9dbacb78b90f922",
+      "base": null,
+      "added": [
+        "?IsUsableTransformbef280@@YA_NHAEBUTransformViewbef280@@@Z",
+        "?IsUnit4@QuadVectorbef280@@QEBA?AUhkBool@@XZ",
+        "?IsFinite3@QuadVectorbef280@@QEBA?AUhkBool@@XZ"
+      ]
+    }
+  ]
+}

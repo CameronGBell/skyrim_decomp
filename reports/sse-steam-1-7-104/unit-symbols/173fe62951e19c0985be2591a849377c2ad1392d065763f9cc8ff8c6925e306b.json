@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_WaitForSingleObject": {
+      "rva": 24937512,
+      "size": null
+    },
+    "__imp_TerminateThread": {
+      "rva": 24937576,
+      "size": null
+    },
+    "__imp_ReleaseSemaphore": {
+      "rva": 24937520,
+      "size": null
+    },
+    "?Functionea6920@@YA_NXZ": {
+      "rva": 15362336,
+      "size": 288
+    },
+    "?g_initialized_ea6920@@3EA": {
+      "rva": 52951136,
+      "size": null
+    },
+    "?StopWorkers_ea6920@@YAXXZ": {
+      "rva": 15353504,
+      "size": null
+    },
+    "?g_threadA_ea6920@@3PEAXEA": {
+      "rva": 52951120,
+      "size": null
+    },
+    "?g_flagA_ea6920@@3_NA": {
+      "rva": 52951139,
+      "size": null
+    },
+    "?g_flagB_ea6920@@3_NA": {
+      "rva": 52951138,
+      "size": null
+    },
+    "?g_workerThreads_ea6920@@3PAPEAXA": {
+      "rva": 52955056,
+      "size": null
+    },
+    "?g_semaphore_ea6920@@3PEAXEA": {
+      "rva": 52955216,
+      "size": null
+    },
+    "?g_flagC_ea6920@@3_NA": {
+      "rva": 52951140,
+      "size": null
+    },
+    "?g_threadB_ea6920@@3PEAXEA": {
+      "rva": 52951128,
+      "size": null
+    },
+    "?Cleanup_ea6920@@YAXXZ": {
+      "rva": 15354512,
+      "size": null
+    },
+    "?g_ptrA_ea6920@@3PEAXEA": {
+      "rva": 52956568,
+      "size": null
+    },
+    "?g_ptrB_ea6920@@3PEAXEA": {
+      "rva": 52956560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_WaitForSingleObject",
+        "rva": "0x17c8428",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TerminateThread",
+        "rva": "0x17c8468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_ReleaseSemaphore",
+        "rva": "0x17c8430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionea6920@@YA_NXZ",
+        "rva": "0xea6920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_initialized_ea6920@@3EA",
+        "rva": "0x327f860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StopWorkers_ea6920@@YAXXZ",
+        "rva": "0xea46a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadA_ea6920@@3PEAXEA",
+        "rva": "0x327f850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagA_ea6920@@3_NA",
+        "rva": "0x327f863",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagB_ea6920@@3_NA",
+        "rva": "0x327f862",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_workerThreads_ea6920@@3PAPEAXA",
+        "rva": "0x32807b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_semaphore_ea6920@@3PEAXEA",
+        "rva": "0x3280850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flagC_ea6920@@3_NA",
+        "rva": "0x327f864",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadB_ea6920@@3PEAXEA",
+        "rva": "0x327f858",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup_ea6920@@YAXXZ",
+        "rva": "0xea4a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ptrA_ea6920@@3PEAXEA",
+        "rva": "0x3280d98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ptrB_ea6920@@3PEAXEA",
+        "rva": "0x3280d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

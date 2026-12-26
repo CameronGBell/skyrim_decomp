@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/83d30d8cf5bcb0665ef95443a6c987efcb0997e4e2ac54be5bd5b5f56b4aa861.json",
+  "versions": [
+    {
+      "sha256": "83d30d8cf5bcb0665ef95443a6c987efcb0997e4e2ac54be5bd5b5f56b4aa861",
+      "base": null,
+      "added": [
+        "?ReallocInPlace@Granulator_11a5080@@QEAA_NPEAX_K11@Z",
+        "?FindLeEq@?$RadixTree_11a5080@UTreeSeg_11a5080@@@@QEBAPEBUTreeSeg_11a5080@@_K@Z",
+        "?ReallocInPlace@AllocLite_11a5080@@QEAA?AW4ReallocResult@1@PEAUTreeSeg_11a5080@@PEAX_K22@Z",
+        "?TrimAt@AllocLite_11a5080@@QEAA_NPEAUTreeSeg_11a5080@@PEAE@Z",
+        "?Extend@AllocLite_11a5080@@QEAAXPEAUTreeSeg_11a5080@@_K@Z"
+      ]
+    }
+  ]
+}

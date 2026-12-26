@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bacfcb89f7250f9ee99f3e254ad1c2f04cfc7aad35fbbeea30e3c5c4e4656ae3.json",
+  "versions": [
+    {
+      "sha256": "bacfcb89f7250f9ee99f3e254ad1c2f04cfc7aad35fbbeea30e3c5c4e4656ae3",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "?PerturbOne@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KEAEBUINTEndPntPair@2@AEAU52@MH@Z",
+        "?ms_aInfo@D3DX_BC6H@DirectX@@0QBUModeInfo@12@B",
+        "?MapColorsQuantized@D3DX_BC6H@DirectX@@AEBAMPEBUEncodeParams@12@QEBVINTColor@2@_KAEBUINTEndPntPair@2@@Z"
+      ]
+    }
+  ]
+}

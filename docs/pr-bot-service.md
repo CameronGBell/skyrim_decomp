@@ -59,9 +59,11 @@ place to the next PR. In the first hour it is looked at again every one to five 
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
 work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
-says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+says `PR #N failed: ...; no other PR starts`. The hold lasts 30 minutes at most for each head, counted from its first fault
+and kept across restarts (`fault-holds.json`; a head that gets past its fault is forgotten): a fault that outlasts it is that PR's more often than the bot's, so the others go on
+while it is still retried. Before that, the hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
-and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
+and if other PRs are ready to start, even after the hold has ended, it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
 later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
@@ -344,7 +346,8 @@ When the poll loop starts no new turn, or a status update does not finish, for a
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
 The bot does nothing while its host sleeps. On Windows and macOS it asks the system not to sleep when idle for as long
-as it runs, also on battery; the screen may still turn off. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
+as it runs, also on battery; the screen may still turn off. On macOS the request lasts 10 minutes longer than the bot, so
+that the computer does not fall asleep while the bot restarts. `SR_BOT_KEEP_AWAKE=0` in `[extra_env]` leaves the system's
 own sleep settings in charge. A sleep that somebody starts, such as closing a laptop's lid, still stops the bot, and on
 Linux the host's own settings decide. The hourly lines in the bot's comment say how often and how long the computer was
 asleep or the bot frozen; the times of the steps can include it.

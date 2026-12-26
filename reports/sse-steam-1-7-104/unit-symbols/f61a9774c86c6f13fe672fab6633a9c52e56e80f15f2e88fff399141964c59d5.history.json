@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f61a9774c86c6f13fe672fab6633a9c52e56e80f15f2e88fff399141964c59d5.json",
+  "versions": [
+    {
+      "sha256": "f61a9774c86c6f13fe672fab6633a9c52e56e80f15f2e88fff399141964c59d5",
+      "base": null,
+      "added": [
+        "?CalculateVariablePosition@BSScriptStack_14a04e0@BSScript@@QEBAXPEBVStackFrame_14a04e0@2@IAEAI1@Z"
+      ]
+    }
+  ]
+}

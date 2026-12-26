@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function204dd0@@YAXPEAUMgr_204dd0@@@Z": {
+      "rva": 2117072,
+      "size": 292
+    },
+    "?g_array_204dd0@@3UEntryArray_204dd0@@A": {
+      "rva": 35274288,
+      "size": null
+    },
+    "?g_lock_204dd0@@3USpinLock_204dd0@@A": {
+      "rva": 35274280,
+      "size": null
+    },
+    "?AcquireSpinLock_204dd0@@YAXPEAUSpinLock_204dd0@@I@Z": {
+      "rva": 1789312,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTarget_204dd0@@@@SA_NAEBV?$BSPointerHandle@VTarget_204dd0@@@@AEAV?$NiPointer@VTarget_204dd0@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?ProcessEntry_204dd0@@YAXPEAUMgr_204dd0@@PEAVTarget_204dd0@@PEAX_N@Z": {
+      "rva": 2116512,
+      "size": null
+    },
+    "??1SpinLockGuard_204dd0@?A0x4d65ce1a@@QEAA@XZ": {
+      "rva": 1553872,
+      "size": null
+    },
+    "??1ResolvedEntry_204dd0@?A0x4d65ce1a@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$NiPointer@VTarget_204dd0@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function204dd0@@YAXPEAUMgr_204dd0@@@Z",
+        "rva": "0x204dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_array_204dd0@@3UEntryArray_204dd0@@A",
+        "rva": "0x21a3e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lock_204dd0@@3USpinLock_204dd0@@A",
+        "rva": "0x21a3e28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AcquireSpinLock_204dd0@@YAXPEAUSpinLock_204dd0@@I@Z",
+        "rva": "0x1b4d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTarget_204dd0@@@@SA_NAEBV?$BSPointerHandle@VTarget_204dd0@@@@AEAV?$NiPointer@VTarget_204dd0@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessEntry_204dd0@@YAXPEAUMgr_204dd0@@PEAVTarget_204dd0@@PEAX_N@Z",
+        "rva": "0x204ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SpinLockGuard_204dd0@?A0x4d65ce1a@@QEAA@XZ",
+        "rva": "0x17b5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ResolvedEntry_204dd0@?A0x4d65ce1a@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTarget_204dd0@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

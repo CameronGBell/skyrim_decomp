@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6474548dfb618aa358fa85ec579e1b6896e3de4802c38744989c20fd0892bbf8.json",
+  "versions": [
+    {
+      "sha256": "6474548dfb618aa358fa85ec579e1b6896e3de4802c38744989c20fd0892bbf8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5b0f00@Obj5b0f00@@SAXXZ",
+        "?Function5b57a0@Obj5b0f00@@SAXXZ",
+        "?ModManagerMenuMode@@3IA",
+        "?ModManagerMenuRefresh@@YAXXZ",
+        "?ModManagerMenuQueue@@3UModManagerMenuState@@A",
+        "?ModManagerMenuHas@ModManagerMenuState@@QEAA_NI@Z",
+        "?ModManagerMenuData@@3PEAXEA",
+        "?ModManagerMenuRequireReady@@3_NA",
+        "?ModManagerMenuReady@@3_NA",
+        "??_7?$_Func_impl_no_alloc@P6AXW4BNetResult@BSPlatform@@@ZXW412@@std@@6B@",
+        "?ModManagerMenuDownloadDone@@YAXW4BNetResult@BSPlatform@@@Z",
+        "?ModManagerMenuSchedule@ModManagerMenuState@@QEAAXV?$function@$$A6AXW4BNetResult@BSPlatform@@@Z@std@@@Z",
+        "?ModManagerMenuBusy@@3_NA",
+        "?ModManagerMenuUpdate@@YAXXZ",
+        "?ModManagerMenuLoad@@YAXXZ",
+        "?g_ModManagerMenuEmpty@@3QBDB",
+        "?ModManagerMenuText@@3PEBDEB",
+        "?g_ModManagerMenuMethod@@3QBDB",
+        "?ModManagerMenuRoot@@3PEAXEA",
+        "?ModManagerMenuMovie@@3PEAXEA",
+        "?ModManagerMenuInvoke@@YAXPEAX00PEBDPEAUModManagerMenuValue@@_K_N@Z",
+        "?ModManagerMenuClear@ModManagerMenuState@@QEAAXI@Z",
+        "?ModManagerMenuRelease@@YAXPEAXPEAUModManagerMenuValue@@PEBD@Z",
+        "??1ModManagerMenuValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

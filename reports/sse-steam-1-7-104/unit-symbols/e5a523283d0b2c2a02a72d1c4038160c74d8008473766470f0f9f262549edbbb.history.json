@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5a523283d0b2c2a02a72d1c4038160c74d8008473766470f0f9f262549edbbb.json",
+  "versions": [
+    {
+      "sha256": "e5a523283d0b2c2a02a72d1c4038160c74d8008473766470f0f9f262549edbbb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function80ea70@CombatAreaRadius@@UEBAXPEAVBSPathingRequest@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetBoundRadius@Actor@@QEBAMXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

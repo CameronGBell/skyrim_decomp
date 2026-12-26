@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9cad4dc4e4b45f9d0deb9367ffe0d022d1f4bf9a197e780f7a8bdea76f8cf5a.json",
+  "versions": [
+    {
+      "sha256": "d9cad4dc4e4b45f9d0deb9367ffe0d022d1f4bf9a197e780f7a8bdea76f8cf5a",
+      "base": null,
+      "added": [
+        "?BlendGeometry@@YA_NPEAVNiAVObject@@0MPEAX@Z",
+        "?BlendVertices@@YA_NPEAVBSGeometry@@0M@Z"
+      ]
+    }
+  ]
+}

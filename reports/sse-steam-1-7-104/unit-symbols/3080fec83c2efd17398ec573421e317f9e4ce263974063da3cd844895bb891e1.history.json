@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3080fec83c2efd17398ec573421e317f9e4ce263974063da3cd844895bb891e1.json",
+  "versions": [
+    {
+      "sha256": "3080fec83c2efd17398ec573421e317f9e4ce263974063da3cd844895bb891e1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1319d50@@YA?AVObj1319700@@_KAEBVPayload1319d50@@_NAEBVSessionCallback@@@Z",
+        "?IsReady_12fce70@@YA_NXZ",
+        "?Fail_1319700@@YA?AVObj1319700@@_K$$QEAV?$UniquePtr@USessionResponse@@@bnet@@@Z",
+        "?FindSession_13050d0@@YA?AV?$shared_ptr@VSession@@@std@@_K@Z",
+        "?g_noSession_3358f58@@3V?$shared_ptr@VSession@@@std@@A",
+        "?Function13052c0@@YAIPEAUObj13052c0@@@Z",
+        "?Function1305850@Session@@QEAAIXZ",
+        "?GetContext_12fc5f0@@YAPEAU?$SessionContext@VSessionClient@@@@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "??0Request_13a4ac0@@QEAA@IIAEBVPayload1319d50@@_NAEBQEAURequestQueue1319d50@@$$QEAV?$UniquePtr@USessionResponse@@@bnet@@@Z",
+        "?DeleteRequest_13193b0@@YAXPEAVRequest_13a4ac0@@@Z",
+        "?Submit_1319670@SessionClient@@QEAA?AVObj1319700@@$$QEAVPendingRequest1319d50@@@Z",
+        "??1?$UniquePtr@USessionResponse@@@bnet@@QEAA@XZ",
+        "??1?$shared_ptr@VSession@@@std@@QEAA@XZ",
+        "??1PendingRequest1319d50@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/28b7fb1ca80e060d34c32d21bce50de85cb2990987c09c09beae6ec9701142a3.json",
+  "versions": [
+    {
+      "sha256": "28b7fb1ca80e060d34c32d21bce50de85cb2990987c09c09beae6ec9701142a3",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?ConstructAndExecute@CombatAnimation@@SA_NPEAVActor@@PEAVTESObjectREFR@@W4ANIM@1@@Z",
+        "??0ActionInput@@QEAA@W4ACTIONPRIORITY@@PEAVTESObjectREFR@@PEAVBGSAction@@1@Z",
+        "?Function1f3330@TESTexture@@SA?AVPooledString@@XZ",
+        "??_7TESActionData@@6B@",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_animDefaultObjects@@3QBIB",
+        "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "??1?$BSTArray@VUtilsClipData@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??_7BGSActionData@@6B@",
+        "?Release@PooledString@@QEAAXXZ",
+        "??1ActionInput@@UEAA@XZ",
+        "??1CombatAnimation@@QEAA@XZ",
+        "??1TESActionData@@UEAA@XZ",
+        "??1?$BSScrapArray@VUtilsClipData@@@@QEAA@XZ",
+        "??1PooledString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

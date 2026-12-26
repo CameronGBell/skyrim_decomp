@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/32315e0bae633386dda02f91639f417346b15a3ca9ef7cdf446818deced4f50d.json",
+  "versions": [
+    {
+      "sha256": "32315e0bae633386dda02f91639f417346b15a3ca9ef7cdf446818deced4f50d",
+      "base": null,
+      "added": [
+        "local-m2m5zpkt-6asmgqxr-laa7bfqc-2d5n5eij-rau6g3wr-6wpei5a7-vx7q",
+        "?rttiNiPSysMeshUpdateModifier@Obje7600@@2VNiRTTI@@A",
+        "?s_BSPSysHavokUpdateModifier@@3QBDB",
+        "?rttiBSPSysHavokUpdateModifier@Obje7510@@2VNiRTTI@@A",
+        "??0NiRTTI@@QEAA@PEBDPEBV0@@Z"
+      ]
+    }
+  ]
+}

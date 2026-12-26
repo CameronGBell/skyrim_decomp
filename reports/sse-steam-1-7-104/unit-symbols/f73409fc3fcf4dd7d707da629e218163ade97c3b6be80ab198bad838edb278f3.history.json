@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f73409fc3fcf4dd7d707da629e218163ade97c3b6be80ab198bad838edb278f3.json",
+  "versions": [
+    {
+      "sha256": "f73409fc3fcf4dd7d707da629e218163ade97c3b6be80ab198bad838edb278f3",
+      "base": null,
+      "added": [
+        "__real@437f0000",
+        "__real@40000000",
+        "__real@40800000",
+        "__real@4018000000000000",
+        "__real@3ff0000000000000",
+        "__real@3f800000",
+        "?GetHSV@Color_e756e0@Render@Scaleform@@QEBAXPEAM00@Z"
+      ]
+    }
+  ]
+}

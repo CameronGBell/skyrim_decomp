@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1562ed0@ScatterInsert_1562ed0@@QEAAXPEAPEAPEAUObject_1562ed0@@PEAPEAU2@@Z": {
+      "rva": 22425296,
+      "size": 148
+    },
+    "?g_pool_1562ed0@@3UPool_1562ed0@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?GetNext@Pool_1562ed0@@QEAAPEAUObject_1562ed0@@PEAU2@@Z": {
+      "rva": 16843968,
+      "size": null
+    },
+    "?ClearNext@Pool_1562ed0@@QEAAXPEAUObject_1562ed0@@_K@Z": {
+      "rva": 16844000,
+      "size": null
+    },
+    "?ConditionalSetAt@ScatterTable_1562ed0@@QEAA_NAEBIAEBQEAUObject_1562ed0@@AEBUKeepValueFunctor_1562ed0@@@Z": {
+      "rva": 22426464,
+      "size": null
+    },
+    "?Release@Pool_1562ed0@@QEAAXPEAUObject_1562ed0@@@Z": {
+      "rva": 16843344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1562ed0@ScatterInsert_1562ed0@@QEAAXPEAPEAPEAUObject_1562ed0@@PEAPEAU2@@Z",
+        "rva": "0x1562ed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pool_1562ed0@@3UPool_1562ed0@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNext@Pool_1562ed0@@QEAAPEAUObject_1562ed0@@PEAU2@@Z",
+        "rva": "0x10104c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearNext@Pool_1562ed0@@QEAAXPEAUObject_1562ed0@@_K@Z",
+        "rva": "0x10104e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConditionalSetAt@ScatterTable_1562ed0@@QEAA_NAEBIAEBQEAUObject_1562ed0@@AEBUKeepValueFunctor_1562ed0@@@Z",
+        "rva": "0x1563360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@Pool_1562ed0@@QEAAXPEAUObject_1562ed0@@@Z",
+        "rva": "0x1010250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

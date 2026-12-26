@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/61fd269f11ce06b8e56acfb46c1bab7d58e2c2e3eef21f0752b78d42a28d4e87.json",
+  "versions": [
+    {
+      "sha256": "61fd269f11ce06b8e56acfb46c1bab7d58e2c2e3eef21f0752b78d42a28d4e87",
+      "base": null,
+      "added": [
+        "?Functionc59b30@HavokObj_c59b30@@SAXPEAX00UBool_c59b30@@@Z",
+        "??0Layout_c59b30@@QEAA@XZ",
+        "??0ObjectWriter_c59b30@@QEAA@PEAULayout_c59b30@@PEAXH@Z",
+        "??0StreamWriter_c59b30@@QEAA@XZ",
+        "?WriteObject@ObjectWriter_c59b30@@QEAAXPEAVStreamWriter_c59b30@@PEAX11@Z",
+        "??_7BaseObj_c59b30@@6B@",
+        "??1ObjectWriter_c59b30@@QEAA@XZ"
+      ]
+    }
+  ]
+}

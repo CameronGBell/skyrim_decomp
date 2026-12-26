@@ -1,0 +1,3643 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterPackageFactories_454a40@@YAXXZ": {
+      "rva": 4540992,
+      "size": 6919
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?registered@?1??RegisterPackageFactories_454a40@@YAXXZ@4_NA": {
+      "rva": 52335084,
+      "size": null
+    },
+    "?kText_18c87d8@@3QBDB": {
+      "rva": 25987032,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?g_unk31e7788@Obj178af60@@2VBSFixedString@@A": {
+      "rva": 52328328,
+      "size": null
+    },
+    "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z": {
+      "rva": 15405536,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?refRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSAIWorldLocationRefRadius@@VBGSAIWorldLocationFactory@@@@A": {
+      "rva": 34279272,
+      "size": null
+    },
+    "?$TSS0@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335088,
+      "size": null
+    },
+    "?kText_18c87e0@@3QBDB": {
+      "rva": 25987040,
+      "size": null
+    },
+    "?g_unk31e7790@Obj178af50@@2VBSFixedString@@A": {
+      "rva": 52328336,
+      "size": null
+    },
+    "?pointRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocationFactory@@@@A": {
+      "rva": 34279280,
+      "size": null
+    },
+    "?$TSS1@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335092,
+      "size": null
+    },
+    "?kText_18c87e8@@3QBDB": {
+      "rva": 25987048,
+      "size": null
+    },
+    "?g_unk31e7798@Obj178af40@@2VBSFixedString@@A": {
+      "rva": 52328344,
+      "size": null
+    },
+    "?interiorCellCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@UCellInfoNode@@VBGSAIWorldLocationFactory@@@@A": {
+      "rva": 34279288,
+      "size": null
+    },
+    "?$TSS2@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335096,
+      "size": null
+    },
+    "?g_refRadiusCreator_31e7770@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA": {
+      "rva": 52328304,
+      "size": null
+    },
+    "?g_pointRadiusCreator_31e7778@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA": {
+      "rva": 52328312,
+      "size": null
+    },
+    "?g_interiorCellCreator_31e7780@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA": {
+      "rva": 52328320,
+      "size": null
+    },
+    "?Op4546e0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4540128,
+      "size": null
+    },
+    "?kText_18c87f0@@3QBDB": {
+      "rva": 25987056,
+      "size": null
+    },
+    "?g_unk31ec988@Obj178ba70@@2VBSFixedString@@A": {
+      "rva": 52349320,
+      "size": null
+    },
+    "?$TSS3@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335100,
+      "size": null
+    },
+    "?kText_18c8800@@3QBDB": {
+      "rva": 25987072,
+      "size": null
+    },
+    "?g_unk31ec990@Obj178baa0@@2VBSFixedString@@A": {
+      "rva": 52349328,
+      "size": null
+    },
+    "?$TSS4@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335104,
+      "size": null
+    },
+    "?kText_18c8810@@3QBDB": {
+      "rva": 25987088,
+      "size": null
+    },
+    "?g_unk31ec9a0@Obj178bae0@@2VBSFixedString@@A": {
+      "rva": 52349344,
+      "size": null
+    },
+    "?$TSS5@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335108,
+      "size": null
+    },
+    "?kText_18c8818@@3QBDB": {
+      "rva": 25987096,
+      "size": null
+    },
+    "?g_unk31ec9b0@Obj178bac0@@2VBSFixedString@@A": {
+      "rva": 52349360,
+      "size": null
+    },
+    "?$TSS6@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335112,
+      "size": null
+    },
+    "?kText_18c8828@@3QBDB": {
+      "rva": 25987112,
+      "size": null
+    },
+    "?g_unk31ec9c0@Obj178ba80@@2VBSFixedString@@A": {
+      "rva": 52349376,
+      "size": null
+    },
+    "?$TSS7@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335116,
+      "size": null
+    },
+    "?Op45da70@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4577904,
+      "size": null
+    },
+    "?Op45f160@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4583776,
+      "size": null
+    },
+    "?Op461d30@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4594992,
+      "size": null
+    },
+    "?Op462d20@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4599072,
+      "size": null
+    },
+    "?Op45c6e0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4572896,
+      "size": null
+    },
+    "?Op4648d0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4606160,
+      "size": null
+    },
+    "?Op465730@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4609840,
+      "size": null
+    },
+    "?Op468940@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4622656,
+      "size": null
+    },
+    "?Op469890@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4626576,
+      "size": null
+    },
+    "?RegisterBGSProcedureFlightGrab_46d710@@YAXXZ": {
+      "rva": 4642576,
+      "size": null
+    },
+    "?Op46f040@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4649024,
+      "size": null
+    },
+    "?Op46f710@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4650768,
+      "size": null
+    },
+    "?Op472ef0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4665072,
+      "size": null
+    },
+    "?Op473540@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4666688,
+      "size": null
+    },
+    "?Op474160@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4669792,
+      "size": null
+    },
+    "?RegisterBGSProcedureHover_474c00@@YAXXZ": {
+      "rva": 4672512,
+      "size": null
+    },
+    "?Op475e30@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4677168,
+      "size": null
+    },
+    "?Op476bd0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4680656,
+      "size": null
+    },
+    "?RegisterBGSProcedureOrbit_478010@@YAXXZ": {
+      "rva": 4685840,
+      "size": null
+    },
+    "?RegisterBGSProcedurePatrol_479880@@YAXXZ": {
+      "rva": 4692096,
+      "size": null
+    },
+    "?Op47d0e0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4706528,
+      "size": null
+    },
+    "?Op47dcb0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4709552,
+      "size": null
+    },
+    "?Op483380@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4731776,
+      "size": null
+    },
+    "?Op483a90@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4733584,
+      "size": null
+    },
+    "?Op486090@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4743312,
+      "size": null
+    },
+    "?Op486700@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4744960,
+      "size": null
+    },
+    "?Op4882b0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4752048,
+      "size": null
+    },
+    "?Op476db0@StaticRegSingleton1@@SAXXZ": {
+      "rva": 4681136,
+      "size": null
+    },
+    "?Op48d760@StaticRegSingleton2@@SAXXZ": {
+      "rva": 4773728,
+      "size": null
+    },
+    "?Op48f0f0@StaticRegSingleton2@@SAXXZ": {
+      "rva": 4780272,
+      "size": null
+    },
+    "?Op4918b0@StaticRegSingleton2@@SAXXZ": {
+      "rva": 4790448,
+      "size": null
+    },
+    "?Op494cd0@StaticRegSingleton2@@SAXXZ": {
+      "rva": 4803792,
+      "size": null
+    },
+    "?Op494620@StaticRegSingleton2@@SAXXZ": {
+      "rva": 4802080,
+      "size": null
+    },
+    "?g_unk31ec998@Obj178bab0@@2VBSFixedString@@A": {
+      "rva": 52349336,
+      "size": null
+    },
+    "?$TSS8@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335120,
+      "size": null
+    },
+    "?g_unk31ec9a8@Obj178baf0@@2VBSFixedString@@A": {
+      "rva": 52349352,
+      "size": null
+    },
+    "?$TSS9@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335124,
+      "size": null
+    },
+    "?g_unk31ec9b8@Obj178bad0@@2VBSFixedString@@A": {
+      "rva": 52349368,
+      "size": null
+    },
+    "?$TSS10@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335128,
+      "size": null
+    },
+    "?g_unk31ec9c8@Obj178ba90@@2VBSFixedString@@A": {
+      "rva": 52349384,
+      "size": null
+    },
+    "?$TSS11@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335132,
+      "size": null
+    },
+    "?kText_18c8830@@3QBDB": {
+      "rva": 25987120,
+      "size": null
+    },
+    "?g_unk31ec688@Obj178b410@@2VBSFixedString@@A": {
+      "rva": 52348552,
+      "size": null
+    },
+    "?$TSS12@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335136,
+      "size": null
+    },
+    "?kText_1b544b0@@3QBDB": {
+      "rva": 28656816,
+      "size": null
+    },
+    "?g_unk31ec6a0@Obj178b480@@2VBSFixedString@@A": {
+      "rva": 52348576,
+      "size": null
+    },
+    "?$TSS13@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335140,
+      "size": null
+    },
+    "?kText_18c8838@@3QBDB": {
+      "rva": 25987128,
+      "size": null
+    },
+    "?g_unk31ec700@Obj178b4f0@@2VBSFixedString@@A": {
+      "rva": 52348672,
+      "size": null
+    },
+    "?$TSS14@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335144,
+      "size": null
+    },
+    "?kText_18c8850@@3QBDB": {
+      "rva": 25987152,
+      "size": null
+    },
+    "?g_unk31ec6c8@Obj178b4b0@@2VBSFixedString@@A": {
+      "rva": 52348616,
+      "size": null
+    },
+    "?$TSS15@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335148,
+      "size": null
+    },
+    "?kText_1b58de4@@3QBDB": {
+      "rva": 28675556,
+      "size": null
+    },
+    "?g_unk31eadf0@Obj178b3d0@@2VBSFixedString@@A": {
+      "rva": 52342256,
+      "size": null
+    },
+    "?$TSS16@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335152,
+      "size": null
+    },
+    "?kText_18c885c@@3QBDB": {
+      "rva": 25987164,
+      "size": null
+    },
+    "?g_unk31ec728@Obj178b540@@2VBSFixedString@@A": {
+      "rva": 52348712,
+      "size": null
+    },
+    "?$TSS17@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335156,
+      "size": null
+    },
+    "?kText_18c8860@@3QBDB": {
+      "rva": 25987168,
+      "size": null
+    },
+    "?g_unk31ec760@Obj178b580@@2VBSFixedString@@A": {
+      "rva": 52348768,
+      "size": null
+    },
+    "?$TSS18@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335160,
+      "size": null
+    },
+    "?kText_18c8868@@3QBDB": {
+      "rva": 25987176,
+      "size": null
+    },
+    "?g_unk31ec788@Obj178b5d0@@2VBSFixedString@@A": {
+      "rva": 52348808,
+      "size": null
+    },
+    "?$TSS19@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335164,
+      "size": null
+    },
+    "?kText_184e274@@3QBDB": {
+      "rva": 25485940,
+      "size": null
+    },
+    "?g_unk31ec7a0@Obj178b610@@2VBSFixedString@@A": {
+      "rva": 52348832,
+      "size": null
+    },
+    "?$TSS20@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335168,
+      "size": null
+    },
+    "?kText_18c8870@@3QBDB": {
+      "rva": 25987184,
+      "size": null
+    },
+    "?g_unk31ec7d0@Obj178b680@@2VBSFixedString@@A": {
+      "rva": 52348880,
+      "size": null
+    },
+    "?$TSS21@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335172,
+      "size": null
+    },
+    "?kText_1862784@@3QBDB": {
+      "rva": 25569156,
+      "size": null
+    },
+    "?g_unk31ec800@Obj178b6c0@@2VBSFixedString@@A": {
+      "rva": 52348928,
+      "size": null
+    },
+    "?$TSS22@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335176,
+      "size": null
+    },
+    "?kText_18c887c@@3QBDB": {
+      "rva": 25987196,
+      "size": null
+    },
+    "?g_unk31ec830@Obj178b730@@2VBSFixedString@@A": {
+      "rva": 52348976,
+      "size": null
+    },
+    "?$TSS23@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335180,
+      "size": null
+    },
+    "?kText_18c8888@@3QBDB": {
+      "rva": 25987208,
+      "size": null
+    },
+    "?g_unk31ec848@Obj178b760@@2VBSFixedString@@A": {
+      "rva": 52349000,
+      "size": null
+    },
+    "?$TSS24@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335184,
+      "size": null
+    },
+    "?kText_18c8898@@3QBDB": {
+      "rva": 25987224,
+      "size": null
+    },
+    "?g_unk31ec860@Obj178b790@@2VBSFixedString@@A": {
+      "rva": 52349024,
+      "size": null
+    },
+    "?$TSS25@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335188,
+      "size": null
+    },
+    "?kText_18c88a0@@3QBDB": {
+      "rva": 25987232,
+      "size": null
+    },
+    "?g_unk31ec878@Obj178b7c0@@2VBSFixedString@@A": {
+      "rva": 52349048,
+      "size": null
+    },
+    "?$TSS26@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335192,
+      "size": null
+    },
+    "?kText_18c88b0@@3QBDB": {
+      "rva": 25987248,
+      "size": null
+    },
+    "?g_unk31ec898@Obj178b800@@2VBSFixedString@@A": {
+      "rva": 52349080,
+      "size": null
+    },
+    "?$TSS27@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335196,
+      "size": null
+    },
+    "?kText_18c88bc@@3QBDB": {
+      "rva": 25987260,
+      "size": null
+    },
+    "?g_unk31ec8b0@Obj178b840@@2VBSFixedString@@A": {
+      "rva": 52349104,
+      "size": null
+    },
+    "?$TSS28@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335200,
+      "size": null
+    },
+    "?kText_18c88c4@@3QBDB": {
+      "rva": 25987268,
+      "size": null
+    },
+    "?g_unk31ec8c8@Obj178b910@@2VBSFixedString@@A": {
+      "rva": 52349128,
+      "size": null
+    },
+    "?$TSS29@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335204,
+      "size": null
+    },
+    "?kText_18c88d0@@3QBDB": {
+      "rva": 25987280,
+      "size": null
+    },
+    "?g_unk31ec910@Obj178b960@@2VBSFixedString@@A": {
+      "rva": 52349200,
+      "size": null
+    },
+    "?$TSS30@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335208,
+      "size": null
+    },
+    "?kText_184cf48@@3QBDB": {
+      "rva": 25481032,
+      "size": null
+    },
+    "?g_unk31ec928@Obj178b990@@2VBSFixedString@@A": {
+      "rva": 52349224,
+      "size": null
+    },
+    "?$TSS31@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335212,
+      "size": null
+    },
+    "?kText_1845408@@3QBDB": {
+      "rva": 25449480,
+      "size": null
+    },
+    "?g_unk31ec940@Obj178b9c0@@2VBSFixedString@@A": {
+      "rva": 52349248,
+      "size": null
+    },
+    "?$TSS32@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335216,
+      "size": null
+    },
+    "?kText_18c88d8@@3QBDB": {
+      "rva": 25987288,
+      "size": null
+    },
+    "?g_unk31ec960@Obj178ba10@@2VBSFixedString@@A": {
+      "rva": 52349280,
+      "size": null
+    },
+    "?$TSS33@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335220,
+      "size": null
+    },
+    "?kText_1862ab0@@3QBDB": {
+      "rva": 25569968,
+      "size": null
+    },
+    "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A": {
+      "rva": 52349304,
+      "size": null
+    },
+    "?$TSS34@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335224,
+      "size": null
+    },
+    "?kText_18c88e8@@3QBDB": {
+      "rva": 25987304,
+      "size": null
+    },
+    "?g_unk31ec9d8@Obj178bb10@@2VBSFixedString@@A": {
+      "rva": 52349400,
+      "size": null
+    },
+    "?$TSS35@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335228,
+      "size": null
+    },
+    "?kText_18c88f8@@3QBDB": {
+      "rva": 25987320,
+      "size": null
+    },
+    "?g_unk31ec9f0@Obj178bb40@@2VBSFixedString@@A": {
+      "rva": 52349424,
+      "size": null
+    },
+    "?$TSS36@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335232,
+      "size": null
+    },
+    "?kText_184f5d0@@3QBDB": {
+      "rva": 25490896,
+      "size": null
+    },
+    "?g_unk31eca08@Obj178bb80@@2VBSFixedString@@A": {
+      "rva": 52349448,
+      "size": null
+    },
+    "?$TSS37@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335236,
+      "size": null
+    },
+    "?kText_1b54550@@3QBDB": {
+      "rva": 28656976,
+      "size": null
+    },
+    "?g_unk31eca20@Obj178bbb0@@2VBSFixedString@@A": {
+      "rva": 52349472,
+      "size": null
+    },
+    "?$TSS38@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335240,
+      "size": null
+    },
+    "?kText_18c8904@@3QBDB": {
+      "rva": 25987332,
+      "size": null
+    },
+    "?g_unk31eca38@Obj178bbe0@@2VBSFixedString@@A": {
+      "rva": 52349496,
+      "size": null
+    },
+    "?$TSS39@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA": {
+      "rva": 52335244,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "?wanderExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureWanderExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279584,
+      "size": null
+    },
+    "?GetSingleton@BGSProcedureTreeExecStateFactory@@SAAEAV1@XZ": {
+      "rva": 4566464,
+      "size": null
+    },
+    "?SetAtImpl_456710@ExecStateCreatorTable_456710@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedureTreeExecState@@@@AEAUNoOpPreviousValueFunctor_456710@@@Z": {
+      "rva": 4548368,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureWanderExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25987008,
+      "size": null
+    },
+    "??__FwanderExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687536,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "?GetSingleton@BGSAIWorldLocationFactory@@SAAEAV1@XZ": {
+      "rva": 4495456,
+      "size": null
+    },
+    "?SetAtImpl_456560@LocationCreatorTable_456560@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIAIWorldLocation@@@@AEAUNoOpPreviousValueFunctor_456560@@@Z": {
+      "rva": 4547936,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSAIWorldLocationRefRadius@@VBGSAIWorldLocationFactory@@@@6B@": {
+      "rva": 25983200,
+      "size": null
+    },
+    "??__FrefRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686944,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocationFactory@@@@6B@": {
+      "rva": 25983296,
+      "size": null
+    },
+    "??__FpointRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686928,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@UCellInfoNode@@VBGSAIWorldLocationFactory@@@@6B@": {
+      "rva": 25983392,
+      "size": null
+    },
+    "??__FinteriorCellCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686912,
+      "size": null
+    },
+    "?treeProcedureCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeProcedure@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A": {
+      "rva": 34279296,
+      "size": null
+    },
+    "?GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@SAAEAV1@XZ": {
+      "rva": 4566640,
+      "size": null
+    },
+    "?SetAtImpl_4568c0@TreeItemCreatorTable_4568c0@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedureTreeItem@@@@AEAUNoOpPreviousValueFunctor_4568c0@@@Z": {
+      "rva": 4548800,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeProcedure@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@": {
+      "rva": 25983520,
+      "size": null
+    },
+    "??__FtreeProcedureCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687328,
+      "size": null
+    },
+    "?treeSequenceCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSequence@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A": {
+      "rva": 34279304,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeSequence@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@": {
+      "rva": 25983616,
+      "size": null
+    },
+    "??__FtreeSequenceCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687376,
+      "size": null
+    },
+    "?treeStackedCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeStacked@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A": {
+      "rva": 34279312,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeStacked@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@": {
+      "rva": 25983712,
+      "size": null
+    },
+    "??__FtreeStackedCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687440,
+      "size": null
+    },
+    "?treeSimultaneousCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSimultaneous@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A": {
+      "rva": 34279320,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeSimultaneous@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@": {
+      "rva": 25983808,
+      "size": null
+    },
+    "??__FtreeSimultaneousCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687408,
+      "size": null
+    },
+    "?treeRandomCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeRandom@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A": {
+      "rva": 34279328,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeRandom@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@": {
+      "rva": 25983904,
+      "size": null
+    },
+    "??__FtreeRandomCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687344,
+      "size": null
+    },
+    "?treeSequenceExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSequenceExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279336,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeSequenceExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984032,
+      "size": null
+    },
+    "??__FtreeSequenceExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687392,
+      "size": null
+    },
+    "?treeStackedExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279344,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984128,
+      "size": null
+    },
+    "??__FtreeStackedExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687456,
+      "size": null
+    },
+    "?treeSimultaneousExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSimultaneousExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279352,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeSimultaneousExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984224,
+      "size": null
+    },
+    "??__FtreeSimultaneousExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687424,
+      "size": null
+    },
+    "?treeRandomExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeRandomExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279360,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTreeRandomExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984320,
+      "size": null
+    },
+    "??__FtreeRandomExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687360,
+      "size": null
+    },
+    "?acquireExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureAcquireExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279368,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureAcquireExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984416,
+      "size": null
+    },
+    "??__FacquireExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686960,
+      "size": null
+    },
+    "?activateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279376,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984512,
+      "size": null
+    },
+    "??__FactivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686976,
+      "size": null
+    },
+    "?dialogueActivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDialogueActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279384,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureDialogueActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984608,
+      "size": null
+    },
+    "??__FdialogueActivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24686992,
+      "size": null
+    },
+    "?dialogueExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDialogueExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279392,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureDialogueExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984704,
+      "size": null
+    },
+    "??__FdialogueExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687008,
+      "size": null
+    },
+    "?doneExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDoneExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279400,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureDoneExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984800,
+      "size": null
+    },
+    "??__FdoneExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687024,
+      "size": null
+    },
+    "?eatExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureEatExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279408,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureEatExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984896,
+      "size": null
+    },
+    "??__FeatExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687040,
+      "size": null
+    },
+    "?escortExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureEscortExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279416,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureEscortExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25984992,
+      "size": null
+    },
+    "??__FescortExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687056,
+      "size": null
+    },
+    "?findExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFindExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279424,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureFindExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985088,
+      "size": null
+    },
+    "??__FfindExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687072,
+      "size": null
+    },
+    "?fleeExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFleeExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279432,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureFleeExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985184,
+      "size": null
+    },
+    "??__FfleeExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687088,
+      "size": null
+    },
+    "?flightGrabExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFlightGrabExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279440,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureFlightGrabExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985280,
+      "size": null
+    },
+    "??__FflightGrabExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687104,
+      "size": null
+    },
+    "?followExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFollowExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279448,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureFollowExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985376,
+      "size": null
+    },
+    "??__FfollowExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687120,
+      "size": null
+    },
+    "?guardExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureGuardExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279456,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureGuardExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985472,
+      "size": null
+    },
+    "??__FguardExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687136,
+      "size": null
+    },
+    "?holdPositionExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureHoldPositionExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279464,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureHoldPositionExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985568,
+      "size": null
+    },
+    "??__FholdPositionExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687152,
+      "size": null
+    },
+    "?hoverExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureHoverExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279472,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureHoverExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985664,
+      "size": null
+    },
+    "??__FhoverExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687168,
+      "size": null
+    },
+    "?keepAnEyeOnExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureKeepAnEyeOnExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279480,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureKeepAnEyeOnExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985760,
+      "size": null
+    },
+    "??__FkeepAnEyeOnExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687184,
+      "size": null
+    },
+    "?lockUnlockExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureLockUnlockExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279488,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureLockUnlockExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985856,
+      "size": null
+    },
+    "??__FlockUnlockExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687200,
+      "size": null
+    },
+    "?orbitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureOrbitExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279496,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureOrbitExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25985952,
+      "size": null
+    },
+    "??__ForbitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687216,
+      "size": null
+    },
+    "?patrolExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedurePatrolExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279504,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedurePatrolExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986048,
+      "size": null
+    },
+    "??__FpatrolExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687232,
+      "size": null
+    },
+    "?sandboxExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSandboxExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279512,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureSandboxExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986144,
+      "size": null
+    },
+    "??__FsandboxExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687248,
+      "size": null
+    },
+    "?sayExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSayExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279520,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureSayExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986240,
+      "size": null
+    },
+    "??__FsayExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687264,
+      "size": null
+    },
+    "?shoutExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureShoutExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279528,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureShoutExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986336,
+      "size": null
+    },
+    "??__FshoutExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687280,
+      "size": null
+    },
+    "?sitSleepExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSitSleepExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279536,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureSitSleepExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986432,
+      "size": null
+    },
+    "??__FsitSleepExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687296,
+      "size": null
+    },
+    "?travelExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTravelExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279544,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureTravelExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986528,
+      "size": null
+    },
+    "??__FtravelExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687312,
+      "size": null
+    },
+    "?useIdleMarkerExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseIdleMarkerExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279552,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureUseIdleMarkerExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986624,
+      "size": null
+    },
+    "??__FuseIdleMarkerExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687472,
+      "size": null
+    },
+    "?useMagicExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseMagicExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279560,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureUseMagicExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986720,
+      "size": null
+    },
+    "??__FuseMagicExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687488,
+      "size": null
+    },
+    "?useWeaponExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseWeaponExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279568,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureUseWeaponExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986816,
+      "size": null
+    },
+    "??__FuseWeaponExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687504,
+      "size": null
+    },
+    "?waitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureWaitExecState@@VBGSProcedureTreeExecStateFactory@@@@A": {
+      "rva": 34279576,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator@VBGSProcedureWaitExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@": {
+      "rva": 25986912,
+      "size": null
+    },
+    "??__FwaitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ": {
+      "rva": 24687520,
+      "size": null
+    },
+    "_Init_thread_abort": {
+      "rva": 22707324,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSAIWorldLocationRefRadius@@VIAIWorldLocation@@@@UEAA@XZ": {
+      "rva": 4549536,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSAIWorldLocationPointRadius@@VIAIWorldLocation@@@@UEAA@XZ": {
+      "rva": 4549520,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@UCellInfoNode@@VIAIWorldLocation@@@@UEAA@XZ": {
+      "rva": 4549504,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeProcedure@@VIProcedureTreeItem@@@@UEAA@XZ": {
+      "rva": 4549920,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeSequence@@VIProcedureTreeItem@@@@UEAA@XZ": {
+      "rva": 4549968,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeStacked@@VIProcedureTreeItem@@@@UEAA@XZ": {
+      "rva": 4550032,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeSimultaneous@@VIProcedureTreeItem@@@@UEAA@XZ": {
+      "rva": 4550000,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeRandom@@VIProcedureTreeItem@@@@UEAA@XZ": {
+      "rva": 4549936,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeSequenceExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549984,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeStackedExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550048,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeSimultaneousExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550016,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTreeRandomExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549952,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureAcquireExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549552,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureActivateExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549568,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureDialogueActivateExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549584,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureDialogueExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549600,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureDoneExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549616,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureEatExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549632,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureEscortExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549648,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureFindExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549664,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureFleeExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549680,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureFlightGrabExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549696,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureFollowExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549712,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureGuardExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549728,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureHoldPositionExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549744,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureHoverExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549760,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureKeepAnEyeOnExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549776,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureLockUnlockExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549792,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureOrbitExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549808,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedurePatrolExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549824,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureSandboxExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549840,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureSayExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549856,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureShoutExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549872,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureSitSleepExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549888,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureTravelExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4549904,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureUseIdleMarkerExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550064,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureUseMagicExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550080,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureUseWeaponExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550096,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureWaitExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550112,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSProcedureWanderExecState@@VIProcedureTreeExecState@@@@UEAA@XZ": {
+      "rva": 4550128,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterPackageFactories_454a40@@YAXXZ",
+        "rva": "0x454a40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?registered@?1??RegisterPackageFactories_454a40@@YAXXZ@4_NA",
+        "rva": "0x31e91ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c87d8@@3QBDB",
+        "rva": "0x18c87d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31e7788@Obj178af60@@2VBSFixedString@@A",
+        "rva": "0x31e7788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "rva": "0xeb11e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?refRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSAIWorldLocationRefRadius@@VBGSAIWorldLocationFactory@@@@A",
+        "rva": "0x20b0f68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c87e0@@3QBDB",
+        "rva": "0x18c87e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31e7790@Obj178af50@@2VBSFixedString@@A",
+        "rva": "0x31e7790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pointRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocationFactory@@@@A",
+        "rva": "0x20b0f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS1@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e91f4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c87e8@@3QBDB",
+        "rva": "0x18c87e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31e7798@Obj178af40@@2VBSFixedString@@A",
+        "rva": "0x31e7798",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?interiorCellCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@UCellInfoNode@@VBGSAIWorldLocationFactory@@@@A",
+        "rva": "0x20b0f78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS2@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e91f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_refRadiusCreator_31e7770@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA",
+        "rva": "0x31e7770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointRadiusCreator_31e7778@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA",
+        "rva": "0x31e7778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_interiorCellCreator_31e7780@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA",
+        "rva": "0x31e7780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op4546e0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x4546e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c87f0@@3QBDB",
+        "rva": "0x18c87f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec988@Obj178ba70@@2VBSFixedString@@A",
+        "rva": "0x31ec988",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS3@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e91fc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8800@@3QBDB",
+        "rva": "0x18c8800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec990@Obj178baa0@@2VBSFixedString@@A",
+        "rva": "0x31ec990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS4@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8810@@3QBDB",
+        "rva": "0x18c8810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9a0@Obj178bae0@@2VBSFixedString@@A",
+        "rva": "0x31ec9a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS5@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9204",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8818@@3QBDB",
+        "rva": "0x18c8818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9b0@Obj178bac0@@2VBSFixedString@@A",
+        "rva": "0x31ec9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS6@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8828@@3QBDB",
+        "rva": "0x18c8828",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9c0@Obj178ba80@@2VBSFixedString@@A",
+        "rva": "0x31ec9c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS7@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e920c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op45da70@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x45da70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op45f160@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x45f160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op461d30@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x461d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op462d20@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x462d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op45c6e0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x45c6e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op4648d0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x4648d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op465730@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x465730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op468940@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x468940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op469890@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x469890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBGSProcedureFlightGrab_46d710@@YAXXZ",
+        "rva": "0x46d710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op46f040@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x46f040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op46f710@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x46f710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op472ef0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x472ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op473540@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x473540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op474160@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x474160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBGSProcedureHover_474c00@@YAXXZ",
+        "rva": "0x474c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op475e30@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x475e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op476bd0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x476bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBGSProcedureOrbit_478010@@YAXXZ",
+        "rva": "0x478010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBGSProcedurePatrol_479880@@YAXXZ",
+        "rva": "0x479880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op47d0e0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x47d0e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op47dcb0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x47dcb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op483380@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x483380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op483a90@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x483a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op486090@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x486090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op486700@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x486700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op4882b0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x4882b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op476db0@StaticRegSingleton1@@SAXXZ",
+        "rva": "0x476db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op48d760@StaticRegSingleton2@@SAXXZ",
+        "rva": "0x48d760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op48f0f0@StaticRegSingleton2@@SAXXZ",
+        "rva": "0x48f0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op4918b0@StaticRegSingleton2@@SAXXZ",
+        "rva": "0x4918b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op494cd0@StaticRegSingleton2@@SAXXZ",
+        "rva": "0x494cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Op494620@StaticRegSingleton2@@SAXXZ",
+        "rva": "0x494620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec998@Obj178bab0@@2VBSFixedString@@A",
+        "rva": "0x31ec998",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS8@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9a8@Obj178baf0@@2VBSFixedString@@A",
+        "rva": "0x31ec9a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS9@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9214",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9b8@Obj178bad0@@2VBSFixedString@@A",
+        "rva": "0x31ec9b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS10@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9c8@Obj178ba90@@2VBSFixedString@@A",
+        "rva": "0x31ec9c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS11@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e921c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8830@@3QBDB",
+        "rva": "0x18c8830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec688@Obj178b410@@2VBSFixedString@@A",
+        "rva": "0x31ec688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS12@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1b544b0@@3QBDB",
+        "rva": "0x1b544b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec6a0@Obj178b480@@2VBSFixedString@@A",
+        "rva": "0x31ec6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS13@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9224",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8838@@3QBDB",
+        "rva": "0x18c8838",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec700@Obj178b4f0@@2VBSFixedString@@A",
+        "rva": "0x31ec700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS14@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9228",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8850@@3QBDB",
+        "rva": "0x18c8850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec6c8@Obj178b4b0@@2VBSFixedString@@A",
+        "rva": "0x31ec6c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS15@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e922c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1b58de4@@3QBDB",
+        "rva": "0x1b58de4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31eadf0@Obj178b3d0@@2VBSFixedString@@A",
+        "rva": "0x31eadf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS16@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c885c@@3QBDB",
+        "rva": "0x18c885c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec728@Obj178b540@@2VBSFixedString@@A",
+        "rva": "0x31ec728",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS17@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9234",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8860@@3QBDB",
+        "rva": "0x18c8860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec760@Obj178b580@@2VBSFixedString@@A",
+        "rva": "0x31ec760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS18@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9238",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8868@@3QBDB",
+        "rva": "0x18c8868",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec788@Obj178b5d0@@2VBSFixedString@@A",
+        "rva": "0x31ec788",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS19@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e923c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_184e274@@3QBDB",
+        "rva": "0x184e274",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec7a0@Obj178b610@@2VBSFixedString@@A",
+        "rva": "0x31ec7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS20@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8870@@3QBDB",
+        "rva": "0x18c8870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec7d0@Obj178b680@@2VBSFixedString@@A",
+        "rva": "0x31ec7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS21@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9244",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1862784@@3QBDB",
+        "rva": "0x1862784",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec800@Obj178b6c0@@2VBSFixedString@@A",
+        "rva": "0x31ec800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS22@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c887c@@3QBDB",
+        "rva": "0x18c887c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec830@Obj178b730@@2VBSFixedString@@A",
+        "rva": "0x31ec830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS23@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e924c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8888@@3QBDB",
+        "rva": "0x18c8888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec848@Obj178b760@@2VBSFixedString@@A",
+        "rva": "0x31ec848",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS24@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8898@@3QBDB",
+        "rva": "0x18c8898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec860@Obj178b790@@2VBSFixedString@@A",
+        "rva": "0x31ec860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS25@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9254",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88a0@@3QBDB",
+        "rva": "0x18c88a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec878@Obj178b7c0@@2VBSFixedString@@A",
+        "rva": "0x31ec878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS26@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88b0@@3QBDB",
+        "rva": "0x18c88b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec898@Obj178b800@@2VBSFixedString@@A",
+        "rva": "0x31ec898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS27@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e925c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88bc@@3QBDB",
+        "rva": "0x18c88bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec8b0@Obj178b840@@2VBSFixedString@@A",
+        "rva": "0x31ec8b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS28@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88c4@@3QBDB",
+        "rva": "0x18c88c4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec8c8@Obj178b910@@2VBSFixedString@@A",
+        "rva": "0x31ec8c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS29@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9264",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88d0@@3QBDB",
+        "rva": "0x18c88d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec910@Obj178b960@@2VBSFixedString@@A",
+        "rva": "0x31ec910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS30@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9268",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_184cf48@@3QBDB",
+        "rva": "0x184cf48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec928@Obj178b990@@2VBSFixedString@@A",
+        "rva": "0x31ec928",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS31@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e926c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1845408@@3QBDB",
+        "rva": "0x1845408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec940@Obj178b9c0@@2VBSFixedString@@A",
+        "rva": "0x31ec940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS32@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88d8@@3QBDB",
+        "rva": "0x18c88d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec960@Obj178ba10@@2VBSFixedString@@A",
+        "rva": "0x31ec960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS33@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9274",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1862ab0@@3QBDB",
+        "rva": "0x1862ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec978@Obj178ba50@@2VBSFixedString@@A",
+        "rva": "0x31ec978",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS34@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88e8@@3QBDB",
+        "rva": "0x18c88e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9d8@Obj178bb10@@2VBSFixedString@@A",
+        "rva": "0x31ec9d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS35@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e927c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88f8@@3QBDB",
+        "rva": "0x18c88f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31ec9f0@Obj178bb40@@2VBSFixedString@@A",
+        "rva": "0x31ec9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS36@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_184f5d0@@3QBDB",
+        "rva": "0x184f5d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31eca08@Obj178bb80@@2VBSFixedString@@A",
+        "rva": "0x31eca08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS37@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9284",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1b54550@@3QBDB",
+        "rva": "0x1b54550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31eca20@Obj178bbb0@@2VBSFixedString@@A",
+        "rva": "0x31eca20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS38@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e9288",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8904@@3QBDB",
+        "rva": "0x18c8904",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk31eca38@Obj178bbe0@@2VBSFixedString@@A",
+        "rva": "0x31eca38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS39@?1??RegisterPackageFactories_454a40@@YAXXZ@4HA",
+        "rva": "0x31e928c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?wanderExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureWanderExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b10a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BGSProcedureTreeExecStateFactory@@SAAEAV1@XZ",
+        "rva": "0x45adc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl_456710@ExecStateCreatorTable_456710@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedureTreeExecState@@@@AEAUNoOpPreviousValueFunctor_456710@@@Z",
+        "rva": "0x456710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureWanderExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c87c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FwanderExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BGSAIWorldLocationFactory@@SAAEAV1@XZ",
+        "rva": "0x449860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl_456560@LocationCreatorTable_456560@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIAIWorldLocation@@@@AEAUNoOpPreviousValueFunctor_456560@@@Z",
+        "rva": "0x456560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSAIWorldLocationRefRadius@@VBGSAIWorldLocationFactory@@@@6B@",
+        "rva": "0x18c78e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FrefRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSAIWorldLocationPointRadius@@VBGSAIWorldLocationFactory@@@@6B@",
+        "rva": "0x18c7940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FpointRadiusCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@UCellInfoNode@@VBGSAIWorldLocationFactory@@@@6B@",
+        "rva": "0x18c79a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FinteriorCellCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeProcedureCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeProcedure@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A",
+        "rva": "0x20b0f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@SAAEAV1@XZ",
+        "rva": "0x45ae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAtImpl_4568c0@TreeItemCreatorTable_4568c0@@QEAA_NAEBVBSFixedString@@AEBQEAU?$IBSTCreator@VIProcedureTreeItem@@@@AEAUNoOpPreviousValueFunctor_4568c0@@@Z",
+        "rva": "0x4568c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeProcedure@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@",
+        "rva": "0x18c7a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeProcedureCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeSequenceCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSequence@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A",
+        "rva": "0x20b0f88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeSequence@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@",
+        "rva": "0x18c7a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeSequenceCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeStackedCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeStacked@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A",
+        "rva": "0x20b0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeStacked@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@",
+        "rva": "0x18c7ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeStackedCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeSimultaneousCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSimultaneous@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A",
+        "rva": "0x20b0f98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeSimultaneous@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@",
+        "rva": "0x18c7b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeSimultaneousCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeRandomCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeRandom@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@A",
+        "rva": "0x20b0fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeRandom@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedureTreeItem@@$0CA@@@@@6B@",
+        "rva": "0x18c7ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeRandomCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeSequenceExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSequenceExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fa8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeSequenceExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeSequenceExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeStackedExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeStackedExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeStackedExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeSimultaneousExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeSimultaneousExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeSimultaneousExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeSimultaneousExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?treeRandomExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTreeRandomExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTreeRandomExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtreeRandomExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?acquireExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureAcquireExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureAcquireExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FacquireExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?activateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FactivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?dialogueActivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDialogueActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureDialogueActivateExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FdialogueActivateExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?dialogueExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDialogueExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureDialogueExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FdialogueExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?doneExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureDoneExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0fe8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureDoneExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FdoneExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?eatExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureEatExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureEatExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FeatExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?escortExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureEscortExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b0ff8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureEscortExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c7fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FescortExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFindExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureFindExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FfindExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fleeExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFleeExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1008",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureFleeExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c80a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FfleeExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?flightGrabExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFlightGrabExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureFlightGrabExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FflightGrabExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?followExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureFollowExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureFollowExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FfollowExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?guardExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureGuardExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureGuardExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c81c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FguardExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?holdPositionExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureHoldPositionExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureHoldPositionExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FholdPositionExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hoverExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureHoverExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureHoverExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FhoverExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?keepAnEyeOnExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureKeepAnEyeOnExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1038",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureKeepAnEyeOnExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c82e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FkeepAnEyeOnExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?lockUnlockExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureLockUnlockExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureLockUnlockExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FlockUnlockExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?orbitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureOrbitExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1048",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureOrbitExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c83a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__ForbitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?patrolExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedurePatrolExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedurePatrolExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FpatrolExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sandboxExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSandboxExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1058",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureSandboxExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FsandboxExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sayExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSayExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureSayExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c84c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FsayExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?shoutExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureShoutExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1068",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureShoutExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FshoutExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?sitSleepExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureSitSleepExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureSitSleepExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FsitSleepExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?travelExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureTravelExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureTravelExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c85e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FtravelExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?useIdleMarkerExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseIdleMarkerExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureUseIdleMarkerExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FuseIdleMarkerExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?useMagicExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseMagicExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1088",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureUseMagicExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c86a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FuseMagicExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?useWeaponExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureUseWeaponExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureUseWeaponExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FuseWeaponExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?waitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@4U?$AutoRegisterCreator@VBGSProcedureWaitExecState@@VBGSProcedureTreeExecStateFactory@@@@A",
+        "rva": "0x20b1098",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator@VBGSProcedureWaitExecState@@VBGSProcedureTreeExecStateFactory@@@@6B@",
+        "rva": "0x18c8760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__FwaitExecStateCreator@?1??RegisterPackageFactories_454a40@@YAXXZ@YAXXZ",
+        "rva": "0x178b3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_abort",
+        "rva": "0x15a7c7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSAIWorldLocationRefRadius@@VIAIWorldLocation@@@@UEAA@XZ",
+        "rva": "0x456ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSAIWorldLocationPointRadius@@VIAIWorldLocation@@@@UEAA@XZ",
+        "rva": "0x456b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@UCellInfoNode@@VIAIWorldLocation@@@@UEAA@XZ",
+        "rva": "0x456b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeProcedure@@VIProcedureTreeItem@@@@UEAA@XZ",
+        "rva": "0x456d20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeSequence@@VIProcedureTreeItem@@@@UEAA@XZ",
+        "rva": "0x456d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeStacked@@VIProcedureTreeItem@@@@UEAA@XZ",
+        "rva": "0x456d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeSimultaneous@@VIProcedureTreeItem@@@@UEAA@XZ",
+        "rva": "0x456d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeRandom@@VIProcedureTreeItem@@@@UEAA@XZ",
+        "rva": "0x456d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeSequenceExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeStackedExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeSimultaneousExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTreeRandomExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureAcquireExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureActivateExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureDialogueActivateExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureDialogueExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureDoneExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureEatExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureEscortExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureFindExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureFleeExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureFlightGrabExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureFollowExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureGuardExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureHoldPositionExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureHoverExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureKeepAnEyeOnExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureLockUnlockExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureOrbitExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedurePatrolExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456cc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureSandboxExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureSayExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureShoutExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureSitSleepExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureTravelExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureUseIdleMarkerExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureUseMagicExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureUseWeaponExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureWaitExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSProcedureWanderExecState@@VIProcedureTreeExecState@@@@UEAA@XZ",
+        "rva": "0x456df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

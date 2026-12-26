@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a83969748b002f9f0511147550fe35d912b343d43f11c5fb8cf50f3a86d84bb.json",
+  "versions": [
+    {
+      "sha256": "2a83969748b002f9f0511147550fe35d912b343d43f11c5fb8cf50f3a86d84bb",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@3a83126f",
+        "__real@3f800000",
+        "?IsAxisAligned@BSMultiBoundOBB@@QEBA_NXZ",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff"
+      ]
+    }
+  ]
+}

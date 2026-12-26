@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?CollectEventClipsbdfd10@@YA_NPEAVhkbCharacter@@PEAVEventListbdfd10@@PEAV?$BSScrapArray@UActiveClip@@@@@Z": {
+      "rva": 12451088,
+      "size": 100
+    },
+    "??_7ProspectiveEventClipAddingFunctor@BShkbUtils@@6B@": {
+      "rva": 27299552,
+      "size": null
+    },
+    "?Run@GraphInspectionbdfd10@@QEAA_NPEAVhkbCharacter@@AEAVGraphInspectionFunctor@BShkbUtils@@@Z": {
+      "rva": 12857968,
+      "size": null
+    },
+    "??1ProspectiveEventClipAddingFunctor@BShkbUtils@@UEAA@XZ": {
+      "rva": 12465808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectEventClipsbdfd10@@YA_NPEAVhkbCharacter@@PEAVEventListbdfd10@@PEAV?$BSScrapArray@UActiveClip@@@@@Z",
+        "rva": "0xbdfd10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ProspectiveEventClipAddingFunctor@BShkbUtils@@6B@",
+        "rva": "0x1a08ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Run@GraphInspectionbdfd10@@QEAA_NPEAVhkbCharacter@@AEAVGraphInspectionFunctor@BShkbUtils@@@Z",
+        "rva": "0xc43270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ProspectiveEventClipAddingFunctor@BShkbUtils@@UEAA@XZ",
+        "rva": "0xbe3690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

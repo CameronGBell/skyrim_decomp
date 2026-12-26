@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e67b73d2fcaadb233bb8bfc0b431fa08c6f5e8750f3b220929538379e1b8b76f.json",
+  "versions": [
+    {
+      "sha256": "e67b73d2fcaadb233bb8bfc0b431fa08c6f5e8750f3b220929538379e1b8b76f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AllocateLoadedData@TESObjectLAND@@QEAA_NXZ",
+        "?TESObjectLANDLoadTag_tls_0x768@@3IA",
+        "?TESObjectLANDLoadReplace_tls_0x5d9@@3_NA",
+        "?TESObjectLANDLoadReplaced_tls_0x5da@@3_NA",
+        "?TESObjectLANDLoadRelease@@YAXPEAVTESObjectLAND@@@Z",
+        "?TESObjectLANDLoadNew@@YAPEAUTESObjectLANDLoadData@@XZ",
+        "?TESObjectLANDLoadCoordinates@@YAXPEAUTESObjectLANDLoadCell@@AEAH1@Z",
+        "?TESObjectLANDLoadDefaultHeight@@3MB",
+        "?TESObjectLANDLoadHeight@@YAMPEAUTESObjectLANDLoadWorld@@@Z",
+        "memset",
+        "??1TESObjectLANDLoadScope@@QEAA@XZ"
+      ]
+    }
+  ]
+}

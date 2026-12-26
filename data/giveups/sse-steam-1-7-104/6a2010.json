@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the character lookup tested in both branches of the talking-to-player test (matches)",
+        "one lookup with a combined condition (loses)",
+        "one lookup with a nested ternary (loses)"
+      ],
+      "still_differs": "the target repeats the character test and both stores in each branch; the plain single-test form merges them",
+      "suspected_cause": "an inline helper of the original that sets the sound callback state, shape not known",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -17,6 +17,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the first two fields read into locals and then stored (matches)",
+        "reading straight into the fields (loses)"
+      ],
+      "still_differs": "matching needs the first two values read into locals that are stored even when the chunk is short, which reads an uninitialised value",
+      "suspected_cause": "the first two fields probably have another type (an enumeration) in the original record; also needs typed cursor, size and read helpers on bscore/ScrapBuffer_1cec10.h",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

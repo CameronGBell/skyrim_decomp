@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6bf0d543919c35f14a796cbcb7bff32f380f3eb13be9ff686f07e42c78682a76.json",
+  "versions": [
+    {
+      "sha256": "6bf0d543919c35f14a796cbcb7bff32f380f3eb13be9ff686f07e42c78682a76",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3c23d70a",
+        "__real@3f800000",
+        "?ComputeTriangleZForLocation@BSNavmesh_11e3a50@@QEBA_NGAEBUNiPoint3@@AEAM@Z"
+      ]
+    }
+  ]
+}

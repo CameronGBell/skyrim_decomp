@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e48a18890cf0365b254736822121e8cdbb5844da80241e46dd94033cd696353e.json",
+  "versions": [
+    {
+      "sha256": "e48a18890cf0365b254736822121e8cdbb5844da80241e46dd94033cd696353e",
+      "base": null,
+      "added": [
+        "?ProcessClone@NiPSysSphericalCollider@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@NiPSysCollider@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?CalcHashCe25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}
