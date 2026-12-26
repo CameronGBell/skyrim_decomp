@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function12bbbd0@@YAPEAUElement12bbbd0@@PEAU1@00AEAUAllocator12bbbd0@@@Z": {
+      "rva": 19643344,
+      "size": 141
+    },
+    "?Construct12bbc60@@YAXAEAUAllocator12bbbd0@@PEAUElement12bbbd0@@$$QEAU2@@Z": {
+      "rva": 19643488,
+      "size": null
+    },
+    "?DestroyRange12bb990@@YAXPEAUElement12bbbd0@@0AEAUAllocator12bbbd0@@@Z": {
+      "rva": 19642768,
+      "size": null
+    },
+    "??1Guard12bbbd0@@QEAA@XZ": {
+      "rva": 19644352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function12bbbd0@@YAPEAUElement12bbbd0@@PEAU1@00AEAUAllocator12bbbd0@@@Z",
+        "rva": "0x12bbbd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Construct12bbc60@@YAXAEAUAllocator12bbbd0@@PEAUElement12bbbd0@@$$QEAU2@@Z",
+        "rva": "0x12bbc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyRange12bb990@@YAXPEAUElement12bbbd0@@0AEAUAllocator12bbbd0@@@Z",
+        "rva": "0x12bb990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Guard12bbbd0@@QEAA@XZ",
+        "rva": "0x12bbfc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

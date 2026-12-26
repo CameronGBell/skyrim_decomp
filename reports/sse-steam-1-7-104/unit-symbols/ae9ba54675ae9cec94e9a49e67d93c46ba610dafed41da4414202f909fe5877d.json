@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??4String_cfdd30@@QEAAXAEBVStringBuffer_cfdd30@@@Z": {
+      "rva": 13620016,
+      "size": 257
+    },
+    "??4String_cfdd30@@QEAAXPEB_W@Z": {
+      "rva": 13620560,
+      "size": 268
+    },
+    "?AppendString@String_cfdd30@@QEAAXPEBD_K@Z": {
+      "rva": 13622576,
+      "size": 254
+    },
+    "?g_emptyText_cfdd30@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?g_stringHeap_cfdd30@@3PEAVStringHeap_cfdd30@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?g_nullData_cfdd30@@3UDataDesc@String_cfdd30@@A": {
+      "rva": 34393600,
+      "size": null
+    },
+    "memcpy": {
+      "rva": 22714348,
+      "size": null
+    },
+    "?GetEncodeStringSize_d05ac0@@YA_KPEB_W_K@Z": {
+      "rva": 13654720,
+      "size": null
+    },
+    "?EncodeString_d05150@@YAXPEADPEB_W_K@Z": {
+      "rva": 13652304,
+      "size": null
+    },
+    "?AllocDataCopy2@String_cfdd30@@QEAAPEAUDataDesc@1@PEAVStringHeap_cfdd30@@_K1PEBD121@Z": {
+      "rva": 13621968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??4String_cfdd30@@QEAAXAEBVStringBuffer_cfdd30@@@Z",
+        "rva": "0xcfd330",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4String_cfdd30@@QEAAXPEB_W@Z",
+        "rva": "0xcfd550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendString@String_cfdd30@@QEAAXPEBD_K@Z",
+        "rva": "0xcfdd30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyText_cfdd30@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stringHeap_cfdd30@@3PEAVStringHeap_cfdd30@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullData_cfdd30@@3UDataDesc@String_cfdd30@@A",
+        "rva": "0x20cce00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy",
+        "rva": "0x15a97ec",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEncodeStringSize_d05ac0@@YA_KPEB_W_K@Z",
+        "rva": "0xd05ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EncodeString_d05150@@YAXPEADPEB_W_K@Z",
+        "rva": "0xd05150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocDataCopy2@String_cfdd30@@QEAAPEAUDataDesc@1@PEAVStringHeap_cfdd30@@_K1PEBD121@Z",
+        "rva": "0xcfdad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

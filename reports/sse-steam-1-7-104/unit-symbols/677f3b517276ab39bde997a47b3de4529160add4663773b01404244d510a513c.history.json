@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/677f3b517276ab39bde997a47b3de4529160add4663773b01404244d510a513c.json",
+  "versions": [
+    {
+      "sha256": "677f3b517276ab39bde997a47b3de4529160add4663773b01404244d510a513c",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?AssignMultibyte@WideText12e6e40@@QEAAXPEBD_K@Z",
+        "__chkstk",
+        "__security_cookie",
+        "?Append_12ddab0@NarrowText12e6e40@@QEAAXPEBD_K@Z",
+        "?Function128eb40@@YA_KPEAX_K01@Z",
+        "gLogChannel_20d5024",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?Text_12ea3f0@NarrowText12e6e40@@QEBAPEBDXZ",
+        "?g_textFormat_1ad2778@@3QBDB",
+        "LogConsole_12586a0",
+        "LogSinkEn_128c1a0",
+        "LogSink_12586e0",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?ReserveWide_12dbe30@@YAXPEAX_K0@Z",
+        "?Copy@CheckedCopy12ea6b0@@SAHPEAX_KPEBX1@Z",
+        "memset",
+        "__security_check_cookie",
+        "??1NarrowText12e6e40@@QEAA@XZ",
+        "??1HeapBlock_126e430@@QEAA@XZ"
+      ]
+    }
+  ]
+}

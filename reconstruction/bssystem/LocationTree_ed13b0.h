@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG, reduced or adjusted to what the compared functions need.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::LocationTree: EXE_RTTI; the image's type descriptor places it in an unnamed namespace of BSResource
-// BSResource, BSResource::Location, BSResource::ErrorCode, BSResource::ErrorCode::kFileError, BSResource::Stream, BSResource::AsyncStream, BSResource::LocationTraverser, BSResource::Info, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource, BSResource::Location, BSResource::ErrorCode, ErrorCode::kNone, ErrorCode::kNotExist, ErrorCode::kInvalidPath, ErrorCode::kFileError, BSResource::Stream, BSResource::AsyncStream, BSResource::LocationTraverser, BSResource::Info, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Location::~Location, Location::DoMount, Location::DoUnmount, Location::DoCreateStream, Location::DoCreateAsyncStream, Location::DoTraversePrefix, Location::DoGetInfo1, Location::DoGetInfo2, Location::DoDelete, Location::DoGetName, Location::DoQBufferHint, Location::DoGetMinimumAsyncPacketSize, Location::mounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LocationTree::DoCreateStream, LocationTree::DoCreateAsyncStream, LocationTree::DoTraversePrefix, LocationTree::DoGetInfo1, LocationTree::DoGetInfo2, LocationTree::lhs, LocationTree::rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Location::CreateStream, Location::CreateAsyncStream, Unmount: GUESS(low)

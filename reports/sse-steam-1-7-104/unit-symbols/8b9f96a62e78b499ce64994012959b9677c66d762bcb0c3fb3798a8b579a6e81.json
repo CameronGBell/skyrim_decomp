@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function12f2640@@YAXPEAUStatistics12f2640@@$$QEAUStdElement12f4850@@@Z": {
+      "rva": 19867200,
+      "size": 68
+    },
+    "??$construct@UStdElement12f4850@@U1@@?$_Default_allocator_traits@V?$allocator@UStdElement12f4850@@@std@@@std@@SAXAEAV?$allocator@UStdElement12f4850@@@1@QEAUStdElement12f4850@@$$QEAU3@@Z": {
+      "rva": 19873696,
+      "size": null
+    },
+    "??$_Emplace_reallocate@UStdElement12f4850@@@?$vector@UStdElement12f4850@@V?$allocator@UStdElement12f4850@@@std@@@std@@QEAAPEAUStdElement12f4850@@QEAU2@$$QEAU2@@Z": {
+      "rva": 19868688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function12f2640@@YAXPEAUStatistics12f2640@@$$QEAUStdElement12f4850@@@Z",
+        "rva": "0x12f2640",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$construct@UStdElement12f4850@@U1@@?$_Default_allocator_traits@V?$allocator@UStdElement12f4850@@@std@@@std@@SAXAEAV?$allocator@UStdElement12f4850@@@1@QEAUStdElement12f4850@@$$QEAU3@@Z",
+        "rva": "0x12f3fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@UStdElement12f4850@@@?$vector@UStdElement12f4850@@V?$allocator@UStdElement12f4850@@@std@@@std@@QEAAPEAUStdElement12f4850@@QEAU2@$$QEAU2@@Z",
+        "rva": "0x12f2c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

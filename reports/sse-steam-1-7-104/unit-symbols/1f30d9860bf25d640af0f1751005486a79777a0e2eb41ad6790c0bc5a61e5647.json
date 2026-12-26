@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "?Interpolate@NiEulerRotKey_f6e150@@SAXMPEAUNiAnimationKey_f6e150@@PEBU2@PEAX@Z": {
+      "rva": 16179536,
+      "size": 437
+    },
+    "?GenInterp@NiFloatKey_f6e150@@SAMMPEAU1@W4KeyType@NiAnimationKey_f6e150@@IAEAIE@Z": {
+      "rva": 16182448,
+      "size": null
+    },
+    "__libm_sse2_sincosf_": {
+      "rva": 22708304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Interpolate@NiEulerRotKey_f6e150@@SAXMPEAUNiAnimationKey_f6e150@@PEBU2@PEAX@Z",
+        "rva": "0xf6e150",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenInterp@NiFloatKey_f6e150@@SAMMPEAU1@W4KeyType@NiAnimationKey_f6e150@@IAEAIE@Z",
+        "rva": "0xf6ecb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__libm_sse2_sincosf_",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

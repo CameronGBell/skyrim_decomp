@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function8ae790@@YAXPEAUFlightAction_8ae790@@PEBVTESObjectREFR@@@Z": {
+      "rva": 9103248,
+      "size": 49
+    },
+    "?GetReferencePositionInSpace@TESObjectREFR@@SAAEAUReferencePositionInSpace@@AEBV1@AEAU2@@Z": {
+      "rva": 3083120,
+      "size": null
+    },
+    "?Function563180@FlightTarget_8ae790@@QEAA_NAEBUReferencePositionInSpace@@M@Z": {
+      "rva": 5648768,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function8ae790@@YAXPEAUFlightAction_8ae790@@PEBVTESObjectREFR@@@Z",
+        "rva": "0x8ae790",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetReferencePositionInSpace@TESObjectREFR@@SAAEAUReferencePositionInSpace@@AEBV1@AEAU2@@Z",
+        "rva": "0x2f0b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function563180@FlightTarget_8ae790@@QEAA_NAEBUReferencePositionInSpace@@M@Z",
+        "rva": "0x563180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

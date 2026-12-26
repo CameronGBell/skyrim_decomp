@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/796d93cab8cd5dccf1d9501b3ffc011c7c7ed970cf2b3fe5b440a2365f2086fc.json",
+  "versions": [
+    {
+      "sha256": "796d93cab8cd5dccf1d9501b3ffc011c7c7ed970cf2b3fe5b440a2365f2086fc",
+      "base": null,
+      "added": [
+        "?InfixToPostfix@CExpression_32e240@@QEAAPEADPEADAEAI@Z",
+        "memcpy",
+        "?g_table_2096120@@3PAUExpressionOperator_32e240@@A",
+        "?Function32e580@@YAIPEAUCExpression_32e240@@PEAPEADPEADAEAW4EXPRESSION_OPERATORS_32e240@@_N1@Z",
+        "?g_format17f74c0@@3QBDB",
+        "?g_message207e470@@3PEBDEB",
+        "?Function1b5300@Obj1b5300@@SAXPEBDZZ",
+        "?g_message207e458@@3PEBDEB"
+      ]
+    }
+  ]
+}

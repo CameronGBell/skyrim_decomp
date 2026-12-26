@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63bbd45e3637cb9e1c0c33de1858235bbb53bcbda7082ce52a1d899210cf1492.json",
+  "versions": [
+    {
+      "sha256": "63bbd45e3637cb9e1c0c33de1858235bbb53bcbda7082ce52a1d899210cf1492",
+      "base": null,
+      "added": [
+        "?ClearData@BGSScene_3a7190@@QEAAXXZ",
+        "??1Phase3adb90@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Functionce0ed0@?$SceneArray3a7190@PEAVPhase3adb90@@@@QEAAXXZ",
+        "?Functionce0ed0@?$SceneArray3a7190@PEAVSceneAction3a7190@@@@QEAAXXZ",
+        "?Functionce0ed0@?$SceneArray3a7190@I@@QEAAXXZ",
+        "?Function4a6d90@Condition4a6d90@@QEAAXXZ"
+      ]
+    }
+  ]
+}

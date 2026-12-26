@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?LoadGame@CombatPathingRequestMultiGoal_8e5be0@@QEAAXPEAVLoadBuffer8e5be0@@@Z": {
+      "rva": 9329632,
+      "size": 231
+    },
+    "?Function8e51e0@PathingRequest8e51e0@@QEAAXPEAVLoadBuffer8e5be0@@@Z": {
+      "rva": 9327072,
+      "size": null
+    },
+    "??0PathingStreamLoad7abae0@@QEAA@PEAVLoadBuffer8e5be0@@@Z": {
+      "rva": 8043232,
+      "size": null
+    },
+    "?Function637e10@LoadBuffer8e5be0@@QEAAIXZ": {
+      "rva": 6520336,
+      "size": null
+    },
+    "?Function8e8a90@GoalArray8e8a90@@QEAAXI@Z": {
+      "rva": 9341584,
+      "size": null
+    },
+    "?Function11b81e0@PathingLocation11b81e0@@QEAAXPEAVPathingStreamLoad7abae0@@@Z": {
+      "rva": 18579936,
+      "size": null
+    },
+    "?Function637e70@LoadBuffer8e5be0@@QEAAXPEAXII@Z": {
+      "rva": 6520432,
+      "size": null
+    },
+    "??1PathingStreamLoad7abae0@@UEAA@XZ": {
+      "rva": 8043264,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadGame@CombatPathingRequestMultiGoal_8e5be0@@QEAAXPEAVLoadBuffer8e5be0@@@Z",
+        "rva": "0x8e5be0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8e51e0@PathingRequest8e51e0@@QEAAXPEAVLoadBuffer8e5be0@@@Z",
+        "rva": "0x8e51e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0PathingStreamLoad7abae0@@QEAA@PEAVLoadBuffer8e5be0@@@Z",
+        "rva": "0x7abae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function637e10@LoadBuffer8e5be0@@QEAAIXZ",
+        "rva": "0x637e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8e8a90@GoalArray8e8a90@@QEAAXI@Z",
+        "rva": "0x8e8a90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11b81e0@PathingLocation11b81e0@@QEAAXPEAVPathingStreamLoad7abae0@@@Z",
+        "rva": "0x11b81e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function637e70@LoadBuffer8e5be0@@QEAAXPEAXII@Z",
+        "rva": "0x637e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1PathingStreamLoad7abae0@@UEAA@XZ",
+        "rva": "0x7abb00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

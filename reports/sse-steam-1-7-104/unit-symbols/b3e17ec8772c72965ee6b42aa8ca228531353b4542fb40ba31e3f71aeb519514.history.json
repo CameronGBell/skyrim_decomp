@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b3e17ec8772c72965ee6b42aa8ca228531353b4542fb40ba31e3f71aeb519514.json",
+  "versions": [
+    {
+      "sha256": "b3e17ec8772c72965ee6b42aa8ca228531353b4542fb40ba31e3f71aeb519514",
+      "base": null,
+      "added": [
+        "?Function14cd50@Owner14cd50@@SAPEAV?$BSSimpleList@PEAVEffectSetting@@@@AEBV2@_N@Z",
+        "MemMgrGuard_369ac98",
+        "MemMgrInst_369a810",
+        "MemMgrEnsure_cde810",
+        "MemMgrAlloc_cde250",
+        "?g_effects2076650@@3V?$BSSimpleList@PEAVEffectSetting@@@@A"
+      ]
+    }
+  ]
+}

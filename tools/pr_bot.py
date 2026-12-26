@@ -9873,10 +9873,13 @@ class Bot:
                     checked_main = self.refuse_repeats_from_main(number, head)
                     self.refuse_unreviewed(number, head, state.get('delta'))
                     self.refuse_orphans(state.get('delta'), decision)
-                    if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
-                                              subject, body, checked_main):
+                    landed = self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
+                                                    subject, body, checked_main)
+                    if landed:
                         state.set('merged', True)
                         state.set('recorded', True)
+                    elif landed is None:
+                        refused = True
                     else:
                         self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
@@ -10621,6 +10624,8 @@ class Bot:
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.
 
+        A PR with records to refresh that conflicts with main returns None, for `merge_refused` to answer.
+
         GitHub's own squash can only carry the PR's tree, so a record written afterwards leaves main
         briefly holding units whose accepted records are stale (check.py is red for that window). Here the
         bot builds the same squash locally, applies the records on top of it and pushes one commit, then
@@ -10672,6 +10677,9 @@ class Bot:
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             merged = git('merge-tree', '--write-tree', '--no-messages', main, head, check=False)
+            if merged.returncode == 1 and refresh:  # conflicts with main: the author's to fix, not a bot fault
+                abandon(prepared=True)
+                return None
             if merged.returncode or git('read-tree', '-m', '-u', 'HEAD', merged.stdout.decode().strip(),
                                         check=False).returncode:
                 return abandon()

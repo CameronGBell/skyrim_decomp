@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?UpdateCullingFrustum@Main_659ad0@@QEAAXXZ": {
+      "rva": 6658768,
+      "size": 257
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_scene3230740@@3PEAUScene659ad0@@EA": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?g_process34362a0@@3PEAPEAVCullingProcess659ad0@@EA": {
+      "rva": 54747808,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAVTES659ad0@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a9df0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@_N1@Z": {
+      "rva": 1744368,
+      "size": null
+    },
+    "?g_shadowScene20d68b0@@3PEAVShadowSceneNode1510b60@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?Function1510b60@ShadowSceneNode1510b60@@QEAAXPEAVNiCamera659ad0@@@Z": {
+      "rva": 22088544,
+      "size": null
+    },
+    "?Functionf04850@CullingProcess659ad0@@QEAAXAEBUFrustum659ad0@@@Z": {
+      "rva": 15747152,
+      "size": null
+    },
+    "?g_process3436048@@3PEAVCullingProcess659ad0@@EA": {
+      "rva": 54747208,
+      "size": null
+    },
+    "?g_updating332e470@@3_NA": {
+      "rva": 53666928,
+      "size": null
+    },
+    "?Function1a97b0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@@Z": {
+      "rva": 1742768,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1UpdateScope659ad0@@QEAA@XZ": {
+      "rva": 6687104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCullingFrustum@Main_659ad0@@QEAAXXZ",
+        "rva": "0x659ad0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scene3230740@@3PEAUScene659ad0@@EA",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_process34362a0@@3PEAPEAVCullingProcess659ad0@@EA",
+        "rva": "0x34362a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES659ad0@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a9df0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@_N1@Z",
+        "rva": "0x1a9df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowScene20d68b0@@3PEAVShadowSceneNode1510b60@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1510b60@ShadowSceneNode1510b60@@QEAAXPEAVNiCamera659ad0@@@Z",
+        "rva": "0x1510b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf04850@CullingProcess659ad0@@QEAAXAEBUFrustum659ad0@@@Z",
+        "rva": "0xf04850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_process3436048@@3PEAVCullingProcess659ad0@@EA",
+        "rva": "0x3436048",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updating332e470@@3_NA",
+        "rva": "0x332e470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a97b0@TES659ad0@@QEAAXPEAVCullingProcess659ad0@@@Z",
+        "rva": "0x1a97b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1UpdateScope659ad0@@QEAA@XZ",
+        "rva": "0x660980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

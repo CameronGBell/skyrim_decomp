@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2a649e99471756e877bd2da458aa0d045db2395e0ca1bb42bb41ee92551438fa.json",
+  "versions": [
+    {
+      "sha256": "2a649e99471756e877bd2da458aa0d045db2395e0ca1bb42bb41ee92551438fa",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function851910@CombatManager_851910@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function8197f0@CombatGroup851910@@QEAA_NXZ",
+        "?Function818570@CombatGroup851910@@QEAAXXZ",
+        "?g_timeDelta3275608@@3MA",
+        "?g_processLists3230778@@3PEAVProcessLists776910@@EA",
+        "?g_vats31a5720@@3PEAVVATS8082d0@@EA",
+        "?Function8082d0@VATS8082d0@@QEAAMXZ",
+        "?Function776910@ProcessLists776910@@QEAAXM@Z",
+        "?Function864270@Threads864270@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
