@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a6963fc4e31319eb92b4800038e6e331df498e3ebdece9e198ecccc1ab8ab6df.json",
+  "versions": [
+    {
+      "sha256": "a6963fc4e31319eb92b4800038e6e331df498e3ebdece9e198ecccc1ab8ab6df",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Crosses@ConeProjectile_815060@@QEBA_NAEBUVec3_815cc0@@@Z",
+        "?TestSegment813280@@YA_NPEBUSegment_815cc0@@PEBUVec3_815cc0@@1@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_815060@@@@SA_NAEBV?$BSPointerHandle@VActor_815060@@@@AEAV?$NiPointer@VActor_815060@@@@@Z",
+        "?UsesEyeHeight685bc0@Actor_815060@@QEBA_NXZ",
+        "?GetEyeHeight685b30@Actor_815060@@QEBAM_N@Z",
+        "?GetHeight685a30@Actor_815060@@QEBAMXZ",
+        "?Function815cc0@@YA_NPEBUSegment_815cc0@@PEBUVec3_815cc0@@1M@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor_815060@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor_815060@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

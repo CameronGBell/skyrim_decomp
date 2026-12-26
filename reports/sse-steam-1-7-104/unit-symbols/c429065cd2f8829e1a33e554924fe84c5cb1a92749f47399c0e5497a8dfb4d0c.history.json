@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c429065cd2f8829e1a33e554924fe84c5cb1a92749f47399c0e5497a8dfb4d0c.json",
+  "versions": [
+    {
+      "sha256": "c429065cd2f8829e1a33e554924fe84c5cb1a92749f47399c0e5497a8dfb4d0c",
+      "base": null,
+      "added": [
+        "?Advance@Menu_57f450@@QEAAXM@Z",
+        "?AdvanceMovie116ee30@Menu_57f450@@QEAAXM@Z",
+        "?UpdateSample15bb780@@YAXM@Z",
+        "?g_inputManager3204b30@@3PEAVInputManager_57f450@@EA",
+        "?IsGamepadEnabled@InputManager_57f450@@QEAA_NXZ",
+        "?SetGamepad15bb500@@YAX_N@Z",
+        "?UpdateOwned591050@@YAXPEAUOwned_57f450@@@Z",
+        "?g_vector3210e00@@3V?$vector@UPart10d6a0@@V?$allocator@UPart10d6a0@@@std@@@std@@A",
+        "??_C@_00CNPNBAHC@@",
+        "?PlaySound@@YAXPEBD@Z",
+        "??1Part10d6a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

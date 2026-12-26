@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Advance@Menu_57f450@@QEAAXM@Z": {
+      "rva": 5764176,
+      "size": 239
+    },
+    "?AdvanceMovie116ee30@Menu_57f450@@QEAAXM@Z": {
+      "rva": 18279984,
+      "size": null
+    },
+    "?UpdateSample15bb780@@YAXM@Z": {
+      "rva": 22787968,
+      "size": null
+    },
+    "?g_inputManager3204b30@@3PEAVInputManager_57f450@@EA": {
+      "rva": 52448048,
+      "size": null
+    },
+    "?IsGamepadEnabled@InputManager_57f450@@QEAA_NXZ": {
+      "rva": 13604928,
+      "size": null
+    },
+    "?SetGamepad15bb500@@YAX_N@Z": {
+      "rva": 22787328,
+      "size": null
+    },
+    "?UpdateOwned591050@@YAXPEAUOwned_57f450@@@Z": {
+      "rva": 5836880,
+      "size": null
+    },
+    "?g_vector3210e00@@3V?$vector@UPart10d6a0@@V?$allocator@UPart10d6a0@@@std@@@std@@A": {
+      "rva": 52497920,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?PlaySound@@YAXPEBD@Z": {
+      "rva": 10035360,
+      "size": null
+    },
+    "??1Part10d6a0@@QEAA@XZ": {
+      "rva": 1103520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Advance@Menu_57f450@@QEAAXM@Z",
+        "rva": "0x57f450",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AdvanceMovie116ee30@Menu_57f450@@QEAAXM@Z",
+        "rva": "0x116ee30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSample15bb780@@YAXM@Z",
+        "rva": "0x15bb780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_inputManager3204b30@@3PEAVInputManager_57f450@@EA",
+        "rva": "0x3204b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsGamepadEnabled@InputManager_57f450@@QEAA_NXZ",
+        "rva": "0xcf9840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetGamepad15bb500@@YAX_N@Z",
+        "rva": "0x15bb500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateOwned591050@@YAXPEAUOwned_57f450@@@Z",
+        "rva": "0x591050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector3210e00@@3V?$vector@UPart10d6a0@@V?$allocator@UPart10d6a0@@@std@@@std@@A",
+        "rva": "0x3210e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlaySound@@YAXPEBD@Z",
+        "rva": "0x9920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Part10d6a0@@QEAA@XZ",
+        "rva": "0x10d6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
