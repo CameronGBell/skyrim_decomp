@@ -14,6 +14,7 @@
 // Three words copied together.
 struct Triple6036b0
 {
+    // Copies the three words one by one.
     Triple6036b0(const Triple6036b0& a_rhs) :
         unk00(a_rhs.unk00), unk04(a_rhs.unk04), unk08(a_rhs.unk08)
     {}
