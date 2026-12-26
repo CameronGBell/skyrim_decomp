@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e1959cc848f9c88ef050e0485380b0624ef314b6fcb30f3498a603970e0608d5.json",
+  "versions": [
+    {
+      "sha256": "e1959cc848f9c88ef050e0485380b0624ef314b6fcb30f3498a603970e0608d5",
+      "base": null,
+      "added": [
+        "?Function158ee80@@YAXPEAUMeshBuf_158ee80@@IIPEBUVert12_158ee80@@PEBUAttrib16_158ee80@@PEBG@Z",
+        "?Flush@MeshBuf_158ee80@@QEAAPEAUFlushObj_158ee80@@XZ",
+        "?g_renderer_158ee80@@3PEAVRenderer_158ee80@@EA",
+        "memcpy"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8ec29ef6fa6403013163501591020a9e9e75cdeb7dfa4765fb2453c758047c33",
+        "object_sha256": "941d9f10eb3eb7e2c486926cf150c99a30ff200734e8b0548cb51f719dd74212",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/DisguiseEffect_5c6070.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5c6070",
     "schema": 2,
-    "source_sha256": "fec5510475afa5a5ebc165b06613fa9595a805eda2d564d86f1c9f88f7f10993",
+    "source_sha256": "1d4d141e50223f63d3b1f3107e282ec734b2ccf22b80359762ebb6a76d95acfb",
     "status": "pass",
     "symbols": [
       "?ShouldApply@DisguiseEffect@@SA_NPEBUApplyData5c6070@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "dfbb2508c5ea1a70779c3e64b32590d4ec0cb92e705967ae1dc6c4763f59ae8e",
           "code_sections": 3,
-          "object_sha256": "8ec29ef6fa6403013163501591020a9e9e75cdeb7dfa4765fb2453c758047c33"
+          "object_sha256": "941d9f10eb3eb7e2c486926cf150c99a30ff200734e8b0548cb51f719dd74212"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/DisguiseEffect_5c6070.cpp",
-          "source_revision": "fec5510475afa5a5ebc165b06613fa9595a805eda2d564d86f1c9f88f7f10993"
+          "source_revision": "1d4d141e50223f63d3b1f3107e282ec734b2ccf22b80359762ebb6a76d95acfb"
         },
         "symbol_map_sha256": "45fce03d0ac29ce409f53fd28595d7ea85066e588156067bea9f7fccba2bff4a",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/DisguiseEffect_5c6070.cpp",
-    "digest": "fec5510475afa5a5ebc165b06613fa9595a805eda2d564d86f1c9f88f7f10993",
+    "digest": "1d4d141e50223f63d3b1f3107e282ec734b2ccf22b80359762ebb6a76d95acfb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/DisguiseEffect_5c6070.cpp",

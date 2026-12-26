@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60b2193b16effe1766fb0ac4cfef99918036424b46ed22444af05c56afc954bf.json",
+  "versions": [
+    {
+      "sha256": "60b2193b16effe1766fb0ac4cfef99918036424b46ed22444af05c56afc954bf",
+      "base": null,
+      "added": [
+        "?cacheBinding@HkbVariableBindingSet_affb60@@QEAAXPEAUBinding_affb60@@PEAX@Z",
+        "?ResolveMember_affb60@@YAPEADPEAXPEBDPEAEPEAPEAX3PEAPEAPEAD@Z",
+        "?g_roleAttrName_affb60@@3QBDB",
+        "?FindAttribute_affb60@@YAPEAURoleAttr_affb60@@PEAXPEBD@Z"
+      ]
+    }
+  ]
+}

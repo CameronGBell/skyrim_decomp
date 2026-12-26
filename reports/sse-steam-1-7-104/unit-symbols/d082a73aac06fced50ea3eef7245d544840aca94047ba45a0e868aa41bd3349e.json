@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?CollectResources@GFxResourceWeakLib_d07c60@@QEAAXPEAUResourceArray_d07c60@@@Z": {
+      "rva": 13663328,
+      "size": 560
+    },
+    "?Reserve@ResourceArray_d07c60@@QEAAXPEBX_K@Z": {
+      "rva": 13664448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectResources@GFxResourceWeakLib_d07c60@@QEAAXPEAUResourceArray_d07c60@@@Z",
+        "rva": "0xd07c60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reserve@ResourceArray_d07c60@@QEAAXPEBX_K@Z",
+        "rva": "0xd080c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

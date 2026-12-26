@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Functiona46090@@YA_NPEAXIPEAURef_a46090@@_N@Z": {
+      "rva": 10772624,
+      "size": 333
+    },
+    "?IsFurniture@Ref_a46090@@QEAA_NXZ": {
+      "rva": 3144256,
+      "size": null
+    },
+    "?LockForRead@ReadWriteLock_a46090@@QEAAXXZ": {
+      "rva": 13513296,
+      "size": null
+    },
+    "?GetByType@ExtraDataList_a46090@@QEAAPEAUExtraReserved_a46090@@I@Z": {
+      "rva": 1566784,
+      "size": null
+    },
+    "?HasMarker@Furniture_a46090@@QEAA_NI@Z": {
+      "rva": 2549536,
+      "size": null
+    },
+    "?IsMarkerInUse@Ref_a46090@@QEAA_NI_N@Z": {
+      "rva": 3141680,
+      "size": null
+    },
+    "?GetActorHandle@ExtraReserved_a46090@@QEAAPEBURefHandle_a46090@@PEAU2@I@Z": {
+      "rva": 1582288,
+      "size": null
+    },
+    "?LookupActor_a46090@@YAXPEBURefHandle_a46090@@PEAUActorPtr_a46090@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?UnlockForRead@ReadWriteLock_a46090@@QEAAXXZ": {
+      "rva": 13514000,
+      "size": null
+    },
+    "??1ReadLockGuard_a46090@@QEAA@XZ": {
+      "rva": 1553808,
+      "size": null
+    },
+    "??1ActorPtr_a46090@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona46090@@YA_NPEAXIPEAURef_a46090@@_N@Z",
+        "rva": "0xa46090",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsFurniture@Ref_a46090@@QEAA_NXZ",
+        "rva": "0x2ffa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LockForRead@ReadWriteLock_a46090@@QEAAXXZ",
+        "rva": "0xce3250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetByType@ExtraDataList_a46090@@QEAAPEAUExtraReserved_a46090@@I@Z",
+        "rva": "0x17e840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasMarker@Furniture_a46090@@QEAA_NI@Z",
+        "rva": "0x26e720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsMarkerInUse@Ref_a46090@@QEAA_NI_N@Z",
+        "rva": "0x2ff030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorHandle@ExtraReserved_a46090@@QEAAPEBURefHandle_a46090@@PEAU2@I@Z",
+        "rva": "0x1824d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupActor_a46090@@YAXPEBURefHandle_a46090@@PEAUActorPtr_a46090@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnlockForRead@ReadWriteLock_a46090@@QEAAXXZ",
+        "rva": "0xce3510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ReadLockGuard_a46090@@QEAA@XZ",
+        "rva": "0x17b590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ActorPtr_a46090@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??0?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 19319696,
+      "size": 214
+    },
+    "?_Buyheadnode@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@XZ": {
+      "rva": 19919696,
+      "size": 56
+    },
+    "?_Erase@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z": {
+      "rva": 19919984,
+      "size": 178
+    },
+    "??$_Buynode@AEBUpiecewise_construct_t@std@@V?$tuple@AEB_K@2@V?$tuple@$$V@2@@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@AEB_K@1@$$QEAV?$tuple@$$V@1@@Z": {
+      "rva": 19934560,
+      "size": 69
+    },
+    "?_Buynode0@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@XZ": {
+      "rva": 19951520,
+      "size": 64
+    },
+    "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z": {
+      "rva": 19952080,
+      "size": 126
+    },
+    "?_Reallocate_exactly@?$vector@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@AEAAX_K@Z": {
+      "rva": 19952272,
+      "size": 183
+    },
+    "??0?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 20140016,
+      "size": 214
+    },
+    "??0?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 20140432,
+      "size": 214
+    },
+    "??0?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 20140656,
+      "size": 214
+    },
+    "??0?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAA@AEBV01@@Z": {
+      "rva": 20140880,
+      "size": 214
+    },
+    "?_Reallocate_exactly@?$vector@URecord_1402e10@@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@AEAAX_K@Z": {
+      "rva": 20983312,
+      "size": 206
+    },
+    "?_Reallocate_exactly@?$vector@URecord_14034f0@@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@AEAAX_K@Z": {
+      "rva": 20985072,
+      "size": 206
+    },
+    "?_Reallocate_exactly@?$vector@URecord_144c510@@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@AEAAX_K@Z": {
+      "rva": 21284112,
+      "size": 206
+    },
+    "?_Reallocate_exactly@?$vector@URecord_1455dd0@@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@AEAAX_K@Z": {
+      "rva": 21323216,
+      "size": 206
+    },
+    "?_Reallocate_exactly@?$vector@URecord_1455ea0@@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@AEAAX_K@Z": {
+      "rva": 21323424,
+      "size": 206
+    },
+    "?_Buy@?$vector@DU?$ContainerAllocator_126cb90@D@@@std@@AEAA_N_K@Z": {
+      "rva": 21338336,
+      "size": 95
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@CAXXZ": {
+      "rva": 19350272,
+      "size": null
+    },
+    "?_Tidy@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@AEAAXXZ": {
+      "rva": 19349552,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@U?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@std@@@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@std@@_K@Z": {
+      "rva": 19921392,
+      "size": null
+    },
+    "?_Freenode0@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z": {
+      "rva": 19952208,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@YAXPEAV?$shared_ptr@VSharedItem_1307290@@@0@0AEAU?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@Z": {
+      "rva": 19934640,
+      "size": null
+    },
+    "?_Change_array@?$vector@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@AEAAXQEAV?$shared_ptr@VSharedItem_1307290@@@2@_K1@Z": {
+      "rva": 19951584,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@XZ": {
+      "rva": 19952256,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@QEAAXPEAV?$shared_ptr@VSharedItem_1307290@@@std@@_K@Z": {
+      "rva": 19952608,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@CAXXZ": {
+      "rva": 19421728,
+      "size": null
+    },
+    "?_Tidy@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@AEAAXXZ": {
+      "rva": 20170160,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@CAXXZ": {
+      "rva": 19632848,
+      "size": null
+    },
+    "?_Tidy@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@AEAAXXZ": {
+      "rva": 20170288,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@CAXXZ": {
+      "rva": 20170512,
+      "size": null
+    },
+    "?_Tidy@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@AEAAXXZ": {
+      "rva": 20170352,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@CAXXZ": {
+      "rva": 19421760,
+      "size": null
+    },
+    "?_Tidy@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@AEAAXXZ": {
+      "rva": 20170416,
+      "size": null
+    },
+    "??$_Uninitialized_copy@PEAURecord_1402e10@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@YAPEAURecord_1402e10@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@@Z": {
+      "rva": 20939152,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@YAXPEAURecord_1402e10@@0AEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@@Z": {
+      "rva": 20430304,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1402e10@@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@XZ": {
+      "rva": 20982736,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@URecord_1402e10@@@@QEAAXPEAURecord_1402e10@@_K@Z": {
+      "rva": 20989360,
+      "size": null
+    },
+    "??$_Uninitialized_copy@PEAURecord_14034f0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@YAPEAURecord_14034f0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@@Z": {
+      "rva": 20940880,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@YAXPEAURecord_14034f0@@0AEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@@Z": {
+      "rva": 20923376,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_14034f0@@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@XZ": {
+      "rva": 20982864,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@URecord_14034f0@@@@QEAAXPEAURecord_14034f0@@_K@Z": {
+      "rva": 20989616,
+      "size": null
+    },
+    "??$_Uninitialized_copy@PEAURecord_144c510@@PEAU1@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@YAPEAURecord_144c510@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@@Z": {
+      "rva": 21277136,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@YAXPEAURecord_144c510@@0AEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@@Z": {
+      "rva": 19287776,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_144c510@@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@XZ": {
+      "rva": 21284064,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@URecord_144c510@@@@QEAAXPEAURecord_144c510@@_K@Z": {
+      "rva": 21284816,
+      "size": null
+    },
+    "??$_Uninitialized_move@PEAURecord_1455dd0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@YAPEAURecord_1455dd0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@Z": {
+      "rva": 21307120,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@YAXPEAURecord_1455dd0@@0AEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@Z": {
+      "rva": 21300096,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1455dd0@@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@XZ": {
+      "rva": 21322304,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@URecord_1455dd0@@@@QEAAXPEAURecord_1455dd0@@_K@Z": {
+      "rva": 21325760,
+      "size": null
+    },
+    "??$_Uninitialized_move@PEAURecord_1455ea0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@YAPEAURecord_1455ea0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@Z": {
+      "rva": 21307344,
+      "size": null
+    },
+    "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@YAXPEAURecord_1455ea0@@0AEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@Z": {
+      "rva": 21300240,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1455ea0@@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@XZ": {
+      "rva": 21322320,
+      "size": null
+    },
+    "?deallocate@?$ContainerAllocator_126cb90@URecord_1455ea0@@@@QEAAXPEAURecord_1455ea0@@_K@Z": {
+      "rva": 21325792,
+      "size": null
+    },
+    "?_Xlength@?$vector@DU?$ContainerAllocator_126cb90@D@@@std@@CAXXZ": {
+      "rva": 19861056,
+      "size": null
+    },
+    "??4?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 19331408,
+      "size": 387
+    },
+    "??4?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 20149312,
+      "size": 387
+    },
+    "??4?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 20149712,
+      "size": 387
+    },
+    "??4?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 20150112,
+      "size": 387
+    },
+    "??4?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 20150512,
+      "size": 387
+    },
+    "?_Buy@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@AEAA_N_K@Z": {
+      "rva": 19347408,
+      "size": null
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    },
+    "?_Buy@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@AEAA_N_K@Z": {
+      "rva": 20167024,
+      "size": null
+    },
+    "?_Buy@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@AEAA_N_K@Z": {
+      "rva": 20167248,
+      "size": null
+    },
+    "?_Buy@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@AEAA_N_K@Z": {
+      "rva": 20167360,
+      "size": null
+    },
+    "?_Buy@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@AEAA_N_K@Z": {
+      "rva": 20167472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x126cb90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buyheadnode@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@XZ",
+        "rva": "0x12ff350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Erase@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z",
+        "rva": "0x12ff470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Buynode@AEBUpiecewise_construct_t@std@@V?$tuple@AEB_K@2@V?$tuple@$$V@2@@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@AEB_K@1@$$QEAV?$tuple@$$V@1@@Z",
+        "rva": "0x1302d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buynode0@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@XZ",
+        "rva": "0x1306fa0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z",
+        "rva": "0x13071d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@AEAAX_K@Z",
+        "rva": "0x1307290",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x1334ff0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x1335190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x1335270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAA@AEBV01@@Z",
+        "rva": "0x1335350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@URecord_1402e10@@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@AEAAX_K@Z",
+        "rva": "0x1402e10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@URecord_14034f0@@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@AEAAX_K@Z",
+        "rva": "0x14034f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@URecord_144c510@@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@AEAAX_K@Z",
+        "rva": "0x144c510",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@URecord_1455dd0@@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@AEAAX_K@Z",
+        "rva": "0x1455dd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Reallocate_exactly@?$vector@URecord_1455ea0@@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@AEAAX_K@Z",
+        "rva": "0x1455ea0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@DU?$ContainerAllocator_126cb90@D@@@std@@AEAA_N_K@Z",
+        "rva": "0x14598e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@CAXXZ",
+        "rva": "0x1274300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@AEAAXXZ",
+        "rva": "0x1274030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@U?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@std@@@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@std@@_K@Z",
+        "rva": "0x12ff9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Freenode0@?$_Tree_comp_alloc@V?$_Tmap_traits@_KV?$shared_ptr@VMappedItem_12ff350@@@std@@U?$less@_K@2@U?$ContainerAllocator_126cb90@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@@@$0A@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@VMappedItem_12ff350@@@std@@@std@@PEAX@2@@Z",
+        "rva": "0x1307250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@YAXPEAV?$shared_ptr@VSharedItem_1307290@@@0@0AEAU?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@Z",
+        "rva": "0x1302db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@AEAAXQEAV?$shared_ptr@VSharedItem_1307290@@@2@_K1@Z",
+        "rva": "0x1306fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@V?$shared_ptr@VSharedItem_1307290@@@std@@U?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@XZ",
+        "rva": "0x1307280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@V?$shared_ptr@VSharedItem_1307290@@@std@@@@QEAAXPEAV?$shared_ptr@VSharedItem_1307290@@@std@@_K@Z",
+        "rva": "0x13073e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@CAXXZ",
+        "rva": "0x1285a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@AEAAXXZ",
+        "rva": "0x133c5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@CAXXZ",
+        "rva": "0x12b92d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@AEAAXXZ",
+        "rva": "0x133c630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@CAXXZ",
+        "rva": "0x133c710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@AEAAXXZ",
+        "rva": "0x133c670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@CAXXZ",
+        "rva": "0x1285a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Tidy@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@AEAAXXZ",
+        "rva": "0x133c6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_copy@PEAURecord_1402e10@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@YAPEAURecord_1402e10@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@@Z",
+        "rva": "0x13f8190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@YAXPEAURecord_1402e10@@0AEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@@Z",
+        "rva": "0x137bde0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1402e10@@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1402e10@@@@XZ",
+        "rva": "0x1402bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@URecord_1402e10@@@@QEAAXPEAURecord_1402e10@@_K@Z",
+        "rva": "0x14045b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_copy@PEAURecord_14034f0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@YAPEAURecord_14034f0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@@Z",
+        "rva": "0x13f8850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@YAXPEAURecord_14034f0@@0AEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@@Z",
+        "rva": "0x13f43f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_14034f0@@U?$ContainerAllocator_126cb90@URecord_14034f0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_14034f0@@@@XZ",
+        "rva": "0x1402c50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@URecord_14034f0@@@@QEAAXPEAURecord_14034f0@@_K@Z",
+        "rva": "0x14046b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_copy@PEAURecord_144c510@@PEAU1@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@YAPEAURecord_144c510@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@@Z",
+        "rva": "0x144a9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@YAXPEAURecord_144c510@@0AEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@@Z",
+        "rva": "0x1264ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_144c510@@U?$ContainerAllocator_126cb90@URecord_144c510@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_144c510@@@@XZ",
+        "rva": "0x144c4e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@URecord_144c510@@@@QEAAXPEAURecord_144c510@@_K@Z",
+        "rva": "0x144c7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_move@PEAURecord_1455dd0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@YAPEAURecord_1455dd0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@Z",
+        "rva": "0x1451ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@YAXPEAURecord_1455dd0@@0AEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@Z",
+        "rva": "0x1450380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1455dd0@@U?$ContainerAllocator_126cb90@URecord_1455dd0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1455dd0@@@@XZ",
+        "rva": "0x1455a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@URecord_1455dd0@@@@QEAAXPEAURecord_1455dd0@@_K@Z",
+        "rva": "0x14567c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Uninitialized_move@PEAURecord_1455ea0@@PEAU1@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@YAPEAURecord_1455ea0@@QEAU1@0PEAU1@AEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@Z",
+        "rva": "0x1451fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@YAXPEAURecord_1455ea0@@0AEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@Z",
+        "rva": "0x1450410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@URecord_1455ea0@@U?$ContainerAllocator_126cb90@URecord_1455ea0@@@@@std@@@std@@QEAAAEAU?$ContainerAllocator_126cb90@URecord_1455ea0@@@@XZ",
+        "rva": "0x1455a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$ContainerAllocator_126cb90@URecord_1455ea0@@@@QEAAXPEAURecord_1455ea0@@_K@Z",
+        "rva": "0x14567e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@DU?$ContainerAllocator_126cb90@D@@@std@@CAXXZ",
+        "rva": "0x12f0e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x126f950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x1337440",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x13375d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x1337760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x13378f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@AEAA_N_K@Z",
+        "rva": "0x12737d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@AEAA_N_K@Z",
+        "rva": "0x133b970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@AEAA_N_K@Z",
+        "rva": "0x133ba50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@AEAA_N_K@Z",
+        "rva": "0x133bac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Buy@?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@AEAA_N_K@Z",
+        "rva": "0x133bb30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

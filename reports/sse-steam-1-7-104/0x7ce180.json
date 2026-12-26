@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "43debd9f801b7349bf9d4f891131b2326c61bcf8c5aa04466ab4d8e5a0446f47",
+        "object_sha256": "89970a51ebc308826f4c34e06443cb18116d813a5f3837f485f9c11425258b6e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/controls/ActionActivateDoneHandler_7ce180.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x7ce180",
     "schema": 2,
-    "source_sha256": "79cb2b4afeace46fa2fba06292ce02eaa248f22d114c297db59d26e4aa12431a",
+    "source_sha256": "8e60642bf1016121fa7f463710a19827f72d0d1216d01b90a4f979e08b4943f7",
     "status": "pass",
     "symbols": [
       "?Handle@ActionActivateDoneHandler@@UEAA_NAEAVActor@@AEBVBSFixedString@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "097f60cfc4aa244fb03ae2e59ba7899211f9540b379a115d95691b618a35ab68",
           "code_sections": 3,
-          "object_sha256": "43debd9f801b7349bf9d4f891131b2326c61bcf8c5aa04466ab4d8e5a0446f47"
+          "object_sha256": "89970a51ebc308826f4c34e06443cb18116d813a5f3837f485f9c11425258b6e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/controls/ActionActivateDoneHandler_7ce180.cpp",
-          "source_revision": "79cb2b4afeace46fa2fba06292ce02eaa248f22d114c297db59d26e4aa12431a"
+          "source_revision": "8e60642bf1016121fa7f463710a19827f72d0d1216d01b90a4f979e08b4943f7"
         },
         "symbol_map_sha256": "ee344fd1f0bdfcd81221779c1a7f3328ee9196148e03f1718367c123873e37fa",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/controls/ActionActivateDoneHandler_7ce180.cpp",
-    "digest": "79cb2b4afeace46fa2fba06292ce02eaa248f22d114c297db59d26e4aa12431a",
+    "digest": "8e60642bf1016121fa7f463710a19827f72d0d1216d01b90a4f979e08b4943f7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/controls/ActionActivateDoneHandler_7ce180.cpp",

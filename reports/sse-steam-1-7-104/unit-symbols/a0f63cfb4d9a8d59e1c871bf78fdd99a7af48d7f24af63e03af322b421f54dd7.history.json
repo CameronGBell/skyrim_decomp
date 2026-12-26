@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0f63cfb4d9a8d59e1c871bf78fdd99a7af48d7f24af63e03af322b421f54dd7.json",
+  "versions": [
+    {
+      "sha256": "a0f63cfb4d9a8d59e1c871bf78fdd99a7af48d7f24af63e03af322b421f54dd7",
+      "base": null,
+      "added": [
+        "?freeSegment@Granulator_11a5700@@QEAA_NPEAUTreeSeg_11a5700@@@Z",
+        "?Remove@?$RadixTree_11a5700@UTreeSeg_11a5700@@USegTreeAccessor_11a5700@Granulator_11a5700@@@@QEAAXPEAUTreeSeg_11a5700@@@Z",
+        "?ReleaseSegment@AllocLite_11a5700@@QEAAXPEAUTreeSeg_11a5700@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e73d47caf7a62a99e38ce03b5d31483dd38a69cf0abcc2a8393d42606944156f.json",
+  "versions": [
+    {
+      "sha256": "e73d47caf7a62a99e38ce03b5d31483dd38a69cf0abcc2a8393d42606944156f",
+      "base": null,
+      "added": [
+        "?SetArraySize@@YAXAEAV?$NiTObjectArray@PEAVNiAVObject@@@@I@Z",
+        "?LoadBinary@NiAVObject@@UEAAXAEAVNiStream@@@Z",
+        "?LinkObject@NiAVObject@@UEAAXAEAVNiStream@@@Z",
+        "?RegisterStreamables@NiAVObject@@UEAA_NAEAVNiStream@@@Z",
+        "?SaveBinary@NiAVObject@@UEAAXAEAVNiStream@@@Z",
+        "?IsEqual@NiAVObject@@UEAA_NPEAVNiObject@@@Z",
+        "?Cull@NiAVObject@@QEAAXPEAVNiCullingProcess@@H@Z",
+        "?LoadBinary@NiNode@@UEAAXAEAVNiStream@@@Z",
+        "?LinkObject@NiNode@@UEAAXAEAVNiStream@@@Z",
+        "?RegisterStreamables@NiNode@@UEAA_NAEAVNiStream@@@Z",
+        "?SaveBinary@NiNode@@UEAAXAEAVNiStream@@@Z",
+        "?IsEqual@NiNode@@UEAA_NPEAVNiObject@@@Z",
+        "?OnVisible@NiNode@@UEAAXAEAVNiCullingProcess@@H@Z",
+        "?SkipLinkIDs@NiStream@@QEAAXXZ",
+        "?ReadLinkID@NiStream@@QEAAPEAVNiAVObject@@XZ",
+        "?ReadLinkIDCount@NiStream@@QEAAIXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?OpenResource@BSResource@@YA?AW4ErrorCode@1@AEBUID@1@AEAVStreamPtr@1@@Z": {
+      "rva": 15526320,
+      "size": 257
+    },
+    "??0LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ": {
+      "rva": 15498992,
+      "size": null
+    },
+    "?Functionec8a60@BSResource@@YA_NAEAULocationCursor_ece9b0@1@AEBUID@1@AEAVStreamPtr@1@AEAI@Z": {
+      "rva": 15501920,
+      "size": null
+    },
+    "??1LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ": {
+      "rva": 15499104,
+      "size": null
+    },
+    "??1StreamPtr@BSResource@@QEAA@XZ": {
+      "rva": 1208496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OpenResource@BSResource@@YA?AW4ErrorCode@1@AEBUID@1@AEAVStreamPtr@1@@Z",
+        "rva": "0xece9b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ",
+        "rva": "0xec7ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionec8a60@BSResource@@YA_NAEAULocationCursor_ece9b0@1@AEBUID@1@AEAVStreamPtr@1@AEAI@Z",
+        "rva": "0xec8a60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ",
+        "rva": "0xec7f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StreamPtr@BSResource@@QEAA@XZ",
+        "rva": "0x1270b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

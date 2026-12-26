@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3dc9ab2c3355fa15d1efd3c39682bd0b87fd5bdb93728570d7bf3ae1af0f050f.json",
+  "versions": [
+    {
+      "sha256": "3dc9ab2c3355fa15d1efd3c39682bd0b87fd5bdb93728570d7bf3ae1af0f050f",
+      "base": null,
+      "added": [
+        "__imp_CreateFileW",
+        "__imp_WriteFile",
+        "__imp_GetLastError",
+        "__imp_CloseHandle",
+        "?SaveToDDSFile_1022a10@DirectX@@YAJPEBUImage_1022a10@1@_KAEBUTexMetadata_1022a10@1@KPEB_W@Z",
+        "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022a10@1@KPEAX_KAEA_K@Z"
+      ]
+    }
+  ]
+}

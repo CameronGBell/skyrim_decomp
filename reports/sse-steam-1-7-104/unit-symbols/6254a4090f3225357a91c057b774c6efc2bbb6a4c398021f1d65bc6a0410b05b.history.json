@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6254a4090f3225357a91c057b774c6efc2bbb6a4c398021f1d65bc6a0410b05b.json",
+  "versions": [
+    {
+      "sha256": "6254a4090f3225357a91c057b774c6efc2bbb6a4c398021f1d65bc6a0410b05b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function53baf0@BGSStoryTeller@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?Function53c880@QuestStageWaitMap53baf0@@QEAAX_N@Z",
+        "?g_storyManager@@3PEAVBGSStoryManager@@EA",
+        "?Revert@BGSStoryManager@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

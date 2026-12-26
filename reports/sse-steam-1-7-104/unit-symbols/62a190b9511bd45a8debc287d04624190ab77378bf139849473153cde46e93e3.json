@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Functionfebc30@@YA_NPEAUOwner_febc30@@@Z": {
+      "rva": 16694320,
+      "size": 319
+    },
+    "?CollectTargets_fec1b0@Owner_febc30@@QEAAXAEAUTargetList_febc30@@@Z": {
+      "rva": 16695728,
+      "size": null
+    },
+    "??_7Controller_febc30@@6B@": {
+      "rva": 27716112,
+      "size": null
+    },
+    "??_7Array_febc30@@6B@": {
+      "rva": 27716096,
+      "size": null
+    },
+    "?g_memMgrGuard_febc30@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memMgr_febc30@@3PAEA": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?MemMgrEnsure_cde810@@YAXPEAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?MemMgrAlloc_cde250@@YAPEAXPEAX_KI_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0TimeController_febc30@@QEAA@XZ": {
+      "rva": 15696432,
+      "size": null
+    },
+    "?Init_febd80@Controller_febc30@@QEAA_NPEAUTarget_febc30@@@Z": {
+      "rva": 16694656,
+      "size": null
+    },
+    "?Update_febae0@Controller_febc30@@QEAAXI@Z": {
+      "rva": 16693984,
+      "size": null
+    },
+    "?RemoveController_eeb3a0@Target_febc30@@QEAAXPEAUController_febc30@@@Z": {
+      "rva": 15643552,
+      "size": null
+    },
+    "?FreeMem_eaca30@@YAXPEAX@Z": {
+      "rva": 15387184,
+      "size": null
+    },
+    "??1TargetList_febc30@@QEAA@XZ": {
+      "rva": 16698896,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??1TimeController_febc30@@UEAA@XZ": {
+      "rva": 15696576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionfebc30@@YA_NPEAUOwner_febc30@@@Z",
+        "rva": "0xfebc30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectTargets_fec1b0@Owner_febc30@@QEAAXAEAUTargetList_febc30@@@Z",
+        "rva": "0xfec1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Controller_febc30@@6B@",
+        "rva": "0x1a6ea10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Array_febc30@@6B@",
+        "rva": "0x1a6ea00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgrGuard_febc30@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memMgr_febc30@@3PAEA",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MemMgrEnsure_cde810@@YAXPEAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MemMgrAlloc_cde250@@YAPEAXPEAX_KI_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TimeController_febc30@@QEAA@XZ",
+        "rva": "0xef8230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init_febd80@Controller_febc30@@QEAA_NPEAUTarget_febc30@@@Z",
+        "rva": "0xfebd80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update_febae0@Controller_febc30@@QEAAXI@Z",
+        "rva": "0xfebae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveController_eeb3a0@Target_febc30@@QEAAXPEAUController_febc30@@@Z",
+        "rva": "0xeeb3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FreeMem_eaca30@@YAXPEAX@Z",
+        "rva": "0xeaca30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TargetList_febc30@@QEAA@XZ",
+        "rva": "0xfece10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TimeController_febc30@@UEAA@XZ",
+        "rva": "0xef82c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

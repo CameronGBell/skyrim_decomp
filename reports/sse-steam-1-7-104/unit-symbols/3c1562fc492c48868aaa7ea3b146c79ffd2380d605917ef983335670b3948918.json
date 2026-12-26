@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffff": {
+      "rva": 25089704,
+      "size": null
+    },
+    "?GetHeight@BSNavmesh@@QEBA_NAEBVNiPoint3@@AEBVNavmeshHeightFilter11e3cc0@@AEAM@Z": {
+      "rva": 18758848,
+      "size": 558
+    },
+    "?GetTriangleData@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@G@@@Z": {
+      "rva": 18731632,
+      "size": null
+    },
+    "?TriangleContains@@YA_NAEBVNiPoint3@@000AEAMMM@Z": {
+      "rva": 18851312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffff",
+        "rva": "0x17ed6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHeight@BSNavmesh@@QEBA_NAEBVNiPoint3@@AEBVNavmeshHeightFilter11e3cc0@@AEAM@Z",
+        "rva": "0x11e3cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTriangleData@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@G@@@Z",
+        "rva": "0x11dd270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TriangleContains@@YA_NAEBVNiPoint3@@000AEAMMM@Z",
+        "rva": "0x11fa5f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

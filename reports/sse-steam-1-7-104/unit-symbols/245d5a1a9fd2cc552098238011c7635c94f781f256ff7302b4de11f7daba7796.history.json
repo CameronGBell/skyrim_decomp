@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/245d5a1a9fd2cc552098238011c7635c94f781f256ff7302b4de11f7daba7796.json",
+  "versions": [
+    {
+      "sha256": "245d5a1a9fd2cc552098238011c7635c94f781f256ff7302b4de11f7daba7796",
+      "base": null,
+      "added": [
+        "__imp_CoCreateInstance",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?WICBitsPerPixel_1020970@DirectX@@YA_KAEBUGUID_1020970@@@Z",
+        "?g_wicImagingFactory@@3PEAUIWICImagingFactory_1020970@@EA",
+        "?g_iidWICImagingFactory@@3UGUID_1020970@@B",
+        "?g_clsidWICImagingFactory@@3UGUID_1020970@@B",
+        "?g_iidWICPixelFormatInfo@@3UGUID_1020970@@B",
+        "??1?$ScopedObject_1020970@UIWICComponentInfo_1020970@@@@QEAA@XZ",
+        "??1?$ScopedObject_1020970@UIWICPixelFormatInfo_1020970@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

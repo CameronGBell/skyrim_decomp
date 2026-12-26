@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??R?$StoryEventArguments@VActorValueStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10300096,
+      "size": 463
+    },
+    "??R?$StoryEventArguments@VKeywordStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@VRefStoryEventArgConverter@2@V42@VUIntStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10300912,
+      "size": 474
+    },
+    "??R?$StoryEventArguments@VLocationStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10301392,
+      "size": 389
+    },
+    "??R?$StoryEventArguments@VLocationStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10301792,
+      "size": 475
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VEmptyStoryEventArgConverter@2@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10302976,
+      "size": 303
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10303280,
+      "size": 434
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10303728,
+      "size": 389
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10304128,
+      "size": 348
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10304480,
+      "size": 386
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10304880,
+      "size": 427
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10305312,
+      "size": 434
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10305760,
+      "size": 389
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VUIntStoryEventArgConverter@2@V32@VEmptyStoryEventArgConverter@2@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10306160,
+      "size": 400
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10306560,
+      "size": 303
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10306864,
+      "size": 348
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V62@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10307216,
+      "size": 427
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@V32@VEmptyStoryEventArgConverter@2@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10307648,
+      "size": 386
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10308048,
+      "size": 386
+    },
+    "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10308448,
+      "size": 349
+    },
+    "??R?$StoryEventArguments@VUIntStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z": {
+      "rva": 10308800,
+      "size": 352
+    },
+    "??_7?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@6B@": {
+      "rva": 26794304,
+      "size": null
+    },
+    "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ": {
+      "rva": 3595408,
+      "size": null
+    },
+    "?FindMember_533280@BGSStoryEventManager@@QEBAIII@Z": {
+      "rva": 5452416,
+      "size": null
+    },
+    "??1IFunctionArguments@BSScript@@UEAA@XZ": {
+      "rva": 21589200,
+      "size": null
+    },
+    "??_7?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@6B@": {
+      "rva": 26793800,
+      "size": null
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?ResizeScriptValues_9d5630@@YA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@I@Z": {
+      "rva": 10311216,
+      "size": null
+    },
+    "?GetValue_532a30@BGSStoryEvent@@QEBAII@Z": {
+      "rva": 5450288,
+      "size": null
+    },
+    "?g_text198d6a8@@3QBDB": {
+      "rva": 26793640,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "?GetActorValueName_4430e0@@YAPEBDI@Z": {
+      "rva": 4468960,
+      "size": null
+    },
+    "??4BSFixedString@@QEAAAEAV0@PEBD@Z": {
+      "rva": 15405344,
+      "size": null
+    },
+    "?SetVariableString_14906d0@BSScript@@YAXAEAVVariable@1@AEBVBSFixedString@@@Z": {
+      "rva": 21563088,
+      "size": null
+    },
+    "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 21568256,
+      "size": null
+    },
+    "?Cleanup@Variable@BSScript@@QEAAXXZ": {
+      "rva": 21568000,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "??REmptyStoryEventArgConverter@SkyrimScript@@QEBAXPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEAVVariable@4@@Z": {
+      "rva": 10310688,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1Variable@BSScript@@QEAA@XZ": {
+      "rva": 3409232,
+      "size": null
+    },
+    "?GetKeyword_532a40@BGSStoryEvent@@QEBAPEAVBGSKeyword@@I@Z": {
+      "rva": 5450304,
+      "size": null
+    },
+    "??$PackObject@VBGSKeyword@@@BSScript@@YA?AVVariable@0@PEAVBGSKeyword@@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10296352,
+      "size": null
+    },
+    "?GetLocation_532a20@BGSStoryEvent@@QEBAPEAVBGSLocation@@I@Z": {
+      "rva": 5450272,
+      "size": null
+    },
+    "??$PackObject@VBGSLocation@@@BSScript@@YA?AVVariable@0@PEAVBGSLocation@@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10297040,
+      "size": null
+    },
+    "??RRefStoryEventArgConverter@SkyrimScript@@QEBAXPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEAVVariable@4@@Z": {
+      "rva": 10310816,
+      "size": null
+    },
+    "?GetForm_532a10@BGSStoryEvent@@QEBAPEAVTESForm@@I@Z": {
+      "rva": 5450256,
+      "size": null
+    },
+    "??$PackObject@VTESForm@@@BSScript@@YA?AVVariable@0@PEAVTESForm@@AEAVIVirtualMachine@0@@Z": {
+      "rva": 10297728,
+      "size": null
+    },
+    "??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z": {
+      "rva": 10299120,
+      "size": 257
+    },
+    "??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z": {
+      "rva": 10299392,
+      "size": 257
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VActorValueStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d2ac0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VKeywordStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@VRefStoryEventArgConverter@2@V42@VUIntStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d2df0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VLocationStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d2fd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VLocationStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3160",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VEmptyStoryEventArgConverter@2@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3600",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3730",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d38f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3a80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3be0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3d70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@V42@VEmptyStoryEventArgConverter@2@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d3f20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d40e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VUIntStoryEventArgConverter@2@V32@VEmptyStoryEventArgConverter@2@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4270",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4400",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4530",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VFormStoryEventArgConverter@2@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V62@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4690",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@V32@VEmptyStoryEventArgConverter@2@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4840",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@V52@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d49d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V42@V42@V42@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4b60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??R?$StoryEventArguments@VUIntStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z",
+        "rva": "0x9d4cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@6B@",
+        "rva": "0x198d940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "rva": "0x36dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindMember_533280@BGSStoryEventManager@@QEBAIII@Z",
+        "rva": "0x533280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "rva": "0x1496cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@6B@",
+        "rva": "0x198d748",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResizeScriptValues_9d5630@@YA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@I@Z",
+        "rva": "0x9d5630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetValue_532a30@BGSStoryEvent@@QEBAII@Z",
+        "rva": "0x532a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text198d6a8@@3QBDB",
+        "rva": "0x198d6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorValueName_4430e0@@YAPEBDI@Z",
+        "rva": "0x4430e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4BSFixedString@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xeb1120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetVariableString_14906d0@BSScript@@YAXAEAVVariable@1@AEBVBSFixedString@@@Z",
+        "rva": "0x14906d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4Variable@BSScript@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x1491b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "rva": "0x1491a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??REmptyStoryEventArgConverter@SkyrimScript@@QEBAXPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEAVVariable@4@@Z",
+        "rva": "0x9d5420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Variable@BSScript@@QEAA@XZ",
+        "rva": "0x340550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetKeyword_532a40@BGSStoryEvent@@QEBAPEAVBGSKeyword@@I@Z",
+        "rva": "0x532a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$PackObject@VBGSKeyword@@@BSScript@@YA?AVVariable@0@PEAVBGSKeyword@@AEAVIVirtualMachine@0@@Z",
+        "rva": "0x9d1c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocation_532a20@BGSStoryEvent@@QEBAPEAVBGSLocation@@I@Z",
+        "rva": "0x532a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$PackObject@VBGSLocation@@@BSScript@@YA?AVVariable@0@PEAVBGSLocation@@AEAVIVirtualMachine@0@@Z",
+        "rva": "0x9d1ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??RRefStoryEventArgConverter@SkyrimScript@@QEBAXPEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEAVVariable@4@@Z",
+        "rva": "0x9d54a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetForm_532a10@BGSStoryEvent@@QEBAPEAVTESForm@@I@Z",
+        "rva": "0x532a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$PackObject@VTESForm@@@BSScript@@YA?AVVariable@0@PEAVTESForm@@AEAVIVirtualMachine@0@@Z",
+        "rva": "0x9d2180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z",
+        "rva": "0x9d26f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z",
+        "rva": "0x9d2800",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

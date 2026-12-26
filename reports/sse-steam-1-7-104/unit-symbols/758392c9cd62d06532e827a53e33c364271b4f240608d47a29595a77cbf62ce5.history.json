@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/758392c9cd62d06532e827a53e33c364271b4f240608d47a29595a77cbf62ce5.json",
+  "versions": [
+    {
+      "sha256": "758392c9cd62d06532e827a53e33c364271b4f240608d47a29595a77cbf62ce5",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@TweenMenuCameraState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@@@@Z",
+        "?g_unk327560c@@3MA",
+        "?g_setting20ba748@@3VSetting@@A",
+        "?g_setting20ba730@@3VSetting@@A",
+        "?g_setting20ba778@@3VSetting@@A",
+        "?GetNode@TESCamera@@QEAA_NAEAV?$NiPointer@VNiNode@@@@@Z",
+        "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?StopTweenMenuMode@PlayerCamera@@QEAAXXZ",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

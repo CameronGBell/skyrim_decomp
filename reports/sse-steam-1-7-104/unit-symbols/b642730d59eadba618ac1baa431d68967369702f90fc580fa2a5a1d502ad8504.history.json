@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b642730d59eadba618ac1baa431d68967369702f90fc580fa2a5a1d502ad8504.json",
+  "versions": [
+    {
+      "sha256": "b642730d59eadba618ac1baa431d68967369702f90fc580fa2a5a1d502ad8504",
+      "base": null,
+      "added": [
+        "?LoadFrom@BGSLensFlareSpriteData@@QEAAXAEAUBGSLensFlareSpriteDataReader@@@Z"
+      ]
+    }
+  ]
+}

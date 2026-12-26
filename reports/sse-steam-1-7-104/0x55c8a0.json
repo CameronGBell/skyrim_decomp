@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7694366291ef199139075d38f1ae7c1401d23f7159c05de9111523a85572ac43",
+        "object_sha256": "3bf71ced3461076ab1af971797b02e7b100332e05ca7a7dc4fb99af79be62d59",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/camera/DragonCameraState_55c8a0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x55c8a0",
     "schema": 2,
-    "source_sha256": "551e7b222a0951f7c60e7d0555bd3385b99cd735b5b5de4eabff42d09845c041",
+    "source_sha256": "89c9ce0f5fcbb6286a5a55abbec807e8cf9dc5c2e74be2c8db497b44be378a10",
     "status": "pass",
     "symbols": [
       "?SaveGame@DragonCameraState@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "24533e679cefc082ba99b8c1d822cd518be9f8f98310d85c0ea99b37b69c606c",
           "code_sections": 3,
-          "object_sha256": "7694366291ef199139075d38f1ae7c1401d23f7159c05de9111523a85572ac43"
+          "object_sha256": "3bf71ced3461076ab1af971797b02e7b100332e05ca7a7dc4fb99af79be62d59"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/DragonCameraState_55c8a0.cpp",
-          "source_revision": "551e7b222a0951f7c60e7d0555bd3385b99cd735b5b5de4eabff42d09845c041"
+          "source_revision": "89c9ce0f5fcbb6286a5a55abbec807e8cf9dc5c2e74be2c8db497b44be378a10"
         },
         "symbol_map_sha256": "1e0e7ac8447e3989001d3e1cfd749c12b0ab02c7caa1594f90c4f02a4ce81752",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/DragonCameraState_55c8a0.cpp",
-    "digest": "551e7b222a0951f7c60e7d0555bd3385b99cd735b5b5de4eabff42d09845c041",
+    "digest": "89c9ce0f5fcbb6286a5a55abbec807e8cf9dc5c2e74be2c8db497b44be378a10",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/camera/DragonCameraState_55c8a0.cpp",

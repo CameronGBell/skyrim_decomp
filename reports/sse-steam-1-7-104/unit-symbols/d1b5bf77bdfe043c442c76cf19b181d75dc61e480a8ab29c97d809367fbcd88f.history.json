@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d1b5bf77bdfe043c442c76cf19b181d75dc61e480a8ab29c97d809367fbcd88f.json",
+  "versions": [
+    {
+      "sha256": "d1b5bf77bdfe043c442c76cf19b181d75dc61e480a8ab29c97d809367fbcd88f",
+      "base": null,
+      "added": [
+        "?Function6c56a0@@YA_NXZ",
+        "?g_handlers_6c56a0@@3PAP6AXXZA",
+        "?Handler_6c6710@@YAXXZ",
+        "?Handler_6c67c0@@YAXXZ",
+        "?Handler_6c68a0@@YAXXZ",
+        "?Handler_6c6ae0@@YAXXZ",
+        "?Handler_6c6bb0@@YAXXZ",
+        "?Handler_6c6c30@@YAXXZ",
+        "?Handler_6c6cb0@@YAXXZ",
+        "?Handler_6c6dd0@@YAXXZ",
+        "?Handler_6c6c40@@YAXXZ",
+        "?Handler_6c6e10@@YAXXZ",
+        "?Handler_6c6e30@@YAXXZ",
+        "?Handler_6c6e80@@YAXXZ",
+        "?Handler_6c6ec0@@YAXXZ",
+        "?Handler_6c6ef0@@YAXXZ",
+        "?Handler_6c6f20@@YAXXZ",
+        "?Handler_6c6f50@@YAXXZ",
+        "?Handler_6c6f80@@YAXXZ"
+      ]
+    }
+  ]
+}

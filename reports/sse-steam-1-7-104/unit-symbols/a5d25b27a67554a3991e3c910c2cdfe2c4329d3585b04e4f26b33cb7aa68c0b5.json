@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateCombat@Actor@@UEAAXXZ": {
+      "rva": 7117040,
+      "size": 539
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?IsBeingRidden@Actor@@QEBA_NXZ": {
+      "rva": 7070208,
+      "size": null
+    },
+    "?QMountCanEnterCombat@Actor@@QEBA_NXZ": {
+      "rva": 6994592,
+      "size": null
+    },
+    "?CacheActorHandles@CombatController@@QEAAXXZ": {
+      "rva": 5650192,
+      "size": null
+    },
+    "?UpdateTarget@CombatController@@QEAAXXZ": {
+      "rva": 5642144,
+      "size": null
+    },
+    "?ShouldStopCombat@CombatController@@QEAA_NXZ": {
+      "rva": 5641008,
+      "size": null
+    },
+    "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B": {
+      "rva": 52627316,
+      "size": null
+    },
+    "?g_controlMap31a5690@@3PEAVControlMap@@EA": {
+      "rva": 52057744,
+      "size": null
+    },
+    "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z": {
+      "rva": 6788192,
+      "size": null
+    },
+    "?GetHeadtrackTarget@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@W4HeadtrackType@@@Z": {
+      "rva": 7336096,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?SetCombatHeadtrackTarget@AIProcess@@QEAAXPEAVTESObjectREFR@@@Z": {
+      "rva": 7333616,
+      "size": null
+    },
+    "?ClearCombatHeadtrackTarget@AIProcess@@QEAAXXZ": {
+      "rva": 7333920,
+      "size": null
+    },
+    "?Function6af250@Actor@@QEAAHXZ": {
+      "rva": 7008848,
+      "size": null
+    },
+    "?Update@CombatController@@QEAAXXZ": {
+      "rva": 5638176,
+      "size": null
+    },
+    "?UpdateLow@CombatController@@QEAAXXZ": {
+      "rva": 5638624,
+      "size": null
+    },
+    "?ReleaseCachedActors@CombatController@@QEAAXXZ": {
+      "rva": 5650288,
+      "size": null
+    },
+    "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA": {
+      "rva": 52700752,
+      "size": null
+    },
+    "?QueueActorStopCombat@TaskQueueInterface@@QEAAXPEAVActor@@@Z": {
+      "rva": 6721312,
+      "size": null
+    },
+    "?UpdateCombatData@Actor@@QEAAXXZ": {
+      "rva": 6772224,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1CachedActorsScope@@QEAA@XZ": {
+      "rva": 7144848,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$NiPointer@VActor@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCombat@Actor@@UEAAXXZ",
+        "rva": "0x6c98f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsBeingRidden@Actor@@QEBA_NXZ",
+        "rva": "0x6be200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QMountCanEnterCombat@Actor@@QEBA_NXZ",
+        "rva": "0x6abaa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CacheActorHandles@CombatController@@QEAAXXZ",
+        "rva": "0x563710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateTarget@CombatController@@QEAAXXZ",
+        "rva": "0x5617a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShouldStopCombat@CombatController@@QEAA_NXZ",
+        "rva": "0x561330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "rva": "0x3230774",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "rva": "0x31a5690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInSittingSleepingState@Actor@@QEAA_N_N@Z",
+        "rva": "0x679460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHeadtrackTarget@AIProcess@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@W4HeadtrackType@@@Z",
+        "rva": "0x6ff0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCombatHeadtrackTarget@AIProcess@@QEAAXPEAVTESObjectREFR@@@Z",
+        "rva": "0x6fe6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearCombatHeadtrackTarget@AIProcess@@QEAAXXZ",
+        "rva": "0x6fe820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6af250@Actor@@QEAAHXZ",
+        "rva": "0x6af250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@CombatController@@QEAAXXZ",
+        "rva": "0x560820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLow@CombatController@@QEAAXXZ",
+        "rva": "0x5609e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseCachedActors@CombatController@@QEAAXXZ",
+        "rva": "0x563770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "rva": "0x3242650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueActorStopCombat@TaskQueueInterface@@QEAAXPEAVActor@@@Z",
+        "rva": "0x668f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCombatData@Actor@@QEAAXXZ",
+        "rva": "0x675600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CachedActorsScope@@QEAA@XZ",
+        "rva": "0x6d0590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9c68fccfd4f84663bccd6334853c728d5b136b9d1e6f63cbb4d3e6d99d578ace.json",
+  "versions": [
+    {
+      "sha256": "9c68fccfd4f84663bccd6334853c728d5b136b9d1e6f63cbb4d3e6d99d578ace",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1171cb0@@YAXPEAUOwner_1171cb0@@PEAX@Z",
+        "?g_globalHeap_1171cb0@@3PEAVGlobalHeap_1171cb0@@EA",
+        "??0TextField_1171cb0@@QEAA@PEAX0@Z",
+        "?Release@RefBase_1171cb0@@QEAAXXZ",
+        "??0Style_1171cb0@@QEAA@XZ",
+        "?g_fontName_1a9acb0@@3QBDB",
+        "??4String_1171cb0@@QEAAAEAU0@PEBD@Z",
+        "?g_fontSize_20d2ff8@@3MA",
+        "?ApplyStyle@TextField_1171cb0@@QEAAXPEBUStyle_1171cb0@@@Z",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "??3TextField_1171cb0@@SAXPEAX@Z",
+        "??1Style_1171cb0@@QEAA@XZ",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

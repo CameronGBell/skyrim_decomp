@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/53f7ee1a66e6fd6fa381fb4ef68f685e0ba3218c8a6da11bbad25ea3a2112722.json",
+  "versions": [
+    {
+      "sha256": "53f7ee1a66e6fd6fa381fb4ef68f685e0ba3218c8a6da11bbad25ea3a2112722",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function7450b0@@YAXPEAVActor_7450b0@@PEAUCell_7450b0@@@Z",
+        "_Init_thread_epoch",
+        "?GetCell3D@Cell_7450b0@@QEAAPEAXXZ",
+        "?g_player_7450b0@@3PEAXEA",
+        "?DetachActor@Cell_7450b0@@QEAAXPEAX@Z",
+        "?g_tes_7450b0@@3PEAUTesWorld_7450b0@@EA",
+        "?NotifyDetach@TesWorld_7450b0@@QEAAXXZ",
+        "?$TSS0@?1??Function7450b0@@YAXPEAVActor_7450b0@@PEAUCell_7450b0@@@Z@4HA",
+        "?s_sync@?1??Function7450b0@@YAXPEAVActor_7450b0@@PEAUCell_7450b0@@@Z@4USyncObj_7450b0@@A",
+        "?BeginFree@SyncObj_7450b0@@QEAAXPEA_K_N1@Z",
+        "?Purge@TesWorld_7450b0@@QEAAX_N0@Z",
+        "?Update@SyncObj_7450b0@@QEAAXXZ",
+        "?EndFree@SyncObj_7450b0@@QEAAXPEA_K@Z",
+        "_Init_thread_header",
+        "??0SyncObj_7450b0@@QEAA@XZ",
+        "??__Fs_sync@?1??Function7450b0@@YAXPEAVActor_7450b0@@PEAUCell_7450b0@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

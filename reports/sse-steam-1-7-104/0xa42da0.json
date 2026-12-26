@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f6b636f703088956ace1e7692607a42c12f79565b3d33dc08d1c7e90afe93c2b",
+        "object_sha256": "8e1b952b53fff1d5d2416720b27d7b9b3b09e708dce0519c3ff6f6404f98b829",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscript/NativeFunctionBase.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0xa42da0",
     "schema": 2,
-    "source_sha256": "74cc5d3fef18bd5e999859f8031e7540da93ca4d2a376980b6c8ab29739b15e2",
+    "source_sha256": "54ab85a23c920b3d0beb8d52ab9acfd427f30c220422f9aa3f796fb486a1bce7",
     "status": "pass",
     "symbols": [
       "??RDeleteFunctor@SkyrimScript@@UEAA?AVVariable@BSScript@@XZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "d711464c8267d7dcea1bf65cec46687b87b32ee4cbc74249bc1a94e410135d82",
           "code_sections": 3,
-          "object_sha256": "f6b636f703088956ace1e7692607a42c12f79565b3d33dc08d1c7e90afe93c2b"
+          "object_sha256": "8e1b952b53fff1d5d2416720b27d7b9b3b09e708dce0519c3ff6f6404f98b829"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/DeleteFunctor.cpp",
-          "source_revision": "74cc5d3fef18bd5e999859f8031e7540da93ca4d2a376980b6c8ab29739b15e2"
+          "source_revision": "54ab85a23c920b3d0beb8d52ab9acfd427f30c220422f9aa3f796fb486a1bce7"
         },
         "symbol_map_sha256": "54d22542b6ba17e78cf6dbaba39c06a2e4abd671d5f350c6404afad0b378a85e",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/DeleteFunctor.cpp",
-    "digest": "74cc5d3fef18bd5e999859f8031e7540da93ca4d2a376980b6c8ab29739b15e2",
+    "digest": "54ab85a23c920b3d0beb8d52ab9acfd427f30c220422f9aa3f796fb486a1bce7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscript/NativeFunctionBase.h",

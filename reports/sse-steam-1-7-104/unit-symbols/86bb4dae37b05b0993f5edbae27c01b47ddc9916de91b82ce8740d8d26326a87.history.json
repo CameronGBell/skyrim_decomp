@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86bb4dae37b05b0993f5edbae27c01b47ddc9916de91b82ce8740d8d26326a87.json",
+  "versions": [
+    {
+      "sha256": "86bb4dae37b05b0993f5edbae27c01b47ddc9916de91b82ce8740d8d26326a87",
+      "base": null,
+      "added": [
+        "local-sghpnagm-w3kbjxq3-uqypgij2-uqnoiyw4-4rc42zgs-cyjaw4xq-6inq",
+        "?PathingRequestFlyOrbitType_4f7530@@YAIXZ",
+        "??_7?$AutoRegisterPathBuilderFactory_8a010@VPathingRequestFlyOrbit@@VPathBuilderFlyOrbitPath@PathBuilderFlight@@@@6B@",
+        "local-2umvnuwn-usklhljz-gkbsccdx-eowat4v5-tnm2bzoz-csnu4c6u-jl6q",
+        "?GetSingleton@PathBuilderFactoryManager@@SAPEAV1@XZ",
+        "?SetAtImpl@PathBuilderFactoryTable@@QEAA_NAEBIAEBQEAVIPathBuilderFactoryBase@@AEAUPreviousFactoryIgnorer@@@Z",
+        "local-nou434b5-yjntgpul-fvsv3xr6-5455knot-gofe6l5s-omtiuu7w-xtiq",
+        "atexit",
+        "??1PathBuilderFlyOrbitPath@PathBuilderFlight@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

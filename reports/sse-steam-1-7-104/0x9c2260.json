@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b3e73ac472a2a093b83cc9398a15091b55e8e1a851ed9a51432ceff5e32334e0",
+        "object_sha256": "885b1e342dade7767c99297cb0a73a0926de602f76b3618e41dd8c5e1f8858f0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x9c2260",
     "schema": 2,
-    "source_sha256": "60e80352b740e71bca3eb09b4785a708925239c2ea5ebb01dc9870d16e500733",
+    "source_sha256": "c5cfd8ecd87c631c67d83b1cd430e27114ea7d1e7775f79036fb318c8c361d10",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@PathingCallbackMgr@SkyrimScript@@UEAAIPEBUBSPathEvent@@PEAV?$BSTEventSource@UBSPathEvent@@@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "f06236147a4b50388f9b8bf85dcaecbfafc3c675d975aff2be0b98b991f4e62a",
           "code_sections": 5,
-          "object_sha256": "b3e73ac472a2a093b83cc9398a15091b55e8e1a851ed9a51432ceff5e32334e0"
+          "object_sha256": "885b1e342dade7767c99297cb0a73a0926de602f76b3618e41dd8c5e1f8858f0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/PathingCallbackMgr_9c2260.cpp",
-          "source_revision": "60e80352b740e71bca3eb09b4785a708925239c2ea5ebb01dc9870d16e500733"
+          "source_revision": "c5cfd8ecd87c631c67d83b1cd430e27114ea7d1e7775f79036fb318c8c361d10"
         },
         "symbol_map_sha256": "ea448e02344d25a080bb5751e573013a9c298934de1c43d43cb5393be98928d5",
         "target": {
@@ -217,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/PathingCallbackMgr_9c2260.cpp",
-    "digest": "60e80352b740e71bca3eb09b4785a708925239c2ea5ebb01dc9870d16e500733",
+    "digest": "c5cfd8ecd87c631c67d83b1cd430e27114ea7d1e7775f79036fb318c8c361d10",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

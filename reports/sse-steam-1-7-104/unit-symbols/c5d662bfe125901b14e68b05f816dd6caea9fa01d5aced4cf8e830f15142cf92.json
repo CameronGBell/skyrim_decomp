@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?MakeWith@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 19987872,
+      "size": 148
+    },
+    "?Make@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 19988032,
+      "size": 160
+    },
+    "?MakeWith@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 19988192,
+      "size": 148
+    },
+    "?Make@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 19988352,
+      "size": 160
+    },
+    "?unk@Global3356368@@2P6APEAX_K@ZEA": {
+      "rva": 53830504,
+      "size": null
+    },
+    "??0Job139d100@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 20566272,
+      "size": null
+    },
+    "??0Job139d300@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z": {
+      "rva": 20566784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?MakeWith@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x130fda0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Make@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x130fe40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeWith@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x130fee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Make@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x130ff80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?unk@Global3356368@@2P6APEAX_K@ZEA",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Job139d100@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x139d100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Job139d300@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "rva": "0x139d300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

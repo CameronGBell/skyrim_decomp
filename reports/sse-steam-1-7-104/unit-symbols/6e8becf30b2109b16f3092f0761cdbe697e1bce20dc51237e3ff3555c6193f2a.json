@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?InvokeEventHandlers@GFxASCharacter_d35d60@@QEAA_NPEAUGASEnvironment_d35d60@@AEBUEventKey_d35d60@@@Z": {
+      "rva": 13852000,
+      "size": 403
+    },
+    "?FindIndex_d30130@EventHandlerHash_d35d60@@QEBA_JAEBUEventKey_d35d60@@@Z": {
+      "rva": 13828400,
+      "size": null
+    },
+    "?Invoke_d26750@@YA_NAEBUGASValue_d35d60@@PEAU1@PEAVGASObjectInterface@@PEAUGASEnvironment_d35d60@@HHPEBD@Z": {
+      "rva": 13789008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?InvokeEventHandlers@GFxASCharacter_d35d60@@QEAA_NPEAUGASEnvironment_d35d60@@AEBUEventKey_d35d60@@@Z",
+        "rva": "0xd35d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindIndex_d30130@EventHandlerHash_d35d60@@QEBA_JAEBUEventKey_d35d60@@@Z",
+        "rva": "0xd30130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Invoke_d26750@@YA_NAEBUGASValue_d35d60@@PEAU1@PEAVGASObjectInterface@@PEAUGASEnvironment_d35d60@@HHPEBD@Z",
+        "rva": "0xd26750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

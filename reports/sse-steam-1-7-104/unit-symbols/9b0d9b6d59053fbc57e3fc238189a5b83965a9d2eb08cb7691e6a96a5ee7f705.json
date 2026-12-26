@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0BSGamepadDevice_cfba80@@QEAA@XZ": {
+      "rva": 13613696,
+      "size": 255
+    },
+    "??_7BSInputDevice_cfba80@@6B@": {
+      "rva": 27410832,
+      "size": null
+    },
+    "?g_buttonSentinel_cfba80@@3EA": {
+      "rva": 34393592,
+      "size": null
+    },
+    "?g_nameSentinel_cfba80@@3EA": {
+      "rva": 34051616,
+      "size": null
+    },
+    "??0ArrayAlloc_cfba80@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0ArraySize_cfba80@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7BSGamepadDevice_cfba80@@6B@": {
+      "rva": 27410912,
+      "size": null
+    },
+    "?g_gamepadContext_cfba80@@3PEAXEA": {
+      "rva": 34393456,
+      "size": null
+    },
+    "?RegisterGamepad_d6efd0@@YAXPEAVBSGamepadDevice_cfba80@@PEAX@Z": {
+      "rva": 14086096,
+      "size": null
+    },
+    "??1BSInputDevice_cfba80@@UEAA@XZ": {
+      "rva": 13615072,
+      "size": null
+    },
+    "??1EventSource_cfba80@@QEAA@XZ": {
+      "rva": 13614672,
+      "size": null
+    },
+    "??1EventArray_cfba80@@QEAA@XZ": {
+      "rva": 13614576,
+      "size": null
+    },
+    "??1ArrayAlloc_cfba80@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSGamepadDevice_cfba80@@QEAA@XZ",
+        "rva": "0xcfba80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSInputDevice_cfba80@@6B@",
+        "rva": "0x1a24190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_buttonSentinel_cfba80@@3EA",
+        "rva": "0x20ccdf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nameSentinel_cfba80@@3EA",
+        "rva": "0x2079620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArrayAlloc_cfba80@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ArraySize_cfba80@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7BSGamepadDevice_cfba80@@6B@",
+        "rva": "0x1a241e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_gamepadContext_cfba80@@3PEAXEA",
+        "rva": "0x20ccd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterGamepad_d6efd0@@YAXPEAVBSGamepadDevice_cfba80@@PEAX@Z",
+        "rva": "0xd6efd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSInputDevice_cfba80@@UEAA@XZ",
+        "rva": "0xcfbfe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1EventSource_cfba80@@QEAA@XZ",
+        "rva": "0xcfbe50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1EventArray_cfba80@@QEAA@XZ",
+        "rva": "0xcfbdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArrayAlloc_cfba80@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

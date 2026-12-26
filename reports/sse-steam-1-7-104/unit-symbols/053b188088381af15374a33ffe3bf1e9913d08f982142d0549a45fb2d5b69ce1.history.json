@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/053b188088381af15374a33ffe3bf1e9913d08f982142d0549a45fb2d5b69ce1.json",
+  "versions": [
+    {
+      "sha256": "053b188088381af15374a33ffe3bf1e9913d08f982142d0549a45fb2d5b69ce1",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3c23d70a",
+        "?Finish@InvisibilityEffect@@UEAAXXZ",
+        "?Finish@ValueModifierEffect@@UEAAXXZ",
+        "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?GetInvisibilityMaxRefraction_1535c0@@YAMXZ",
+        "?GetInvisibilityMinRefraction_1535d0@@YAMXZ"
+      ]
+    }
+  ]
+}

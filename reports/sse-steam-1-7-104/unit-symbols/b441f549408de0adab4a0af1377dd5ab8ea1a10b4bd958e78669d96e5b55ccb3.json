@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Erase@?$InlineArray139bae0@UItem139bca0@@@@QEAAPEAUItem139bca0@@PEAU2@0@Z": {
+      "rva": 20561056,
+      "size": 433
+    },
+    "??$MoveItems139bae0@UItem139bca0@@@@YAPEAUItem139bca0@@PEAU0@00@Z": {
+      "rva": 20508016,
+      "size": null
+    },
+    "?DestroyRange@?$HeapItems139bae0@UItem139bca0@@@@QEAAXPEAUItem139bca0@@0@Z": {
+      "rva": 19960800,
+      "size": null
+    },
+    "?DestroyItems@?$InlineArray139bae0@UItem139bca0@@@@QEAAXXZ": {
+      "rva": 20528608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@?$InlineArray139bae0@UItem139bca0@@@@QEAAPEAUItem139bca0@@PEAU2@0@Z",
+        "rva": "0x139bca0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$MoveItems139bae0@UItem139bca0@@@@YAPEAUItem139bca0@@PEAU0@00@Z",
+        "rva": "0x138ed70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyRange@?$HeapItems139bae0@UItem139bca0@@@@QEAAXPEAUItem139bca0@@0@Z",
+        "rva": "0x13093e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DestroyItems@?$InlineArray139bae0@UItem139bca0@@@@QEAAXXZ",
+        "rva": "0x1393de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

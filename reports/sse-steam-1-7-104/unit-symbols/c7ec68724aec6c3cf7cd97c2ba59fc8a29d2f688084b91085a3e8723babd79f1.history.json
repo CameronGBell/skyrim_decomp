@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7ec68724aec6c3cf7cd97c2ba59fc8a29d2f688084b91085a3e8723babd79f1.json",
+  "versions": [
+    {
+      "sha256": "c7ec68724aec6c3cf7cd97c2ba59fc8a29d2f688084b91085a3e8723babd79f1",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function9c66c0@@YAXPEAUOwner_9c66c0@@III@Z",
+        "?g_allocContext_tls_0x768@@3IA",
+        "??0SpinLockGuard_9c66c0@@QEAA@AEAVBSSpinLock@@@Z",
+        "?Find@Map_9c66c0@@QEBA_NAEBIAEAUEntryPtr_9c66c0@@@Z",
+        "?Update@Entry_9c66c0@@QEAAXII@Z",
+        "?Erase@Map_9c66c0@@QEAAXAEBI@Z",
+        "??1Inner_9c66c0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1SpinLockGuard_9c66c0@@QEAA@XZ",
+        "??1EntryPtr_9c66c0@@QEAA@XZ",
+        "??1MemContextScope_9c66c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

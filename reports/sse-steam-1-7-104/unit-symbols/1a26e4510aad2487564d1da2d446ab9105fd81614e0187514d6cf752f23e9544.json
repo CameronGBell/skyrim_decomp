@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "__real@322bcc76": {
+      "rva": 26568968,
+      "size": null
+    },
+    "__real@c0490fdb": {
+      "rva": 25089712,
+      "size": null
+    },
+    "__real@40c90fdb": {
+      "rva": 25089696,
+      "size": null
+    },
+    "__real@40490fdb": {
+      "rva": 28687972,
+      "size": null
+    },
+    "?GetAngleFromMotion86ab30@@YAMPEBVActor86ab30@@AEBUPoint86ab30@@@Z": {
+      "rva": 8825648,
+      "size": 292
+    },
+    "?Functionedbe70@@YAMPEBUVec2_edbe70@@@Z": {
+      "rva": 15580784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@322bcc76",
+        "rva": "0x1956908",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@c0490fdb",
+        "rva": "0x17ed6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40c90fdb",
+        "rva": "0x17ed6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40490fdb",
+        "rva": "0x1b5be64",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAngleFromMotion86ab30@@YAMPEBVActor86ab30@@AEBUPoint86ab30@@@Z",
+        "rva": "0x86ab30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionedbe70@@YAMPEBUVec2_edbe70@@@Z",
+        "rva": "0xedbe70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

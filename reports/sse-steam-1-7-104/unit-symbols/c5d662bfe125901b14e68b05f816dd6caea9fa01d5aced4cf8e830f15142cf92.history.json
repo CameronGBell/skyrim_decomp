@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c5d662bfe125901b14e68b05f816dd6caea9fa01d5aced4cf8e830f15142cf92.json",
+  "versions": [
+    {
+      "sha256": "c5d662bfe125901b14e68b05f816dd6caea9fa01d5aced4cf8e830f15142cf92",
+      "base": null,
+      "added": [
+        "?MakeWith@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "?Make@?$JobMaker130fda0@VJob139d100@@@@SAPEAVJob139d100@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "?MakeWith@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAXAEB_N$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "?Make@?$JobMaker130fda0@VJob139d300@@@@SAPEAVJob139d300@@AEBV?$shared_ptr@X@std@@AEBQEAX$$QEAUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "?unk@Global3356368@@2P6APEAX_K@ZEA",
+        "??0Job139d100@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z",
+        "??0Job139d300@@QEAA@V?$shared_ptr@X@std@@PEAXUOptionalFlag130fda0@@$$QEAU?$RequestCallback@UReply139d050@@@@@Z"
+      ]
+    }
+  ]
+}

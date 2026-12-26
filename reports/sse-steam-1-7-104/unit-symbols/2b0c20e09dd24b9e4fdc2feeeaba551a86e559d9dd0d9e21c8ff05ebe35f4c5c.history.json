@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b0c20e09dd24b9e4fdc2feeeaba551a86e559d9dd0d9e21c8ff05ebe35f4c5c.json",
+  "versions": [
+    {
+      "sha256": "2b0c20e09dd24b9e4fdc2feeeaba551a86e559d9dd0d9e21c8ff05ebe35f4c5c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function827cd0@@YA_NPEAUInventory_827cd0@@PEAUMagicItem_827cd0@@@Z",
+        "?GetItemInfo1d7470@@YAPEAXPEAUMagicItem_827cd0@@@Z",
+        "?CanUse825220@Inventory_827cd0@@QEAA_NPEAX@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@UActor_827cd0@@@@SA_NAEBV?$BSPointerHandle@UActor_827cd0@@@@AEAV?$NiPointer@UActor_827cd0@@@@@Z",
+        "??0SkillChecker_827cd0@@QEAA@PEAUActor_827cd0@@PEAUMagicItem_827cd0@@@Z",
+        "?CheckValid@SkillChecker_827cd0@@QEAA_NXZ",
+        "?AddEntry828180@Inventory_827cd0@@QEAAPEAXIPEAUMagicItem_827cd0@@0@Z",
+        "?Register8269a0@Inventory_827cd0@@QEAA_NPEAX0@Z",
+        "??_7SkillChecker_827cd0@@6B@",
+        "??1CachedActor_827cd0@@QEAA@XZ",
+        "??1SkillChecker_827cd0@@UEAA@XZ",
+        "??1?$NiPointer@UActor_827cd0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

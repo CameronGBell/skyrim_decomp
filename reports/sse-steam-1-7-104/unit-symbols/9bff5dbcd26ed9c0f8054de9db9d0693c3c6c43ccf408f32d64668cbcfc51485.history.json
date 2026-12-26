@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bff5dbcd26ed9c0f8054de9db9d0693c3c6c43ccf408f32d64668cbcfc51485.json",
+  "versions": [
+    {
+      "sha256": "9bff5dbcd26ed9c0f8054de9db9d0693c3c6c43ccf408f32d64668cbcfc51485",
+      "base": null,
+      "added": [
+        "__real@437f0000",
+        "__real@3f000000",
+        "__real@3b808081",
+        "__real@3ee00000",
+        "__real@3e400000",
+        "__real@3ea00000",
+        "__real@3d800000",
+        "__real@3f800000",
+        "__real@3f4ccccd",
+        "__real@3e4ccccd",
+        "__real@3f19999a",
+        "__real@40800000",
+        "__real@3ecccccd",
+        "__real@3f5b6db8",
+        "__real@3e124925",
+        "__real@3f36db6e",
+        "__real@3e924925",
+        "__real@3f124925",
+        "__real@3edb6db8",
+        "__real@40c00000",
+        "__real@5f800000",
+        "__real@5f000000",
+        "?D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@I@Z",
+        "?EncodeBC1@DirectX@@YAXPEAUD3DX_BC1@1@PEBVHDRColorA@1@_NMI@Z",
+        "??$OptimizeAlpha@$0A@@DirectX@@YAXPEAM0PEBM_K@Z",
+        "?pSteps6@?1??D3DXEncodeBC3@DirectX@@YAXPEAEPEBT__m128@@I@Z@4QB_KB",
+        "?pSteps8@DirectX@@3QB_KB"
+      ]
+    }
+  ]
+}

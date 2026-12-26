@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b90b09364a6c5647e8106af2af91eb4fee0539d587b4ad0b8ed8e7fa23dcdee7",
+        "object_sha256": "bf4ca722f6891a7d457c6a86e582b0d6ceb253c378e16443e72ac02ff50b2fe6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/contrib_arrowprojectile/ArrowProjectile_7f4e80.cpp",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a86808ad691f230d3cf51ba7b1b8c78dd63f953d",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "095f3e35344b0d2289be1bb5025d2ea3cff35fac",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51868112507,
+    "run_id": 51938618002,
     "rva": "0x7f4e80",
     "schema": 2,
-    "source_sha256": "0897fca7967e6956f7b3b8c84b28d92a01ec0072ddf2924302e32b150e692932",
+    "source_sha256": "d26878056936abef8cdce2a1d6f00a1e8b2ebddf6b88bf298066eb4624005ad5",
     "status": "pass",
     "symbols": [
       "?UpdateImpact@ArrowProjectile_7f4e80@@QEAAXXZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "4e71aaa5d8cb58fe37b50e13b976fd1f6cee843c1541568d34d9bcf8d329f26a",
           "code_sections": 3,
-          "object_sha256": "b90b09364a6c5647e8106af2af91eb4fee0539d587b4ad0b8ed8e7fa23dcdee7"
+          "object_sha256": "bf4ca722f6891a7d457c6a86e582b0d6ceb253c378e16443e72ac02ff50b2fe6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/contrib_arrowprojectile/ArrowProjectile_7f4e80.cpp",
-          "source_revision": "0897fca7967e6956f7b3b8c84b28d92a01ec0072ddf2924302e32b150e692932"
+          "source_revision": "d26878056936abef8cdce2a1d6f00a1e8b2ebddf6b88bf298066eb4624005ad5"
         },
         "symbol_map_sha256": "3a68a4e2ce7e24319aac810ac0be7481c508205e46b111b9865a3ae3e0c7d88d",
         "target": {
@@ -208,7 +208,7 @@
   ],
   "source": {
     "compiled": "reconstruction/contrib_arrowprojectile/ArrowProjectile_7f4e80.cpp",
-    "digest": "0897fca7967e6956f7b3b8c84b28d92a01ec0072ddf2924302e32b150e692932",
+    "digest": "d26878056936abef8cdce2a1d6f00a1e8b2ebddf6b88bf298066eb4624005ad5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/contrib_arrowprojectile/ArrowProjectile_7f4e80.cpp",

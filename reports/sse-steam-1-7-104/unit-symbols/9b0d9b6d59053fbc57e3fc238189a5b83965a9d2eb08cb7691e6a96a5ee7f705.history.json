@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b0d9b6d59053fbc57e3fc238189a5b83965a9d2eb08cb7691e6a96a5ee7f705.json",
+  "versions": [
+    {
+      "sha256": "9b0d9b6d59053fbc57e3fc238189a5b83965a9d2eb08cb7691e6a96a5ee7f705",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSGamepadDevice_cfba80@@QEAA@XZ",
+        "??_7BSInputDevice_cfba80@@6B@",
+        "?g_buttonSentinel_cfba80@@3EA",
+        "?g_nameSentinel_cfba80@@3EA",
+        "??0ArrayAlloc_cfba80@@QEAA@XZ",
+        "??0ArraySize_cfba80@@QEAA@XZ",
+        "??_7BSGamepadDevice_cfba80@@6B@",
+        "?g_gamepadContext_cfba80@@3PEAXEA",
+        "?RegisterGamepad_d6efd0@@YAXPEAVBSGamepadDevice_cfba80@@PEAX@Z",
+        "??1BSInputDevice_cfba80@@UEAA@XZ",
+        "??1EventSource_cfba80@@QEAA@XZ",
+        "??1EventArray_cfba80@@QEAA@XZ",
+        "??1ArrayAlloc_cfba80@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24a37c3c70ca7e4c2eacb261f0bd6dc54ad930468c2f5a0d9b62be668a43a2bf.json",
+  "versions": [
+    {
+      "sha256": "24a37c3c70ca7e4c2eacb261f0bd6dc54ad930468c2f5a0d9b62be668a43a2bf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function336ec0@@YA_NPEAX00AEAN@Z",
+        "?g_consolePrintFlag_336ec0_tls_0x600@@3_NA",
+        "?g_mgr_336ec0@@3PEAUManager_336ec0@@EA",
+        "?GetInfo_806d70@Manager_336ec0@@QEAAPEAUInfo_336ec0@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VRef_336ec0@@@@SA_NAEBV?$BSPointerHandle@VRef_336ec0@@@@AEAV?$NiPointer@VRef_336ec0@@@@@Z",
+        "?g_player_336ec0@@3PEAVActor_336ec0@@EA",
+        "?GetSlot_6a24c0@Actor_336ec0@@QEAAIPEAV1@I@Z",
+        "?GetPos_6a30c0@Actor_336ec0@@QEAAPEAUVec3_336ec0@@PEAU2@I@Z",
+        "?g_fmt_336ec0@@3QBDB",
+        "?g_consoleLog_336ec0@@3PEAUConsoleLog_336ec0@@EA",
+        "?Print_90f1b0@ConsoleLog_336ec0@@QEAAXPEBDZZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRef_336ec0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VRef_336ec0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione426f0@@YAPEAUParagraph_e426f0@@PEAUStyledText_e426f0@@AEBUParagraphIterator_e426f0@@PEBX@Z": {
+      "rva": 14952176,
+      "size": 326
+    },
+    "?GetSettings_e3e8f0@StyledText_e426f0@@QEAAPEAUSettings_e426f0@@XZ": {
+      "rva": 14936304,
+      "size": null
+    },
+    "??0Paragraph_e426f0@@QEAA@PEBXPEAUSettings_e426f0@@@Z": {
+      "rva": 14922640,
+      "size": null
+    },
+    "?ResizeNoConstruct_e44f80@ParagraphArray_e426f0@@QEAAXPEBX_K@Z": {
+      "rva": 14962560,
+      "size": null
+    },
+    "memmove": {
+      "rva": 22714354,
+      "size": null
+    },
+    "?AppendNewParagraph_e3c060@StyledText_e426f0@@QEAAPEAUParagraph_e426f0@@PEBX@Z": {
+      "rva": 14925920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione426f0@@YAPEAUParagraph_e426f0@@PEAUStyledText_e426f0@@AEBUParagraphIterator_e426f0@@PEBX@Z",
+        "rva": "0xe426f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSettings_e3e8f0@StyledText_e426f0@@QEAAPEAUSettings_e426f0@@XZ",
+        "rva": "0xe3e8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Paragraph_e426f0@@QEAA@PEBXPEAUSettings_e426f0@@@Z",
+        "rva": "0xe3b390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResizeNoConstruct_e44f80@ParagraphArray_e426f0@@QEAAXPEBX_K@Z",
+        "rva": "0xe44f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memmove",
+        "rva": "0x15a97f2",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AppendNewParagraph_e3c060@StyledText_e426f0@@QEAAPEAUParagraph_e426f0@@PEBX@Z",
+        "rva": "0xe3c060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

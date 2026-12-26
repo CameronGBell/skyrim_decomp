@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4bb003176511d36a7383f869300d0e363dcfdd466140a569f36fd6cfa3f69cd1.json",
+  "versions": [
+    {
+      "sha256": "4bb003176511d36a7383f869300d0e363dcfdd466140a569f36fd6cfa3f69cd1",
+      "base": null,
+      "added": [
+        "?Function9911b0@UISaveLoadManager@@SAXPEAXAEBVFxDelegateArgs@@@Z",
+        "?g_uiSaveLoadManager31e0140@@3PEAVUISaveLoadManager@@EA",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?sub_140588740@BGSSaveLoadManager@@QEAAXAEBUCharacterKey@1@@Z",
+        "??4GFxValue@@QEAAAEAV0@AEBV0@@Z",
+        "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ",
+        "?Function159aca0@BSWin32SaveDataSystemUtility@@QEAA_NXZ",
+        "?Function116ec00@@YAXAEBVBSFixedString@@PEAXW4UI_MESSAGE_TYPE@@@Z"
+      ]
+    }
+  ]
+}

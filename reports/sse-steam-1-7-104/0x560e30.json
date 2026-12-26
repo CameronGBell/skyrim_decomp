@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0c27839e02479dac2c76fb76a4c0f9c81a58783192d3b98e346b3b69cba97412",
+        "object_sha256": "49ffbd4b463d40cd947a61eb072cf18977452d1f6a818fc887d4e1d5341dfd7c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x560e30",
     "schema": 2,
-    "source_sha256": "15932b61aae198bf3c865b32cc9a44be94bc615c1758c390e5e49c8c3a080c54",
+    "source_sha256": "9b012565b1f3c6a016feea9deb6714e3b8f70e8989cde3ba586cc77be5eca1bc",
     "status": "pass",
     "symbols": [
       "?Function560e30@@YAXPEAUOwner_560e30@@PEAX@Z"
@@ -99,7 +99,7 @@
         "candidate": {
           "code_section_sha256": "b627c439a11ac8c50cd22d3a4a44ab8939d84af3597d94366929a1af3587e461",
           "code_sections": 3,
-          "object_sha256": "0c27839e02479dac2c76fb76a4c0f9c81a58783192d3b98e346b3b69cba97412"
+          "object_sha256": "49ffbd4b463d40cd947a61eb072cf18977452d1f6a818fc887d4e1d5341dfd7c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_560e30.cpp",
-          "source_revision": "15932b61aae198bf3c865b32cc9a44be94bc615c1758c390e5e49c8c3a080c54"
+          "source_revision": "9b012565b1f3c6a016feea9deb6714e3b8f70e8989cde3ba586cc77be5eca1bc"
         },
         "symbol_map_sha256": "6cfef607a9163088b44ef192f4f51200d87b7dfb3f3e4a88565b8cb7f9077849",
         "target": {
@@ -203,7 +203,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_560e30.cpp",
-    "digest": "15932b61aae198bf3c865b32cc9a44be94bc615c1758c390e5e49c8c3a080c54",
+    "digest": "9b012565b1f3c6a016feea9deb6714e3b8f70e8989cde3ba586cc77be5eca1bc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",

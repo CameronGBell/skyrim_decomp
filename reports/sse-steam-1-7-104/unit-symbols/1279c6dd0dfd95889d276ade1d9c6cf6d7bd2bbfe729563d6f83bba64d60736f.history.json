@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1279c6dd0dfd95889d276ade1d9c6cf6d7bd2bbfe729563d6f83bba64d60736f.json",
+  "versions": [
+    {
+      "sha256": "1279c6dd0dfd95889d276ade1d9c6cf6d7bd2bbfe729563d6f83bba64d60736f",
+      "base": null,
+      "added": [
+        "?ClearCumulativeAnimations@NiControllerManager@@QEAAXXZ",
+        "?NiRTTI_NiTransformController@@3UNiRTTI@@B",
+        "?GetController@NiAVObject@@QEBAPEAVNiTimeController@@PEBUNiRTTI@@@Z",
+        "?NiRTTI_NiBlendAccumTransformInterpolator@@3UNiRTTI@@B",
+        "?g_identityRotation331dde8@@3UNiQuaternion@@B",
+        "?g_unsetTranslate20cf250@@3VNiPoint3@@B",
+        "?g_unsetScale1a53380@@3MB",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?g_defaultVec_20cf010@@3UNiQuaternion@@B"
+      ]
+    }
+  ]
+}

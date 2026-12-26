@@ -8,6 +8,7 @@
 // 0x1106b70 hkbBehaviorClient_1105bd0::Function1106b70
 // CI hash: 0x1105bd0 ?Function1105bd0@hkbBehaviorClient_1105bd0@@QEAAXPEBVhkbBehaviorInfo_1105bd0@@@Z
 // CI hash: 0x1106b70 ?Function1106b70@hkbBehaviorClient_1105bd0@@QEAAXPEBVhkbBehaviorEventsInfo_1105bd0@@@Z
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "hkbBehaviorClient_1105bd0.h"
 
 // Takes over the new behavior data of a character, forgets what was known of its old behavior, and tells the listeners.

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/173fe62951e19c0985be2591a849377c2ad1392d065763f9cc8ff8c6925e306b.json",
+  "versions": [
+    {
+      "sha256": "173fe62951e19c0985be2591a849377c2ad1392d065763f9cc8ff8c6925e306b",
+      "base": null,
+      "added": [
+        "__imp_WaitForSingleObject",
+        "__imp_TerminateThread",
+        "__imp_ReleaseSemaphore",
+        "?Functionea6920@@YA_NXZ",
+        "?g_initialized_ea6920@@3EA",
+        "?StopWorkers_ea6920@@YAXXZ",
+        "?g_threadA_ea6920@@3PEAXEA",
+        "?g_flagA_ea6920@@3_NA",
+        "?g_flagB_ea6920@@3_NA",
+        "?g_workerThreads_ea6920@@3PAPEAXA",
+        "?g_semaphore_ea6920@@3PEAXEA",
+        "?g_flagC_ea6920@@3_NA",
+        "?g_threadB_ea6920@@3PEAXEA",
+        "?Cleanup_ea6920@@YAXXZ",
+        "?g_ptrA_ea6920@@3PEAXEA",
+        "?g_ptrB_ea6920@@3PEAXEA"
+      ]
+    }
+  ]
+}

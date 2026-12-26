@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3cfd77a1026a9372eda5c3434cc4685edc8ee10c5e42fdc96ef4278c2e4d981d.json",
+  "versions": [
+    {
+      "sha256": "3cfd77a1026a9372eda5c3434cc4685edc8ee10c5e42fdc96ef4278c2e4d981d",
+      "base": null,
+      "added": [
+        "?SetModifierVectorsB641c0@@YAXPEAUOwnerB641c0@@AEBT__m128@@1@Z",
+        "?FindModifierB641c0@@YAPEAUModifierB641c0@@PEAUOwnerB641c0@@G@Z",
+        "?g_tlsSlotB641c0@@3IA",
+        "g_tlsGetValueB641c0",
+        "?AddModifierB641c0@@YAXPEAUOwnerB641c0@@PEAXPEAUModifierB641c0@@@Z"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 // CI hash: 0x10af440 ??0bhkConvexVerticesShape_10af440@@QEAA@PEAUbhkConvexVerticesShapeCinfo@@@Z
 // context, info, points: GUESS(low)
 // Adapted bodies: Unk_2E from bhkConvexVerticesShape::Unk_2E (reconstruction/bshavok/bhkConvexVerticesShape_10ae460.cpp, merged, MIT)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkConvexVerticesShape_10af440.h"
 
 // Builds the Havok hull from the wrapper's settings.

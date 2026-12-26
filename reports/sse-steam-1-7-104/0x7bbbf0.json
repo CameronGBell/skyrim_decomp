@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5a5f50e85d28a1c670a8f8baf6d8889290903a9cb49db57d1d171598e117cfb9",
+        "object_sha256": "6bee903bb2524a365a336f2927677403c9e5eed649468f4d22a757421326a425",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x7bbbf0",
     "schema": 2,
-    "source_sha256": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b",
+    "source_sha256": "b0168c3a0b2977154b3c0b5f69b64af38178386446cd25be8fd3af006c8228d1",
     "status": "pass",
     "symbols": [
       "?SaveGame@GuardActorPackageData@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "61c86e5f391f94791914b2d5ffb43f62115bcfd8001a1a439124711d12b45009",
           "code_sections": 3,
-          "object_sha256": "5a5f50e85d28a1c670a8f8baf6d8889290903a9cb49db57d1d171598e117cfb9"
+          "object_sha256": "6bee903bb2524a365a336f2927677403c9e5eed649468f4d22a757421326a425"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
-          "source_revision": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b"
+          "source_revision": "b0168c3a0b2977154b3c0b5f69b64af38178386446cd25be8fd3af006c8228d1"
         },
         "symbol_map_sha256": "3f8297316506a5e0a4ad76b0c80b1fa3c5abd8927e78413add48f75d50b9ce8f",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",
-    "digest": "c1da020b08b96134c591c37793ca314469464a681b35a6c012784ce54d49330b",
+    "digest": "b0168c3a0b2977154b3c0b5f69b64af38178386446cd25be8fd3af006c8228d1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/GuardActorPackageData_7bbbf0.cpp",

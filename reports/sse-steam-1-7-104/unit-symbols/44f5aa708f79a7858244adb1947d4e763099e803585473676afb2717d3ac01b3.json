@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function11d8990@@YAMPEBUPathingSolution_11d8990@@M@Z": {
+      "rva": 18712976,
+      "size": 358
+    },
+    "?ComputeDetailedLength@PathingSolution_11d8990@@QEBAMXZ": {
+      "rva": 18710656,
+      "size": null
+    },
+    "??0Spline_11d8990@@QEAA@XZ": {
+      "rva": 18728480,
+      "size": null
+    },
+    "?InitSegment@Spline_11d8990@@QEAAXPEBUPoint3_11d8990@@000@Z": {
+      "rva": 1639440,
+      "size": null
+    },
+    "?ComputeArcLength@Spline_11d8990@@QEBAMMMH@Z": {
+      "rva": 18568544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11d8990@@YAMPEBUPathingSolution_11d8990@@M@Z",
+        "rva": "0x11d8990",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeDetailedLength@PathingSolution_11d8990@@QEBAMXZ",
+        "rva": "0x11d8080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Spline_11d8990@@QEAA@XZ",
+        "rva": "0x11dc620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitSegment@Spline_11d8990@@QEAAXPEBUPoint3_11d8990@@000@Z",
+        "rva": "0x190410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeArcLength@Spline_11d8990@@QEBAMMMH@Z",
+        "rva": "0x11b5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63408bca95074f260dd53b38c200cf72b571a8b3c004be37cd1cf7a454aba133.json",
+  "versions": [
+    {
+      "sha256": "63408bca95074f260dd53b38c200cf72b571a8b3c004be37cd1cf7a454aba133",
+      "base": null,
+      "added": [
+        "?ReallocInPlace@AllocBitSet2_11a6a60@@QEAAPEAXPEAUHeapSegment_11a6a60@@PEAX_KPEA_K@Z",
+        "?GetBlockSize@BitSet2_11a6a60@@SA_KPEBI_K@Z",
+        "?GetAlignShift@BitSet2_11a6a60@@SAIPEBI_K1@Z",
+        "?Pull@FreeBin_11a6a60@@QEAAXPEAE@Z",
+        "?Push@FreeBin_11a6a60@@QEAAXPEAE@Z",
+        "?MarkBusy@BitSet2_11a6a60@@SAXPEAI_K11@Z"
+      ]
+    }
+  ]
+}

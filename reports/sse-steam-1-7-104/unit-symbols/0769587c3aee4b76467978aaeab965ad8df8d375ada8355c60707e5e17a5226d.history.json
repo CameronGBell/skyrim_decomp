@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0769587c3aee4b76467978aaeab965ad8df8d375ada8355c60707e5e17a5226d.json",
+  "versions": [
+    {
+      "sha256": "0769587c3aee4b76467978aaeab965ad8df8d375ada8355c60707e5e17a5226d",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?IsAtLocation@PackageLocation@@QEAA_NPEAVActor@@I@Z",
+        "?kNullHandle@@3V?$BSPointerHandle@VTESObjectREFR@@@@A",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetDistanceBetweenSquared@TESObjectREFR@@QEBAMPEBV1@_N1@Z",
+        "?GetLinkedRef@TESObjectREFR@@QEAAPEAV1@PEAVBGSKeyword@@@Z",
+        "?Function303b30@TESObjectREFR@@QEAAPEAVTESObjectCELL@@XZ",
+        "?Function303b00@TESObjectREFR@@QEAAPEAVTESWorldSpace@@XZ",
+        "?g_fAIDistanceRadiusMinLocation@@3VSetting@@A",
+        "?GetWorldSpace@TESObjectREFR@@QEBAPEAVTESWorldSpace@@XZ",
+        "?Function303b60@TESObjectREFR@@QEAAAEBVNiPoint3@@XZ",
+        "?DistanceSquaredTo@TESObjectREFR@@QEBAMPEBVNiPoint3@@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

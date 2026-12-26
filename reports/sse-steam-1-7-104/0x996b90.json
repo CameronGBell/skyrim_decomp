@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8da1dea24e07af64cf1411f975e2a786c561f67de741a5d941cdbfb3f9d7980f",
+        "object_sha256": "45a5084400a06a653f9b6dfc347bbec02856e562f0d3b8050f67f48f58d6a9e2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/camera/MapCamera_996b90.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c7c9780d3b1ffddc681a60883e469e205f1b19be",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6d5ec9fb01895eeb8542707013a0b78f37fd1ffc",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51875746406,
+    "run_id": 51938618002,
     "rva": "0x996b90",
     "schema": 2,
-    "source_sha256": "67aa84ba605205425b1880ec44734a924bfe90563eee8bc0b7344c0f0d74d9f8",
+    "source_sha256": "29c72944cec0e9ffe7d02e37c84e6c12a92b5052cd557b49e84d29920de204d9",
     "status": "pass",
     "symbols": [
       "?GetTargetPosition@MapCamera_996b90@@QEAA?AUPoint3_996b90@@AEBV?$BSPointerHandle@URefr_996b90@@@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "c67fa7295829daf23c88943bca40280761626033f5ef8173030b7eab154c1269",
           "code_sections": 3,
-          "object_sha256": "8da1dea24e07af64cf1411f975e2a786c561f67de741a5d941cdbfb3f9d7980f"
+          "object_sha256": "45a5084400a06a653f9b6dfc347bbec02856e562f0d3b8050f67f48f58d6a9e2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/MapCamera_996b90.cpp",
-          "source_revision": "67aa84ba605205425b1880ec44734a924bfe90563eee8bc0b7344c0f0d74d9f8"
+          "source_revision": "29c72944cec0e9ffe7d02e37c84e6c12a92b5052cd557b49e84d29920de204d9"
         },
         "symbol_map_sha256": "3b69cac0554fe282e9fc1696f7e1730a5628754fff8938178f7877cebc6b0266",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/MapCamera_996b90.cpp",
-    "digest": "67aa84ba605205425b1880ec44734a924bfe90563eee8bc0b7344c0f0d74d9f8",
+    "digest": "29c72944cec0e9ffe7d02e37c84e6c12a92b5052cd557b49e84d29920de204d9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/camera/MapCamera_996b90.cpp",

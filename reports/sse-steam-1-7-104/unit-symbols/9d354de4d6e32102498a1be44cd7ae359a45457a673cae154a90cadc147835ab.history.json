@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9d354de4d6e32102498a1be44cd7ae359a45457a673cae154a90cadc147835ab.json",
+  "versions": [
+    {
+      "sha256": "9d354de4d6e32102498a1be44cd7ae359a45457a673cae154a90cadc147835ab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function127d4b0@@YAXPEAUSelf_127d4b0@@UParams_127d4b0@@@Z",
+        "?LogRequest_127d4b0@@YAXPEAXPEBXPEAUInfo_127d4b0@@@Z",
+        "?LookupCode_127d4b0@@YAIPEBX@Z",
+        "??0Task_127d4b0@@QEAA@PEAXV?$function@$$A6AXIV?$shared_ptr@X@std@@@Z@std@@@Z",
+        "?g_tag_127d4b0@@3PEBXEB",
+        "?SubmitTask_127d4b0@@YAX_JPEBX@Z",
+        "??R?$_Func_class@XIV?$shared_ptr@X@std@@@std@@QEBAXIV?$shared_ptr@X@1@@Z",
+        "?Clear@Inner_127d4b0@@QEAAXXZ",
+        "??1Params_127d4b0@@QEAA@XZ",
+        "??1?$_Func_class@XIV?$shared_ptr@X@std@@@std@@QEAA@XZ",
+        "??1?$function@$$A6AXIV?$shared_ptr@X@std@@@Z@std@@QEAA@XZ",
+        "??1Task_127d4b0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

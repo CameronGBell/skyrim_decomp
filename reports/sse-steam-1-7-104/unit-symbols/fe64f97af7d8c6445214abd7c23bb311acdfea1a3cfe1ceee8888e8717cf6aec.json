@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function4be200@@YAGPEAUBuilder_4be200@@GGG@Z": {
+      "rva": 4973056,
+      "size": 328
+    },
+    "?g_eps_4be200@@3MB": {
+      "rva": 28687792,
+      "size": null
+    },
+    "?AddTriangle@Navmesh_4be200@@QEAAGAEBUTriangle_4be200@@@Z": {
+      "rva": 18740096,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function4be200@@YAGPEAUBuilder_4be200@@GGG@Z",
+        "rva": "0x4be200",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_eps_4be200@@3MB",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddTriangle@Navmesh_4be200@@QEAAGAEBUTriangle_4be200@@@Z",
+        "rva": "0x11df380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

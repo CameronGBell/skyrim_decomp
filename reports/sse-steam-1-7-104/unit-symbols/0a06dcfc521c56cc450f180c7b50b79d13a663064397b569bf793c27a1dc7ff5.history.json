@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0a06dcfc521c56cc450f180c7b50b79d13a663064397b569bf793c27a1dc7ff5.json",
+  "versions": [
+    {
+      "sha256": "0a06dcfc521c56cc450f180c7b50b79d13a663064397b569bf793c27a1dc7ff5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?HandleCall@CodeTasklet_14d2fa0@Internal@BSScript@@QEAA_NAEAVBSBitReader_14d2fa0@@@Z",
+        "?AttemptFunctionCall@VirtualMachine_14d2fa0@Internal@BSScript@@QEAA?AW4FunctionCallStatus@123@PEAVBSScriptStack_14d2fa0@3@AEBV?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@_N@Z",
+        "?CompleteFunctionCall@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z",
+        "?SetupFromStack@CodeTasklet_14d2fa0@Internal@BSScript@@AEAAXAEAVBSBitReader_14d2fa0@@@Z",
+        "??1?$BSTSmartPointer_14d2fa0@VIFuncCallQuery_14d2fa0@Internal@BSScript@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc4acc445f59e40e4b13cec741eeb40bada0dfe9e3e54581f4fe716ff934149e.json",
+  "versions": [
+    {
+      "sha256": "cc4acc445f59e40e4b13cec741eeb40bada0dfe9e3e54581f4fe716ff934149e",
+      "base": null,
+      "added": [
+        "__real@3f000000",
+        "?Fire@GravityGun_ba7e70@@QEAAXPEBT__m128@@PEBUWorldState_ba7e70@@@Z",
+        "?TakeBody@GravityGun_ba7e70@@QEAAPEAVRigidBody_ba7e70@@H@Z",
+        "?Activate@RigidBody_ba7e70@@QEAAXXZ",
+        "?FindTargetBody@GravityGun_ba7e70@@QEAAPEAVRigidBody_ba7e70@@PEBT__m128@@PEBUWorldState_ba7e70@@@Z"
+      ]
+    }
+  ]
+}

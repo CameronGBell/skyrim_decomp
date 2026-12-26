@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?isValid@hkbPoweredRagdollControlsModifier@@QEBA_NAEAVhkStringPtr@@@Z": {
+      "rva": 11627504,
+      "size": 424
+    },
+    "?g_poseMatchingBone0Path19e4b58@@3QBDB": {
+      "rva": 27151192,
+      "size": null
+    },
+    "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z": {
+      "rva": 11532912,
+      "size": null
+    },
+    "?g_poseMatchingBone1Path19e4b88@@3QBDB": {
+      "rva": 27151240,
+      "size": null
+    },
+    "?g_poseMatchingBone2Path19e4bb8@@3QBDB": {
+      "rva": 27151288,
+      "size": null
+    },
+    "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB": {
+      "rva": 27151024,
+      "size": null
+    },
+    "??4hkStringPtr@@QEAAAEAV0@PEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    },
+    "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB": {
+      "rva": 27151072,
+      "size": null
+    },
+    "?g_bonesPath19d7e68@@3QBDB": {
+      "rva": 27098728,
+      "size": null
+    },
+    "?g_boneWeightsPath19d35c8@@3QBDB": {
+      "rva": 27080136,
+      "size": null
+    },
+    "?g_bonesAndBoneWeightsError19e4bf0@@3QBDB": {
+      "rva": 27151344,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?isValid@hkbPoweredRagdollControlsModifier@@QEBA_NAEAVhkStringPtr@@@Z",
+        "rva": "0xb16bf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone0Path19e4b58@@3QBDB",
+        "rva": "0x19e4b58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "rva": "0xaffa70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone1Path19e4b88@@3QBDB",
+        "rva": "0x19e4b88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_poseMatchingBone2Path19e4bb8@@3QBDB",
+        "rva": "0x19e4bb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_missingPoseMatchingBonesError19e4ab0@@3QBDB",
+        "rva": "0x19e4ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_repeatedPoseMatchingBoneError19e4ae0@@3QBDB",
+        "rva": "0x19e4ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bonesPath19d7e68@@3QBDB",
+        "rva": "0x19d7e68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_boneWeightsPath19d35c8@@3QBDB",
+        "rva": "0x19d35c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bonesAndBoneWeightsError19e4bf0@@3QBDB",
+        "rva": "0x19e4bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

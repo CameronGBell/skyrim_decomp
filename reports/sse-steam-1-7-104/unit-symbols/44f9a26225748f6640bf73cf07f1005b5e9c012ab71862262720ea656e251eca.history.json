@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/44f9a26225748f6640bf73cf07f1005b5e9c012ab71862262720ea656e251eca.json",
+  "versions": [
+    {
+      "sha256": "44f9a26225748f6640bf73cf07f1005b5e9c012ab71862262720ea656e251eca",
+      "base": null,
+      "added": [
+        "?Start@Deadline_1306c10@@QEAAXXZ",
+        "?g_timeout20d5e40@@3V?$Duration1448790@$0DOI@@@A",
+        "_Query_perf_frequency",
+        "_Query_perf_counter"
+      ]
+    }
+  ]
+}

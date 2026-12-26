@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Send@Owner_139a190@@QEAA?AVAsyncOperationProxy@bnet@@GGUPayload_139a190@@PEAX1@Z": {
+      "rva": 20554128,
+      "size": 269
+    },
+    "_Lock_shared_ptr_spin_lock": {
+      "rva": 22703862,
+      "size": null
+    },
+    "_Unlock_shared_ptr_spin_lock": {
+      "rva": 22703868,
+      "size": null
+    },
+    "?ReportError_13977f0@Owner_139a190@@QEAA?AVAsyncOperationProxy@bnet@@PEAX0@Z": {
+      "rva": 20543472,
+      "size": null
+    },
+    "?Send_139ab10@Sender_139a190@@QEAA?AVAsyncOperationProxy@bnet@@GGUPayload_139a190@@PEAX1@Z": {
+      "rva": 20556560,
+      "size": null
+    },
+    "??1?$shared_ptr@USender_139a190@@@std@@QEAA@XZ": {
+      "rva": 20517104,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Send@Owner_139a190@@QEAA?AVAsyncOperationProxy@bnet@@GGUPayload_139a190@@PEAX1@Z",
+        "rva": "0x139a190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Lock_shared_ptr_spin_lock",
+        "rva": "0x15a6ef6",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Unlock_shared_ptr_spin_lock",
+        "rva": "0x15a6efc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReportError_13977f0@Owner_139a190@@QEAA?AVAsyncOperationProxy@bnet@@PEAX0@Z",
+        "rva": "0x13977f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Send_139ab10@Sender_139a190@@QEAA?AVAsyncOperationProxy@bnet@@GGUPayload_139a190@@PEAX1@Z",
+        "rva": "0x139ab10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$shared_ptr@USender_139a190@@@std@@QEAA@XZ",
+        "rva": "0x13910f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

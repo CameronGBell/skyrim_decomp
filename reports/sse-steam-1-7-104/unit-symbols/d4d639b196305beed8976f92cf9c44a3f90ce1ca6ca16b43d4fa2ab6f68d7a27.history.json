@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d4d639b196305beed8976f92cf9c44a3f90ce1ca6ca16b43d4fa2ab6f68d7a27.json",
+  "versions": [
+    {
+      "sha256": "d4d639b196305beed8976f92cf9c44a3f90ce1ca6ca16b43d4fa2ab6f68d7a27",
+      "base": null,
+      "added": [
+        "__real@4f9502f9",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetMarkerReserved@ExtraReservedMarkers@@QEAAXIPEAVActor@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_fReservationExpirationSeconds@@3VSetting@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??$Add@IPEAVActor@@M@?$BSTArray@UMarkerUsedData@@VBSTArrayHeapAllocator@@@@QEAAIIPEAVActor@@M@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?GetActorHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?g_clock324430c@@3MA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

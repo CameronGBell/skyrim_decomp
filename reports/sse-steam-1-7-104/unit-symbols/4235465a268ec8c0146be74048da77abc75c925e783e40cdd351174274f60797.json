@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0ScriptFilter_de03d0@@QEAA@PEAVGASStringContext@@@Z": {
+      "rva": 14549968,
+      "size": 53
+    },
+    "??0FilterObject_de03d0@@QEAA@PEAVGASStringContext@@HH@Z": {
+      "rva": 14538048,
+      "size": null
+    },
+    "??_7ScriptFilter_de03d0@@6BCollectedBase@@@": {
+      "rva": 27501128,
+      "size": null
+    },
+    "??_7ScriptFilter_de03d0@@6BGASObjectInterface@@@": {
+      "rva": 27501200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0ScriptFilter_de03d0@@QEAA@PEAVGASStringContext@@@Z",
+        "rva": "0xde03d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FilterObject_de03d0@@QEAA@PEAVGASStringContext@@HH@Z",
+        "rva": "0xddd540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ScriptFilter_de03d0@@6BCollectedBase@@@",
+        "rva": "0x1a3a248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ScriptFilter_de03d0@@6BGASObjectInterface@@@",
+        "rva": "0x1a3a290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

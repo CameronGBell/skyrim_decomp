@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5024bb5ea88f36c10053efa6c2d817a31efe1947e5470ff221d562bcb2da2ce8.json",
+  "versions": [
+    {
+      "sha256": "5024bb5ea88f36c10053efa6c2d817a31efe1947e5470ff221d562bcb2da2ce8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function442610@@YAXPEAVLoadBuffer_442610@@@Z",
+        "?g_headerValue31e7738@@3IA",
+        "?LoadDataEndian@LoadBuffer_442610@@QEAAXPEAXII@Z",
+        "?LoadCount@LoadBuffer_442610@@QEAAIXZ",
+        "?g_memInitState369ac98@@3IA",
+        "?g_memMgr_442610@@3UMemoryManager_442610@@A",
+        "?SetUpOnce@MemoryManager_442610@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager_442610@@QEAAPEAX_KI_N@Z",
+        "??0Entry_442610@@QEAA@XZ",
+        "?ReadFormID@LoadBuffer_442610@@QEAAXPEAI@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_nullHandle219e55c@@3IA",
+        "?CreateRefHandle_442610@@YAXAEAIPEAVActor@@@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

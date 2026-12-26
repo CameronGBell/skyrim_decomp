@@ -1,0 +1,903 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@3f8000003f8000003f8000003f800000": {
+      "rva": 25334848,
+      "size": null
+    },
+    "__real@33800001": {
+      "rva": 27760992,
+      "size": null
+    },
+    "__xmm@00000000000000003f80000000000000": {
+      "rva": 25582480,
+      "size": null
+    },
+    "__real@37800080": {
+      "rva": 25383080,
+      "size": null
+    },
+    "__real@38000100": {
+      "rva": 27411032,
+      "size": null
+    },
+    "__real@3b808081": {
+      "rva": 28687816,
+      "size": null
+    },
+    "__real@3c010204": {
+      "rva": 25300512,
+      "size": null
+    },
+    "?Convert@DirectX@@YAHPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@IMAEAVScratchImage@1@@Z": {
+      "rva": 16957056,
+      "size": 721
+    },
+    "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z": {
+      "rva": 16957888,
+      "size": 915
+    },
+    "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z": {
+      "rva": 16958816,
+      "size": 687
+    },
+    "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z": {
+      "rva": 16959952,
+      "size": 6284
+    },
+    "?_ConvertToR32G32B32A32@DirectX@@YAHAEBUImage@1@AEAVScratchImage@1@@Z": {
+      "rva": 16972864,
+      "size": 284
+    },
+    "?_ConvertFromR32G32B32A32@DirectX@@YAHAEBUImage@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z": {
+      "rva": 16973376,
+      "size": 296
+    },
+    "?IsTypeless@DirectX@@YA_NW4DXGI_FORMAT@@@Z": {
+      "rva": 16942176,
+      "size": null
+    },
+    "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z": {
+      "rva": 16911200,
+      "size": null
+    },
+    "?Release@ScratchImage@DirectX@@QEAAXXZ": {
+      "rva": 16914528,
+      "size": null
+    },
+    "?_DXGIToWIC@DirectX@@YA_NW4DXGI_FORMAT@@AEAUGUID@@@Z": {
+      "rva": 16910528,
+      "size": null
+    },
+    "?_ConvertUsingWIC@DirectX@@YAHAEBUImage@1@AEBUGUID@@1IM0@Z": {
+      "rva": 16978640,
+      "size": null
+    },
+    "?ConvertWicToOther@DirectX@@YAHAEBUImage@1@AEBUGUID@@IM0@Z": {
+      "rva": 16977200,
+      "size": null
+    },
+    "?ConvertOtherToWic@DirectX@@YAHAEBUImage@1@AEBUGUID@@IM0@Z": {
+      "rva": 16977904,
+      "size": null
+    },
+    "?_Convert@DirectX@@YAHAEBUImage@1@I0@Z": {
+      "rva": 16976816,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "memcpy_s": {
+      "rva": 16979232,
+      "size": null
+    },
+    "?g_XMNegativeZero@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28658144,
+      "size": null
+    },
+    "?g_XMFixUnsigned@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28657904,
+      "size": null
+    },
+    "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28658048,
+      "size": null
+    },
+    "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658656,
+      "size": null
+    },
+    "?XMConvertHalfToFloat@PackedVector@DirectX@@YAMG@Z": {
+      "rva": 9474304,
+      "size": null
+    },
+    "?g_XMMaskX16Y16Z16W16@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28659136,
+      "size": null
+    },
+    "?g_XMFlipZW@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28658432,
+      "size": null
+    },
+    "?FixaddY16W16@?1??XMLoadUShortN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760576,
+      "size": null
+    },
+    "?FixupY16W16@?1??XMLoadUShortN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760560,
+      "size": null
+    },
+    "?g_XMFixupY16W16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28659072,
+      "size": null
+    },
+    "?FixaddY16W16@?1??XMLoadUShort4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORT4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760592,
+      "size": null
+    },
+    "?g_XMFlipX16Y16Z16W16@DirectX@@3UXMVECTORI32@1@B": {
+      "rva": 28659104,
+      "size": null
+    },
+    "?g_XMFixX16Y16Z16W16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658592,
+      "size": null
+    },
+    "?g_XMNormalizeX16Y16Z16W16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658096,
+      "size": null
+    },
+    "?g_XMNegativeOne@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658448,
+      "size": null
+    },
+    "?g_XMSelect1100@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28659280,
+      "size": null
+    },
+    "?g_XMMaskDec4@DirectX@@3UXMVECTORI32@1@B": {
+      "rva": 28658464,
+      "size": null
+    },
+    "?g_XMFlipW@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28657824,
+      "size": null
+    },
+    "?g_XMAddUDec4@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28657696,
+      "size": null
+    },
+    "?UDecN4Mul@?1??XMLoadUDecN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUDECN4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760608,
+      "size": null
+    },
+    "?g_XMMulDec4@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658752,
+      "size": null
+    },
+    "?XMLoadFloat3PK@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMFLOAT3PK@12@@Z": {
+      "rva": 16975936,
+      "size": null
+    },
+    "?g_XMMaskByte4@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28657392,
+      "size": null
+    },
+    "?LoadUByteN4Mul@?1??XMLoadUByteN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760624,
+      "size": null
+    },
+    "?LoadUByte4Mul@?1??XMLoadUByte4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760640,
+      "size": null
+    },
+    "?g_XMXorByte4@DirectX@@3UXMVECTORI32@1@B": {
+      "rva": 28658640,
+      "size": null
+    },
+    "?g_XMAddByte4@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28659168,
+      "size": null
+    },
+    "?LoadByteN4Mul@?1??XMLoadByteN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760656,
+      "size": null
+    },
+    "?LoadByte4Mul@?1??XMLoadByte4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE4@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760672,
+      "size": null
+    },
+    "?g_XMMaskX16Y16@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28657584,
+      "size": null
+    },
+    "?g_XMFlipY@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28657088,
+      "size": null
+    },
+    "?FixaddY16@?1??XMLoadUShortN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760368,
+      "size": null
+    },
+    "?FixupY16@?1??XMLoadUShortN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760352,
+      "size": null
+    },
+    "?g_XMFixupY16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28657632,
+      "size": null
+    },
+    "?FixaddY16@?1??XMLoadUShort2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORT2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760384,
+      "size": null
+    },
+    "?g_XMFlipX16Y16@DirectX@@3UXMVECTORI32@1@B": {
+      "rva": 28658160,
+      "size": null
+    },
+    "?g_XMFixX16Y16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658496,
+      "size": null
+    },
+    "?g_XMNormalizeX16Y16@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28659008,
+      "size": null
+    },
+    "?g_XMSelect1000@DirectX@@3UXMVECTORU32@1@B": {
+      "rva": 28658352,
+      "size": null
+    },
+    "?Mask@?1??XMLoadUByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN2@23@@Z@4UXMVECTORU32@3@B": {
+      "rva": 27760480,
+      "size": null
+    },
+    "?Scale@?1??XMLoadUByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760464,
+      "size": null
+    },
+    "?Mask@?1??XMLoadUByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE2@23@@Z@4UXMVECTORU32@3@B": {
+      "rva": 27760512,
+      "size": null
+    },
+    "?Scale@?1??XMLoadUByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760496,
+      "size": null
+    },
+    "?Mask@?1??XMLoadByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN2@23@@Z@4UXMVECTORU32@3@B": {
+      "rva": 27760416,
+      "size": null
+    },
+    "?Scale@?1??XMLoadByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760400,
+      "size": null
+    },
+    "?Mask@?1??XMLoadByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE2@23@@Z@4UXMVECTORU32@3@B": {
+      "rva": 27760448,
+      "size": null
+    },
+    "?Scale@?1??XMLoadByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE2@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760432,
+      "size": null
+    },
+    "?U565And@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORI32@3@B": {
+      "rva": 27760528,
+      "size": null
+    },
+    "?U565Mul@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760544,
+      "size": null
+    },
+    "?s_Scale@?BGB@??_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z@4UXMVECTORF32@2@A": {
+      "rva": 34411648,
+      "size": null
+    },
+    "?U555And@?1??XMLoadU555@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU555@23@@Z@4UXMVECTORI32@3@B": {
+      "rva": 27760688,
+      "size": null
+    },
+    "?U555Mul@?1??XMLoadU555@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU555@23@@Z@4UXMVECTORF32@3@B": {
+      "rva": 27760704,
+      "size": null
+    },
+    "?s_Scale@?BGI@??_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z@4UXMVECTORF32@2@A": {
+      "rva": 34411664,
+      "size": null
+    },
+    "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z": {
+      "rva": 16911904,
+      "size": null
+    },
+    "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z": {
+      "rva": 16914736,
+      "size": null
+    },
+    "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z": {
+      "rva": 16966256,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f8000003f8000003f8000003f800000",
+        "rva": "0x1829440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@33800001",
+        "rva": "0x1a79960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000000000000003f80000000000000",
+        "rva": "0x1865b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@37800080",
+        "rva": "0x18350a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@38000100",
+        "rva": "0x1a24258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3b808081",
+        "rva": "0x1b5bdc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c010204",
+        "rva": "0x1820e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Convert@DirectX@@YAHPEBUImage@1@_KAEBUTexMetadata@1@W4DXGI_FORMAT@@IMAEAVScratchImage@1@@Z",
+        "rva": "0x102be80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_CopyScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "rva": "0x102c1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_SwizzleScanline@DirectX@@YAXPEAX_KPEBX1W4DXGI_FORMAT@@I@Z",
+        "rva": "0x102c560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z",
+        "rva": "0x102c9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ConvertToR32G32B32A32@DirectX@@YAHAEBUImage@1@AEAVScratchImage@1@@Z",
+        "rva": "0x102fc40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ConvertFromR32G32B32A32@DirectX@@YAHAEBUImage@1@W4DXGI_FORMAT@@AEAVScratchImage@1@@Z",
+        "rva": "0x102fe40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTypeless@DirectX@@YA_NW4DXGI_FORMAT@@@Z",
+        "rva": "0x1028460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@ScratchImage@DirectX@@QEAAHAEBUTexMetadata@2@@Z",
+        "rva": "0x1020b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@ScratchImage@DirectX@@QEAAXXZ",
+        "rva": "0x1021860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_DXGIToWIC@DirectX@@YA_NW4DXGI_FORMAT@@AEAUGUID@@@Z",
+        "rva": "0x10208c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_ConvertUsingWIC@DirectX@@YAHAEBUImage@1@AEBUGUID@@1IM0@Z",
+        "rva": "0x10312d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertWicToOther@DirectX@@YAHAEBUImage@1@AEBUGUID@@IM0@Z",
+        "rva": "0x1030d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConvertOtherToWic@DirectX@@YAHAEBUImage@1@AEBUGUID@@IM0@Z",
+        "rva": "0x1030ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Convert@DirectX@@YAHAEBUImage@1@I0@Z",
+        "rva": "0x1030bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memcpy_s",
+        "rva": "0x1031520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMNegativeZero@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b549e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFixUnsigned@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b548f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMSelect1110@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMConvertHalfToFloat@PackedVector@DirectX@@YAMG@Z",
+        "rva": "0x909100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMMaskX16Y16Z16W16@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFlipZW@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixaddY16W16@?1??XMLoadUShortN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixupY16W16@?1??XMLoadUShortN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFixupY16W16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixaddY16W16@?1??XMLoadUShort4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORT4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFlipX16Y16Z16W16@DirectX@@3UXMVECTORI32@1@B",
+        "rva": "0x1b54da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFixX16Y16Z16W16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMNormalizeX16Y16Z16W16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b549b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMNegativeOne@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMSelect1100@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMMaskDec4@DirectX@@3UXMVECTORI32@1@B",
+        "rva": "0x1b54b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFlipW@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b548a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMAddUDec4@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UDecN4Mul@?1??XMLoadUDecN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUDECN4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMMulDec4@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?XMLoadFloat3PK@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMFLOAT3PK@12@@Z",
+        "rva": "0x1030840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMMaskByte4@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b546f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadUByteN4Mul@?1??XMLoadUByteN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadUByte4Mul@?1??XMLoadUByte4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMXorByte4@DirectX@@3UXMVECTORI32@1@B",
+        "rva": "0x1b54bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMAddByte4@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadByteN4Mul@?1??XMLoadByteN4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadByte4Mul@?1??XMLoadByte4@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE4@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMMaskX16Y16@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b547b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFlipY@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b545c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixaddY16@?1??XMLoadUShortN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a796f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixupY16@?1??XMLoadUShortN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORTN2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a796e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFixupY16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b547e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FixaddY16@?1??XMLoadUShort2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUSHORT2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFlipX16Y16@DirectX@@3UXMVECTORI32@1@B",
+        "rva": "0x1b549f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMFixX16Y16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54b40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMNormalizeX16Y16@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMSelect1000@DirectX@@3UXMVECTORU32@1@B",
+        "rva": "0x1b54ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mask@?1??XMLoadUByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN2@23@@Z@4UXMVECTORU32@3@B",
+        "rva": "0x1a79760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scale@?1??XMLoadUByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTEN2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mask@?1??XMLoadUByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE2@23@@Z@4UXMVECTORU32@3@B",
+        "rva": "0x1a79780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scale@?1??XMLoadUByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMUBYTE2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mask@?1??XMLoadByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN2@23@@Z@4UXMVECTORU32@3@B",
+        "rva": "0x1a79720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scale@?1??XMLoadByteN2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTEN2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Mask@?1??XMLoadByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE2@23@@Z@4UXMVECTORU32@3@B",
+        "rva": "0x1a79740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Scale@?1??XMLoadByte2@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMBYTE2@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U565And@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORI32@3@B",
+        "rva": "0x1a79790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U565Mul@?1??XMLoadU565@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU565@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a797a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_Scale@?BGB@??_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z@4UXMVECTORF32@2@A",
+        "rva": "0x20d1480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U555And@?1??XMLoadU555@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU555@23@@Z@4UXMVECTORI32@3@B",
+        "rva": "0x1a79830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?U555Mul@?1??XMLoadU555@PackedVector@DirectX@@YQ?AT__m128@@PEBUXMU555@23@@Z@4UXMVECTORF32@3@B",
+        "rva": "0x1a79840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_Scale@?BGI@??_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z@4UXMVECTORF32@2@A",
+        "rva": "0x20d1490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize2D@ScratchImage@DirectX@@QEAAHW4DXGI_FORMAT@@_K111@Z",
+        "rva": "0x1020e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetImage@ScratchImage@DirectX@@QEBAPEBUImage@2@_K00@Z",
+        "rva": "0x1021930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_StoreScanline@DirectX@@YA_NPEAX_KW4DXGI_FORMAT@@PEBT__m128@@1@Z",
+        "rva": "0x102e270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

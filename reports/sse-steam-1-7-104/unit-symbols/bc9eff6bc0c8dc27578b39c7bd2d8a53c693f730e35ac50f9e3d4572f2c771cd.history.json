@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bc9eff6bc0c8dc27578b39c7bd2d8a53c693f730e35ac50f9e3d4572f2c771cd.json",
+  "versions": [
+    {
+      "sha256": "bc9eff6bc0c8dc27578b39c7bd2d8a53c693f730e35ac50f9e3d4572f2c771cd",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functionecbb20@@YAIPEAUStreamWrapper_ecbb20@@PEAVRefPtr_ecbb20@@@Z",
+        "??1RefPtr_ecbb20@@QEAA@XZ"
+      ]
+    }
+  ]
+}

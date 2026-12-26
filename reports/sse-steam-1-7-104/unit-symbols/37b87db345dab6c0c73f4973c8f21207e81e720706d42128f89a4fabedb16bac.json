@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_GetCurrentThreadId": {
+      "rva": 24937536,
+      "size": null
+    },
+    "?Add@ImpactDebugDataManager@BGSImpactManager@@QEAAXPEAVTESForm@@PEAVBGSMaterialType@@00H@Z": {
+      "rva": 6568368,
+      "size": 397
+    },
+    "?Lock@SpinLock6437f0@@QEAAXI@Z": {
+      "rva": 1789312,
+      "size": null
+    },
+    "?g_noName20b56e8@@3PEBDEB": {
+      "rva": 34297576,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_GetCurrentThreadId",
+        "rva": "0x17c8440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@ImpactDebugDataManager@BGSImpactManager@@QEAAXPEAVTESForm@@PEAVBGSMaterialType@@00H@Z",
+        "rva": "0x6439b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "rva": "0x1b4d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noName20b56e8@@3PEBDEB",
+        "rva": "0x20b56e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d0f72a8bb7f4281455f95948ee723bce4883a2461727159f53bb679a6fe1ca7e",
+        "object_sha256": "a6053355b2fd466195899a64a80942938610fd0020e7de1acc3e4cba2c89b6e9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -36,13 +36,14 @@
           "reconstruction/leaves/BSTEventSource.h",
           "reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp",
           "reconstruction/skyrim_shared/actors/Character_6a6cb0.h",
-          "reconstruction/unmapped/support/Obj549320.h"
+          "reconstruction/unmapped/support/Obj549320.h",
+          "reconstruction/unmapped/support/Obj549350.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "d85af000575ebe5e3dfde8ae42a9fb78abb72426",
+    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "953404769f931eb01b8b74da1720ee76fcba93f6",
+    "head_sha": "029d42c00f272c1fa98b20b4ef872888e111015d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51760347059,
+    "run_id": 51944611588,
     "rva": "0x6a6cb0",
     "schema": 2,
-    "source_sha256": "c14e419a8f34f9f1e0a5465394a6562327cbb874e8cc9293c5f27e0a5e9b8069",
+    "source_sha256": "75a9b067170e3a4ad05c636c63520eb55c0f62d5e23bbc62b002727ac4e90a95",
     "status": "pass",
     "symbols": [
       "?Function6a6cb0@Character@@QEAA_NPEAX@Z"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "e17daf1228d12fece9d503d76c9332014dbb9ae97d9dca84faac2e2fbac095c8",
           "code_sections": 4,
-          "object_sha256": "d0f72a8bb7f4281455f95948ee723bce4883a2461727159f53bb679a6fe1ca7e"
+          "object_sha256": "a6053355b2fd466195899a64a80942938610fd0020e7de1acc3e4cba2c89b6e9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp",
-          "source_revision": "c14e419a8f34f9f1e0a5465394a6562327cbb874e8cc9293c5f27e0a5e9b8069"
+          "source_revision": "75a9b067170e3a4ad05c636c63520eb55c0f62d5e23bbc62b002727ac4e90a95"
         },
         "symbol_map_sha256": "a0375f054a7650d65b3838ee2f9a2d1dcf576c0be4e701e80d6bc354c823cb7b",
         "target": {
@@ -205,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp",
-    "digest": "c14e419a8f34f9f1e0a5465394a6562327cbb874e8cc9293c5f27e0a5e9b8069",
+    "digest": "75a9b067170e3a4ad05c636c63520eb55c0f62d5e23bbc62b002727ac4e90a95",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -214,7 +215,8 @@
       "reconstruction/leaves/BSTEventSource.h",
       "reconstruction/skyrim_shared/actors/Character_6a6cb0.cpp",
       "reconstruction/skyrim_shared/actors/Character_6a6cb0.h",
-      "reconstruction/unmapped/support/Obj549320.h"
+      "reconstruction/unmapped/support/Obj549320.h",
+      "reconstruction/unmapped/support/Obj549350.h"
     ]
   },
   "submitter": "durakstoneeater",

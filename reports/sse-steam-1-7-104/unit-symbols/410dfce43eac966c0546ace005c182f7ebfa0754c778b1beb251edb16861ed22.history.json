@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/410dfce43eac966c0546ace005c182f7ebfa0754c778b1beb251edb16861ed22.json",
+  "versions": [
+    {
+      "sha256": "410dfce43eac966c0546ace005c182f7ebfa0754c778b1beb251edb16861ed22",
+      "base": null,
+      "added": [
+        "??0HighlighterPosIterator_e75ee0@@QEAA@PEBVHighlighter@@_K1@Z",
+        "?MakePosIterator@Highlighter_e75ee0@@QEBA?AVHighlighterPosIterator_e75ee0@@_K0@Z",
+        "?MakeRangeIterator@Highlighter_e75ee0@@QEBA?AVHighlighterRangeIterator_e75ee0@@_KI@Z",
+        "?LoadRangee770e0@HighlighterPosIterator_e75ee0@@QEAA_KXZ",
+        "?LoadRangee77200@HighlighterRangeIterator_e75ee0@@QEAAXXZ"
+      ]
+    }
+  ]
+}

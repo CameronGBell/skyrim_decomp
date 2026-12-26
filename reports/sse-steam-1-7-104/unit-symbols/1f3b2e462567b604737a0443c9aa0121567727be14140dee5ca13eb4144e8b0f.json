@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$_Resize@V<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAX_KV<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@Z": {
+      "rva": 20137808,
+      "size": 332
+    },
+    "?g_allocator3356368@@3UAllocator3356368@@A": {
+      "rva": 53830504,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?_Change_array@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAXQEAPEAVEntry_1334750@@_K1@Z": {
+      "rva": 19419488,
+      "size": null
+    },
+    "?_Xlength@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@CAXXZ": {
+      "rva": 19421728,
+      "size": null
+    },
+    "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@@std@@QEAAAEAU?$HookAllocator12ffca0@PEAVEntry_1334750@@@@XZ": {
+      "rva": 19420864,
+      "size": null
+    },
+    "?deallocate@?$HookAllocator12ffca0@PEAVEntry_1334750@@@@QEAAXPEAPEAVEntry_1334750@@_K@Z": {
+      "rva": 19422144,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Resize@V<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAX_KV<lambda_e9334fed5a24c2ff2a9a1636996d6869>@@@Z",
+        "rva": "0x1334750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator3356368@@3UAllocator3356368@@A",
+        "rva": "0x3356368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Change_array@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@AEAAXQEAPEAVEntry_1334750@@_K1@Z",
+        "rva": "0x1285160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@CAXXZ",
+        "rva": "0x1285a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Getal@?$_Vector_alloc@U?$_Vec_base_types@PEAVEntry_1334750@@U?$HookAllocator12ffca0@PEAVEntry_1334750@@@@@std@@@std@@QEAAAEAU?$HookAllocator12ffca0@PEAVEntry_1334750@@@@XZ",
+        "rva": "0x12856c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$HookAllocator12ffca0@PEAVEntry_1334750@@@@QEAAXPEAPEAVEntry_1334750@@_K@Z",
+        "rva": "0x1285bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

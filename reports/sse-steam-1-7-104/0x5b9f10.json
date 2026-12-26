@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6e1509738c8f50abfd92a7996f9f540eaf0ae483d8b50bc727872a03c3b1ce9a",
+        "object_sha256": "0b37005d54dd6794433dc9c3b7c3794a374ef39c4157cfa7b1a7349f3e9ac22d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/AbsorbEffect_5b9f10.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5b9f10",
     "schema": 2,
-    "source_sha256": "f10c879bc033de5c349fba7bc348d7a318a21b316fcb5fa192df35408f6aaec2",
+    "source_sha256": "024cee752108add6cd9f78e0ed81743c5767df1274c720d5ab66ef924a93be3a",
     "status": "pass",
     "symbols": [
       "?ModifyOnUpdate@AbsorbEffect@@UEAAXM@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "974f78b06823191a4cc00852559d6744c30f987ad699bd4b3473b9016be0da23",
           "code_sections": 3,
-          "object_sha256": "6e1509738c8f50abfd92a7996f9f540eaf0ae483d8b50bc727872a03c3b1ce9a"
+          "object_sha256": "0b37005d54dd6794433dc9c3b7c3794a374ef39c4157cfa7b1a7349f3e9ac22d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/AbsorbEffect_5b9f10.cpp",
-          "source_revision": "f10c879bc033de5c349fba7bc348d7a318a21b316fcb5fa192df35408f6aaec2"
+          "source_revision": "024cee752108add6cd9f78e0ed81743c5767df1274c720d5ab66ef924a93be3a"
         },
         "symbol_map_sha256": "568f10dee42fe06955bc76f3030577a91edfaabd16d68d533c33a45398713986",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/AbsorbEffect_5b9f10.cpp",
-    "digest": "f10c879bc033de5c349fba7bc348d7a318a21b316fcb5fa192df35408f6aaec2",
+    "digest": "024cee752108add6cd9f78e0ed81743c5767df1274c720d5ab66ef924a93be3a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/AbsorbEffect_5b9f10.cpp",

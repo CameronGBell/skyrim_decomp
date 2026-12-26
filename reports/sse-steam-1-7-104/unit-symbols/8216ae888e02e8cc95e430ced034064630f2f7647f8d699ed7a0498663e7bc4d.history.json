@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8216ae888e02e8cc95e430ced034064630f2f7647f8d699ed7a0498663e7bc4d.json",
+  "versions": [
+    {
+      "sha256": "8216ae888e02e8cc95e430ced034064630f2f7647f8d699ed7a0498663e7bc4d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ClearPath@MovementPathManagerAgentAvoidBox@@UEAAXXZ",
+        "?g_setting20d49c0@@3VSetting@@A",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?g_avoidBoxManager_650910@@3PEAUAvoidBoxManager_650910@@EA",
+        "?RemoveOperation@AvoidBoxManager_650910@@QEAA_NH@Z",
+        "?TakeResult@MovementAvoidBoxResultSignal@@QEAA_NAEAUAvoidBoxResult@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiond0d6d0@@YAXPEAUValue_d0d6d0@@PEAUObj_d0d6d0@@@Z": {
+      "rva": 13686480,
+      "size": 316
+    },
+    "?DropRefs_d0cd70@@YAXPEAUValue_d0d6d0@@@Z": {
+      "rva": 13684080,
+      "size": null
+    },
+    "?SetLocalFrame_d17890@@YAXPEAUFuncRefStorage_d0d6d0@@PEAUObj_d0d6d0@@_N@Z": {
+      "rva": 13727888,
+      "size": null
+    },
+    "?ReleaseSlow_cf6c80@@YAXPEAUObj_d0d6d0@@@Z": {
+      "rva": 13593728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiond0d6d0@@YAXPEAUValue_d0d6d0@@PEAUObj_d0d6d0@@@Z",
+        "rva": "0xd0d6d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DropRefs_d0cd70@@YAXPEAUValue_d0d6d0@@@Z",
+        "rva": "0xd0cd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocalFrame_d17890@@YAXPEAUFuncRefStorage_d0d6d0@@PEAUObj_d0d6d0@@_N@Z",
+        "rva": "0xd17890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSlow_cf6c80@@YAXPEAUObj_d0d6d0@@@Z",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

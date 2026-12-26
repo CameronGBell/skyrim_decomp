@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4a62d511d76e5cb91e9c30c462cf2428d1d649b8446588205d88ba299560fff.json",
+  "versions": [
+    {
+      "sha256": "b4a62d511d76e5cb91e9c30c462cf2428d1d649b8446588205d88ba299560fff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0IAnimationGraphManagerLoadingTask@@QEAA@AEBUProjectPathArray554c40@@I@Z",
+        "??0IAnimationGraphManagerLoadingTask@@QEAA@PEBVProjectPath554c40@@II@Z",
+        "??0QueuedHandles_bc5560@@QEAA@IPEAVQueuedFile@@@Z",
+        "??_7IAnimationGraphManagerLoadingTask@@6BQueuedFile@@@",
+        "??_7IAnimationGraphManagerLoadingTask@@6BPostFlushNotify152160@@@",
+        "??1ProjectPath554c40@@QEAA@XZ",
+        "??0ProjectPath554c40@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@ProjectPath554c40@@QEAA_NPEBDI@Z",
+        "??1QueuedHandles_bc5560@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c0b648e48f5fa573c6f1696881e2e5a7351d5e3eeb5b45900dd716c1c069cc2a.json",
+  "versions": [
+    {
+      "sha256": "c0b648e48f5fa573c6f1696881e2e5a7351d5e3eeb5b45900dd716c1c069cc2a",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_GetCurrentThreadId",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Run@bhkOnExitCallback_10487f0@@UEAAXXZ",
+        "?g_threadMemoryLock3336550@@3UCriticalSection3336550@@A",
+        "?g_unk3336690@@3PEAXEA",
+        "?g_threadMemory3336578@@3PAUThreadMemory3336578@@A",
+        "?g_threadMemoryCount3336678@@3HA",
+        "?Function10a1140@HavokThreadMemory3336578@@QEAAXXZ",
+        "??1HavokThreadMemory3336578@@QEAA@XZ",
+        "??3HavokThreadMemory3336578@@SAXPEAX_K@Z",
+        "??1CriticalSectionGuard3336550@@QEAA@XZ"
+      ]
+    }
+  ]
+}

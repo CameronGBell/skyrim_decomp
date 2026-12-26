@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8f9f3311cd0c039442c340c92b949e33acb19685a01a4a5d3c7a000a5242602.json",
+  "versions": [
+    {
+      "sha256": "f8f9f3311cd0c039442c340c92b949e33acb19685a01a4a5d3c7a000a5242602",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1026330@@YAHPEB_WIPEAX@Z",
+        "?GetWICFactory_1026330@@YAPEAUImagingFactory_1026330@@XZ",
+        "?DecodeMetadata_1026330@@YAHIPEAUBitmapDecoder_1026330@@PEAUFrameDecode_1026330@@PEAX2@Z",
+        "??1?$ComPtr_1026330@UBitmapDecoder_1026330@@@@QEAA@XZ",
+        "??1?$ComPtr_1026330@UFrameDecode_1026330@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

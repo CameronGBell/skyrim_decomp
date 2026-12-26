@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a464e90cf2eb11d937b9508f154829e1c5a80011ee52fc3ca931933620688d43.json",
+  "versions": [
+    {
+      "sha256": "a464e90cf2eb11d937b9508f154829e1c5a80011ee52fc3ca931933620688d43",
+      "base": null,
+      "added": [
+        "?sub_1401D5440@GridCellArray@@QEAAXPEAXII@Z",
+        "?Function2bcef0@TESObjectCELL@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

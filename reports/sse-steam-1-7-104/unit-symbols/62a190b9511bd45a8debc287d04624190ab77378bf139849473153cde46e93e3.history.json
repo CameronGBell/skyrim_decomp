@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/62a190b9511bd45a8debc287d04624190ab77378bf139849473153cde46e93e3.json",
+  "versions": [
+    {
+      "sha256": "62a190b9511bd45a8debc287d04624190ab77378bf139849473153cde46e93e3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functionfebc30@@YA_NPEAUOwner_febc30@@@Z",
+        "?CollectTargets_fec1b0@Owner_febc30@@QEAAXAEAUTargetList_febc30@@@Z",
+        "??_7Controller_febc30@@6B@",
+        "??_7Array_febc30@@6B@",
+        "?g_memMgrGuard_febc30@@3IA",
+        "?g_memMgr_febc30@@3PAEA",
+        "?MemMgrEnsure_cde810@@YAXPEAXPEAI@Z",
+        "?MemMgrAlloc_cde250@@YAPEAXPEAX_KI_N@Z",
+        "??0TimeController_febc30@@QEAA@XZ",
+        "?Init_febd80@Controller_febc30@@QEAA_NPEAUTarget_febc30@@@Z",
+        "?Update_febae0@Controller_febc30@@QEAAXI@Z",
+        "?RemoveController_eeb3a0@Target_febc30@@QEAAXPEAUController_febc30@@@Z",
+        "?FreeMem_eaca30@@YAXPEAX@Z",
+        "??1TargetList_febc30@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1TimeController_febc30@@UEAA@XZ"
+      ]
+    }
+  ]
+}

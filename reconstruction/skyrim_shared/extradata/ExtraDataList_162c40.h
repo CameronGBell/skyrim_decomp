@@ -7,6 +7,7 @@
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, ExtraFollower::actorFollowers, ExtraReflectorRefs::refs, ExtraReflectedRefs::refs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::HasFollower, ExtraDataList::RemoveFollower, ExtraDataList::SetReflectedByRef, ExtraDataList::SetReflectsRef: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
+// ExtraReflectorRefs::RemoveReference: SYMBOLS(fo4-pdb); a candidate name for this class in data/symbol-names.json, matched to the function by what the body does
 // FollowerInfo::operator==, ExtraFollower::kType, ExtraReflectorRefs::kType, ExtraReflectedRefs::kType: GUESS(low)
 // a_ref, a_add, guard, record, context, index: GUESS(low)
 #pragma once
@@ -43,6 +44,8 @@ public:
     static constexpr ExtraDataType kType = ExtraDataType::kReflectorRefs;
 
     ExtraReflectorRefs();  // callee at 0x17b440
+
+    void RemoveReference(TESObjectREFR* a_ref);  // compared: 0x1839c0
 
     ExtraDataArray<ObjectRefHandle> refs;  // 10
 };

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3c473629eeff570f5b585a49985e0c2bcd217536bf4201ef9954fd3b9d68ed7d.json",
+  "versions": [
+    {
+      "sha256": "3c473629eeff570f5b585a49985e0c2bcd217536bf4201ef9954fd3b9d68ed7d",
+      "base": null,
+      "added": [
+        "?Function7798f0@PlayerRegionState@@QEAA_NAEBUNiPoint3@@@Z",
+        "??0TESRegionPoint@@QEAA@AEBUNiPoint3@@@Z",
+        "?IsInsideRegion@TESRegionPointList@@QEBA_NPEBUTESRegionPoint@@@Z"
+      ]
+    }
+  ]
+}

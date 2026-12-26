@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e34bd2549eab37cac153fafdd18510d5088d2bff1c57f1004d4d5fa0d2f550b.json",
+  "versions": [
+    {
+      "sha256": "4e34bd2549eab37cac153fafdd18510d5088d2bff1c57f1004d4d5fa0d2f550b",
+      "base": null,
+      "added": [
+        "?GetHighestPriority@@YAHPEAVNiAVObject@@0@Z",
+        "?ms_RTTI@NiMultiTargetTransformController@@2VNiRTTI@@A",
+        "?GetController@NiObjectNET@@QEBAPEAVNiTimeController@@PEBVNiRTTI@@@Z",
+        "?INVALID_INDEX@NiInterpController@@2GB"
+      ]
+    }
+  ]
+}

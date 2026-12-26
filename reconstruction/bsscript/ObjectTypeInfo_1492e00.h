@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources; sibling sources cited for a resemblance only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; 2013 map names; through the included merged headers also FO4 PDB hints and sibling sources; the Fallout 4 sibling, named by the origin check only).
 // Code origin: declarations after CommonLibSSE-NG, reduced to what the including units use; other names as labelled; inline bodies are original unless credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TypeInfo constructors, operator==, GetUnmangledRawType, IsArray, IsLiteralArray, IsObject and IsString (src/RE/T/TypeInfo.cpp:8 to :154); the constructors and the destructor of Variable (src/RE/V/Variable.cpp:18 to :42); Variable::operator= (src/RE/V/Variable.cpp:49; without the test for itself and the clean-up); ObjectTypeInfo::GetUserFlagIter and GetVariableIter (src/RE/O/ObjectTypeInfo.cpp:68 and :89) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); Object::IsValid from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/O/Object.h:24 (MIT); CountVariables from the merged bsscript/ObjectTypeInfo_1492b90.cpp (0x1492b90, CC0-1.0).
+// Adapted bodies: TypeInfo constructors, operator==, GetUnmangledRawType, IsArray, IsLiteralArray, IsObject and IsString (src/RE/T/TypeInfo.cpp:8 to :154); the constructors and the destructor of Variable (src/RE/V/Variable.cpp:18 to :42); Variable::operator= (src/RE/V/Variable.cpp:49; without the test for itself and the clean-up); ObjectTypeInfo::GetUserFlagIter and GetVariableIter (src/RE/O/ObjectTypeInfo.cpp:68 and :89); ObjectTypeInfo::GetInitialValueIter, GetPropertyIter, GetGlobalFuncIter, GetMemberFuncIter and GetNamedStateIter (src/RE/O/ObjectTypeInfo.cpp:101, :113, :125, :137 and :149) from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); Object::IsValid from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/O/Object.h:24 (MIT); CountVariables from the merged bsscript/ObjectTypeInfo_1492b90.cpp (0x1492b90, CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_e_o2.cpp:341 resembles TypeInfo::TypeInfo (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141386760.cpp:143 resembles Variable::Variable (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141314cf0.cpp:98 resembles Variable::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_4_f4.cpp:227 resembles ObjectTypeInfo::GetUserFlagIter (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_3_o2.cpp:936 resembles ObjectTypeInfo::GetVariableIter (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426f0000_b_o2.cpp:112 resembles ObjectTypeInfo::GetNamedStateIter (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_2_f4.cpp:726 resembles Object::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404da9a0.cpp:77 resembles Object::operator delete (operatordelete in the origin check) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141317920.cpp:65 resembles Array::operator delete (operatordelete in the origin check) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -29,6 +30,8 @@
 // IForEachScriptObjectFunctor: EXE_RTTI
 // a_type, a_rhs, a_vm, a_idx, a_nameOut, a_typeOut, a_frame, a_stack, a_logger, a_arg4, a_indexPtr, a_lineNumberOut, a_callable, a_name, a_handle, a_typeID, a_srcData, a_strOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // a_object, a_value, a_storage, a_saveLoad, a_unk, a_out, a_index, a_requireLinkedValid, a_stateName, a_policy, a_propertiesToInit, a_header, a_variableCount, a_memory, a_count, a_elementType, a_size, a_array, a_str, a_severity, a_buffer, a_attached: GUESS(low); parameters
+// ObjectTypeInfo::InitialValueInfo, ObjectTypeInfo::PropertyInfo, ObjectTypeInfo::GlobalFuncInfo, ObjectTypeInfo::MemberFuncInfo, ObjectTypeInfo::NamedStateInfo, InitialValueInfo::variableIndex, InitialValueInfo::initialValue, PropertyInfo::name, PropertyInfo::info, GlobalFuncInfo::func, MemberFuncInfo::func, NamedStateInfo::name, ObjectTypeInfo::GetInitialValueIter, ObjectTypeInfo::GetPropertyIter, ObjectTypeInfo::GetGlobalFuncIter, ObjectTypeInfo::GetMemberFuncIter, ObjectTypeInfo::GetNamedStateIter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NamedStateInfo::data, ObjectTypeInfo::FindNamedState: GUESS(low)
 #pragma once
 
 #include "bsscript/ErrorLogger_149a140.h"
@@ -297,6 +300,39 @@ namespace BSScript
         };
         static_assert(sizeof(VariableInfo) == 0x10, "VariableInfo size");
 
+        // The value a variable starts with.
+        struct InitialValueInfo
+        {
+            std::uint32_t variableIndex;  // 00
+            Variable initialValue;        // 08
+        };
+        static_assert(sizeof(InitialValueInfo) == 0x18, "InitialValueInfo size");
+
+        struct PropertyInfo
+        {
+            BSFixedString name;     // 00
+            PropertyTypeInfo info;  // 08
+        };
+        static_assert(sizeof(PropertyInfo) == 0x48, "PropertyInfo size");
+
+        struct GlobalFuncInfo
+        {
+            BSTSmartPointer<IFunction> func;  // 00
+        };
+
+        struct MemberFuncInfo
+        {
+            BSTSmartPointer<IFunction> func;  // 00
+        };
+
+        // A named state of the script. guess: data tells where its functions stand.
+        struct NamedStateInfo
+        {
+            BSFixedString name;   // 00
+            std::uintptr_t data;  // 08
+        };
+        static_assert(sizeof(NamedStateInfo) == 0x10, "NamedStateInfo size");
+
         ~ObjectTypeInfo();  // callee at 0x1491e00
 
         bool GetVariableName(BSFixedString& a_out, std::uint32_t a_index) const;  // compared: 0x1492e00
@@ -304,6 +340,14 @@ namespace BSScript
         // The tables of a linked class stand one after the other behind one pointer.
         const UserFlagInfo* GetUserFlagIter() const { return static_cast<const UserFlagInfo*>(data); }
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + userFlagCount); }
+        const InitialValueInfo* GetInitialValueIter() const { return reinterpret_cast<const InitialValueInfo*>(GetVariableIter() + variableCount); }
+        const PropertyInfo* GetPropertyIter() const { return reinterpret_cast<const PropertyInfo*>(GetInitialValueIter() + initialValueCount); }
+        const GlobalFuncInfo* GetGlobalFuncIter() const { return reinterpret_cast<const GlobalFuncInfo*>(GetPropertyIter() + propertyCount); }
+        const MemberFuncInfo* GetMemberFuncIter() const { return reinterpret_cast<const MemberFuncInfo*>(GetGlobalFuncIter() + staticFunctionCount); }
+        const NamedStateInfo* GetNamedStateIter() const { return reinterpret_cast<const NamedStateInfo*>(GetMemberFuncIter() + emptyStateMemberFunctionCount); }
+
+        // The named state of that name, null when the class has none.
+        const NamedStateInfo* FindNamedState(const char* a_name) const;  // compared: 0x14966d0
 
         // Whether linking is over; it may be required to have left the class usable.
         bool IsLinked(bool a_requireLinkedValid) const

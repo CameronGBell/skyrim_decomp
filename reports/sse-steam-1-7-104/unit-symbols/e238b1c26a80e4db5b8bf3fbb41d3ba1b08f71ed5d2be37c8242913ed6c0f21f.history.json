@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e238b1c26a80e4db5b8bf3fbb41d3ba1b08f71ed5d2be37c8242913ed6c0f21f.json",
+  "versions": [
+    {
+      "sha256": "e238b1c26a80e4db5b8bf3fbb41d3ba1b08f71ed5d2be37c8242913ed6c0f21f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetIntSeenSection@TESObjectCELL@@QEAAPEAVIntSeenData@@CC_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Function16e590@ExtraDataList@@QEAAPEAVSeenData@@XZ",
+        "??_R0?AVIntSeenData@@@8",
+        "??_R0?AVSeenData@@@8",
+        "__RTDynamicCast",
+        "??2@YAPEAX_K@Z",
+        "??0IntSeenData@@QEAA@CC@Z",
+        "?Function16e5c0@ExtraDataList@@QEAAXPEAVSeenData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

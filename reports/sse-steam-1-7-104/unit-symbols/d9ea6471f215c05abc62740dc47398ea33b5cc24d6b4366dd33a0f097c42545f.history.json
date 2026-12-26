@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d9ea6471f215c05abc62740dc47398ea33b5cc24d6b4366dd33a0f097c42545f.json",
+  "versions": [
+    {
+      "sha256": "d9ea6471f215c05abc62740dc47398ea33b5cc24d6b4366dd33a0f097c42545f",
+      "base": null,
+      "added": [
+        "__real@3d888889",
+        "__real@3b808081",
+        "__real@3c808081",
+        "__real@3a12dc02",
+        "__real@3b5c4a02",
+        "__real@3c40c0c2",
+        "__real@3e924925",
+        "__real@3b379302",
+        "__real@3a92dc02",
+        "__real@3e124925",
+        "__real@3adc4a02",
+        "__real@3b12dc02",
+        "__real@3b4d9a68",
+        "__real@3a4d9a68",
+        "__real@3b1a33ce",
+        "__real@3ecccccd",
+        "__real@3acd9a68",
+        "__real@3e4ccccd",
+        "__real@3f800000",
+        "?D3DXDecodeBC2@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "?D3DXDecodeBC3@DirectX@@YAXPEAT__m128@@PEBE@Z",
+        "?DecodeBC1@?A0x76c009a3@DirectX@@YAXPEAT__m128@@PEBUD3DX_BC1@2@@Z"
+      ]
+    }
+  ]
+}

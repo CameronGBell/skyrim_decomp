@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d76d4f8f2db9e42407f60f88377425e4ec1ac309d0d2d79f4d6a3d0ba6342513.json",
+  "versions": [
+    {
+      "sha256": "d76d4f8f2db9e42407f60f88377425e4ec1ac309d0d2d79f4d6a3d0ba6342513",
+      "base": null,
+      "added": [
+        "__xmm@444bc00044f00000443e000042f00000",
+        "__CxxFrameHandler3",
+        "??0DownloadProgressBar@@QEAA@PEAX@Z",
+        "??0DownloadProgressBarControl@@QEAA@PEAXIAEBUDownloadProgressBarBounds@@@Z",
+        "??_7DownloadProgressBar@@6B@",
+        "?g_DownloadProgressBarEmpty@@3QBDB",
+        "?Set@DownloadProgressBarText@@QEAA_NPEBDI@Z",
+        "??0DownloadProgressBarBuffer@@QEAA@XZ",
+        "??0DownloadProgressBarCount@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7DownloadProgressBarElement@@6B@",
+        "??0DownloadProgressBarPart@@QEAA@PEAVDownloadProgressBar@@@Z",
+        "??1DownloadProgressBarControl@@QEAA@XZ",
+        "??1DownloadProgressBarText@@QEAA@XZ",
+        "??1DownloadProgressBarList@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1DownloadProgressBarTextStorage@@QEAA@XZ",
+        "??1DownloadProgressBarBuffer@@QEAA@XZ"
+      ]
+    }
+  ]
+}

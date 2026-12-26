@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0Derived_dac1e0@@QEAA@PEAUEnv_dac1e0@@@Z": {
+      "rva": 14336480,
+      "size": 326
+    },
+    "??0Base0_dac1e0@@QEAA@PEAUEnv_dac1e0@@@Z": {
+      "rva": 13700944,
+      "size": null
+    },
+    "??_7Derived_dac1e0@@6BBase0_dac1e0@@@": {
+      "rva": 27468400,
+      "size": null
+    },
+    "??_7Derived_dac1e0@@6BBase1_dac1e0@@@": {
+      "rva": 27468472,
+      "size": null
+    },
+    "?GetBuiltinProto_dac1e0@@YAPEAXPEAUGlobalCtx_dac1e0@@H@Z": {
+      "rva": 13794784,
+      "size": null
+    },
+    "?g_prop1_dac1e0@@3QBDB": {
+      "rva": 25446632,
+      "size": null
+    },
+    "?MakeString_dac1e0@@YAPEAUStrNode_dac1e0@@PEAXPEBDII@Z": {
+      "rva": 13671200,
+      "size": null
+    },
+    "?ReleaseNode@StrNode_dac1e0@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "??1Val_dac1e0@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?g_prop2_dac1e0@@3QBDB": {
+      "rva": 25446696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0Derived_dac1e0@@QEAA@PEAUEnv_dac1e0@@@Z",
+        "rva": "0xdac1e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Base0_dac1e0@@QEAA@PEAUEnv_dac1e0@@@Z",
+        "rva": "0xd10f50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Derived_dac1e0@@6BBase0_dac1e0@@@",
+        "rva": "0x1a32270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Derived_dac1e0@@6BBase1_dac1e0@@@",
+        "rva": "0x1a322b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBuiltinProto_dac1e0@@YAPEAXPEAUGlobalCtx_dac1e0@@H@Z",
+        "rva": "0xd27de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prop1_dac1e0@@3QBDB",
+        "rva": "0x18448e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeString_dac1e0@@YAPEAUStrNode_dac1e0@@PEAXPEBDII@Z",
+        "rva": "0xd09b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@StrNode_dac1e0@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Val_dac1e0@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_prop2_dac1e0@@3QBDB",
+        "rva": "0x1844928",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

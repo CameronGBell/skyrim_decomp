@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$SetValue@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@@AEBU?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@Z": {
+      "rva": 8747696,
+      "size": 204
+    },
+    "??$SetValue@UAITimeStamp@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@UAITimeStamp@@@@AEBUAITimeStamp@@@Z": {
+      "rva": 8747904,
+      "size": 197
+    },
+    "??0BSCRC32_64@@QEAA@PEBX@Z": {
+      "rva": 13510128,
+      "size": null
+    },
+    "?Allocate@CombatBehaviorStack@@QEAA?AUObjectPtr@1@I@Z": {
+      "rva": 5632272,
+      "size": null
+    },
+    "?Insert@CombatBlackboardOffsets@@QEAA_NAEBQEBVCombatBlackboardKeyBase@@AEBIPEA_N@Z": {
+      "rva": 5653696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$SetValue@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@U?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@@AEBU?$BSTTuple@PEAVTESObjectREFR@@UAITimeStamp@@@@@Z",
+        "rva": "0x857ab0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$SetValue@UAITimeStamp@@@CombatBlackboard_857ab0@@QEAAXPEBV?$CombatBlackboardKey@UAITimeStamp@@@@AEBUAITimeStamp@@@Z",
+        "rva": "0x857b80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSCRC32_64@@QEAA@PEBX@Z",
+        "rva": "0xce25f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@CombatBehaviorStack@@QEAA?AUObjectPtr@1@I@Z",
+        "rva": "0x55f110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@CombatBlackboardOffsets@@QEAA_NAEBQEBVCombatBlackboardKeyBase@@AEBIPEA_N@Z",
+        "rva": "0x5644c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

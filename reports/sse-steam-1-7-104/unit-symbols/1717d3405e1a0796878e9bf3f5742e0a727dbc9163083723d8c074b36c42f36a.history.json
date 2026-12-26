@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1717d3405e1a0796878e9bf3f5742e0a727dbc9163083723d8c074b36c42f36a.json",
+  "versions": [
+    {
+      "sha256": "1717d3405e1a0796878e9bf3f5742e0a727dbc9163083723d8c074b36c42f36a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6e2110@@YA_NPEAXPEAUActionData_6e2110@@@Z",
+        "?GetAttackData@AttackDataMap_6e2110@@QEAA_NPEBXAEAVAttackDataPtr_6e2110@@@Z",
+        "?GetStaminaCost@ActorValueOwner_6e2110@@QEAAMPEAVAttackData_6e2110@@@Z",
+        "?g_player_31df300@@3PEAVActor_6e2110@@EA",
+        "?Function98dbe0@@YAXI@Z",
+        "??1AttackDataPtr_6e2110@@QEAA@XZ"
+      ]
+    }
+  ]
+}

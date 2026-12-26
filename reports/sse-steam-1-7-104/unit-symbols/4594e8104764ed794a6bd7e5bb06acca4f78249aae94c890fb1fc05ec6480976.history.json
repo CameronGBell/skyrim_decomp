@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4594e8104764ed794a6bd7e5bb06acca4f78249aae94c890fb1fc05ec6480976.json",
+  "versions": [
+    {
+      "sha256": "4594e8104764ed794a6bd7e5bb06acca4f78249aae94c890fb1fc05ec6480976",
+      "base": null,
+      "added": [
+        "?stbi__init_zdefaults@StbImageB@@YAXXZ",
+        "?stbi__zdefault_length@StbImageB@@3PAEA",
+        "?stbi__zdefault_distance@StbImageB@@3PAEA"
+      ]
+    }
+  ]
+}

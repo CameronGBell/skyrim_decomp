@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2b4454a1a39b8846243dcac6d55c40412ca68a52db5da7a63eaf7cb13b4f60d1.json",
+  "versions": [
+    {
+      "sha256": "2b4454a1a39b8846243dcac6d55c40412ca68a52db5da7a63eaf7cb13b4f60d1",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "?SetDialogueWithPlayer@TESObjectREFR@@UEAA_N_N0PEAVTESTopicInfo@@@Z",
+        "?g_menuTopicManager31df408@@3PEAVMenuTopicManager@@EA",
+        "?Function5f0250@MenuTopicManager@@QEAAPEAVBGSDialogueBranch@@PEAVTESObjectREFR@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_storyTeller21a36e8@@3PEAVBGSStoryTeller@@EA",
+        "?GetRunningQuestTopicInfo@BGSStoryTeller@@QEAAPEAVTESTopicInfo@@W4DIALOGUE_TYPE@@W4Subtype@DIALOGUE_DATA@@PEAVTESObjectREFR@@2PEAVTESTopic@@PEAVBGSDialogueBranch@@@Z",
+        "?GetMatchingInfo@TESTopic@@QEAAPEAVTESTopicInfo@@AEA_NPEAVTESObjectREFR@@1_NPEAX3@Z",
+        "?BeginDialogueWithPlayer@MenuTopicManager@@QEAA_NPEAVTESObjectREFR@@_NPEAVTESTopicInfo@@1@Z",
+        "?g_fAIInDialogueModewithPlayerTimer@@3VSetting@@A",
+        "?Function749e90@PlayerCharacter@@QEAAXM@Z",
+        "?Function749eb0@PlayerCharacter@@QEBAMXZ"
+      ]
+    }
+  ]
+}

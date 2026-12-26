@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "51b49c969eb21d784aa4f2095e946b2f8626d7c0b62e2e57eb3f8fcacb13b064",
+        "object_sha256": "3f4d3c768f7ddc7e92e06e4e2f9d9b10c6ef2a84a4d8a69b6e2c04f15e5de68d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/CommandSummonedEffect_5c5030.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5c5030",
     "schema": 2,
-    "source_sha256": "3e123d0c96cc951f67c9ac89810914732a55a3e627a735bc42cfaf4926f9a892",
+    "source_sha256": "583af7fa8b7eb36e7084906c09ebf1a816e06417f22dd10879bd02ef4a0454a9",
     "status": "pass",
     "symbols": [
       "?ShouldApply@CommandSummonedEffect@@SA_NPEBUApplyData5c5030@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "c02b99c2bd65b825bf26136e7cdfd362311985c0d60af7baa803e24ba581dbf4",
           "code_sections": 2,
-          "object_sha256": "51b49c969eb21d784aa4f2095e946b2f8626d7c0b62e2e57eb3f8fcacb13b064"
+          "object_sha256": "3f4d3c768f7ddc7e92e06e4e2f9d9b10c6ef2a84a4d8a69b6e2c04f15e5de68d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/CommandSummonedEffect_5c5030.cpp",
-          "source_revision": "3e123d0c96cc951f67c9ac89810914732a55a3e627a735bc42cfaf4926f9a892"
+          "source_revision": "583af7fa8b7eb36e7084906c09ebf1a816e06417f22dd10879bd02ef4a0454a9"
         },
         "symbol_map_sha256": "75c155f0c7eeec633b983b26eeb8a4f70d75dd4505e0678c26ee31af8fc411f1",
         "target": {
@@ -199,7 +199,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/CommandSummonedEffect_5c5030.cpp",
-    "digest": "3e123d0c96cc951f67c9ac89810914732a55a3e627a735bc42cfaf4926f9a892",
+    "digest": "583af7fa8b7eb36e7084906c09ebf1a816e06417f22dd10879bd02ef4a0454a9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/CommandSummonedEffect_5c5030.cpp",

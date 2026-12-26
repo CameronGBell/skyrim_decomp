@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function287310@@YAXPEAUOut_287310@@PEAUForm_287310@@@Z": {
+      "rva": 2650896,
+      "size": 327
+    },
+    "?ReaderInit_1ceac0@@YAPEAUReader_287310@@PEAU1@PEAUForm_287310@@@Z": {
+      "rva": 1895104,
+      "size": null
+    },
+    "?ReaderDestroy_1cec10@@YAXPEAUReader_287310@@@Z": {
+      "rva": 1895440,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function287310@@YAXPEAUOut_287310@@PEAUForm_287310@@@Z",
+        "rva": "0x287310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReaderInit_1ceac0@@YAPEAUReader_287310@@PEAU1@PEAUForm_287310@@@Z",
+        "rva": "0x1ceac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReaderDestroy_1cec10@@YAXPEAUReader_287310@@@Z",
+        "rva": "0x1cec10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

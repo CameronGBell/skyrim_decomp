@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/674539ccb068631877146e74d5f6af72659cbc725987291e01c47e2961434174.json",
+  "versions": [
+    {
+      "sha256": "674539ccb068631877146e74d5f6af72659cbc725987291e01c47e2961434174",
+      "base": null,
+      "added": [
+        "?Function80c230@CombatProjectileAimController@@QEAAXXZ",
+        "?gUnk324430c@@3MA"
+      ]
+    }
+  ]
+}

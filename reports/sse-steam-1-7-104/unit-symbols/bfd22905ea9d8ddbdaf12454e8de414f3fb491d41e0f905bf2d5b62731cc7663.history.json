@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bfd22905ea9d8ddbdaf12454e8de414f3fb491d41e0f905bf2d5b62731cc7663.json",
+  "versions": [
+    {
+      "sha256": "bfd22905ea9d8ddbdaf12454e8de414f3fb491d41e0f905bf2d5b62731cc7663",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphGeometries@UShaderFlagCullRequest@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUShaderFlagCullRequest@@@Z",
+        "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z",
+        "?rtti@BSLightingShaderProperty@@2VNiRTTI@@B"
+      ]
+    }
+  ]
+}

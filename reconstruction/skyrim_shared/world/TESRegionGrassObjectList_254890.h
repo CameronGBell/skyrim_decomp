@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's RTTI; community declarations; CrashLogger PDB names; sibling-build symbol names; sibling game-code declarations; the pinned image listing).
+// Source exposure: mixed (the executable's RTTI; community declarations; CrashLogger PDB names; sibling-build symbol names; sibling game-code declarations; through TESRegionDataList_251000.h, a location in the f4_decomp sibling, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the list type comes from the included TESRegionDataList_251000.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this header; the list helpers are in the included header, which names their source
@@ -10,7 +10,7 @@
 // TESRegionGrassObjectList: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // bOwnsTESRegionGrassObjectMemory, iCount: SYMBOLS(fo4-pdb); the names the merged skyrim_shared/world/TESRegionGrassObjectList_2545b0.h uses
 // TESRegionGrassObjectList::Function254890, TESRegionGrassObjectList::Function2549f0, TESRegionGrassObjectList::Function254c30: GUESS(low); placeholder names, the owner follows from the layout and from the node release it shares with the destructor of the class
-// a_grassObject, a_formID, a_otherFormID, kNoForm, listed: GUESS(low)
+// a_grassObject, a_formID, a_otherFormID, sought, listed: GUESS(low)
 #pragma once
 
 #include <cstddef>

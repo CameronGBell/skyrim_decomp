@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/348b7d9e3c7846fb6ca75e7fc2378d79a158a4846a7d42ff1550502a167ac326.json",
+  "versions": [
+    {
+      "sha256": "348b7d9e3c7846fb6ca75e7fc2378d79a158a4846a7d42ff1550502a167ac326",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?CreateFromStream@NiEulerRotKey_f6d7a0@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1NiEulerRotKey@@QEAA@XZ",
+        "??0NiEulerRotKey@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?keySizes_331eb80@NiAnimationKey_331de00@@0PAEA",
+        "?createFunctions_331de00@NiAnimationKey_331de00@@0PAP6APEAVNiAnimationKey@@AEAVNiStream@@I@ZA",
+        "??_V@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?AddFrameName@LoadTaskData_d7d900@@QEAAXAEBVGString@@PEAX@Z": {
+      "rva": 14145792,
+      "size": 212
+    },
+    "?FindIndex@FrameLabels_d7d900@@QEAA_JAEBULabelKey_d7d900@@@Z": {
+      "rva": 14134624,
+      "size": null
+    },
+    "?BernsteinHashFunctionCIS@GString@@SA_KPEBX_K1@Z": {
+      "rva": 13623872,
+      "size": null
+    },
+    "?Add@FrameLabels_d7d900@@QEAAXPEAXAEBULabelRef_d7d900@@_K@Z": {
+      "rva": 13998784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddFrameName@LoadTaskData_d7d900@@QEAAXAEBVGString@@PEAX@Z",
+        "rva": "0xd7d900",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindIndex@FrameLabels_d7d900@@QEAA_JAEBULabelKey_d7d900@@@Z",
+        "rva": "0xd7ad60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BernsteinHashFunctionCIS@GString@@SA_KPEBX_K1@Z",
+        "rva": "0xcfe240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@FrameLabels_d7d900@@QEAAXPEAXAEBULabelRef_d7d900@@_K@Z",
+        "rva": "0xd59ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

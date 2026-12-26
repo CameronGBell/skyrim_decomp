@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57b35cb532bf609fc66a3d231dc327da1871bfd7c8c7c0900596f8a69d01844b.json",
+  "versions": [
+    {
+      "sha256": "57b35cb532bf609fc66a3d231dc327da1871bfd7c8c7c0900596f8a69d01844b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0?$ContentReply@UValue5f30a0@@@@QEAA@IPEBDIAEBUValue5f30a0@@@Z",
+        "??0?$ContentReply@UValue5f3150@@@@QEAA@IPEBDIAEBUValue5f3150@@@Z",
+        "??0?$ContentReply@UValue5f3370@@@@QEAA@IPEBDIAEBUValue5f3370@@@Z",
+        "??0?$ContentReply@UValue5f3420@@@@QEAA@IPEBDIAEBUValue5f3420@@@Z",
+        "??0?$ContentReply@UValue5f34d0@@@@QEAA@IPEBDIAEBUValue5f34d0@@@Z",
+        "??0?$ContentReply@UValue5f3580@@@@QEAA@IPEBDIAEBUValue5f3580@@@Z",
+        "??0?$ContentReply@UValue5f3b80@@@@QEAA@IPEBDIAEBUValue5f3b80@@@Z",
+        "?Set@ReplyText@@QEAAXPEBDH@Z",
+        "??0Value5f30a0@@QEAA@AEBU0@@Z",
+        "??1ReplyStatus@@QEAA@XZ",
+        "??0Value5f3150@@QEAA@AEBU0@@Z",
+        "??0Value5f3370@@QEAA@AEBU0@@Z",
+        "??0Value5f3420@@QEAA@AEBU0@@Z",
+        "??0Value5f34d0@@QEAA@AEBU0@@Z",
+        "??0Value5f3580@@QEAA@AEBU0@@Z",
+        "??0Value5f3b80@@QEAA@AEBU0@@Z",
+        "??0?$ContentReply@VBSUserContentCollection@BSPlatform@@@@QEAA@IPEBDIAEBVBSUserContentCollection@BSPlatform@@@Z",
+        "??0BSUserContentCollection@BSPlatform@@QEAA@AEBV01@@Z"
+      ]
+    }
+  ]
+}

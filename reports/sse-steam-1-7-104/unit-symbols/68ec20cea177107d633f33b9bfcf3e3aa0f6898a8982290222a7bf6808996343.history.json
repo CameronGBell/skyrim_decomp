@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/68ec20cea177107d633f33b9bfcf3e3aa0f6898a8982290222a7bf6808996343.json",
+  "versions": [
+    {
+      "sha256": "68ec20cea177107d633f33b9bfcf3e3aa0f6898a8982290222a7bf6808996343",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function117a9d0@GFxMovieView@@QEAAXPEBDPEAVProvider117a9d0@@@Z",
+        "?ObjectRelease@ObjectInterface117a9d0@@QEAAXPEAVValue117a9d0@@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface117a9d0@@QEAAXPEAVValue117a9d0@@PEAX@Z",
+        "?kStr1A28420@@3QBDB",
+        "?InvokeNoReturn@GFxMovieView@@QEAAXPEBDPEBVValue117a9d0@@I@Z",
+        "??1Value117a9d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

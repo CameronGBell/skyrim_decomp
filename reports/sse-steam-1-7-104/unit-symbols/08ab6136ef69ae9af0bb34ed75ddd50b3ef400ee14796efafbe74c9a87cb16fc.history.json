@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/08ab6136ef69ae9af0bb34ed75ddd50b3ef400ee14796efafbe74c9a87cb16fc.json",
+  "versions": [
+    {
+      "sha256": "08ab6136ef69ae9af0bb34ed75ddd50b3ef400ee14796efafbe74c9a87cb16fc",
+      "base": null,
+      "added": [
+        "?Reallocate@NiStandardAllocator@@UEAAPEAXPEAEAEA_K1I_N_KPEBDH4@Z",
+        "?NiStandardAllocatorCopy@@YAXPEAXPEBX_K@Z",
+        "?NiStandardAllocatorResize@@YAPEAXPEAX_K1@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5f71ff5005f8e7d1148279122ad3d0e8362f2b7b0c735ea20f3b885108c38033.json",
+  "versions": [
+    {
+      "sha256": "5f71ff5005f8e7d1148279122ad3d0e8362f2b7b0c735ea20f3b885108c38033",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddItemsTo@ItemBatch_23bee0@@QEAAXPEAVTESObjectREFR_23bee0@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsEmpty@ItemExtra_23bee0@@QEBA_NXZ",
+        "?g_memoryGuard369ac98@@3IA",
+        "?g_memoryManager369a810@@3PAEA",
+        "?MemoryEnsure0cde810@@YAXPEAXPEAI@Z",
+        "?MemoryAllocate0cde250@@YAPEAXPEAX_KI_N@Z",
+        "??0ExtraDataList_23bee0@@QEAA@XZ",
+        "?SetCount@ExtraDataList_23bee0@@QEAAXG@Z",
+        "?CopyTo@ItemExtra_23bee0@@QEBAXPEAVExtraDataList_23bee0@@PEAVTESForm_23bee0@@@Z",
+        "?g_actor31df300@@3PEAVTESObjectREFR_23bee0@@EA",
+        "?ShowItemChange935d60@@YAXPEAVTESForm_23bee0@@H_N1PEBD@Z",
+        "?AddObjectToContainer@TESObjectREFR_23bee0@@UEAAXPEAVTESForm_23bee0@@PEAVExtraDataList_23bee0@@HPEAV1@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

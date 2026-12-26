@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1f9df228e754f1804af650e52a8ec2d7293d54edbcc537efbd69653ebc3afdb9",
+        "object_sha256": "e453f4feb8824685f2363af38f868075be1fe98d164c1fe9ed65e005b74c35d6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82e9f0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c7c9780d3b1ffddc681a60883e469e205f1b19be",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6d5ec9fb01895eeb8542707013a0b78f37fd1ffc",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51875746406,
+    "run_id": 51938618002,
     "rva": "0x82e9f0",
     "schema": 2,
-    "source_sha256": "ccb812416a400a4588928431462f4c13a319ff83ad6a9e786d5e68bf668f6a10",
+    "source_sha256": "33e453e04d3a6a527a0eaec109aa2b8115d89fbf10253bffc9fe497b5c9be620",
     "status": "pass",
     "symbols": [
       "?Function82e9f0@CombatInventoryItemMagic_82e9f0@@SAMPEAVCombatController_82e9f0@@PEAVMagicItem_82e9f0@@H@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "5a5f6fe4debbaf8b44d7e024b3a4d2646d1361591b6e9f2dae2253960b148061",
           "code_sections": 3,
-          "object_sha256": "1f9df228e754f1804af650e52a8ec2d7293d54edbcc537efbd69653ebc3afdb9"
+          "object_sha256": "e453f4feb8824685f2363af38f868075be1fe98d164c1fe9ed65e005b74c35d6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82e9f0.cpp",
-          "source_revision": "ccb812416a400a4588928431462f4c13a319ff83ad6a9e786d5e68bf668f6a10"
+          "source_revision": "33e453e04d3a6a527a0eaec109aa2b8115d89fbf10253bffc9fe497b5c9be620"
         },
         "symbol_map_sha256": "3197ca3533373aee79238687e640071c90ae0e1685a1b6e82347d02e4e5192a9",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82e9f0.cpp",
-    "digest": "ccb812416a400a4588928431462f4c13a319ff83ad6a9e786d5e68bf668f6a10",
+    "digest": "33e453e04d3a6a527a0eaec109aa2b8115d89fbf10253bffc9fe497b5c9be620",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82e9f0.cpp",

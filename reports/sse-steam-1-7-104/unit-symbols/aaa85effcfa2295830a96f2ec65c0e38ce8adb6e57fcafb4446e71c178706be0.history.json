@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/aaa85effcfa2295830a96f2ec65c0e38ce8adb6e57fcafb4446e71c178706be0.json",
+  "versions": [
+    {
+      "sha256": "aaa85effcfa2295830a96f2ec65c0e38ce8adb6e57fcafb4446e71c178706be0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0RawFuncCallQuery_14c65a0@@QEAA@IAEBV?$SmartPtr_14c65a0@URefObj_14c65a0@@@@AEBVFixedStringCS_14c65a0@@AEBVVariable_14c65a0@@AEBUScrapArray_14c65a0@@@Z",
+        "??_7RawFuncCallQuery_14c65a0@@6B@",
+        "??0FixedString_14c65a0@@QEAA@AEBV0@@Z",
+        "?Assign@Variable_14c65a0@@QEAAXAEBV1@@Z",
+        "??0ArrayHeapAllocator_14c65a0@@QEAA@XZ",
+        "??0ArrayBase_14c65a0@@QEAA@XZ",
+        "??_7ArrayAllocatorFunctor_14c65a0@@6B@",
+        "?InitialReserve@ArrayBase_14c65a0@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@ArrayBase_14c65a0@@6B@",
+        "?AddUninitialized@ArrayBase_14c65a0@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BaseQuery_14c65a0@@UEAA@XZ",
+        "??1?$SmartPtr_14c65a0@URefObj_14c65a0@@@@QEAA@XZ",
+        "??1FixedStringCS_14c65a0@@QEAA@XZ",
+        "??1Variable_14c65a0@@QEAA@XZ",
+        "??1ArrayHeapAllocator_14c65a0@@QEAA@XZ",
+        "??1ArrayBase_14c65a0@@QEAA@XZ",
+        "??1ArrayAllocatorFunctor_14c65a0@@UEAA@XZ"
+      ]
+    }
+  ]
+}
