@@ -1136,7 +1136,7 @@ class PoolTests(WorkDir):
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
 
-    def taken_by_poll(self, prs, state=None, at_once=1, rounds=1, attempt=None):
+    def taken_by_poll(self, prs, state=None, at_once=1, rounds=1, attempt=None, sleep=None):
         """The PRs a poll with `at_once` runs, in order; `state` ({number: {key: value}}) is saved first."""
         taken = []
         bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
@@ -1148,7 +1148,8 @@ class PoolTests(WorkDir):
                 saved.set(key, value)
         err = io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=lambda s: time.sleep(0.2), rounds=rounds)
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=sleep or (lambda s: time.sleep(0.2)),
+                        rounds=rounds)
         return taken, err.getvalue()
 
     def test_one_pr_at_a_time_also_across_the_conflict_lane(self):
@@ -1184,6 +1185,42 @@ class PoolTests(WorkDir):
             path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD, '9 gone': 1}))
             self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: blocked})[0], [1])
         self.assertEqual(list(json.loads(path.read_text())), [key])  # a head that is gone is forgotten
+
+    def test_a_head_that_got_past_its_fault_holds_again_for_a_later_one(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        path = self.work / 'fault-holds.json'
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}})[0], [])
+        path.write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        taken, err = self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}})
+        self.assertEqual(taken, [1])
+        self.assertIn('are over, so they still start', err)
+        self.assertNotIn('no other PR starts', err)
+        self.taken_by_poll(self.prs(1, 2), {2: {'failure': {}}})
+        self.assertEqual(json.loads(path.read_text()), {})
+        later = dict(fault, signature='HostFailure: y')
+        self.assertEqual(self.taken_by_poll(self.prs(1, 2), {2: {'failure': later}})[0], [])
+
+    def test_the_log_says_once_when_a_hold_runs_out(self):
+        fault = dict(signature='HostFailure: x', count=1, next=2 ** 40, posted=False)
+        clock, real = [0], time.time
+        with mock.patch.object(pr_bot.time, 'time', lambda: real() + clock[0]):
+            def later(seconds):
+                clock[0] = pr_bot.FAULT_HOLD
+            taken, err = self.taken_by_poll(self.prs(1, 2), {2: {'failure': fault}}, rounds=3, sleep=later)
+        self.assertEqual(taken[:1], [1])
+        self.assertEqual(err.count('PR #2 still fails after 30 minutes; other PRs start again'), 1)
+
+    def test_hold_times_that_cannot_be_saved_do_not_end_the_poll_or_the_limit(self):
+        bot = mock.Mock(dry_run=False, work=self.work)
+        since, prs = {}, self.prs(2)
+        err = io.StringIO()
+        with mock.patch.object(pr_bot, 'write_json_atomic', side_effect=OSError('disk full')), \
+                contextlib.redirect_stderr(err):
+            args = (since, self.work / 'state', {})
+            self.assertEqual(pr_bot.fault_holders(bot, {2: 'x'}, prs, 100, *args), {2})
+            self.assertEqual(pr_bot.fault_holders(bot, {2: 'x'}, prs, 100 + pr_bot.FAULT_HOLD, *args), set())
+        self.assertIn('fault hold times not saved', err.getvalue())
 
     def test_what_is_not_this_bots_open_fault_holds_nothing(self):
         fault = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
@@ -1335,8 +1372,15 @@ class PoolTests(WorkDir):
         self.assertEqual(title, pr_bot.FAULT_ISSUE_TITLE)
         self.assertIn('HostFailure: no space', body)
         self.assertNotIn('someone', body)
-        self.assertIn('2 PR(s) (#1, #3)', body)
+        self.assertIn('Other PRs ready to start: 2 (#1, #3)', body)
         self.assertEqual(self.announced(stuck)[0], [])  # the saved state remembers it over a restart
+
+    def test_a_fault_that_reaches_the_threshold_after_its_hold_is_still_filed(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        self.work.mkdir(parents=True, exist_ok=True)
+        key = f'2 {self.prs(2)[0]["headRefOid"]}'
+        (self.work / 'fault-holds.json').write_text(json.dumps({key: time.time() - pr_bot.FAULT_HOLD}))
+        self.assertEqual(len(self.announced(stuck)[0]), 1)
 
     def test_no_issue_for_an_early_fault_or_when_nothing_waits(self):
         stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)

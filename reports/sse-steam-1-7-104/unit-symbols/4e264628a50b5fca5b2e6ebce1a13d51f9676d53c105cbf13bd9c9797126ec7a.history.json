@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e264628a50b5fca5b2e6ebce1a13d51f9676d53c105cbf13bd9c9797126ec7a.json",
+  "versions": [
+    {
+      "sha256": "4e264628a50b5fca5b2e6ebce1a13d51f9676d53c105cbf13bd9c9797126ec7a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterMessageNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Data_1833070@@3QBDB",
+        "?Data_1845cc4@@3QBDB",
+        "??0NativeFunctionBase_a2ebd0@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction9_a1a0f0@VBGSMessage@@_NMMMMMMMMM@@6B@",
+        "?Show@Message@papyrus@@SA_NPEAVVM@@IPEAVBGSMessage@@MMMMMMMMM@Z",
+        "??_7?$NativeLatentFunction9_a1a0f0@VBGSMessage@@HMMMMMMMMM@@6B@",
+        "?Data_199bab0@@3QBDB",
+        "??_7?$NativeFunction4_a1a0f0@VBGSMessage@@XAEBVBSFixedString@@MMH@@6B@",
+        "?Functiona19ff0@@YAXPEAVVM@@IPEAVBGSMessage@@AEBVBSFixedString@@MMH@Z",
+        "?Data_199bac8@@3QBDB",
+        "??_7?$NativeFunction1_a2ebd0@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@@@6B@",
+        "?Functiona1b010@@YAXPEAVVM@@IPEAUStaticFunctionTag@BSScript@@AEBVBSFixedString@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

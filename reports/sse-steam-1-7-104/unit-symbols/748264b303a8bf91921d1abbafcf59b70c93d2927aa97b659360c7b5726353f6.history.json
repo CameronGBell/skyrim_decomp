@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/748264b303a8bf91921d1abbafcf59b70c93d2927aa97b659360c7b5726353f6.json",
+  "versions": [
+    {
+      "sha256": "748264b303a8bf91921d1abbafcf59b70c93d2927aa97b659360c7b5726353f6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@AEBV?$BSScrapArray@U?$BSTTuple@UBGSWorldLocation@@M@@@@I@Z",
+        "?CreatePath@CombatPathUtilities@@SAPEAVCombatPath@@PEAVActor@@AEBUBGSWorldLocation@@MI@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPathDestinationLocations@@QEAA@AEBV?$BSScrapArray@U?$BSTTuple@UBGSWorldLocation@@M@@@@@Z",
+        "??0CombatPath@@QEAA@PEAVActor@@@Z",
+        "??0CombatPathDestinationLocations@@QEAA@AEBV0@@Z",
+        "??_7?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@@@6B@",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Function8da190@CombatPath@@QEAAXXZ",
+        "?Function8d95e0@CombatPath@@QEAAXI@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1CombatPathDestinationLocations@@QEAA@XZ",
+        "??1CombatPath@@UEAA@XZ",
+        "??1CombatPathRequestMultiGoal@@QEAA@XZ"
+      ]
+    }
+  ]
+}

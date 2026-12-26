@@ -96,8 +96,18 @@ class ExportV2Tests(unittest.TestCase):
         padded = entry * 2 + b'\x00\x01' + b'\xcc' * 2 + entry * 3 + b'\x02\x00\x01'
         self.assertEqual(sized(padded, {0x1018, 0x101c, 0x1028}), (0x102b, 5))
         self.assertEqual(sized(padded, {0x1018}), (0x101a, 2))
+        # By default only the first table is read, as tools/analysis/imagemodel.py relies on.
+        data = b'\x90' * 16 + padded + b'\xcc' * 32
+        img = types.SimpleNamespace(pdata_begins=[], read=lambda at, n: data[at - 0x1000:at - 0x1000 + n])
+        self.assertEqual(ep.switch_tables(img, 0x1000, 0x1010, {0x1018, 0x101c, 0x1028}), (0x101a, 2))
         # A byte table ends where the next referenced table starts, though that table's first byte is below the count.
         self.assertEqual(sized(entry * 2 + b'\x00\x01\x00\x01' + entry * 2, {0x1018, 0x101c}), (0x1024, 4))
+
+    def test_classify_takes_the_later_switch_tables_into_the_size(self):
+        with mock.patch.object(ep, 'switch_tables', wraps=ep.switch_tables) as spy:
+            self.facts(fx.switch_unit(), fx.SWITCH_FUNCTION, analysed_size=0x31, computed_jumps=1,
+                       computed_targets=3)
+        self.assertEqual([call.kwargs for call in spy.call_args_list], [{'following': True}])
 
     def test_switch_table_inside_the_pdata_range(self):
         # The .pdata entry already covers the table, so nothing follows the range; the table read

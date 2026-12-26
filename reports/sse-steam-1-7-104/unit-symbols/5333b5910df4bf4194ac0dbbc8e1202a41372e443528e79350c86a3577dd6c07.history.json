@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5333b5910df4bf4194ac0dbbc8e1202a41372e443528e79350c86a3577dd6c07.json",
+  "versions": [
+    {
+      "sha256": "5333b5910df4bf4194ac0dbbc8e1202a41372e443528e79350c86a3577dd6c07",
+      "base": null,
+      "added": [
+        "?IsTabable@GFxSprite@@QEAA_NXZ",
+        "?g_named94da0_1a297b8@@3QBDB",
+        "?Functiond09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBDII@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "?ToBool@GASValue@@QEBA_NPEAVGASEnvironment@@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?Functiond5b700@GFxSprite@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

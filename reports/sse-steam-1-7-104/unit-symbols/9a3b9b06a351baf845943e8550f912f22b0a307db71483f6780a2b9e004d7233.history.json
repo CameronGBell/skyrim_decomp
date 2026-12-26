@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a3b9b06a351baf845943e8550f912f22b0a307db71483f6780a2b9e004d7233.json",
+  "versions": [
+    {
+      "sha256": "9a3b9b06a351baf845943e8550f912f22b0a307db71483f6780a2b9e004d7233",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetupTerrainEffect@BSTerrainEffect@@UEAA_NPEBDAEBV?$BSPointerHandle@VTESObjectREFR@@@@I@Z",
+        "?InitializeModel@BSTerrainEffect@@QEAA_NPEBD@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetRotationMatrix@TESObjectREFR@@QEBAAEAVNiMatrix3@@AEAV2@@Z",
+        "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetCell@TES@@QEBAPEAVTESObjectCELL@@UNiPoint3@@@Z",
+        "?UpdateEffectTransform@BSTerrainEffect@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

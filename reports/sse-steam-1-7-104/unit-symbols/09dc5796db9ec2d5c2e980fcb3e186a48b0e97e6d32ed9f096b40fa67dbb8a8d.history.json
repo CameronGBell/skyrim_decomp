@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/09dc5796db9ec2d5c2e980fcb3e186a48b0e97e6d32ed9f096b40fa67dbb8a8d.json",
+  "versions": [
+    {
+      "sha256": "09dc5796db9ec2d5c2e980fcb3e186a48b0e97e6d32ed9f096b40fa67dbb8a8d",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateCameraRigidBodyPos@PlayerCamera@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_zeroVector@@3UhkVector4@@B",
+        "?SetLinearVelocity@bhkRigidBody@@QEAAXAEBUhkVector4@@@Z",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
