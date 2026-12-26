@@ -250,7 +250,25 @@ def ordinary_engine(task, obj):
     return COMPARE.with_name(Path(engine.__file__).name)
 
 
-def run(task_file, obj, build_record, image, report_path, diagnostics=None, python=sys.executable):
+def compare_built(task, recipe, symbols, manifest, obj, build_record, image, diagnostics):
+    """A unit host already has an isolated process and loose inputs. Give both checks the same bytes."""
+    import compare_internal
+    import compare_lambda
+    import literal_content
+
+    candidate, target, names = Path(obj).read_bytes(), Path(image).read_bytes(), symbols.read_bytes()
+    if 'internal_identity' in task:
+        # The CLI sorts the flat task. Diagnostics retain the key order of its nested identity.
+        task = json.loads(json.dumps(task, sort_keys=True))
+    engine = compare_internal if 'internal_identity' in task else compare_lambda.select(task, candidate)
+    report = engine.compare(task, json.loads(manifest.read_text()), recipe.read_bytes(),
+                            json.loads(Path(build_record).read_text()), candidate, target, names,
+                            diagnostics=diagnostics)
+    checked = literal_content.gate_report(check_report(report), task, candidate, target, names)
+    return check_report(checked)
+
+
+def run(task_file, obj, build_record, image, report_path, diagnostics=None, python=sys.executable, *, in_process=False):
     """Return (exit status, summary text). Writes the report (or an error record) to report_path."""
     task, recipe, symbols, manifest = load_task_file(task_file)
     report_path = Path(report_path).resolve()
@@ -270,6 +288,12 @@ def run(task_file, obj, build_record, image, report_path, diagnostics=None, pyth
     for stale in (report_path, diagnostics):
         if stale.exists():
             stale.unlink()
+    if in_process:
+        report = compare_built(task, recipe, symbols, manifest, obj, build_record, image, diagnostics)
+        text = json.dumps(report, indent=2, sort_keys=True) + '\n'
+        report_path.write_text(text)
+        # Summarized as written: the stored key order is what the separate process prints.
+        return (0 if report['result'] == 'pass' else 1), summarize(json.loads(text), report_path, diagnostics)
     # The comparator reads one plain task; the description's other fields only locate inputs.
     flat_task = diagnostics.with_name(diagnostics.stem + '.task.json')
     flat_task.parent.mkdir(parents=True, exist_ok=True)

@@ -599,6 +599,26 @@ def mismatch_offset(detail):
     return f'+0x{m.group(1)}' if m else '-'
 
 
+def verify_built(repo, d, obj, image, diagnostics):
+    """Avoid starting two interpreters per function inside the host's isolated unit copy."""
+    if repo == TOOLS.parent:
+        try:
+            import verify_function
+            status, summary = verify_function.run(d / 'task-file.json', obj, d / 'build-record.json',
+                                                  image, d / 'report.json', diagnostics, in_process=True)
+            return status, summary + '\n'
+        except Exception:
+            # The CLI also handles failures whose diagnostics need masking in a separate process.
+            # Never take an exception (including a failed write) as a verdict.
+            pass
+    proc = subprocess.run([sys.executable, str(repo / 'tools/verifier/verify_function.py'),
+                           '--task-file', str(d / 'task-file.json'), '--object', str(obj),
+                           '--build-record', str(d / 'build-record.json'), '--image', str(image),
+                           '--report', str(d / 'report.json'), '--diagnostics', str(diagnostics)],
+                          capture_output=True, text=True)
+    return proc.returncode, proc.stdout + proc.stderr
+
+
 def run(args):
     clock = time.monotonic()
     timings = {}
@@ -719,12 +739,8 @@ def run(args):
         (d / 'task-file.json').write_text(json.dumps(task_file, indent=2) + '\n')
         (d / 'build-record.json').write_text(json.dumps(build_record, indent=2) + '\n')
         diagnostics = repo / '.local/verifier/diagnostics' / f'{spec["host"]}-0x{fn["rva"]:x}.json'
-        proc = subprocess.run([sys.executable, str(repo / 'tools/verifier/verify_function.py'),
-                               '--task-file', str(d / 'task-file.json'), '--object', str(obj),
-                               '--build-record', str(d / 'build-record.json'), '--image', str(args.image),
-                               '--report', str(d / 'report.json'), '--diagnostics', str(diagnostics)],
-                              capture_output=True, text=True)
-        (d / 'summary.txt').write_text(proc.stdout + proc.stderr)
+        code, summary = verify_built(repo, d, obj, args.image, diagnostics)
+        (d / 'summary.txt').write_text(summary)
         if diagnostics.exists():
             shutil.move(str(diagnostics), d / 'diagnostics.json')
         flat = diagnostics.with_name(diagnostics.stem + '.task.json')
@@ -734,7 +750,7 @@ def run(args):
             report = json.loads((d / 'report.json').read_text())
         except (OSError, ValueError):
             report = {'result': 'error', 'reason': 'no-report'}
-        status = {0: 0, 1: 1}.get(proc.returncode, 2)
+        status = {0: 0, 1: 1}.get(code, 2)
         worst = max(worst, status)
         results.append({'rva': fn['rva'], 'result': report.get('result'), 'reason': report.get('reason')})
         lap('compare')

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f9c14f4d563d15ff2924cb93231d336c2c681228ca61e15f2b388f9709f42d71",
+        "object_sha256": "2cc767f362da257eddbf07ab8dab6b84d54f3e0fe707c94d504a3435797ba5ca",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e4b7a2d885cb85e668c328d9a2bee926e5d1c2ab",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "ba18474b9a724f9bceac00628be09789a65a4a03",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51459665895,
+    "run_id": 51858399867,
     "rva": "0x99a280",
     "schema": 2,
-    "source_sha256": "d8c9d16d74f44bafe1dbb6a15ec663fb121b82400dc2e1966a2319f006914d50",
+    "source_sha256": "818781d896d0b2713e427dde06771ee4c424803fca4e6a666784ff6642a0dad9",
     "status": "pass",
     "symbols": [
       "?FreeFunction_99a280@@YAXXZ"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "9811b98c68c1b6f3b0c8720a7c33a69bc3197924f0667cb31b95ac55d55ab8d9",
+          "code_section_sha256": "ee0286e32c6c98920df298f129c8e2f74bcb49ad8668e6f6c0cd31aa2253ffea",
           "code_sections": 2,
-          "object_sha256": "f9c14f4d563d15ff2924cb93231d336c2c681228ca61e15f2b388f9709f42d71"
+          "object_sha256": "2cc767f362da257eddbf07ab8dab6b84d54f3e0fe707c94d504a3435797ba5ca"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,9 +189,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bssystem/FreeFunction_99a280.cpp",
-          "source_revision": "d8c9d16d74f44bafe1dbb6a15ec663fb121b82400dc2e1966a2319f006914d50"
+          "source_revision": "818781d896d0b2713e427dde06771ee4c424803fca4e6a666784ff6642a0dad9"
         },
-        "symbol_map_sha256": "87b0888c8b4d5666a036ba2cc78e1ebbafc5f5b4e6279cfd35f26d288610785c",
+        "symbol_map_sha256": "d570f024b0130ced901db8420b4e258b95747861a1f82afa315ecc69418e20a5",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bssystem/FreeFunction_99a280.cpp",
-    "digest": "d8c9d16d74f44bafe1dbb6a15ec663fb121b82400dc2e1966a2319f006914d50",
+    "digest": "818781d896d0b2713e427dde06771ee4c424803fca4e6a666784ff6642a0dad9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
@@ -213,8 +213,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/87b0888c8b4d5666a036ba2cc78e1ebbafc5f5b4e6279cfd35f26d288610785c.json",
-    "sha256": "87b0888c8b4d5666a036ba2cc78e1ebbafc5f5b4e6279cfd35f26d288610785c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d570f024b0130ced901db8420b4e258b95747861a1f82afa315ecc69418e20a5.json",
+    "sha256": "d570f024b0130ced901db8420b4e258b95747861a1f82afa315ecc69418e20a5"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

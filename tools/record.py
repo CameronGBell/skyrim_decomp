@@ -371,13 +371,12 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             out['files'].append(build_index.INDEX)
         out['files'].append(PROGRESS)
         # check.py renders the class overview's pictures from the data; a record that moves the counts must move them.
-        import build_progress_svg
-        with memo_scope():  # both pictures read the same records
-            for name, render in (('docs/progress.svg', build_progress_svg.render),
-                                 ('docs/progress-map.svg', build_progress_svg.render_map)):
-                if (root / 'data/scope.json').is_file():
-                    (root / name).write_text(render(root), encoding='utf-8', newline='\n')
-                    out['files'].append(name)
+        if (root / 'data/scope.json').is_file():
+            import build_progress_svg
+            svg, class_map = build_progress_svg.render_both(root)
+            for name, text in (('docs/progress.svg', svg), ('docs/progress-map.svg', class_map)):
+                (root / name).write_text(text, encoding='utf-8', newline='\n')
+                out['files'].append(name)
     # Records stay loose until enough have piled up, then all go into the shards at once.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing
@@ -442,7 +441,8 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
         if pushed.returncode == 0:
             last['pushed'] = True
             return last
-        if '\t[remote rejected]' in pushed.stdout:
+        # Two pushes at the same moment: the later one is refused for the lock of the ref, and that is a lost race too.
+        if '\t[remote rejected]' in pushed.stdout and 'cannot lock ref' not in pushed.stdout:
             break
     raise RuntimeError(git_failure('push', pushed))
 

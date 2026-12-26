@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "22254e5e307ed94900c44bd3b88422298f5b82a5bb703c167af9c8aa25d2dded",
+        "object_sha256": "83c9b5b5ae6187bbe0f9771dfd0aac0d7504e4ee81c635a83c6463a4cb9db302",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9c700eaccf2c0014d6113d31e506f69cec7509d6",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6b6afcb1d454279b424994ace39484eed9e694fb",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51847752519,
+    "run_id": 51858399867,
     "rva": "0x82ec80",
     "schema": 2,
-    "source_sha256": "9c7532158cd20ba086242d2bbe000cac0b9e86aab29fc4f1781425731260bd58",
+    "source_sha256": "a9b65bc6cc38ec4b6674b9e9cab0aca7fca529b1b33dae7559d9290c08f2e9e6",
     "status": "pass",
     "symbols": [
       "?CheckBusy@CombatInventoryItemMagic@@UEAA_NPEAVCombatController@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "4205e66fb8846dea895911735d5cf690013e4bcf864664b6f570eb09d9dbaa89",
           "code_sections": 3,
-          "object_sha256": "22254e5e307ed94900c44bd3b88422298f5b82a5bb703c167af9c8aa25d2dded"
+          "object_sha256": "83c9b5b5ae6187bbe0f9771dfd0aac0d7504e4ee81c635a83c6463a4cb9db302"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82ec80.cpp",
-          "source_revision": "9c7532158cd20ba086242d2bbe000cac0b9e86aab29fc4f1781425731260bd58"
+          "source_revision": "a9b65bc6cc38ec4b6674b9e9cab0aca7fca529b1b33dae7559d9290c08f2e9e6"
         },
         "symbol_map_sha256": "a55d401d50ea12cde00b0e45bf159a556c0f1aa76f0a843dd41488e03d3cec61",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82ec80.cpp",
-    "digest": "9c7532158cd20ba086242d2bbe000cac0b9e86aab29fc4f1781425731260bd58",
+    "digest": "a9b65bc6cc38ec4b6674b9e9cab0aca7fca529b1b33dae7559d9290c08f2e9e6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",

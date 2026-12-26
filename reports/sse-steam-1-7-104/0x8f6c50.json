@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1c92940a3400afd248afa3f52b37e841b8f9770f35b8bcfac9ac8ac61a446685",
+        "object_sha256": "f0af36e272201a0c135c890f127c17cf40106aa4eb676919a3a211bddd58e4c7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -42,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6e52c8e888d8539df87eb61b009258a6c32816c6",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "d8ea0e799347166cd2fdc4e560408871250b6757",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51724829222,
+    "run_id": 51858399867,
     "rva": "0x8f6c50",
     "schema": 2,
-    "source_sha256": "83fe0c0d89321ccc2fdedfb327a7f5571658f4fdb8fcd21ea61255657a845b21",
+    "source_sha256": "ddb46a43dd046994c9b0a6602c57662134b58cefcc3a705da12456cc49015050",
     "status": "pass",
     "symbols": [
       "?Begin@HorseCameraState@@UEAAXXZ"
@@ -98,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5486971302e2a0c057d41e36e66d85b68312d5938f39db548609589c8040478b",
           "code_sections": 2,
-          "object_sha256": "1c92940a3400afd248afa3f52b37e841b8f9770f35b8bcfac9ac8ac61a446685"
+          "object_sha256": "f0af36e272201a0c135c890f127c17cf40106aa4eb676919a3a211bddd58e4c7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/HorseCameraState_8f6c50.cpp",
-          "source_revision": "83fe0c0d89321ccc2fdedfb327a7f5571658f4fdb8fcd21ea61255657a845b21"
+          "source_revision": "ddb46a43dd046994c9b0a6602c57662134b58cefcc3a705da12456cc49015050"
         },
         "symbol_map_sha256": "61ff29c1c3a82d91f0d0050bde564c0c7d684cff59fbed5e5a50d7d866d4a16a",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/HorseCameraState_8f6c50.cpp",
-    "digest": "83fe0c0d89321ccc2fdedfb327a7f5571658f4fdb8fcd21ea61255657a845b21",
+    "digest": "ddb46a43dd046994c9b0a6602c57662134b58cefcc3a705da12456cc49015050",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

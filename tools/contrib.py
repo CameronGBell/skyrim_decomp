@@ -4155,6 +4155,35 @@ def refused_headers(root, names):
     return out
 
 
+def refused_source(root, names):
+    """The findings of the source screen that `submit` applies to these files."""
+    from contrib_validation import screen_diagnostics
+    return [line for name in names if (Path(root) / name).is_file()
+            for line in screen_diagnostics((Path(root) / name).read_bytes(), name)]
+
+
+def stale_ci_hashes(root, task, candidate):
+    """A line per `// CI hash:` line of a compared function whose symbol the compiled object does not define.
+
+    `compare` binds such a function by its header name and passes, while the CI hash job takes the line at its
+    word and fails the function. The lines are read with that job's pattern: the binder's own is stricter. A lambda's
+    name depends on the path it was compiled under, so it is left out.
+    """
+    import bind
+    from ci_target_hash_check import REQUEST
+    defined = {s.name for s in bind.CoffObject(Path(candidate).read_bytes()).symbols.values() if s.section > 0}
+    bound = {parse_rva(fn['rva']): fn['symbol'] for fn in task['functions']}
+    out = []
+    text = bind.hint_window((Path(root) / task['compiled']).read_text(encoding='utf-8-sig', errors='replace'))
+    for rva, symbol in REQUEST.findall(text):
+        rva = int(rva, 16)
+        if rva in bound and symbol not in defined and '<lambda_' not in symbol:
+            fix = f'write {bound[rva]}' if bound[rva] in defined else 'write the decorated name of the function, or drop the line'
+            out.append(f'{task["compiled"]}: the CI hash line of {rva:#x} names a symbol the compiled unit does not '
+                       f'define, so the CI hash job can fail the function; fix: {fix}')
+    return out
+
+
 def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
@@ -4187,8 +4216,11 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     warnings = pdb_warnings(ctx, task, root)
     for w in warnings:
         say(f'PDB warning (advisory; a byte match decides): {w}')
-    refused = refused_headers(root, sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())}))
-    for line in refused:
+    own_files = sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())})
+    refused = refused_headers(root, own_files)
+    own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
+    refused_code = refused_source(root, own_files) if own_unit else []
+    for line in refused + [f'submit refuses {line}' for line in refused_code]:
         say('warning: ' + line)
     recipe = unit_recipe(root, task['compiled'], task['recipe'])
     if recipe != task['recipe']:
@@ -4207,6 +4239,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     task = json.loads((tdir / 'task.json').read_text())
     name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
     task['recipe'] = recipe
+    stale_hashes = stale_ci_hashes(root, task, out / 'candidate.obj') if own_unit else []
     results, current, eh_notes = [], {}, {}
     for fn in task['functions']:
         rva = parse_rva(fn['rva'])
@@ -4256,7 +4289,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
-               'refused_headers': refused, 'name_advisories': name_advisories,
+               'refused_headers': refused, 'refused_source': refused_code, 'stale_ci_hashes': stale_hashes,
+               'name_advisories': name_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4273,7 +4307,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
             # Printed, not said: `say` keeps its lines, and they reach --json output.
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
-    own_unit = draft_rva is None and not task.get('contrib', {}).get('practice')
+    for line in stale_hashes:
+        say(f'  FAIL {line}')
     if own_unit and (skipped := uncompared_claims(root, task)):
         more = f' and {len(skipped) - 5} more' if len(skipped) > 5 else ''
         say(f'  not compared: {", ".join(hex(v) for v in skipped[:5])}{more} (claimed in the unit, not in this task). To compare '
@@ -4289,7 +4324,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             if not (out / r['rva'] / 'side-by-side.txt').is_file():
                 continue
             say(f'private side-by-side: {out / r["rva"] / "side-by-side.txt"} (read locally; never paste it anywhere)')
-    nxt = f'{ctx.cli} submit --dry-run' if passed == len(results) else f'revise the source, then {ctx.cli} compare'
+    ok = passed == len(results) and not stale_hashes
+    nxt = f'{ctx.cli} submit --dry-run' if ok else f'revise the source, then {ctx.cli} compare'
     summary['profile'], summary['max_tries'] = prof['name'], prof['contrib_max_tries']
     for rva, metric in progress.items():
         say(attempt_progress.describe(rva, metric, prof['stuck_after']))
@@ -4316,7 +4352,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         nxt = f'{ctx.cli} next'
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (tdir / 'last-compare.json').write_text(json.dumps(summary, indent=2) + '\n')
-    return (OK if passed == len(results) else FAILED), summary, nxt
+    return (OK if ok else FAILED), summary, nxt
 
 
 NOTE_ATTEMPTS = 4  # a pass that took this many compares is a hard-won one
@@ -4885,14 +4921,23 @@ def select_tasks(ctx, args):
         if names:
             raise Stop(USAGE, 'name tasks or pass --all-dirty, not both')
         changed = changed_paths(ctx)
-        picked = []
+        picked, earlier = [], []
         for path in task_files(ctx):
             task = json.loads(path.read_text())
             contrib = task.get('contrib', {})
-            if contrib.get('practice') or contrib.get('submitted'):
+            if contrib.get('practice') or not (task.get('compiled') in changed
+                                               or set(contrib.get('unit', [])) & changed):
                 continue
-            if task.get('compiled') in changed or set(contrib.get('unit', [])) & changed:
+            if contrib.get('submitted'):
+                earlier.append(path.parent.name)
+            else:
                 picked.append((path.parent, task))
+        if earlier and not picked:
+            raise Stop(USAGE, 'every changed task was submitted before; --all-dirty takes only new ones',
+                       f'name the tasks to take again: {ctx.cli} {args.command} {" ".join(earlier)}')
+        if earlier:
+            ctx.say(f'warning: --all-dirty leaves out {len(earlier)} changed task(s) that were submitted before; to '
+                    'include them, name every task instead: ' + ', '.join(earlier))
         if not picked:
             raise Stop(USAGE, 'no task has uncommitted changes in its unit', f'{ctx.cli} start 0x<rva>')
         return picked
@@ -4904,6 +4949,24 @@ def select_tasks(ctx, args):
         if all(item[0] != d for d, _t in picked):
             picked.append(item)
     return picked
+
+
+def left_out_headers(ctx, picked, unit):
+    """A line per changed header that the submitted units include and that no selected task holds: the commit takes
+    only the tasks' own files, so the pull request would compile another version than `compare` did."""
+    from check_source_digest import include_closure, source_digest_cache
+    changed = {n for n in changed_paths(ctx) if n.startswith('reconstruction/') and n.endswith('.h')} - set(unit)
+    if not changed:
+        return []
+    used = set()
+    with source_digest_cache():
+        for _tdir, task in picked:
+            try:
+                used |= changed.intersection(include_closure(ctx.repo, task['compiled']))
+            except (OSError, ValueError):
+                continue  # submit_task_blockers reports the unreadable closure
+    return [f'{name} is included by a submitted unit and has uncommitted changes, but it belongs to no selected '
+            'task, so it stays out of the commit; commit it on this branch first' for name in sorted(used)]
 
 
 def submit_task_blockers(ctx, tdir, task):
@@ -4919,6 +4982,11 @@ def submit_task_blockers(ctx, tdir, task):
         digest = tu_digest(ctx.repo, include_closure(ctx.repo, task['compiled']))
         if digest != summary['source_revision']:
             blockers.append(f'{task["compiled"]}:1: the unit changed since the last compare; fix: run compare again')
+        elif (candidate := Path(summary['private_dir']) / 'candidate.obj').is_file():
+            # Read again: the digest ignores the `// CI hash:` lines, so one may have changed since the compare.
+            blockers += stale_ci_hashes(ctx.repo, task, candidate)
+        else:
+            blockers += summary.get('stale_ci_hashes', ())
     except (OSError, ValueError):
         blockers.append(f'{task["compiled"]}:1: comparison source closure cannot be resolved; '
                         'fix: repair the include findings below, then run compare again')
@@ -5041,7 +5109,7 @@ def submit(ctx, args):
         up = push
     preflight = submit_preflight(ctx, push, internal)
     blockers += preflight['blockers']
-    warnings += preflight['actions']
+    warnings += preflight['actions'] + left_out_headers(ctx, picked, unit)
     base = args.base or (f'{up}/main' if up else 'origin/main')
     if ctx.run(['git', 'rev-parse', '--verify', '--quiet', base], cwd=ctx.repo, capture_output=True).returncode != 0:
         base = 'HEAD'
@@ -5209,8 +5277,29 @@ def body_addresses(text):
     return {parse_rva(row) for row in rows} | {start for start, _end in held}
 
 
-def updated_body(ctx, previous, draft):
-    """Keep edits outside the generated block, including claims, code fences and checked boxes."""
+def branch_claims(ctx, files, unit):
+    """The functions claimed by the units this submission's branch changes, as the commit will hold them: the
+    submitted `unit` files from disk, the others from HEAD. A claim may stand in the unit's unchanged other file, and
+    the CI hash job also takes a `// CI hash:` line of a .cpp for one."""
+    from bind import hint_window
+    from ci_target_hash_check import REQUEST
+    from self_review import UNIT_SUFFIXES
+    texts, requested = [], set()
+    for name in {name.rsplit('.', 1)[0] + suffix for _status, name in files
+                 if name.startswith('reconstruction/') and name.endswith(UNIT_SUFFIXES) for suffix in UNIT_SUFFIXES}:
+        path = ctx.repo / name
+        blob = (path.read_bytes() if path.is_file() else None) if name in unit else git_blob(ctx, 'HEAD', name)
+        texts.append((blob or b'').decode('utf-8', 'replace'))
+        if name.endswith('.cpp'):
+            requested.update(int(rva, 16) for rva, _symbol in REQUEST.findall(hint_window(texts[-1])))
+    return rva_headers.claimed_rvas(texts) | requested
+
+
+def updated_body(ctx, previous, draft, claimed=None):
+    """Keep edits outside the generated block, including claims, code fences and checked boxes.
+
+    The new block may leave out a function of the old one only when the branch gave it up: `claimed()` returns the
+    functions its sources still claim. Without it, no function may be left out."""
     previous = previous.replace('\r\n', '\n')
     replacement = draft.split('<!-- sr:end -->', 1)[0] + '<!-- sr:end -->'
     managed = re.compile(r'^<!-- sr:begin ([a-f0-9]{64}) -->\n(.*?)\n<!-- sr:end -->$', re.M | re.S)
@@ -5239,8 +5328,13 @@ def updated_body(ctx, previous, draft):
             raise Stop(USAGE, 'unrecognized or edited PR description; reconcile the generated section manually')
         section = matches[0]
         json.loads(section[1])
-    if body_addresses(section[0]) - body_addresses(replacement):
-        raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this branch')
+    if omitted := body_addresses(section[0]) - body_addresses(replacement):
+        kept = omitted if claimed is None else omitted & claimed()
+        if kept:
+            raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this '
+                       'branch, or delete the address and CI hash lines of a function you dropped: '
+                       + ', '.join(f'{rva:#x}' for rva in sorted(kept)))
+        ctx.say('no longer in this pull request: ' + ', '.join(f'{rva:#x}' for rva in sorted(omitted)))
     merged = previous[:section.start()] + replacement + previous[section.end():]
     if len(merged) > GITHUB_BODY_LIMIT:
         raise Stop(USAGE, f'the updated PR description would be {len(merged)} characters; GitHub allows '
@@ -5343,7 +5437,9 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     data['pr_action'] = action[0]
     if pr:
         data['pr_number'] = pr['number']
-        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'))
+        # Without a base, `files` lacks what the branch committed earlier, so what it gave up is unknown.
+        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'),
+                              None if base == 'HEAD' else lambda: branch_claims(ctx, files, unit))
         ctx.say(f"PR #{pr['number']}: replace the title and generated section; keep surrounding notes and checklist.")
     if data['dry_run']:
         plan = [f'git push --dry-run {push or "<your fork remote>"} {refspec}']
@@ -5587,6 +5683,17 @@ def self_review_expected(reader, number, pull, head, root=None, run=subprocess.r
     return self_review.expected_functions(texts)
 
 
+def unpublished_head(ctx, pull):
+    """This checkout's HEAD when it is on the PR's branch and ahead of the head GitHub reports, else None."""
+    if git(ctx, 'symbolic-ref', '--quiet', '--short', 'HEAD', check=False) != (pull['head'].get('ref') or ''):
+        return None
+    local, head = git(ctx, 'rev-parse', 'HEAD', check=False), pull['head']['sha']
+    if not local or local == head:
+        return None
+    ahead = ctx.run(['git', 'merge-base', '--is-ancestor', head, local], cwd=ctx.repo, capture_output=True)
+    return local if ahead.returncode == 0 else None
+
+
 def cmd_self_review(ctx, args):
     from contrib_feedback import Reader, Unavailable
     import self_review
@@ -5612,6 +5719,11 @@ def cmd_self_review(ctx, args):
             raise ValueError('invalid head')
         if result is not None and result.head != head:
             raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
+        if args.post is None and (local := unpublished_head(ctx, pull)):
+            # A review of the older head cannot be posted once GitHub shows the newer one.
+            raise Stop(FAILED, f'GitHub reports PR head {head[:12]}, but this branch is ahead at {local[:12]}',
+                       f'push the branch; if you just did, wait a few seconds, then run {ctx.cli} self-review '
+                       f'{args.pr} again')
         expected = self_review_expected(reader, args.pr, pull, head, root=ctx.repo, run=ctx.run)
         if args.post is None:
             brief = self_review.brief(reader.repo, args.pr, head, expected)
@@ -5716,7 +5828,8 @@ def cmd_go(ctx, args):
             # submit's dry run still refuses it if the unit changed since that compare.
             try:
                 last = json.loads((path.parent / 'last-compare.json').read_text())
-                passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+                passed = (bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+                          and not last.get('stale_ci_hashes'))
             except (OSError, ValueError, KeyError, TypeError):
                 passed = False
             data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}

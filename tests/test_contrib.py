@@ -817,6 +817,42 @@ class CompareTests(Base):
         self.assertEqual(set(row), {'at', 'checkout', 'command', 'outcome', 'seconds', 'phases', 'task', 'unit',
                                     'functions'})
 
+    def test_compare_warns_of_what_submit_refuses_except_in_practice(self):
+        path = self.private / 'tasks/contrib-synthetic/task.json'
+        task = json.loads(path.read_text())
+        unit = self.repo / task['compiled']
+        unit.write_text('// see ../other/Unit.h\n' + unit.read_text())
+        for practice in (False, True):
+            task['contrib'] = dict(task.get('contrib', {}), practice=practice)
+            path.write_text(json.dumps(task))
+            code, data, _ = contrib.run_compare(self.ctx_)
+            self.assertEqual((code, len(data['refused_source'])), (contrib.OK, 0 if practice else 1))
+
+    def test_a_ci_hash_line_must_name_a_symbol_the_object_defines(self):
+        path = self.private / 'tasks/contrib-synthetic/task.json'
+        task = json.loads(path.read_text())
+        unit, fn = self.repo / task['compiled'], task['functions'][0]
+        source = unit.read_text()
+        self.assertEqual(contrib.run_compare(self.ctx_)[0], contrib.OK)
+        symbol = json.loads(path.read_text())['functions'][0]['symbol']
+        gone = '?Gone@Synthetic@@QEAAXXZ'
+        for space, name, passes in ((' ', symbol, True), ('  ', gone, False), ('', gone, False), (' ', gone, False)):
+            unit.write_text(f'// CI hash:{space}{fn["rva"]} {name}\n' + source)
+            code, data, _ = contrib.run_compare(self.ctx_)
+            self.assertEqual([r['result'] for r in data['functions']], ['pass'])
+            self.assertEqual(code, contrib.OK if passes else contrib.FAILED)
+            blockers, _ = contrib.submit_task_blockers(self.ctx_, path.parent, json.loads(path.read_text()))
+            self.assertEqual([b for b in blockers if 'CI hash line' in b], data['stale_ci_hashes'])
+            self.assertEqual(len(data['stale_ci_hashes']), 0 if passes else 1)
+        self.assertTrue(data['stale_ci_hashes'][0].endswith(f'fix: write {symbol}'))
+        # The line is a comment, so a corrected one leaves the compare current; submit reads it again.
+        unit.write_text(f'// CI hash: {fn["rva"]} {symbol}\n' + source)
+        blockers, _ = contrib.submit_task_blockers(self.ctx_, path.parent, json.loads(path.read_text()))
+        self.assertFalse([b for b in blockers if 'CI hash line' in b or 'changed since' in b])
+        unit.unlink()
+        blockers, _ = contrib.submit_task_blockers(self.ctx_, path.parent, json.loads(path.read_text()))
+        self.assertTrue(any('source closure cannot be resolved' in b for b in blockers))
+
     def test_a_refused_compare_is_logged_as_stopped(self):
         self.image.write_bytes(b'MZ other build')
         with self.assertRaises(contrib.Stop):
@@ -1885,6 +1921,9 @@ class FollowUpTests(Base):
                 self.assertEqual((code, data['resumed'], data['passed']), (contrib.OK, True, passed))
                 self.assertIn('submit contrib-a --dry-run' if passed else 'compare contrib-a', nxt)
                 claim.assert_not_called()
+        (d / 'last-compare.json').write_text(json.dumps({'functions': [{'result': 'pass'}], 'stale_ci_hashes': ['x']}))
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)):
+            self.assertFalse(contrib.cmd_go(self.ctx(), args)[1]['passed'])
 
     def test_go_sends_a_returning_contributor_to_a_batch(self):
         d = self.private / 'tasks' / 'contrib-a'

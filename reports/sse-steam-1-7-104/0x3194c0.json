@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1f9b85b330268a9713ce4ab77d7798f3d75458626d28ccbf8608103b6409044b",
+        "object_sha256": "f6780496a41b2de86469f9ad1e80cedc5d28dacec5c91c3572e67089a6eb2582",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8fa3945eb14456ad3e0c443c7584744a50b0351",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f9f9c3fec0886ca0c513f8e5e514eebb840ec6b7",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51531389623,
+    "run_id": 51858399867,
     "rva": "0x3194c0",
     "schema": 2,
-    "source_sha256": "2d8ac5a021694583f2cb8bc7743a6adc333310c5c958dd6dee4c2039f29e0ae7",
+    "source_sha256": "e862744f618e08e5a642ca0c05c70beccbf6ffdb43d2a53b52ada5c3539e4dc6",
     "status": "pass",
     "symbols": [
       "?SetLocationNode@BGSCameraShot@@QEAAXPEAVNiAVObject@@@Z"
@@ -98,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "35deffbb86c6c8563469d964dc02fccb0dfd820cefa0292ad97974fb115b7bef",
           "code_sections": 5,
-          "object_sha256": "1f9b85b330268a9713ce4ab77d7798f3d75458626d28ccbf8608103b6409044b"
+          "object_sha256": "f6780496a41b2de86469f9ad1e80cedc5d28dacec5c91c3572e67089a6eb2582"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +208,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/BGSCameraShot_3194c0.cpp",
-          "source_revision": "2d8ac5a021694583f2cb8bc7743a6adc333310c5c958dd6dee4c2039f29e0ae7"
+          "source_revision": "e862744f618e08e5a642ca0c05c70beccbf6ffdb43d2a53b52ada5c3539e4dc6"
         },
         "symbol_map_sha256": "970c8e8ce7fb64b92f381424c0d77cc65f6ad9af73c098cf84ef6295c03dff2f",
         "target": {
@@ -221,7 +221,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/BGSCameraShot_3194c0.cpp",
-    "digest": "2d8ac5a021694583f2cb8bc7743a6adc333310c5c958dd6dee4c2039f29e0ae7",
+    "digest": "e862744f618e08e5a642ca0c05c70beccbf6ffdb43d2a53b52ada5c3539e4dc6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",

@@ -16,16 +16,16 @@ DescribedRequest1376c50<Reply>::DescribedRequest1376c50(const RequestDescription
 {
     this->AddHeaders(a_description.headers);
     for (FieldNameList<10>::Reader reader(a_description.hiddenRequestValues); reader.IsValid(); reader.Next()) {
-        this->HideRequestValue(reader.field->text);
+        this->HideRequestFieldValue(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenRequestLists); reader.IsValid(); reader.Next()) {
-        this->HideRequestList(reader.field->text);
+        this->HideRequestFieldList(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenResponseValues); reader.IsValid(); reader.Next()) {
-        this->HideResponseValue(reader.field->text);
+        this->HideResponseFieldValue(reader.field->text);
     }
     for (FieldNameList<10>::Reader reader(a_description.hiddenResponseLists); reader.IsValid(); reader.Next()) {
-        this->HideResponseList(reader.field->text);
+        this->HideResponseFieldList(reader.field->text);
     }
 }
 

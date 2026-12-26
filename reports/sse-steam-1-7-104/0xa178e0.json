@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0d64d4ab9e35fca2dccea673ebfcc33b26ff5fe0486025d5f43ababc6f71a690",
+        "object_sha256": "7778c6fa70d93fc7417a97abeb34c151d6048a5a645aa890de19b57a5dfe0545",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/DelayFunctor_a48340.h",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8fa3945eb14456ad3e0c443c7584744a50b0351",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f9f9c3fec0886ca0c513f8e5e514eebb840ec6b7",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51531389623,
+    "run_id": 51858399867,
     "rva": "0xa178e0",
     "schema": 2,
-    "source_sha256": "795307e1b862f49d26d08a0226faf2cbdcb5dd6f399ffda7b36558c6bd127153",
+    "source_sha256": "e5f6942b712e7f4765e1e387005fd3d3f2fe32d1727c648dc41a9d813bd91a9c",
     "status": "pass",
     "symbols": [
       "?HasCommonParent@Location@papyrus@@SA_NPEAVVM@@IPEAVBGSLocation@@1PEAVBGSKeyword@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ac444a6c84bf3c03ec163b37b60fdbe7f85121ef63ce727ecd0ce4a099559f6f",
           "code_sections": 2,
-          "object_sha256": "0d64d4ab9e35fca2dccea673ebfcc33b26ff5fe0486025d5f43ababc6f71a690"
+          "object_sha256": "7778c6fa70d93fc7417a97abeb34c151d6048a5a645aa890de19b57a5dfe0545"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/Location_a178e0.cpp",
-          "source_revision": "795307e1b862f49d26d08a0226faf2cbdcb5dd6f399ffda7b36558c6bd127153"
+          "source_revision": "e5f6942b712e7f4765e1e387005fd3d3f2fe32d1727c648dc41a9d813bd91a9c"
         },
         "symbol_map_sha256": "2e8111e00c8336efca67619f40441117932a54d11fc8affc658b382e76ee4949",
         "target": {
@@ -190,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/Location_a178e0.cpp",
-    "digest": "795307e1b862f49d26d08a0226faf2cbdcb5dd6f399ffda7b36558c6bd127153",
+    "digest": "e5f6942b712e7f4765e1e387005fd3d3f2fe32d1727c648dc41a9d813bd91a9c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/DelayFunctor_a48340.h",

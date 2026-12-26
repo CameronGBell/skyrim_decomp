@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d4c3734816f4dda802afeb8047388516bd8107c2061053a1764e9385b69d0423",
+        "object_sha256": "a7cf3281cd339bcf75bd4d483ea52e8e48de28fc2e11b9099c92c5ec77634c85",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/NiStream_19e930.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f5ef55c9566e1c594f0f359360a00c8f7a07c810",
+    "base_sha": "32051e092376557dcb68a40e60ebb23504328357",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "operator-workstation",
       "os": "windows"
     },
-    "head_sha": "fd1b0adf2eaa6d568d1411c9c7e8296e632eb15b",
+    "head_sha": "69356eb68c91818ca2ed9a2c968636f052ca3a7a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51834334680,
+    "run_id": 51851655197,
     "rva": "0xf5d110",
     "schema": 2,
-    "source_sha256": "428ee56997b053653cf37973f2bb064ecf922575bf39a9c8f09a5fd7827c2ee3",
+    "source_sha256": "e74fff57ad78351f246669d6069fef6ca6caead84f30538ad9334e0bae3e235a",
     "status": "pass",
     "symbols": [
       "?LoadBinary@InterpItem@@QEAAXAEAVNiStream@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "87962a867c39377f214befc77a5324cc95785511fde8422bee40b02f6307aa06",
           "code_sections": 1,
-          "object_sha256": "d4c3734816f4dda802afeb8047388516bd8107c2061053a1764e9385b69d0423"
+          "object_sha256": "a7cf3281cd339bcf75bd4d483ea52e8e48de28fc2e11b9099c92c5ec77634c85"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/InterpItem_f5d110.cpp",
-          "source_revision": "428ee56997b053653cf37973f2bb064ecf922575bf39a9c8f09a5fd7827c2ee3"
+          "source_revision": "e74fff57ad78351f246669d6069fef6ca6caead84f30538ad9334e0bae3e235a"
         },
         "symbol_map_sha256": "e05f4bd83141cf2839976e4dfc5a6b9773d42343e1d1450d58bf799f94a9b220",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/InterpItem_f5d110.cpp",
-    "digest": "428ee56997b053653cf37973f2bb064ecf922575bf39a9c8f09a5fd7827c2ee3",
+    "digest": "e74fff57ad78351f246669d6069fef6ca6caead84f30538ad9334e0bae3e235a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/NiStream_19e930.h",

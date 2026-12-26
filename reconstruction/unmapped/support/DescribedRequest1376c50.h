@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // RequestHeader1376c50, RequestDescription1376c50, DescribedRequest1376c50: GUESS(low) STANDIN
 // Reply1376c50, Reply1377020: GUESS(low) STANDIN; what each request asks for is not known
-// AddHeaders, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: from the included headers, labelled there
+// AddHeaders, HideRequestFieldValue, HideRequestFieldList, HideResponseFieldValue, HideResponseFieldList: from the included headers, labelled there
 // HasHiddenFields, method, host, port, path, headers, name, value, field, text: GUESS(low)
 // hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, a_description, a_callback: GUESS(low)
 // RequestHeaders1376c50: GUESS(low) STANDIN

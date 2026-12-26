@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "local-native": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5d826182b97de3d9acd3bd26c982a50c64b3af19b33cfff092ddd2f81225083c",
+        "object_sha256": "783e0546676cc535429d010bedd302023cfc93503fa33b3bace3482e2e81e6e9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -42,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6e52c8e888d8539df87eb61b009258a6c32816c6",
+    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "local-native",
-      "loader": "native",
-      "machine": "operator-workstation",
-      "os": "windows"
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "83adf1f1c06828abe7f638b79392823912153ee2",
+    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51596292392,
+    "run_id": 51858399867,
     "rva": "0x3699c0",
     "schema": 2,
-    "source_sha256": "6de0e8dcd13a67d108321543741aadfe38e9dda513c8afd5b983fa0d1432accc",
+    "source_sha256": "e561a0df63c0d54abd1caa7436e708b55bc4bed8159430b585df9ca137ea51a9",
     "status": "pass",
     "symbols": [
       "?ShouldAttackKill@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -98,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "local-native",
-      "compiled_on": "local-native",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3b048722f955e4f20adea34d9faa82584abfb1ddf7c20bf53f42965027299977",
           "code_sections": 1,
-          "object_sha256": "5d826182b97de3d9acd3bd26c982a50c64b3af19b33cfff092ddd2f81225083c"
+          "object_sha256": "783e0546676cc535429d010bedd302023cfc93503fa33b3bace3482e2e81e6e9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_3699c0.cpp",
-          "source_revision": "6de0e8dcd13a67d108321543741aadfe38e9dda513c8afd5b983fa0d1432accc"
+          "source_revision": "e561a0df63c0d54abd1caa7436e708b55bc4bed8159430b585df9ca137ea51a9"
         },
         "symbol_map_sha256": "a00cf7d8911975486b9286e2f21b4044d64290abfc75fb30256521f9241cb35a",
         "target": {
@@ -182,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_3699c0.cpp",
-    "digest": "6de0e8dcd13a67d108321543741aadfe38e9dda513c8afd5b983fa0d1432accc",
+    "digest": "e561a0df63c0d54abd1caa7436e708b55bc4bed8159430b585df9ca137ea51a9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

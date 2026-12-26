@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// QuotedText, Append_13d4d20, Get, heap, length, inlineText, FieldName, FieldNameList, Append_1379590, Add, count, items, ServiceRequestBase_13d41d0, HideRequestValue, HideRequestList, HideResponseValue, HideResponseList, unk00008, hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, g_quoteMark_1b588fc: GUESS(low) STANDIN
+// QuotedText, Append_13d4d20, Get, heap, length, inlineText, FieldName, FieldNameList, Append_1379590, Add, count, items, ServiceRequestBase_13d41d0, HideRequestList, unk00008, hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, g_quoteMark_1b588fc: GUESS(low) STANDIN
 // Reader, IsValid, Next, list, field, a_list: GUESS(low)
 // Adapted bodies: none.
 #pragma once
@@ -128,9 +128,6 @@ public:
     virtual ~ServiceRequestBase_13d41d0();  // 00
 
     void HideRequestList(const char* a_field);    // compared: 0x13d41d0
-    void HideRequestValue(const char* a_field);   // at 0x13d4330, declared only
-    void HideResponseList(const char* a_field);   // at 0x13d4490, declared only
-    void HideResponseValue(const char* a_field);  // at 0x13d45f0, declared only
 
     std::uint8_t      unk00008[0x217F0];     // 00008
     FieldNameList<10> hiddenRequestValues;   // 217F8

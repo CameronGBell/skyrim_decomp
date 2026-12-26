@@ -6,7 +6,7 @@
 // WebRequest, WebRequestBase, WebRequestResult, RequestCallback, Reply1362720, result: declared and labelled in WebRequest_1353b50.h
 // HeapBlock, InlineText, Get: declared and labelled in the included ServiceRequest.h
 // BeginJsonObject, AddJsonText, EndJsonObject: GUESS(low); as in the merged RefreshSessionRequest1413ff0.h, where they take the same object as a RequestBody
-// HideRequestValue, HideResponseValue: from unmapped/support/ServiceRequestBase_13d41d0.h, labelled there
+// HideRequestValue, HideResponseValue: GUESS(low); as in the merged ServiceRequestBase_13d41d0.h, where they are members of another view of the base class
 // SetDefaultHeaders13d4000, Function13d4070, SetHeader13d4050, SetHeader13d4890: GUESS(low); the merged units for these addresses have placeholder owners
 // kPathPrefix0A, kPathPrefix10, kPathPrefix13, kPriority: GUESS(low); after kPathPrefixId in the merged RefreshSessionRequest1413ff0.h, which has one of the same values; what the priority means is not established
 // g_path1afa908, g_path1b21428, g_path20d6100, g_contentType1af2398, g_name1afaa60, g_name1b06fb0, g_name1b04038, g_name1b06fc0, g_name18eece4, g_name1b06fd8, g_name1b03828, g_name1b04068, g_name1b04080: GUESS(low); texts of the image, named by address
@@ -46,6 +46,10 @@ void SetDefaultHeaders13d4000(WebRequestBase* a_request);               // calle
 void Function13d4070(WebRequestBase* a_request);                        // callee at 0x13d4070, does nothing in this build
 void SetHeader13d4050(WebRequestBase* a_request, const char* a_value);  // callee at 0x13d4050
 void SetHeader13d4890(WebRequestBase* a_request, const char* a_value);  // callee at 0x13d4890
+
+// guess: these keep the value of the field a_field out of logs, one in the request and the other in the answer.
+void HideRequestValue(WebRequestBase* a_request, const char* a_field);   // callee at 0x13d4330
+void HideResponseValue(WebRequestBase* a_request, const char* a_field);  // callee at 0x13d45f0
 
 // Starts a JSON object in the text.
 void BeginJsonObject(WebRequestResult* a_body);  // callee at 0x1301070

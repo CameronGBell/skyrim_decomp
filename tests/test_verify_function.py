@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
 import synthetic_pecoff as sp  # noqa: E402
 sys.path.insert(0, str(ROOT / 'tools'))
 import record_store  # noqa: E402
+import unit_build  # noqa: E402
 import verify_function as vf  # noqa: E402
 
 LONG_HEX = re.compile(r'[0-9a-fA-F]{16,}')
@@ -48,11 +49,11 @@ class VerifyFunctionTests(unittest.TestCase):
                                                   'symbols': 'symbols.json', 'manifest': 'manifest.json'}))
         return paths
 
-    def verify(self, paths, image=None, obj=None, diagnostics=None):
+    def verify(self, paths, image=None, obj=None, diagnostics=None, **kwargs):
         report = self.work / 'out' / 'report.json'
         status, text = vf.run(paths['task-file'], obj or paths['candidate.coff'], paths['build-record.json'],
                               image or paths['image.pe'], report,
-                              diagnostics or self.private / 'diagnostics.json')
+                              diagnostics or self.private / 'diagnostics.json', **kwargs)
         return status, text, json.loads(report.read_text())
 
     def assert_no_bytes(self, text):
@@ -91,6 +92,40 @@ class VerifyFunctionTests(unittest.TestCase):
         self.assertIn('PASS', text)
         self.assertIn('not-evaluated', text)
         self.assertNotIn('matched', text.replace('nothing becomes matched', ''))
+        self.assert_no_bytes(text)
+
+    def test_unit_host_writes_the_same_report_and_diagnostics_without_a_child(self):
+        for image in (None, sp.pe_image(patch={0x05: 0x90}), None):
+            paths = self.write_inputs(image=image)
+            report = self.work / 'out/report.json'
+            diagnostics = self.private / 'diagnostics.json'
+            expected = self.verify(paths)
+            files = report.read_bytes(), diagnostics.read_bytes()
+            with mock.patch.object(vf.subprocess, 'run', side_effect=AssertionError):
+                self.assertEqual(self.verify(paths, in_process=True), expected)
+            self.assertEqual((report.read_bytes(), diagnostics.read_bytes()), files)
+
+    def test_unit_host_checks_literal_content_and_refuses_an_unsafe_result(self):
+        paths = self.write_inputs()
+
+        def refuse(report, *_):
+            return dict(report, result='fail', reason='literal-content-mismatch', detail='different data')
+
+        with mock.patch('literal_content.gate_report', refuse):
+            status, _, report = self.verify(paths, in_process=True)
+        self.assertEqual((status, report['reason']), (1, 'literal-content-mismatch'))
+        with mock.patch('literal_content.gate_report', return_value=dict(report, detail='a' * 20)):
+            with self.assertRaisesRegex(ValueError, 'hex run'):
+                self.verify(paths, in_process=True)
+        self.assertFalse((self.work / 'out/report.json').exists())
+
+    def test_unit_host_retries_a_refused_detail_with_the_cli_mask(self):
+        paths = self.constant_inputs()
+        status, text = unit_build.verify_built(ROOT, self.work, paths['candidate.coff'], paths['image.pe'],
+                                               self.private / 'diagnostics.json')
+        report = json.loads((self.work / 'report.json').read_text())
+        self.assertEqual((status, report['reason']), (1, 'unresolved-symbol'))
+        self.assertIn('constant_<hex>', report['detail'])
         self.assert_no_bytes(text)
 
     def test_code_mismatch_summary_has_no_bytes(self):

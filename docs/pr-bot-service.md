@@ -56,10 +56,11 @@ A bot works on up to three PRs at a time unless its operator sets another number
 place to the next PR. In the first hour it is looked at again every one to five minutes; after a review that timed out the
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
 work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
-machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold
-ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
+says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
-and if other PRs are waiting it opens one issue that names the PR and the reason.
+and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
+later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).
 An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. To work on another number at once, set `SR_PRS_AT_ONCE` to `"1"` up to `"6"` in `[extra_env]`; above three, the claim limit
 rises with it to two more than that number. Every PR at once has its own checkout on disk, and all of them share the account's
@@ -128,9 +129,14 @@ python3.13 tools/pr_bot_service.py status
 ~~~
 
 The installer loads a LaunchAgent in the current user's login session. Launchd
-keeps it alive and throttles restarts. The job runs as `ProcessType` `Interactive`, so launchd does not hold back its
-CPU and disk use while the machine is busy. Updates do not rewrite the installed job: a service installed without that
-type gets it from `uninstall`, then `install`. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
+keeps it alive and throttles restarts. By default the job runs as `ProcessType` `Interactive`, so launchd does not hold
+back its CPU and disk use while the machine is busy.
+
+If compiles slow down other work on a shared Mac, put `macos_interactive = false` at the top of `service.toml`,
+before any table such as `[extra_env]`. This omits `ProcessType` and restores launchd's default throttling for the bot
+and its children. Remove the line to restore interactive priority. To apply either change, let active PRs finish,
+then run `python3.13 tools/pr_bot_service.py uninstall` followed by `python3.13 tools/pr_bot_service.py install`.
+Updates and restarts leave the installed job unchanged. [LaunchAgent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)
 
 ## Updates, logs and handover
 
@@ -219,7 +225,9 @@ When Codex reports an account or capacity failure (out of credits, rate limit, e
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
 10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
 the PR back until a new push or a deploy. A timeout makes only
-that PR wait, while other PRs go on. The `agy` backend has no pause.
+that PR wait, while other PRs go on. The `agy` backend pauses the same way after an account or capacity failure, until
+the reset its error names (at most 2 hours, then it is asked again) or for 30 minutes when it names none. PRs that need
+no review go on meanwhile.
 
 ### One PR from a desktop session
 
