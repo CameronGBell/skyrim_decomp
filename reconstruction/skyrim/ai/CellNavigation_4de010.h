@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // NavMesh, BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; guess: these two fit the second base at 0x28 with its count
 // BSNavmesh::IncRef, BSNavmesh::DecRef, BSNavmesh::refCount: GUESS(low)
-// NavMeshForm: STANDIN
-// BSNavmesh::GetID, NavMeshForm, NavMeshForm::formFlags, NavMeshForm::IsDeleted, NavMeshForm::unk08, NavMeshForm::unk14: GUESS(low); the names follow the community BSNavmesh and TESForm
+// NavMeshForm: GUESS(low) STANDIN
+// BSNavmesh::GetID, NavMeshForm::formFlags, NavMeshForm::IsDeleted, NavMeshForm::unk08, NavMeshForm::unk14: GUESS(low); the names follow the community BSNavmesh and TESForm
 // NavMeshTable, NavMeshTable::KeyType, NavMeshTable::ValueType, NavMeshTable::EntryType, NavMeshTable::HashPolicy, NavMeshTable::StorageType: GUESS(low)
 // CellNavigation, PathingEvent: declared in reconstruction/skyrim/ai/Pathing_4d6dc0.h
 // PathingEvent::unk00, PathingEvent::meshes, CellNavigation::meshes, g_navMeshLock31ecc68, a_item, a_mesh, mesh, guard, previous: GUESS(low)
