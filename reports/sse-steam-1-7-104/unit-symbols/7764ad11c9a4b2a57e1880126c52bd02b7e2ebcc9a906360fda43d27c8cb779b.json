@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RenderOcclusion@Precipitation_40f6f0@@QEAAXPEAUShaderConstants_40f6f0@@@Z": {
+      "rva": 4257520,
+      "size": 407
+    },
+    "?g_renderer_3331f40@@3VRenderer_40f6f0@@A": {
+      "rva": 53681984,
+      "size": null
+    },
+    "?Renderer_Lock@Renderer_40f6f0@@QEAAXXZ": {
+      "rva": 16817392,
+      "size": null
+    },
+    "?g_cameraState_33363a0@@3VCameraState_40f6f0@@A": {
+      "rva": 53699488,
+      "size": null
+    },
+    "?SetCameraData@CameraState_40f6f0@@QEAAXPEAVCamera_40f6f0@@I@Z": {
+      "rva": 16893536,
+      "size": null
+    },
+    "?g_cameraOwner_3230740@@3PEAUCameraOwner_40f6f0@@EA": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?g_XMIdentityR0@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28657616,
+      "size": null
+    },
+    "?g_XMIdentityR1@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28657232,
+      "size": null
+    },
+    "?g_XMIdentityR2@DirectX@@3UXMVECTORF32@1@B": {
+      "rva": 28658000,
+      "size": null
+    },
+    "?g_matrix_20d0030@@3UXMMATRIX@DirectX@@A": {
+      "rva": 34406448,
+      "size": null
+    },
+    "?Multiply_410600@@YQ?AUXMMATRIX@DirectX@@U12@AEBU12@@Z": {
+      "rva": 4261376,
+      "size": null
+    },
+    "?g_renderTargets_3335600@@3VRenderTargets_40f6f0@@A": {
+      "rva": 53696000,
+      "size": null
+    },
+    "?SetDepthStencilRenderTarget@RenderTargets_40f6f0@@QEAAXHHH_N@Z": {
+      "rva": 16864880,
+      "size": null
+    },
+    "?SetRenderTarget@RenderTargets_40f6f0@@QEAAXIHI_N@Z": {
+      "rva": 16864688,
+      "size": null
+    },
+    "?RenderCameraView@Camera_40f6f0@@QEAAXPEAVAccumulator_40f6f0@@I@Z": {
+      "rva": 22106672,
+      "size": null
+    },
+    "?RenderFirstPersonView_End@Accumulator_40f6f0@@QEAAX_N@Z": {
+      "rva": 22155984,
+      "size": null
+    },
+    "?ResetAccumulatorState@Accumulator_40f6f0@@QEAAXXZ": {
+      "rva": 22153616,
+      "size": null
+    },
+    "?Renderer_Unlock@Renderer_40f6f0@@QEAAXXZ": {
+      "rva": 16817424,
+      "size": null
+    },
+    "??1?$NiPointer@VCamera_40f6f0@@@@QEAA@XZ": {
+      "rva": 2106384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RenderOcclusion@Precipitation_40f6f0@@QEAAXPEAUShaderConstants_40f6f0@@@Z",
+        "rva": "0x40f6f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderer_3331f40@@3VRenderer_40f6f0@@A",
+        "rva": "0x3331f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Renderer_Lock@Renderer_40f6f0@@QEAAXXZ",
+        "rva": "0x1009cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraState_33363a0@@3VCameraState_40f6f0@@A",
+        "rva": "0x33363a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCameraData@CameraState_40f6f0@@QEAAXPEAVCamera_40f6f0@@I@Z",
+        "rva": "0x101c660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraOwner_3230740@@3PEAUCameraOwner_40f6f0@@EA",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR0@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b547d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR1@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_XMIdentityR2@DirectX@@3UXMVECTORF32@1@B",
+        "rva": "0x1b54950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_matrix_20d0030@@3UXMMATRIX@DirectX@@A",
+        "rva": "0x20d0030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Multiply_410600@@YQ?AUXMMATRIX@DirectX@@U12@AEBU12@@Z",
+        "rva": "0x410600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_renderTargets_3335600@@3VRenderTargets_40f6f0@@A",
+        "rva": "0x3335600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDepthStencilRenderTarget@RenderTargets_40f6f0@@QEAAXHHH_N@Z",
+        "rva": "0x1015670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRenderTarget@RenderTargets_40f6f0@@QEAAXIHI_N@Z",
+        "rva": "0x10155b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RenderCameraView@Camera_40f6f0@@QEAAXPEAVAccumulator_40f6f0@@I@Z",
+        "rva": "0x1515230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RenderFirstPersonView_End@Accumulator_40f6f0@@QEAAX_N@Z",
+        "rva": "0x15212d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResetAccumulatorState@Accumulator_40f6f0@@QEAAXXZ",
+        "rva": "0x1520990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Renderer_Unlock@Renderer_40f6f0@@QEAAXXZ",
+        "rva": "0x1009d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VCamera_40f6f0@@@@QEAA@XZ",
+        "rva": "0x202410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ee416d7c85afb67e59a13fcd3dabfe1e410f04ace0fd4fb4ac8e22957e46d92.json",
+  "versions": [
+    {
+      "sha256": "8ee416d7c85afb67e59a13fcd3dabfe1e410f04ace0fd4fb4ac8e22957e46d92",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?ReplacePathKeys@NiPathInterpolator_f65430@@QEAAXPEAVPosKey_f65430@@IW4KeyType@NiAnimationKey@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiObject@@QEAA@XZ",
+        "??_7NiPosData@@6B@",
+        "?ReplacePosKeys@@YAXPEAVNiPosData@@PEAVPosKey_f65430@@IW4KeyType@NiAnimationKey@@@Z",
+        "?g_keySizeTable@@3QBEB",
+        "?Functionf66a40@NiPathInterpolator_f65430@@QEAAXXZ",
+        "?g_keyCurvatureFunctions331df20@@3QBQ6AMPEAVPosKey_f65430@@I@ZB",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

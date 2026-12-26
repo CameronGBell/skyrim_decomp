@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/45efd5e9739704ad1ad96fe8e84607c3609b1bf4d1425594cf96e16dc2955cec.json",
+  "versions": [
+    {
+      "sha256": "45efd5e9739704ad1ad96fe8e84607c3609b1bf4d1425594cf96e16dc2955cec",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function145f570@@YAPEAVDerived145f570@@AEBV?$shared_ptr@USharedTarget145f570@@@std@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0Composite145f570@@QEAA@XZ",
+        "??_7Mid145f570@@6BBasePrimary145f570@@@",
+        "??_7Mid145f570@@6BBaseMid145f570@@@",
+        "??_7SubMid145f570@@6B@",
+        "??_7MutexHolder145f570@@6B@",
+        "??0Mutex12ed460@@QEAA@XZ",
+        "??_7Derived145f570@@6BBasePrimary145f570@@@",
+        "??_7Derived145f570@@6BBaseMid145f570@@@",
+        "??_7Derived145f570@@6B@",
+        "??1?$shared_ptr@USharedTarget145f570@@@std@@QEAA@XZ",
+        "??1Mid145f570@@QEAA@XZ",
+        "??1SubBase145f570@@UEAA@XZ",
+        "??1MutexHolderBase145f570@@UEAA@XZ"
+      ]
+    }
+  ]
+}

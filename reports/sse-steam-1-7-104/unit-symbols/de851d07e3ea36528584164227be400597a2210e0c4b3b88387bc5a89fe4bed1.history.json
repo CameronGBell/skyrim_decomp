@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de851d07e3ea36528584164227be400597a2210e0c4b3b88387bc5a89fe4bed1.json",
+  "versions": [
+    {
+      "sha256": "de851d07e3ea36528584164227be400597a2210e0c4b3b88387bc5a89fe4bed1",
+      "base": null,
+      "added": [
+        "?Function13c130@@YAPEAPEAXPEAUPtrVector_13c130@@PEAPEAXAEBQEAX@Z",
+        "?AllocBlock_13c130@@YAPEAX_K@Z",
+        "memmove",
+        "?CommitStorage@PtrVector_13c130@@QEAAXPEAPEAX_K1@Z",
+        "?ThrowVectorTooLong_13c130@@YAXXZ"
+      ]
+    }
+  ]
+}

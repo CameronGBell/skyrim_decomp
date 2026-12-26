@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/caad4d0643445653cbd27a4b748b472bd6d970e636164df9658cfc61d18f28c0.json",
+  "versions": [
+    {
+      "sha256": "caad4d0643445653cbd27a4b748b472bd6d970e636164df9658cfc61d18f28c0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSPathingLocation_11b6950@@QEAA@AEBUNiPoint3_11b6950@@AEBV0@@Z",
+        "?GetNavMesh@BSNavmeshInfo_11b6950@@QEBA_NAEAU?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@@Z",
+        "?FindTriangle@BSNavmesh_11b6950@@QEBAGAEBUNiPoint3_11b6950@@@Z",
+        "?g_cellManager_11b6950@@3PEAVBSPathingCellManager_11b6950@@EA",
+        "?g_pathingCellInfoMap_11b6950@@3PEAVPathingCellInfoMap_11b6950@@EA",
+        "?Function11b83e0@BSPathingLocation_11b6950@@QEAAXAEBUNiPoint3_11b6950@@AEBU?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@@Z",
+        "??1?$BSTSmartPointer_11b6950@VBSPathingCell_11b6950@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer_11b6950@VBSNavmesh_11b6950@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eba0dc543ea987372ccd8fb92e1906fa53c42183ee1ed778e139f467dc44f2b7.json",
+  "versions": [
+    {
+      "sha256": "eba0dc543ea987372ccd8fb92e1906fa53c42183ee1ed778e139f467dc44f2b7",
+      "base": null,
+      "added": [
+        "__imp_free",
+        "?Functionea7eb0@@YAXXZ",
+        "?g_pending_ea7eb0@@3PAUPendingEntry_ea7eb0@@A",
+        "?g_slots_ea7eb0@@3PAUSlotEntry_ea7eb0@@A",
+        "?CheckSlot_ea7eb0@@YA_NGGI@Z",
+        "?LockSlots_ea7eb0@@YAHXZ",
+        "?UnlockSlots_ea7eb0@@YAXXZ",
+        "?g_freeFn_ea7eb0@@3P6AXPEAX@ZEA"
+      ]
+    }
+  ]
+}

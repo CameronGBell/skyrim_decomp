@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfa34ff09413a91ccaced31d3c8228288d97b72c37f587ced0caf346a103f8de.json",
+  "versions": [
+    {
+      "sha256": "dfa34ff09413a91ccaced31d3c8228288d97b72c37f587ced0caf346a103f8de",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1BSTaskManager@@UEAA@XZ",
+        "??_7BSTaskManager@@6B@",
+        "?Stop@TaskThread_fc2aa0@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1TaskQueue_fc2aa0@@QEAA@XZ",
+        "??1TaskManagerBase_fc2aa0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/906ac5adc058f79e00868b38980a213c5a77e3ba9d6b88b26a7ca579b8ee403e.json",
+  "versions": [
+    {
+      "sha256": "906ac5adc058f79e00868b38980a213c5a77e3ba9d6b88b26a7ca579b8ee403e",
+      "base": null,
+      "added": [
+        "__imp_strncmp",
+        "??$TraverseScenegraphObjects@UNamedTriangleVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUNamedTriangleVisitor@@@Z",
+        "?GetLength@PooledName_1054aa0@@QEBAIXZ",
+        "?NiRTTI_NiTriShape@@3UNiRTTILink@@B",
+        "?NiRTTI_NiTriStrips@@3UNiRTTILink@@B",
+        "?AddTriangles108b3e0@@YAXPEAX0I@Z"
+      ]
+    }
+  ]
+}

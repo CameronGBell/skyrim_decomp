@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/74908123fce37492e2c07315a2cc206248e31980ddbd40322a6c9377bd3ce29e.json",
+  "versions": [
+    {
+      "sha256": "74908123fce37492e2c07315a2cc206248e31980ddbd40322a6c9377bd3ce29e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function12e3900@@YA?AVServiceResult@@_KPEBDAEBUDownloadOptions1360ce0@@AEAV?$ResponseFactory@UResponse12dab80@@@@@Z",
+        "?IsServiceReady12fce70@@YA_NXZ",
+        "?Fail@Response12dab80@@SA?AVServiceResult@@W4ServiceError@@$$QEAV?$ServiceHolder@UResponse12dab80@@@@@Z",
+        "?FindSession13050d0@@YA?AV?$shared_ptr@VServiceSession@@@std@@_K@Z",
+        "?Function1305bc0@@YA_NV?$shared_ptr@X@std@@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0Operation1360ce0@@QEAA@V?$shared_ptr@VServiceSession@@@std@@PEBDAEBUDownloadOptions1360ce0@@$$QEAV?$ServiceHolder@UResponse12dab80@@@@@Z",
+        "?Destroy@Operation1360ce0@@SAXPEAX@Z",
+        "?GetServiceState12fc5f0@@YAPEAUServiceState@@XZ",
+        "?Post13485b0@ServiceQueue@@QEAA?AVServiceResult@@$$QEAV?$ServiceHolder@VServiceOperation@@@@@Z",
+        "??1?$ServiceHolder@UResponse12dab80@@@@QEAA@XZ",
+        "??1?$shared_ptr@VServiceSession@@@std@@QEAA@XZ",
+        "??1?$ServiceHolder@VOperation1360ce0@@@@QEAA@XZ",
+        "??1?$ServiceHolder@VServiceOperation@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

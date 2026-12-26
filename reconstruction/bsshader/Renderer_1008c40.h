@@ -1,15 +1,19 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; declarations of bscore/AbstractHeap_cebe70.h and unmapped/support/FreeFunction_10149a0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
-// RendererWindow, RenderTargetData, DepthStencilData, RendererData, hWnd, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, renderWindows, renderTargets, depthStencils, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, unknown00, unknown08, unknown0C, unknown20, unknown40, unknown13C: GUESS(low) STANDIN
+// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
+
+#include "../bscore/AbstractHeap_cebe70.h"
+#include "../unmapped/support/FreeFunction_10149a0.h"
 
 struct IUnknown
 {
@@ -74,13 +78,34 @@ namespace BSGraphics
 {
     struct RendererWindow
     {
-        void*                     hWnd;             // 00
-        std::uint8_t              unknown08[0x10];  // 08
-        IDXGISwapChain*           swapChain;        // 18
-        std::uint8_t              unknown20[0x10];  // 20
-        ID3D11RenderTargetView*   renderView;       // 30
-        ID3D11ShaderResourceView* resourceView;     // 38
-        std::uint8_t              unknown40[0x10];  // 40
+        // Clears every member except the unordered access view.
+        RendererWindow()
+            : hWnd(nullptr)
+            , windowX(0)
+            , windowY(0)
+            , windowWidth(0)
+            , windowHeight(0)
+            , swapChain(nullptr)
+            , texture(nullptr)
+            , textureCopy(nullptr)
+            , renderView(nullptr)
+            , resourceView(nullptr)
+            , resourceViewCopy(nullptr)
+        {
+        }
+
+        void*                      hWnd;                 // 00
+        std::int32_t               windowX;              // 08
+        std::int32_t               windowY;              // 0C
+        std::int32_t               windowWidth;          // 10
+        std::int32_t               windowHeight;         // 14
+        IDXGISwapChain*            swapChain;            // 18
+        ID3D11Texture2D*           texture;              // 20
+        ID3D11Texture2D*           textureCopy;          // 28
+        ID3D11RenderTargetView*    renderView;           // 30
+        ID3D11ShaderResourceView*  resourceView;         // 38
+        ID3D11ShaderResourceView*  resourceViewCopy;     // 40
+        ID3D11UnorderedAccessView* unorderedAccessView;  // 48
     };
     static_assert(sizeof(RendererWindow) == 0x50, "RendererWindow size");
     static_assert(offsetof(RendererWindow, swapChain) == 0x18, "swapChain offset");
@@ -100,6 +125,16 @@ namespace BSGraphics
 
     struct DepthStencilData
     {
+        // Clears the texture and all of its views.
+        DepthStencilData()
+            : texture(nullptr)
+            , depthSRV(nullptr)
+            , stencilSRV(nullptr)
+        {
+            std::memset(views, 0, sizeof(views));
+            std::memset(readOnlyViews, 0, sizeof(readOnlyViews));
+        }
+
         ID3D11Texture2D*          texture;           // 00
         ID3D11DepthStencilView*   views[8];          // 08
         ID3D11DepthStencilView*   readOnlyViews[8];  // 48
@@ -111,13 +146,66 @@ namespace BSGraphics
     static_assert(offsetof(DepthStencilData, depthSRV) == 0x88, "depthSRV offset");
     static_assert(offsetof(DepthStencilData, stencilSRV) == 0x90, "stencilSRV offset");
 
+    struct CubemapRenderTargetData
+    {
+        ID3D11Texture2D*          texture;         // 00
+        ID3D11RenderTargetView*   cubeSideRTV[6];  // 08
+        ID3D11ShaderResourceView* SRV;             // 38
+    };
+    static_assert(sizeof(CubemapRenderTargetData) == 0x40, "CubemapRenderTargetData size");
+
+    // A refresh rate as a fraction.
+    struct RefreshRate
+    {
+        std::uint32_t numerator;    // 0
+        std::uint32_t denominator;  // 4
+    };
+
     struct RendererData
     {
-        std::uint8_t     unknown00[0x48];     // 0000
-        RendererWindow   renderWindows[32];   // 0048
-        RenderTargetData renderTargets[116];  // 0A48
-        DepthStencilData depthStencils[12];   // 2008
+        RendererData();  // compared: 0x1013cf0
+
+        // Empties every table of render targets and sets the clear colour to zero.
+        void ClearTables()
+        {
+            std::memset(renderTargets, 0, sizeof(renderTargets));
+            // NOTE: original clears the depth tables twice when the renderer is made: every entry clears itself first, and
+            // then all tables are cleared here together.
+            std::memset(depthStencils, 0, sizeof(depthStencils));
+            std::memset(cubemapRenderTargets, 0, sizeof(cubemapRenderTargets));
+            std::memset(texture3DRenderTargets, 0, sizeof(texture3DRenderTargets));
+            std::memset(clearColor, 0, sizeof(clearColor));
+        }
+
+        std::uint32_t           adapter;                    // 0000
+        RefreshRate             desiredRefreshRate;         // 0004
+        RefreshRate             actualRefreshRate;          // 000C
+        std::uint32_t           scaleMode;                  // 0014
+        std::uint32_t           scanlineOrdering;           // 0018
+        std::uint32_t           isNotWindowed;              // 001C
+        bool                    fullScreen;                 // 0020
+        bool                    borderlessDisplay;          // 0021
+        bool                    readOnlyDepth;              // 0022
+        bool                    instantiated;               // 0023
+        bool                    requestedWindowSizeChange;  // 0024
+        bool                    unk25;                      // 0025
+        std::uint32_t           newWidth;                   // 0028
+        std::uint32_t           newHeight;                  // 002C
+        std::uint32_t           presentInterval;            // 0030
+        void*                   forwarder;                  // 0038
+        ID3D11DeviceContext*    context;                    // 0040
+        RendererWindow          renderWindows[32];          // 0048
+        RenderTargetData        renderTargets[116];         // 0A48
+        DepthStencilData        depthStencils[12];          // 2008
+        CubemapRenderTargetData cubemapRenderTargets[1];    // 2728
+        Group10149a0            texture3DRenderTargets[3];  // 2768
+        float                   clearColor[4];              // 27C8
+        std::uint8_t            clearStencil;               // 27D8
+        BSCriticalSection       lock;                       // 27E0
     };
+    static_assert(offsetof(RendererData, texture3DRenderTargets) == 0x2768, "texture3DRenderTargets offset");
+    static_assert(offsetof(RendererData, clearColor) == 0x27C8, "clearColor offset");
+    static_assert(offsetof(RendererData, lock) == 0x27E0, "lock offset");
     static_assert(offsetof(RendererData, renderWindows) == 0x0048, "renderWindows offset");
     static_assert(offsetof(RendererData, renderTargets) == 0x0A48, "renderTargets offset");
     static_assert(offsetof(RendererData, depthStencils) == 0x2008, "depthStencils offset");

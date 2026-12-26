@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb8cdbc2906aec93edf01c23e60cab92d0dc472da92d6152cfc20b24764b05b8.json",
+  "versions": [
+    {
+      "sha256": "eb8cdbc2906aec93edf01c23e60cab92d0dc472da92d6152cfc20b24764b05b8",
+      "base": null,
+      "added": [
+        "?Function9139b0@@YAXPEAUMenu_9139b0@@@Z",
+        "?GetSelectedItem@ItemList_9139b0@@QEAAPEAUSelectedItem_9139b0@@XZ",
+        "?CanFavorite@Form_9139b0@@QEBA_NXZ",
+        "?g_player_9139b0@@3PEAUPlayer_9139b0@@EA",
+        "?GetInventoryChanges@Player_9139b0@@QEAAPEAUInventoryChanges_9139b0@@XZ",
+        "?GetFavoriteExtra@EntryData_9139b0@@QEBAPEAXXZ",
+        "?RemoveFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z",
+        "?SetFavorite@InventoryChanges_9139b0@@QEAAXPEAUEntryData_9139b0@@PEAX@Z",
+        "?UpdateEquip@Process_9139b0@@QEAAXI@Z",
+        "?g_soundName_9139b0@@3PADA",
+        "?PlaySound_9139b0@@YAXPEBD@Z",
+        "?Update@ItemList_9139b0@@QEAAXPEAUPlayer_9139b0@@@Z",
+        "?g_message_9139b0@@3PEADEA",
+        "?g_errorFmt_9139b0@@3PADA",
+        "?ShowMessage_9139b0@@YAXPEBD0_N@Z"
+      ]
+    }
+  ]
+}

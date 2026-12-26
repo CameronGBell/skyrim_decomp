@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9f1bba4783dc5d421f6f9fcbe49ff42ba071b87da17b5753d3e1084dfc720f57.json",
+  "versions": [
+    {
+      "sha256": "9f1bba4783dc5d421f6f9fcbe49ff42ba071b87da17b5753d3e1084dfc720f57",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "?LoadMotor@hkConstraintCinfo@@QEAAPEAVhkpConstraintMotor@@AEAVNiStream@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0SpringDamperMotor_10912f0@@QEAA@XZ",
+        "?LoadBinary@SpringDamperMotor_10912f0@@QEAAXAEAVNiStream@@@Z",
+        "??0VelocityMotor_10912f0@@QEAA@XZ",
+        "?LoadBinary@VelocityMotor_10912f0@@QEAAXAEAVNiStream@@@Z",
+        "??0PositionMotor_10912f0@@QEAA@XZ",
+        "?LoadBinary@PositionMotor_10912f0@@QEAAXAEAVNiStream@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3PositionMotor_10912f0@@SAXPEAX_K@Z",
+        "??3VelocityMotor_10912f0@@SAXPEAX_K@Z",
+        "??3SpringDamperMotor_10912f0@@SAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

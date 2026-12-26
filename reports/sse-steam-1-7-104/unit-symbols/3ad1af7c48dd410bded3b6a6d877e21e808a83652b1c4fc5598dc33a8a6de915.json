@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiona240a0@@YAXPEAUVm_a240a0@@IPEAXPEAURef_a240a0@@@Z": {
+      "rva": 10633376,
+      "size": 249
+    },
+    "?g_nullHandle_a240a0@@3IA": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?GetWorldSpace@Ref_a240a0@@QEAAPEAXXZ": {
+      "rva": 3096064,
+      "size": null
+    },
+    "?CreateRefHandle@Ref_a240a0@@QEAAPEAIPEAI@Z": {
+      "rva": 3104960,
+      "size": null
+    },
+    "?g_player_a240a0@@3PEAUPlayer_a240a0@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?RequestTeleport@Player_a240a0@@QEAAXPEBUTeleportParams_a240a0@@@Z": {
+      "rva": 7618128,
+      "size": null
+    },
+    "?g_errMsg_a240a0@@3QBDB": {
+      "rva": 26867464,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiona240a0@@YAXPEAUVm_a240a0@@IPEAXPEAURef_a240a0@@@Z",
+        "rva": "0xa240a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_nullHandle_a240a0@@3IA",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace@Ref_a240a0@@QEAAPEAXXZ",
+        "rva": "0x2f3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle@Ref_a240a0@@QEAAPEAIPEAI@Z",
+        "rva": "0x2f60c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player_a240a0@@3PEAUPlayer_a240a0@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RequestTeleport@Player_a240a0@@QEAAXPEBUTeleportParams_a240a0@@@Z",
+        "rva": "0x743e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_errMsg_a240a0@@3QBDB",
+        "rva": "0x199f708",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

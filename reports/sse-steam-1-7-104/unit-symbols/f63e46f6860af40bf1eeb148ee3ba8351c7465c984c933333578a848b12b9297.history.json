@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f63e46f6860af40bf1eeb148ee3ba8351c7465c984c933333578a848b12b9297.json",
+  "versions": [
+    {
+      "sha256": "f63e46f6860af40bf1eeb148ee3ba8351c7465c984c933333578a848b12b9297",
+      "base": null,
+      "added": [
+        "?FindTreeNode@TreeBinLookup_1191530@@QEBAPEAUTreeBinNode_1191530@@_K@Z",
+        "?g_upperBits1ab7ad0@Scaleform@@3QBEB"
+      ]
+    }
+  ]
+}

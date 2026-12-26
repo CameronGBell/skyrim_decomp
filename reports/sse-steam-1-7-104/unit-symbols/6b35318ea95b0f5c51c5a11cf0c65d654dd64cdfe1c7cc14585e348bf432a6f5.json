@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function133ef10@@YA?AVOperation133ef10@@PEAVFactory133ef10@@@Z": {
+      "rva": 20180752,
+      "size": 354
+    },
+    "??0Operation133ef10@@QEAA@_K@Z": {
+      "rva": 19846448,
+      "size": null
+    },
+    "?GetResponseQueues_133f250@@YA?AVQueuesHandle133ef10@@XZ": {
+      "rva": 20181584,
+      "size": null
+    },
+    "?Enter_12ed490@QueueLock133ef10@@QEAAXXZ": {
+      "rva": 19846288,
+      "size": null
+    },
+    "??$_Emplace_reallocate@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@@?$vector@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@V?$StdAllocator12dba20@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@@@@std@@QEAAPEAV?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@QEAV2@$$QEAV2@@Z": {
+      "rva": 19774480,
+      "size": null
+    },
+    "?Leave_12ed4a0@QueueLock133ef10@@QEAAXXZ": {
+      "rva": 19846304,
+      "size": null
+    },
+    "??1?$ResponseHolder133ef10@VResponse133ef10@@@@QEAA@XZ": {
+      "rva": 20179040,
+      "size": null
+    },
+    "??1Operation133ef10@@UEAA@XZ": {
+      "rva": 19406720,
+      "size": null
+    },
+    "??1?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@QEAA@XZ": {
+      "rva": 19778112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function133ef10@@YA?AVOperation133ef10@@PEAVFactory133ef10@@@Z",
+        "rva": "0x133ef10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Operation133ef10@@QEAA@_K@Z",
+        "rva": "0x12ed530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetResponseQueues_133f250@@YA?AVQueuesHandle133ef10@@XZ",
+        "rva": "0x133f250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Enter_12ed490@QueueLock133ef10@@QEAAXXZ",
+        "rva": "0x12ed490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@@?$vector@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@V?$StdAllocator12dba20@V?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@@@@std@@QEAAPEAV?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@QEAV2@$$QEAV2@@Z",
+        "rva": "0x12dbc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Leave_12ed4a0@QueueLock133ef10@@QEAAXXZ",
+        "rva": "0x12ed4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ResponseHolder133ef10@VResponse133ef10@@@@QEAA@XZ",
+        "rva": "0x133e860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Operation133ef10@@UEAA@XZ",
+        "rva": "0x1281f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ResponseHolder133ef10@VQueuedResponse133ef10@@@@QEAA@XZ",
+        "rva": "0x12dca40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

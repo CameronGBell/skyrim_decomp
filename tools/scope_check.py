@@ -43,7 +43,9 @@ def removed_header_includes(repo, base, head):
     hits = []
     for start in range(0, len(wanted), 200):  # a command line has a length limit
         terms = [arg for term in wanted[start:start + 200] for arg in ('-e', term)]
-        out = git('grep', '--no-color', '-I', '-F', *terms, base, '--', 'reconstruction', ok=(0, 1))
+        # The split below needs `rev:path:text`; a user's grep.lineNumber or grep.column would add fields.
+        out = git('grep', '--no-color', '--no-line-number', '--no-column', '-I', '-F', *terms, base, '--',
+                  'reconstruction', ok=(0, 1))
         hits += (out or '').splitlines()
     texts = {}
     for hit in hits:

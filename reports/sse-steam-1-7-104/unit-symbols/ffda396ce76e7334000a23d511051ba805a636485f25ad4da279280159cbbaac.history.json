@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ffda396ce76e7334000a23d511051ba805a636485f25ad4da279280159cbbaac.json",
+  "versions": [
+    {
+      "sha256": "ffda396ce76e7334000a23d511051ba805a636485f25ad4da279280159cbbaac",
+      "base": null,
+      "added": [
+        "?Function8c9d50@@YAIPEAUPolicy_8c9d50@@AEBULocation_8c9d50@@@Z",
+        "?g_radius_8c9d50@@3MA",
+        "?HashKey_8c9d50@@YAXAEAII@Z"
+      ]
+    }
+  ]
+}

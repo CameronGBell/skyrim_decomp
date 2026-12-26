@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8aaba47ff3276e47af50ef8e67d549e079a3ea5e718ba81b9ee59e164e67a984.json",
+  "versions": [
+    {
+      "sha256": "8aaba47ff3276e47af50ef8e67d549e079a3ea5e718ba81b9ee59e164e67a984",
+      "base": null,
+      "added": [
+        "local-bluaucyl-yiau4kxk-kkqbz74q-anocupfd-6jb5tsqu-dvm5crro-ulkq",
+        "_Init_thread_epoch",
+        "?g_PathingRequestFlyKey_31ee958@@3IA",
+        "?kPathingRequestFlyName_18df450@@3QBDB",
+        "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VPathingRequestFly@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@",
+        "local-6lqqjauy-5ebakmkb-k2c6dpgz-3x32b2ey-swbohrx3-buvxr34a-4mha",
+        "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4V2@A",
+        "?Function4e33a0@Function_4e33a0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterSmartPtrDerivedPathingType_1c710@VPathingRequestFly@@VBSPathingRequest@@$0EA@@@6B@",
+        "local-tnkv64ll-elllxlbr-rvx6o5cf-nwhnfiwn-lq5fpmnt-zifn7qz6-u7wa",
+        "atexit",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b32b8@@3PAPEAXA",
+        "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ@YAXXZ",
+        "_Init_thread_footer",
+        "??1?$BSTDerivedCreator@VPathingRequestFly@@VBSPathingRequest@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

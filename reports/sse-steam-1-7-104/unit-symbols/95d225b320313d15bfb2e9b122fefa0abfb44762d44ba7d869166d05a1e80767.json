@@ -1,0 +1,947 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?BuildTree@CombatBehaviorTreeFlight@@UEAAXXZ": {
+      "rva": 9097664,
+      "size": 5573
+    },
+    "?g_setting20a2990@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34220432,
+      "size": null
+    },
+    "?g_setting20a2978@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34220408,
+      "size": null
+    },
+    "?Function673bb0@Actor@@QEAA_NXZ": {
+      "rva": 6765488,
+      "size": null
+    },
+    "??$CreateNode@VCombatBehaviorOrbit@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ": {
+      "rva": 9104592,
+      "size": null
+    },
+    "?kText_1960640@@3QBDB": {
+      "rva": 26609216,
+      "size": null
+    },
+    "??0TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@PEBDPEAVCombatBehaviorTreeNode@@@Z": {
+      "rva": 8863808,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??0CombatBehaviorTreeNode@@QEAA@XZ": {
+      "rva": 8868592,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorLand@@@@6B@": {
+      "rva": 26611528,
+      "size": null
+    },
+    "?kText_1960630@@3QBDB": {
+      "rva": 26609200,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLandNearby@@M@@6B@": {
+      "rva": 26611440,
+      "size": null
+    },
+    "?kText_1960620@@3QBDB": {
+      "rva": 26609184,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLand@@M@@6B@": {
+      "rva": 26611264,
+      "size": null
+    },
+    "?kText_1803ff0@@3QBDB": {
+      "rva": 25182192,
+      "size": null
+    },
+    "??$CreateNode@V?$CombatBehaviorFallbackSelector@VNextChildSelector@@@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ": {
+      "rva": 8944048,
+      "size": null
+    },
+    "?kText_1960610@@3QBDB": {
+      "rva": 26609168,
+      "size": null
+    },
+    "?Function8b0db0@ActorState@@QEBA?AW4FLY_STATE@@XZ": {
+      "rva": 9113008,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeCondition@V?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@": {
+      "rva": 26611088,
+      "size": null
+    },
+    "?kText_1960600@@3QBDB": {
+      "rva": 26609152,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorRepeat@@W4FLAGS@1@@@6B@": {
+      "rva": 26611000,
+      "size": null
+    },
+    "?kText_19605e8@@3QBDB": {
+      "rva": 26609128,
+      "size": null
+    },
+    "??$CreateNode@VCombatBehaviorSequence@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ": {
+      "rva": 8882032,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA_NXZ@@@@@@6B@": {
+      "rva": 26612104,
+      "size": null
+    },
+    "?Function8b0dc0@ActorState@@QEBA_NXZ": {
+      "rva": 9113024,
+      "size": null
+    },
+    "?kText_19605d0@@3QBDB": {
+      "rva": 26609104,
+      "size": null
+    },
+    "??0BSFixedString@@QEAA@PEBD@Z": {
+      "rva": 15404944,
+      "size": null
+    },
+    "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z": {
+      "rva": 15405648,
+      "size": null
+    },
+    "??1BSFixedString@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?kValueNodeFormat_1959108@@3QBDB": {
+      "rva": 26579208,
+      "size": null
+    },
+    "?Function118990@@YAHPEAD_KPEBDZZ": {
+      "rva": 1149328,
+      "size": null
+    },
+    "??$CreateNode@VCombatBehaviorTakeoff@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ": {
+      "rva": 9104736,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@": {
+      "rva": 26612008,
+      "size": null
+    },
+    "?kText_19605c0@@3QBDB": {
+      "rva": 26609088,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorFlyingAttack@@@@6B@": {
+      "rva": 26610912,
+      "size": null
+    },
+    "?Function8f2490@@YAMPEAVActor@@@Z": {
+      "rva": 9381008,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeValueNodeT@MV?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@6B@": {
+      "rva": 26587984,
+      "size": null
+    },
+    "?kText_19605b0@@3QBDB": {
+      "rva": 26609072,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorPerchAttack@@@@6B@": {
+      "rva": 26610736,
+      "size": null
+    },
+    "?Function8f2420@@YAMPEAVActor@@@Z": {
+      "rva": 9380896,
+      "size": null
+    },
+    "?kText_19605a0@@3QBDB": {
+      "rva": 26609056,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorDiveBomb@@@@6B@": {
+      "rva": 26610560,
+      "size": null
+    },
+    "?Function8f2310@@YAMPEAVActor@@@Z": {
+      "rva": 9380624,
+      "size": null
+    },
+    "?kText_1960590@@3QBDB": {
+      "rva": 26609040,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorHover@@@@6B@": {
+      "rva": 26610384,
+      "size": null
+    },
+    "?Function8f2340@@YAMPEAVActor@@@Z": {
+      "rva": 9380672,
+      "size": null
+    },
+    "?kText_18c8898@@3QBDB": {
+      "rva": 25987224,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorGroundAttack@@@@6B@": {
+      "rva": 26610208,
+      "size": null
+    },
+    "?Function8f23b0@@YAMPEAVActor@@@Z": {
+      "rva": 9380784,
+      "size": null
+    },
+    "?kText_1960580@@3QBDB": {
+      "rva": 26609024,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorFallbackSelector@VWeightedRandomChildSelector@@@@@@6B@": {
+      "rva": 26610032,
+      "size": null
+    },
+    "?kText_1960570@@3QBDB": {
+      "rva": 26609008,
+      "size": null
+    },
+    "?kText_18c88bc@@3QBDB": {
+      "rva": 25987260,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@": {
+      "rva": 26611920,
+      "size": null
+    },
+    "?kText_1960560@@3QBDB": {
+      "rva": 26608992,
+      "size": null
+    },
+    "?kConditionalNodeFormat_19582a8@@3QBDB": {
+      "rva": 26575528,
+      "size": null
+    },
+    "?AddChild@CombatBehaviorTreeHeapNode@@QEAAXPEAVCombatBehaviorTreeNode@@@Z": {
+      "rva": 8868752,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbitDistant@@@@6B@": {
+      "rva": 26609680,
+      "size": null
+    },
+    "?Function8ae790@@YA_NPEAVActor@@0@Z": {
+      "rva": 9103248,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorFunc2@P6A_NPEAVActor@@0@ZVCombatBehaviorAttacker@CombatBehaviorTree@@VCombatBehaviorTarget@3@@@VOpNot@@@@@@@@6B@": {
+      "rva": 26611832,
+      "size": null
+    },
+    "?kText_1960550@@3QBDB": {
+      "rva": 26608976,
+      "size": null
+    },
+    "?kText_1960530@@3QBDB": {
+      "rva": 26608944,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorRepeat@@@@6B@": {
+      "rva": 26137200,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VActor@@P81@EAA_NXZ@@@@@@6B@": {
+      "rva": 26611736,
+      "size": null
+    },
+    "?kText_1960520@@3QBDB": {
+      "rva": 26608928,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeNodeObject1@V?$CombatBehaviorDynamicSelector@VConditionalChildSelector@@@@M@@6B@": {
+      "rva": 26609504,
+      "size": null
+    },
+    "?kText_1960510@@3QBDB": {
+      "rva": 26608912,
+      "size": null
+    },
+    "?Function8ae7d0@@YA_NPEAVActor@@@Z": {
+      "rva": 9103312,
+      "size": null
+    },
+    "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@6B@": {
+      "rva": 26611648,
+      "size": null
+    },
+    "?kText_1960508@@3QBDB": {
+      "rva": 26608904,
+      "size": null
+    },
+    "?kText_19604f8@@3QBDB": {
+      "rva": 26608888,
+      "size": null
+    },
+    "??6TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 8863312,
+      "size": null
+    },
+    "??ATreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z": {
+      "rva": 8863456,
+      "size": null
+    },
+    "?GetNode@TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAPEAVCombatBehaviorTreeNode@@XZ": {
+      "rva": 8863504,
+      "size": null
+    },
+    "?CreateTree@CombatBehaviorTree_8c4bd0@@QEAAXPEAVCombatBehaviorTreeNode@@@Z": {
+      "rva": 8864176,
+      "size": null
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "??1TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@XZ": {
+      "rva": 5631296,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildTree@CombatBehaviorTreeFlight@@UEAAXXZ",
+        "rva": "0x8ad1c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20a2990@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a2990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_setting20a2978@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a2978",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function673bb0@Actor@@QEAA_NXZ",
+        "rva": "0x673bb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CreateNode@VCombatBehaviorOrbit@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "rva": "0x8aecd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960640@@3QBDB",
+        "rva": "0x1960640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@PEBDPEAVCombatBehaviorTreeNode@@@Z",
+        "rva": "0x874040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CombatBehaviorTreeNode@@QEAA@XZ",
+        "rva": "0x8752f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorLand@@@@6B@",
+        "rva": "0x1960f48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960630@@3QBDB",
+        "rva": "0x1960630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLandNearby@@M@@6B@",
+        "rva": "0x1960ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960620@@3QBDB",
+        "rva": "0x1960620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorLand@@M@@6B@",
+        "rva": "0x1960e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1803ff0@@3QBDB",
+        "rva": "0x1803ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CreateNode@V?$CombatBehaviorFallbackSelector@VNextChildSelector@@@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "rva": "0x8879b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960610@@3QBDB",
+        "rva": "0x1960610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8b0db0@ActorState@@QEBA?AW4FLY_STATE@@XZ",
+        "rva": "0x8b0db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeCondition@V?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@",
+        "rva": "0x1960d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960600@@3QBDB",
+        "rva": "0x1960600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorRepeat@@W4FLAGS@1@@@6B@",
+        "rva": "0x1960d38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19605e8@@3QBDB",
+        "rva": "0x19605e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CreateNode@VCombatBehaviorSequence@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "rva": "0x878770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA_NXZ@@@@@@6B@",
+        "rva": "0x1961188",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8b0dc0@ActorState@@QEBA_NXZ",
+        "rva": "0x8b0dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19605d0@@3QBDB",
+        "rva": "0x19605d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSFixedString@@QEAA@PEBD@Z",
+        "rva": "0xeb0f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "rva": "0xeb1250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSFixedString@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kValueNodeFormat_1959108@@3QBDB",
+        "rva": "0x1959108",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function118990@@YAHPEAD_KPEBDZZ",
+        "rva": "0x118990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CreateNode@VCombatBehaviorTakeoff@@@CombatBehaviorTree_8c4bd0@@SAPEAVCombatBehaviorTreeNode@@XZ",
+        "rva": "0x8aed60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@",
+        "rva": "0x1961128",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19605c0@@3QBDB",
+        "rva": "0x19605c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorFlyingAttack@@@@6B@",
+        "rva": "0x1960ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f2490@@YAMPEAVActor@@@Z",
+        "rva": "0x8f2490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeValueNodeT@MV?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@6B@",
+        "rva": "0x195b350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19605b0@@3QBDB",
+        "rva": "0x19605b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorPerchAttack@@@@6B@",
+        "rva": "0x1960c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f2420@@YAMPEAVActor@@@Z",
+        "rva": "0x8f2420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19605a0@@3QBDB",
+        "rva": "0x19605a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorDiveBomb@@@@6B@",
+        "rva": "0x1960b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f2310@@YAMPEAVActor@@@Z",
+        "rva": "0x8f2310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960590@@3QBDB",
+        "rva": "0x1960590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorHover@@@@6B@",
+        "rva": "0x1960ad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f2340@@YAMPEAVActor@@@Z",
+        "rva": "0x8f2340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c8898@@3QBDB",
+        "rva": "0x18c8898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorGroundAttack@@@@6B@",
+        "rva": "0x1960a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f23b0@@YAMPEAVActor@@@Z",
+        "rva": "0x8f23b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960580@@3QBDB",
+        "rva": "0x1960580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorFallbackSelector@VWeightedRandomChildSelector@@@@@@6B@",
+        "rva": "0x1960970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960570@@3QBDB",
+        "rva": "0x1960570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_18c88bc@@3QBDB",
+        "rva": "0x18c88bc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VActor@@P8ActorState@@EBA?AW4FLY_STATE@@XZ@@W4FLY_STATE@@VOpEquals@@@@@@@@6B@",
+        "rva": "0x19610d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960560@@3QBDB",
+        "rva": "0x1960560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kConditionalNodeFormat_19582a8@@3QBDB",
+        "rva": "0x19582a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddChild@CombatBehaviorTreeHeapNode@@QEAAXPEAVCombatBehaviorTreeNode@@@Z",
+        "rva": "0x875390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbitDistant@@@@6B@",
+        "rva": "0x1960810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8ae790@@YA_NPEAVActor@@0@Z",
+        "rva": "0x8ae790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorFunc2@P6A_NPEAVActor@@0@ZVCombatBehaviorAttacker@CombatBehaviorTree@@VCombatBehaviorTarget@3@@@VOpNot@@@@@@@@6B@",
+        "rva": "0x1961078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960550@@3QBDB",
+        "rva": "0x1960550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960530@@3QBDB",
+        "rva": "0x1960530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorRepeat@@@@6B@",
+        "rva": "0x18ed270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VActor@@P81@EAA_NXZ@@@@@@6B@",
+        "rva": "0x1961018",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960520@@3QBDB",
+        "rva": "0x1960520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeNodeObject1@V?$CombatBehaviorDynamicSelector@VConditionalChildSelector@@@@M@@6B@",
+        "rva": "0x1960760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960510@@3QBDB",
+        "rva": "0x1960510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8ae7d0@@YA_NPEAVActor@@@Z",
+        "rva": "0x8ae7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@6B@",
+        "rva": "0x1960fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_1960508@@3QBDB",
+        "rva": "0x1960508",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText_19604f8@@3QBDB",
+        "rva": "0x19604f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??6TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x873e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??ATreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAAEAV01@AEBV01@@Z",
+        "rva": "0x873ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNode@TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAAPEAVCombatBehaviorTreeNode@@XZ",
+        "rva": "0x873f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateTree@CombatBehaviorTree_8c4bd0@@QEAAXPEAVCombatBehaviorTreeNode@@@Z",
+        "rva": "0x8741b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1TreeBuilder@CombatBehaviorTree_8c4bd0@@QEAA@XZ",
+        "rva": "0x55ed40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

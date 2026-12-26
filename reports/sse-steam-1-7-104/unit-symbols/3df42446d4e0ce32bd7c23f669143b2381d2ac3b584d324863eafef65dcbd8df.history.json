@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3df42446d4e0ce32bd7c23f669143b2381d2ac3b584d324863eafef65dcbd8df.json",
+  "versions": [
+    {
+      "sha256": "3df42446d4e0ce32bd7c23f669143b2381d2ac3b584d324863eafef65dcbd8df",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateClone@NiLookAtInterpolator_f7fcc0@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiLookAtInterpolator_f7fcc0@@QEAA@PEAVNiAVObject@@I_N@Z",
+        "?CopyMembers@NiInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?g_fixedString331d820@@3VBSFixedString@@A",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?NiObjectClone_edc850@@YAPEAVNiObject@@PEAV1@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

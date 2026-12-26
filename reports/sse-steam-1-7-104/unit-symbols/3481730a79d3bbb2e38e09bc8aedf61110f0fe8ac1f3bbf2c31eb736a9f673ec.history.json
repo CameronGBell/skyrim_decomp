@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3481730a79d3bbb2e38e09bc8aedf61110f0fe8ac1f3bbf2c31eb736a9f673ec.json",
+  "versions": [
+    {
+      "sha256": "3481730a79d3bbb2e38e09bc8aedf61110f0fe8ac1f3bbf2c31eb736a9f673ec",
+      "base": null,
+      "added": [
+        "?ClearFilterBit14@RagdollOwner_1060370@@QEAAXXZ",
+        "?GetCollidableRW@bhkWorldObject@@QEAAPEAUhkpLinkedCollidable@@XZ",
+        "?UpdateCollisionFilter@bhkWorldObject@@QEAAXXZ"
+      ]
+    }
+  ]
+}

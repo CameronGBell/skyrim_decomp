@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e96493b1d3d18df1f621b09c873bc77a4bb78f541bc5b4c34297f7eb1398fac.json",
+  "versions": [
+    {
+      "sha256": "9e96493b1d3d18df1f621b09c873bc77a4bb78f541bc5b4c34297f7eb1398fac",
+      "base": null,
+      "added": [
+        "local-6ieqf75p-wqverdvj-rmfsqziv-oed6iqn7-vavpsumv-brbmddyf-lzwq",
+        "?GetCombatPathingRequestStandardClassKey_8e7cf0@@YAIXZ",
+        "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VCombatPathingRequestStandard@@VBSPathingRequest@@@@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@6B@",
+        "local-auyxeww2-htv4vnlf-ccncc4fv-yvhzpnfh-ijs4zhyj-tri4t6js-tynq",
+        "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ",
+        "?Function4e33a0@Function_4e33a0@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "??_7?$AutoRegisterSmartPtrDerivedPathingType_a8000@VCombatPathingRequestStandard@@VBSPathingRequest@@$0EA@@@6B@",
+        "local-yo6ay3g3-qebn2unk-epqnr542-y35w7orz-ynfxltza-k6s3s6vz-ccsa",
+        "atexit",
+        "??1?$BSTDerivedCreator@VCombatPathingRequestStandard@@VBSPathingRequest@@@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

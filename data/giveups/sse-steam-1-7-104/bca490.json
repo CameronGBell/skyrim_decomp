@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "value built field by field and as one aggregate",
+        "whole entry built first and copied",
+        "sorted search as array method or helper with index out-parameter"
+      ],
+      "still_differs": "calls, branches and store order agree; the pushed value's stack home is one slot lower",
+      "suspected_cause": "the original builds a whole entry whose priority store is dropped; also the graph model needs an array member at its recorded offset",
+      "best_similarity": 96.44,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

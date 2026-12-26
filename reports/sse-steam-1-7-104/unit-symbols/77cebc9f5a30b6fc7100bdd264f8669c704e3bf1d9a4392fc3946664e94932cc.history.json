@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77cebc9f5a30b6fc7100bdd264f8669c704e3bf1d9a4392fc3946664e94932cc.json",
+  "versions": [
+    {
+      "sha256": "77cebc9f5a30b6fc7100bdd264f8669c704e3bf1d9a4392fc3946664e94932cc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0BhkContactCollector_105dbf0@@QEAA@MI@Z",
+        "??1BhkContactCollector_105dbf0@@QEAA@XZ",
+        "??_7hkpAllCdPointCollector@@6B@",
+        "?Create@BhkContactCollector_105dbf0@@QEAAXMI@Z",
+        "??1hkpAllCdPointCollector@@UEAA@XZ",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

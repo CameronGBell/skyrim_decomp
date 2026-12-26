@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/24ded6b16429fb940bbc49c05aeb35cf554efa55a243b79ab5ec78c14ef9c3eb.json",
+  "versions": [
+    {
+      "sha256": "24ded6b16429fb940bbc49c05aeb35cf554efa55a243b79ab5ec78c14ef9c3eb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?OpenResource@BSResource@@YA?AW4ErrorCode@1@AEBUID@1@AEAVStreamPtr@1@@Z",
+        "??0LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ",
+        "?Functionec8a60@BSResource@@YA_NAEAULocationCursor_ece9b0@1@AEBUID@1@AEAVStreamPtr@1@AEAI@Z",
+        "??1LockedLocationCursor_ece9b0@BSResource@@QEAA@XZ",
+        "??1StreamPtr@BSResource@@QEAA@XZ"
+      ]
+    }
+  ]
+}

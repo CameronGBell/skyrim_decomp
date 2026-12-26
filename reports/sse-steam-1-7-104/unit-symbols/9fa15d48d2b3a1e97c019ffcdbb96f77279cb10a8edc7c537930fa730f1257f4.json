@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1RaceSexMenu@@UEAA@XZ": {
+      "rva": 9861952,
+      "size": 493
+    },
+    "??_7RaceSexMenu@@6BRaceSexMenuBase@@@": {
+      "rva": 26734000,
+      "size": null
+    },
+    "??_7RaceSexMenu@@6BRaceSexMenuHandler@@@": {
+      "rva": 26734080,
+      "size": null
+    },
+    "?Close@RaceSexMenu@@QEAAXXZ": {
+      "rva": 6537072,
+      "size": null
+    },
+    "?RaceSexMenuGetKeys@@YAPEAURaceSexMenuKeys@@XZ": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?g_raceSexMenuPlayer@@3PEAURaceSexMenuPlayer@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?SetBool@RaceSexMenuGraph@@QEAAXPEBX_N@Z": {
+      "rva": 5584224,
+      "size": null
+    },
+    "?g_raceSexMenuWeightKey@@3PEAXEA": {
+      "rva": 52790520,
+      "size": null
+    },
+    "?SetFloat@RaceSexMenuGraph@@QEAAXPEBXM@Z": {
+      "rva": 5584288,
+      "size": null
+    },
+    "?g_raceSexMenuEvents@@3PEAURaceSexMenuEvents@@EA": {
+      "rva": 52297080,
+      "size": null
+    },
+    "?Remove@RaceSexMenuEvents@@QEAAXPEAURaceSexMenuHandler@@@Z": {
+      "rva": 9827712,
+      "size": null
+    },
+    "?RaceSexMenuRestore@@YAXXZ": {
+      "rva": 9874848,
+      "size": null
+    },
+    "?g_raceSexMenuSettings@@3PEAURaceSexMenuSettings@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?g_raceSexMenuContext@@3PEAXEA": {
+      "rva": 35259840,
+      "size": null
+    },
+    "?RaceSexMenuApply@@YAXPEAXPEAPEAXII@Z": {
+      "rva": 1787888,
+      "size": null
+    },
+    "?g_raceSexMenuHeapState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_raceSexMenuHeap@@3URaceSexMenuHeap@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?Init@RaceSexMenuHeap@@QEAAXAEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Clear@RaceSexMenuHeap@@QEAAXXZ": {
+      "rva": 13489984,
+      "size": null
+    },
+    "?Reset@RaceSexMenuHeap@@QEAAXXZ": {
+      "rva": 13489840,
+      "size": null
+    },
+    "?g_raceSexMenuActive@@3_NA": {
+      "rva": 52790384,
+      "size": null
+    },
+    "?Release@RaceSexMenuList@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "??1RaceSexMenuCount@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1RaceSexMenuStorage@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "??1RaceSexMenuChoice@@QEAA@XZ": {
+      "rva": 9905984,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    },
+    "??_7RaceSexMenuCamera@@6B@": {
+      "rva": 26733968,
+      "size": null
+    },
+    "??1RaceSexMenuCameraBase@@UEAA@XZ": {
+      "rva": 5606640,
+      "size": null
+    },
+    "??1RaceSexMenuGroup@@QEAA@XZ": {
+      "rva": 3738864,
+      "size": null
+    },
+    "??_7RaceSexMenuHandler@@6B@": {
+      "rva": 26149600,
+      "size": null
+    },
+    "??1RaceSexMenuBase@@UEAA@XZ": {
+      "rva": 18279808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenu@@UEAA@XZ",
+        "rva": "0x967b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RaceSexMenu@@6BRaceSexMenuBase@@@",
+        "rva": "0x197edb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RaceSexMenu@@6BRaceSexMenuHandler@@@",
+        "rva": "0x197ee00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Close@RaceSexMenu@@QEAAXXZ",
+        "rva": "0x63bf70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RaceSexMenuGetKeys@@YAPEAURaceSexMenuKeys@@XZ",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuPlayer@@3PEAURaceSexMenuPlayer@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBool@RaceSexMenuGraph@@QEAAXPEBX_N@Z",
+        "rva": "0x553560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuWeightKey@@3PEAXEA",
+        "rva": "0x32584f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFloat@RaceSexMenuGraph@@QEAAXPEBXM@Z",
+        "rva": "0x5535a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuEvents@@3PEAURaceSexMenuEvents@@EA",
+        "rva": "0x31dfd78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@RaceSexMenuEvents@@QEAAXPEAURaceSexMenuHandler@@@Z",
+        "rva": "0x95f580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RaceSexMenuRestore@@YAXXZ",
+        "rva": "0x96ada0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuSettings@@3PEAURaceSexMenuSettings@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuContext@@3PEAXEA",
+        "rva": "0x21a05c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RaceSexMenuApply@@YAXPEAXPEAPEAXII@Z",
+        "rva": "0x1b47f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuHeapState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuHeap@@3URaceSexMenuHeap@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Init@RaceSexMenuHeap@@QEAAXAEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Clear@RaceSexMenuHeap@@QEAAXXZ",
+        "rva": "0xcdd740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@RaceSexMenuHeap@@QEAAXXZ",
+        "rva": "0xcdd6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_raceSexMenuActive@@3_NA",
+        "rva": "0x3258470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Release@RaceSexMenuList@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuCount@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuStorage@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuChoice@@QEAA@XZ",
+        "rva": "0x972740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RaceSexMenuCamera@@6B@",
+        "rva": "0x197ed90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuCameraBase@@UEAA@XZ",
+        "rva": "0x558cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuGroup@@QEAA@XZ",
+        "rva": "0x390cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7RaceSexMenuHandler@@6B@",
+        "rva": "0x18f02e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RaceSexMenuBase@@UEAA@XZ",
+        "rva": "0x116ed80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

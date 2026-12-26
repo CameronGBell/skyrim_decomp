@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5d2f02e6dcbafc487187b07037e3f270b6e6a43cc992a236aea2191e1c93f27b.json",
+  "versions": [
+    {
+      "sha256": "5d2f02e6dcbafc487187b07037e3f270b6e6a43cc992a236aea2191e1c93f27b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Clone@?$CopyableCallable_1283e30@UCapture_1394c90@@@@UEBA?AU?$UniqueHandle_1283e30@VFunction_1283e30@@@@XZ",
+        "??$MakeCallable_1283e30@UCapture_1394c90@@@@YA?AU?$UniqueHandle_1283e30@V?$CopyableCallable_1283e30@UCapture_1394c90@@@@@@$$QEAUCapture_1394c90@@@Z",
+        "??1Capture_1394c90@@QEAA@XZ"
+      ]
+    }
+  ]
+}

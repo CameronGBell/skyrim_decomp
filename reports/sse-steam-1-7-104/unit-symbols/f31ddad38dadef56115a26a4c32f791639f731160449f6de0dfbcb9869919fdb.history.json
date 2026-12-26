@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f31ddad38dadef56115a26a4c32f791639f731160449f6de0dfbcb9869919fdb.json",
+  "versions": [
+    {
+      "sha256": "f31ddad38dadef56115a26a4c32f791639f731160449f6de0dfbcb9869919fdb",
+      "base": null,
+      "added": [
+        "?SetNewPath@MovementPathManagerAgentStaticAvoider@@UEAAXAEBV?$BSTSmartPointer@VBSPathingRequest@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@@@@Z",
+        "?g_minErrorDistance20d4458@@3MA",
+        "?DenormalizeSpeed@MovementUtils@@YAMMAEBUMaxSpeeds@Movement@@@Z",
+        "?DenormalizeAcceleration@MovementUtils@@YAMMAEBUMaxSpeeds@Movement@@@Z",
+        "?Function120f0d0@@YAXMMMMAEAM0@Z",
+        "?g_minErrorTime20d4428@@3MA"
+      ]
+    }
+  ]
+}

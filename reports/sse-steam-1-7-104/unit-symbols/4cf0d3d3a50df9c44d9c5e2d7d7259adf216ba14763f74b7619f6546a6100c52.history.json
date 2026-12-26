@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4cf0d3d3a50df9c44d9c5e2d7d7259adf216ba14763f74b7619f6546a6100c52.json",
+  "versions": [
+    {
+      "sha256": "4cf0d3d3a50df9c44d9c5e2d7d7259adf216ba14763f74b7619f6546a6100c52",
+      "base": null,
+      "added": [
+        "??_GBSAnimationGraphChannel@@UEAAPEAXI@Z",
+        "??_7BSAnimationGraphChannel@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "??1BSFixedString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

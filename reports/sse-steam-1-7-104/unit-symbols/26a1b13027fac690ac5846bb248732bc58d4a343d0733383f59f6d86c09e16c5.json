@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@3a83126f3a83126f3a83126f3a83126f": {
+      "rva": 25117264,
+      "size": null
+    },
+    "?Function105d420@@YAXPEAUHolder_105d420@@@Z": {
+      "rva": 17159200,
+      "size": 254
+    },
+    "?g_rigidBodyRTTI_105d420@@3URTTI_105d420@@B": {
+      "rva": 53704312,
+      "size": null
+    },
+    "?g_zeroVec_105d420@@3UVec4_105d420@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?g_absMask_105d420@@3T__m128@@B": {
+      "rva": 25116080,
+      "size": null
+    },
+    "?SetLinearVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z": {
+      "rva": 17141104,
+      "size": null
+    },
+    "?SetAngularVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z": {
+      "rva": 17141312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "rva": "0x17f4250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function105d420@@YAXPEAUHolder_105d420@@@Z",
+        "rva": "0x105d420",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rigidBodyRTTI_105d420@@3URTTI_105d420@@B",
+        "rva": "0x3337678",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zeroVec_105d420@@3UVec4_105d420@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_absMask_105d420@@3T__m128@@B",
+        "rva": "0x17f3db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLinearVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z",
+        "rva": "0x1058d70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAngularVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z",
+        "rva": "0x1058e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
