@@ -17,7 +17,7 @@
 #include "../../std/StdElement144cc80.h"
 #include "FreeFunction_13e9750.h"
 
-// The converted records: up to three in place, more in the heap block.
+// The converted records: three fit before the list takes a heap block.
 // The list of the accepted 0x13e9750 is such a list too, but its heap block has another allocator than the one that the accepted 0x144cc80 grows.
 struct Records1448e10
 {

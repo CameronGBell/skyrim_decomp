@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; run-time type names in the image; the pinned image listing; declarations of skyrim/papyrus/FreeFunction_a62a00.h and leaves/VPtrDispatch1.h, labelled there).
-// Code origin: written from the pinned image listing, on the community declarations the included headers name; the native function classes follow skyrim/papyrus/FreeFunction_a16150.h and FreeFunction_a62a00.h.
+// Code origin: adapted from this project's skyrim/papyrus/FreeFunction_a16150.h and FreeFunction_a62a00.h (the native function classes); the other declarations are written from the pinned image listing, on the community declarations the included headers name.
 // Adapted bodies: the constructors of NativeFunction4_a1a0f0, NativeFunction9_a1a0f0 and NativeLatentFunction9_a1a0f0, after NativeFunction5_a16150 and NativeLatentFunction5_a16150 in skyrim/papyrus/FreeFunction_a16150.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMessage: EXE_RTTI; the template argument in the table names of the registered functions
@@ -114,9 +114,9 @@ namespace papyrus
     };
 }
 
-// Presumably shows the message as a help text under an event name, with two times and a count.
+// guess: shows the message as a help text under an event name, with two times and a count.
 void Functiona19ff0(VM* a_vm, std::uint32_t a_stackId, BGSMessage* a_self, const BSFixedString& a_arg0, float a_arg1, float a_arg2, std::int32_t a_arg3);  // callee at 0xa19ff0, declared only; declared again, the accepted Functiona19ff0 at 0xa19ff0 lacks the VM, BGSMessage and BSFixedString types of this registration
-// Presumably takes back the help text of an event name; it runs on no object.
+// guess: takes back the help text of an event name; it runs on no object.
 void Functiona1b010(VM* a_vm, std::uint32_t a_stackId, BSScript::StaticFunctionTag* a_self, const BSFixedString& a_arg0);  // callee at 0xa1b010, declared only; declared again, the accepted Functiona1b010 at 0xa1b010 takes four untyped pointers and lacks the VM and BSFixedString types of this registration
 
 extern const char Data_1845cc4[];  // the name scripts call the first function by

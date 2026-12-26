@@ -17,7 +17,7 @@
 #include "../../std/StdVector144cce0.h"
 #include "FreeFunction_13e9750.h"
 
-// The converted records: up to two in place, more in the heap block.
+// The converted records: two fit before the list takes a heap block.
 // The list of the accepted 0x144ca90 is such a list too, but its heap block has another element type and allocator than the one that the accepted 0x144cce0 grows.
 struct Records1449100
 {
