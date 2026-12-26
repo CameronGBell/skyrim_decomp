@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3fdd1758e0000000": {
+      "rva": 28021744,
+      "size": null
+    },
+    "__xmm@3faeb851e00000003fc3333340000000": {
+      "rva": 28021760,
+      "size": null
+    },
+    "__real@3fd50e5600000000": {
+      "rva": 28021736,
+      "size": null
+    },
+    "__real@3fd40346e0000000": {
+      "rva": 28021728,
+      "size": null
+    },
+    "__xmm@3fe33333400000003fd3333340000000": {
+      "rva": 28021792,
+      "size": null
+    },
+    "__xmm@3fd51eb8600000003fe47ae140000000": {
+      "rva": 28021776,
+      "size": null
+    },
+    "?png_set_sRGB_gAMA_and_cHRM@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@H@Z": {
+      "rva": 18495296,
+      "size": 220
+    },
+    "?png_set_gAMA@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@N@Z": {
+      "rva": 18492816,
+      "size": null
+    },
+    "?png_set_gAMA_fixed@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@J@Z": {
+      "rva": 18492976,
+      "size": null
+    },
+    "?png_set_cHRM_fixed@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@JJJJJJJJ@Z": {
+      "rva": 18492096,
+      "size": null
+    },
+    "?png_set_cHRM@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@NNNNNNNN@Z": {
+      "rva": 18491472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3fdd1758e0000000",
+        "rva": "0x1ab93f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3faeb851e00000003fc3333340000000",
+        "rva": "0x1ab9400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3fd50e5600000000",
+        "rva": "0x1ab93e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3fd40346e0000000",
+        "rva": "0x1ab93e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3fe33333400000003fd3333340000000",
+        "rva": "0x1ab9420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3fd51eb8600000003fe47ae140000000",
+        "rva": "0x1ab9410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_set_sRGB_gAMA_and_cHRM@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@H@Z",
+        "rva": "0x11a3740",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_set_gAMA@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@N@Z",
+        "rva": "0x11a2d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_set_gAMA_fixed@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@J@Z",
+        "rva": "0x11a2e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_set_cHRM_fixed@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@JJJJJJJJ@Z",
+        "rva": "0x11a2ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?png_set_cHRM@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@NNNNNNNN@Z",
+        "rva": "0x11a2850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/86b4cdbdc8d914453764c99815f5b9824c37a8dd5382d02a5098e56c2a0acb7b.json",
+  "versions": [
+    {
+      "sha256": "86b4cdbdc8d914453764c99815f5b9824c37a8dd5382d02a5098e56c2a0acb7b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?InitiateVampireFeedPackage_1406939B0@Character@@QEAAXPEAVCharacterFeedingActor@@PEAVTESObjectREFR@@@Z",
+        "?SetRunOncePackage@CharacterFeedingProcess@@QEAAXPEAUCharacterFeedingPackage@@PEAVCharacter@@@Z",
+        "?ClearHeadTarget@CharacterFeedingProcess@@QEAAXI@Z",
+        "?GetPackageBeforeFeeding@Character@@QEAAPEAUCharacterFeedingPackage@@XZ",
+        "?IsInterruptPackage@CharacterFeedingPackage@@QEAA_NXZ",
+        "?CreatePackage@CharacterFeedingPackage@@SAPEAU1@I@Z",
+        "??0CharacterFeedingLocation@@QEAA@XZ",
+        "?SetLocationType@CharacterFeedingLocation@@QEAAXI@Z",
+        "?SetLocReference@CharacterFeedingLocation@@QEAAXPEAVCharacter@@@Z",
+        "?SetLocation@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingLocation@@@Z",
+        "??0CharacterFeedingTarget@@QEAA@XZ",
+        "?SetTarget@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingTarget@@@Z",
+        "?SetTargetType@CharacterFeedingTarget@@QEAAXI@Z",
+        "?SetTargReference@CharacterFeedingTarget@@QEAAXPEAVCharacterFeedingActor@@@Z",
+        "?SetCount@CharacterFeedingTarget@@QEAAXI@Z",
+        "?RefreshTime@CharacterFeedingProcess@@QEAAXXZ",
+        "?GetOptionC@CharacterFeedingProcess@@QEAAEXZ",
+        "?GetOptionB@CharacterFeedingProcess@@QEAAEXZ",
+        "?GetOptionA@CharacterFeedingProcess@@QEAAEXZ",
+        "?GetHandle@CharacterFeedingProcess@@QEAAPEAIAEAI@Z",
+        "?GetIndex@CharacterFeedingProcess@@QEAAIXZ",
+        "?SavePackage@CharacterFeedingExtra@@QEAAXPEAUCharacterFeedingPackage@@IPEAIEEE@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e640@@YAXAEAUObjectRefHandle@@PEAVTESObjectREFR@@@Z",
+        "?Function726fe0@CharacterFeedingProcess@@QEAAXPEAVCharacter@@AEBI@Z",
+        "?InitiateDoNothingPackage@CharacterFeedingActor@@QEAAXXZ",
+        "??1CharacterFeedingTarget@@QEAA@XZ",
+        "??1CharacterFeedingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

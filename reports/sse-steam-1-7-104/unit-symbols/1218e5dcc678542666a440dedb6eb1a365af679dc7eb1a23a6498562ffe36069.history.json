@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1218e5dcc678542666a440dedb6eb1a365af679dc7eb1a23a6498562ffe36069.json",
+  "versions": [
+    {
+      "sha256": "1218e5dcc678542666a440dedb6eb1a365af679dc7eb1a23a6498562ffe36069",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadStream@NiStream@@UEAA_NXZ",
+        "?gLinkIds_tls_0x9c0@@3PEAV?$BSScrapArray@I@@EA",
+        "?gLinkIdList_tls_0x9b8@@3PEAV?$BSScrapArray@I@@EA",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NPEAUIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?RemoveAllObjects@NiStream@@QEAAXXZ",
+        "?LoadRTTI@NiStream@@QEAA_NXZ",
+        "?LoadFixedStringTable@NiStream@@QEAA_NXZ",
+        "?LoadObjectGroups@NiStream@@QEAAXXZ",
+        "?ms_RTTI@NiSkinPartition@@2VNiRTTI@@B",
+        "?Suspend@NiStreamBackgroundTask@@QEAAXXZ",
+        "?GetStripIndexCount@Partition@NiSkinPartition@@QEAAIXZ",
+        "?g_badPartition1a47498@@3QBDB",
+        "?FreeLoadData@NiStream@@QEAAXXZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?ms_kCleanupCriticalSection@NiStream@@2UBSCriticalSectionStorage@@A",
+        "?RemoveAll@?$NiTLargeArray@V?$NiPointer@VNiObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiObject@@@@@@@@QEAAXXZ",
+        "?g_postProcessFunctions@@3PEAV?$NiTPrimitiveArray@P6AXAEAVNiStream@@PEAVNiObject@@@Z@@EA",
+        "??1?$BSScrapArray@I@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
