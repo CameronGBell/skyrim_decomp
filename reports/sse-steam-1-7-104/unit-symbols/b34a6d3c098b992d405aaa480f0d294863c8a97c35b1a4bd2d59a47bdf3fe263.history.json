@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b34a6d3c098b992d405aaa480f0d294863c8a97c35b1a4bd2d59a47bdf3fe263.json",
+  "versions": [
+    {
+      "sha256": "b34a6d3c098b992d405aaa480f0d294863c8a97c35b1a4bd2d59a47bdf3fe263",
+      "base": null,
+      "added": [
+        "?SaveMoppCode10949f0@@YAIAEAVNiStream@@PEBVhkpMoppCode@@@Z"
+      ]
+    }
+  ]
+}

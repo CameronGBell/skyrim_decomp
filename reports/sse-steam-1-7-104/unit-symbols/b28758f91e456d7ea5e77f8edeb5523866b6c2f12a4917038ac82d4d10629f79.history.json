@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b28758f91e456d7ea5e77f8edeb5523866b6c2f12a4917038ac82d4d10629f79.json",
+  "versions": [
+    {
+      "sha256": "b28758f91e456d7ea5e77f8edeb5523866b6c2f12a4917038ac82d4d10629f79",
+      "base": null,
+      "added": [
+        "?Add@Highlighter_e76030@@QEAAXAEBUHighlightDesc_e76030@@@Z",
+        "?CreateNewHighlighter@Highlighter_e76030@@QEAAXPEBUHighlightDesc_e76030@@@Z"
+      ]
+    }
+  ]
+}

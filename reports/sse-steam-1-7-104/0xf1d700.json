@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3102846e154a8bbf418a4fdd5b36d468e239ff28c5d5e0cae83dc4283220a63e",
+        "object_sha256": "30df9392f99c05a30bd3c9551cfe79e49375a61e304e674958b3b00f6de26988",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dc4fb0e8606e30f14f3a31e0f9c8fd8d6b80affd",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "745ec6289fcc3aa8873ff7020837cede0d8e4fce",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51932695008,
+    "run_id": 51940260264,
     "rva": "0xf1d700",
     "schema": 2,
-    "source_sha256": "04275da908f2a260490c79a158d5a3839c64d34c874ac598ce9990d91448b9cf",
+    "source_sha256": "e88f0433eb577e2ee8e4ec9d5d6209953fcfbe88bd2dac85519f3fd29eab3116",
     "status": "pass",
     "symbols": [
       "?CreateClone@Ownerf1d700@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e84ecc129ca9a5e9053230e9a265987aea25fdc1bfa3aec85fb6d41cd76092e0",
           "code_sections": 3,
-          "object_sha256": "3102846e154a8bbf418a4fdd5b36d468e239ff28c5d5e0cae83dc4283220a63e"
+          "object_sha256": "30df9392f99c05a30bd3c9551cfe79e49375a61e304e674958b3b00f6de26988"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/Ownerf1d700.cpp",
-          "source_revision": "04275da908f2a260490c79a158d5a3839c64d34c874ac598ce9990d91448b9cf"
+          "source_revision": "e88f0433eb577e2ee8e4ec9d5d6209953fcfbe88bd2dac85519f3fd29eab3116"
         },
         "symbol_map_sha256": "67598e7dbaa83aa64cee0d9f8760a0f1b396665b63b2d3e62237b02a1fa40bc6",
         "target": {
@@ -211,10 +212,11 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/Ownerf1d700.cpp",
-    "digest": "04275da908f2a260490c79a158d5a3839c64d34c874ac598ce9990d91448b9cf",
+    "digest": "e88f0433eb577e2ee8e4ec9d5d6209953fcfbe88bd2dac85519f3fd29eab3116",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",

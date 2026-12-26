@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionbe93f0@AnimationFileManagerSingleton@@QEAAHAEBUAnimationFileInfo@@G@Z": {
+      "rva": 12489712,
+      "size": 173
+    },
+    "?g_unk20c5ce0@@3_KB": {
+      "rva": 34364640,
+      "size": null
+    },
+    "?Functionbc5230@@YAHAEBUAnimationFileInfo@@PEAPEAXPEAX2PEB_K@Z": {
+      "rva": 12341808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionbe93f0@AnimationFileManagerSingleton@@QEAAHAEBUAnimationFileInfo@@G@Z",
+        "rva": "0xbe93f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_unk20c5ce0@@3_KB",
+        "rva": "0x20c5ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionbc5230@@YAHAEBUAnimationFileInfo@@PEAPEAXPEAX2PEB_K@Z",
+        "rva": "0xbc5230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

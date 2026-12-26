@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bde06b8b06c21d6d655dd9739210953226fd66433ee94948bd8b379b764630ce.json",
+  "versions": [
+    {
+      "sha256": "bde06b8b06c21d6d655dd9739210953226fd66433ee94948bd8b379b764630ce",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateClone@BSPSysArrayEmitter@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
+        "_Init_thread_epoch",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSPSysArrayEmitter@@QEAA@XZ",
+        "?CopyMembers@NiPSysVolumeEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?SetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXI@Z",
+        "?$TSS0@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@4HA",
+        "?null@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@4V3@B",
+        "_Init_thread_header",
+        "??__Fnull@?1??SetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTMallocInterface@V?$NiPointer@VNiAVObject@@@@@@@@QEAAXIAEBV?$NiPointer@VNiAVObject@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

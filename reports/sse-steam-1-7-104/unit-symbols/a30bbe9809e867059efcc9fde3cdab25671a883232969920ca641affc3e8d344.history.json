@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a30bbe9809e867059efcc9fde3cdab25671a883232969920ca641affc3e8d344.json",
+  "versions": [
+    {
+      "sha256": "a30bbe9809e867059efcc9fde3cdab25671a883232969920ca641affc3e8d344",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForceReleaseHeldStateHandlers@PlayerControls@@QEAAXXZ",
+        "??_7ButtonEvent@@6B@",
+        "?g_userEvents32048d0@@3PEAUUserEvents@@EA",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1ButtonEvent@@UEAA@XZ"
+      ]
+    }
+  ]
+}

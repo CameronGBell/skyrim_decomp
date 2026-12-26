@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0HighlighterPosIterator_e75ee0@@QEAA@PEBVHighlighter@@_K1@Z": {
+      "rva": 15163104,
+      "size": 75
+    },
+    "?MakePosIterator@Highlighter_e75ee0@@QEBA?AVHighlighterPosIterator_e75ee0@@_K0@Z": {
+      "rva": 15167456,
+      "size": 78
+    },
+    "?MakeRangeIterator@Highlighter_e75ee0@@QEBA?AVHighlighterRangeIterator_e75ee0@@_KI@Z": {
+      "rva": 15167536,
+      "size": 82
+    },
+    "?LoadRangee770e0@HighlighterPosIterator_e75ee0@@QEAA_KXZ": {
+      "rva": 15167712,
+      "size": null
+    },
+    "?LoadRangee77200@HighlighterRangeIterator_e75ee0@@QEAAXXZ": {
+      "rva": 15168000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0HighlighterPosIterator_e75ee0@@QEAA@PEBVHighlighter@@_K1@Z",
+        "rva": "0xe75ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakePosIterator@Highlighter_e75ee0@@QEBA?AVHighlighterPosIterator_e75ee0@@_K0@Z",
+        "rva": "0xe76fe0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MakeRangeIterator@Highlighter_e75ee0@@QEBA?AVHighlighterRangeIterator_e75ee0@@_KI@Z",
+        "rva": "0xe77030",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadRangee770e0@HighlighterPosIterator_e75ee0@@QEAA_KXZ",
+        "rva": "0xe770e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadRangee77200@HighlighterRangeIterator_e75ee0@@QEAAXXZ",
+        "rva": "0xe77200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
