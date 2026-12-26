@@ -1,10 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: memCpyBackwards_aaa8b0.
-// dst, src, nbytes, dp, sp, d, s, n, idx: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// dst, src, nbytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // memCpyBackwards_aaa8b0: GUESS(low); a name of our own, with an address added
-// left: GUESS(low)
-// CopyAligned, a_to, a_from, a_bytes, kMask, to, from, index, left, copied: GUESS(low); names chosen here
+// CopyAligned, RoundDown, a_to, a_from, a_bytes, a_size, kMask, to, from, index, left, copied, count: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>

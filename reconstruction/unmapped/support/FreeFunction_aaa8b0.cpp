@@ -8,24 +8,32 @@
 // Adapted bodies: memCpyBackwards_aaa8b0, from src/f4staging/f4blk_1417c0000_6_o2.cpp (0x1417c6080) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_aaa8b0.h"
 
+// Rounds a size in bytes down to whole elements of type T.
+template <class T, class Size>
+inline Size RoundDown(Size a_size)
+{
+    return a_size & ~static_cast<Size>(sizeof(T) - 1);
+}
+
 // Copies a_bytes bytes with elements of type T, the last element first, when the size and both addresses are multiples of the
 // element's size. Then it moves both places behind the copied elements and leaves nothing to copy; otherwise it changes nothing.
 template <class T>
 inline void CopyAligned(char*& a_to, const char*& a_from, int& a_bytes)
 {
     const int kMask = sizeof(T) - 1;
-    if ((a_bytes & ~kMask) && !(a_bytes & kMask) && !(reinterpret_cast<std::uintptr_t>(a_to) & kMask) && !(reinterpret_cast<std::uintptr_t>(a_from) & kMask)) {
+    if (RoundDown<T>(a_bytes) && !(a_bytes & kMask) && !(reinterpret_cast<std::uintptr_t>(a_to) & kMask) && !(reinterpret_cast<std::uintptr_t>(a_from) & kMask)) {
         T* to = reinterpret_cast<T*>(a_to);
         const T* from = reinterpret_cast<const T*>(a_from);
         const std::int64_t copied = a_bytes;
-        std::uint32_t index = static_cast<std::uint32_t>(static_cast<std::uint64_t>(copied) / sizeof(T)) - 1;
+        const std::uint64_t count = static_cast<std::uint64_t>(copied) / sizeof(T);
+        std::uint32_t index = static_cast<std::uint32_t>(count) - 1;
         for (std::uint32_t left = a_bytes; left >= sizeof(T); left -= sizeof(T)) {
             to[index] = from[index];
             --index;
         }
         // NOTE: the original rounds both advances down to whole elements, although the test above lets only whole elements through.
-        a_to += copied & ~static_cast<std::int64_t>(kMask);
-        a_from += copied & ~static_cast<std::int64_t>(kMask);
+        a_to += RoundDown<T>(copied);
+        a_from += RoundDown<T>(copied);
         a_bytes = 0;
     }
 }
