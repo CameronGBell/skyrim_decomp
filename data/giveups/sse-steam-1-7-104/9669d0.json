@@ -17,6 +17,28 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ternary",
+        "inline fraction helper",
+        "span locals before or interleaved",
+        "if/else on locals",
+        "writing the spans into the output first",
+        "fp-fast recipe",
+        "permuter 240 s"
+      ],
+      "still_differs": "the target computes both visible-span subtractions before the width and height tests; ours sinks the width span into the divide branch",
+      "suspected_cause": "a different statement shape for the final ratios, perhaps a small point type with its own helpers; also needs the projection member on the shared gamebryo/nimain/NiCamera.h",
+      "best_similarity": 96.98,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
