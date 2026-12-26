@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Update@?$CombatBehaviorDynamicSelector_8b2560@VConditionalChildSelector_8aff80@@@@QEAAXXZ": {
+      "rva": 9119072,
+      "size": 290
+    },
+    "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA": {
+      "kind": "thread-local",
+      "tls_offset": 1696,
+      "size": null
+    },
+    "?StartChildThread@CombatBehavior8b2560@@QEAAXPEAVCombatBehaviorThread@@I_N@Z": {
+      "rva": 8837232,
+      "size": null
+    },
+    "?g_clock324430c@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?Fail@CombatBehavior8b2560@@SAXXZ": {
+      "rva": 8857840,
+      "size": null
+    },
+    "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z": {
+      "rva": 8860368,
+      "size": null
+    },
+    "?Ascend@CombatBehaviorThread@@QEAAXXZ": {
+      "rva": 8859552,
+      "size": null
+    },
+    "?Select@ConditionalChildSelector_8aff80@@QEAAHPEBVCombatBehaviorTreeNode@@H@Z": {
+      "rva": 8847632,
+      "size": null
+    },
+    "?Abort@CombatBehaviorThread_8afc70@@QEAAXXZ": {
+      "rva": 8860000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Update@?$CombatBehaviorDynamicSelector_8b2560@VConditionalChildSelector_8aff80@@@@QEAAXXZ",
+        "rva": "0x8b2560",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "tls_offset": "0x6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StartChildThread@CombatBehavior8b2560@@QEAAXPEAVCombatBehaviorThread@@I_N@Z",
+        "rva": "0x86d870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clock324430c@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Fail@CombatBehavior8b2560@@SAXXZ",
+        "rva": "0x8728f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFailed@CombatBehaviorThread@@QEAAX_N@Z",
+        "rva": "0x8732d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Ascend@CombatBehaviorThread@@QEAAXXZ",
+        "rva": "0x872fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Select@ConditionalChildSelector_8aff80@@QEAAHPEBVCombatBehaviorTreeNode@@H@Z",
+        "rva": "0x870110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Abort@CombatBehaviorThread_8afc70@@QEAAXXZ",
+        "rva": "0x873160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

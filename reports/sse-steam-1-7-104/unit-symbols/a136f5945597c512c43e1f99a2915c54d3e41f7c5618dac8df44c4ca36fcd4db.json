@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionefd7c0@BSDynamicTriShape@@QEAAXPEBUNiPoint3@@_N@Z": {
+      "rva": 15718336,
+      "size": 267
+    },
+    "?g_rendererResourceManager331d7c0@@3PEAVIRendererResourceManager_efd7c0@@EA": {
+      "rva": 53598144,
+      "size": null
+    },
+    "?ComputeFromData@NiBound@@QEAAXHPEBUNiPoint3@@@Z": {
+      "rva": 15722048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionefd7c0@BSDynamicTriShape@@QEAAXPEBUNiPoint3@@_N@Z",
+        "rva": "0xefd7c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rendererResourceManager331d7c0@@3PEAVIRendererResourceManager_efd7c0@@EA",
+        "rva": "0x331d7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeFromData@NiBound@@QEAAXHPEBUNiPoint3@@@Z",
+        "rva": "0xefe640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

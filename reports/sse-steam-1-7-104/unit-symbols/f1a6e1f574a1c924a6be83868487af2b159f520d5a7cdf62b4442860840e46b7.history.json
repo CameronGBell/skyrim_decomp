@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1a6e1f574a1c924a6be83868487af2b159f520d5a7cdf62b4442860840e46b7.json",
+  "versions": [
+    {
+      "sha256": "f1a6e1f574a1c924a6be83868487af2b159f520d5a7cdf62b4442860840e46b7",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?Function3974c0@BGSPerk@@QEBA_NPEAVTESObjectREFR@@@Z",
+        "?GetIsSexConditionFunction@@YA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
+      ]
+    }
+  ]
+}

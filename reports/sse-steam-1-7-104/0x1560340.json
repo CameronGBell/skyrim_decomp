@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c5fe3c2a231d51f73339f384dae1079f63fe2fbc0739174b5e0c2c93a6d4ce6a",
+        "object_sha256": "007ae34eb04b75ba9334914d685d78c3b1734a5cd068c836339f6b29fa5ee5e5",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bsshader/BSBatchRenderer_1560340.cpp",
           "reconstruction/bsshader/BSBatchRenderer_1560340.h",
           "reconstruction/bsshader/BSGeometry_1560ae0.h",
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51940260264,
     "rva": "0x1560340",
     "schema": 2,
-    "source_sha256": "52de7c3d10a865d87c0dca411ef7e9ae8a10ddfdeaffe15c7209667399de174a",
+    "source_sha256": "a3061f5cdf84b6142f31b25f28937d95d7caa5cd6e95bc833406aabc37bdf8df",
     "status": "pass",
     "symbols": [
       "?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "e14609d86bde90156095845ce5e1fdd0fef017b3f0a6f90638e2c7207186d878",
           "code_sections": 3,
-          "object_sha256": "c5fe3c2a231d51f73339f384dae1079f63fe2fbc0739174b5e0c2c93a6d4ce6a"
+          "object_sha256": "007ae34eb04b75ba9334914d685d78c3b1734a5cd068c836339f6b29fa5ee5e5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSBatchRenderer_1560340.cpp",
-          "source_revision": "52de7c3d10a865d87c0dca411ef7e9ae8a10ddfdeaffe15c7209667399de174a"
+          "source_revision": "a3061f5cdf84b6142f31b25f28937d95d7caa5cd6e95bc833406aabc37bdf8df"
         },
         "symbol_map_sha256": "f45e062e3a8a1ee0bd0fd2c7147effb66c1a03d4117fc4f8296991eca0c6c570",
         "target": {
@@ -201,9 +202,10 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSBatchRenderer_1560340.cpp",
-    "digest": "52de7c3d10a865d87c0dca411ef7e9ae8a10ddfdeaffe15c7209667399de174a",
+    "digest": "a3061f5cdf84b6142f31b25f28937d95d7caa5cd6e95bc833406aabc37bdf8df",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bsshader/BSBatchRenderer_1560340.cpp",
       "reconstruction/bsshader/BSBatchRenderer_1560340.h",
       "reconstruction/bsshader/BSGeometry_1560ae0.h",

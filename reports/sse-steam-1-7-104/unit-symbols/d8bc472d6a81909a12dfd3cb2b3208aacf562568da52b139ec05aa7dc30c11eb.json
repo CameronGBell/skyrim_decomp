@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione9b050@@YAXPEAUTessellator_e9b050@@@Z": {
+      "rva": 15315024,
+      "size": 291
+    },
+    "?g_globalHeap_e9b050@@3PEAUHeap_e9b050@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?Functione98d50@@YAXPEAUIndexArray_e9b050@@_K1UComparator_e9b050@@@Z": {
+      "rva": 15306064,
+      "size": null
+    },
+    "?Functione9bbb0@Tessellator_e9b050@@QEAAII@Z": {
+      "rva": 15317936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione9b050@@YAXPEAUTessellator_e9b050@@@Z",
+        "rva": "0xe9b050",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_globalHeap_e9b050@@3PEAUHeap_e9b050@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione98d50@@YAXPEAUIndexArray_e9b050@@_K1UComparator_e9b050@@@Z",
+        "rva": "0xe98d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione9bbb0@Tessellator_e9b050@@QEAAII@Z",
+        "rva": "0xe9bbb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

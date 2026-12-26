@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2110a7b2ca8cedee2fc2f32a44928d08e15793940a86377a02787e7d01d05343.json",
+  "versions": [
+    {
+      "sha256": "2110a7b2ca8cedee2fc2f32a44928d08e15793940a86377a02787e7d01d05343",
+      "base": null,
+      "added": [
+        "__real@41300000",
+        "__real@41200000",
+        "__real@3f000000",
+        "?Compute@QuantizeOffset_c01d30@@SAMXZ",
+        "?g_scale_c01d30@@3T__m128@@B",
+        "?g_offset_c01d30@@3T__m128@@B",
+        "?g_bias_c01d30@@3T__m128@@B"
+      ]
+    }
+  ]
+}

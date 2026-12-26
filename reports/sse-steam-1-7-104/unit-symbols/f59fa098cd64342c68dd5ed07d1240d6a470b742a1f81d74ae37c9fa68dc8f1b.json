@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Initialize@BSTempEffectGeometryDecal@@UEAAXXZ": {
+      "rva": 4901632,
+      "size": 269
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_bBackgroundInitializeGeometryDecals@@3VSetting@@A": {
+      "rva": 34287352,
+      "size": null
+    },
+    "??2QueuedTempEffect@@SAPEAX_K@Z": {
+      "rva": 1096176,
+      "size": null
+    },
+    "??0QueuedTempEffect@@QEAA@PEAVBSTempEffect@@E@Z": {
+      "rva": 1657744,
+      "size": null
+    },
+    "??4?$BSTSmartPointer@VQueuedTempEffect@@@@QEAAAEAV0@PEAVQueuedTempEffect@@@Z": {
+      "rva": 4905968,
+      "size": null
+    },
+    "?Function4ab410@BSTempEffectGeometryDecal@@QEAAXXZ": {
+      "rva": 4895760,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Initialize@BSTempEffectGeometryDecal@@UEAAXXZ",
+        "rva": "0x4acb00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bBackgroundInitializeGeometryDecals@@3VSetting@@A",
+        "rva": "0x20b2ef8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??2QueuedTempEffect@@SAPEAX_K@Z",
+        "rva": "0x10b9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0QueuedTempEffect@@QEAA@PEAVBSTempEffect@@E@Z",
+        "rva": "0x194b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$BSTSmartPointer@VQueuedTempEffect@@@@QEAAAEAV0@PEAVQueuedTempEffect@@@Z",
+        "rva": "0x4adbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4ab410@BSTempEffectGeometryDecal@@QEAAXXZ",
+        "rva": "0x4ab410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

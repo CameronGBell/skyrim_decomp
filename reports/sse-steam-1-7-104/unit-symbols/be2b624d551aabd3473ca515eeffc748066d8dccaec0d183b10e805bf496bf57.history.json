@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/be2b624d551aabd3473ca515eeffc748066d8dccaec0d183b10e805bf496bf57.json",
+  "versions": [
+    {
+      "sha256": "be2b624d551aabd3473ca515eeffc748066d8dccaec0d183b10e805bf496bf57",
+      "base": null,
+      "added": [
+        "?Function11773d0@Manager11773d0@@QEAAXPEAUEntry11773d0@@I@Z",
+        "?CheckEntry_1176d20@@YA_NPEAUEntry11773d0@@PEAURecordSlot11773d0@@@Z",
+        "?g_tombstone11773d0@@3UEntry11773d0@@A",
+        "?GetEmptyRecord_1177190@@YAAEBUNamedRecord11773d0@@XZ",
+        "??1FixedStr11773d0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Push@Queue11773d0@@QEAAXPEAUEntry11773d0@@I@Z"
+      ]
+    }
+  ]
+}

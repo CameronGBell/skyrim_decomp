@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-hw4t5u3j-3siy4kem-mqret2hm-buttwf6n-2gnk4tzq-wtjksdvk-jqia": {
+      "rva": 118384,
+      "size": 281
+    },
+    "_Init_thread_epoch": {
+      "kind": "thread-local",
+      "tls_offset": 10760,
+      "size": null
+    },
+    "?g_BGSStandardSoundDefKey_31dfae0@@3IA": {
+      "rva": 52296416,
+      "size": null
+    },
+    "?kBGSStandardSoundDefName_1835d18@@3QBDB": {
+      "rva": 25386264,
+      "size": null
+    },
+    "?Function0ce2240@@YAXAEAIPEBD_N@Z": {
+      "rva": 13509184,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@6B@": {
+      "rva": 25385608,
+      "size": null
+    },
+    "local-rqdsrd6u-ijuahsmh-qwxxatvi-j7hbo62h-xknvoypm-nsf5xqgl-4yqq": {
+      "rva": 52296424,
+      "size": null
+    },
+    "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV2@XZ@4HA": {
+      "rva": 52296408,
+      "size": null
+    },
+    "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV2@XZ@4V2@A": {
+      "rva": 52296176,
+      "size": null
+    },
+    "?Function32c680@Function_32c680@@QEAA_NAEBIAEB_KPEA_N@Z": {
+      "rva": 3327616,
+      "size": null
+    },
+    "??_7?$AutoRegisterCreator_1c710@VBGSStandardSoundDef@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@6B@": {
+      "rva": 25385640,
+      "size": null
+    },
+    "local-3fyl23va-yjgilf6e-nnyeorkd-fhjkd7bu-4q5gid5w-itnyht2g-lmkq": {
+      "rva": 24421040,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "_Init_thread_header": {
+      "rva": 22707468,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?Sentinel_207e3d8@@3PAPEAXA": {
+      "rva": 34071512,
+      "size": null
+    },
+    "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV1@XZ@YAXXZ": {
+      "rva": 24420896,
+      "size": null
+    },
+    "_Init_thread_footer": {
+      "rva": 22707372,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@UEAA@XZ": {
+      "rva": 3328048,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-hw4t5u3j-3siy4kem-mqret2hm-buttwf6n-2gnk4tzq-wtjksdvk-jqia",
+        "rva": "0x1ce70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_epoch",
+        "tls_offset": "0x2a08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_BGSStandardSoundDefKey_31dfae0@@3IA",
+        "rva": "0x31dfae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kBGSStandardSoundDefName_1835d18@@3QBDB",
+        "rva": "0x1835d18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "rva": "0xce2240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_1c710@U?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@6B@",
+        "rva": "0x1835a88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-rqdsrd6u-ijuahsmh-qwxxatvi-j7hbo62h-xknvoypm-nsf5xqgl-4yqq",
+        "rva": "0x31dfae8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV2@XZ@4HA",
+        "rva": "0x31dfad8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV2@XZ@4V2@A",
+        "rva": "0x31df9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function32c680@Function_32c680@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "rva": "0x32c680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterCreator_1c710@VBGSStandardSoundDef@@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@6B@",
+        "rva": "0x1835aa8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-3fyl23va-yjgilf6e-nnyeorkd-fhjkd7bu-4q5gid5w-itnyht2g-lmkq",
+        "rva": "0x174a2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_header",
+        "rva": "0x15a7d0c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Sentinel_207e3d8@@3PAPEAXA",
+        "rva": "0x207e3d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTCreateFactoryManager@IVBGSSoundDescriptor@@$07@@@@SAPEAV1@XZ@YAXXZ",
+        "rva": "0x174a220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_Init_thread_footer",
+        "rva": "0x15a7cac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VBGSStandardSoundDef@@VBGSSoundDescriptor@@@@UEAA@XZ",
+        "rva": "0x32c830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

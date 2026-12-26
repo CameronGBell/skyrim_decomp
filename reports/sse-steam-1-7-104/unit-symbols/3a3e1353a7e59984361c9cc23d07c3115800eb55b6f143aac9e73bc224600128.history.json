@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a3e1353a7e59984361c9cc23d07c3115800eb55b6f143aac9e73bc224600128.json",
+  "versions": [
+    {
+      "sha256": "3a3e1353a7e59984361c9cc23d07c3115800eb55b6f143aac9e73bc224600128",
+      "base": null,
+      "added": [
+        "??0AsyncOperationProxy@bnet@@QEAA@XZ",
+        "??0AsyncOperation@impl@bnet@@QEAA@_J@Z",
+        "??_7AsyncOperationProxy@bnet@@6B@"
+      ]
+    }
+  ]
+}

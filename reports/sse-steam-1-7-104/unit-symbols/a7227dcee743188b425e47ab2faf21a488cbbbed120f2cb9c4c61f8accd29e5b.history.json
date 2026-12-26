@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a7227dcee743188b425e47ab2faf21a488cbbbed120f2cb9c4c61f8accd29e5b.json",
+  "versions": [
+    {
+      "sha256": "a7227dcee743188b425e47ab2faf21a488cbbbed120f2cb9c4c61f8accd29e5b",
+      "base": null,
+      "added": [
+        "?GetMember@PointObject_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z",
+        "?GetPoint@PointObject_daf120@@QEAAXPEAUScriptEnvironment_daf120@@PEAUPoint_daf120@@@Z",
+        "sqrt",
+        "??4GASValue@@QEAAAEAV0@AEBV0@@Z",
+        "??1GASValue@@QEAA@XZ",
+        "?GetMember@ScriptInterface_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z"
+      ]
+    }
+  ]
+}

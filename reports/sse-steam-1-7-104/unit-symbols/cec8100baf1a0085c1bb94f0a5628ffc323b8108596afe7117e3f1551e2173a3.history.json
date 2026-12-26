@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cec8100baf1a0085c1bb94f0a5628ffc323b8108596afe7117e3f1551e2173a3.json",
+  "versions": [
+    {
+      "sha256": "cec8100baf1a0085c1bb94f0a5628ffc323b8108596afe7117e3f1551e2173a3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SummonPlacementEffect@@UEAA?AW4BSEventNotifyControl@@PEBUBSAnimationGraphEvent@@PEAV?$BSTEventSource@UBSAnimationGraphEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??GetSingleton@FixedStrings@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@FixedStrings@@SAPEAV2@XZ@4V2@A",
+        "?GetSoundEventName1f4ff0@@YAAEBVBSFixedString@@XZ",
+        "?length@BSFixedString@@QEBAIXZ",
+        "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "?GetSoundHandleByName@BSAudioManager@@QEAAXPEAVBSSoundHandle@@PEBDI@Z",
+        "?SetObjectToFollow@BSSoundHandle@@QEAAXPEAVNiAVObject@@@Z",
+        "?Play@BSSoundHandle@@QEAA_NXZ",
+        "_Init_thread_header",
+        "??0FixedStrings@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@FixedStrings@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a3f80123d03a2bd20f71c2ba35c6e9b2e15ebc7720696909ec0f32a34f232c57",
+        "object_sha256": "890020787cbd4d1638df86a61477c096969408bed8ada0a5af31d287c0e71c57",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51938618002,
     "rva": "0x8e50d0",
     "schema": 2,
-    "source_sha256": "746fb95618c19c89b08e08732b751ebf7676c1dec9a38a3fe2207851896944ff",
+    "source_sha256": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256",
     "status": "pass",
     "symbols": [
       "?SaveGame@CombatPathingRequest@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fc48e388341cb30aba8acb0ad4231afe29eca5ac34a4aea2818796d632d6d194",
           "code_sections": 4,
-          "object_sha256": "a3f80123d03a2bd20f71c2ba35c6e9b2e15ebc7720696909ec0f32a34f232c57"
+          "object_sha256": "890020787cbd4d1638df86a61477c096969408bed8ada0a5af31d287c0e71c57"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-          "source_revision": "746fb95618c19c89b08e08732b751ebf7676c1dec9a38a3fe2207851896944ff"
+          "source_revision": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256"
         },
         "symbol_map_sha256": "182bf6be07f6c9e68ba4a17854cfd7d795a8d46207aaf8a1b579f514889d8a65",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",
-    "digest": "746fb95618c19c89b08e08732b751ebf7676c1dec9a38a3fe2207851896944ff",
+    "digest": "f03db5ca476476eb9342218cffc0363ababd3e76f243ca97796069a5a4cd8256",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/combat/CombatPathingRequest_8e50d0.cpp",

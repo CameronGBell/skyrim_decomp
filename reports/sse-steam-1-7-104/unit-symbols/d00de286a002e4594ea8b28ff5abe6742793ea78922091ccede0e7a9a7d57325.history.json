@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d00de286a002e4594ea8b28ff5abe6742793ea78922091ccede0e7a9a7d57325.json",
+  "versions": [
+    {
+      "sha256": "d00de286a002e4594ea8b28ff5abe6742793ea78922091ccede0e7a9a7d57325",
+      "base": null,
+      "added": [
+        "?AddNeighbor@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@@@UEAAXAEBUBSFastNavmeshTriLocation@@AEBUBSFastNavmeshEdgeHandle@@PEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@M@Z",
+        "?GetCost@CombatPathingSearchPolicyStandard@@QEBAMAEBUBSFastNavmeshTriLocation@@0@Z",
+        "?AddNode@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAPEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@_KAEBUBSFastNavmeshTriLocation@@MM@Z"
+      ]
+    }
+  ]
+}

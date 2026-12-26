@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/36442c667fbd07080e1d223bd48f5880a45f52a60c53386ab17de221b5b2164d.json",
+  "versions": [
+    {
+      "sha256": "36442c667fbd07080e1d223bd48f5880a45f52a60c53386ab17de221b5b2164d",
+      "base": null,
+      "added": [
+        "?ShouldProcessPlayerInput@PlayerControls@@QEBA_NXZ",
+        "?g_menuManager219e5c0@@3PEAVUI@@EA",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?IsMenuOpen@UI@@QEAA_NAEBVBSFixedString@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_handleTable@@3PAUHandleEntry@@A",
+        "?g_vats31a5720@@3PEAVVATS@@EA",
+        "?Function756bf0@PlayerCharacter@@QEBA_NXZ",
+        "?IsOnFlyingMount@Actor@@QEAA_NXZ",
+        "?Function756b80@PlayerCharacter@@QEBA_NXZ",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@A",
+        "?g_refrDispatcher31df410@@3PEAURefrDispatcher@@EA",
+        "?Function5503f0@RefrDispatcher@@QEAA_NAEBV?$BSPointerHandle@VActor@@@@@Z",
+        "?GetKillQueued@Actor@@QEBA_NXZ"
+      ]
+    }
+  ]
+}

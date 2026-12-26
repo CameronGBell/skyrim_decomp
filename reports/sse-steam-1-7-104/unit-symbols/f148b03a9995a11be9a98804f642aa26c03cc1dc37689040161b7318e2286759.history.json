@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f148b03a9995a11be9a98804f642aa26c03cc1dc37689040161b7318e2286759.json",
+  "versions": [
+    {
+      "sha256": "f148b03a9995a11be9a98804f642aa26c03cc1dc37689040161b7318e2286759",
+      "base": null,
+      "added": [
+        "?Release@EntrySlots51aac0@@QEAAXXZ",
+        "?g_manager31fd0e8@@3PEAUGlobalMgr_973680@@EA",
+        "?EnqueueItem_514ca0@@YAXPEAUQueue_973680@@PEAUItem_973680@@I@Z"
+      ]
+    }
+  ]
+}

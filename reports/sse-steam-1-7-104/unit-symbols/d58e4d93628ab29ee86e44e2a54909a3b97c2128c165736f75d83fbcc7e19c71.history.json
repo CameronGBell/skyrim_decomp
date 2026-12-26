@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d58e4d93628ab29ee86e44e2a54909a3b97c2128c165736f75d83fbcc7e19c71.json",
+  "versions": [
+    {
+      "sha256": "d58e4d93628ab29ee86e44e2a54909a3b97c2128c165736f75d83fbcc7e19c71",
+      "base": null,
+      "added": [
+        "?ForwardSolve@ArticulatedChain_c55760@@QEBAXPEAUSpatialVec_c55760@@@Z",
+        "?MultiplySpatial_c55760@@YAXPEAUSpatialVec_c55760@@PEBUSpatialMat_c55760@@PEBU1@@Z"
+      ]
+    }
+  ]
+}

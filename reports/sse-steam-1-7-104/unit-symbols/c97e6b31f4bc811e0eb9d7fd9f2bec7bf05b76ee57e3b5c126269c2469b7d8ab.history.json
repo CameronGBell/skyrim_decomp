@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c97e6b31f4bc811e0eb9d7fd9f2bec7bf05b76ee57e3b5c126269c2469b7d8ab.json",
+  "versions": [
+    {
+      "sha256": "c97e6b31f4bc811e0eb9d7fd9f2bec7bf05b76ee57e3b5c126269c2469b7d8ab",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Clear@BhkRagdollPenetrationUtil_1060190@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "??1RayArray_1060190@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

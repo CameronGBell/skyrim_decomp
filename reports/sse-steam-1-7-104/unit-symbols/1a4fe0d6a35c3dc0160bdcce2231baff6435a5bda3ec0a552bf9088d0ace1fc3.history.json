@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a4fe0d6a35c3dc0160bdcce2231baff6435a5bda3ec0a552bf9088d0ace1fc3.json",
+  "versions": [
+    {
+      "sha256": "1a4fe0d6a35c3dc0160bdcce2231baff6435a5bda3ec0a552bf9088d0ace1fc3",
+      "base": null,
+      "added": [
+        "?Append@WideBuffer_e3cbf0@@QEAAXPEBG_K@Z",
+        "?gGlobalHeap_e3cbf0@@3PEAVHeap_e3cbf0@@EA",
+        "memcpy"
+      ]
+    }
+  ]
+}

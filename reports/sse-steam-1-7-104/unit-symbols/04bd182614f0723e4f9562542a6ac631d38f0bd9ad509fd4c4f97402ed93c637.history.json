@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04bd182614f0723e4f9562542a6ac631d38f0bd9ad509fd4c4f97402ed93c637.json",
+  "versions": [
+    {
+      "sha256": "04bd182614f0723e4f9562542a6ac631d38f0bd9ad509fd4c4f97402ed93c637",
+      "base": null,
+      "added": [
+        "?Functionb97e50@HavokObj_b97e50@@SA?AUResult_b97e50@@PEAX0UFlags_b97e50@@0_N@Z",
+        "??0PhysicsData_b97e50@@QEAA@XZ",
+        "?AddSystem@PhysicsData_b97e50@@QEAAXPEAX_N@Z",
+        "?hkHelper_b97ef0@@YA?AUResult_b97e50@@PEAVPhysicsData_b97e50@@PEAXUFlags_b97e50@@1@Z",
+        "??1PhysicsData_b97e50@@QEAA@XZ"
+      ]
+    }
+  ]
+}

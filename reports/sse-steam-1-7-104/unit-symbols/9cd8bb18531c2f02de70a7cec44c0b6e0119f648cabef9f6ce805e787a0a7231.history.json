@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9cd8bb18531c2f02de70a7cec44c0b6e0119f648cabef9f6ce805e787a0a7231.json",
+  "versions": [
+    {
+      "sha256": "9cd8bb18531c2f02de70a7cec44c0b6e0119f648cabef9f6ce805e787a0a7231",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?GetPositionImpl@bhkCharRigidBodyController@@UEBAXAEAT__m128@@_N@Z",
+        "?Functionb98910@hkpCharacterRigidBody@@QEBAPEAVhkpRigidBody@@XZ",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "?LockForRead@bhkWorld@@QEAAXXZ",
+        "?g_setting20d24e0@@3VSetting@@A",
+        "?Functionb5b240@ahkpWorld@@QEBA_NXZ",
+        "?sub_140A7CAF0@ahkpWorld@@QEBAMXZ",
+        "?Functionb4f5a0@hkpMotion@@QEBAXMAEAUFrame@TransformData@@@Z",
+        "?TransformDirection_aa7180@VectorTransforms@@SAXPEAT__m128@@PEBUBasis@TransformData@@PEBT2@@Z",
+        "?UnlockForRead@bhkWorld@@QEAAXXZ",
+        "??1WorldLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}

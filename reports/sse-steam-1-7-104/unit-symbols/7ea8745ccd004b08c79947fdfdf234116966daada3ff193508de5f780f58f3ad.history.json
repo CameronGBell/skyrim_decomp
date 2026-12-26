@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7ea8745ccd004b08c79947fdfdf234116966daada3ff193508de5f780f58f3ad.json",
+  "versions": [
+    {
+      "sha256": "7ea8745ccd004b08c79947fdfdf234116966daada3ff193508de5f780f58f3ad",
+      "base": null,
+      "added": [
+        "__real@33d6bf95",
+        "?ClipDistancecc64a0@@YA?AW4ClipResultcc64a0@@AEBUPlanecc64a0@@AEBUhkVector4@@AEAM2@Z"
+      ]
+    }
+  ]
+}

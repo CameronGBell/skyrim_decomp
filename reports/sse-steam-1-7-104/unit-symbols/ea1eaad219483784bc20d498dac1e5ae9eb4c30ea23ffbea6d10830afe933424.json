@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z": {
+      "rva": 15878320,
+      "size": 478
+    },
+    "?Functionf25ea0@@YAPEAVNiBoundingVolume@@PEBVNiBound@@@Z": {
+      "rva": 15883936,
+      "size": null
+    },
+    "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z": {
+      "rva": 15883360,
+      "size": null
+    },
+    "?FindIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z": {
+      "rva": 15724480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?TestMovingBoundsf248b0@@YA_NMPEAVNiAVObject@@0AEAMAEAVNiPoint3@@_N22@Z",
+        "rva": "0xf248b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf25ea0@@YAPEAVNiBoundingVolume@@PEBVNiBound@@@Z",
+        "rva": "0xf25ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindIntersect@NiBoundingVolume@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+        "rva": "0xf25c60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindIntersect@NiBound@@SA_NMAEBV1@AEBVNiPoint3@@01AEAMAEAV2@_N33@Z",
+        "rva": "0xefefc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

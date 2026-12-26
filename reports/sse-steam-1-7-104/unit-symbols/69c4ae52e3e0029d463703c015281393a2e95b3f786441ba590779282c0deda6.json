@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReadAnimationMotion799110@@YA_NPEAVTESObjectREFR@@AEBVBSFixedString@@PEAUList_5481b0@@PEAUAnimationMotion799110@@@Z": {
+      "rva": 7966992,
+      "size": 274
+    },
+    "?Function548ec0@@YA_NPEAVTESObjectREFR@@PEAUList_5481b0@@PEAUNiPoint3@ResearchLayouts@@2PEAM2222@Z": {
+      "rva": 5541568,
+      "size": null
+    },
+    "?Copy@BSFixedString@@QEAAAEAV1@AEBV1@@Z": {
+      "rva": 15405536,
+      "size": null
+    },
+    "GetKeys799230": {
+      "rva": 1393904,
+      "size": null
+    },
+    "?Function5481b0@@YA_NPEAUList_5481b0@@PEAXPEAM@Z": {
+      "rva": 5538224,
+      "size": null
+    },
+    "margin799230": {
+      "rva": 34424648,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReadAnimationMotion799110@@YA_NPEAVTESObjectREFR@@AEBVBSFixedString@@PEAUList_5481b0@@PEAUAnimationMotion799110@@@Z",
+        "rva": "0x799110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function548ec0@@YA_NPEAVTESObjectREFR@@PEAUList_5481b0@@PEAUNiPoint3@ResearchLayouts@@2PEAM2222@Z",
+        "rva": "0x548ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Copy@BSFixedString@@QEAAAEAV1@AEBV1@@Z",
+        "rva": "0xeb11e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "GetKeys799230",
+        "rva": "0x1544f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5481b0@@YA_NPEAUList_5481b0@@PEAXPEAM@Z",
+        "rva": "0x5481b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "margin799230",
+        "rva": "0x20d4748",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

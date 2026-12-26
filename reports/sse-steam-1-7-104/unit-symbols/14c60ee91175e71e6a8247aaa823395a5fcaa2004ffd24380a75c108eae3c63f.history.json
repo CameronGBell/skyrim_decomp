@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14c60ee91175e71e6a8247aaa823395a5fcaa2004ffd24380a75c108eae3c63f.json",
+  "versions": [
+    {
+      "sha256": "14c60ee91175e71e6a8247aaa823395a5fcaa2004ffd24380a75c108eae3c63f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3c3b70@TESNPC@@QEAAXAEAV?$NiPointer@VBSFaceGenNiNode@@@@PEAX@Z",
+        "?GetNumBaseOverlays@TESNPC@@QEAAIXZ",
+        "?g_bUseFaceGenPreprocessedHeads@@3VSetting@@A",
+        "?Function3c2ec0@TESNPC@@QEAA_NAEAV?$NiPointer@VBSFaceGenNiNode@@@@PEAX@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?QueueNiRefObjectForDeferredRelease@@YAXAEBV?$NiPointer@VNiRefObject@@@@@Z",
+        "?Function3c14a0@TESNPC@@QEAAXXZ",
+        "?Function3e7d10@TESRace@@QEAAXAEAV?$NiPointer@VBSFaceGenNiNode@@@@PEAVTESNPC@@_N2@Z",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

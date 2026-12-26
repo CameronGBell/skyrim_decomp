@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0600592e332465056eb62776fe1fb5c07f2c01f28332f7fea3acbcf973e2b15f.json",
+  "versions": [
+    {
+      "sha256": "0600592e332465056eb62776fe1fb5c07f2c01f28332f7fea3acbcf973e2b15f",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@UApplyVisitor106b940@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUApplyVisitor106b940@@@Z"
+      ]
+    }
+  ]
+}

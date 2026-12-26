@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/30a086727b96b54ddbf87fbae082cefc7018ee4872a43ddec4b0f46ab4d7c00f.json",
+  "versions": [
+    {
+      "sha256": "30a086727b96b54ddbf87fbae082cefc7018ee4872a43ddec4b0f46ab4d7c00f",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function7af7b0@PlayerControls@@QEAAXAEBV?$BSPointerHandle@VActor@@@@@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

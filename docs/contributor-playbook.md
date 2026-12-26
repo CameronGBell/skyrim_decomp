@@ -262,7 +262,10 @@ explaining it away in a comment.
   - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
     maintainer. Library text has no limit.
   - A table a function fills: references only, any length; values of the game's data, at most 8
-    entries in one table, not split (`docs/authorizations.md`, #5173).
+    entries in one table, not split (`docs/authorizations.md`, #5173). A code from the program's own enum (a result
+    or kind number the code computes or tests, not a form ID or other identifier taken from the game's data) is an
+    enumerator value, not a code of the game's data; a default-object slot number the code looks up at run time is an
+    enumerator value.
   - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
     `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
     `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in

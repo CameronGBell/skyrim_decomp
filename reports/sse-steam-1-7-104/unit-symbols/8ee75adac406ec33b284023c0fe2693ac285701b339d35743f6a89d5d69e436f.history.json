@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ee75adac406ec33b284023c0fe2693ac285701b339d35743f6a89d5d69e436f.json",
+  "versions": [
+    {
+      "sha256": "8ee75adac406ec33b284023c0fe2693ac285701b339d35743f6a89d5d69e436f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateDecalEmitters@BGSDecalManager@@QEAAXXZ",
+        "?Update@BGSDecalEmitter@@QEAAXXZ",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

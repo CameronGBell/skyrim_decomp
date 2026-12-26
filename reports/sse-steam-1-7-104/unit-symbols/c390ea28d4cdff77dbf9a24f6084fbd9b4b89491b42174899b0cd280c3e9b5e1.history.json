@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c390ea28d4cdff77dbf9a24f6084fbd9b4b89491b42174899b0cd280c3e9b5e1.json",
+  "versions": [
+    {
+      "sha256": "c390ea28d4cdff77dbf9a24f6084fbd9b4b89491b42174899b0cd280c3e9b5e1",
+      "base": null,
+      "added": [
+        "?AddToPlayList@Characterd310b0@@QEAAXPEAVMovieRootd310b0@@@Z"
+      ]
+    }
+  ]
+}

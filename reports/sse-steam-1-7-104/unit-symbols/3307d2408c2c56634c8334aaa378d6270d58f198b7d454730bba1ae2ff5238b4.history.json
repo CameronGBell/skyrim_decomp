@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3307d2408c2c56634c8334aaa378d6270d58f198b7d454730bba1ae2ff5238b4.json",
+  "versions": [
+    {
+      "sha256": "3307d2408c2c56634c8334aaa378d6270d58f198b7d454730bba1ae2ff5238b4",
+      "base": null,
+      "added": [
+        "?RemoveCollisionPair@MtBroadPhaseListener_10dcc30@@QEAAXAEBUBroadPhasePair_10dcc30@@@Z",
+        "?gAllocator_10dcc30@@3UAllocator_10dcc30@@A",
+        "?ReserveMore_10dcc30@@YAXAEAUAllocator_10dcc30@@PEAUPairArray_10dcc30@@H@Z",
+        "?FindSharedLink_10dcc30@@YAPEAXPEAUWorldObject_10dcc30@@0@Z",
+        "?RemoveAgent_10dcc30@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

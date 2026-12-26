@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb0d4ad3b4b617e05955bf7bdc11d8e750a39910efb79468e56e3972f0225b78.json",
+  "versions": [
+    {
+      "sha256": "eb0d4ad3b4b617e05955bf7bdc11d8e750a39910efb79468e56e3972f0225b78",
+      "base": null,
+      "added": [
+        "?ProcessClone@NiPSysGravityModifier@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?ProcessClone@NiPSysModifier@@QEAAXPEAUNiCloningProcess@@@Z",
+        "?CalcHashCe25f0@@YAXPEAIPEBX@Z"
+      ]
+    }
+  ]
+}

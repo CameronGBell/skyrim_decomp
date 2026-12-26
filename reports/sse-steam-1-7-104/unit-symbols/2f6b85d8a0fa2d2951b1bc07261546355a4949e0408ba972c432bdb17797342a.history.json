@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2f6b85d8a0fa2d2951b1bc07261546355a4949e0408ba972c432bdb17797342a.json",
+  "versions": [
+    {
+      "sha256": "2f6b85d8a0fa2d2951b1bc07261546355a4949e0408ba972c432bdb17797342a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function14013a0@@YAXPEBDPEAXPEAV?$array@UEntry14013a0@@$0M@@std@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z",
+        "?JsonReadArray13f1f30@@YAHPEAXPEBDPEAUItems14013a0@@@Z",
+        "?Text_1b0fa40@@3QBDB",
+        "?ParsePlatform1400120@@YA?AUOptionalValue13ecab0@@PEBD@Z",
+        "?Text_1aed5a8@@3QBDB",
+        "?Function13ecab0@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6A?AUOptionalValue13ecab0@@1@ZPEA_K_N@Z",
+        "?ConvertEntry14011b0@@YAX_KPEAUEntry14013a0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z",
+        "?Text_1b0f888@@3QBDB",
+        "?ReadEntry13ec400@@YA_NPEAUJsonFieldExtractors1JsonReader@@PEBDP6AX_KPEAUEntry14013a0@@PEAUJsonFieldExtractors1JsonErrorState@@PEAUJsonFieldExtractors1JsonErrorBuf@@@Z3_N7@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?_Xran@?$array@UEntry14013a0@@$0M@@std@@QEBAXXZ",
+        "??1Items14013a0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

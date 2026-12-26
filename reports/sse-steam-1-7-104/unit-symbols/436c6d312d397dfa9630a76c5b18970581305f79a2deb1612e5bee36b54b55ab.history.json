@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/436c6d312d397dfa9630a76c5b18970581305f79a2deb1612e5bee36b54b55ab.json",
+  "versions": [
+    {
+      "sha256": "436c6d312d397dfa9630a76c5b18970581305f79a2deb1612e5bee36b54b55ab",
+      "base": null,
+      "added": [
+        "??$TraverseScenegraphObjects@USetLayerAndSyncVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetLayerAndSyncVisitor@@@Z",
+        "?NiRTTI_bhkCollisionObject@@3UNiRTTILink@@B",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "?GetCollidableRW@bhkWorldObject@@QEAAPEAUhkpLinkedCollidable@@XZ",
+        "?UpdateCollisionFilter@bhkWorldObject@@QEAAXXZ"
+      ]
+    }
+  ]
+}

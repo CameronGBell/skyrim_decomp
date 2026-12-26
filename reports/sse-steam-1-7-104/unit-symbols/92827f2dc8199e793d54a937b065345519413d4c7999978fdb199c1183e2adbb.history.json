@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92827f2dc8199e793d54a937b065345519413d4c7999978fdb199c1183e2adbb.json",
+  "versions": [
+    {
+      "sha256": "92827f2dc8199e793d54a937b065345519413d4c7999978fdb199c1183e2adbb",
+      "base": null,
+      "added": [
+        "?Function8f9a00@PlayerCamera@@QEAAXXZ",
+        "?Function8fc8a0@PlayerCamera@@QEAAPEAVTESCameraState@@XZ",
+        "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z",
+        "?g_flag20ba3f0@@3_NA",
+        "?g_playerCamera31a5478@@3PEAVPlayerCamera@@EA"
+      ]
+    }
+  ]
+}

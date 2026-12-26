@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ece8e8b22f6e773d4205ee87f3ea108111bcf64a2e4e1ea4c344fbcd44efbd29.json",
+  "versions": [
+    {
+      "sha256": "ece8e8b22f6e773d4205ee87f3ea108111bcf64a2e4e1ea4c344fbcd44efbd29",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ReadSetting@GameSettingCollection@@UEAA_NPEAVSetting@@@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "?GetCurrentSubRecordType@TESFile@@QEAAIXZ",
+        "?DataType@Setting@@SA?AW4Type@1@PEBD@Z",
+        "??0Unk20d030@@QEAA@XZ",
+        "?Function20d450@Unk20d030@@QEAAXPEAVTESFile@@@Z",
+        "?data@BSFixedString@@QEBAPEBDXZ",
+        "?SetStringValue@Setting@@QEAAAEAV1@PEBD@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1Unk20d030@@QEAA@XZ"
+      ]
+    }
+  ]
+}

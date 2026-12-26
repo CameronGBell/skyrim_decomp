@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c134e2c28b5354291e79812eaf964b182654389a8d9f94337a4e853eb3e7e094.json",
+  "versions": [
+    {
+      "sha256": "c134e2c28b5354291e79812eaf964b182654389a8d9f94337a4e853eb3e7e094",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SelectTarget@CombatTargetSelectorStandard@@UEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function81cce0@@YA_NPEAVCombatGroup@@PEAVActor@@@Z",
+        "?g_clock324430c@@3MA",
+        "?FindBestTarget@CombatTargetSelectorStandard@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?fCombatTargetSelectorSwitchedUpdateTime@@3VSetting@@A",
+        "?fCombatTargetSelectorUpdateTime@@3VSetting@@A",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

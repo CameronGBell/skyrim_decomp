@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb9e754f0b473e809f3c378d77e22a31da52246bc94a8eb3db92cc641a33765f.json",
+  "versions": [
+    {
+      "sha256": "fb9e754f0b473e809f3c378d77e22a31da52246bc94a8eb3db92cc641a33765f",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@3f000000",
+        "?Function25b2d0@@YAMPEBUNode_25b2d0@@PEBVTESRegionPoint2595a0@@@Z",
+        "?GetDistanceSquared@TESRegionPoint2595a0@@QEBAMPEBV1@@Z",
+        "?DistanceTo@Obj259560@@QEBAMPEBV1@@Z"
+      ]
+    }
+  ]
+}

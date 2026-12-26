@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ca435f0e3d3438bd15fd7d0221c7eeb5e163fa1e00fe1fd32447e43d3c07a8de.json",
+  "versions": [
+    {
+      "sha256": "ca435f0e3d3438bd15fd7d0221c7eeb5e163fa1e00fe1fd32447e43d3c07a8de",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Function22af40@InventoryEntryData@@QEAAHXZ",
+        "?HasRecord15f0b0@ExtraDataList22af40@@QEAA_N_N@Z",
+        "?GetCount@ExtraDataList22af40@@QEAAFXZ",
+        "??_G?$BSSimpleList_4a31a0@PEAVExtraDataList22af40@@@@QEAAPEAXI@Z",
+        "??1ExtraDataList22af40@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

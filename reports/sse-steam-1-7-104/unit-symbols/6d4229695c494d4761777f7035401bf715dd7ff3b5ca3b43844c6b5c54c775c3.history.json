@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6d4229695c494d4761777f7035401bf715dd7ff3b5ca3b43844c6b5c54c775c3.json",
+  "versions": [
+    {
+      "sha256": "6d4229695c494d4761777f7035401bf715dd7ff3b5ca3b43844c6b5c54c775c3",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?GeoIdToCountryEnum@@YAHH@Z",
+        "gLogChannel_20d5040",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "?kText_1ae9df8@@3QBDB",
+        "?Function12d7c70@Obj12d7c70@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function12d7cb0@Obj12d7cb0@@SAXIPEBDZZ"
+      ]
+    }
+  ]
+}

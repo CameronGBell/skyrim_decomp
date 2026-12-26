@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/176b86a4222ce1f0bd5fa5480e6ad8a7ee7afedd8df260c8763e02e9b0432c0e.json",
+  "versions": [
+    {
+      "sha256": "176b86a4222ce1f0bd5fa5480e6ad8a7ee7afedd8df260c8763e02e9b0432c0e",
+      "base": null,
+      "added": [
+        "?GetBallSocketChainInfo@bhkBallSocketConstraintChain_10b6c30@@QEAAXPEAUBallSocketChainInfo10b6c30@@@Z",
+        "?GetChainInfo@bhkConstraintChain_10ed6c0@@QEAAXPEAUConstraintChainInfo10ed6c0@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z"
+      ]
+    }
+  ]
+}

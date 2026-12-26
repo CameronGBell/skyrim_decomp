@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fe47dc5f52f3d2718c503b88359b308d3104ff39fc1da0a9450afbf9606b176a.json",
+  "versions": [
+    {
+      "sha256": "fe47dc5f52f3d2718c503b88359b308d3104ff39fc1da0a9450afbf9606b176a",
+      "base": null,
+      "added": [
+        "?VisitMem@AllocEngine_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z",
+        "?g_pageTable1194490@@3PEAUPageTable_1194490@@EA",
+        "?VisitMem@Starter_1194490@@QEBAXPEAVMemVisitor_1192410@@@Z",
+        "?VisitMem@Bookkeeper_1194490@@QEBAXPEAVMemVisitor_1192410@@I@Z",
+        "?VisitMem@FreeBin_1192410@@QEBAXPEAVMemVisitor_1192410@@_KW4Category_1192410@2@@Z"
+      ]
+    }
+  ]
+}

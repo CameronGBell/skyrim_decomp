@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 
@@ -30,6 +31,8 @@ class RemovedHeaderTests(unittest.TestCase):
                 return git('rev-parse', 'HEAD')
 
             git('init', '-q')
+            git('config', 'grep.lineNumber', 'true')  # a user's settings must not change what is read
+            git('config', 'grep.column', 'true')
             for name in ('a/Old.h', 'a/Unused.h', 'a/Kept.h', 'b/Kept.h'):
                 write(name)
             write('a/Changed.cpp', '#include "Old.h"\n')
@@ -46,6 +49,11 @@ class RemovedHeaderTests(unittest.TestCase):
             self.assertEqual(scope_check.removed_header_includes(repo, base, head),
                              [('reconstruction/a/Old.h', 'reconstruction/b/User.cpp')])
             self.assertEqual(scope_check.removed_header_includes(repo, start, head), [])
+            with mock.patch.object(scope_check, 'CHECKS', ()), \
+                    mock.patch.object(scope_check.giveup, 'git_pair_problems', return_value=[]):
+                (code, said), = scope_check.results(repo, base, head)
+            self.assertNotEqual(code, 0)
+            self.assertIn('reconstruction/a/Old.h', said)
 
 
 if __name__ == '__main__':

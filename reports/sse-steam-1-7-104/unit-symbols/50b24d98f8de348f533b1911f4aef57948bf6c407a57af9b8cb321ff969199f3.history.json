@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50b24d98f8de348f533b1911f4aef57948bf6c407a57af9b8cb321ff969199f3.json",
+  "versions": [
+    {
+      "sha256": "50b24d98f8de348f533b1911f4aef57948bf6c407a57af9b8cb321ff969199f3",
+      "base": null,
+      "added": [
+        "?Function62e850@?$BSTCommonStaticMessageQueue@V?$BSTSmartPointer@VBSAnimationGraphManager@@@@$0IA@@@QEAA_NAEAV?$BSTSmartPointer@VBSAnimationGraphManager@@@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8dd96f6ee3a1b2c027e424570c8aa1d7f9c9ac5050851a6689dda362e38313bf.json",
+  "versions": [
+    {
+      "sha256": "8dd96f6ee3a1b2c027e424570c8aa1d7f9c9ac5050851a6689dda362e38313bf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5958c0@@YAXPEAXUParam_5958c0@@@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?g_lookupManager_5958c0@@3PEAULookupManager_5958c0@@EA",
+        "?Find@LookupManager_5958c0@@QEAA_NPEBDAEAUBSFixedString_5958c0@@@Z",
+        "?g_dispatcher_5958c0@@3PEAUDispatcher_5958c0@@EA",
+        "?Send@Dispatcher_5958c0@@QEAAXIPEBDI@Z",
+        "??0ArrayBase_5958c0@@QEAA@XZ",
+        "??0ArraySize_5958c0@@QEAA@XZ",
+        "?Query_5958c0@@YAXIPEAUArray_5958c0@@I_N@Z",
+        "?Release@ArrayBase_5958c0@@QEAAXXZ",
+        "??1ArraySize_5958c0@@QEAA@XZ",
+        "??1ArrayBase_5958c0@@QEAA@XZ",
+        "??1BSFixedString_5958c0@@QEAA@XZ",
+        "??1BSString_5958c0@@QEAA@XZ",
+        "??1Param_5958c0@@QEAA@XZ",
+        "??1Array_5958c0@@QEAA@XZ"
+      ]
+    }
+  ]
+}
