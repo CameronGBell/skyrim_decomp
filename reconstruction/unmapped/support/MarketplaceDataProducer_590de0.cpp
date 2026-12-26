@@ -6,7 +6,6 @@
 // Adapted bodies: none
 #include "MarketplaceDataProducer_590de0.h"
 
-#include "../leaves/LeafForward5f3ce0.h"
 #include "Global32049c0.h"
 
 // Keeps a_arg, sets unk10 to null, zeroes unk30 and unk50, builds three empty arrays, then calls 0x5f3ce0 with the pointer in Global32049c0::unk.
@@ -16,6 +15,5 @@ MarketplaceDataProducer::MarketplaceDataProducer(void* a_arg) :
     unk30(0),
     unk50(0)
 {
-    // The callee is a forwarder declared on its own class; the global has another declared type.
-    reinterpret_cast<LeafForward5f3ce0*>(Global32049c0::unk)->Forward();
+    Global32049c0::unk->Function5f3ce0();
 }

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Global32049c0, unk, String10d6a0, Key5fbe40, Map5f7950, Function5f7950, Form32049c0, data, unk00, unk08, unk10,
+// Global32049c0, unk, String10d6a0, Key5fbe40, Map5f7950, Function5f7950, Function5f3ce0, Form32049c0, data, unk00, unk08, unk10,
 // unk20, unk28: GUESS(low) STANDIN; a global
 // manager with a lookup table, and the key its callers fill before a lookup; all types are unknown
 #pragma once
@@ -43,6 +43,9 @@ class Global32049c0
 {
 public:
     static Global32049c0* unk;
+
+    // The merged unmapped/leaves/LeafForward5f3ce0.cpp has this function on a stand-in class of its own.
+    void Function5f3ce0();  // callee at 0x5f3ce0
 
     std::uint64_t unk00;  // 00
     Map5f7950 unk08;      // 08
