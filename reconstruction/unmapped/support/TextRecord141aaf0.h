@@ -24,7 +24,7 @@ public:
     // Takes over the two texts and copies the number.
     TextRecord141aaf0(TextRecord141aaf0&& a_other) = default;
     // noexcept: the exception data of 0x141af80 marks it as a function that cannot throw.
-    TextRecord141aaf0& operator=(TextRecord141aaf0&& a_other) noexcept = default;  // callee at 0x141af80
+    TextRecord141aaf0& operator=(TextRecord141aaf0&& a_other) noexcept;  // callee at 0x141af80
 
     RecordText1364860<0x28> text000;  // 000
     RecordText1364860<0x40> text048;  // 048
