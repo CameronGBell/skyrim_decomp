@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling names through NiFormArray.h; the executable's run-time type information; the pinned image listing).
 // Code origin: from the pinned image listing; RemoveChildAtIndex, GetChild and NiFormArray::RemoveAt (now in gamebryo/nimain/NiFormArray.h) follow the merged idle form unit skyrim_shared/forms/TESIdleForm_3b7e00; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm: from declarations/TESForm.h, labelled there; NiTLargeArray and NiTMallocInterface: from gamebryo/nimain/NiTLargeArray_24af00.h, labelled there

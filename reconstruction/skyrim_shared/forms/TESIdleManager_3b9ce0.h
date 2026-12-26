@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // TESIdleManager: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // IdleFileEntry, IdleEntryTable, IdleEntryMap, NoPreviousValue: GUESS(low) STANDIN; the table's insertion is the merged ScatterTable_3ba5f0, its lookup at 0x3bb040 is merged in UIntMap1f5830.h, which treats the name's address as a 64-bit number
-// AddEntry, FindEntry, Find, SetAt, SetAtImpl, a_name, a_key, a_value, a_previous, a_size, name, entry, previous, idles, looseIdles, map, table, unk00, SetStep, a_array, a_step, g_nextActionIndex31e0170: GUESS(low)
+// AddEntry, FindEntry, Find, SetAt, SetAtImpl, a_name, a_key, a_value, a_previous, a_size, name, entry, previous, idles, looseIdles, map, table, unk00, g_nextActionIndex31e0170: GUESS(low)
 // BSFixedString, MemoryManager, NiFormArray: from the included headers, labelled there
 #pragma once
 
@@ -23,16 +23,14 @@ class IdleFileEntry
 {
 public:
     // Makes room in both arrays; each grows by one place at a time.
+    // NOTE: that is the step of a new array already. The original sets it again.
     IdleFileEntry(const BSFixedString& a_name) : name(a_name)
     {
         idles.Reallot(g_nextActionIndex31e0170);
-        SetStep(idles, 1);
+        idles.SetGrowStep(1);
         looseIdles.Reallot(1);
-        SetStep(looseIdles, 1);
+        looseIdles.SetGrowStep(1);
     }
-
-    // Sets the number of places by which an array grows.
-    static void SetStep(NiFormArray& a_array, std::uint32_t a_step) { a_array.step = a_step; }
 
     // Entries come from the engine's heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
