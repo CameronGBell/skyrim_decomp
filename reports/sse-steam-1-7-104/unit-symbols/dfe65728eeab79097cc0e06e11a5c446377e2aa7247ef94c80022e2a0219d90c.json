@@ -1,0 +1,893 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?RegisterDebugNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z": {
+      "rva": 10615792,
+      "size": 5708
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@@BSScript@@6B@": {
+      "rva": 26851832,
+      "size": null
+    },
+    "?kDebugScriptName_17f0d18@@3QBDB": {
+      "rva": 25103640,
+      "size": null
+    },
+    "?kCenterOnCellName_1846508@@3QBDB": {
+      "rva": 25453832,
+      "size": null
+    },
+    "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z": {
+      "rva": 21668080,
+      "size": null
+    },
+    "?DebugCenterOnCell_a1eee0@@YAXXZ": {
+      "rva": 10612448,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@_NAEBVBSFixedString@@@BSScript@@6B@": {
+      "rva": 26860000,
+      "size": null
+    },
+    "??_7?$NativeLatentFunction1@UStaticFunctionTag@BSScript@@MAEBVBSFixedString@@@BSScript@@6B@": {
+      "rva": 26860192,
+      "size": null
+    },
+    "?kCenterOnCellAndWaitName_199e218@@3QBDB": {
+      "rva": 26862104,
+      "size": null
+    },
+    "?CenterOnCellAndWait@@YA_NPEAVScriptVM@@IPEAXPEBX@Z": {
+      "rva": 10612576,
+      "size": null
+    },
+    "?kPlayerMoveToAndWaitName_199e230@@3QBDB": {
+      "rva": 26862128,
+      "size": null
+    },
+    "?DebugPlayerMoveToAndWait_a1f000@@YAXXZ": {
+      "rva": 10612736,
+      "size": null
+    },
+    "?kCloseUserLogName_199e248@@3QBDB": {
+      "rva": 26862152,
+      "size": null
+    },
+    "?DebugCloseUserLog_a1f0a0@@YAXXZ": {
+      "rva": 10612896,
+      "size": null
+    },
+    "?kDebugChannelNotifyName_199e258@@3QBDB": {
+      "rva": 26862168,
+      "size": null
+    },
+    "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@AEBV3@@BSScript@@6B@": {
+      "rva": 26860384,
+      "size": null
+    },
+    "?DebugDebugChannelNotify_a1f0f0@@YAXXZ": {
+      "rva": 10612976,
+      "size": null
+    },
+    "?kDumpAliasDataName_199e270@@3QBDB": {
+      "rva": 26862192,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@XPEAVTESQuest@@@BSScript@@6B@": {
+      "rva": 26860576,
+      "size": null
+    },
+    "?DebugDumpAliasData_a1f110@@YAXXZ": {
+      "rva": 10613008,
+      "size": null
+    },
+    "??1ObjectTypeInfo@BSScript@@QEAA@XZ": {
+      "rva": 21569024,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@_N@BSScript@@6B@": {
+      "rva": 26860768,
+      "size": null
+    },
+    "??_7?$NativeLatentFunction0@UStaticFunctionTag@BSScript@@AEBVBSFixedString@@@BSScript@@6B@": {
+      "rva": 26860960,
+      "size": null
+    },
+    "?kGetConfigNameName_199e280@@3QBDB": {
+      "rva": 26862208,
+      "size": null
+    },
+    "?DebugGetConfigName_a1f310@@YAXXZ": {
+      "rva": 10613520,
+      "size": null
+    },
+    "?kGetPlatformNameName_199e290@@3QBDB": {
+      "rva": 26862224,
+      "size": null
+    },
+    "?DebugGetPlatformName_a1f3c0@@YAXXZ": {
+      "rva": 10613696,
+      "size": null
+    },
+    "?kGetVersionNumberName_199e2a0@@3QBDB": {
+      "rva": 26862240,
+      "size": null
+    },
+    "?DebugGetVersionNumber_a1f470@@YAXXZ": {
+      "rva": 10613872,
+      "size": null
+    },
+    "?kMessageBoxName_199e2b8@@3QBDB": {
+      "rva": 26862264,
+      "size": null
+    },
+    "?DebugMessageBox_a1f520@@YAXXZ": {
+      "rva": 10614048,
+      "size": null
+    },
+    "?kNotificationName_199e2c8@@3QBDB": {
+      "rva": 26862280,
+      "size": null
+    },
+    "?DebugNotification_a1f570@@YAXXZ": {
+      "rva": 10614128,
+      "size": null
+    },
+    "?kOpenUserLogName_199e2d8@@3QBDB": {
+      "rva": 26862296,
+      "size": null
+    },
+    "?DebugOpenUserLog_a1f5b0@@YAXXZ": {
+      "rva": 10614192,
+      "size": null
+    },
+    "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@X@BSScript@@6B@": {
+      "rva": 26861152,
+      "size": null
+    },
+    "?kQuitGameName_18479e8@@3QBDB": {
+      "rva": 25459176,
+      "size": null
+    },
+    "?Functiona1f600@@YAXXZ": {
+      "rva": 10614272,
+      "size": null
+    },
+    "?kSendAnimationEventName_199e2e8@@3QBDB": {
+      "rva": 26862312,
+      "size": null
+    },
+    "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XPEAVTESObjectREFR@@AEBVBSFixedString@@@BSScript@@6B@": {
+      "rva": 26861344,
+      "size": null
+    },
+    "?DebugSendAnimationEvent_a1f620@@YAXXZ": {
+      "rva": 10614304,
+      "size": null
+    },
+    "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@X_N@BSScript@@6B@": {
+      "rva": 26861536,
+      "size": null
+    },
+    "?kSetFootIKName_199e300@@3QBDB": {
+      "rva": 26862336,
+      "size": null
+    },
+    "?Functiona1f670@@YAXPEAX00E@Z": {
+      "rva": 10614384,
+      "size": null
+    },
+    "?kSetGodModeName_199e310@@3QBDB": {
+      "rva": 26862352,
+      "size": null
+    },
+    "?Functiona1f680@@YAXPEAX00_N@Z": {
+      "rva": 10614400,
+      "size": null
+    },
+    "?kStartScriptProfilingName_199e320@@3QBDB": {
+      "rva": 26862368,
+      "size": null
+    },
+    "?DebugStartScriptProfiling_a1f690@@YAXXZ": {
+      "rva": 10614416,
+      "size": null
+    },
+    "?kStartStackProfilingName_199e338@@3QBDB": {
+      "rva": 26862392,
+      "size": null
+    },
+    "?DebugStartStackProfiling_a1f7f0@@YAXXZ": {
+      "rva": 10614768,
+      "size": null
+    },
+    "?kStopScriptProfilingName_199e350@@3QBDB": {
+      "rva": 26862416,
+      "size": null
+    },
+    "?DebugStopScriptProfiling_a1f850@@YAXXZ": {
+      "rva": 10614864,
+      "size": null
+    },
+    "?kStopStackProfilingName_199e368@@3QBDB": {
+      "rva": 26862440,
+      "size": null
+    },
+    "?DebugStopStackProfiling_a1f8f0@@YAXXZ": {
+      "rva": 10615024,
+      "size": null
+    },
+    "?kTakeScreenshotName_199e380@@3QBDB": {
+      "rva": 26862464,
+      "size": null
+    },
+    "?DebugTakeScreenshot_a1f950@@YAXXZ": {
+      "rva": 10615120,
+      "size": null
+    },
+    "?kToggleAIName_1845f90@@3QBDB": {
+      "rva": 25452432,
+      "size": null
+    },
+    "?DebugToggleAI_a1f9a0@@YAXXZ": {
+      "rva": 10615200,
+      "size": null
+    },
+    "?kToggleCollisionsName_199e390@@3QBDB": {
+      "rva": 26862480,
+      "size": null
+    },
+    "?DebugToggleCollisions_a1f9c0@@YAXXZ": {
+      "rva": 10615232,
+      "size": null
+    },
+    "?kToggleMenusName_1846130@@3QBDB": {
+      "rva": 25452848,
+      "size": null
+    },
+    "?Functiona1f9e0@@YAXXZ": {
+      "rva": 10615264,
+      "size": null
+    },
+    "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@I@BSScript@@6B@": {
+      "rva": 26861728,
+      "size": null
+    },
+    "?kTraceName_199e3a4@@3QBDB": {
+      "rva": 26862500,
+      "size": null
+    },
+    "?DebugTrace_a1fa00@@YAXXZ": {
+      "rva": 10615296,
+      "size": null
+    },
+    "?kTraceStackName_199e3b0@@3QBDB": {
+      "rva": 26862512,
+      "size": null
+    },
+    "?TraceStack@@YAXPEAVScriptLogger@@IPEAXPEBQEBDI@Z": {
+      "rva": 10615456,
+      "size": null
+    },
+    "?kTraceUserName_199e3c0@@3QBDB": {
+      "rva": 26862528,
+      "size": null
+    },
+    "??_7?$NativeFunction3@UStaticFunctionTag@BSScript@@_NAEBVBSFixedString@@AEBV3@I@BSScript@@6B@": {
+      "rva": 26861920,
+      "size": null
+    },
+    "?DebugTraceUser_a1fb20@@YAXXZ": {
+      "rva": 10615584,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ": {
+      "rva": 21668672,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ": {
+      "rva": 3409088,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterDebugNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "rva": "0xa1fbf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@@BSScript@@6B@",
+        "rva": "0x199b9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDebugScriptName_17f0d18@@3QBDB",
+        "rva": "0x17f0d18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCenterOnCellName_1846508@@3QBDB",
+        "rva": "0x1846508",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "rva": "0x14aa0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugCenterOnCell_a1eee0@@YAXXZ",
+        "rva": "0xa1eee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@_NAEBVBSFixedString@@@BSScript@@6B@",
+        "rva": "0x199d9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeLatentFunction1@UStaticFunctionTag@BSScript@@MAEBVBSFixedString@@@BSScript@@6B@",
+        "rva": "0x199daa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCenterOnCellAndWaitName_199e218@@3QBDB",
+        "rva": "0x199e218",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CenterOnCellAndWait@@YA_NPEAVScriptVM@@IPEAXPEBX@Z",
+        "rva": "0xa1ef60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kPlayerMoveToAndWaitName_199e230@@3QBDB",
+        "rva": "0x199e230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugPlayerMoveToAndWait_a1f000@@YAXXZ",
+        "rva": "0xa1f000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kCloseUserLogName_199e248@@3QBDB",
+        "rva": "0x199e248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugCloseUserLog_a1f0a0@@YAXXZ",
+        "rva": "0xa1f0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDebugChannelNotifyName_199e258@@3QBDB",
+        "rva": "0x199e258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@AEBV3@@BSScript@@6B@",
+        "rva": "0x199db60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugDebugChannelNotify_a1f0f0@@YAXXZ",
+        "rva": "0xa1f0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDumpAliasDataName_199e270@@3QBDB",
+        "rva": "0x199e270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@XPEAVTESQuest@@@BSScript@@6B@",
+        "rva": "0x199dc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugDumpAliasData_a1f110@@YAXXZ",
+        "rva": "0xa1f110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ObjectTypeInfo@BSScript@@QEAA@XZ",
+        "rva": "0x1491e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@_N@BSScript@@6B@",
+        "rva": "0x199dce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeLatentFunction0@UStaticFunctionTag@BSScript@@AEBVBSFixedString@@@BSScript@@6B@",
+        "rva": "0x199dda0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetConfigNameName_199e280@@3QBDB",
+        "rva": "0x199e280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugGetConfigName_a1f310@@YAXXZ",
+        "rva": "0xa1f310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetPlatformNameName_199e290@@3QBDB",
+        "rva": "0x199e290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugGetPlatformName_a1f3c0@@YAXXZ",
+        "rva": "0xa1f3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGetVersionNumberName_199e2a0@@3QBDB",
+        "rva": "0x199e2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugGetVersionNumber_a1f470@@YAXXZ",
+        "rva": "0xa1f470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kMessageBoxName_199e2b8@@3QBDB",
+        "rva": "0x199e2b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugMessageBox_a1f520@@YAXXZ",
+        "rva": "0xa1f520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kNotificationName_199e2c8@@3QBDB",
+        "rva": "0x199e2c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugNotification_a1f570@@YAXXZ",
+        "rva": "0xa1f570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kOpenUserLogName_199e2d8@@3QBDB",
+        "rva": "0x199e2d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugOpenUserLog_a1f5b0@@YAXXZ",
+        "rva": "0xa1f5b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@X@BSScript@@6B@",
+        "rva": "0x199de60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kQuitGameName_18479e8@@3QBDB",
+        "rva": "0x18479e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona1f600@@YAXXZ",
+        "rva": "0xa1f600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSendAnimationEventName_199e2e8@@3QBDB",
+        "rva": "0x199e2e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XPEAVTESObjectREFR@@AEBVBSFixedString@@@BSScript@@6B@",
+        "rva": "0x199df20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugSendAnimationEvent_a1f620@@YAXXZ",
+        "rva": "0xa1f620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@X_N@BSScript@@6B@",
+        "rva": "0x199dfe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetFootIKName_199e300@@3QBDB",
+        "rva": "0x199e300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona1f670@@YAXPEAX00E@Z",
+        "rva": "0xa1f670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSetGodModeName_199e310@@3QBDB",
+        "rva": "0x199e310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona1f680@@YAXPEAX00_N@Z",
+        "rva": "0xa1f680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStartScriptProfilingName_199e320@@3QBDB",
+        "rva": "0x199e320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugStartScriptProfiling_a1f690@@YAXXZ",
+        "rva": "0xa1f690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStartStackProfilingName_199e338@@3QBDB",
+        "rva": "0x199e338",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugStartStackProfiling_a1f7f0@@YAXXZ",
+        "rva": "0xa1f7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStopScriptProfilingName_199e350@@3QBDB",
+        "rva": "0x199e350",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugStopScriptProfiling_a1f850@@YAXXZ",
+        "rva": "0xa1f850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStopStackProfilingName_199e368@@3QBDB",
+        "rva": "0x199e368",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugStopStackProfiling_a1f8f0@@YAXXZ",
+        "rva": "0xa1f8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTakeScreenshotName_199e380@@3QBDB",
+        "rva": "0x199e380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugTakeScreenshot_a1f950@@YAXXZ",
+        "rva": "0xa1f950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kToggleAIName_1845f90@@3QBDB",
+        "rva": "0x1845f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugToggleAI_a1f9a0@@YAXXZ",
+        "rva": "0xa1f9a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kToggleCollisionsName_199e390@@3QBDB",
+        "rva": "0x199e390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugToggleCollisions_a1f9c0@@YAXXZ",
+        "rva": "0xa1f9c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kToggleMenusName_1846130@@3QBDB",
+        "rva": "0x1846130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiona1f9e0@@YAXXZ",
+        "rva": "0xa1f9e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction2@UStaticFunctionTag@BSScript@@XAEBVBSFixedString@@I@BSScript@@6B@",
+        "rva": "0x199e0a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTraceName_199e3a4@@3QBDB",
+        "rva": "0x199e3a4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugTrace_a1fa00@@YAXXZ",
+        "rva": "0xa1fa00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTraceStackName_199e3b0@@3QBDB",
+        "rva": "0x199e3b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TraceStack@@YAXPEAVScriptLogger@@IPEAXPEBQEBDI@Z",
+        "rva": "0xa1faa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTraceUserName_199e3c0@@3QBDB",
+        "rva": "0x199e3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$NativeFunction3@UStaticFunctionTag@BSScript@@_NAEBVBSFixedString@@AEBV3@I@BSScript@@6B@",
+        "rva": "0x199e160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DebugTraceUser_a1fb20@@YAXXZ",
+        "rva": "0xa1fb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ",
+        "rva": "0x14aa340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@QEAA@XZ",
+        "rva": "0x3404c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

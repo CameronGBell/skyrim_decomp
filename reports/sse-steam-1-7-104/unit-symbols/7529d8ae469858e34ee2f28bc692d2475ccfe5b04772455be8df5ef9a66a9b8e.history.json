@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7529d8ae469858e34ee2f28bc692d2475ccfe5b04772455be8df5ef9a66a9b8e.json",
+  "versions": [
+    {
+      "sha256": "7529d8ae469858e34ee2f28bc692d2475ccfe5b04772455be8df5ef9a66a9b8e",
+      "base": null,
+      "added": [
+        "?png_read_png@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@HPEAX@Z",
+        "?Function11a7730@Obj11a7730@@SAXPEAUTarget11a7730@@@Z",
+        "?png_read_info@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "??_C@_0DB@NOCCEKO@Image?5is?5too?5high?5to?5process?5wit@",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "?Function11a1050@Obj11a1050@@SAXPEAUTarget11a1050@@@Z",
+        "?Function11a1060@Obj11a1060@@SAXPEAUTarget11a1060@@@Z",
+        "?Function11a7770@Obj11a7770@@SAXPEAV1@@Z",
+        "?png_get_valid@@YAIPEBXPEBUPngValidInfo@@I@Z",
+        "?Function11a0e50@Obj11a0e50@@SAXPEAUTarget11a0e50@@@Z",
+        "?Function11a7740@Unk11a7740@@SAXPEAUFlagObject11a7740@@@Z",
+        "?png_get_sBIT@@YAIPEAXPEAUFunctionObject@@PEAPEAX@Z",
+        "?Function11a7790@@YAXPEAUTarget11a7790@@PEBUOwner11a7790@@@Z",
+        "?Function11a7690@Unk11a7690@@SAXPEAUFlagObject11a7690@@@Z",
+        "?Function11a77d0@Obj11a77d0@@SAXPEAUTarget11a77d0@@@Z",
+        "?Function11a77b0@Obj11a77b0@@SAXPEAV1@@Z",
+        "?png_read_start_row@@YAXPEAUpng_struct_def@@@Z",
+        "??_C@_0EH@CHENFKEM@Ignoring?5extra?5png_read_update_i@",
+        "?Function11a16f0@@YAXPEAUHandler_11a16f0@@PEBD@Z",
+        "?png_read_transform_info@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z",
+        "?png_free_data@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@KH@Z",
+        "?Function11a6f40@@YAPEAXPEAUContext_11a6f40@@I@Z",
+        "?Function11a2100@Obj11a2100@@SAIPEBV1@PEAUDataA11a2100@@@Z",
+        "?png_read_image@@YAXPEAUpng_struct_def@@PEAPEAE@Z",
+        "?png_read_end@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z"
+      ]
+    }
+  ]
+}

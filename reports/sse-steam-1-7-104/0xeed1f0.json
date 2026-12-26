@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "85dcb5bcbbd6ae4ed1ec1b2226852225057aff485190c3853d5f594e072bf755",
+        "object_sha256": "3c1d8361a26a7d594bfd36c4ad6d87170297c90553dc4171989fc6b500507252",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiLight_eed1f0.cpp",
           "reconstruction/gamebryo/nimain/NiLight_eed1f0.h",
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51940260264,
     "rva": "0xeed1f0",
     "schema": 2,
-    "source_sha256": "4663bb7a023e201f54b012293beacb1803a0d3a5431f6728091589c00e02f08f",
+    "source_sha256": "c70fcd89b95b706b54dd1fc5bccaa12e7758de0adb3d1400cfe748fb541821af",
     "status": "pass",
     "symbols": [
       "??1NiLight@@UEAA@XZ"
@@ -99,9 +100,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "d45c0dcb54fd50ab13a348805c2a2894d076ea9334e4e474b517916d9a08adb4",
+          "code_section_sha256": "e3e955e06006b0f6f64c5bcf8928db99a6a217c25b88dd6986b5c0b458c82800",
           "code_sections": 1,
-          "object_sha256": "85dcb5bcbbd6ae4ed1ec1b2226852225057aff485190c3853d5f594e072bf755"
+          "object_sha256": "3c1d8361a26a7d594bfd36c4ad6d87170297c90553dc4171989fc6b500507252"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,9 +166,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiLight_eed1f0.cpp",
-          "source_revision": "4663bb7a023e201f54b012293beacb1803a0d3a5431f6728091589c00e02f08f"
+          "source_revision": "c70fcd89b95b706b54dd1fc5bccaa12e7758de0adb3d1400cfe748fb541821af"
         },
-        "symbol_map_sha256": "f9c8308fdc300ce634df641a44f988784866dee32c88c8a32bdbdb719dccbf8c",
+        "symbol_map_sha256": "21d309b472a837492f9b90946e4ec4b2aec724587089fa5ddcf4f623e8e7174a",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -178,9 +179,10 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiLight_eed1f0.cpp",
-    "digest": "4663bb7a023e201f54b012293beacb1803a0d3a5431f6728091589c00e02f08f",
+    "digest": "c70fcd89b95b706b54dd1fc5bccaa12e7758de0adb3d1400cfe748fb541821af",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiLight_eed1f0.cpp",
       "reconstruction/gamebryo/nimain/NiLight_eed1f0.h",
@@ -189,8 +191,8 @@
   },
   "submitter": "aivv73",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/f9c8308fdc300ce634df641a44f988784866dee32c88c8a32bdbdb719dccbf8c.json",
-    "sha256": "f9c8308fdc300ce634df641a44f988784866dee32c88c8a32bdbdb719dccbf8c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/21d309b472a837492f9b90946e4ec4b2aec724587089fa5ddcf4f623e8e7174a.json",
+    "sha256": "21d309b472a837492f9b90946e4ec4b2aec724587089fa5ddcf4f623e8e7174a"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

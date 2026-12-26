@@ -22,8 +22,8 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* a_object, NiAVObject* a_ta
     }
     if (a_object) {
         if (a_object->AsTriShape() &&
-            (!a_ignoreDecals || (a_object->name._data && std::strncmp(a_object->name._data, g_decalNamePrefix1803850, kDecalPrefixLength) != 0)) &&
-            (!a_onlyBlocks || std::strncmp(a_object->name._data, g_blockNamePrefix1803858, kBlockPrefixLength) == 0)) {
+            (!a_ignoreDecals || (a_object->name.value && std::strncmp(a_object->name.value, g_decalNamePrefix1803850, kDecalPrefixLength) != 0)) &&
+            (!a_onlyBlocks || std::strncmp(a_object->name.value, g_blockNamePrefix1803858, kBlockPrefixLength) == 0)) {
             ++a_index;
         }
         NiNode* node = a_object->AsNode();

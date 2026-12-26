@@ -7598,7 +7598,7 @@ class Bot:
                 print(f'{stamp()} {Path(dest).name}: first-host confirmation failed '
                       f'(exit {done.returncode}): {stderr_tail(done.stderr or b"") or "no message"}',
                       file=sys.stderr, flush=True)
-            raise Stop('record build did not complete')
+            raise Stop(f'record build did not complete (first-host confirmation exit {done.returncode})')
 
         def together(group):
             try:
@@ -7762,7 +7762,8 @@ class Bot:
                 again = self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
                                  check=False, timeout=self.config['compare_timeout'])
                 if again.returncode not in (0, 1):
-                    raise Stop('record build did not complete')  # infrastructure, retried on the next tick
+                    # infrastructure, retried on the next tick
+                    raise Stop(f'record build did not complete (first-host confirmation exit {again.returncode})')
                 built_run = self.run(call, cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if built_run.returncode or not made.is_file():
                 print(f'{stamp()} record 0x{rva:x} refused: {stderr_tail(built_run.stderr)}', file=sys.stderr, flush=True)
@@ -11300,16 +11301,19 @@ TASK_TREES = (*range(MAX_POOL_SIZE), 'merge', 'priority')  # the slots whose tre
 WAITING_PRS = 2
 # How long such a wait counts towards that number (`in_hand`).
 AT_ONCE_WAIT = 3600
+# How long a PR on a fault keeps other PRs from starting (`fault_holders`).
+FAULT_HOLD = 1800
 # Seconds until a waiting PR is looked at again; doubles up to FAILURE_BACKOFF_FIRST, so a finished job is soon seen.
 WAIT_RETRY = 60
 # After a failed try to file the issue of `announce_fault`, the next one waits this long.
 FAULT_ISSUE_RETRY = 3600
 FAULT_ISSUE_TITLE = 'PR bot stuck: no other PR starts'
-FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}, so it starts no other PR, except while it retries that one.
+FAULT_ISSUE = """The PR bot run by {login} is stuck on PR #{number}. For 30 minutes from the first fault at this head it starts no
+other PR, except while it retries that one; after that the others go on.
 
 - Reason: `{error}`{also}
 - Failed {count} times in a row at head `{head}`, on bot revision `{code}`
-- Waiting behind it: {held} PR(s) ({named}{more})
+- Other PRs ready to start: {held} ({named}{more})
 
 The hold ends when a retry works, new bot code gets past the fault, the author pushes to the PR, the PR closes or
 another maintainer takes it. Its operator finds the full error in the bot's log. Please close this issue once that is done."""
@@ -11593,6 +11597,41 @@ def in_hand(state, now):
             and now - ledger.get('since', now) < AT_ONCE_WAIT)
 
 
+def load_fault_holds(bot):
+    """{"number head": time of its first fault} as `fault_holders` kept it; empty when there is none to read."""
+    try:
+        return json.loads((bot.work / 'fault-holds.json').read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def fault_holders(bot, faults, prs, now, since, directory, inflight):
+    """The numbers of `faults` that still keep other PRs from starting: each head for FAULT_HOLD from its first fault.
+
+    A fault that outlasts it is more likely that PR's than the bot's (a compiler this machine lacks, a unit no
+    retry gets past), and must not stop the others for good. `since` (`load_fault_holds`) is updated in place and
+    kept on disk, so a restart or a new bot revision does not start the 30 minutes again. A head that is gone or
+    got past its fault is forgotten, so a later fault holds again. While the file cannot be written, `since` still
+    counts the time."""
+    heads = {f'{pr["number"]} {pr["headRefOid"]}': pr for pr in prs}
+    keys = {pr['number']: key for key, pr in heads.items()}
+    before = dict(since)
+    for key in before:
+        pr = heads.get(key)
+        if pr is None or (pr['number'] not in faults and pr['number'] not in inflight
+                          and not on_fault(State(directory, pr['number'], pr['headRefOid']))):
+            del since[key]
+    for number in faults:
+        if number in keys:
+            since.setdefault(keys[number], now)
+    if since != before and not bot.dry_run:
+        try:
+            write_json_atomic(bot.work / 'fault-holds.json', since)
+        except OSError as exc:
+            print(f'{stamp()} poll: fault hold times not saved: {error_signature(exc)}', file=sys.stderr, flush=True)
+    return {number for number in faults if now - since.get(keys.get(number), now) < FAULT_HOLD}
+
+
 def fault_key(fault):
     """A short label of `fault` that is the same for every PR and head: numbers, hashes, paths and the pointer to
     the log are left out."""
@@ -11626,7 +11665,7 @@ def open_fault_issue(bot, url):
 
 
 def announce_fault(bot, pr, state, fault, held):
-    """Put a fault that retries did not clear on an issue while `held` ([number]) wait behind the PR; True when done.
+    """Put a fault that retries did not clear on an issue while `held` ([number]) are ready to start besides the PR; True when done.
 
     An unattended bot otherwise says so only in its own log. One issue per fault and bot machine (`fault-issues.json`
     in its work folder): a later PR stuck the same way is added to it, and a closed one is reopened. Where this
@@ -12229,6 +12268,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     last_heads = {}  # number -> the head it last started, with `at_once`
     peer_recheck = {}  # PR number -> when to retry a take refused by a live claim
     said_faults = {}
+    held_since, was_holding = load_fault_holds(bot), set()
     issue_retry = {}  # number -> when a failed `announce_fault` may be tried again
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
@@ -12409,7 +12449,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
             bot.forget_other_heads(prs)
-            faults, waiting_prs, late, held_up = {}, set(), set(), []
+            faults, waiting_prs, late, held_up, holding = {}, set(), set(), [], set()
             if at_once is not None:
                 try:
                     faults, waiting_prs, late = open_work(bot, candidates, directory, inflight, leak_policy, now,
@@ -12420,11 +12460,20 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 # A retry in flight has not got past its fault yet, also when there is room for a second PR.
                 faults = {n: fault for n, fault in said_faults.items() if n in inflight} | faults
+                holding = fault_holders(bot, faults, prs, now, held_since, directory, inflight)
+                for number in sorted(was_holding - holding):
+                    if number in faults and said_faults.get(number) == faults[number]:
+                        print(f'{stamp()} poll: PR #{number} still fails after {FAULT_HOLD // 60} minutes; other PRs '
+                              'start again', file=sys.stderr, flush=True)
+                was_holding = holding
                 if faults != said_faults:
                     for number, fault in faults.items():
                         if said_faults.get(number) != fault:
-                            print(f'{stamp()} poll: PR #{number} failed: {fault}; no other PR starts until it is '
-                                  'retried or gets past this', file=sys.stderr, flush=True)
+                            effect = (f'no other PR starts until it is retried or gets past this, for '
+                                      f'{FAULT_HOLD // 60} minutes at most' if number in holding else
+                                      f'its {FAULT_HOLD // 60} minutes of holding other PRs are over, so they still start')
+                            print(f'{stamp()} poll: PR #{number} failed: {fault}; {effect}', file=sys.stderr,
+                                  flush=True)
                     said_faults = faults
                 # Begun work first, also when its hour is over, or new PRs would pass it for ever. After it the PR
                 # that ran longest ago, so one that ends unfinished without a failure cannot take the only place
@@ -12434,10 +12483,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                                 last_turn.get((pr['number'], pr['headRefOid']), 0)))
             candidates.sort(key=lambda pr: not is_priority(pr))
 
-            def held_by_fault(number):
-                """True while a PR on a fault waits for its next try. One whose retry runs leaves the free places
-                to others: if the bot itself is broken they fail too, and then every place holds a fault."""
-                return number not in faults and any(n not in inflight or inflight[n].done() for n in faults)
+            def behind(number, on):
+                """True while a PR of `on` waits for its next try and `number` has no fault of its own. One whose
+                retry runs leaves the free places to others: if the bot itself is broken they fail too, and then
+                every place holds a fault."""
+                return number not in faults and any(n not in inflight or inflight[n].done() for n in on)
 
             def can_start(refill):
                 if gh.remaining() or board is not None and board.restart:
@@ -12494,8 +12544,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         # A priority PR passes the fault hold, the PR bound and the size limit, and takes its claim over the cap.
                         priority = is_priority(pr)
                         if at_once is not None and not priority:
-                            if held_by_fault(number):
+                            # Ready beside a fault, for its issue; only one that still holds keeps it from starting.
+                            if behind(number, faults):
                                 held_up.append(number)
+                            if behind(number, holding):
                                 continue
                             running = {n for n in inflight
                                        if fast_lanes.get(n) not in (recheck_pool, merge_pool, early_pool, priority_pool)}
@@ -12606,9 +12658,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         issue_retry[number] = now + FAULT_ISSUE_RETRY
                         print(f'{stamp()} poll: PR #{number}: no issue filed about the fault: {error_signature(exc)}',
                               file=sys.stderr, flush=True)
-            # Not during a fault either: it may be the bot that is broken, and then its findings are wrong too.
+            # Not while a fault holds either: it may be the bot that is broken, and then its findings are wrong too.
             if (at_once is not None and bot.pr_claims is not None and not bot.dry_run and can_start(refill=False)
-                    and not faults and early_pool not in fast_lanes.values()):
+                    and not holding and early_pool not in fast_lanes.values()):
                 for pr in candidates:
                     number = pr['number']
                     try:
@@ -12625,7 +12677,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                               flush=True)
             # Only completions of this turn's original workers can wake us. Even instant failures
             # cannot run through the backlog. Claim time comes out of the rest, never a new interval.
-            if not queued or not on_pool or faults or at_claim_limit or interval <= REFILL_TICK:
+            if not queued or not on_pool or holding or at_claim_limit or interval <= REFILL_TICK:
                 sleep(interval)
                 continue
             watching = on_pool.copy()
@@ -12650,7 +12702,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     except Exception as exc:
                         print(f'{stamp()} poll: begun PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
                         break
-                    if faults:
+                    holding = fault_holders(bot, faults, prs, now, held_since, directory, inflight)
+                    if holding:
                         break
                 rows, queued = queued, []
                 bot.demand[0] = 0
