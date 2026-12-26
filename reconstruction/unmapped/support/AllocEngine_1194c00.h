@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::HeapPT::AllocEngine_1194c00::allocSegmentLocked, allocSegment, Lock, Locker, pLock, cs, HeapRoot, RootLock, HeapSegment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// Scaleform, Heap, HeapPT, AllocEngine_1194c00, g_heapRoot_1194c00: GUESS(low); allocates a heap segment while holding the global HeapPT root lock
+// Scaleform, Heap, HeapPT, AllocEngine_1194c00, HeapRoot_1194c00, g_heapRoot_1194c00: GUESS(low); allocates a heap segment while holding the global HeapPT root lock
 #pragma once
 
 #include <cstddef>
@@ -21,15 +21,20 @@ public:
     {
     public:
         // Acquires the critical section on entry.
-        Locker(Lock_1194c00* lock) : pLock(lock) { EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(&pLock->cs)); }
+        Locker(Lock_1194c00* lock) : pLock(lock) { EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(pLock)); }
 
         // Releases the critical section on scope exit.
-        ~Locker() { LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(&pLock->cs)); }
+        ~Locker() { LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(pLock)); }
 
         Lock_1194c00* pLock;
     };
 
-    std::uint8_t cs[0x28];
+    void* debugInfo;
+    long lockCount;
+    long recursionCount;
+    void* owningThread;
+    void* semaphore;
+    std::size_t spinCount;
 };
 
 namespace Heap
@@ -43,6 +48,7 @@ struct HeapRoot_1194c00
 {
     std::uint8_t unk000[0x888];
     Lock_1194c00 RootLock;
+    std::uint64_t unk8b0;
 };
 
 class AllocEngine_1194c00
