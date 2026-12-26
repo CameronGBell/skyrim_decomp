@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/555d3dcea79a88874d81fa9073634eb6d5df0b8d8457ca6f57b99f8de2f40a20.json",
+  "versions": [
+    {
+      "sha256": "555d3dcea79a88874d81fa9073634eb6d5df0b8d8457ca6f57b99f8de2f40a20",
+      "base": null,
+      "added": [
+        "?Functione9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAX@Z",
+        "?Find@TreeNode_e9e8b0@@SAPEAU1@PEAU1@PEAX@Z",
+        "?OnMatch_e9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAUListNode_e9e8b0@@@Z"
+      ]
+    }
+  ]
+}

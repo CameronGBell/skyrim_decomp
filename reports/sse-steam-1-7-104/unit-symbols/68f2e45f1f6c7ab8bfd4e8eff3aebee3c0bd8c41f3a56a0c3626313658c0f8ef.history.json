@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/68f2e45f1f6c7ab8bfd4e8eff3aebee3c0bd8c41f3a56a0c3626313658c0f8ef.json",
+  "versions": [
+    {
+      "sha256": "68f2e45f1f6c7ab8bfd4e8eff3aebee3c0bd8c41f3a56a0c3626313658c0f8ef",
+      "base": null,
+      "added": [
+        "?Function15ea180@@YAMPEBUObj_15ea180@@@Z",
+        "?g_bias_15ea180@@3MB"
+      ]
+    }
+  ]
+}

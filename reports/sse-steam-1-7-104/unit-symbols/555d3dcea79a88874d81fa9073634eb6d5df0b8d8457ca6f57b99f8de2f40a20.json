@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAX@Z": {
+      "rva": 15329456,
+      "size": 190
+    },
+    "?Find@TreeNode_e9e8b0@@SAPEAU1@PEAU1@PEAX@Z": {
+      "rva": 15336016,
+      "size": null
+    },
+    "?OnMatch_e9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAUListNode_e9e8b0@@@Z": {
+      "rva": 15344704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAX@Z",
+        "rva": "0xe9e8b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@TreeNode_e9e8b0@@SAPEAU1@PEAU1@PEAX@Z",
+        "rva": "0xea0250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OnMatch_e9e8b0@@YAXPEAUSubMgr_e9e8b0@@PEAUListNode_e9e8b0@@@Z",
+        "rva": "0xea2440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

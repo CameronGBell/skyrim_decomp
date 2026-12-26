@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bec36ae542e48658851dc8e054950f77e1f16f87c8db3ca79b3cd461adc543d9.json",
+  "versions": [
+    {
+      "sha256": "bec36ae542e48658851dc8e054950f77e1f16f87c8db3ca79b3cd461adc543d9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ApplyTexture@TextureUser4338f0@@QEAAXPEAVTextureOwner4338f0@@PEAUNode4338f0@@@Z",
+        "?g_tes32303b8@@3PEAVTES4338f0@@EA",
+        "?CreateTextureImage@TES4338f0@@QEAAXPEBDAEAV?$NiPointer@VTexture4338f0@@@@_N2@Z",
+        "??1?$NiPointer@VTexture4338f0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

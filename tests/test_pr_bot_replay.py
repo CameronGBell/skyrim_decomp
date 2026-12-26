@@ -1410,6 +1410,42 @@ class HashJobTests(Replay):
         self.assertTrue(head)
 
 
+class BrokenIncludeTests(Replay):
+    """A PR that leaves an include unresolved is held by itself, not counted as a bot error (#5193)."""
+
+    def test_a_deleted_header_that_a_newer_unit_on_main_includes_is_said_on_the_pr(self):
+        self.w.move_main({'reconstruction/fx/Shared.h': '// shared\n'})
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        git(self.w.src, 'rm', '-q', 'reconstruction/fx/Shared.h')
+        self.w.push_to_pr(7, {})
+        self.w.move_main({'reconstruction/fx/Newer.cpp': '#include "Shared.h"\n'})
+
+        def affected_accepted(bot, units, files, functions):
+            pr_bot.check_source_digest.fresh_closure(bot.tree, 'reconstruction/fx/Newer.cpp')
+            return {}, []
+        with mock.patch.object(ReplayBot, 'affected_accepted', affected_accepted):
+            log = self.w.poll(self.bot, times=4)
+        self.assertFalse(self.merged(7), log)
+        self.assertEqual(len(self.w.sticky(7)), 1, log)
+        self.assertIn('Shared.h', self.w.sticky(7)[0])
+        self.assertIn('Merge current main', self.w.sticky(7)[0])
+        self.assertNotIn('bot-error', log + self.w.sticky(7)[0])
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(8), log)
+
+    def test_only_an_include_fault_that_the_prs_files_explain_is_its_authors(self):
+        fault = ValueError('reconstruction/a/Main.h: #include "Gone.h" cannot be resolved inside the repository')
+        removed = [dict(filename='reconstruction/a/Gone.h', status='removed')]
+        renamed = [dict(filename='reconstruction/a/New.h', previous_filename='reconstruction/a/Gone.h', status='renamed')]
+        includer = [dict(filename='reconstruction/a/Main.h', status='added')]
+        other = [dict(filename='reconstruction/a/Other.h', status='removed')]
+        for files in (removed, renamed, includer):
+            self.assertIn('Gone.h', pr_bot.include_rejection(fault, files))
+        self.assertIsNone(pr_bot.include_rejection(fault, other))
+        self.assertIsNone(pr_bot.include_rejection(ValueError('invalid literal for int()'), includer))
+
+
 class RejectedHeadTests(Replay):
     def test_a_rejected_head_is_said_once_and_never_looked_at_again_until_a_push(self):
         self.w.make_pr(7, {unit_path(0x1000): 'int Nothing() { return 0; }\n'})

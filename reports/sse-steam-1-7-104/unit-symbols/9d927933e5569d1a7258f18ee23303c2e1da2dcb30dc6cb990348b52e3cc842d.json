@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function13995f0@Dispatcher13995f0@@QEAA?AVResult13995f0@@V?$shared_ptr@VRequest13995f0@@@std@@_KG111@Z": {
+      "rva": 20551152,
+      "size": 222
+    },
+    "?Function1399470@Dispatcher13995f0@@QEAA?AVResult13995f0@@V?$shared_ptr@VRequest13995f0@@@std@@_KGG111@Z": {
+      "rva": 20550768,
+      "size": null
+    },
+    "??1?$shared_ptr@VRequest13995f0@@@std@@QEAA@XZ": {
+      "rva": 19461920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function13995f0@Dispatcher13995f0@@QEAA?AVResult13995f0@@V?$shared_ptr@VRequest13995f0@@@std@@_KG111@Z",
+        "rva": "0x13995f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1399470@Dispatcher13995f0@@QEAA?AVResult13995f0@@V?$shared_ptr@VRequest13995f0@@@std@@_KGG111@Z",
+        "rva": "0x1399470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$shared_ptr@VRequest13995f0@@@std@@QEAA@XZ",
+        "rva": "0x128f720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

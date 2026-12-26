@@ -1763,6 +1763,29 @@ secret, host-path or steering. Never quote the notes in your answer.
 """
 
 
+def include_rejection(exc, files):
+    """The sticky comment when `exc` is an include that does not resolve and the PR's files are why; else None.
+
+    The PR's files are why when the message names one of them (the including file, or a second candidate that
+    makes the name ambiguous), or when the missing header is one the PR deletes or renames, which a unit main
+    gained since the branch started may still include. Any other include fault is main's own and stays a bot error.
+    """
+    found = re.match(r'(reconstruction/.+?)(?::\d+)?(?:: #include ["<](.+?)[">] |: )', str(exc))
+    if not found:
+        return None
+    names = {name for item in files for name in (item.get('filename'), item.get('previous_filename')) if name}
+    gone = {item.get('previous_filename') or item['filename'] for item in files
+            if item.get('status') == 'removed' or item.get('previous_filename')}
+    target = found[2]
+    if not (any(name in str(exc) for name in names)
+            or target and any(Path(name).name == Path(target).name for name in gone)):
+        return None
+    return ('With this PR\'s files on current main, a unit\'s includes do not resolve:\n\n'
+            f'`{str(exc).replace("`", "")}`\n\n'
+            'Merge current main into your branch, keep or update every include of a header you delete, rename or add, '
+            'and push; the bot checks the new head.')
+
+
 def notes_rejection(found):
     lines = ['A lesson note or give-up record is not in its fixed format or fails the content checks (docs/cookbook-notes/README.md, tools/giveup.py):']
     lines += [f'- {name}: {", ".join(codes)}' for name, codes in found]
@@ -7691,7 +7714,16 @@ class Bot:
         try:
             try:
                 with self.tree_lock():
-                    return self._process(pr, base)
+                    try:
+                        return self._process(pr, base)
+                    except ValueError as exc:
+                        # An include the PR broke is its author's to fix; counted as a bot error it was retried and
+                        # held every other PR (#5193).
+                        saved = State(self.state_dir, pr['number'], pr['headRefOid'])
+                        text = include_rejection(exc, saved.get('delta') or saved.get('scope') or [])
+                        if text is None:
+                            raise
+                        raise Rejected('include', text) from exc
             finally:
                 live = self.progress_by_tag.pop(f"{pr['number']}-{pr['headRefOid'][:8]}", None)
                 if live:

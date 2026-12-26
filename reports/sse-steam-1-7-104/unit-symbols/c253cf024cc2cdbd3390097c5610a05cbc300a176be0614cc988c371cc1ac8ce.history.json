@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c253cf024cc2cdbd3390097c5610a05cbc300a176be0614cc988c371cc1ac8ce.json",
+  "versions": [
+    {
+      "sha256": "c253cf024cc2cdbd3390097c5610a05cbc300a176be0614cc988c371cc1ac8ce",
+      "base": null,
+      "added": [
+        "?ReleaseNodes@BGSCameraShot_319370@@QEAAXXZ",
+        "?g_unk_219e55c@@3IA",
+        "?ReleaseModelEntry_20c650@@YAXPEAUModelEntry_319370@@@Z",
+        "?g_shotSoundPlaying_31df561@@3_NA",
+        "?g_vats_31a5720@@3PEAUVATS_319370@@EA",
+        "?GetAudioManager_cca610@@YAPEAVAudioManager_319370@@XZ",
+        "?g_str_182d5d0@@3QBDB",
+        "?GetSoundHandleByName_ccb290@AudioManager_319370@@QEAAXPEAUSoundHandle_319370@@PEBDI@Z",
+        "?Play@SoundHandle_319370@@QEAA_NXZ"
+      ]
+    }
+  ]
+}
