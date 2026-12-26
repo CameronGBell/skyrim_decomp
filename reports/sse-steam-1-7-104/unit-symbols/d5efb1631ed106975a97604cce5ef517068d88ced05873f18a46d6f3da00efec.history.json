@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d5efb1631ed106975a97604cce5ef517068d88ced05873f18a46d6f3da00efec.json",
+  "versions": [
+    {
+      "sha256": "d5efb1631ed106975a97604cce5ef517068d88ced05873f18a46d6f3da00efec",
+      "base": null,
+      "added": [
+        "?Function62f810@@YA_NPEBV?$BSTHashMap@UCharacterKey@BGSSaveLoadManager@@VBSFixedString@@@@AEBUCharacterKey@BGSSaveLoadManager@@@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?Function632c40@CharacterKey@BGSSaveLoadManager@@QEBA_NAEBU12@@Z"
+      ]
+    }
+  ]
+}

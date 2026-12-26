@@ -1,0 +1,211 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "705d2cb26524209a9be54084d45677ae53c4f973e47cb107a472a76209ae9237",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/quest/BGSStoryEvent_532790.h",
+          "reconstruction/unmapped/represented/BSTArrayReserve.h",
+          "reconstruction/unmapped/support/FreeFunction_53d230.cpp",
+          "reconstruction/unmapped/support/FreeFunction_53d230.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c4885369f8df1ee06e0fb430e9c0520fe226e951",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "b82df623f586f2b66836f42afbaaa50896e0f722",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "f4a0a5c0df8fa9f40b947033eaf86b2fd66cffa14c6e234ef13b368efabbf242",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a7e2251bb2b575df0c05a99a981bec03c6f22bf3cb9ae20705a013a808836037",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51935216228,
+    "rva": "0x53d230",
+    "schema": 2,
+    "source_sha256": "4b57bfaf6321ec0583c24653a4673089c6491a6ff01850caa78521eeb1f60da7",
+    "status": "pass",
+    "symbols": [
+      "?Function53d230@@YAIPEAUStoryEventArray53d230@@AEBVBGSStoryEvent@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "f4a0a5c0df8fa9f40b947033eaf86b2fd66cffa14c6e234ef13b368efabbf242",
+      "normalized_sha256": "a7e2251bb2b575df0c05a99a981bec03c6f22bf3cb9ae20705a013a808836037",
+      "rva": 5493296,
+      "size": 124
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_53d230.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x53d230",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "80e59f0a0b174b8e74d7ec9e907e2bf5520d326a49397f6bfee96a38041fcced",
+          "code_sections": 2,
+          "object_sha256": "705d2cb26524209a9be54084d45677ae53c4f973e47cb107a472a76209ae9237"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 108,
+          "code_bytes_total": 124,
+          "eh": {
+            "bytes": 88,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23563712,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 5493296,
+          "size": 124,
+          "symbol": "?Function53d230@@YAIPEAUStoryEventArray53d230@@AEBVBGSStoryEvent@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_53d230.cpp",
+          "source_revision": "4b57bfaf6321ec0583c24653a4673089c6491a6ff01850caa78521eeb1f60da7"
+        },
+        "symbol_map_sha256": "f92344ebec9889d2e91c86ebd9f65233ebc395fcc342aa9d33e4d3c0262eb325",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x53d230"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_53d230.cpp",
+    "digest": "4b57bfaf6321ec0583c24653a4673089c6491a6ff01850caa78521eeb1f60da7",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/quest/BGSStoryEvent_532790.h",
+      "reconstruction/unmapped/represented/BSTArrayReserve.h",
+      "reconstruction/unmapped/support/FreeFunction_53d230.cpp",
+      "reconstruction/unmapped/support/FreeFunction_53d230.h"
+    ]
+  },
+  "submitter": "david581",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/f92344ebec9889d2e91c86ebd9f65233ebc395fcc342aa9d33e4d3c0262eb325.json",
+    "sha256": "f92344ebec9889d2e91c86ebd9f65233ebc395fcc342aa9d33e4d3c0262eb325"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

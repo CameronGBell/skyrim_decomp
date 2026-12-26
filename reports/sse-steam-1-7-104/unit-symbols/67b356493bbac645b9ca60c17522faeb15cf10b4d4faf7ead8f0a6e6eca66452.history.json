@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67b356493bbac645b9ca60c17522faeb15cf10b4d4faf7ead8f0a6e6eca66452.json",
+  "versions": [
+    {
+      "sha256": "67b356493bbac645b9ca60c17522faeb15cf10b4d4faf7ead8f0a6e6eca66452",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??4?$BSTSmallSharedArray@V?$BSTSmartPointer148d120@VBoundScript@@UBSTSmartPointerIntrusiveRefCount148d120@@@@@@QEAAAEAV0@AEBV0@@Z",
+        "?Function630200@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

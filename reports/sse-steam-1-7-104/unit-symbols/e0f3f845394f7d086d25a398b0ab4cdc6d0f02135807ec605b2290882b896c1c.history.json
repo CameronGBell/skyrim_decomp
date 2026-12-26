@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0f3f845394f7d086d25a398b0ab4cdc6d0f02135807ec605b2290882b896c1c.json",
+  "versions": [
+    {
+      "sha256": "e0f3f845394f7d086d25a398b0ab4cdc6d0f02135807ec605b2290882b896c1c",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_GetCurrentThreadId",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Run@bhkOnStartupCallback_10486a0@@UEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_threadMemoryLock3336550@@3UCriticalSection3336550@@A",
+        "?g_threadMemoryCount3336678@@3HA",
+        "?g_threadMemory3336578@@3PAUThreadMemory3336578@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_name3336548@@3VBSFixedString3336548@@A",
+        "??0HavokThreadMemory3336578@@QEAA@AEBVBSFixedString3336548@@H_NH@Z",
+        "?Function10a1030@HavokThreadMemory3336578@@QEAAXXZ",
+        "??1CriticalSectionGuard3336550@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3HavokThreadMemory3336578@@SAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

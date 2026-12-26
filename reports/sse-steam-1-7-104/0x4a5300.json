@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "01c8b944ebec938b9dc1cdcb8e3c0c0b9292568cfed3b05d868a11ad953278d1",
+        "object_sha256": "d9925d0b9dbf1f880edd6c096fd588140f82a59566ee93127401e258a6d37a99",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/PackageLocation_496dd0.h",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51912243225,
+    "run_id": 51938618002,
     "rva": "0x4a5300",
     "schema": 2,
-    "source_sha256": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd",
+    "source_sha256": "0fe64130f268af63466c4a25ffd3469a79ac42778fd0770bc8e953f47793d59e",
     "status": "pass",
     "symbols": [
       "?SaveGame@PackageLocation@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
@@ -96,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d77c184ea0d6a6c83d76623b9b765765750611aada55eb9afe0c2dd30e109891",
           "code_sections": 3,
-          "object_sha256": "01c8b944ebec938b9dc1cdcb8e3c0c0b9292568cfed3b05d868a11ad953278d1"
+          "object_sha256": "d9925d0b9dbf1f880edd6c096fd588140f82a59566ee93127401e258a6d37a99"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/PackageLocation_4a5300.cpp",
-          "source_revision": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd"
+          "source_revision": "0fe64130f268af63466c4a25ffd3469a79ac42778fd0770bc8e953f47793d59e"
         },
         "symbol_map_sha256": "75fbfe1ad6c1d5bd58a76bd9c89ba61763e51930fc5273ce84ef5db5934b8a1f",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/PackageLocation_4a5300.cpp",
-    "digest": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd",
+    "digest": "0fe64130f268af63466c4a25ffd3469a79ac42778fd0770bc8e953f47793d59e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/PackageLocation_496dd0.h",

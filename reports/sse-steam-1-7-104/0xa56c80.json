@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a9aed9d56d6023475880c1469c52136d2e364fc7e3ef5ff5b388338b54696d07",
+        "object_sha256": "d6475fce201c2c4c079948f89effab9538d3289071e90b8c0900df4edf588d5a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/ZeroOverheadHeap.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ebcb99ae6e5afbab95574cd40d909e200d3d2d8e",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ec5321afc5927af4ac41a4b4001ca66345d92d93",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51928066481,
+    "run_id": 51938618002,
     "rva": "0xa56c80",
     "schema": 2,
-    "source_sha256": "bb574eeda079a623040eba3e9dbe6d86d8749b465508ebc449fd4fef9a7e81b1",
+    "source_sha256": "75c32ee236dc08e809fbc1e49204c9be8730f102b5f518ee1c79864038630a72",
     "status": "pass",
     "symbols": [
       "?GetFadeStatea56c80@@YA?AW4FadeState@@I@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "f2183065ee33a8ce93bc921dfde0475881802eb6cc3e0aeb088714ccc689f49c",
           "code_sections": 1,
-          "object_sha256": "a9aed9d56d6023475880c1469c52136d2e364fc7e3ef5ff5b388338b54696d07"
+          "object_sha256": "d6475fce201c2c4c079948f89effab9538d3289071e90b8c0900df4edf588d5a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_a56c80.cpp",
-          "source_revision": "bb574eeda079a623040eba3e9dbe6d86d8749b465508ebc449fd4fef9a7e81b1"
+          "source_revision": "75c32ee236dc08e809fbc1e49204c9be8730f102b5f518ee1c79864038630a72"
         },
         "symbol_map_sha256": "a9d6cdd9e7b9f045edb3ea9dade2021fbc0ad960add47e0d6f06691f3c9c5fb0",
         "target": {
@@ -185,7 +185,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_a56c80.cpp",
-    "digest": "bb574eeda079a623040eba3e9dbe6d86d8749b465508ebc449fd4fef9a7e81b1",
+    "digest": "75c32ee236dc08e809fbc1e49204c9be8730f102b5f518ee1c79864038630a72",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/ZeroOverheadHeap.h",

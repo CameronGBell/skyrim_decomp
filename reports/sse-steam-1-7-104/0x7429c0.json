@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1bf0028c439efa3029a686cb7530cb2b7429d200d0ab6056788e6eb1b7cb2865",
+        "object_sha256": "edc0f9d114d56a7ee27a79f27692098b217f691bcd9a068699e2c6aa538cf3ce",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/BaseFormComponent.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "91c75dd7821a81a40b3315f065b8722c1514a4e7",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ba6817ed4140a96eaeace8f0d9b07cb45010e369",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51921204094,
+    "run_id": 51938618002,
     "rva": "0x7429c0",
     "schema": 2,
-    "source_sha256": "4b3f73eca9ea2d85c46ca20b8e8896e8393d49205ad229bb68afaeb0fac0bec3",
+    "source_sha256": "2c4af771fc694d779c31c2df08ec271d0a5db352171a85d0797323b99d1cb99c",
     "status": "pass",
     "symbols": [
       "?CheckForClosestConversation@PlayerCharacter@@QEAAXPEAVActor@@0PEAVDialoguePackage@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "b046462290a99bcdf3eff4b79294fc39859e792d8593577f58b99b73e618c8c7",
           "code_sections": 5,
-          "object_sha256": "1bf0028c439efa3029a686cb7530cb2b7429d200d0ab6056788e6eb1b7cb2865"
+          "object_sha256": "edc0f9d114d56a7ee27a79f27692098b217f691bcd9a068699e2c6aa538cf3ce"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/PlayerCharacter_7429c0.cpp",
-          "source_revision": "4b3f73eca9ea2d85c46ca20b8e8896e8393d49205ad229bb68afaeb0fac0bec3"
+          "source_revision": "2c4af771fc694d779c31c2df08ec271d0a5db352171a85d0797323b99d1cb99c"
         },
         "symbol_map_sha256": "1d78f415dc96490e374dce07d1ded5555500564bb486113e2aa63b1cac5da3b4",
         "target": {
@@ -218,7 +218,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/PlayerCharacter_7429c0.cpp",
-    "digest": "4b3f73eca9ea2d85c46ca20b8e8896e8393d49205ad229bb68afaeb0fac0bec3",
+    "digest": "2c4af771fc694d779c31c2df08ec271d0a5db352171a85d0797323b99d1cb99c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/BaseFormComponent.h",
