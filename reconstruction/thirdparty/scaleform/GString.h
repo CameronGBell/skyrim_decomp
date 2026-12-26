@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the contributor-owned pack).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the contributor-owned pack; an F4 sibling body the origin check flagged as similar, not opened).
 // Code origin: original implementations based on the pinned game build, with the cited declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GString, GString::GString, GString::DataDesc, GString::DataDesc::AddRef, GString::BernsteinHashFunction, GString::BernsteinHashFunctionCIS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GString::BernsteinHashFunctionCIS: CRASHLOGGER_PDB(59818@2026.10.24)
 // GString::assign: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_data, a_size: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142120000_3_o2.cpp:1049 resembles DataDesc::AddRef (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // GString::NullData: GUESS(low); the shared empty string descriptor a default string points at.
 // GString::pData: GUESS(low)
 #pragma once

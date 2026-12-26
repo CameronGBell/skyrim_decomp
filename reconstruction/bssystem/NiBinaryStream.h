@@ -5,7 +5,8 @@
 // BufferInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::ctor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiBinaryStream::DoByteSwap: SYMBOLS(tesv-2013-map)
-// a_data, a_size, a_componentSizes, a_componentCount: GUESS(low)
+// a_componentSizes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of the stream's read and write calls
+// a_data, a_size, a_componentCount: GUESS(low)
 // unknown08: GUESS(low)
 #pragma once
 
