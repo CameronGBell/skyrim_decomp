@@ -4,7 +4,7 @@
 // Invoker_605570, DoCall, Invoke, unk00, lambda: GUESS(low) STANDIN; the call slot of the std::function wrapper that holds the lambda, whose table is at 0x1904bb0
 // Lambdaff9fd72b: GUESS(low) STANDIN; the lambda, named after the first 8 characters of its RTTI name hash
 // BSPlatform::BNetResult: EXE_RTTI; name and kind from the table's type name
-// BSPlatform::BSContentId: from std/BSContentId.h, labelled there; the table's type name has it
+// BSPlatform::BSContentId: from BSContentId.h, labelled there; the table's type name has it
 // a_result, a_request, a_contentId, callable: GUESS(low) STANDIN
 // Lambdaff9fd72b::capture, Lambdaff9fd72b::unk28, Lambdaff9fd72b::onResult: GUESS(low); the signature of onResult is not known
 #pragma once
@@ -13,7 +13,7 @@
 #include <cstdint>
 #include <functional>
 
-#include "../../std/BSContentId.h"
+#include "BSContentId.h"
 
 namespace BSPlatform
 {

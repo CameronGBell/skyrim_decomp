@@ -13,7 +13,7 @@
 #include <cstdint>
 #include <functional>
 
-#include "BSContentId.h"
+#include "../unmapped/support/BSContentId.h"
 
 template <class T, class Allocator>
 class BSTArray;

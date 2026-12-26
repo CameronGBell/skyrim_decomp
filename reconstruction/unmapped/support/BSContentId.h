@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included BSUserContent.h).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included BSStringT_5f8e60.h).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPlatform::BSContentId: EXE_RTTI STANDIN; from the type of a std::function in the image. guess: the argument that these functions take by value is this class
@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "BSUserContent.h"
+#include "BSStringT_5f8e60.h"
 
 namespace BSPlatform {
 

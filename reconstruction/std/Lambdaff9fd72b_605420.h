@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // std::_Func_impl_no_alloc, _Copy: the toolchain's own <functional>
 // Lambdaff9fd72b: from unmapped/support/Invoker_605570.h, labelled there
-// BSPlatform::BSContentId, MemoryManager, operator new, BSPlatform::BNetResult: from std/BSContentId.h and std/Lambdae0fe5a86_a6c660.h, labelled there
+// BSPlatform::BSContentId, MemoryManager, operator new, BSPlatform::BNetResult: from unmapped/support/BSContentId.h and std/Lambdae0fe5a86_a6c660.h, labelled there
 // Wrapper605420: GUESS(low); a short name for the instantiation
 #pragma once
 
