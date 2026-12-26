@@ -12,6 +12,7 @@
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there it is a base of the table's own class
 // ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, Find, Remove, GetValue, arValue, QTerminatorAddr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the table there
 // ScatterTableMapTraits, HashMapTable, Table, Count, table, arKey, hash, entry, pCur, unk00, it, endIt: GUESS(low)
+// HashMapTable::ForEach, a_functor: GUESS(low)
 // BSTScatterTable, HashOf, KeysEqual, KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
@@ -50,6 +51,11 @@ public:
 
     // The place that ends every chain of the table.
     static EntryType* QTerminatorAddr();
+
+    // Calls a_functor for each used entry. Declared only: the image calls it out of line, once per functor (0x3dca70 is
+    // the one for the branch maps of a quest). guess: the functor gets the key and the value of the entry.
+    template <class F>
+    void ForEach(const F& a_functor);
 };
 
 // A map: eight bytes of its own, then the table.
