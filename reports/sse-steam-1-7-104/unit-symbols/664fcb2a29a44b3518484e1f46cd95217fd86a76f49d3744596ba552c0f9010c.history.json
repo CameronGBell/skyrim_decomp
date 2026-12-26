@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/664fcb2a29a44b3518484e1f46cd95217fd86a76f49d3744596ba552c0f9010c.json",
+  "versions": [
+    {
+      "sha256": "664fcb2a29a44b3518484e1f46cd95217fd86a76f49d3744596ba552c0f9010c",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "?png_create_read_struct_2@@YAPEAUpng_struct_def@@PEBDPEAXP6AXPEAU1@0@Z31P6APEAX2_K@ZP6AX21@Z@Z",
+        "?png_read_init@@YAXPEAUpng_struct_def@@@Z",
+        "?png_read_init_2@@YAXPEAUpng_struct_def@@PEBD_K2@Z",
+        "?png_read_init_3@@YAXPEAPEAUpng_struct_def@@PEBD_K@Z",
+        "__security_cookie",
+        "?png_create_struct_2@@YAPEAXHP6APEAXPEAUpng_struct_def@@_K@ZPEAX@Z",
+        "_setjmp",
+        "?Function11a6ee0@Unlock11a6ee0@@SAXPEAUContext11a6ee0@@PEAX@Z",
+        "?Function11a6e70@@YAXPEAXP6AXPEAUFrame_11a6e70@@0@Z0@Z",
+        "?Function11a70c0@Obj11a70c0@@SAXPEAV1@_K11@Z",
+        "?Function11a16b0@Obj11a16b0@@SAXPEAV1@_K11@Z",
+        "?png_libpng_ver@@3QBDB",
+        "??_C@_0DG@OGOEMJOC@Application?5was?5compiled?5with?5pn@",
+        "?FormatString226ba0@@YAHPEADPEBDZZ",
+        "?Function11a16f0@@YAXPEAUHandler_11a16f0@@PEBD@Z",
+        "??_C@_0DG@CCNLMKFB@Application?5?5is?5?5running?5with?5pn@",
+        "??_C@_0DH@LDFDLODO@Incompatible?5libpng?5version?5in?5a@",
+        "?png_error@@YAXPEAUpng_struct_def@@PEBD@Z",
+        "?Function11a6f40@@YAPEAXPEAUContext_11a6f40@@I@Z",
+        "?png_zalloc@@YAPEAXPEAXII@Z",
+        "??_C@_05GDHACFMB@1?42?43?$AA@",
+        "?png_zfree@@YAXPEAX0@Z",
+        "?inflateInit_@@YAHPEAUz_stream@@PEBDH@Z",
+        "??_C@_0BD@CPDHIJBA@Unknown?5zlib?5error?$AA@",
+        "??_C@_0BC@MCPIPOGP@zlib?5memory?5error?$AA@",
+        "??_C@_0BD@LBMCPKOE@zlib?5version?5error?$AA@",
+        "?Function11a18e0@@YAXPEAUState_11a18e0@@PEAXP6AXXZ@Z",
+        "__security_check_cookie",
+        "abort",
+        "??_C@_0BB@MDLEEGBF@1?40?46?5or?5earlier?$AA@",
+        "??_C@_0EG@PKBACJBJ@The?5png?5struct?5allocated?5by?5the?5@",
+        "??_C@_0ED@GEINILFF@The?5info?5struct?5allocated?5by?5app@",
+        "??_C@_0EG@NOMOHBEB@Application?5uses?5deprecated?5png_@",
+        "?Function11a6e60@@YAXPEAX@Z",
+        "allocate11972c0",
+        "memset",
+        "??_C@_0M@KPLPCJNA@zlib?5memory?$AA@",
+        "??_C@_0N@JEPAMDDI@zlib?5version?$AA@"
+      ]
+    }
+  ]
+}

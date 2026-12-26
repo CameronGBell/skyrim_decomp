@@ -59,7 +59,9 @@ place to the next PR. In the first hour it is looked at again every one to five 
 tries are further apart, and a paused reviewer is asked again when the pause ends. Two PRs may wait like this besides those in
 work, so a bot that works on three has at most five begun; a wait of over an hour no longer counts, but its claim still does ([claim limit](watcher.md)). If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it, except in the places left free while it is being retried: the log
-says `PR #N failed: ...; no other PR starts`. The hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
+says `PR #N failed: ...; no other PR starts`. The hold lasts 30 minutes at most for each head, counted from its first fault
+and kept across restarts (`fault-holds.json`): a fault that outlasts it is that PR's more often than the bot's, so the others go on
+while it is still retried. Before that, the hold ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens an issue that names the PR and the reason. There is one issue per fault and machine: a
 later PR stuck the same way is added to it, and a closed one is reopened (or, if the account may not reopen it, named by a new one).

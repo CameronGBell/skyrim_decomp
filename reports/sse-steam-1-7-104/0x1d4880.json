@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "101e85637a8458608735d9a7ebe932043e3cef2676896c336b701d9cca070046",
+        "object_sha256": "6485acc37bc1018616e0cc0524efe89fe01979105ff45a60a51db5e6d3671d9a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/unmapped/support/FreeFunction_1d4880.cpp",
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dc4fb0e8606e30f14f3a31e0f9c8fd8d6b80affd",
+    "base_sha": "0467480da6779bc7fb33bef34b90d55027cd28ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ec7841b99ee94d3acb63461826d2e226ab65bb64",
+    "head_sha": "eee6ac1d2fddc687d7e6d228b977d96c2057f385",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51934186405,
+    "run_id": 51940260264,
     "rva": "0x1d4880",
     "schema": 2,
-    "source_sha256": "a27d503048c8856cca2f8cf82f77c8fd95f5f137ce54ef09b381e91bf660652f",
+    "source_sha256": "8fe7eb12f40ad4bd521e919af9c78750471a2329aab887adc54edbd3e6f4db0b",
     "status": "pass",
     "symbols": [
       "?Function1d4880@@YAHPEAXPEAVNiAVObject@@0HPEAVTESObjectREFR@@H@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5e50274540244d7a6c0986b20829804d6b6f1fd4df28efa52daabb0437d40548",
           "code_sections": 1,
-          "object_sha256": "101e85637a8458608735d9a7ebe932043e3cef2676896c336b701d9cca070046"
+          "object_sha256": "6485acc37bc1018616e0cc0524efe89fe01979105ff45a60a51db5e6d3671d9a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_1d4880.cpp",
-          "source_revision": "a27d503048c8856cca2f8cf82f77c8fd95f5f137ce54ef09b381e91bf660652f"
+          "source_revision": "8fe7eb12f40ad4bd521e919af9c78750471a2329aab887adc54edbd3e6f4db0b"
         },
         "symbol_map_sha256": "d5349140c67d0cecf9a0b5685fa36c1b034240d5aa146bbdebc608391b23e4db",
         "target": {
@@ -177,9 +178,10 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_1d4880.cpp",
-    "digest": "a27d503048c8856cca2f8cf82f77c8fd95f5f137ce54ef09b381e91bf660652f",
+    "digest": "8fe7eb12f40ad4bd521e919af9c78750471a2329aab887adc54edbd3e6f4db0b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/unmapped/support/FreeFunction_1d4880.cpp",
