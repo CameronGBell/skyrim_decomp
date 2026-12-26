@@ -6,6 +6,7 @@
 // CI hash: 0x1039d60 ?DecodeFromIndex@BC4_UNORM_1039d60@DirectX@@QEBAM_K@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_b_o2.cpp:9
 // Adapted bodies: DirectX::BC4_UNORM_1039d60::DecodeFromIndex.
+// CrashLogger names 0x1039d60 DirectX::BC4_UNORM::DecodeFromIndex; this unit uses an address-suffixed stand-in class name to avoid collisions.
 #include "BC4_UNORM_1039d60.h"
 
 namespace DirectX
@@ -14,15 +15,15 @@ namespace DirectX
 float BC4_UNORM_1039d60::DecodeFromIndex(unsigned long long index) const
 {
     if (index == 0)
-        return static_cast<float>(m_data[0]) * (1.0f / 255.0f);
+        return static_cast<float>(red_0) * (1.0f / 255.0f);
 
     if (index == 1)
-        return static_cast<float>(m_data[1]) * (1.0f / 255.0f);
+        return static_cast<float>(red_1) * (1.0f / 255.0f);
 
-    float const value0 = static_cast<float>(m_data[0]) * (1.0f / 255.0f);
-    float const value1 = static_cast<float>(m_data[1]) * (1.0f / 255.0f);
+    float const value0 = static_cast<float>(red_0) * (1.0f / 255.0f);
+    float const value1 = static_cast<float>(red_1) * (1.0f / 255.0f);
 
-    if (m_data[0] > m_data[1])
+    if (red_0 > red_1)
     {
         unsigned long long const step = index - 1;
         return (static_cast<float>(7 - step) * value0 + static_cast<float>(step) * value1) * (1.0f / 7.0f);

@@ -17,11 +17,16 @@ struct RefObj_fe1c80
     virtual void DeleteSelf();
 
     // Increments the intrusive reference count atomically.
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void IncRefCount()
+    {
+        // Atomic increment matches engine intrusive refcount behavior.
+        _InterlockedIncrement(&uiRefCount);
+    }
 
     // Decrements the intrusive reference count atomically and deletes self at zero.
     long DecRefCount()
     {
+        // Atomic decrement matches engine intrusive refcount behavior.
         long lCount = _InterlockedDecrement(&uiRefCount);
         if (lCount == 0)
             DeleteSelf();
