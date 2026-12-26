@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc0df031504d28e04d694ef61073db0aa459870c990f271edaad76923f5d922d.json",
+  "versions": [
+    {
+      "sha256": "cc0df031504d28e04d694ef61073db0aa459870c990f271edaad76923f5d922d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterWeatherNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?kWeatherScriptName_182af30@@3QBDB",
+        "?kReleaseOverrideName_19b2188@@3QBDB",
+        "??0NativeFunctionBase_a30a20@BSScript@@QEAA@PEBD0_NI@Z",
+        "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@X@BSScript@@6B@",
+        "?WeatherReleaseOverride_a651b0@@YAXXZ",
+        "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@PEAVTESWeather@@@BSScript@@6B@",
+        "?kGetCurrentWeatherName_19b2198@@3QBDB",
+        "?WeatherGetCurrentWeather_a65130@@YAXXZ",
+        "?Get@?$ScriptTypeOf@PEAVTESWeather@@@BSScript@@SA?AVScriptType_a30a20@2@PEAVIVirtualMachine@2@@Z",
+        "?kGetOutgoingWeatherName_19b21b0@@3QBDB",
+        "?WeatherGetOutgoingWeather_a65170@@YAXXZ",
+        "?kGetCurrentWeatherTransitionName_19b21c8@@3QBDB",
+        "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@M@BSScript@@6B@",
+        "?WeatherGetCurrentWeatherTransition_a65150@@YAXXZ",
+        "?kGetSkyModeName_19b21e8@@3QBDB",
+        "??_7?$NativeFunction0@UStaticFunctionTag@BSScript@@I@BSScript@@6B@",
+        "?WeatherGetSkyMode_a65190@@YAXXZ",
+        "?kFindWeatherName_19b21f8@@3QBDB",
+        "??_7?$NativeFunction1@UStaticFunctionTag@BSScript@@PEAVTESWeather@@I@BSScript@@6B@",
+        "?WeatherFindWeather_a65110@@YAXXZ",
+        "?kForceActiveName_19b2208@@3QBDB",
+        "??_7?$NativeFunction1@VTESWeather@@X_N@BSScript@@6B@",
+        "?Functiona63d70@@YAXPEAVNativeVMa63d70@@IPEAVHosta63d70@@_N@Z",
+        "?kSetActiveName_19b10c0@@3QBDB",
+        "??_7?$NativeFunction2@VTESWeather@@X_N_N@BSScript@@6B@",
+        "?WeatherSetActive_a63d90@@YAXXZ",
+        "?kGetClassificationName_19b2218@@3QBDB",
+        "??_7?$NativeFunction0@VTESWeather@@H@BSScript@@6B@",
+        "?WeatherGetClassification_a63dd0@@YAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1NativeFunctionBase_a30a20@BSScript@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab03657c19de17c55b88584e92654bcd8c59b2b7e992f4063e89f8279153338b.json",
+  "versions": [
+    {
+      "sha256": "ab03657c19de17c55b88584e92654bcd8c59b2b7e992f4063e89f8279153338b",
+      "base": null,
+      "added": [
+        "?ClampValue@ActorValueList@@SAMHM@Z",
+        "?g_list219dec8@@3PEAVActorValueList@@EA",
+        "__real@42c80000",
+        "__real@41200000",
+        "__real@3f800000"
+      ]
+    }
+  ]
+}

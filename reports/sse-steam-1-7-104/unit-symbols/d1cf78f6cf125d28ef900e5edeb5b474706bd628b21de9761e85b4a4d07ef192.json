@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Filter@RangeFilter_ac0d70@@SAXAEBURangeArray_ac0d70@@AEAU2@@Z": {
+      "rva": 11275632,
+      "size": 207
+    },
+    "?g_heapAllocator_ac0d70@@3UAllocator_ac0d70@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?InsertAt@RangeArray_ac0d70@@QEAAXAEAUAllocator_ac0d70@@HPEBQEAURange_ac0d70@@H@Z": {
+      "rva": 11280048,
+      "size": null
+    },
+    "?CompareRange_ac0d70@@YA_NPEBURange_ac0d70@@0@Z": {
+      "rva": 11279888,
+      "size": null
+    },
+    "?SortRanges_ac0d70@@YAXPEAPEAURange_ac0d70@@HHP6A_NPEBU1@1@Z@Z": {
+      "rva": 11245664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Filter@RangeFilter_ac0d70@@SAXAEBURangeArray_ac0d70@@AEAU2@@Z",
+        "rva": "0xac0d70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapAllocator_ac0d70@@3UAllocator_ac0d70@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertAt@RangeArray_ac0d70@@QEAAXAEAUAllocator_ac0d70@@HPEBQEAURange_ac0d70@@H@Z",
+        "rva": "0xac1eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareRange_ac0d70@@YA_NPEBURange_ac0d70@@0@Z",
+        "rva": "0xac1e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SortRanges_ac0d70@@YAXPEAPEAURange_ac0d70@@HHP6A_NPEBU1@1@Z@Z",
+        "rva": "0xab9860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

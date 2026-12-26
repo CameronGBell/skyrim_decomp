@@ -20,7 +20,7 @@ void PopFirste146d0(QueueState_e14680* a_queue)
             a_queue->head = nullptr;
             a_queue->tail = nullptr;
         }
-        CloseHandle(node->handle);
+        SetEvent(node->handle);
     }
     LeaveCriticalSection(a_queue);
 }

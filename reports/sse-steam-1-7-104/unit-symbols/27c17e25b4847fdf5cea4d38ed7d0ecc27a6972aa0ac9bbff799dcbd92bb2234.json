@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Find@NamedResults_a68d70@@QEBA?AUResult_a68e60@@VName_a68d70@@@Z": {
+      "rva": 10915184,
+      "size": 221
+    },
+    "??0Result_a68e60@@QEAA@H@Z": {
+      "rva": 13531440,
+      "size": null
+    },
+    "??0Name_a68d70@@QEAA@AEBV0@@Z": {
+      "rva": 5786368,
+      "size": null
+    },
+    "?FindEntry_a76d00@@YAPEAUEntry_a68e60@@VName_a68d70@@PEBUKey_a68e60@@@Z": {
+      "rva": 10972416,
+      "size": null
+    },
+    "??0Result_a68e60@@QEAA@PEBUField78_a68e60@@@Z": {
+      "rva": 13531840,
+      "size": null
+    },
+    "??_C@_00CNPNBAHC@@": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Set@BSString_a68e60@@QEAAXPEBDG@Z": {
+      "rva": 1103632,
+      "size": null
+    },
+    "??1Result_a68e60@@QEAA@XZ": {
+      "rva": 13531920,
+      "size": null
+    },
+    "??1Name_a68d70@@QEAA@XZ": {
+      "rva": 19246352,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Find@NamedResults_a68d70@@QEBA?AUResult_a68e60@@VName_a68d70@@@Z",
+        "rva": "0xa68d70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Result_a68e60@@QEAA@H@Z",
+        "rva": "0xce7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Name_a68d70@@QEAA@AEBV0@@Z",
+        "rva": "0x584b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEntry_a76d00@@YAPEAUEntry_a68e60@@VName_a68d70@@PEBUKey_a68e60@@@Z",
+        "rva": "0xa76d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Result_a68e60@@QEAA@PEBUField78_a68e60@@@Z",
+        "rva": "0xce7ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_C@_00CNPNBAHC@@",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@BSString_a68e60@@QEAAXPEBDG@Z",
+        "rva": "0x10d710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Result_a68e60@@QEAA@XZ",
+        "rva": "0xce7b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Name_a68d70@@QEAA@XZ",
+        "rva": "0x125ad10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

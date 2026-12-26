@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b301e6aebaffcf144e61da1105835c330922c7afb2b503e775c9442e6a681a70.json",
+  "versions": [
+    {
+      "sha256": "b301e6aebaffcf144e61da1105835c330922c7afb2b503e775c9442e6a681a70",
+      "base": null,
+      "added": [
+        "?Update@DisarmEffect@@UEAAXM@Z",
+        "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?GetHandle@Actor@@QEAA?AV?$BSPointerHandle@VActor@@@@XZ",
+        "?QueueActorDisarm@TaskQueueInterface@@QEAAXAEBV?$BSPointerHandle@VActor@@@@0@Z",
+        "?Dispel@ActiveEffect@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

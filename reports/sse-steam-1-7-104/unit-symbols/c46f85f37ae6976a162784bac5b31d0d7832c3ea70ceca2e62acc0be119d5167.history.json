@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c46f85f37ae6976a162784bac5b31d0d7832c3ea70ceca2e62acc0be119d5167.json",
+  "versions": [
+    {
+      "sha256": "c46f85f37ae6976a162784bac5b31d0d7832c3ea70ceca2e62acc0be119d5167",
+      "base": null,
+      "added": [
+        "?ComputeAxisAngle@HavokObj_b797b0@@SAMHPEBUBasisPair_b797b0@@@Z",
+        "?g_nextAxis_b797b0@@3QBHB",
+        "?Atan2_b797b0@@YAMMM@Z"
+      ]
+    }
+  ]
+}

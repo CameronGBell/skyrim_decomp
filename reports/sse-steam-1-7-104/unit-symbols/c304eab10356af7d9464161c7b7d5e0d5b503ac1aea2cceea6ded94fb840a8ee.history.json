@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c304eab10356af7d9464161c7b7d5e0d5b503ac1aea2cceea6ded94fb840a8ee.json",
+  "versions": [
+    {
+      "sha256": "c304eab10356af7d9464161c7b7d5e0d5b503ac1aea2cceea6ded94fb840a8ee",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@3f800000",
+        "?Functionf6f670@@YAXPEAVNiRotKey@@IE@Z",
+        "?Functionef8b10@@YAPEAUNiQuaternion@@PEBU1@PEAU1@@Z"
+      ]
+    }
+  ]
+}

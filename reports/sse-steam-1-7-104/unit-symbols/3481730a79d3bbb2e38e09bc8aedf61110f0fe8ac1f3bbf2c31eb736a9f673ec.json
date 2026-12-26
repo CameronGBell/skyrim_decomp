@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ClearFilterBit14@RagdollOwner_1060370@@QEAAXXZ": {
+      "rva": 17171312,
+      "size": 235
+    },
+    "?GetCollidableRW@bhkWorldObject@@QEAAPEAUhkpLinkedCollidable@@XZ": {
+      "rva": 17070880,
+      "size": null
+    },
+    "?UpdateCollisionFilter@bhkWorldObject@@QEAAXXZ": {
+      "rva": 17071008,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ClearFilterBit14@RagdollOwner_1060370@@QEAAXXZ",
+        "rva": "0x1060370",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCollidableRW@bhkWorldObject@@QEAAPEAUhkpLinkedCollidable@@XZ",
+        "rva": "0x1047b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCollisionFilter@bhkWorldObject@@QEAAXXZ",
+        "rva": "0x1047ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

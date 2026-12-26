@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/20108af6283df708478ea02199cd5d7c71a8268b8cdc1653f6432da8e6b8b397.json",
+  "versions": [
+    {
+      "sha256": "20108af6283df708478ea02199cd5d7c71a8268b8cdc1653f6432da8e6b8b397",
+      "base": null,
+      "added": [
+        "?Function491230@@YAXPEAVOwner491230@@PEBVBGSEquipSlot@@@Z",
+        "?Function1536e0@BGSEquipSlot@@QEBAIXZ"
+      ]
+    }
+  ]
+}

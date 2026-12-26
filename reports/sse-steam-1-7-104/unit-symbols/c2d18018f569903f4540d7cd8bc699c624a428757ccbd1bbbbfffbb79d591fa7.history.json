@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2d18018f569903f4540d7cd8bc699c624a428757ccbd1bbbbfffbb79d591fa7.json",
+  "versions": [
+    {
+      "sha256": "c2d18018f569903f4540d7cd8bc699c624a428757ccbd1bbbbfffbb79d591fa7",
+      "base": null,
+      "added": [
+        "?Function11920a0@@YAXPEAUFreePool11920a0@@PEAUFreeBlock11920a0@@@Z",
+        "?InsertLarge1192170@@YAXPEA_KPEAUFreeBlock11920a0@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4014b07d919001164e7c9b7679b3cb23c7466a7c7525f66c52e7943e4f80ea4f.json",
+  "versions": [
+    {
+      "sha256": "4014b07d919001164e7c9b7679b3cb23c7466a7c7525f66c52e7943e4f80ea4f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CanTraverse@PathingLockData@@UEAA_NAEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@AEAM@Z",
+        "?QDoor@PathingDoor@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function2e4800@TESObjectREFR@@QEBA_NXZ",
+        "??0DoorLock@@QEAA@XZ",
+        "?SetFromDoorRef@DoorLock@@QEAAXPEAVTESObjectREFR@@@Z",
+        "??0ActorLockData@@QEAA@PEAVActor@@@Z",
+        "??4ActorLockData@@QEAAAEAV0@AEBV0@@Z",
+        "??1ActorLockData@@QEAA@XZ",
+        "?GetOwner@TESObjectREFR@@QEBAPEAVTESForm@@XZ",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?CanActorUnlockDoorLock@DoorLock@@QEBA_NAEBVActorLockData@@PEAVTESObjectREFR@@AEA_N@Z",
+        "?Function283170@TESObjectDOOR@@QEBA_NXZ",
+        "?fMinimalUsePathingCostSC@@3VSetting450e00@@A",
+        "??1?$BSTSmartPointer@VPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

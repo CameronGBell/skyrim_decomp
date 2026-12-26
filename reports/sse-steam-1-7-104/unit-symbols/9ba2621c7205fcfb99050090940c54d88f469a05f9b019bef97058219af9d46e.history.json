@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ba2621c7205fcfb99050090940c54d88f469a05f9b019bef97058219af9d46e.json",
+  "versions": [
+    {
+      "sha256": "9ba2621c7205fcfb99050090940c54d88f469a05f9b019bef97058219af9d46e",
+      "base": null,
+      "added": [
+        "?Create1431ca0@@YAPEAUObj1431ca0@@$$QEAV?$shared_ptr@X@std@@PEAX@Z",
+        "?g_alloc1431ca0@@3P6APEAX_K@ZEA",
+        "?Init@Obj1431ca0@@QEAAPEAU1@V?$shared_ptr@X@std@@PEAX@Z"
+      ]
+    }
+  ]
+}

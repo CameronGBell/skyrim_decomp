@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1f8d33147b1173f97cba4a2efae23f3ea343b3f183a5318cf218b025b01fe614.json",
+  "versions": [
+    {
+      "sha256": "1f8d33147b1173f97cba4a2efae23f3ea343b3f183a5318cf218b025b01fe614",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ReadUserFlags@CompiledScriptLoader_14a50a0@@QEAA_NPEAVScriptObject_14a50a0@@@Z",
+        "?g_errReadCount_14a50a0@@3QBDB",
+        "?PostErrorAt@ScriptErrorLogger_14a50a0@@QEAAXPEBD0I@Z",
+        "?QClassType@BSFixedStringCS@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?ReadString@ScriptStringTable_14a50a0@@QEAA_NPEAVScriptStore_14a50a0@@AEAVBSFixedString@@@Z",
+        "?g_errReadName_14a50a0@@3QBDB",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UScatterTableTraits_14a7760@@@@QEAA_NAEBVBSFixedString@@AEB_NAEAUNoOpPreviousValueFunctor@@@Z",
+        "?g_errReadFlag_14a50a0@@3QBDB",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSFixedStringCS@@QEAA@XZ"
+      ]
+    }
+  ]
+}

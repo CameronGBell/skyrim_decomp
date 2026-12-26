@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1b24601ba1ebc83ab1c5cf83f522bd7933a865fcb31ba47c8c2201e73ebbbd91.json",
+  "versions": [
+    {
+      "sha256": "1b24601ba1ebc83ab1c5cf83f522bd7933a865fcb31ba47c8c2201e73ebbbd91",
+      "base": null,
+      "added": [
+        "?InsertFilteredText@GFxEditTextCharacter_d90240@@QEAAXPEB_W_K@Z",
+        "?GetLength@TextContentd90240@@QEBA_KXZ",
+        "?CountCharactersd90240@@YA_KPEB_W@Z",
+        "?GetLength@StyledTextd90240@@QEBA_KXZ",
+        "?GetCursorPosition@EditorKitd90240@@QEBA_KXZ",
+        "?SetCursorPosition@SharedTextd90240@@QEAAX_K@Z",
+        "?kEmptyWideText1a273a8@@3QB_WB",
+        "?ReplaceText@SharedTextd90240@@QEAAXPEB_W_K@Z",
+        "?FlagTestd94d30@GFxEditTextCharacter_d90240@@QEBA_NXZ",
+        "?FlagTestd94d60@GFxEditTextCharacter_d90240@@QEBA_NXZ",
+        "?IteratorAt@RangeArray_d92710@@QEAA?AUIterator@1@_J@Z",
+        "?ToLowerCharacterd90240@@YAH_W@Z",
+        "?ToUpperCharacterd90240@@YAH_W@Z",
+        "?InsertCharacter@EditorKitd90240@@QEAAXI@Z",
+        "?UpdateLayout@GFxEditTextCharacter_d90240@@QEAAXXZ",
+        "?NotifyChanged@GFxEditTextCharacter_d90240@@QEAAXXZ",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/73c8a8c7ef57509d3003f1aa9e3af5a1d2b4adc6486de792964bd68f8a5424ef.json",
+  "versions": [
+    {
+      "sha256": "73c8a8c7ef57509d3003f1aa9e3af5a1d2b4adc6486de792964bd68f8a5424ef",
+      "base": null,
+      "added": [
+        "__real@41efffffffe00000",
+        "__xmm@7fffffffffffffff7fffffffffffffff",
+        "__real@41f0000000000000",
+        "?ToUInt32@GASValue_d0eff0@@QEBAIPEAVGASEnvironmentd0eff0@@@Z",
+        "?Functiond0e090@GASValue_d0eff0@@QEBANPEAVGASEnvironmentd0eff0@@@Z",
+        "floor",
+        "fmod"
+      ]
+    }
+  ]
+}

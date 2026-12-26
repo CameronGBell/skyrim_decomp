@@ -4,7 +4,7 @@
 // BSCyclicBlendTransitionGenerator: STANDIN EXE_RTTI; only the members this function uses are named; the merged BSCyclicBlendTransitionGenerator_bb4090.h has no virtual slots and types the two members as a counted pointer and a byte
 // hkbGenerator_bb42e0: STANDIN GUESS(low); a local name for hkbGenerator with the table slots that the merged header does not reach
 // hkbGenerator::Generate, hkbGenerator::a_context, hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x17 of hkbGenerator; only the context is declared there, the other parameters are read from the listing
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16: GUESS(low); virtual slots in between, declared only to place slot 0x17
+// Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16: GUESS(low); virtual slots in between, declared only to place slot 0x17
 // hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24); that both parameters are such outputs is a guess
 // Functionaeca70, a_from, a_to, a_childOutputs, a_output, a_timeOffset, childOutput: GUESS(low)
 // unk48, transitionEffect, blendState, unkA9, kBlendStateTransition: GUESS(low); the value during which the transition effect is used
@@ -30,8 +30,6 @@ void Functionaeca70(hkbGeneratorOutput* a_from, hkbGeneratorOutput* a_to);
 class hkbGenerator_bb42e0 : public hkbGenerator
 {
 public:
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
     virtual void Slot03();  // 03
     virtual void Slot04();  // 04
     virtual void Slot05();  // 05

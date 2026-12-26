@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?InitiateVampireFeedPackage_1406939B0@Character@@QEAAXPEAVCharacterFeedingActor@@PEAVTESObjectREFR@@@Z": {
+      "rva": 7578400,
+      "size": 567
+    },
+    "?SetRunOncePackage@CharacterFeedingProcess@@QEAAXPEAUCharacterFeedingPackage@@PEAVCharacter@@@Z": {
+      "rva": 7479152,
+      "size": null
+    },
+    "?ClearHeadTarget@CharacterFeedingProcess@@QEAAXI@Z": {
+      "rva": 7333792,
+      "size": null
+    },
+    "?GetPackageBeforeFeeding@Character@@QEAAPEAUCharacterFeedingPackage@@XZ": {
+      "rva": 6952384,
+      "size": null
+    },
+    "?IsInterruptPackage@CharacterFeedingPackage@@QEAA_NXZ": {
+      "rva": 4834512,
+      "size": null
+    },
+    "?CreatePackage@CharacterFeedingPackage@@SAPEAU1@I@Z": {
+      "rva": 4811392,
+      "size": null
+    },
+    "??0CharacterFeedingLocation@@QEAA@XZ": {
+      "rva": 4862832,
+      "size": null
+    },
+    "?SetLocationType@CharacterFeedingLocation@@QEAAXI@Z": {
+      "rva": 4863120,
+      "size": null
+    },
+    "?SetLocReference@CharacterFeedingLocation@@QEAAXPEAVCharacter@@@Z": {
+      "rva": 4863664,
+      "size": null
+    },
+    "?SetLocation@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingLocation@@@Z": {
+      "rva": 4816336,
+      "size": null
+    },
+    "??0CharacterFeedingTarget@@QEAA@XZ": {
+      "rva": 4872224,
+      "size": null
+    },
+    "?SetTarget@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingTarget@@@Z": {
+      "rva": 4817616,
+      "size": null
+    },
+    "?SetTargetType@CharacterFeedingTarget@@QEAAXI@Z": {
+      "rva": 4873168,
+      "size": null
+    },
+    "?SetTargReference@CharacterFeedingTarget@@QEAAXPEAVCharacterFeedingActor@@@Z": {
+      "rva": 4873280,
+      "size": null
+    },
+    "?SetCount@CharacterFeedingTarget@@QEAAXI@Z": {
+      "rva": 4873456,
+      "size": null
+    },
+    "?RefreshTime@CharacterFeedingProcess@@QEAAXXZ": {
+      "rva": 7242608,
+      "size": null
+    },
+    "?GetOptionC@CharacterFeedingProcess@@QEAAEXZ": {
+      "rva": 7252656,
+      "size": null
+    },
+    "?GetOptionB@CharacterFeedingProcess@@QEAAEXZ": {
+      "rva": 7252240,
+      "size": null
+    },
+    "?GetOptionA@CharacterFeedingProcess@@QEAAEXZ": {
+      "rva": 7247584,
+      "size": null
+    },
+    "?GetHandle@CharacterFeedingProcess@@QEAAPEAIAEAI@Z": {
+      "rva": 7247616,
+      "size": null
+    },
+    "?GetIndex@CharacterFeedingProcess@@QEAAIXZ": {
+      "rva": 7248384,
+      "size": null
+    },
+    "?SavePackage@CharacterFeedingExtra@@QEAAXPEAUCharacterFeedingPackage@@IPEAIEEE@Z": {
+      "rva": 1448128,
+      "size": null
+    },
+    "?g_invalidHandle219e55c@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "?CreateRefHandle17e640@@YAXAEAUObjectRefHandle@@PEAVTESObjectREFR@@@Z": {
+      "rva": 1566272,
+      "size": null
+    },
+    "?Function726fe0@CharacterFeedingProcess@@QEAAXPEAVCharacter@@AEBI@Z": {
+      "rva": 7499744,
+      "size": null
+    },
+    "?InitiateDoNothingPackage@CharacterFeedingActor@@QEAAXXZ": {
+      "rva": 6814816,
+      "size": null
+    },
+    "??1CharacterFeedingTarget@@QEAA@XZ": {
+      "rva": 4872736,
+      "size": null
+    },
+    "??1CharacterFeedingLocation@@QEAA@XZ": {
+      "rva": 4863072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitiateVampireFeedPackage_1406939B0@Character@@QEAAXPEAVCharacterFeedingActor@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x73a320",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRunOncePackage@CharacterFeedingProcess@@QEAAXPEAUCharacterFeedingPackage@@PEAVCharacter@@@Z",
+        "rva": "0x721f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ClearHeadTarget@CharacterFeedingProcess@@QEAAXI@Z",
+        "rva": "0x6fe7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPackageBeforeFeeding@Character@@QEAAPEAUCharacterFeedingPackage@@XZ",
+        "rva": "0x6a15c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsInterruptPackage@CharacterFeedingPackage@@QEAA_NXZ",
+        "rva": "0x49c4d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreatePackage@CharacterFeedingPackage@@SAPEAU1@I@Z",
+        "rva": "0x496a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CharacterFeedingLocation@@QEAA@XZ",
+        "rva": "0x4a3370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocationType@CharacterFeedingLocation@@QEAAXI@Z",
+        "rva": "0x4a3490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocReference@CharacterFeedingLocation@@QEAAXPEAVCharacter@@@Z",
+        "rva": "0x4a36b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocation@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingLocation@@@Z",
+        "rva": "0x497dd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CharacterFeedingTarget@@QEAA@XZ",
+        "rva": "0x4a5820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTarget@CharacterFeedingPackage@@QEAAXAEBUCharacterFeedingTarget@@@Z",
+        "rva": "0x4982d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTargetType@CharacterFeedingTarget@@QEAAXI@Z",
+        "rva": "0x4a5bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTargReference@CharacterFeedingTarget@@QEAAXPEAVCharacterFeedingActor@@@Z",
+        "rva": "0x4a5c40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCount@CharacterFeedingTarget@@QEAAXI@Z",
+        "rva": "0x4a5cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RefreshTime@CharacterFeedingProcess@@QEAAXXZ",
+        "rva": "0x6e8370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOptionC@CharacterFeedingProcess@@QEAAEXZ",
+        "rva": "0x6eaab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOptionB@CharacterFeedingProcess@@QEAAEXZ",
+        "rva": "0x6ea910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOptionA@CharacterFeedingProcess@@QEAAEXZ",
+        "rva": "0x6e96e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHandle@CharacterFeedingProcess@@QEAAPEAIAEAI@Z",
+        "rva": "0x6e9700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetIndex@CharacterFeedingProcess@@QEAAIXZ",
+        "rva": "0x6e9a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SavePackage@CharacterFeedingExtra@@QEAAXPEAUCharacterFeedingPackage@@IPEAIEEE@Z",
+        "rva": "0x1618c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalidHandle219e55c@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateRefHandle17e640@@YAXAEAUObjectRefHandle@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x17e640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function726fe0@CharacterFeedingProcess@@QEAAXPEAVCharacter@@AEBI@Z",
+        "rva": "0x726fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitiateDoNothingPackage@CharacterFeedingActor@@QEAAXXZ",
+        "rva": "0x67fc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CharacterFeedingTarget@@QEAA@XZ",
+        "rva": "0x4a5a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1CharacterFeedingLocation@@QEAA@XZ",
+        "rva": "0x4a3460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

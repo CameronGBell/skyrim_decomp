@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9fe2b4e94930422c41ed08b0ed2dc279f28b09bbe6449ca6fe672a31342e2a4a.json",
+  "versions": [
+    {
+      "sha256": "9fe2b4e94930422c41ed08b0ed2dc279f28b09bbe6449ca6fe672a31342e2a4a",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Disable@ImpactDebugDataManager@BGSImpactManager@@QEAAXXZ",
+        "?Lock@SpinLock6437f0@@QEAAXI@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

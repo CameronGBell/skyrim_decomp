@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/059f7f1c1190cf11a767e7eb11523541ef4929320bbcfe609be9b4bf7ccfe810.json",
+  "versions": [
+    {
+      "sha256": "059f7f1c1190cf11a767e7eb11523541ef4929320bbcfe609be9b4bf7ccfe810",
+      "base": null,
+      "added": [
+        "??1Resource_11a3dc0@@UEAA@XZ",
+        "??_7Resource_11a3dc0@@6B@",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "??_7ResourceBase_11a3dc0@@6B@"
+      ]
+    }
+  ]
+}

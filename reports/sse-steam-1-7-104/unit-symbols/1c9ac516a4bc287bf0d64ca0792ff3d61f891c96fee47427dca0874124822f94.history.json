@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c9ac516a4bc287bf0d64ca0792ff3d61f891c96fee47427dca0874124822f94.json",
+  "versions": [
+    {
+      "sha256": "1c9ac516a4bc287bf0d64ca0792ff3d61f891c96fee47427dca0874124822f94",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Functionee5810@@YAXXZ",
+        "?g_allocInit_ee5810@@3IA",
+        "?g_alloc_ee5810@@3UAllocator_ee5810@@A",
+        "?Init@Allocator_ee5810@@QEAAXPEAI@Z",
+        "?Allocate@Allocator_ee5810@@QEAAPEAX_KI_N@Z",
+        "??_7BaseMap_ee5810@@6B@",
+        "?AllocBuckets_ee5810@@YAPEAX_K@Z",
+        "memset",
+        "??_7DerivedMap_ee5810@@6B@",
+        "?g_mapPtr_ee5810@@3PEAUDerivedMap_ee5810@@EA",
+        "??_7PoolObj_ee5810@@6B@",
+        "?g_poolPtr_ee5810@@3PEAUPoolObj_ee5810@@EA",
+        "?g_inited_ee5810@@3_NA",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

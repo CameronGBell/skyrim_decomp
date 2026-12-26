@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9debd9ba37948c763168ef47a3e33ade5faf37d1fb948830da689614da0a937.json",
+  "versions": [
+    {
+      "sha256": "f9debd9ba37948c763168ef47a3e33ade5faf37d1fb948830da689614da0a937",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?CreateImpl@?$ConcreteFormFactory@VAlchemyItem@@$0CO@@@UEAAPEAVTESForm@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0MagicItem@@QEAA@XZ",
+        "??0TESModelTextureSwap@@QEAA@XZ",
+        "??0TESIcon@@QEAA@XZ",
+        "??0BGSMessageIcon@@QEAA@XZ",
+        "??0TESWeightForm@@QEAA@XZ",
+        "??0BGSEquipType@@QEAA@XZ",
+        "??0BGSDestructibleObjectForm@@QEAA@XZ",
+        "??0BGSPickupPutdownSounds@@QEAA@XZ",
+        "??_7AlchemyItem@@6BTESBoundObject@@@",
+        "??_7AlchemyItem@@6BTESFullName@@@",
+        "??_7AlchemyItem@@6BBGSKeywordForm@@@",
+        "??_7AlchemyItem@@6BTESModelTextureSwap@@@",
+        "??_7AlchemyItem@@6BTESIcon@@@",
+        "??_7AlchemyItem@@6BBGSMessageIcon@@@",
+        "??_7AlchemyItem@@6BTESWeightForm@@@",
+        "??_7AlchemyItem@@6BBGSEquipType@@@",
+        "??_7AlchemyItem@@6BBGSDestructibleObjectForm@@@",
+        "??_7AlchemyItem@@6BBGSPickupPutdownSounds@@@",
+        "?InitializeData@MagicItem@@UEAAXXZ",
+        "??3@YAXPEAX_K@Z",
+        "??1MagicItem@@UEAA@XZ",
+        "??1TESModelTextureSwap@@UEAA@XZ",
+        "??1TESIcon@@UEAA@XZ",
+        "??1BGSMessageIcon@@UEAA@XZ",
+        "??1TESWeightForm@@UEAA@XZ",
+        "??1BGSEquipType@@UEAA@XZ",
+        "??1BGSDestructibleObjectForm@@UEAA@XZ",
+        "??1BGSPickupPutdownSounds@@UEAA@XZ"
+      ]
+    }
+  ]
+}

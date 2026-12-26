@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "be8f7da7848a4867eda97e4ab0e3703801595b8afaf8a22ebe4fce8ab225daa6",
+        "object_sha256": "c1ba39e9bc027b5db346359a19abe12ee980ef37749856dba3fc52ead343fc89",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/PooledString_9c42c0.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0xa479f0",
     "schema": 2,
-    "source_sha256": "18cbbd9def868847670b6ee6c7616cb88d2ae18e343baa5c07d9e3585a62c6a9",
+    "source_sha256": "fce0d81870af2e0cb97391f44a6c5f706531270df65f460005287b19e54a852b",
     "status": "pass",
     "symbols": [
       "?PlaySyncedAnimationAndWaitSS@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@AEBVPooledString@@2122@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "006e7e1dd02489cf489ef74dbdd872bd104dc4b5514fd8fd371268ddccd1dcab",
           "code_sections": 10,
-          "object_sha256": "be8f7da7848a4867eda97e4ab0e3703801595b8afaf8a22ebe4fce8ab225daa6"
+          "object_sha256": "c1ba39e9bc027b5db346359a19abe12ee980ef37749856dba3fc52ead343fc89"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -221,7 +221,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/ObjectReference_a479f0.cpp",
-          "source_revision": "18cbbd9def868847670b6ee6c7616cb88d2ae18e343baa5c07d9e3585a62c6a9"
+          "source_revision": "fce0d81870af2e0cb97391f44a6c5f706531270df65f460005287b19e54a852b"
         },
         "symbol_map_sha256": "7f1644c5b27ed96965dada756bcbd1c1cf5a233d88911d097056099414504bcf",
         "target": {
@@ -234,7 +234,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/ObjectReference_a479f0.cpp",
-    "digest": "18cbbd9def868847670b6ee6c7616cb88d2ae18e343baa5c07d9e3585a62c6a9",
+    "digest": "fce0d81870af2e0cb97391f44a6c5f706531270df65f460005287b19e54a852b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/PooledString_9c42c0.h",

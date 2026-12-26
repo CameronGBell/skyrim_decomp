@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function11b1190@@YA?AW4ReallocResult11b1190@@PEAUAllocLite11b1190@@PEAUSegment11b1190@@PEAX_K33@Z": {
+      "rva": 18551184,
+      "size": 364
+    },
+    "?FindGrEq@AddrTree11b1190@@QEAAPEAUFreeNode11b1190@@_K@Z": {
+      "rva": 18549936,
+      "size": null
+    },
+    "?Remove@SizeTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z": {
+      "rva": 18551920,
+      "size": null
+    },
+    "?Remove@AddrTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z": {
+      "rva": 18551616,
+      "size": null
+    },
+    "?SplitNode@AllocLite11b1190@@QEAAXPEAUFreeNode11b1190@@PEAX_K@Z": {
+      "rva": 18552992,
+      "size": null
+    },
+    "?Free@AllocLite11b1190@@QEAAXPEAUSegment11b1190@@PEAX_K2@Z": {
+      "rva": 18550480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function11b1190@@YA?AW4ReallocResult11b1190@@PEAUAllocLite11b1190@@PEAUSegment11b1190@@PEAX_K33@Z",
+        "rva": "0x11b1190",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindGrEq@AddrTree11b1190@@QEAAPEAUFreeNode11b1190@@_K@Z",
+        "rva": "0x11b0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@SizeTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z",
+        "rva": "0x11b1470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@AddrTree11b1190@@QEAAXPEAUFreeNode11b1190@@@Z",
+        "rva": "0x11b1340",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SplitNode@AllocLite11b1190@@QEAAXPEAUFreeNode11b1190@@PEAX_K@Z",
+        "rva": "0x11b18a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@AllocLite11b1190@@QEAAXPEAUSegment11b1190@@PEAX_K2@Z",
+        "rva": "0x11b0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

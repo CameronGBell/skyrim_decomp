@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1c11e3841bdfcbb45d2d8ba6ada44cff1bd0f143f149915d0095df38051c09f.json",
+  "versions": [
+    {
+      "sha256": "f1c11e3841bdfcbb45d2d8ba6ada44cff1bd0f143f149915d0095df38051c09f",
+      "base": null,
+      "added": [
+        "?Function75d8a0@@YA_NPEAUObj_75d8a0@@0PEBUVec3_75d8a0@@@Z",
+        "?GetWorldSpace_75d8a0@@YAPEAUWorld_75d8a0@@PEAUObj_75d8a0@@@Z",
+        "?GetDefaultObject_75d8a0@@YAPEAUDefaultObj_75d8a0@@I@Z",
+        "?GetLocationFromPosition_75d8a0@@YAPEAULocation_75d8a0@@PEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z",
+        "?g_zeroVec_75d8a0@@3UVec3_75d8a0@@A",
+        "?CheckRef_75d8a0@@YA_NPEAUObj_75d8a0@@@Z",
+        "?CheckLocation_75d8a0@@YAHPEAUDefaultObj_75d8a0@@PEAULocation_75d8a0@@@Z",
+        "?CheckWorldPos_75d8a0@@YA_NPEAUWorld_75d8a0@@PEBUVec3_75d8a0@@@Z"
+      ]
+    }
+  ]
+}

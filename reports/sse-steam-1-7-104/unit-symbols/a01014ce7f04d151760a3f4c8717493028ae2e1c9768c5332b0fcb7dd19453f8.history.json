@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a01014ce7f04d151760a3f4c8717493028ae2e1c9768c5332b0fcb7dd19453f8.json",
+  "versions": [
+    {
+      "sha256": "a01014ce7f04d151760a3f4c8717493028ae2e1c9768c5332b0fcb7dd19453f8",
+      "base": null,
+      "added": [
+        "?RegionalLanguageStringToEnum@@YA?AW4Language@@PEBD@Z",
+        "?kSimplifiedChineseCode_1ae7148@@3QBDB",
+        "?CompareNoCase_128eb20@@YAHPEBD0@Z",
+        "?kTraditionalChineseCode_1ae7164@@3QBDB",
+        "?kEnglishCode_1ae7038@@3QBDB",
+        "?kEnglishRegion_1ae703c@@3QBDB",
+        "?kCanadianEnglishCode_1ae7044@@3QBDB",
+        "?kBritishEnglishCode_1ae7058@@3QBDB",
+        "?kFrenchCode_1ae704c@@3QBDB",
+        "?kFrenchRegion_1ae7070@@3QBDB",
+        "?kCanadianFrenchCode_1ae7080@@3QBDB",
+        "?kGermanCode_1ae7098@@3QBDB",
+        "?kGermanRegion_1ae709c@@3QBDB",
+        "?kItalianCode_1ae70ac@@3QBDB",
+        "?kItalianRegion_1ae70b0@@3QBDB",
+        "?kJapaneseCode_1ae712c@@3QBDB",
+        "?kJapaneseRegion_1ae7184@@3QBDB",
+        "?kKoreanCode_1ae716c@@3QBDB",
+        "?kKoreanRegion_1ae71a4@@3QBDB",
+        "?kLatinAmericanSpanishRegion_1ae70e8@@3QBDB",
+        "?kMexicanSpanishCode_1ae70f0@@3QBDB",
+        "?kPolishCode_1ae7194@@3QBDB",
+        "?kPolishRegion_1ae71ac@@3QBDB",
+        "?kPortugueseCode_1ae70dc@@3QBDB",
+        "?kPortugueseRegion_1ae7110@@3QBDB",
+        "?kBrazilianPortugueseCode_1ae7124@@3QBDB",
+        "?kRussianCode_1ae71bc@@3QBDB",
+        "?kRussianRegion_1ae71c0@@3QBDB",
+        "?kSpanishCode_1ae70c0@@3QBDB",
+        "?kSpanishRegion_1ae70c4@@3QBDB",
+        "?kAmericanSpanishCode_1ae70cc@@3QBDB",
+        "?kTurkishCode_1ae71d0@@3QBDB",
+        "?kTurkishRegion_1ae71d4@@3QBDB",
+        "gLogChannel_20d5040",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "?kUnknownRegionalLanguageFormat_1ae7218@@3QBDB",
+        "?Function12d7c70@Obj12d7c70@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function12d7cb0@Obj12d7cb0@@SAXIPEBDZZ"
+      ]
+    }
+  ]
+}

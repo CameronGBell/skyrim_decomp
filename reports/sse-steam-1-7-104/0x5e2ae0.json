@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f975b4ec895e06ddf08c8aebce20360f49ff9a4f157c2432dacee721ab63e2aa",
+        "object_sha256": "540ad2790ededf5d36eb636c621633828512a06ee035e19487dcde06654fcb08",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/magic/SoulTrapEffect_5e2ae0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x5e2ae0",
     "schema": 2,
-    "source_sha256": "48e13ca8039c6c9506a3ba0707e1c774ca03729f459c30a6df9e3e61871dc3b1",
+    "source_sha256": "33de8e1a3c1a65bd5f7a8393958d5eece4fce897e500bff025351da48e3db03b",
     "status": "pass",
     "symbols": [
       "?Finish@SoulTrapEffect@@UEAAXXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "b965e926f0729c56979400fbbc15aa407bd4d0851db7f424b48bd4240992919d",
           "code_sections": 3,
-          "object_sha256": "f975b4ec895e06ddf08c8aebce20360f49ff9a4f157c2432dacee721ab63e2aa"
+          "object_sha256": "540ad2790ededf5d36eb636c621633828512a06ee035e19487dcde06654fcb08"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/SoulTrapEffect_5e2ae0.cpp",
-          "source_revision": "48e13ca8039c6c9506a3ba0707e1c774ca03729f459c30a6df9e3e61871dc3b1"
+          "source_revision": "33de8e1a3c1a65bd5f7a8393958d5eece4fce897e500bff025351da48e3db03b"
         },
         "symbol_map_sha256": "56cc35451694ed21b03a6f701aab560bef74547d7b64a188683aa0e486df3578",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/SoulTrapEffect_5e2ae0.cpp",
-    "digest": "48e13ca8039c6c9506a3ba0707e1c774ca03729f459c30a6df9e3e61871dc3b1",
+    "digest": "33de8e1a3c1a65bd5f7a8393958d5eece4fce897e500bff025351da48e3db03b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/magic/SoulTrapEffect_5e2ae0.cpp",

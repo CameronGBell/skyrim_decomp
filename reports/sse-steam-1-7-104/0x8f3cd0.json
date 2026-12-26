@@ -1,0 +1,197 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "1fd70d43795d2648246e396163649c3c56fb4bc983a669483443fd1e6ec79719",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.cpp",
+          "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.h",
+          "reconstruction/skyrim/camera/TESCameraState.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "6f4e3747462d8aaf6cd2318be9d0f3f3a31f4518",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "8932fdb1282d163d6857dde58171c94fe6d3c713",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2d6f59230a45f460d94503e9f71602854bb2a769e91d034b532408a0e2db12f7",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "49f4d932bba83ddf862b62244a956e76ea085254478b150300fe031b38b9fb38",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51949942059,
+    "rva": "0x8f3cd0",
+    "schema": 2,
+    "source_sha256": "40df654c4fdfdd6521e32982bbad37ca671cdb6295401da874c9257db5fff062",
+    "status": "pass",
+    "symbols": [
+      "?End@BleedoutCameraState@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2d6f59230a45f460d94503e9f71602854bb2a769e91d034b532408a0e2db12f7",
+      "normalized_sha256": "49f4d932bba83ddf862b62244a956e76ea085254478b150300fe031b38b9fb38",
+      "rva": 9387216,
+      "size": 105
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x8f3cd0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "eb2e4874ca042e601df32bd1c945ee357a0247fa34927f6d456c8a065e081137",
+          "code_sections": 1,
+          "object_sha256": "1fd70d43795d2648246e396163649c3c56fb4bc983a669483443fd1e6ec79719"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 85,
+          "code_bytes_total": 105,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9387216,
+          "size": 105,
+          "symbol": "?End@BleedoutCameraState@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.cpp",
+          "source_revision": "40df654c4fdfdd6521e32982bbad37ca671cdb6295401da874c9257db5fff062"
+        },
+        "symbol_map_sha256": "a05d7d76f335927395a82512349af3fde73ce5fab220f18d4d60e6f50257f650",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8f3cd0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.cpp",
+    "digest": "40df654c4fdfdd6521e32982bbad37ca671cdb6295401da874c9257db5fff062",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.cpp",
+      "reconstruction/skyrim/camera/BleedoutCameraState_8f3cd0.h",
+      "reconstruction/skyrim/camera/TESCameraState.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a05d7d76f335927395a82512349af3fde73ce5fab220f18d4d60e6f50257f650.json",
+    "sha256": "a05d7d76f335927395a82512349af3fde73ce5fab220f18d4d60e6f50257f650"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ecf82028aac22d1b2685b3b1eeb735f2d7686bd01be8eab27b500b44952bce3.json",
+  "versions": [
+    {
+      "sha256": "5ecf82028aac22d1b2685b3b1eeb735f2d7686bd01be8eab27b500b44952bce3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckShouldEquip@CombatMagicCasterCloak@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z",
+        "?IsFleeing@CombatController@@QEBA_NXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CheckCost@CombatMagicCaster@@KA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z",
+        "?CheckAlreadyCast@CombatMagicCaster@@KA_NPEAVActor@@PEAVMagicItem@@@Z",
+        "?g_cloakRadiusPerMagnitude20a87a8@@3VSetting450e00@@A",
+        "?GetMagnitude@Effect@@QEBAMXZ",
+        "?g_cloakRadiusBase20a2e40@@3VSetting450e00@@A",
+        "?g_cloakMinDuration20a2a80@@3VSetting450e00@@A",
+        "?CalculateDesiredAttackRange@CombatUtilities@@SAMPEAVActor@@PEAVTESObjectREFR@@@Z",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

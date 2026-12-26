@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ce6fe714ddc2305bc9c67bd5cf4ecd02d8e73b06bf565b152ba1fdf16c0271ff.json",
+  "versions": [
+    {
+      "sha256": "ce6fe714ddc2305bc9c67bd5cf4ecd02d8e73b06bf565b152ba1fdf16c0271ff",
+      "base": null,
+      "added": [
+        "?SaveToDDSMemory_1022740@DirectX@@YAJPEBUImage_1022740@1@_KAEBUTexMetadata_1022740@1@KAEAVBlob_1022740@1@@Z",
+        "?_EncodeDDSHeader@DirectX@@YAJAEBUTexMetadata_1022740@1@KPEAX_KAEA_K@Z",
+        "?Release@Blob_1022740@DirectX@@QEAAXXZ",
+        "?Initialize@Blob_1022740@DirectX@@QEAAJ_K@Z",
+        "?memcpy_s@@YAHPEAX_KPEBX1@Z"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 // 0x10937f0 bhkTriSampledHeightFieldBvTreeShape::Unk_2E
 // CI hash: 0x10937f0 ?Unk_2E@bhkTriSampledHeightFieldBvTreeShape@@UEAAXPEAUbhkCinfo@@@Z
 // Adapted bodies: Unk_2E, after the merged 0x10b15f0 (reconstruction/bshavok/bhkPlaneShape_10b1450.cpp)
+// Code origin unchanged; recorded again: a shared header changed after the earlier record was written.
 #include "bhkTriSampledHeightFieldBvTreeShape_10937f0.h"
 
 // Builds the packed height field, its triangles and their tree from the wrapper's settings; the wrapper keeps the tree.

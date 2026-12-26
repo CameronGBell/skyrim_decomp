@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7d6fd27d7f3a5bb6932ea5dd9341d6fdf9a7b1d388e8178b2d87e82728d9c19b.json",
+  "versions": [
+    {
+      "sha256": "7d6fd27d7f3a5bb6932ea5dd9341d6fdf9a7b1d388e8178b2d87e82728d9c19b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSSystemUtility@@QEAA@XZ",
+        "??0BSTArrayAllocator@@QEAA@XZ",
+        "??0BSTArraySize@@QEAA@XZ",
+        "??_7BSSystemUtility@@6B@",
+        "memset",
+        "??1?$BSTArray@PEAV?$BSTEventSink@UBSSystemEvent@@@@@@QEAA@XZ",
+        "??1BSTArrayAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

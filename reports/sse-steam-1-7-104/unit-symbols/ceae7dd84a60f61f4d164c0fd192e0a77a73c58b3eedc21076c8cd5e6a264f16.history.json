@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ceae7dd84a60f61f4d164c0fd192e0a77a73c58b3eedc21076c8cd5e6a264f16.json",
+  "versions": [
+    {
+      "sha256": "ceae7dd84a60f61f4d164c0fd192e0a77a73c58b3eedc21076c8cd5e6a264f16",
+      "base": null,
+      "added": [
+        "__imp_GetCursorPos",
+        "__imp_GetForegroundWindow",
+        "__imp_GetWindowInfo",
+        "__CxxFrameHandler3",
+        "?ProcessMouseMove@MouseCursor_117a340@@QEAAXPEBUMouseMoveEvent_117a340@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_useSystemCursor_117a340@@3_NA",
+        "?g_mouseScale_117a340@@3MA",
+        "?g_inputQueue_117a340@@3PEAUInputQueue_117a340@@EA",
+        "?g_owner1172c40_117a340@@3PEAVOwner1172c40@@EA",
+        "?AddEntry@Owner1172c40@@QEAAPEAUItem1172c40@@IIMMMI@Z",
+        "?Enqueue@InputQueueBuffer_117a340@@QEAAXPEAUItem1172c40@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

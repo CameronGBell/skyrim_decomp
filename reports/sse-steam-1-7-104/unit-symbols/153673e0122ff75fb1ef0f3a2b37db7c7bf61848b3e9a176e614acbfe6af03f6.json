@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?EmitBlock@D3DX_BC7@DirectX@@AEAAXPEBUEncodeParams@12@_K11QEBULDREndPntPair@2@QEB_K3@Z": {
+      "rva": 17046144,
+      "size": 4435
+    },
+    "?ms_aInfo@D3DX_BC7@DirectX@@0QBUModeInfo@12@B": {
+      "rva": 34412080,
+      "size": null
+    },
+    "?SetBits@?$CBits@$0BA@@DirectX@@QEAAXAEA_K_KE@Z": {
+      "rva": 17069008,
+      "size": null
+    },
+    "??ALDRColorA@DirectX@@QEBAAEBE_K@Z": {
+      "rva": 17056096,
+      "size": null
+    },
+    "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA": {
+      "rva": 27767760,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EmitBlock@D3DX_BC7@DirectX@@AEAAXPEBUEncodeParams@12@_K11QEBULDREndPntPair@2@QEB_K3@Z",
+        "rva": "0x1041a80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_aInfo@D3DX_BC7@DirectX@@0QBUModeInfo@12@B",
+        "rva": "0x20d1630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetBits@?$CBits@$0BA@@DirectX@@QEAAXAEA_K_KE@Z",
+        "rva": "0x10473d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??ALDRColorA@DirectX@@QEBAAEBE_K@Z",
+        "rva": "0x1044160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_aFixUp@DirectX@@3QAY1EA@2$$CBEA",
+        "rva": "0x1a7b3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

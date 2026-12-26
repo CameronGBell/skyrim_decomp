@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dd9a3463f51fc3ce0ca9e86a8d24ca7b30a44fa76fab135f1345e10bcefd524d.json",
+  "versions": [
+    {
+      "sha256": "dd9a3463f51fc3ce0ca9e86a8d24ca7b30a44fa76fab135f1345e10bcefd524d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Repath@Actor@@QEAAXXZ",
+        "_Init_thread_epoch",
+        "?GetActorMover@Actor@@QEAAPEAVActorMover@@XZ",
+        "?Function792040@ActorMover@@QEAAXAEAV?$BSTSmartPointer@VPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?$TSS0@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4HA",
+        "?HashKey@@YAXPEAII@Z",
+        "?singleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV2@XZ@4V2@A",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4d71a0@Pathing@@QEAA?AVBSPathingLocation@@PEAVTESObjectREFR@@@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Function78fca0@ActorMover@@QEAA_NPEAX@Z",
+        "_Init_thread_header",
+        "memset",
+        "?Sentinel_20b32b8@@3PAPEAXA",
+        "??__Fsingleton@?1??GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VBSPathingRequest@@$0EA@@@@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1?$BSTSmartPointer@VPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

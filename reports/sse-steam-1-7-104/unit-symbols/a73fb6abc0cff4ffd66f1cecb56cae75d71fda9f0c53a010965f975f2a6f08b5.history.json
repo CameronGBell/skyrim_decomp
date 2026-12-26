@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a73fb6abc0cff4ffd66f1cecb56cae75d71fda9f0c53a010965f975f2a6f08b5.json",
+  "versions": [
+    {
+      "sha256": "a73fb6abc0cff4ffd66f1cecb56cae75d71fda9f0c53a010965f975f2a6f08b5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ResizeGrid@TES@@QEAAXI@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?gSetting2079eb0@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0GridCellArray@@QEAA@XZ",
+        "?SetCenter@GridArray@@UEAA_NHH@Z",
+        "?GetCellSlot@GridCellArray@@QEBAPEAPEAVTESObjectCELL@@II@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

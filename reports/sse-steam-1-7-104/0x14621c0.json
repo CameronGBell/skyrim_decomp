@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "207f75d21dbd1594e194cc4dae6906b1aa5b0b47e92f62c623a129eb13821183",
+        "object_sha256": "6af593c8edf63f54d898430606a0c1e4f1a944686df1b6517cfc20e815e2f4ff",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/leaves/RecordUpdates.h",
@@ -48,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fbb3413633c891373b3abb62d41ec7769f1fe008",
+    "base_sha": "9f2ea300a6cbfafe831e1359749f6d8d8655f51f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +59,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "93e40122ba9be701712cd51fc69e3fe35c40d793",
+    "head_sha": "a3f80bb73cd609ae0df0951c79a89f780a5e77ce",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863803007,
+    "run_id": 51946425966,
     "rva": "0x14621c0",
     "schema": 2,
-    "source_sha256": "4a07fa9b22a967490506ef8220e936044e6acd754cd6e9565d4af6a159ba289c",
+    "source_sha256": "e7af4a53ca169fa15f6770c73570b9f5461590d52795b5cac054d8388c43d772",
     "status": "pass",
     "symbols": [
       "??1Object14621c0@@UEAA@XZ"
@@ -111,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "61165f99fbd1eb014348650ed11ae0975a0de1e549cadeb86e496773e7b5480c",
           "code_sections": 1,
-          "object_sha256": "207f75d21dbd1594e194cc4dae6906b1aa5b0b47e92f62c623a129eb13821183"
+          "object_sha256": "6af593c8edf63f54d898430606a0c1e4f1a944686df1b6517cfc20e815e2f4ff"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Object14621c0.cpp",
-          "source_revision": "4a07fa9b22a967490506ef8220e936044e6acd754cd6e9565d4af6a159ba289c"
+          "source_revision": "e7af4a53ca169fa15f6770c73570b9f5461590d52795b5cac054d8388c43d772"
         },
         "symbol_map_sha256": "a118eaa036faf3dc964a060e043e66bcf8ff1403ea64e19f063858745c4ecba7",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Object14621c0.cpp",
-    "digest": "4a07fa9b22a967490506ef8220e936044e6acd754cd6e9565d4af6a159ba289c",
+    "digest": "e7af4a53ca169fa15f6770c73570b9f5461590d52795b5cac054d8388c43d772",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/leaves/RecordUpdates.h",

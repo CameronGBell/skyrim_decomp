@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a9d6cdd9e7b9f045edb3ea9dade2021fbc0ad960add47e0d6f06691f3c9c5fb0.json",
+  "versions": [
+    {
+      "sha256": "a9d6cdd9e7b9f045edb3ea9dade2021fbc0ad960add47e0d6f06691f3c9c5fb0",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?GetFadeStatea56c80@@YA?AW4FadeState@@I@Z",
+        "?g_lock325a1e0@@3VBSSpinLock@@A",
+        "?g_entries325a1e8@@3UEntryArraya56c80@@A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "?allocSysDirect@AllocEngine_1195030@@QEAAPEAX_K0@Z": {
+      "rva": 18436144,
+      "size": 307
+    },
+    "?allocSegmentLargeGranularity@AllocEngine_1195030@@AEAAPEAUHeapSegment_1195030@@_K0PEA_N@Z": {
+      "rva": 18435216,
+      "size": null
+    },
+    "?g_heapRoot1195030@@3PEAUHeapRoot_1195030@@EA": {
+      "rva": 53738992,
+      "size": null
+    },
+    "?allocSegment@AllocEngine_1195030@@AEAAPEAUHeapSegment_1195030@@I_K00PEA_N@Z": {
+      "rva": 18434144,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?allocSysDirect@AllocEngine_1195030@@QEAAPEAX_K0@Z",
+        "rva": "0x1195030",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?allocSegmentLargeGranularity@AllocEngine_1195030@@AEAAPEAUHeapSegment_1195030@@_K0PEA_N@Z",
+        "rva": "0x1194c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_heapRoot1195030@@3PEAUHeapRoot_1195030@@EA",
+        "rva": "0x333fdf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?allocSegment@AllocEngine_1195030@@AEAAPEAUHeapSegment_1195030@@I_K00PEA_N@Z",
+        "rva": "0x1194860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

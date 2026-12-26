@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ead5dd866ef3efc294309b4904fd5ede55779c8be985f539c5419ae7df7b7ff5.json",
+  "versions": [
+    {
+      "sha256": "ead5dd866ef3efc294309b4904fd5ede55779c8be985f539c5419ae7df7b7ff5",
+      "base": null,
+      "added": [
+        "?LoadBinary@BSFurnitureMarkerNode_ff0fd0@@UEAAXAEAVNiStream@@@Z",
+        "?LoadBinary@NiExtraData@@UEAAXAEAVNiStream@@@Z",
+        "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+        "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+        "?ConstructMarkers_ff1660@FurnitureMarkerArray_ff0fd0@@QEAAXII@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "?LoadPoint_edbfb0@@YAXPEAVNiPoint3@@AEAVNiStream@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fc24950beebc082d27f720842417153273c87f150e84554a537e6e73d638dc2e.json",
+  "versions": [
+    {
+      "sha256": "fc24950beebc082d27f720842417153273c87f150e84554a537e6e73d638dc2e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function7b7210@@YAXPEAUOwner_7b7210@@PEBI@Z",
+        "?LockForWrite@ReadWriteLock_7b7210@@QEAAXXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?UnlockForWrite@ReadWriteLock_7b7210@@QEAAXXZ",
+        "??1WriteLockGuard_7b7210@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

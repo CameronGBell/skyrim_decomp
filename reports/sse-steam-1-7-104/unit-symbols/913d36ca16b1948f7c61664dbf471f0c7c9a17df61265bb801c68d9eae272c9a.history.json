@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/913d36ca16b1948f7c61664dbf471f0c7c9a17df61265bb801c68d9eae272c9a.json",
+  "versions": [
+    {
+      "sha256": "913d36ca16b1948f7c61664dbf471f0c7c9a17df61265bb801c68d9eae272c9a",
+      "base": null,
+      "added": [
+        "?ResolveLowercase_d0a930@@YAXAEBVGASString@@@Z",
+        "??0GString@@QEAA@PEBD@Z",
+        "?ToLower@GString@@QEBA?AV1@XZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?CreateStringNode@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_K@Z"
+      ]
+    }
+  ]
+}

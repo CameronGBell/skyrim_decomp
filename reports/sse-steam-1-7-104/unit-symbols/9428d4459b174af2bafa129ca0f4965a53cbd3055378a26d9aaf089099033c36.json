@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-t7snakdn-rtgv6xcm-rsjd6npy-xpctshkr-frdn5dil-cfv6oz76-vz6q": {
+      "rva": 688128,
+      "size": 141
+    },
+    "?Owner472940TypeCRC@@3IA": {
+      "rva": 52348936,
+      "size": null
+    },
+    "?Owner472940TypeName@@3QBDB": {
+      "rva": 26002800,
+      "size": null
+    },
+    "?Function0ce2240@@YAXAEAIPEBD_N@Z": {
+      "rva": 13509184,
+      "size": null
+    },
+    "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@6B@": {
+      "rva": 26402936,
+      "size": null
+    },
+    "local-2hukrbly-yjkofpq5-5dweezgj-w4zhy672-p4vybuwc-encyy25u-eodq": {
+      "rva": 52752528,
+      "size": null
+    },
+    "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@SAPEAV1@XZ": {
+      "rva": 7941728,
+      "size": null
+    },
+    "?Function792b90@Function_792b90@@QEAA_NAEBIAEB_KPEA_N@Z": {
+      "rva": 7941008,
+      "size": null
+    },
+    "??_7?$AutoRegisterSmartPtrDerivedPathingType_a8000@VMovementParameters@@VIMovementParameters@@$0EA@@@6B@": {
+      "rva": 26403000,
+      "size": null
+    },
+    "local-ffy7bmic-t7osotak-dpqljbu7-y3224v3s-oeo277yo-zhgrk7q6-aweq": {
+      "rva": 24762528,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@UEAA@XZ": {
+      "rva": 7941424,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-t7snakdn-rtgv6xcm-rsjd6npy-xpctshkr-frdn5dil-cfv6oz76-vz6q",
+        "rva": "0xa8000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Owner472940TypeCRC@@3IA",
+        "rva": "0x31ec808",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Owner472940TypeName@@3QBDB",
+        "rva": "0x18cc570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function0ce2240@@YAXAEAIPEBD_N@Z",
+        "rva": "0xce2240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterFactory_a8000@U?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@6B@",
+        "rva": "0x192e078",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-2hukrbly-yjkofpq5-5dweezgj-w4zhy672-p4vybuwc-encyy25u-eodq",
+        "rva": "0x324f090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@?$FactoryManager_1c710@V?$BSTSmartPointerPathingFactoryManager@VIMovementParameters@@$0EA@@@@@SAPEAV1@XZ",
+        "rva": "0x792e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function792b90@Function_792b90@@QEAA_NAEBIAEB_KPEA_N@Z",
+        "rva": "0x792b90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$AutoRegisterSmartPtrDerivedPathingType_a8000@VMovementParameters@@VIMovementParameters@@$0EA@@@6B@",
+        "rva": "0x192e0b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-ffy7bmic-t7osotak-dpqljbu7-y3224v3s-oeo277yo-zhgrk7q6-aweq",
+        "rva": "0x179d8a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTDerivedCreator@VMovementParameters@@VIMovementParameters@@@@UEAA@XZ",
+        "rva": "0x792d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

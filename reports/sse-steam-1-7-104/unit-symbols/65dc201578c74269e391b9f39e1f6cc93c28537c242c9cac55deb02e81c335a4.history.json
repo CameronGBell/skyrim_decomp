@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/65dc201578c74269e391b9f39e1f6cc93c28537c242c9cac55deb02e81c335a4.json",
+  "versions": [
+    {
+      "sha256": "65dc201578c74269e391b9f39e1f6cc93c28537c242c9cac55deb02e81c335a4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function242720@LipSynchAnimDB@@YAXXZ",
+        "?Function51d580@BGSTerrainVisibilityDataDB@@YAXXZ",
+        "?singleton@?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@2PEAV12@EA",
+        "?g_storage31a4330@@3PA_KA",
+        "??0IEntryDB@BSResource@@QEAA@XZ",
+        "?end@?$ArgsMap@UDBTraits@LipSynchAnimDB@@@BSResource@@2IB",
+        "?AllocateTable@BSResource@@YAPEAXI@Z",
+        "memset",
+        "??1?$EntryQueue@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAA@XZ",
+        "??0?$EntryQueue@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "??0?$EntryPool@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAA@XZ",
+        "??_7?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@6B@",
+        "?GetLocation_ece4c0@@YAXAEAPEAVLocation@BSResource@@_N@Z",
+        "?g_extension31a430c@@3IA",
+        "?RegisterDatabase@BSResource@@YAXIPEAVIEntryDB@1@@Z",
+        "?g_extension31a431c@@3IA",
+        "??1IEntryDB@BSResource@@UEAA@XZ",
+        "??1?$ArgsMap@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAA@XZ",
+        "??1?$REntryCache@UDBTraits@LipSynchAnimDB@@@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@LipSynchAnimDB@@$07@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@LipSynchAnimDB@@$01@BSResource@@QEAA@XZ",
+        "?singleton@?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@2PEAV12@EA",
+        "?g_storage32035f0@@3PA_KA",
+        "?end@?$ArgsMap@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@2IB",
+        "??1?$EntryQueue@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAA@XZ",
+        "??0?$EntryQueue@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAA@XZ",
+        "??0?$EntryPool@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAA@XZ",
+        "??_7?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@6B@",
+        "?g_extension32035dc@@3IA",
+        "??1?$ArgsMap@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAA@XZ",
+        "??1?$REntryCache@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@BGSTerrainVisibilityDataDB@@$07@BSResource@@QEAA@XZ",
+        "??1?$EntryQueueRing@UDBTraits@BGSTerrainVisibilityDataDB@@$0BA@@BSResource@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling source f3_decomp, through the included merged header; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling source f3_decomp, through the included merged header; the pinned image listing; sibling symbol-file names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the list class comes from the included merged header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraRunOncePacks, BSExtraData: EXE_RTTI

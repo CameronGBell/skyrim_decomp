@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1a26e4510aad2487564d1da2d446ab9105fd81614e0187514d6cf752f23e9544.json",
+  "versions": [
+    {
+      "sha256": "1a26e4510aad2487564d1da2d446ab9105fd81614e0187514d6cf752f23e9544",
+      "base": null,
+      "added": [
+        "__real@ff7fffff",
+        "__real@322bcc76",
+        "__real@c0490fdb",
+        "__real@40c90fdb",
+        "__real@40490fdb",
+        "?GetAngleFromMotion86ab30@@YAMPEBVActor86ab30@@AEBUPoint86ab30@@@Z",
+        "?Functionedbe70@@YAMPEBUVec2_edbe70@@@Z"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a94978b1e5699f51e3ce7338dd6538068ecde92ca708a96b5014a06c6c167af5",
+        "object_sha256": "da0f934b0f8842318299a4af8fe93a4de33ead7c7b5ef657a5d0833ea1f862aa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/ObjectListItem_451420.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x451420",
     "schema": 2,
-    "source_sha256": "794540e3bb0bf9d4e4082a880122478dede26c7062256ba8a2680a1c614b9672",
+    "source_sha256": "eb8e676de52bbdaef0a012d638437e7155ee4339574d451fa8c4b67bfb87728c",
     "status": "pass",
     "symbols": [
       "?SaveGame@ObjectListItem@@UEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "9374ac04bf691fae56bc8c3ca339f66f9b2c84d818f689420acb83626e78b9b9",
           "code_sections": 3,
-          "object_sha256": "a94978b1e5699f51e3ce7338dd6538068ecde92ca708a96b5014a06c6c167af5"
+          "object_sha256": "da0f934b0f8842318299a4af8fe93a4de33ead7c7b5ef657a5d0833ea1f862aa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/ObjectListItem_451420.cpp",
-          "source_revision": "794540e3bb0bf9d4e4082a880122478dede26c7062256ba8a2680a1c614b9672"
+          "source_revision": "eb8e676de52bbdaef0a012d638437e7155ee4339574d451fa8c4b67bfb87728c"
         },
         "symbol_map_sha256": "887837fe720d8e4c603804c38c6cc6f810630915aa6fa482ecab4c804bbe3c50",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/ObjectListItem_451420.cpp",
-    "digest": "794540e3bb0bf9d4e4082a880122478dede26c7062256ba8a2680a1c614b9672",
+    "digest": "eb8e676de52bbdaef0a012d638437e7155ee4339574d451fa8c4b67bfb87728c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/ObjectListItem_451420.cpp",

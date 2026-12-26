@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d79688047ac1f20d7d4d946e90c6f2354e417c1ffb40a4db3f030f399d233e56.json",
+  "versions": [
+    {
+      "sha256": "d79688047ac1f20d7d4d946e90c6f2354e417c1ffb40a4db3f030f399d233e56",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_G?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@UEAAPEAXI@Z",
+        "??_G?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@UEAAPEAXI@Z",
+        "??_G?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@UEAAPEAXI@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7?$BSTEventSink@UEvent@WeaponAttack@@@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "??_7?$BSTEventSink@UEvent@SpellAttack@@@@6B@",
+        "??_7?$BSTEventSink@UEvent@ShoutAttack@@@@6B@",
+        "??1?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@UEAA@XZ",
+        "??1?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@UEAA@XZ",
+        "??1?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

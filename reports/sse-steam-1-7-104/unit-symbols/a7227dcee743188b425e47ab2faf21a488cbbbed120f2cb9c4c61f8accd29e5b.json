@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetMember@PointObject_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z": {
+      "rva": 14348576,
+      "size": 123
+    },
+    "?GetPoint@PointObject_daf120@@QEAAXPEAUScriptEnvironment_daf120@@PEAUPoint_daf120@@@Z": {
+      "rva": 14348960,
+      "size": null
+    },
+    "sqrt": {
+      "rva": 22715038,
+      "size": null
+    },
+    "??4GASValue@@QEAAAEAV0@AEBV0@@Z": {
+      "rva": 13680256,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?GetMember@ScriptInterface_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z": {
+      "rva": 13707408,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetMember@PointObject_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z",
+        "rva": "0xdaf120",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetPoint@PointObject_daf120@@QEAAXPEAUScriptEnvironment_daf120@@PEAUPoint_daf120@@@Z",
+        "rva": "0xdaf2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "sqrt",
+        "rva": "0x15a9a9e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4GASValue@@QEAAAEAV0@AEBV0@@Z",
+        "rva": "0xd0be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMember@ScriptInterface_daf120@@UEAA_NPEAUScriptEnvironment_daf120@@AEBUScriptString_daf120@@PEAVGASValue@@@Z",
+        "rva": "0xd12890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

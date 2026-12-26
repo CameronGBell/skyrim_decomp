@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/26a1b13027fac690ac5846bb248732bc58d4a343d0733383f59f6d86c09e16c5.json",
+  "versions": [
+    {
+      "sha256": "26a1b13027fac690ac5846bb248732bc58d4a343d0733383f59f6d86c09e16c5",
+      "base": null,
+      "added": [
+        "__xmm@3a83126f3a83126f3a83126f3a83126f",
+        "?Function105d420@@YAXPEAUHolder_105d420@@@Z",
+        "?g_rigidBodyRTTI_105d420@@3URTTI_105d420@@B",
+        "?g_zeroVec_105d420@@3UVec4_105d420@@B",
+        "?g_absMask_105d420@@3T__m128@@B",
+        "?SetLinearVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z",
+        "?SetAngularVelocity@RigidBody_105d420@@QEAAXAEBUVec4_105d420@@@Z"
+      ]
+    }
+  ]
+}

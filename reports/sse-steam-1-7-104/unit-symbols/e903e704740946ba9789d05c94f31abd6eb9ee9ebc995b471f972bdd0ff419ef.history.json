@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e903e704740946ba9789d05c94f31abd6eb9ee9ebc995b471f972bdd0ff419ef.json",
+  "versions": [
+    {
+      "sha256": "e903e704740946ba9789d05c94f31abd6eb9ee9ebc995b471f972bdd0ff419ef",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13088b0@@YAPEBUDefaultSub_13088b0@@PEAUOwner_13088b0@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Function13088b0@@YAPEBUDefaultSub_13088b0@@PEAUOwner_13088b0@@@Z@4HA",
+        "?AcquireShared_13088b0@@YAXPEAULock_13088b0@@@Z",
+        "?s_default@?1??Function13088b0@@YAPEBUDefaultSub_13088b0@@PEAUOwner_13088b0@@@Z@4U2@A",
+        "?ReleaseShared_13088b0@@YAXPEAULock_13088b0@@@Z",
+        "_Init_thread_header",
+        "??__Fs_default@?1??Function13088b0@@YAPEBUDefaultSub_13088b0@@PEAUOwner_13088b0@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer"
+      ]
+    }
+  ]
+}

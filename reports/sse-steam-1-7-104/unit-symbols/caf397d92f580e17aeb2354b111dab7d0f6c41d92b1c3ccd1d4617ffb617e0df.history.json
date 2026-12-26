@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/caf397d92f580e17aeb2354b111dab7d0f6c41d92b1c3ccd1d4617ffb617e0df.json",
+  "versions": [
+    {
+      "sha256": "caf397d92f580e17aeb2354b111dab7d0f6c41d92b1c3ccd1d4617ffb617e0df",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "?ReleaseEntry24dc20@@YAXPEAUEntry20c650@@@Z",
+        "?g_manager31a4fb0@@3PEAUManager24dc20@@EA"
+      ]
+    }
+  ]
+}

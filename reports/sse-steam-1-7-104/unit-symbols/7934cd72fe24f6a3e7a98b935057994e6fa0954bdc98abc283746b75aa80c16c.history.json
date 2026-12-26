@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7934cd72fe24f6a3e7a98b935057994e6fa0954bdc98abc283746b75aa80c16c.json",
+  "versions": [
+    {
+      "sha256": "7934cd72fe24f6a3e7a98b935057994e6fa0954bdc98abc283746b75aa80c16c",
+      "base": null,
+      "added": [
+        "??$ResolveHandle17ebe0@VTESObjectREFR@@@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_handleTable@@3PAUHandleEntry@@A"
+      ]
+    }
+  ]
+}

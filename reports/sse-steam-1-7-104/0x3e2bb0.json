@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9b4f54ec503129c57778e5eb13bbffc59848f99414a3f8046cd920a353c139f9",
+        "object_sha256": "b6b16b934e0edb1d5f829f24772db1247337082b3dd9e485233b2f19860e9da5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/extradata/ExtraDataList_164c80.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x3e2bb0",
     "schema": 2,
-    "source_sha256": "b6b08c8f3b4628e931c259d8d3482c9cef044fffd1a49530af979cf24bdc7e0a",
+    "source_sha256": "776811eaf0d3cf9a142e0f01c39a67d2241bd1a515676d41be9d5044cafc95c2",
     "status": "pass",
     "symbols": [
       "?SetIgnoreLocks@TESQuestTarget_3e2bb0@@QEAAX_N@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "ff2f276828be2c23bfe41a5e74e6196369617075fc4a56d274d59dbd05585aab",
           "code_sections": 1,
-          "object_sha256": "9b4f54ec503129c57778e5eb13bbffc59848f99414a3f8046cd920a353c139f9"
+          "object_sha256": "b6b16b934e0edb1d5f829f24772db1247337082b3dd9e485233b2f19860e9da5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/TESQuestTarget_3e2bb0.cpp",
-          "source_revision": "b6b08c8f3b4628e931c259d8d3482c9cef044fffd1a49530af979cf24bdc7e0a"
+          "source_revision": "776811eaf0d3cf9a142e0f01c39a67d2241bd1a515676d41be9d5044cafc95c2"
         },
         "symbol_map_sha256": "e2d751e8ab750f372c4daec81ac9d48145f5c10654c1cdb041b0b3629c730abc",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/TESQuestTarget_3e2bb0.cpp",
-    "digest": "b6b08c8f3b4628e931c259d8d3482c9cef044fffd1a49530af979cf24bdc7e0a",
+    "digest": "776811eaf0d3cf9a142e0f01c39a67d2241bd1a515676d41be9d5044cafc95c2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/extradata/ExtraDataList_164c80.h",

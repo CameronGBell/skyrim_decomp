@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7a36da9984b129739588c1885c6d96bc1c03d3112e16ed96b1f6b894ec806513.json",
+  "versions": [
+    {
+      "sha256": "7a36da9984b129739588c1885c6d96bc1c03d3112e16ed96b1f6b894ec806513",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function12eb060@Handler12eb060@@QEAAXUArg12eb060@@@Z",
+        "?GetError12b4840@@YAHPEAUStatus12eb060@@@Z",
+        "?g_memMgrGuard_369ac98_12eb060@@3IA",
+        "?g_memMgrInst_369a810_12eb060@@3PAEA",
+        "?MemMgrEnsure_cde810_12eb060@@YAXPEAXPEAI@Z",
+        "?MemMgrAlloc_cde250_12eb060@@YAPEAXPEAX_KI_N@Z",
+        "memcpy",
+        "??$_Emplace_reallocate@AEBQEAX@?$vector@PEAXV?$allocator@PEAX@std@@@std@@QEAAPEAPEAXQEAPEAXAEBQEAX@Z",
+        "??$_Emplace_reallocate@AEB_K@?$vector@_KV?$allocator@_K@std@@@std@@QEAAPEA_KQEA_KAEB_K@Z",
+        "?g_sentinel_1ae4400_12eb060@@3_KA",
+        "?ReadNext12ed9c0@@YAXPEAUStream12eb060@@PEBX_K@Z",
+        "?Finish12ec3d0@@YAXPEAUOwner12eb060@@HPEAUState12eb060@@@Z",
+        "??1Arg12eb060@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Update@BGSProcedureHover_4748b0@@QEAAXPEAUHoverContext_4748b0@@PEAUHoverFlags_4748b0@@@Z": {
+      "rva": 4671664,
+      "size": 485
+    },
+    "?GetParam@ProcedureParams_4748b0@@QEAAPEAUFloatParam_4748b0@@IPEAX@Z": {
+      "rva": 4572032,
+      "size": null
+    },
+    "?SetPosition@Actor_4748b0@@QEAAXAEBVNiPoint3@@@Z": {
+      "rva": 3084016,
+      "size": null
+    },
+    "?IsTaskPoolRequired@@YA_NXZ": {
+      "rva": 7227872,
+      "size": null
+    },
+    "?g_taskQueue_3242650@@3PEAVTaskQueue_4748b0@@EA": {
+      "rva": 52700752,
+      "size": null
+    },
+    "?QueueMoveTo@TaskQueue_4748b0@@QEAAXPEAVActor_4748b0@@PEBVNiPoint3@@M_N@Z": {
+      "rva": 6720464,
+      "size": null
+    },
+    "?SetRotationZ@Actor_4748b0@@QEAAXM@Z": {
+      "rva": 6766768,
+      "size": null
+    },
+    "?Function6a4530@Actor_4748b0@@QEAAXH@Z": {
+      "rva": 6964528,
+      "size": null
+    },
+    "?MoveRefToNewSpace@Actor_4748b0@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z": {
+      "rva": 3087952,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Update@BGSProcedureHover_4748b0@@QEAAXPEAUHoverContext_4748b0@@PEAUHoverFlags_4748b0@@@Z",
+        "rva": "0x4748b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetParam@ProcedureParams_4748b0@@QEAAPEAUFloatParam_4748b0@@IPEAX@Z",
+        "rva": "0x45c380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetPosition@Actor_4748b0@@QEAAXAEBVNiPoint3@@@Z",
+        "rva": "0x2f0ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTaskPoolRequired@@YA_NXZ",
+        "rva": "0x6e49e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_taskQueue_3242650@@3PEAVTaskQueue_4748b0@@EA",
+        "rva": "0x3242650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QueueMoveTo@TaskQueue_4748b0@@QEAAXPEAVActor_4748b0@@PEBVNiPoint3@@M_N@Z",
+        "rva": "0x668bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRotationZ@Actor_4748b0@@QEAAXM@Z",
+        "rva": "0x6740b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6a4530@Actor_4748b0@@QEAAXH@Z",
+        "rva": "0x6a4530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MoveRefToNewSpace@Actor_4748b0@@QEAAXPEAVTESObjectCELL@@PEAVTESWorldSpace@@@Z",
+        "rva": "0x2f1e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

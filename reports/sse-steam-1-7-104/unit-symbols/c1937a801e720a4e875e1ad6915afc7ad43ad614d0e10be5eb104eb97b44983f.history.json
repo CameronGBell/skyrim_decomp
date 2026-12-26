@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1937a801e720a4e875e1ad6915afc7ad43ad614d0e10be5eb104eb97b44983f.json",
+  "versions": [
+    {
+      "sha256": "c1937a801e720a4e875e1ad6915afc7ad43ad614d0e10be5eb104eb97b44983f",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0BSSegmentedTriShape@@QEAA@GU?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0U?$TPtrAllocation@UNiColorA@@@2@U?$TPtrAllocation@VNiPoint2@@@2@IIGPEAGI@Z",
+        "??0NiTriShape_f17ca0@@QEAA@GU?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0U?$TPtrAllocation@UNiColorA@@@2@U?$TPtrAllocation@VNiPoint2@@@2@IGPEAG@Z",
+        "??_7BSSegmentedTriShape@@6B@",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1NiTriShape_f17ca0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

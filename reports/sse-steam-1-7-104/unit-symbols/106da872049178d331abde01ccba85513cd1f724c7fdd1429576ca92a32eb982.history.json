@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/106da872049178d331abde01ccba85513cd1f724c7fdd1429576ca92a32eb982.json",
+  "versions": [
+    {
+      "sha256": "106da872049178d331abde01ccba85513cd1f724c7fdd1429576ca92a32eb982",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??4String144afa0@@QEAAAEAV0@$$QEAV0@@Z",
+        "g_allocator3356368",
+        "?Assign@String144afa0@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

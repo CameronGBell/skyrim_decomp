@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c31532801ec5500830b955dc1de0c1c23b15831d6487fe6328b343924d816d04.json",
+  "versions": [
+    {
+      "sha256": "c31532801ec5500830b955dc1de0c1c23b15831d6487fe6328b343924d816d04",
+      "base": null,
+      "added": [
+        "?GenerateMipMaps3D_1031b10@DirectX@@YAJPEBUImage_1031b10@1@_KK1AEAVScratchImage_1031b10@1@@Z",
+        "?_CalculateMipLevels3D@DirectX@@YA_N_K00AEA_K@Z",
+        "?_Setup3DMips@DirectX@@YAJPEBUImage_1031b10@1@_K1AEAVScratchImage_1031b10@1@@Z",
+        "?_Generate3DMipsPointFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z",
+        "?Release@ScratchImage_1031b10@DirectX@@QEAAXXZ",
+        "?_Generate3DMipsBoxFilter@DirectX@@YAJ_K0AEBVScratchImage_1031b10@1@@Z"
+      ]
+    }
+  ]
+}

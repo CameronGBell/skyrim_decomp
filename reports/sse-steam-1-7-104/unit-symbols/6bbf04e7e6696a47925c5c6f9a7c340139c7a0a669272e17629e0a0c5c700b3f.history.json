@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6bbf04e7e6696a47925c5c6f9a7c340139c7a0a669272e17629e0a0c5c700b3f.json",
+  "versions": [
+    {
+      "sha256": "6bbf04e7e6696a47925c5c6f9a7c340139c7a0a669272e17629e0a0c5c700b3f",
+      "base": null,
+      "added": [
+        "?ToggleControls@ControlMap_cefaa0@@QEAAXI_N0@Z",
+        "?Functioncf2b60@EventSourcecf2b60@@QEAAXPEBUUserEventEnabled@@@Z"
+      ]
+    }
+  ]
+}

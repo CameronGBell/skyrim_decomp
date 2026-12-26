@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "475911e5a6257915687648f2b5b86d41071ddf662d38e948ecd9548ca80ec68e",
+        "object_sha256": "3f8bb730523ceb5c5cddc13b542c6c27d1456a44ef6ec4fc837c02ffcedc9488",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/HandleReference.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "fbb3413633c891373b3abb62d41ec7769f1fe008",
+    "base_sha": "be9ac47ee62c773b316c3e3043027c30f6d0759f",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "93e40122ba9be701712cd51fc69e3fe35c40d793",
+    "head_sha": "6701c4cd0337f018cfd88690f7ad832ab19fc0d8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863803007,
+    "run_id": 51941327158,
     "rva": "0x9854a0",
     "schema": 2,
-    "source_sha256": "3e9a609de6d265338e11fd63aa8c27f03e4798f0ca18b54c60b93258066b8c68",
+    "source_sha256": "dc035739333fa7e536d67b200687e1fc0ffcd7ec9af9553170b07b6f50675b4b",
     "status": "pass",
     "symbols": [
       "??1TrainingMenu@@UEAA@XZ"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "aa289a6f6830f688d87f3b380f02725a5870d4630f3f068145412565cef45082",
           "code_sections": 1,
-          "object_sha256": "475911e5a6257915687648f2b5b86d41071ddf662d38e948ecd9548ca80ec68e"
+          "object_sha256": "3f8bb730523ceb5c5cddc13b542c6c27d1456a44ef6ec4fc837c02ffcedc9488"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/TrainingMenu_9854a0.cpp",
-          "source_revision": "3e9a609de6d265338e11fd63aa8c27f03e4798f0ca18b54c60b93258066b8c68"
+          "source_revision": "dc035739333fa7e536d67b200687e1fc0ffcd7ec9af9553170b07b6f50675b4b"
         },
         "symbol_map_sha256": "c7cd9fb253d8da953a6efdaf84ea23cec3963263e2803a3a03142fb5b857b42a",
         "target": {
@@ -197,7 +197,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/TrainingMenu_9854a0.cpp",
-    "digest": "3e9a609de6d265338e11fd63aa8c27f03e4798f0ca18b54c60b93258066b8c68",
+    "digest": "dc035739333fa7e536d67b200687e1fc0ffcd7ec9af9553170b07b6f50675b4b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/HandleReference.h",

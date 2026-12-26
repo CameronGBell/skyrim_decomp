@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Allocate@PoolAllocator_11946e0@@QEAAPEAX_K0@Z": {
+      "rva": 18433760,
+      "size": 184
+    },
+    "?TryAlloc@SubPool_11946e0@@QEAAPEAX_K0PEAPEAUBlockHeader_11946e0@@@Z": {
+      "rva": 18505136,
+      "size": null
+    },
+    "?AcquirePage@PoolAllocator_11946e0@@QEAAPEAXXZ": {
+      "rva": 18436464,
+      "size": null
+    },
+    "?GrowFromPage@PoolAllocator_11946e0@@QEAAPEAX_K0PEAXPEA_N@Z": {
+      "rva": 18434688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Allocate@PoolAllocator_11946e0@@QEAAPEAX_K0@Z",
+        "rva": "0x11946e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TryAlloc@SubPool_11946e0@@QEAAPEAX_K0PEAPEAUBlockHeader_11946e0@@@Z",
+        "rva": "0x11a5db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AcquirePage@PoolAllocator_11946e0@@QEAAPEAXXZ",
+        "rva": "0x1195170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GrowFromPage@PoolAllocator_11946e0@@QEAAPEAX_K0PEAXPEA_N@Z",
+        "rva": "0x1194a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

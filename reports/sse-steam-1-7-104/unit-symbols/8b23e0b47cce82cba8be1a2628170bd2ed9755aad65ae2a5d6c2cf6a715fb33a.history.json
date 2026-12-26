@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8b23e0b47cce82cba8be1a2628170bd2ed9755aad65ae2a5d6c2cf6a715fb33a.json",
+  "versions": [
+    {
+      "sha256": "8b23e0b47cce82cba8be1a2628170bd2ed9755aad65ae2a5d6c2cf6a715fb33a",
+      "base": null,
+      "added": [
+        "?AddUnique@PendingItemList_bf8830@@QEAAXHEH@Z",
+        "?g_allocator_bf8830@@3VAllocator_bf8830@@A",
+        "?ReserveOne_bf8830@@YAXAEAVAllocator_bf8830@@PEAUPendingArray_bf8830@@H@Z",
+        "?OnEntryAdded@PendingItemList_bf8830@@QEAAXHPEAUPendingEntry_bf8830@@@Z"
+      ]
+    }
+  ]
+}

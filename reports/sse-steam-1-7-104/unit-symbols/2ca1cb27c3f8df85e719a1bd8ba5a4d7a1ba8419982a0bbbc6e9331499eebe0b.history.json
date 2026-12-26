@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ca1cb27c3f8df85e719a1bd8ba5a4d7a1ba8419982a0bbbc6e9331499eebe0b.json",
+  "versions": [
+    {
+      "sha256": "2ca1cb27c3f8df85e719a1bd8ba5a4d7a1ba8419982a0bbbc6e9331499eebe0b",
+      "base": null,
+      "added": [
+        "?Function4494c0@TESObjectCELL@@QEAAPEAUCellInfoNode@@XZ",
+        "?FillInfo@TESObjectCELL@@QEAAXPEAPEAXAEBUCellInfoSeed@@@Z",
+        "?g_interiorCellCreator_31e7780@@3PEAU?$IBSTCreator@VIAIWorldLocation@@@@EA"
+      ]
+    }
+  ]
+}

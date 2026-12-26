@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4f2653e88c03c7744f902ead869afae2b64a89f8c3870c1e2d3a2f3061177e8c",
+        "object_sha256": "e52ff4f67b309234809c66ea0815ed884a17d5c8bd5de5714f777501a0e2c1c2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/actors/HandleOwner66c100_66c100.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "009b9a4357c1dff9a6dc0fc746d18f7931b2ea27",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "d8089adff6183cdbc4e234a492270482b5eba749",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51938618002,
     "rva": "0x66c100",
     "schema": 2,
-    "source_sha256": "cea8466834c346db251ab7a2cde1eb868b19211e6bf54dd1c31a19a05283a45e",
+    "source_sha256": "49b414db67662788c691106ebd7691bd4a7ed981e4df44b5a8168644bd90d958",
     "status": "pass",
     "symbols": [
       "?Function66c100@HandleOwner66c100@@QEAA_NXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "ca6966745e97a9c098e27137ed13d77e1a7a4e5d085b948215bc3192d2d33e33",
           "code_sections": 3,
-          "object_sha256": "4f2653e88c03c7744f902ead869afae2b64a89f8c3870c1e2d3a2f3061177e8c"
+          "object_sha256": "e52ff4f67b309234809c66ea0815ed884a17d5c8bd5de5714f777501a0e2c1c2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/HandleOwner66c100_66c100.cpp",
-          "source_revision": "cea8466834c346db251ab7a2cde1eb868b19211e6bf54dd1c31a19a05283a45e"
+          "source_revision": "49b414db67662788c691106ebd7691bd4a7ed981e4df44b5a8168644bd90d958"
         },
         "symbol_map_sha256": "6326ba8d46b42906ffaf22c218139052ce43f518cebdb3bbf7919e5eb3fd3b50",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/HandleOwner66c100_66c100.cpp",
-    "digest": "cea8466834c346db251ab7a2cde1eb868b19211e6bf54dd1c31a19a05283a45e",
+    "digest": "49b414db67662788c691106ebd7691bd4a7ed981e4df44b5a8168644bd90d958",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/actors/HandleOwner66c100_66c100.cpp",
