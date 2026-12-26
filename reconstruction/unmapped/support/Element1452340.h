@@ -23,5 +23,5 @@ static_assert(sizeof(Element1452340) == 0x70, "the distance between two elements
 using Elements1452340 = std::vector<Element1452340, bnet::impl::StdAllocator<Element1452340>>;
 
 // Not reconstructed here: the library's step that adds an element when the block is full. callee: 0x1450700
-// noinline: the target calls this instance out of line, as its own body at 0x1450700 (0x1452340 jumps to it).
+// noinline: the target calls this instance out of line, as its own body at 0x1450700.
 extern template Element1452340* Elements1452340::_Emplace_reallocate<>(Element1452340* const);
