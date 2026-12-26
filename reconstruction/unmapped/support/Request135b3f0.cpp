@@ -27,8 +27,8 @@ inline UrlPath13e5980 MakePath135b3f0(const Input135b3f0& a_input)
 
 // Starts the request with that path and passes a_source on; the last call is only made when a_input asks for it.
 Request135b3f0::Request135b3f0(std::shared_ptr<Holder1305930> a_source, const Input135b3f0& a_input, RequestCallback<Reply135b200>&& a_callback) :
-    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
-    WebRequest<Reply135b200>(kMethod10, static_cast<void*>(const_cast<char*>(MakePath135b3f0(a_input).text.Get())), kPriority0, std::move(a_callback), false, false)
+    // const_cast: the merged WebRequest takes the path as a plain void pointer.
+    WebRequest<Reply135b200>(kMethod10, const_cast<char*>(MakePath135b3f0(a_input).text.Get()), kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
     SetSource13d48b0(this, a_source, true);

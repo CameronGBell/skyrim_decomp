@@ -10,9 +10,9 @@
 // Puts the texts for two numbers of a_source and the text a_second into the path, then sets the headers.
 QueryRequest14242a0::QueryRequest14242a0(Source14242a0* a_source, const Parameter14242a0& a_second,
     RequestCallback<Reply14241f0>&& a_callback) :
-    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
+    // const_cast: the merged WebRequest takes the path as a plain void pointer.
     WebRequest<Reply14241f0>(kMethod1,
-        static_cast<void*>(const_cast<char*>(MakePath14242a0(ReadNumber1305530(a_source), a_second, ReadNumber1305310(a_source)).text.Get())),
+        const_cast<char*>(MakePath14242a0(ReadNumber1305530(a_source), a_second, ReadNumber1305310(a_source)).text.Get()),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);

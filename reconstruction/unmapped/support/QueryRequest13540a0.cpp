@@ -14,8 +14,8 @@
 // Puts the text, the flag and the second text of a_input into the path; the source is optional, and the last header is set only when a_input asks for it.
 QueryRequest13540a0::QueryRequest13540a0(std::shared_ptr<Holder1305930> a_source, const Input13540a0& a_input,
     RequestCallback<Reply1353b50>&& a_callback) :
-    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
-    WebRequest<Reply1353b50>(kMethod10, static_cast<void*>(const_cast<char*>(MakeQueryPath13540a0(g_path1af3d78, a_input).text.Get())),
+    // const_cast: the merged WebRequest takes the path as a plain void pointer.
+    WebRequest<Reply1353b50>(kMethod10, const_cast<char*>(MakeQueryPath13540a0(g_path1af3d78, a_input).text.Get()),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
@@ -28,8 +28,8 @@ QueryRequest13540a0::QueryRequest13540a0(std::shared_ptr<Holder1305930> a_source
 // Puts the two texts of a_input into the path; the source is optional, and the last header is set only when a_input asks for it.
 QueryRequest1356220::QueryRequest1356220(std::shared_ptr<Holder1305930> a_source, const Input1356220& a_input,
     RequestCallback<Reply1356040>&& a_callback) :
-    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
-    WebRequest<Reply1356040>(kMethod10, static_cast<void*>(const_cast<char*>(MakeQueryPath1356220(g_path1af4490, a_input).text.Get())),
+    // const_cast: the merged WebRequest takes the path as a plain void pointer.
+    WebRequest<Reply1356040>(kMethod10, const_cast<char*>(MakeQueryPath1356220(g_path1af4490, a_input).text.Get()),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
@@ -42,8 +42,8 @@ QueryRequest1356220::QueryRequest1356220(std::shared_ptr<Holder1305930> a_source
 // Puts the text, the flag and the second text of a_input into the path; the source is optional, and the last header is set only when a_input asks for it.
 QueryRequest1357780::QueryRequest1357780(std::shared_ptr<Holder1305930> a_source, const Input13540a0& a_input,
     RequestCallback<Reply1357580>&& a_callback) :
-    // const_cast and static_cast: the compared constructor of WebRequest takes the path as a plain void pointer; another one takes const char*.
-    WebRequest<Reply1357580>(kMethod10, static_cast<void*>(const_cast<char*>(MakeQueryPath13540a0(g_path1af4988, a_input).text.Get())),
+    // const_cast: the merged WebRequest takes the path as a plain void pointer.
+    WebRequest<Reply1357580>(kMethod10, const_cast<char*>(MakeQueryPath13540a0(g_path1af4988, a_input).text.Get()),
         kPriority0, std::move(a_callback), false, false)
 {
     PrepareRequest13d4000(this);
