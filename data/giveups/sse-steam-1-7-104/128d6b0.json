@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a token with a destructor",
+        "extra members that clear themselves",
+        "callees that cannot throw"
+      ],
+      "still_differs": "the code agrees; the exception data differs: the target has three more nested states without an action",
+      "suspected_cause": "three more members with destructors that leave no code; 0x128ead0 shows the same",
+      "best_similarity": 99.99,
+      "similarity_basis": "all code bytes agree; the number is only a cap, since the exception data differs",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
