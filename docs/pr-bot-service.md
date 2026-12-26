@@ -329,6 +329,11 @@ bare `--poll`), answers that it cannot, and keeps running. Write each command as
 ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
 is turned into a Windows path there.
 
+For an urgent fix (such as a red `main`), a maintainer adds the `bot-priority` label to the PR (`gh pr edit N
+--add-label bot-priority`). A bot then takes it before its queue, on a spare slot and past its claim limit, also when
+it is a maintainer's tooling PR. It counts only when a maintainer added the label, skips no check, and the author's own
+bot still leaves it (`SR_BOT_OWN_PRS`).
+
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7

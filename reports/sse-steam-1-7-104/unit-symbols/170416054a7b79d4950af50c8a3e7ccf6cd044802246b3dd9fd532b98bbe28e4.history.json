@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/170416054a7b79d4950af50c8a3e7ccf6cd044802246b3dd9fd532b98bbe28e4.json",
+  "versions": [
+    {
+      "sha256": "170416054a7b79d4950af50c8a3e7ccf6cd044802246b3dd9fd532b98bbe28e4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetSelectedPower@Character@@QEAAXPEAVTESForm@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?Function6c2af0@ScriptEventSourceHolder@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@IGI_N@Z",
+        "?Function388040@TESShout@@QEAAXXZ",
+        "?Preload@MagicItem@@QEAAXXZ",
+        "?Function388080@TESShout@@QEAAXXZ",
+        "?Function150df0@MagicItem@@QEAAX_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

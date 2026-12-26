@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??1?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@QEAA@XZ": {
+      "rva": 21548816,
+      "size": 183
+    },
+    "??1?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@QEAA@XZ": {
+      "rva": 21685344,
+      "size": 183
+    },
+    "?BeforeDestroy@?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock630200@@@@@Z": {
+      "rva": 21550416,
+      "size": null
+    },
+    "??$ReleaseBlock14cc9e0@UBlock630200@@@@YAXPEAUBlock630200@@@Z": {
+      "rva": 6488576,
+      "size": null
+    },
+    "??1Name148cf10@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    },
+    "?Deallocate@ScrapHeap@@QEAAXPEAX@Z": {
+      "rva": 13499488,
+      "size": null
+    },
+    "?BeforeDestroy@?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock14af1d0@@@@@Z": {
+      "rva": 21686992,
+      "size": null
+    },
+    "??$ReleaseBlock14cc9e0@UBlock14af1d0@@@@YAXPEAUBlock14af1d0@@@Z": {
+      "rva": 21688784,
+      "size": null
+    },
+    "??1Name14ae460@@QEAA@XZ": {
+      "rva": 15405312,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1Name148cf10@@QEAA@XZ",
+      "??1Name14ae460@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@QEAA@XZ",
+        "rva": "0x148cf10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@QEAA@XZ",
+        "rva": "0x14ae460",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BeforeDestroy@?$EntryMap148cf10@UName148cf10@@U?$Holder148cf10@UBlock630200@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock630200@@@@@Z",
+        "rva": "0x148d550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ReleaseBlock14cc9e0@UBlock630200@@@@YAXPEAUBlock630200@@@Z",
+        "rva": "0x630200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Name148cf10@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Deallocate@ScrapHeap@@QEAAXPEAX@Z",
+        "rva": "0xcdfc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BeforeDestroy@?$EntryMap148cf10@UName14ae460@@U?$Holder148cf10@UBlock14af1d0@@@@@@SAXPEAUEntry@1@PEAU?$Holder148cf10@UBlock14af1d0@@@@@Z",
+        "rva": "0x14aead0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$ReleaseBlock14cc9e0@UBlock14af1d0@@@@YAXPEAUBlock14af1d0@@@Z",
+        "rva": "0x14af1d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Name14ae460@@QEAA@XZ",
+        "rva": "0xeb1100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

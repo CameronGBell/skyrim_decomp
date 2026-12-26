@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fe613098a91ae12893a916b86ddac877ddb912db3caa644c1fccf44e99e6939e",
+        "object_sha256": "2239ea01c1fb6658d66060b4f1b757873a508d2cc7f64bd67ccaa2c449248b42",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
@@ -40,18 +40,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "4a962ece6cf835f08c93fb0f9aea5a38275b772a",
+    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "4723ff33987a6892ce34a6edbe906b4669b6f803",
+    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51889973957,
+    "run_id": 51912243225,
     "rva": "0x8fb6c0",
     "schema": 2,
-    "source_sha256": "7f5fbd39bd5ca1ac3e99bebdf991e07db161b3b3a325e046744649adfd027092",
+    "source_sha256": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe",
     "status": "pass",
     "symbols": [
       "?SetZeroPitchMode@PlayerCamera@@QEAAX_N@Z"
@@ -96,14 +96,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "87aef4943420b4e2ba689ba5bfa16d9a60d4f547ccdd787cef2e86ca5b1f0aaf",
           "code_sections": 2,
-          "object_sha256": "fe613098a91ae12893a916b86ddac877ddb912db3caa644c1fccf44e99e6939e"
+          "object_sha256": "2239ea01c1fb6658d66060b4f1b757873a508d2cc7f64bd67ccaa2c449248b42"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
-          "source_revision": "7f5fbd39bd5ca1ac3e99bebdf991e07db161b3b3a325e046744649adfd027092"
+          "source_revision": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe"
         },
         "symbol_map_sha256": "446b7c47b0d57989e8f36e9b3106833985b3678c14049b16ad4b5a021e394b9c",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",
-    "digest": "7f5fbd39bd5ca1ac3e99bebdf991e07db161b3b3a325e046744649adfd027092",
+    "digest": "aabf28b9a6878e94041b3e860eb8d081728639fa03b97fd9ed5e59914eb848fe",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/camera/PlayerCamera_8fb6c0.cpp",

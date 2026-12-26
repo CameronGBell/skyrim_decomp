@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5bed6a94304d2b0d5fd1b2bb4ee8a3c77280acc825ef1af67edcef9840159e1b.json",
+  "versions": [
+    {
+      "sha256": "5bed6a94304d2b0d5fd1b2bb4ee8a3c77280acc825ef1af67edcef9840159e1b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1FixedVector1390c40@@QEAA@XZ",
+        "?RunLocal1390c40@@YAXPEAX@Z",
+        "?DestroyHeap1390c40@@YAXPEAX@Z",
+        "?DestroySlots1390c40@@YAXPEAXPEAUSlot1390c40@@1@Z",
+        "?g_allocator3356368_1390c40@@3UAllocator1390c40@@A"
+      ]
+    }
+  ]
+}

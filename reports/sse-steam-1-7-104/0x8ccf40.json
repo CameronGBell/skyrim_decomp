@@ -1,0 +1,225 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "d5a4748fddd077972d1134aa96f2ae20781b34d7a6442a68127e0580425b7d7f",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/skyrim/ai/combat/CombatObject.h",
+          "reconstruction/skyrim/ai/combat/CombatPathT_8ea590.h",
+          "reconstruction/skyrim/ai/combat/CombatPathingRequest.h",
+          "reconstruction/skyrim/ai/combat/CombatProjectileAimController_80c230.h",
+          "reconstruction/unmapped/support/CombatPathT_88bda0.h",
+          "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.cpp",
+          "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.h",
+          "reconstruction/unmapped/support/FreeFunction_8e45b0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "cd62b7f2dd3914d6cd76450a3984ebf83816ffac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "a332c38c5ef042da1281cef663833a29c8bc0e2f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e04f6d5f6b47ce18da331a9f140dcb4c569a6c4543eba65b8fea5a41deb6e7f3",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "dfa386470c9e028b40b7dbd94cce6445dd54f08db469150d20f82c00c0b0405b",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51911872633,
+    "rva": "0x8ccf40",
+    "schema": 2,
+    "source_sha256": "efb3dc1872f00c43ddb0aef74b8a91fe703a3ad53213f4f1a6c8943a98f88ff0",
+    "status": "pass",
+    "symbols": [
+      "?LoadGame@?$CombatPathT_88bda0@V?$CombatPathRequestGeneric_88bda0@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e04f6d5f6b47ce18da331a9f140dcb4c569a6c4543eba65b8fea5a41deb6e7f3",
+      "normalized_sha256": "dfa386470c9e028b40b7dbd94cce6445dd54f08db469150d20f82c00c0b0405b",
+      "rva": 9228096,
+      "size": 281
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x8ccf40",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "79a96bb1da06e80feb5f768ac73f9ac20b652bbab22a68e1741dc91e24ec3061",
+          "code_sections": 3,
+          "object_sha256": "d5a4748fddd077972d1134aa96f2ae20781b34d7a6442a68127e0580425b7d7f"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 257,
+          "code_bytes_total": 281,
+          "eh": {
+            "bytes": 116,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 12,
+            "ref_fields": 12,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 4,
+              "unwind_map_entry": 2
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 8,
+          "funclet_bytes_exact": 16,
+          "funclet_bytes_total": 24,
+          "funclet_end_evidence": {
+            "int3-padding": 2
+          },
+          "funclet_ranges": [
+            [
+              23812848,
+              12
+            ],
+            [
+              23812864,
+              12
+            ]
+          ],
+          "funclet_sections": 2,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9228096,
+          "size": 281,
+          "symbol": "?LoadGame@?$CombatPathT_88bda0@V?$CombatPathRequestGeneric_88bda0@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.cpp",
+          "source_revision": "efb3dc1872f00c43ddb0aef74b8a91fe703a3ad53213f4f1a6c8943a98f88ff0"
+        },
+        "symbol_map_sha256": "015f52c8c5918341667dd69e61ee45e0500bf7d1fc4cf97d8414fc0666ebbf1c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8ccf40"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.cpp",
+    "digest": "efb3dc1872f00c43ddb0aef74b8a91fe703a3ad53213f4f1a6c8943a98f88ff0",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/skyrim/ai/combat/CombatObject.h",
+      "reconstruction/skyrim/ai/combat/CombatPathT_8ea590.h",
+      "reconstruction/skyrim/ai/combat/CombatPathingRequest.h",
+      "reconstruction/skyrim/ai/combat/CombatProjectileAimController_80c230.h",
+      "reconstruction/unmapped/support/CombatPathT_88bda0.h",
+      "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.cpp",
+      "reconstruction/unmapped/support/CombatPathingGoalPolicySearch_8ccf40.h",
+      "reconstruction/unmapped/support/FreeFunction_8e45b0.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/015f52c8c5918341667dd69e61ee45e0500bf7d1fc4cf97d8414fc0666ebbf1c.json",
+    "sha256": "015f52c8c5918341667dd69e61ee45e0500bf7d1fc4cf97d8414fc0666ebbf1c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

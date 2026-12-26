@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7cf75f371d7387733bff74a0d5e72607abecd5a211a706a4e167076f5eaeea5.json",
+  "versions": [
+    {
+      "sha256": "d7cf75f371d7387733bff74a0d5e72607abecd5a211a706a4e167076f5eaeea5",
+      "base": null,
+      "added": [
+        "?isThereNextClosestStateId@hkbStateMachine@@AEAA_NHHAEAH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/42fedaf7a704c660d807de670bf635d0443ad17272291687d5ae2a268818921c.json",
+  "versions": [
+    {
+      "sha256": "42fedaf7a704c660d807de670bf635d0443ad17272291687d5ae2a268818921c",
+      "base": null,
+      "added": [
+        "?Function14b4f0@EffectSetting@@QEBAPEAVTESForm@@XZ",
+        "?HasKeyword@EffectSetting@@UEBA_NPEBVBGSKeyword@@@Z",
+        "?Function14b6a0@EffectSetting@@QEBAPEAVBGSProjectile@@_N@Z",
+        "?Function14b6d0@EffectSetting@@QEBAPEAUBGSExplosion@@_N@Z",
+        "?Function14b740@EffectSetting@@QEBAPEAVBGSArtObject@@_N@Z",
+        "?Function14b780@EffectSetting@@QEBAPEAVBGSImpactDataSet@@_N@Z",
+        "?Function14b7b0@EffectSetting@@QEBA_NXZ",
+        "?Function14b7e0@EffectSetting@@QEBA_NXZ",
+        "?Function14b810@EffectSetting@@QEBA_NXZ",
+        "?Function14b840@EffectSetting@@QEBA_NXZ",
+        "?Function14b890@EffectSetting@@QEBA_NPEAVTESObjectREFR@@0@Z",
+        "?HasKeyword@BGSKeywordForm@@UEBA_NPEBVBGSKeyword@@@Z",
+        "?archetypes@@3QBUArchetypeEntry@@B",
+        "?IsTrue@TESCondition@@QEBA_NPEAVTESObjectREFR@@0@Z"
+      ]
+    }
+  ]
+}

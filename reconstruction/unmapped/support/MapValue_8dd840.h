@@ -1,10 +1,13 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source f4_decomp, only named by the origin check; the pinned image listing).
 // Code origin: written from the pinned image listing; the pointer assignment has the shape of the merged bsscript/SkyrimVM_9d7250.cpp; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmartPointer, BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared bscore/BSTSmartPointer.h has no assignment and no IncRef
 // MapValue, MapValue::operator=: STANDIN GUESS(low); the owner is not identified, the only caller found is an insert into a hash table that keeps these values
 // Counted8dd840, CountedPolymorphic8dd840, Shared11d7300, Inner_71c030: STANDIN GUESS(low); the last two take the names the merged units use for these two destructors
 // BSIntrusiveRefCounted::refCount, BSIntrusiveRefCounted::unk04, BSTSmartPointer::ptr, Inner_71c030::unk00, Counted8dd840::inner, Shared11d7300::unk08, MapValue::first, MapValue::second, MapValue::third, a_other, incoming, previous: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

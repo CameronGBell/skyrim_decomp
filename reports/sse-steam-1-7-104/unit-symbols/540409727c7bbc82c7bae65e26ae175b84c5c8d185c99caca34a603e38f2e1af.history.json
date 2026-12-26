@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/540409727c7bbc82c7bae65e26ae175b84c5c8d185c99caca34a603e38f2e1af.json",
+  "versions": [
+    {
+      "sha256": "540409727c7bbc82c7bae65e26ae175b84c5c8d185c99caca34a603e38f2e1af",
+      "base": null,
+      "added": [
+        "?Functiona3b0a0@@YAXPEAVVM@@IPEAVTESLevCharacter@@PEAVTESForm@@I@Z",
+        "?Functiona3c230@@YAXPEAVVM@@IPEAVTESLevSpell@@PEAVTESForm@@I@Z",
+        "?AddForm_1ea230@TESLeveledList@@QEAAXPEAXGGPEAVTESForm@@@Z",
+        "?g_msgBadType19a5f08@@3QBDB",
+        "?WritePapyrusLog@@YAXPEAVTESForm@@PEBDPEAVVM@@II@Z",
+        "?g_msgNullForm19a5f38@@3QBDB",
+        "?g_msgBadType19a64c8@@3QBDB"
+      ]
+    }
+  ]
+}

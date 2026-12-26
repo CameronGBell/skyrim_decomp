@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d440888ca04d18d4fcd4ea33fbe2487e408ee737049ccda735200d3e2c495f5.json",
+  "versions": [
+    {
+      "sha256": "3d440888ca04d18d4fcd4ea33fbe2487e408ee737049ccda735200d3e2c495f5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13d0f00@InlineText_13d0f00@@QEAAAEAV1@$$QEAV1@@Z",
+        "?g_allocator3356368@@3UAllocatorHook_13d0f00@@A",
+        "?Append@InlineText_13d0f00@@QEAAXPEBD_K@Z"
+      ]
+    }
+  ]
+}

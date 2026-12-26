@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bb36cbbae8339c130a282e362a769eb2a41b3ea8240b50c5724f8c368ccfb039",
+        "object_sha256": "b61bf67bb36bbcff0b5c04ec4cb20776f7c982420fabb2699d17b08f6225f80d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiColor_ef2e80.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "603fba1e74f51bb52ef343a5787feb2c87607802",
+    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "58c2499b9b32b8dfbd8727051c6ffa35e05a0c7e",
+    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51863209155,
+    "run_id": 51912243225,
     "rva": "0x417b70",
     "schema": 2,
-    "source_sha256": "a0359cb845524c3e97e0b53756fb13c382b586fe94d38c6e4dc50a0c2c4864c5",
+    "source_sha256": "cca359effe871f802ead539fc8e2b2382e9003ac52826b9be6117b8f5e918ee5",
     "status": "pass",
     "symbols": [
       "?SaveGame@Sky@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "0ba459756cc199797655df128b4fa43382010ee43adc071f9b632b0a711b48c9",
           "code_sections": 1,
-          "object_sha256": "bb36cbbae8339c130a282e362a769eb2a41b3ea8240b50c5724f8c368ccfb039"
+          "object_sha256": "b61bf67bb36bbcff0b5c04ec4cb20776f7c982420fabb2699d17b08f6225f80d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Sky_417b70.cpp",
-          "source_revision": "a0359cb845524c3e97e0b53756fb13c382b586fe94d38c6e4dc50a0c2c4864c5"
+          "source_revision": "cca359effe871f802ead539fc8e2b2382e9003ac52826b9be6117b8f5e918ee5"
         },
         "symbol_map_sha256": "1165ea4b0d68e3436466ff54653c531f52997e3b9e216f26b0e1de2c35732fda",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Sky_417b70.cpp",
-    "digest": "a0359cb845524c3e97e0b53756fb13c382b586fe94d38c6e4dc50a0c2c4864c5",
+    "digest": "cca359effe871f802ead539fc8e2b2382e9003ac52826b9be6117b8f5e918ee5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiColor_ef2e80.h",

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ccb778fe426b3fc5ee577d5004947ba58e2ee1a2ef5b1768608f303cd5caeb4b.json",
+  "versions": [
+    {
+      "sha256": "ccb778fe426b3fc5ee577d5004947ba58e2ee1a2ef5b1768608f303cd5caeb4b",
+      "base": null,
+      "added": [
+        "?Reserve@?$ConstPolicyArray@UElementd2d810@@U?$GlobalHeapAllocator@$01@@U?$GArrayConstPolicy@$0CA@$0BA@$0A@@@@@QEAAXPEBX_K@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA"
+      ]
+    }
+  ]
+}

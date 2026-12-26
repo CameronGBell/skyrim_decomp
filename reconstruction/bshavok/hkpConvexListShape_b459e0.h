@@ -5,6 +5,7 @@
 // hkReferencedObject::CalcContentStatistics: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // maximumRadius, aabbHalfExtents, aabbCenter, useCachedAabb, childShapes: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); its names without the prefixes, its layout moved to this build
 // a_collector, a_class, i: GUESS(low)
+// g_childPointersName: GUESS(low); a label in the report
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,9 @@
 
 #include "bshavok/hkArray.h"
 #include "bshavok/hkpSphereShape.h"
+
+// The label under which the array of child shapes is reported.
+extern const char g_childPointersName[];  // data at 0x19eb130
 
 // Partial view: the other slots are not declared.
 class hkpShapeContainer

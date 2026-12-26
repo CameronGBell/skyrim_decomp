@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // TextPartd6fef0, TextPartd6fef0::owner, TextPartd6fef0::isReady, TextSourced6fef0, NumberFormatd6fef0, unk00, unk01, unk04, unk05, unk06, unk06b, unk06c, unk06d, text: GUESS(low) STANDIN; the three bases, seen only through the values they start with
-// NumberTextd6fef0, base, unk05b, unk34, unk34b, value, buffer, kDefaultBase, a_owner, a_value: GUESS(low) STANDIN; a number and the room for its digits
+// NumberTextd6fef0, base, unk05b, isSigned, isLong, value, buffer, kDefaultBase, a_owner, a_value: GUESS(low) STANDIN; a number and the room for its digits
 // Slot00, Slot01: GUESS(low); placeholders for the virtual functions, which are not declared further
 #pragma once
 
@@ -13,6 +13,7 @@
 class TextPartd6fef0
 {
 public:
+    // a_owner is null for a number on its own; a message (MsgFormat_d033f0.h) passes itself.
     explicit TextPartd6fef0(void* a_owner) : owner(a_owner), isReady(false) {}
 
     virtual void Slot00();
@@ -55,13 +56,18 @@ public:
     NumberTextd6fef0(void* a_owner, unsigned long a_value);  // compared: 0xd6fef0
     explicit NumberTextd6fef0(unsigned int a_value);         // compared: 0xd700e0
     explicit NumberTextd6fef0(unsigned long a_value);        // compared: 0xd701e0
+    NumberTextd6fef0(void* a_owner, int a_value);            // compared: 0xd6fd70
+    NumberTextd6fef0(void* a_owner, long a_value);           // compared: 0xd6fe70
+    explicit NumberTextd6fef0(int a_value);                  // compared: 0xd70060
+    explicit NumberTextd6fef0(long a_value);                 // compared: 0xd70160
+    explicit NumberTextd6fef0(std::uint64_t a_value);        // compared: 0xd702d0
 
     void Slot00() override;
     void Slot01() override;
 
     std::uint32_t base : 5;    // 30
-    bool          unk34 : 1;   // 34
-    bool          unk34b : 1;
+    bool          isSigned : 1;  // 34; set by the constructors for signed types
+    bool          isLong : 1;    // 34; set by the constructor for a type of 64 bits
     std::uint64_t value;       // 38
     char          buffer[29];  // 40
 };

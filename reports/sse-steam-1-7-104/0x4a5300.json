@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c6d7b53412c281103f75db6e22aa68dcd38fa34cf08f137838dda1bbc7e16552",
+        "object_sha256": "01c8b944ebec938b9dc1cdcb8e3c0c0b9292568cfed3b05d868a11ad953278d1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/PackageLocation_496dd0.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3eb3ff35df1ff2bc7cad6b2b1a0836cf06c54133",
+    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "49551f3cfdf37fd97d40edd4b6a9a6440b039d19",
+    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51874368803,
+    "run_id": 51912243225,
     "rva": "0x4a5300",
     "schema": 2,
-    "source_sha256": "3b2d8274227f3f4e5eec976567f30bca6bd18e9e6a566e815891178985f06543",
+    "source_sha256": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd",
     "status": "pass",
     "symbols": [
       "?SaveGame@PackageLocation@@QEBAXPEAVBGSSaveGameBuffer@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "d77c184ea0d6a6c83d76623b9b765765750611aada55eb9afe0c2dd30e109891",
           "code_sections": 3,
-          "object_sha256": "c6d7b53412c281103f75db6e22aa68dcd38fa34cf08f137838dda1bbc7e16552"
+          "object_sha256": "01c8b944ebec938b9dc1cdcb8e3c0c0b9292568cfed3b05d868a11ad953278d1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/PackageLocation_4a5300.cpp",
-          "source_revision": "3b2d8274227f3f4e5eec976567f30bca6bd18e9e6a566e815891178985f06543"
+          "source_revision": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd"
         },
         "symbol_map_sha256": "75fbfe1ad6c1d5bd58a76bd9c89ba61763e51930fc5273ce84ef5db5934b8a1f",
         "target": {
@@ -209,7 +209,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/PackageLocation_4a5300.cpp",
-    "digest": "3b2d8274227f3f4e5eec976567f30bca6bd18e9e6a566e815891178985f06543",
+    "digest": "5895960343c61331a85fc757e66796026ebf9c12a69499eb6b52af6e234e93bd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/PackageLocation_496dd0.h",

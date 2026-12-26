@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "84d3ffa5de654e15f08704bc16310d81627c8e9415868763e849a093cfc0b889",
+        "object_sha256": "cb2a408960180c376baec02753a0f3ab508bf45f15706f505ffa1ac236423109",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/DialoguePackage_7b8f70.cpp",
@@ -38,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ae134c4d2932afc2b3db29b30dec8c99ef961511",
+    "base_sha": "2718ba7ea692d2fb047df06a098858c5441e30fa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "aa37c5633218bcc60d81a59dcf6ab7d5a90de1c4",
+    "head_sha": "15e4fae5c82eb7e0f011e143f23341bd6b3c1857",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 51858399867,
+    "run_id": 51912243225,
     "rva": "0x7b8f70",
     "schema": 2,
-    "source_sha256": "d4c1d526c59e9dea54b2d4028ff0069fe6c57bb71f2e5bac2ad27bac03e471d6",
+    "source_sha256": "29500202b930e6dcd8c869dc346982a90cffc64cbf0935cf583d40398e92aaba",
     "status": "pass",
     "symbols": [
       "?WriteToSaveGame@DialoguePackage@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -94,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a9c2ef65c6bbb05cab547e1ab5f9b8a7457d37ffeb8cf647bd744b9737bbf9cf",
           "code_sections": 3,
-          "object_sha256": "84d3ffa5de654e15f08704bc16310d81627c8e9415868763e849a093cfc0b889"
+          "object_sha256": "cb2a408960180c376baec02753a0f3ab508bf45f15706f505ffa1ac236423109"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/DialoguePackage_7b8f70.cpp",
-          "source_revision": "d4c1d526c59e9dea54b2d4028ff0069fe6c57bb71f2e5bac2ad27bac03e471d6"
+          "source_revision": "29500202b930e6dcd8c869dc346982a90cffc64cbf0935cf583d40398e92aaba"
         },
         "symbol_map_sha256": "48ad932e21c6a800365270d68992f86910267485af5654d3b8bb68bbf14f7875",
         "target": {
@@ -205,7 +205,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/DialoguePackage_7b8f70.cpp",
-    "digest": "d4c1d526c59e9dea54b2d4028ff0069fe6c57bb71f2e5bac2ad27bac03e471d6",
+    "digest": "29500202b930e6dcd8c869dc346982a90cffc64cbf0935cf583d40398e92aaba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/DialoguePackage_7b8f70.cpp",

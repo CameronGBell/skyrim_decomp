@@ -8,6 +8,8 @@
 #include "hkMapBase_ac55d0.h"
 
 // Checks that each stored key can be reached by probing from its hash slot.
+// NOTE: original always reports success: the search for a key ends only when the key is found. Presumably a debug build reported a failed
+// check from inside the loop. The merged hkMapBase_ac5550::isOk is the same function for another hash.
 hkBool hkMapBase_ac55d0::isOk() const
 {
     for (std::int32_t i = 0; i <= m_hashMod; ++i)

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/073fe9f291ff96c08754fb5af0fa31121636234536c9533ae2b9d0ec4d2dc3e0.json",
+  "versions": [
+    {
+      "sha256": "073fe9f291ff96c08754fb5af0fa31121636234536c9533ae2b9d0ec4d2dc3e0",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "?SaveAnimation@TESObjectREFR@@QEAA_NPEAVBGSSaveFormBuffer@@@Z",
+        "??_7AnimationStreamSaveGame@@6B@",
+        "?gBGSSaveLoadGame@@3PEAVBGSSaveLoadGame@@EA",
+        "?Function553030@IAnimationGraphManagerHolder@@QEAA_NPEAVIAnimationStreamWrite@@_N@Z",
+        "?Get3D2@TESObjectREFR@@UEBAPEAVNiAVObject@@XZ",
+        "?g_rtti331dd58@@3VNiRTTI@@B",
+        "?DynamicCast2163f0@@YAPEAVNiObject@@PEBVNiRTTI@@PEAV1@@Z",
+        "?Function164eb0@ExtraDataList@@QEBAPEBDXZ",
+        "?SaveString@BGSSaveGameBuffer@@QEAAXPEBDI@Z",
+        "?Function2e31a0@NiControllerManager@@QEAAXPEAVBGSSaveGameBuffer@@M@Z",
+        "?ForEachBipedObject@BipedAnim@@QEBAXAEBUSaveBipedObjectsFunctor@@@Z",
+        "??1BipedAnim@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1AnimationStreamSaveGame@@UEAA@XZ",
+        "??1?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

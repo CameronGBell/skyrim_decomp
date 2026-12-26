@@ -5,6 +5,7 @@
 // kHeapTypeMask, kUnknownSize, HasOneByteCharacters, Append, ToLower, GetLength, Substring, taggedDesc, GStringLH, DecRef: GUESS(low)
 // g_emptyStringData, GetByteIndex: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp:1301 resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_3_f4.cpp:700 resembles DataDesc::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "GRefCountImplCore.h"

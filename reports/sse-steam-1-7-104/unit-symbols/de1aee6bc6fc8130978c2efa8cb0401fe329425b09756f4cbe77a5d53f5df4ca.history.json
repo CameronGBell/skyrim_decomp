@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de1aee6bc6fc8130978c2efa8cb0401fe329425b09756f4cbe77a5d53f5df4ca.json",
+  "versions": [
+    {
+      "sha256": "de1aee6bc6fc8130978c2efa8cb0401fe329425b09756f4cbe77a5d53f5df4ca",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitiateDetectionCheck@DisguiseEffect@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0DetectionCollector@@QEAA@I@Z",
+        "??_7DetectionChecker@DisguiseEffect@@6B@",
+        "?GetOwnerActor@MagicTarget@@QEAAPEAVActor@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXPEAIPEAVTESObjectREFR@@@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function6a2350@Actor@@QEAA_NPEAV1@PEAVDetectionListener@@H@Z",
+        "?Function7c4de0@DetectionCollector@@QEAAXXZ",
+        "?Function75b960@PlayerCharacter@@QEAAPEAVActor@@XZ",
+        "?sub_140552A00@MagicTarget@@QEAAXPEAUEffect@@PEAVMagicItem@@PEAX_N@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VDetectionChecker@DisguiseEffect@@UBSTSmartPointerGamebryoRefCount@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1DetectionCollector@@UEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

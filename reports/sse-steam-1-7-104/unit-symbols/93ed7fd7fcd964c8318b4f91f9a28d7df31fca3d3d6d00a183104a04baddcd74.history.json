@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/93ed7fd7fcd964c8318b4f91f9a28d7df31fca3d3d6d00a183104a04baddcd74.json",
+  "versions": [
+    {
+      "sha256": "93ed7fd7fcd964c8318b4f91f9a28d7df31fca3d3d6d00a183104a04baddcd74",
+      "base": null,
+      "added": [
+        "??4bhkListShapeCinfo@@QEAAAEAU0@AEBU0@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+      ]
+    }
+  ]
+}

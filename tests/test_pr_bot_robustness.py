@@ -2144,6 +2144,54 @@ class PoolTests(WorkDir):
         self.assertIn('slot released', str(caught.exception))
         self.assertEqual(bot.demand, [0])  # the next PR that waits for CI keeps its place
 
+    def hash_wait(self, age, demand=1, status='in_progress'):
+        """What `host1` raises for a hash run that started `age` seconds ago, and how long it slept in the slot."""
+        now, slept = [1_800_000_000.0], []
+        bot = FakeBot(self.work)
+        bot.demand = [demand]
+        bot.config['hash_wait'] = 600
+        started = pr_bot.datetime.datetime.fromtimestamp(now[0] - (age or 0), pr_bot.datetime.timezone.utc)
+        run = {'status': status, 'id': 1, 'started_at': started.strftime('%Y-%m-%dT%H:%M:%SZ')} if age is not None else None
+        bot.latest_hash_run = lambda head, unusable: run
+        bot.approve_pending = lambda head: None
+        bot.probe_hash_run = lambda *a, **kw: True
+
+        def sleep(seconds):
+            slept.append(seconds)
+            now[0] += seconds
+        with mock.patch.object(pr_bot.time, 'sleep', sleep), mock.patch.object(pr_bot.time, 'time', lambda: now[0]):
+            with self.assertRaises(pr_bot.Waiting) as caught:
+                pr_bot.Bot.host1(bot, 5, 'a' * 40, [0x10], pr_bot.State(self.work / 'state', 5, 'a' * 40))
+        return caught.exception, sum(slept), now[0]
+
+    def test_a_hash_run_that_just_started_gives_the_slot_up_at_once_until_it_is_likely_done(self):
+        exc, slept, now = self.hash_wait(age=30)
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL - 30))
+        exc, slept, now = self.hash_wait(age=None)  # nothing has started yet
+        self.assertEqual((slept, exc.ready - now), (0, pr_bot.HASH_USUAL))
+
+    def test_a_hash_run_that_is_nearly_done_is_waited_for_in_the_slot(self):
+        for age in (pr_bot.HASH_USUAL - pr_bot.HASH_WORTH_WAITING, pr_bot.HASH_USUAL + 900):
+            with self.subTest(age=age):
+                exc, slept, now = self.hash_wait(age=age)
+                self.assertEqual((slept, exc.ready), (pr_bot.HASH_YIELD_AFTER, now))
+
+    def test_the_slot_is_kept_while_no_other_pr_is_ready(self):
+        exc, slept, _now = self.hash_wait(age=30, demand=0)
+        self.assertGreaterEqual(slept, 600)
+        self.assertNotIsInstance(exc, pr_bot.HashPending)
+
+    def test_a_pr_that_gave_its_slot_up_is_not_tried_again_before_its_run_is_likely_done(self):
+        for ready, wanted in ((200, 200), (0, pr_bot.WAIT_RETRY)):
+            with self.subTest(ready=ready):
+                bot = FakeBot(self.work)
+                pr = dict(number=5 + ready, headRefOid='a' * 40, author={'login': 'carol'})
+                bot.process = mock.Mock(side_effect=pr_bot.HashPending('hash check has not finished', 1000 + ready))
+                with self.assertRaises(pr_bot.Waiting):
+                    pr_bot.Bot.attempt(bot, pr, now=1000)
+                ledger = pr_bot.State(bot.state_dir, pr['number'], pr['headRefOid']).get('failure')
+                self.assertEqual((ledger['next'], ledger['waiting']), (1000 + wanted, True))
+
     def test_a_gh_outage_lists_nothing_and_waits_out_the_shared_backoff(self):
         now, naps, listed = [0.0], [], []
 

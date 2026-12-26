@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers through the included headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing
 // GFxFontResource: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -60,6 +60,7 @@ public:
         if (list) {
             list->Remove(this);
         }
+        // Released here so that it goes before the resource it came from; the members alone would go the other way round.
         font = nullptr;
     }
 

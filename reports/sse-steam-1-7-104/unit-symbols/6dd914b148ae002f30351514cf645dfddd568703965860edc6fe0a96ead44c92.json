@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?CopyNavMeshDataTo@NavMesh@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z": {
+      "rva": 4965040,
+      "size": 506
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshVertex@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4978624,
+      "size": null
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshTriangle@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4978192,
+      "size": null
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshEdgeExtraInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4977680,
+      "size": null
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshCoverEdge@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4976448,
+      "size": null
+    },
+    "?CopyTo@BSNavmeshGrid@@QEBAXAEAU1@@Z": {
+      "rva": 18734320,
+      "size": null
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTSmartPointer@VBSNavmeshObstacleUndoData@@UBSTSmartPointerGamebryoRefCount@@@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4979136,
+      "size": null
+    },
+    "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshClosedDoorInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z": {
+      "rva": 4976880,
+      "size": null
+    },
+    "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UTraits@?$BSTHashMap@GV?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@@@@@QEAA_NAEBGAEBV?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@AEAUNoOpPreviousValueFunctor@@@Z": {
+      "rva": 4980016,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@QEAA@XZ": {
+      "rva": 4981072,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyNavMeshDataTo@NavMesh@@QEBAXAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "rva": "0x4bc2b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshVertex@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bf7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshTriangle@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bf610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshEdgeExtraInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bf410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshCoverEdge@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bef40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CopyTo@BSNavmeshGrid@@QEBAXAEAU1@@Z",
+        "rva": "0x11ddcf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@V?$BSTSmartPointer@VBSNavmeshObstacleUndoData@@UBSTSmartPointerGamebryoRefCount@@@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bf9c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UBSNavmeshClosedDoorInfo@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "rva": "0x4bf0f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UTraits@?$BSTHashMap@GV?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@@@@@QEAA_NAEBGAEBV?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "rva": "0x4bfd30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBSNavmeshObstacleData@@UBSTSmartPointerGamebryoRefCount@@@@QEAA@XZ",
+        "rva": "0x4c0150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

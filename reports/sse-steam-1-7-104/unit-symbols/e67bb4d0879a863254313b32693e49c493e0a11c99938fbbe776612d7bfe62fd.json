@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?isValid@hkbPoseMatchingGenerator@@QEBA_NAEAVhkStringPtr@@@Z": {
+      "rva": 11553200,
+      "size": 374
+    },
+    "?isValid@hkbBlenderGenerator@@QEBA_NAEAVhkStringPtr@@@Z": {
+      "rva": 11541712,
+      "size": null
+    },
+    "?g_rootBoneIndexPath19dd2e0@@3QBDB": {
+      "rva": 27120352,
+      "size": null
+    },
+    "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z": {
+      "rva": 11532912,
+      "size": null
+    },
+    "?g_otherBoneIndexPath19d0958@@3QBDB": {
+      "rva": 27068760,
+      "size": null
+    },
+    "?g_anotherBoneIndexPath19d0968@@3QBDB": {
+      "rva": 27068776,
+      "size": null
+    },
+    "?g_pelvisIndexPath19d0a38@@3QBDB": {
+      "rva": 27068984,
+      "size": null
+    },
+    "?g_missingBoneIndicesError19e43d0@@3QBDB": {
+      "rva": 27149264,
+      "size": null
+    },
+    "??4hkStringPtr@@QEAAAEAV0@PEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    },
+    "?g_repeatedBoneIndicesError19e4400@@3QBDB": {
+      "rva": 27149312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?isValid@hkbPoseMatchingGenerator@@QEBA_NAEAVhkStringPtr@@@Z",
+        "rva": "0xb049b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?isValid@hkbBlenderGenerator@@QEBA_NAEAVhkStringPtr@@@Z",
+        "rva": "0xb01cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rootBoneIndexPath19dd2e0@@3QBDB",
+        "rva": "0x19dd2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?findBindingByMemberPath@hkbVariableBindingSet@@QEAAPEAUBinding@@PEBD@Z",
+        "rva": "0xaffa70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_otherBoneIndexPath19d0958@@3QBDB",
+        "rva": "0x19d0958",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_anotherBoneIndexPath19d0968@@3QBDB",
+        "rva": "0x19d0968",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pelvisIndexPath19d0a38@@3QBDB",
+        "rva": "0x19d0a38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_missingBoneIndicesError19e43d0@@3QBDB",
+        "rva": "0x19e43d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4hkStringPtr@@QEAAAEAV0@PEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_repeatedBoneIndicesError19e4400@@3QBDB",
+        "rva": "0x19e4400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
