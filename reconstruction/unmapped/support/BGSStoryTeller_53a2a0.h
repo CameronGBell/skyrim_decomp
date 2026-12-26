@@ -13,7 +13,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// The thread's current memory context. Another unit declares the same slot under a name of its own.
+// The thread's current memory tag (the meaning is a guess), here called the context. Another unit declares the same slot
+// under a name of its own.
 extern __declspec(thread) std::uint32_t gStoryMemContext_tls_0x768;
 
 struct AutoMemContext
