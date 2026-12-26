@@ -1,6 +1,7 @@
 // Source exposure: mixed (body shape from the sibling momusdigital/f4_decomp@ac7151ed; Ownerf671f0_f67230.h and unmapped/support/Ownerf671f0_f671f0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf67730 Ownerf671f0::Callbackf67730
 // CI hash: 0xf67730 ?Callbackf67730@Ownerf671f0@@SAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_o2.cpp:7
