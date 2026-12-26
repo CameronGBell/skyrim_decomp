@@ -7,6 +7,7 @@
 // CI hash: 0xed47f0 ?RenameFile@LooseFileLocation_ed47f0@@QEAA?AW4ErrorCode_ed62b0@BSResource@@PEBD0@Z
 // Labels: LooseFileLocation_ed47f0.h.
 // Adapted bodies: LooseFileLocation_ed47f0::RenameFile, from src/f4staging/f4blk_141b80000_4_o2.cpp (0x141b840c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// 260, 259: OBSERVED; the size of the path buffers, as the MAX_PATH of the system, and the size given to the copies
 #include "LooseFileLocation_ed47f0.h"
 
 // Renames a file below the location's prefix and translates the system's error number.

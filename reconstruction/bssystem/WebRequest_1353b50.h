@@ -10,7 +10,8 @@
 // RequestLabel, label, Set, kMaxLength, g_tooLongMessage, unk217F8: GUESS(low) STANDIN; by the short kind name that one request writes there
 // IsEmpty128eed0: GUESS(low) STANDIN; the merged Obj128eed0.h declares the same function as a member of a class it does not identify
 // ValueText: GUESS(low) STANDIN; the merged ToValue in TextBuffer1407990.h declares the same constructors, but keeps its heap part as three pointers of its own
-// FixedString, Get, Format, Assign, heap, inlineText: GUESS(low) STANDIN; a warning text of the program calls this kind of buffer a FixedString; the merged InlineText in ServiceRequest.h is the same buffer with its heap part as three pointers of its own
+// FixedString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling has this name, as the origin check reports; its file was not opened
+// Get, Format, Assign, heap, inlineText: GUESS(low) STANDIN; a warning text of the program calls this kind of buffer a FixedString; the merged InlineText in ServiceRequest.h is the same buffer with its heap part as three pointers of its own
 // HookAllocator1281c90: declared and labelled in FixedVector1281c90.h; CountCharacters_128eb90: declared and labelled in RecordUpdates.h
 // SetDefaultHeaders, SetSession, SetPlatformHeader, SetDefaultHeaders13d3fc0, SetDefaultHeaders13d3de0, SetUnk13d70e0, SetSession13d49e0, SetSession13d4750, SetClientSessionHeader, SetSessionHeader13d3f00, SetLanguageHeader, SetContentType, DoNothing13d4070, HideRequestFieldValue, HideResponseFieldValue, SetSessionId: GUESS(low); by the header or list each one fills
 // BeginObject, EndObject, BeginNamedObject, BeginArray, EndArray, BeginElement, Add, AddElement, AddRaw, AddValue, AddId, IdText, a_id, Separate, AddName, Append: GUESS(low); by the JSON each one writes
@@ -138,7 +139,7 @@ struct OptionalValue
 };
 
 // A yes or no that may be missing. Unlike OptionalValue it forgets the value when it is destroyed.
-// Its destructor is the function at 0x1310b10, which the exception data of the callers 0x1310da0 and 0x13115a0 names.
+// The function at 0x1310b10 is its destructor.
 struct OptionalFlag
 {
     // Starts without a value.

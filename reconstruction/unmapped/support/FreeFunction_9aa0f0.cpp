@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; the pinned image listing). Includes skyrim/interface/GFxValue_9a8880.h; declarations of leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h, leaves/ScriptParseCommands_01.h, bsmain/SettingT_c3a80.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
 // 0x9aa0f0 Function9aa0f0
 // CI hash: 0x9aa0f0 ?Function9aa0f0@@YAXAEBVFxDelegateArgs@@@Z
@@ -11,7 +11,7 @@
 // movie passed.
 void Function9aa0f0(const FxDelegateArgs& a_arguments)
 {
-    GFxValue entries = a_arguments.args[0];
+    GFxValue entries = a_arguments[0];
     if (entries.IsArray()) {
         std::uint32_t place = 0;
         GFxValue entry;
@@ -58,8 +58,8 @@ void Function9aa0f0(const FxDelegateArgs& a_arguments)
         entry.SetMember(kText_1978594, value);
         value = static_cast<double>(Normalize(g_defaultValue_18a6e64, g_setting_20793b8, g_setting_20793d0));
         entry.SetMember(kText_1989928, value);
-        // The movie's list also holds an entry for each of the options 19 to 22. This function has no values for them, so it
-        // steps past those four entries to reach the one of option 23.
+        // NextEntry moves the place on by one. The first four of these calls step over four fields that are not read here;
+        // guess: they are the entries of the options 19 to 22. The fifth fetches the entry of option 23.
         NextEntry(entries, place, &entry);
         NextEntry(entries, place, &entry);
         NextEntry(entries, place, &entry);

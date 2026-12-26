@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; main's bscore/NiStandardAllocator_eaf760.cpp and bscore/NiStandardAllocator_eaf820.cpp).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; this project's bscore/NiStandardAllocator_eaf760.cpp and bscore/NiStandardAllocator_eaf820.cpp).
 // Code origin: original reconstruction from the pinned image listing; the size in front of a block is written as in bscore/NiStandardAllocator_eaf760.cpp and read as in bscore/NiStandardAllocator_eaf820.cpp.
 // 0xeaf890 NiStandardAllocator::Reallocate
 // CI hash: 0xeaf890 ?Reallocate@NiStandardAllocator@@UEAAPEAXPEAEAEA_K1I_N_KPEBDH4@Z

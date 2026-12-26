@@ -31,7 +31,7 @@ inline void CopyAligned(char*& a_to, const char*& a_from, int& a_bytes)
             to[index] = from[index];
             --index;
         }
-        // NOTE: the original rounds both advances down to whole elements, although the test above lets only whole elements through.
+        // NOTE: the original rounds both advances down with the RoundDown of the test above, although that test lets only whole elements through.
         a_to += RoundDown<T>(copied);
         a_from += RoundDown<T>(copied);
         a_bytes = 0;

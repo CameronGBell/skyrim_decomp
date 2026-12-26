@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; main's bscore/NiStandardAllocator_eaf760.cpp and bscore/NiStandardAllocator_eaf820.cpp).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; this project's bscore/NiStandardAllocator_eaf760.cpp and bscore/NiStandardAllocator_eaf820.cpp).
 // Code origin: original reconstruction from the pinned image listing; the size in front of a block is written as in bscore/NiStandardAllocator_eaf760.cpp and read as in bscore/NiStandardAllocator_eaf820.cpp.
 // NiStandardAllocator, NiStandardAllocator::Reallocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStandardAllocatorCopy, NiStandardAllocatorResize, kSizePrefix, StoreBlockSize, LoadBlockSize, NiStandardAllocator::~NiStandardAllocator, NiStandardAllocator::requestBlock, NiStandardAllocator::release: GUESS(low)
-// a_memory, a_size, accurate, alignment, event, file, function, in, line, memory, oldSize, out, prefixed, result, size, unknown: GUESS(low) STANDIN; placeholder names
+// a_memory, a_size, accurate, alignment, event, file, function, i, in, line, memory, oldSize, out, prefixed, result, size, unknown: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

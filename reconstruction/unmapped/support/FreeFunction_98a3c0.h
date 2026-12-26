@@ -4,9 +4,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RenderVolumetricLightingShadowMaps, GetThreadRenderContextLock, ClearBSShaders, SetupAndDrawPass, ClearRenderPass, MakeRenderPass, SetDepthStencilRenderTarget, SetRenderTarget, BSRenderPass, passEnum, accumulationHint, extraParam, LODMode_raw, UI3DSceneManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // RenderContextGuard, RenderTargetManager, RenderSingleton, unk48, SetRenderStateValue, g_shadowSceneNodes, g_renderTargetManager, g_renderSingleton, g_passShader, g_renderer, g_shadowmapSize, g_passTargetTable, g_renderStateValue, g_renderDirtyFlags: GUESS(low); shapes measured in the pinned image
-// BSBatchRenderer, BSGeometry, BSShader, BSShaderProperty, geometry, shader, shaderProperty, attempts, myThreadID, BSSpinLock::Lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSGraphics, BSShadowLight, BSSpinLock, GetCurrentThreadId, GetShadowCasterLightArrayEntry, Renderer, SetClearColorFromArray, ShadowSceneNode, Sleep, Unk_05, Unk_08, Unk_0C, Unlock, lockCount, owningThread, shadowMapCount, shadowmapDescriptors, shadowmapIndex: from bsshader/ShadowSceneNode_R5B.h, labelled there
+// BSBatchRenderer, BSGeometry, BSShader, BSShaderProperty, geometry, shader, shaderProperty, attempts, myThreadID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGraphics, BSShadowLight, BSSpinLock, GetCurrentThreadId, GetShadowCasterLightArrayEntry, Lock, a_pauseAttempts, Renderer, SetClearColorFromArray, ShadowSceneNode, Sleep, Unk_05, Unk_08, Unk_0C, Unlock, lockCount, owningThread, shadowMapCount, shadowmapDescriptors, shadowmapIndex: from bsshader/ShadowSceneNode_R5B.h, labelled there
 // a_alpha, a_arg, a_flag, a_flags, a_geometry, a_lights, a_lock, a_mode, a_pass, a_passEnum, a_property, a_slice, a_slot, a_target, a_technique, a_value, acquired, guard, index, light, lock, pass, passFlags, property, sleeps, currentThread, unknown00: GUESS(low)
+// The numbers 0x80 and 10000: OBSERVED; the values the image uses
 #pragma once
 
 #include "bsshader/ShadowSceneNode_R5B.h"
@@ -53,7 +54,7 @@ struct RenderSingleton
     BSShaderProperty* unk48;  // 48
 };
 
-// The render thread lock is taken inline around each pass, with the owner and recursion count on the lock itself.
+// Holds the lock of the render thread for as long as it lives.
 class RenderContextGuard
 {
 public:
@@ -86,8 +87,7 @@ extern const std::uint32_t g_passTargetTable[];
 extern std::uint32_t g_renderStateValue;
 extern std::uint32_t g_renderDirtyFlags;
 
-// Gives back one hold of the owning thread; the last one frees the lock. Inline, as the other half of the
-// scoped guard above.
+// Gives back one hold of the owning thread; the last one frees the lock.
 // volatile: the interlocked intrinsics take volatile long*, and other threads spin on lockCount.
 inline void BSSpinLock::Unlock()
 {

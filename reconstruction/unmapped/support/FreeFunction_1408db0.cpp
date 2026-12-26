@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB; unmapped/support/FixedVector_139e5c0.h and unmapped/support/FreeFunction_1449a70.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of unmapped/support/FixedVector_139e5c0.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x1449a70 (unmapped/support/FreeFunction_1449a70.cpp), written once as a template for 0x1408db0 and 0x140e940.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -10,8 +10,8 @@
 #include "FreeFunction_1408db0.h"
 
 // Reads the list node at a path: makes a T of each of its children and collects them. A T can be the address of the
-// child, as in the two functions here, or a value made from it, as the texts in 0x13f2020. Returns the result of the
-// search for the list node; the children are read only when it is 0.
+// child, as in the two functions here, or a value made from it. Returns the result of the search for the list node; the
+// children are read only when it is 0.
 template <class T, std::size_t N>
 int ReadList(const ConfigNode* a_root, const char* a_path, FixedVector<T, N>& a_out)
 {

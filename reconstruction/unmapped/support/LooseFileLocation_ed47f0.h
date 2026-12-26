@@ -3,8 +3,9 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: LooseFileLocation_ed47f0::RenameFile.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_4_o2.cpp:69
 // 0xed47f0 LooseFileLocation_ed47f0::RenameFile
-// LooseFileLocation_ed47f0, RenameFile, SystemFile_ed47f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, after the file named above
+// LooseFileLocation_ed47f0, RenameFile, SystemFile_ed47f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); after the file named above, with addresses added here
 // ConvertSeparators_ed47f0, prefix: GUESS(low)
+// The codes 0x2F and 0x5C: OBSERVED; a slash and a backslash
 // a_source, a_destination, a_overwrite, a_path, sourcePath, destinationPath, from, to, character: GUESS(low)
 // BSFixedString, value, BSResource, Location: from bscore/BSFixedString.h and bssystem/LocationTree_ed13b0.h
 // ErrorCode_ed62b0, ToErrorCode: from bssystem/LooseFileStream_ed62b0.h, labelled there
@@ -26,7 +27,7 @@ struct SystemFile_ed47f0
     static std::uint32_t RenameFile(const char* a_source, const char* a_destination, bool a_overwrite);  // 0xec02b0
 };
 
-// Replaces every slash and backslash, in place, with what 0xed79c0 returns, as the merged Functioned4a60 does from one buffer to another.
+// Replaces every slash and backslash, in place, with the separator that 0xed79c0 returns.
 inline void ConvertSeparators_ed47f0(char* a_path)
 {
     const char* from = a_path;

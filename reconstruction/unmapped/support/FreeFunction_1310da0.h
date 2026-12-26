@@ -1,13 +1,12 @@
-// Source exposure: mixed (the pinned image listing, its strings and its RTTI; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/CreateForSession13115a0.h, unmapped/support/EmptySessionCall12e4980.h and unmapped/support/ServiceQueue_13485b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; declarations of bssystem/WebRequest_1353b50.h, unmapped/support/EmptySessionCall12e4980.h, unmapped/support/ServiceQueue_13485b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp).
 // Function1310da0, Response1310840, Operation139d100: GUESS(low) STANDIN
 // a_externalId: GUESS(low)
 // Adapted bodies: all, adapted from this project's reconstruction of 0x13126d0 (reconstruction/unmapped/support/FreeFunction_13126d0.cpp) (this project, CC0-1.0)
-// CreateForSession13115a0: from unmapped/support/CreateForSession13115a0.h, labelled there
 // Service3358030, noSession: from unmapped/support/EmptySessionCall12e4980.h, labelled there
-// kNoSession, kNotReady, queue, Create, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
-// unk000, sessionId, unk00008, a_error, a_response, a_session, a_option, a_operation, a_sessionId, a_factory: GUESS(low)
+// kNoSession, kNotReady, queue, Create, CreateForSession13115a0, Fail, FindSession13050d0, GetServiceState12fc5f0, IsServiceReady12fce70, MakeOperation, Post13485b0, ResponseFactory, ServiceError, ServiceHolder, ServiceOperation, ServiceResult, ServiceSession: from unmapped/support/ServiceQueue_13485b0.h, labelled there
+// unk000, sessionId, unk00008, Destroy, a_error, a_response, a_session, a_option, a_operation, a_sessionId, a_factory: GUESS(low)
 // OptionalFlag, WebRequestResult: from bssystem/WebRequest_1353b50.h, labelled there
 // result, response, unk23038: GUESS(low)
 #pragma once
@@ -15,7 +14,6 @@
 #include <cstdint>
 #include <memory>
 #include "../../bssystem/WebRequest_1353b50.h"
-#include "CreateForSession13115a0.h"
 #include "EmptySessionCall12e4980.h"
 #include "ServiceQueue_13485b0.h"
 

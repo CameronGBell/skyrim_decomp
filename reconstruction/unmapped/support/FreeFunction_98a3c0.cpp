@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; bsshader/ShadowSceneNode_R5B.h, labelled there).
-// Code origin: original reconstruction from the pinned image listing; the lock bodies it inlines are adapted, see the header.
+// Code origin: original reconstruction from the pinned image listing; the lock bodies in the header are adapted, see there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x98a3c0 RenderVolumetricLightingShadowMaps
 // CI hash: 0x98a3c0 ?RenderVolumetricLightingShadowMaps@@YAXPEAVUI3DSceneManager@@@Z
 // Adapted bodies: none in this file; BSSpinLock::Lock and BSSpinLock::Unlock in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// The pass numbers 0x800000, 0x400000, 0x1000000, 0x2002, 0x2B, 0xFF, 0x12 and 3: OBSERVED; the values the image uses; the names given to them are guesses
 #include "FreeFunction_98a3c0.h"
 
 // Draws the shadow map of every shadow light of the scene for volumetric lighting. The argument is not read;

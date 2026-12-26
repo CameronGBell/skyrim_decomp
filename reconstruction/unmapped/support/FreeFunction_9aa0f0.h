@@ -1,8 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing). Includes skyrim/interface/GFxValue_9a8880.h; declarations of leaves/ScriptParseCommands_01.h and bsmain/SettingT_c3a80.h, labelled there
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing; declarations of skyrim/interface/FxDelegateArgs_94bb30.h, skyrim/interface/GFxValue_9a8880.h, leaves/ScriptParseCommands_01.h, bsmain/SettingT_c3a80.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original, written from the pinned image listing.
-// FxDelegateArgs, FxDelegateHandler, GFxMovieView: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FxDelegateArgs::responseID, FxDelegateArgs::handler, FxDelegateArgs::movie, FxDelegateArgs::args, FxDelegateArgs::numArgs: GUESS(low)
+// FxDelegateArgs: from skyrim/interface/FxDelegateArgs_94bb30.h, labelled there
 // GFxValue, GetElement, IsArray, SetMember: from skyrim/interface/GFxValue_9a8880.h, labelled there
 // Object21a05b0, Object21a05b0::Function9844b0, Object21a05b0::Function9844c0: GUESS(low); names chosen here from the addresses
 // g_object21a05b0: GUESS(low); the object the two callees are called on
@@ -14,34 +13,19 @@
 // Greater, Lesser, Normalize, NextEntry, a_entries, a_place, a_entry, place, a_first, a_second, a_value, a_min, a_max, Function9aa0f0, a_arguments, offset, entries, entry, value: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim/interface/FxDelegateArgs_94bb30.h"
 #include "../../skyrim/interface/GFxValue_9a8880.h"
 
-class FxDelegateHandler;
-class GFxMovieView;
-
-// The arguments of a call from the movie to the game.
-class FxDelegateArgs
-{
-public:
-    GFxValue           responseID;  // 00
-    FxDelegateHandler* handler;     // 18
-    GFxMovieView*      movie;       // 20
-    const GFxValue*    args;        // 28
-    std::uint32_t      numArgs;     // 30
-};
-static_assert(offsetof(FxDelegateArgs, args) == 0x28, "FxDelegateArgs::args offset");
-
-// The object that answers for two of the options.
-// NOTE: StaticDataReaders in unmapped/leaves/StaticDataReaders.h holds the same two callees as static readers of a word.
-// The calls here pass an object and test a truth value, so here they are members of that object's class.
+// The object that answers for two of the options. The calls here pass it and test a truth value.
 class Object21a05b0
 {
 public:
-    bool Function9844b0();  // callee at 0x9844b0, declared only
-    bool Function9844c0();  // callee at 0x9844c0, declared only
+    // callee at 0x9844b0, declared only; the merged unmapped/leaves/StaticDataReaders.h has 0x9844b0 as a static function without an object that returns unsigned int
+    bool Function9844b0();
+    // callee at 0x9844c0, declared only; the merged unmapped/leaves/StaticDataReaders.h has 0x9844c0 as a static function without an object that returns unsigned int
+    bool Function9844c0();
 };
 
 extern Object21a05b0* g_object21a05b0;
