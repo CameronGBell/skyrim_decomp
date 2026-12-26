@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations via skyrim_shared/forms/TESForm.h and skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; sibling-build symbol names; sibling bodies through gamebryo/nimain/NiPoint3_f23b90.h and bscore/AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community declarations via skyrim_shared/forms/TESForm.h and skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names; names from sibling symbol files (the 2013 linker map of this game, tesv-2013-map, and the Fallout 4 program database, fo4-pdb); sibling bodies through gamebryo/nimain/NiPoint3_f23b90.h and bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
