@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (sibling-build symbol names of the 2013 map; CommonLibSSE-NG declarations; image RTTI; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
 // Code origin: reconstruction from the pinned image listing; the queue layout follows the merged unit 0x19e980 (unmapped/support/SynchronizedQueue_19e980) and the teardown of the interface table the merged unit 0x19b200 (unmapped/support/HazardTable_19b200).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer, NiPointer::NiPointer, NiPointer::operator=, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -6,12 +6,10 @@
 // BSTask, IOTask, AttachDistant3DTask: EXE_RTTI STANDIN; declared again because the merged bssystem/IOTask.h keeps the counter of BSTask in raw bytes; NiPointer is declared again because the one in the merged bssystem/AttachDistant3DTask.h has no destructor
 // ThreadSpecificInterfaceManager, ThreadSpecificInterface, LockFreeQueueInterface, LockFreeQueueNode: SYMBOLS(tesv-2013-map) STANDIN; the map calls the queue LockFreeQueue
 // AllocateInterface, IncrementCount, DecrementCount, GetCount, GetMaxThreads, ScanForDeletedNodes: SYMBOLS(tesv-2013-map)
-// SynchronizedQueue::Reset, HazardPointer, node, a_isFinal, maxThreads, tlsIndex, interfaces, usedInterfaces, unk14, threadID, threadInterface, a_maxThreads, a_index, a_size, a_ptr, old, next, value, queue, headHazard, nextHazard, deletedCount, unk1C, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38, refCount, unk0C, unk10, NiPointer::ptr, T, Interface: GUESS(low)
+// SynchronizedQueue::Reset, a_isFinal, maxThreads, tlsIndex, interfaces, usedInterfaces, unk14, threadID, threadInterface, a_maxThreads, a_index, a_size, a_ptr, old, next, value, queue, headHazard, nextHazard, deletedCount, unk1C, deletedNodes, head, tail, deleteBatchSize, hazardPointers, interfaceManager, count, unk34, unk38, refCount, unk0C, unk10, NiPointer::ptr, T, Interface: GUESS(low)
 // context, i, kQueueContext: GUESS(low)
 // TlsFree, a_tlsIndex: OBSERVED; the kernel32 import
 // InterfacedClass, ThreadSpecificInterfaceManager, SynchronizedQueue: declared again because the merged SynchronizedQueue_19e980.h has no Reset, no constructor of the nodes and no destructor of the interface table, and the compared functions contain the last two.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140510000_6_o2.cpp:408 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_e_f4.cpp:675 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -86,8 +84,7 @@ public:
 class InterfacedClass
 {
 public:
-    // Has nothing to destroy.
-    virtual ~InterfacedClass() {}                                // 00
+    virtual ~InterfacedClass();                                  // 00
     virtual void* AllocateInterface(std::uint32_t a_index) = 0;  // 01
 };
 
@@ -171,15 +168,6 @@ public:
         LockFreeQueueNode* deletedNodes;  // 20
     };
 
-    // A thread's mark on a node that it is using.
-    struct HazardPointer
-    {
-        // The list lives on the engine heap.
-        static void operator delete[](void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
-
-        LockFreeQueueNode* node;  // 00
-    };
-
     ~SynchronizedQueue() override;                            // 00
     void* AllocateInterface(std::uint32_t a_index) override;  // 01
     virtual void IncrementCount();                            // 02
@@ -191,10 +179,7 @@ public:
     LockFreeQueueNode* head;                                                   // 08
     LockFreeQueueNode* tail;                                                   // 10
     std::uint32_t deleteBatchSize;                                             // 18
-    // That this pointer itself is volatile is inferred: AllocateInterface (0x19c630) reads it anew for each of the two
-    // entries it hands out, and the merged SynchronizedQueue_19c630.h, _19a310.h and _19e980.h declare it so.
-    // volatile: threads share the queue without a lock; 0x19cf80 takes a node off with an interlocked compare-exchange
-    HazardPointer* volatile hazardPointers;                                    // 20
+    LockFreeQueueNode** hazardPointers;                                        // 20
     ThreadSpecificInterfaceManager<LockFreeQueueInterface>* interfaceManager;  // 28
     std::uint32_t count;                                                       // 30
     std::uint32_t unk34;                                                       // 34
