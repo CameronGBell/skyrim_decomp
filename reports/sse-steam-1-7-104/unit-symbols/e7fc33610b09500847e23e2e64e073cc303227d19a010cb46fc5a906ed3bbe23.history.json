@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e7fc33610b09500847e23e2e64e073cc303227d19a010cb46fc5a906ed3bbe23.json",
+  "versions": [
+    {
+      "sha256": "e7fc33610b09500847e23e2e64e073cc303227d19a010cb46fc5a906ed3bbe23",
+      "base": null,
+      "added": [
+        "?Functioncc80e0@HavokObj_cc80e0@@QEAAHXZ",
+        "?Refill@StreamBuf_cc80e0@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

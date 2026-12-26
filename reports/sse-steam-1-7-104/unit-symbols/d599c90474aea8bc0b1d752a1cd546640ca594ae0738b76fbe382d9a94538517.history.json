@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d599c90474aea8bc0b1d752a1cd546640ca594ae0738b76fbe382d9a94538517.json",
+  "versions": [
+    {
+      "sha256": "d599c90474aea8bc0b1d752a1cd546640ca594ae0738b76fbe382d9a94538517",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?DoCall@Invoker5fdf90@@UEAAX$$QEAW4BNetResult@BSPlatform@@$$QEA_K$$QEAV?$shared_ptr@X@std@@1@Z"
+      ]
+    }
+  ]
+}

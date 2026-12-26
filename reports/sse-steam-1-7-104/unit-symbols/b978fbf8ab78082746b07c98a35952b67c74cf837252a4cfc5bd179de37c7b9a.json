@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PlayMenuSound@BGSSoundDescriptorForm@@QEAAXXZ": {
+      "rva": 10035568,
+      "size": 124
+    },
+    "?GetSingleton@BSAudioManager@@SAPEAV1@XZ": {
+      "rva": 13411856,
+      "size": null
+    },
+    "?BuildSoundDataFromDescriptor@BSAudioManager@@QEAAXAEAVBSSoundHandle@@AEBVBSISoundDescriptor@@I@Z": {
+      "rva": 13415200,
+      "size": null
+    },
+    "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z": {
+      "rva": 1393728,
+      "size": null
+    },
+    "?SetOutputModel@BSSoundHandle@@QEAAXPEBVBSISoundOutputModel@@@Z": {
+      "rva": 13408224,
+      "size": null
+    },
+    "?Play@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13407696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PlayMenuSound@BGSSoundDescriptorForm@@QEAAXXZ",
+        "rva": "0x992170",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSAudioManager@@SAPEAV1@XZ",
+        "rva": "0xcca610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildSoundDataFromDescriptor@BSAudioManager@@QEAAXAEAVBSSoundHandle@@AEBVBSISoundDescriptor@@I@Z",
+        "rva": "0xccb320",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultObject@BGSDefaultObjectManager@@SAPEAVTESForm@@I@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetOutputModel@BSSoundHandle@@QEAAXPEBVBSISoundOutputModel@@@Z",
+        "rva": "0xcc97e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Play@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc95d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

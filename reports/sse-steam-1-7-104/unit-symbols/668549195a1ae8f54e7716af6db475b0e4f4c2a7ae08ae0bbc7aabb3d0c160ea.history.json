@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/668549195a1ae8f54e7716af6db475b0e4f4c2a7ae08ae0bbc7aabb3d0c160ea.json",
+  "versions": [
+    {
+      "sha256": "668549195a1ae8f54e7716af6db475b0e4f4c2a7ae08ae0bbc7aabb3d0c160ea",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?RemoveEntry@?$EntryDB_42eed0@UDBTraits@BShkbHkxDB@@@BSResource@@UEAAHAEBUResourceKey_42eed0@2@PEAX@Z",
+        "??0RecordPath_42eed0@BSResource@@QEAA@XZ",
+        "?Refresh@RecordPath_42eed0@BSResource@@QEAAXAEBUResourceKey_42eed0@2@PEAX@Z",
+        "?removedMark@?$EntryTable_42eed0@UDBTraits@BShkbHkxDB@@@BSResource@@0UTableEntry_42eed0@2@A",
+        "?Find@?$EntryTable_42eed0@UDBTraits@BShkbHkxDB@@@BSResource@@QEAAPEAPEAUTableEntry_42eed0@2@AEBUResourceKey_42eed0@2@PEAU32@@Z",
+        "?Rebuild@?$EntryTable_42eed0@UDBTraits@BShkbHkxDB@@@BSResource@@QEAAXXZ",
+        "??1RecordPath_42eed0@BSResource@@QEAA@XZ"
+      ]
+    }
+  ]
+}

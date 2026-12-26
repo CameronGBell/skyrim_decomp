@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2c6f9c7eab9df3b44ab1f4a4996ca8ddc0424eee216543e707e877e4f49bf06.json",
+  "versions": [
+    {
+      "sha256": "c2c6f9c7eab9df3b44ab1f4a4996ca8ddc0424eee216543e707e877e4f49bf06",
+      "base": null,
+      "added": [
+        "?CreateZlibFile@GFxZlibSupport@@UEAAPEAUZlibSupportStream@@PEAX@Z",
+        "?g_zlibSupportGlobalHeap@@3PEAVZlibSupportHeap@@EA",
+        "?ConstructZlibSupportStream@@YAPEAUZlibSupportStream@@PEAX0@Z"
+      ]
+    }
+  ]
+}

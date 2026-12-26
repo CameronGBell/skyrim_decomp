@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4d1fe2bc2f1d647e525e95fe0a6ddc3b9cda3b663443104c7ea537f2856a54d2.json",
+  "versions": [
+    {
+      "sha256": "4d1fe2bc2f1d647e525e95fe0a6ddc3b9cda3b663443104c7ea537f2856a54d2",
+      "base": null,
+      "added": [
+        "?ProcessLimbSkin697b20@PlayerCharacter_697b20@@QEAAXIPEAVNiAVObject@@@Z",
+        "?Get3D2@TESObjectREFR_697b20@@UEBAPEAVNiAVObject@@XZ",
+        "?bodyPartOverride@@3PEAVBGSBodyPartData_697b20@@EA",
+        "?bodyPartOverrideActor@@3PEAVPlayerCharacter_697b20@@EA",
+        "?GetBodyPartData@TESRace_697b20@@QEAAPEAVBGSBodyPartData_697b20@@XZ",
+        "?defaultBodyPartData@@3PEAVBGSBodyPartData_697b20@@EA",
+        "?GetBodyPart@BGSBodyPartData_697b20@@QEBAPEAVBGSBodyPart@@I@Z",
+        "?HasSkinInstanceRecursive@NiAVObject_697b20@@SA_NPEAVNiAVObject@@@Z",
+        "?Function697330@PlayerCharacter_697b20@@QEAA_NPEAVNiAVObject@@0@Z",
+        "?Function38a660@@YAXIPEAVNiAVObject@@@Z",
+        "?Function38b820@BGSBodyPartData_697b20@@QEAAPEAXPEAVNiAVObject@@0I0@Z"
+      ]
+    }
+  ]
+}

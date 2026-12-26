@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1251ae0@@YA_NPEAVStream_1251ae0@@PEAUFrameArray_1251ae0@@@Z": {
+      "rva": 19208928,
+      "size": 374
+    },
+    "?ArrayAlloc_ce0cd0@@YA_NPEAUFrameArray_1251ae0@@II@Z": {
+      "rva": 13503696,
+      "size": null
+    },
+    "?ArrayRealloc_ce0d50@@YA_NPEAUFrameArray_1251ae0@@IIIII@Z": {
+      "rva": 13503824,
+      "size": null
+    },
+    "?ConstructDefaultItems@FrameArray_1251ae0@@QEAAXII@Z": {
+      "rva": 19208704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1251ae0@@YA_NPEAVStream_1251ae0@@PEAUFrameArray_1251ae0@@@Z",
+        "rva": "0x1251ae0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ArrayAlloc_ce0cd0@@YA_NPEAUFrameArray_1251ae0@@II@Z",
+        "rva": "0xce0cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ArrayRealloc_ce0d50@@YA_NPEAUFrameArray_1251ae0@@IIIII@Z",
+        "rva": "0xce0d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructDefaultItems@FrameArray_1251ae0@@QEAAXII@Z",
+        "rva": "0x1251a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

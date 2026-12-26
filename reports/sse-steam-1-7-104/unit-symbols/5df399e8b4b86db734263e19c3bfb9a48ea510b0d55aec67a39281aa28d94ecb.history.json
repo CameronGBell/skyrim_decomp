@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5df399e8b4b86db734263e19c3bfb9a48ea510b0d55aec67a39281aa28d94ecb.json",
+  "versions": [
+    {
+      "sha256": "5df399e8b4b86db734263e19c3bfb9a48ea510b0d55aec67a39281aa28d94ecb",
+      "base": null,
+      "added": [
+        "?Functionab88b0@HavokObj_ab88b0@@QEAAPEAX_K@Z",
+        "?Get@PtrMap_ab88b0@@QEAAPEAX_KPEAX@Z",
+        "?Find@RangeMap_ab88b0@@QEAAPEAURangeNode_ab88b0@@_K@Z"
+      ]
+    }
+  ]
+}

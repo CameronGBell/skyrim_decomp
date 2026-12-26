@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3412e4ce7a37cb0a9da8f4228b7168d97cb6d47d257fc4e0ccadb0aaf91e9c41.json",
+  "versions": [
+    {
+      "sha256": "3412e4ce7a37cb0a9da8f4228b7168d97cb6d47d257fc4e0ccadb0aaf91e9c41",
+      "base": null,
+      "added": [
+        "?GetBend@TriangleEdge11472b0@@QEBAMXZ",
+        "?GetDeterminant@Matrix11472b0@@QEBA?AUScalar11472b0@@XZ"
+      ]
+    }
+  ]
+}

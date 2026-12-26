@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18c98d5046fb9b9b708c27da17189d51e68cdeb91494f2ae4c96076b3f4183ff.json",
+  "versions": [
+    {
+      "sha256": "18c98d5046fb9b9b708c27da17189d51e68cdeb91494f2ae4c96076b3f4183ff",
+      "base": null,
+      "added": [
+        "?ProcessSorted_ab9510@@YAPEAXPEB_KH@Z",
+        "?gAllocator_ab9510@@3VAllocator_ab9510@@A",
+        "?Reserve_ab9510@@YAXAEAVAllocator_ab9510@@PEAUArrayBase_ab9510@@HH@Z",
+        "?CopyMem_ab9510@@YAXPEAXPEBXH@Z",
+        "?SortEntries_ab9510@@YAXPEA_KH@Z",
+        "?BuildResult_ab9510@@YAPEAXPEA_KH@Z"
+      ]
+    }
+  ]
+}

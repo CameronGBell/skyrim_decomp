@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5780,
-      "matched_bytes": 1348339
+      "verified_matches": 6055,
+      "matched_bytes": 1400367
     },
     "brekembe": {
       "handle": "brekembe",
@@ -97,8 +97,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 188,
-      "matched_bytes": 14312
+      "verified_matches": 258,
+      "matched_bytes": 18645
     },
     "df4l": {
       "handle": "df4l",
@@ -196,8 +196,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 384,
-      "matched_bytes": 50178
+      "verified_matches": 402,
+      "matched_bytes": 56838
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -223,8 +223,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 72,
-      "matched_bytes": 4935
+      "verified_matches": 74,
+      "matched_bytes": 4965
     },
     "paultony7": {
       "handle": "paultony7",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 3517,
-      "matched_bytes": 762057
+      "verified_matches": 3530,
+      "matched_bytes": 764893
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -322,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 146,
-      "matched_bytes": 16798
+      "verified_matches": 151,
+      "matched_bytes": 17656
     },
     "staff-member": {
       "handle": "staff-member",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 31713,
-      "matched_bytes": 1625355
+      "verified_matches": 31758,
+      "matched_bytes": 1638750
     },
     "struggle387": {
       "handle": "struggle387",
@@ -439,8 +439,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 7436,
-      "matched_bytes": 1008022
+      "verified_matches": 7533,
+      "matched_bytes": 1036073
     },
     "yn1046": {
       "handle": "yn1046",
@@ -448,8 +448,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1,
-      "matched_bytes": 53
+      "verified_matches": 41,
+      "matched_bytes": 1093
     }
   }
 }

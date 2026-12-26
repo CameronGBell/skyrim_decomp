@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?OpenTag@TagStream_d782e0@@QEAAHPEAUTagInfo_d782e0@@@Z": {
+      "rva": 14123744,
+      "size": 316
+    },
+    "?PopulateBuffer@TagStream_d782e0@@QEAAXH@Z": {
+      "rva": 14124352,
+      "size": null
+    },
+    "?g_tagFormatd782e0@@3QBDB": {
+      "rva": 27450064,
+      "size": null
+    },
+    "?LogParse@LogBase_d782e0@@QEBAXPEBDZZ": {
+      "rva": 14038208,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?OpenTag@TagStream_d782e0@@QEAAHPEAUTagInfo_d782e0@@@Z",
+        "rva": "0xd782e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PopulateBuffer@TagStream_d782e0@@QEAAXH@Z",
+        "rva": "0xd78540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tagFormatd782e0@@3QBDB",
+        "rva": "0x1a2dad0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LogParse@LogBase_d782e0@@QEBAXPEBDZZ",
+        "rva": "0xd634c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

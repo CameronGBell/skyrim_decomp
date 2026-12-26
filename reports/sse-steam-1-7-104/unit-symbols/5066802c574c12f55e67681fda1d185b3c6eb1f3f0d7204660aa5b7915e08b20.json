@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddConstraint@ConstraintAdd_b7ef10@@QEAAXXZ": {
+      "rva": 12054288,
+      "size": 207
+    },
+    "?MergeIslands@ConstraintAdd_b7ef10@@QEAAPEAUIsland_b7ef10@@PEAU2@0@Z": {
+      "rva": 12054576,
+      "size": null
+    },
+    "?AddToIsland_b7ef10@@YAXPEAUList_b7ef10@@PEAVConstraintAdd_b7ef10@@PEAXPEAUIsland_b7ef10@@@Z": {
+      "rva": 12605664,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddConstraint@ConstraintAdd_b7ef10@@QEAAXXZ",
+        "rva": "0xb7ef10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MergeIslands@ConstraintAdd_b7ef10@@QEAAPEAUIsland_b7ef10@@PEAU2@0@Z",
+        "rva": "0xb7f030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddToIsland_b7ef10@@YAXPEAUList_b7ef10@@PEAVConstraintAdd_b7ef10@@PEAXPEAUIsland_b7ef10@@@Z",
+        "rva": "0xc058e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

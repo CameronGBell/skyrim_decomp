@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3dbd182e742e4f531f772435e07425aa975a599ba29f4816b4a6a3f8037b5526.json",
+  "versions": [
+    {
+      "sha256": "3dbd182e742e4f531f772435e07425aa975a599ba29f4816b4a6a3f8037b5526",
+      "base": null,
+      "added": [
+        "?Function242ac0@@YAIPEBUReq_242ac0@@PEAX@Z",
+        "?g_usePrimary_242ac0@@3_NA",
+        "?g_primaryId_242ac0@@3IA",
+        "?InitKey_242ac0@@YAXPEAUKey_242ac0@@II@Z",
+        "?g_mgr_242ac0@@3PEAUManager_242ac0@@EA",
+        "?Lookup@Sub_242ac0@@QEAA_NPEBUKey_242ac0@@PEAPEAXI@Z",
+        "?Load@Sub_242ac0@@QEAAIIPEAX0PEAI@Z",
+        "?g_secondaryId_242ac0@@3IA"
+      ]
+    }
+  ]
+}

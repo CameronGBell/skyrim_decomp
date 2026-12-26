@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de0021b320cafaa5fc63dbce5bc19fbb72ecc2b5d1f6d51004874c73ca49b6dc.json",
+  "versions": [
+    {
+      "sha256": "de0021b320cafaa5fc63dbce5bc19fbb72ecc2b5d1f6d51004874c73ca49b6dc",
+      "base": null,
+      "added": [
+        "?Function100d270@@YAPEAUGeom_100d270@@PEAURenderer_100d270@@PEBXI_KI1I@Z",
+        "?g_poolState_100d270@@3IA",
+        "?g_pool_100d270@@3UPool_100d270@@A",
+        "?InitPool_100d270@@YAXPEAUPool_100d270@@PEAI@Z",
+        "?AllocPool_100d270@@YAPEAXPEAUPool_100d270@@_KI_N@Z"
+      ]
+    }
+  ]
+}

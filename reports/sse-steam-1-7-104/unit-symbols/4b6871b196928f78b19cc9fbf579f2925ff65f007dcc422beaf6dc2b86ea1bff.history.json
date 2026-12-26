@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b6871b196928f78b19cc9fbf579f2925ff65f007dcc422beaf6dc2b86ea1bff.json",
+  "versions": [
+    {
+      "sha256": "4b6871b196928f78b19cc9fbf579f2925ff65f007dcc422beaf6dc2b86ea1bff",
+      "base": null,
+      "added": [
+        "?GetDeterminant@HavokObj_aab280@@QEBA?AUSimdReal_aab280@@XZ"
+      ]
+    }
+  ]
+}

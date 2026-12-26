@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?cacheBinding@HkbVariableBindingSet_affb60@@QEAAXPEAUBinding_affb60@@PEAX@Z": {
+      "rva": 11533152,
+      "size": 207
+    },
+    "?ResolveMember_affb60@@YAPEADPEAXPEBDPEAEPEAPEAX3PEAPEAPEAD@Z": {
+      "rva": 11468672,
+      "size": null
+    },
+    "?g_roleAttrName_affb60@@3QBDB": {
+      "rva": 27111112,
+      "size": null
+    },
+    "?FindAttribute_affb60@@YAPEAURoleAttr_affb60@@PEAXPEBD@Z": {
+      "rva": 11211056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?cacheBinding@HkbVariableBindingSet_affb60@@QEAAXPEAUBinding_affb60@@PEAX@Z",
+        "rva": "0xaffb60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveMember_affb60@@YAPEADPEAXPEBDPEAEPEAPEAX3PEAPEAPEAD@Z",
+        "rva": "0xaeff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_roleAttrName_affb60@@3QBDB",
+        "rva": "0x19daec8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindAttribute_affb60@@YAPEAURoleAttr_affb60@@PEAXPEBD@Z",
+        "rva": "0xab1130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

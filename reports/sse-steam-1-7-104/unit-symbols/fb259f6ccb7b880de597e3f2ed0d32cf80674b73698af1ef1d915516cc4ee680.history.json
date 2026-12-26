@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb259f6ccb7b880de597e3f2ed0d32cf80674b73698af1ef1d915516cc4ee680.json",
+  "versions": [
+    {
+      "sha256": "fb259f6ccb7b880de597e3f2ed0d32cf80674b73698af1ef1d915516cc4ee680",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0Obj_14810d0@@QEAA@_K0000AEBURange170_14810d0@@AEB_KAEBUFactory1_14810d0@@AEBQEAUFactory2_14810d0@@@Z",
+        "??0Composite_14810d0@@QEAA@XZ",
+        "??0Node_14810d0@@QEAA@XZ",
+        "??_7Obj_14810d0@@6BPrimaryBase130a390@@@",
+        "??_7Obj_14810d0@@6BSecondaryBase130a390@@@",
+        "??_7Obj_14810d0@@6B@",
+        "??1Composite_14810d0@@UEAA@XZ",
+        "??1Node_14810d0@@UEAA@XZ",
+        "??1CallbackHolder_14810d0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

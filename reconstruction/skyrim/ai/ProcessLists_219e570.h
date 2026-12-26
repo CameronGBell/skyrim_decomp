@@ -1,9 +1,12 @@
 // Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below. The file is named after the address of the pointer to the lists, because ProcessLists.h belongs to an earlier merged unit
+// Code origin: original reconstruction from the pinned image listing, except ActorPtr::ActorPtr and Attach which follow bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h; names as labelled below. Named after the list pointer address because ProcessLists.h belongs to an earlier merged unit
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_3_f4_mbsscraparray-bstarrayheap-bstarray.cpp:170-190 resembles ChangeProcessLevelFunctor (read after the draft, to check the names; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_f4.cpp:892-895 resembles CellEffectPredicate (read while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_4_f4.cpp:368 resembles LowListIndex::~LowListIndex (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 (same original double-store NiPointer copy shape as ActorPtr; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 (Attach helper shape for ActorPtr, matching bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h; CC0-1.0)
+// Adapted bodies: ActorPtr::ActorPtr and ActorPtr::Attach follow bscore/CountedReference.h and skyrim_shared/refs/BSPointerHandle_2e7400.h (same shape as momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 and src/f4staging/f4blk_1400e0000_1_f4.cpp:19, CC0-1.0).
 // SyncQueueObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // SyncQueueObj::Slot01: GUESS(low); named by address or slot, purpose unknown
 // SyncQueueArray, ObjectRefHandleArray, DetachTempEffect789510, g_garbageCollector219e5d0, kProcessListsMemory, PushActorHandle78bb20, g_movedActors3246580, g_freeActors324a590, g_calendar21a05d0, g_operationsMeter31e7768, kActorJobList, g_jobName192d548, g_jobName192d578, g_jobName192d5a8, g_tickScale20ccad4, IsDueForUpdate, g_actorJobs3245528, g_activeHalf3245504, g_closeActorCounts3245508, MuzzleFlashList, g_modelLoader219e5e8, g_object3223e18, g_tempChangeLock3245558, g_actor324ea20, g_processLists219e570, g_taskQueue3242650, g_object21a3df8, g_nextEffectID20b2ea0, SaveTempEffectList78bf40, ReadHandle, ~BSScrapArrayAllocator, ForEachActor: GUESS(low)
@@ -82,7 +85,7 @@
 // RefrInteraction::Slot01, RefrInteraction::Function78c890, RefrInteraction::Function78d610, RefrInteraction::Function78d720, RefrInteraction::Function78ca60, RefrInteraction::Function78cce0: GUESS(low); named by address or slot, purpose unknown
 // RefrInteraction::GetActor, RefrInteraction::GetTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140e70000_4_f4.cpp:692 and src/f4staging/f4blk_1400c0000_e_o2.cpp:198
 // RefrInteraction::IsReadyFor, RefrInteraction::target: GUESS(low)
-// ActorPtr, ActorPtr::get, ActorPtr::pointer, ActorPtr::Retain: GUESS(low)
+// ActorPtr, ActorPtr::get, ActorPtr::pointer, ActorPtr::Attach: GUESS(low)
 // ActorPtrArray, ActorPtrArray::Functor, ActorPtrArray::operator=, ActorPtrArray::QItems, ActorPtrArray::Free, ActorPtrArray::ForEach, ActorPtrArray::Find, ActorPtrArray::Add: GUESS(low)
 // CollectShownActors, CollectShownActors::operator(), CollectShownActors::actors, CollectShownActors::flaggedActors: GUESS(low)
 // SplitActors, SplitActors::operator(), SplitActors::others, SplitActors::matching: GUESS(low)
@@ -846,13 +849,15 @@ public:
     bool            synced;  // 18
 };
 
-// An actor held by an array.
+// An actor held by an array. In the engine this element is NiPointer<Actor> (as in the merged unmapped/support/BSTArray_78bb90.cpp),
+// declared separately here because gamebryo/nimain/NiPointer.h (included via BSPointerHandleManagerInterface.h) stores once on copy.
 class ActorPtr
 {
 public:
-    // NOTE: the pointer is stored before and after the reference is taken.
-    ActorPtr(const ActorPtr& a_other) : pointer(a_other.pointer) { pointer = Retain(a_other.pointer); }
-    ActorPtr(const NiPointer<Actor>& a_other) : pointer(a_other.get()) { pointer = Retain(a_other.get()); }
+    // NOTE: original: the engine's NiPointer copy constructor initializes the pointer and then calls Attach, storing the pointer
+    // before and after the reference-count increment (as in AttachedReference of bscore/CountedReference.h, NiPointer of
+    // skyrim_shared/refs/BSPointerHandle_2e7400.h, and momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19).
+    ActorPtr(const NiPointer<Actor>& a_other) : pointer(a_other.get()) { Attach(a_other.get()); }
     ~ActorPtr()
     {
         if (pointer) {
@@ -865,12 +870,12 @@ public:
     Actor* pointer;  // 00
 
 private:
-    static Actor* Retain(Actor* a_actor)
+    void Attach(Actor* a_actor)
     {
         if (a_actor) {
             a_actor->IncRefCount();
         }
-        return a_actor;
+        pointer = a_actor;
     }
 };
 

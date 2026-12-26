@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/94c0e7799f715ed858bb859474aebf68a2894126fa73d62ca095082965fb0d41.json",
+  "versions": [
+    {
+      "sha256": "94c0e7799f715ed858bb859474aebf68a2894126fa73d62ca095082965fb0d41",
+      "base": null,
+      "added": [
+        "?AddTrianglesSubpart@ExtendedMeshShape_c57540@@QEAAHAEBUSubpartDesc_c57540@@@Z",
+        "?AllocSubpart@ExtendedMeshShape_c57540@@QEAAPEAUSubpartEntry_c57540@@XZ",
+        "?Init@SubpartEntry_c57540@@QEAAXAEBUSubpartDesc_c57540@@@Z",
+        "?CalcAabb@SubpartEntry_c57540@@QEBAXAEAUAabb_c57540@@@Z",
+        "?g_half_c57540@@3T__m128@@A",
+        "?CountTriangles@ExtendedMeshShape_c57540@@QEBAHAEBUSubpartDesc_c57540@@@Z"
+      ]
+    }
+  ]
+}

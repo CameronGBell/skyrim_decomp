@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d54d05c27a05b65f80b782906bc4c23bb987e242d803367f35e54c6cfa4d928.json",
+  "versions": [
+    {
+      "sha256": "3d54d05c27a05b65f80b782906bc4c23bb987e242d803367f35e54c6cfa4d928",
+      "base": null,
+      "added": [
+        "??1HavokObj_c47d30@@QEAA@XZ",
+        "?gHeapAllocator_c47d30@@3VHeapAllocatorImpl_c47d30@@A",
+        "??1StringSlot_c47d30@@QEAA@XZ",
+        "??_7BaseObj_c47d30@@6B@"
+      ]
+    }
+  ]
+}

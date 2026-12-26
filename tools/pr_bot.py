@@ -369,6 +369,9 @@ A table that a function fills (#5173): entries that are only references (`extern
 declarations, running numbers, zeros, small program constants such as flags and enumerator values) are allowed at any
 length. Values of the game's data (identifiers, codes, settings) are allowed up to 8 entries in one table, and a longer
 table must not be split; reject (hygiene) a longer one as an extracted data table (LEGAL.md).
+A code from the program's own enum (a result or kind number the code computes or tests, not a form ID or other
+identifier taken from the game's data) is an enumerator value, not a code of the game's data; a default-object slot
+number the code looks up at run time is an enumerator value.
 PDB agreement (checklist item 7) and naming findings are never a reject reason: a missing or differing CrashLogger name or prototype goes in "notes".
 Leak and provenance claims concern only text the PR adds; text already on main is not the PR's.
 A changed file under docs/cookbook-notes/ is a lesson note: bytes, hex instruction sequences, disassembly or

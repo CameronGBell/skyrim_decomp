@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ddb8aaeabffa8cb3a37af270e072d3465fd5325d4b8d6c264431e3013992535.json",
+  "versions": [
+    {
+      "sha256": "6ddb8aaeabffa8cb3a37af270e072d3465fd5325d4b8d6c264431e3013992535",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function6000e0@@YAXPEBVValue_6000e0@@UMoviePtr_6000e0@@@Z",
+        "?g_value3211b20@@3VValue_6000e0@@A",
+        "?ObjectRelease@ObjectInterface@Value_6000e0@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@Value_6000e0@@QEAAXPEAV2@PEAX@Z",
+        "?AddRef@Movie_6000e0@@QEAAXXZ",
+        "?g_movie3211b18@@3UMoviePtr_6000e0@@A",
+        "?g_str3211b38@@3UString_6000e0@@A",
+        "?g_service31e0138@@3PEAUService_6000e0@@EA",
+        "?QueryString_1257d20@@YAXPEAUService_6000e0@@PEAUString_6000e0@@@Z",
+        "?g_empty1b58020@@3QBDB",
+        "?Notify_6005e0@@YAXPEBD@Z",
+        "??1MoviePtr_6000e0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

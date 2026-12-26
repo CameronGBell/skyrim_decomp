@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionb2e070@HavokObj_b2e070@@SAHPEAX@Z": {
+      "rva": 11722864,
+      "size": 149
+    },
+    "g_routerTlsSlot_b2e070": {
+      "rva": 52799556,
+      "size": null
+    },
+    "g_tlsGetValue_b2e070": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?hkGetAllocSize_b2e070@@YA_JPEAX0@Z": {
+      "rva": 11156048,
+      "size": null
+    },
+    "?hkInvokeCleanup_b2e070@@YAXPEAX0@Z": {
+      "rva": 12587824,
+      "size": null
+    },
+    "?hkFreeBuf_b2e070@@YAXPEAX0@Z": {
+      "rva": 11156080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionb2e070@HavokObj_b2e070@@SAHPEAX@Z",
+        "rva": "0xb2e070",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_routerTlsSlot_b2e070",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "g_tlsGetValue_b2e070",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkGetAllocSize_b2e070@@YA_JPEAX0@Z",
+        "rva": "0xaa3a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkInvokeCleanup_b2e070@@YAXPEAX0@Z",
+        "rva": "0xc01330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?hkFreeBuf_b2e070@@YAXPEAX0@Z",
+        "rva": "0xaa3a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

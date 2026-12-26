@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__stricmp": {
+      "rva": 24941032,
+      "size": null
+    },
+    "?ResolveLanguage@LanguageState_159e110@@QEAAIXZ": {
+      "rva": 22667536,
+      "size": 374
+    },
+    "?g_langName1_159e110@@3QBDB": {
+      "rva": 28648560,
+      "size": null
+    },
+    "?g_languageName_159e110@@3PEBDEB": {
+      "rva": 34044400,
+      "size": null
+    },
+    "?g_langName5_159e110@@3QBDB": {
+      "rva": 28648568,
+      "size": null
+    },
+    "?g_langName2_159e110@@3QBDB": {
+      "rva": 28648576,
+      "size": null
+    },
+    "?g_langName4_159e110@@3QBDB": {
+      "rva": 28648584,
+      "size": null
+    },
+    "?g_langName3_159e110@@3QBDB": {
+      "rva": 28648592,
+      "size": null
+    },
+    "?g_langName7_159e110@@3QBDB": {
+      "rva": 28648600,
+      "size": null
+    },
+    "?g_langName12_159e110@@3QBDB": {
+      "rva": 28648608,
+      "size": null
+    },
+    "?g_langName14_159e110@@3QBDB": {
+      "rva": 28648616,
+      "size": null
+    },
+    "?g_langName8_159e110@@3QBDB": {
+      "rva": 28648624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__stricmp",
+        "rva": "0x17c91e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveLanguage@LanguageState_159e110@@QEAAIXZ",
+        "rva": "0x159e110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName1_159e110@@3QBDB",
+        "rva": "0x1b52470",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_languageName_159e110@@3PEBDEB",
+        "rva": "0x20779f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName5_159e110@@3QBDB",
+        "rva": "0x1b52478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName2_159e110@@3QBDB",
+        "rva": "0x1b52480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName4_159e110@@3QBDB",
+        "rva": "0x1b52488",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName3_159e110@@3QBDB",
+        "rva": "0x1b52490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName7_159e110@@3QBDB",
+        "rva": "0x1b52498",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName12_159e110@@3QBDB",
+        "rva": "0x1b524a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName14_159e110@@3QBDB",
+        "rva": "0x1b524a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_langName8_159e110@@3QBDB",
+        "rva": "0x1b524b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

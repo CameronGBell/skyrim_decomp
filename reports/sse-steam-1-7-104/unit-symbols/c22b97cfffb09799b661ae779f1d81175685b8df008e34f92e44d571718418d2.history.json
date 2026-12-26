@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c22b97cfffb09799b661ae779f1d81175685b8df008e34f92e44d571718418d2.json",
+  "versions": [
+    {
+      "sha256": "c22b97cfffb09799b661ae779f1d81175685b8df008e34f92e44d571718418d2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindTargetReservations@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@@@IAEAUTargetAngleList85aad0@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?HashKeyce2570@@YAXPEAII@Z",
+        "?FindTargetReservations@CombatTargetReservation_85aad0@@QEBA_NV?$BSPointerHandle@VActor@@@@IAEAUTargetAngleList85aad0@@@Z",
+        "??0BSTArrayAllocator@@QEAA@XZ",
+        "??0BSTArraySize@@QEAA@XZ",
+        "?Deallocate@BSTArrayAllocator@@QEAAXXZ",
+        "??1BSTArraySize@@QEAA@XZ",
+        "??1BSTArrayAllocator@@QEAA@XZ",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1CombatTargetReservation_85aad0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

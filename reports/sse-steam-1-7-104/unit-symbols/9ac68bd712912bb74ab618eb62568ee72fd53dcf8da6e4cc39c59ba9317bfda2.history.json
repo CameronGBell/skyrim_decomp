@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ac68bd712912bb74ab618eb62568ee72fd53dcf8da6e4cc39c59ba9317bfda2.json",
+  "versions": [
+    {
+      "sha256": "9ac68bd712912bb74ab618eb62568ee72fd53dcf8da6e4cc39c59ba9317bfda2",
+      "base": null,
+      "added": [
+        "?GetKey@GFxMovieDefImpld80770@@UEAA?AVResourceKeyd80770@@XZ",
+        "?g_scaleformHeap3275ae0@@3PEAVScaleformHeape43af0@@EA",
+        "??_7CountedCored3d990@@6B@",
+        "??_7MovieKeyDatad80770@@6B@",
+        "?AddRef@GFxResource@@QEAAHXZ",
+        "?AddRef@GRefCountImpl@@QEAAHXZ",
+        "?g_movieKeyInterface20cdd90@@3UKeyInterface_d068f0@@A",
+        "??0ResourceKeyd80770@@QEAA@PEAUKeyInterface_d068f0@@PEAX@Z",
+        "?Release@MovieKeyDatad80770@@QEAAXXZ"
+      ]
+    }
+  ]
+}

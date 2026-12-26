@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/455067fab2c0e74e5ddfbafac1c7e148836961270fcb9603b7a2b845d6118fcb.json",
+  "versions": [
+    {
+      "sha256": "455067fab2c0e74e5ddfbafac1c7e148836961270fcb9603b7a2b845d6118fcb",
+      "base": null,
+      "added": [
+        "?Functiondeeb40@@YAXPEAUOwner_deeb40@@PEAUPagedItems_deeb40@@PEAUStyle_deeb40@@PEAX@Z",
+        "?Ensure_deeb40@@YAXPEAUSlotArray_deeb40@@PEAX@Z",
+        "?ProcessItem_deeb40@@YAXPEAUItem_deeb40@@PEAI111@Z"
+      ]
+    }
+  ]
+}

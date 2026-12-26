@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CreateZlibFile@GFxZlibSupport@@UEAAPEAUZlibSupportStream@@PEAX@Z": {
+      "rva": 18342832,
+      "size": 72
+    },
+    "?g_zlibSupportGlobalHeap@@3PEAVZlibSupportHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    },
+    "?ConstructZlibSupportStream@@YAPEAUZlibSupportStream@@PEAX0@Z": {
+      "rva": 18438560,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CreateZlibFile@GFxZlibSupport@@UEAAPEAUZlibSupportStream@@PEAX@Z",
+        "rva": "0x117e3b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_zlibSupportGlobalHeap@@3PEAVZlibSupportHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructZlibSupportStream@@YAPEAUZlibSupportStream@@PEAX0@Z",
+        "rva": "0x11959a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

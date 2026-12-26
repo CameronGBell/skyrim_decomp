@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 25578912,
+      "size": null
+    },
+    "__xmm@00000000800000008000000080000000": {
+      "rva": 26126224,
+      "size": null
+    },
+    "?Compute@ContactPair_b27060@@QEAAXXZ": {
+      "rva": 11694176,
+      "size": 208
+    },
+    "?SolvePair_b27060@@YAXAEBT__m128@@000AEAT1@1@Z": {
+      "rva": 11694400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1864da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000000800000008000000080000000",
+        "rva": "0x18ea790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compute@ContactPair_b27060@@QEAAXXZ",
+        "rva": "0xb27060",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SolvePair_b27060@@YAXAEBT__m128@@000AEAT1@1@Z",
+        "rva": "0xb27140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

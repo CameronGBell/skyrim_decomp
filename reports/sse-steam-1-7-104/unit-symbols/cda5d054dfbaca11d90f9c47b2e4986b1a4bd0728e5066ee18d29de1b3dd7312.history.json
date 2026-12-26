@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cda5d054dfbaca11d90f9c47b2e4986b1a4bd0728e5066ee18d29de1b3dd7312.json",
+  "versions": [
+    {
+      "sha256": "cda5d054dfbaca11d90f9c47b2e4986b1a4bd0728e5066ee18d29de1b3dd7312",
+      "base": null,
+      "added": [
+        "?SeekPos@BasicFilebuf_a75350@@QEAA?AUFpos_a75350@@U2@H@Z",
+        "?EndWrite@BasicFilebuf_a75350@@QEAA_NXZ",
+        "g_fsetpos_a75350",
+        "?ResetBack@BasicFilebuf_a75350@@QEAAXXZ"
+      ]
+    }
+  ]
+}
