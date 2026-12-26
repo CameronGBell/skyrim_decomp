@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function14ca20@@YAPEAV?$BSSimpleList@PEAUEffectSetting_14ca20@@@@PEBUEffectFilter_14ca20@@_NI1@Z": {
+      "rva": 1362464,
+      "size": 805
+    },
+    "MemMgrGuard_369ac98": {
+      "rva": 57257112,
+      "size": null
+    },
+    "MemMgrInst_369a810": {
+      "rva": 57255952,
+      "size": null
+    },
+    "MemMgrEnsure_cde810": {
+      "rva": 13494288,
+      "size": null
+    },
+    "MemMgrAlloc_cde250": {
+      "rva": 13492816,
+      "size": null
+    },
+    "?g_object2076650@@3V?$BSSimpleList@PEAUEffectSetting_14ca20@@@@A": {
+      "rva": 34039376,
+      "size": null
+    },
+    "?Function14b390@@YA_NPEAUEffectSetting_14ca20@@PEBUEffectFilter_14ca20@@_NI@Z": {
+      "rva": 1356688,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function14ca20@@YAPEAV?$BSSimpleList@PEAUEffectSetting_14ca20@@@@PEBUEffectFilter_14ca20@@_NI1@Z",
+        "rva": "0x14ca20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "MemMgrGuard_369ac98",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "MemMgrInst_369a810",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "MemMgrEnsure_cde810",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "MemMgrAlloc_cde250",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object2076650@@3V?$BSSimpleList@PEAUEffectSetting_14ca20@@@@A",
+        "rva": "0x2076650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function14b390@@YA_NPEAUEffectSetting_14ca20@@PEBUEffectFilter_14ca20@@_NI@Z",
+        "rva": "0x14b390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

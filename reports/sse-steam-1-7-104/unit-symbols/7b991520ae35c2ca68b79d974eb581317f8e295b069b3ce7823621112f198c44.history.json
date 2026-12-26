@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b991520ae35c2ca68b79d974eb581317f8e295b069b3ce7823621112f198c44.json",
+  "versions": [
+    {
+      "sha256": "7b991520ae35c2ca68b79d974eb581317f8e295b069b3ce7823621112f198c44",
+      "base": null,
+      "added": [
+        "__real@41200000",
+        "__real@3f800000",
+        "__real@3c23d70a",
+        "?Cmd_SetActorRefraction_Execute_35f470@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "?g_player3230778@@3PEAVActor@@EA",
+        "__RTDynamicCast",
+        "?Function727110@ActorProcess@@QEAAXM@Z",
+        "?ReadStatic1535c0@StaticDataReaders@@SAMXZ",
+        "?ReadStatic1535d0@StaticDataReaders@@SAMXZ",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?GetReferenceName@TESObjectREFR@@QEBAPEBDXZ",
+        "?g_text183e8a0@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ"
+      ]
+    }
+  ]
+}
