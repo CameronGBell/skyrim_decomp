@@ -9,13 +9,11 @@
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
 // QBuffer, QAllocSize and the forwarding bodies of BSTArrayAllocatorFunctor follow the matched reconstruction/bsshader/ShadowSceneNode.h.
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray::BSTArray, BSTArray::begin, BSTArray::end, BSTArrayBase::BSTArrayBase, BSTArrayHeapAllocator::BSTArrayHeapAllocator, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::BSTArrayBase, BSTArrayHeapAllocator::BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase::~BSTArrayBase, BSTArrayHeapAllocator::~BSTArrayHeapAllocator: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400b3df0.cpp:27 resembles BSTArrayAllocatorFunctor::Reallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_0_o2.cpp:407 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142750570.cpp:56 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -96,28 +94,6 @@ template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
-    // Starts empty.
-    BSTArray() {}
-
-    // Asks for room for every element of a_rhs, then appends a copy of each.
-    BSTArray(const BSTArray& a_rhs)
-    {
-        InitialReserve(BSTArrayAllocatorFunctor<A>(this), a_rhs.iSize, sizeof(T));
-        for (const T& item : a_rhs) {
-            Add<const T&>(item);
-        }
-    }
-
-    // The first element, or nothing when the array is empty.
-    T* begin() { return iSize ? static_cast<T*>(A::pBuffer) : nullptr; }
-
-    // One past the last element, or nothing when the array is empty.
-    T* end() { return iSize ? static_cast<T*>(A::pBuffer) + iSize : nullptr; }
-
-    // The same two for an array that must not change.
-    const T* begin() const { return iSize ? static_cast<const T*>(A::pBuffer) : nullptr; }
-    const T* end() const { return iSize ? static_cast<const T*>(A::pBuffer) + iSize : nullptr; }
-
     // Appends an element built from a_arg; returns its index, or 0xFFFFFFFF when there is no room.
     template <class U>
     std::uint32_t Add(U a_arg)

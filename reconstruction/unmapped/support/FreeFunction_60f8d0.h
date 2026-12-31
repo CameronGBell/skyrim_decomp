@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the lock guard and the array come from included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Schedule60fa00: GUESS(low); the name is the one the unit of 0x60fa00 declares for its call
-// PendingCallback60f8d0, callback, context, gCallbackLock60f8d0, gPending60f8d0, gZeroReasonSeen60f8d0, gFlag60f8d0, a_reason: GUESS(low)
+// g_lock3220b20: GUESS(low); the name is the one the unit of 0x97ed0 gives it
+// PendingCallback60f8d0, callback, context, gPending60f8d0, gZeroReasonSeen60f8d0, gFlag60f8d0, a_reason: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,8 +22,8 @@ struct PendingCallback60f8d0
 };
 static_assert(sizeof(PendingCallback60f8d0) == 0x48, "PendingCallback60f8d0 size");
 
-// Guards the waiting callbacks.
-extern BSCriticalSection gCallbackLock60f8d0;  // 0x3220b20
+// Guards the waiting callbacks. Defined in bscore/BSCriticalSection_97ed0.cpp, whose header declares a lock class without Lock and Unlock.
+extern BSCriticalSection g_lock3220b20;  // 0x3220b20
 // The callbacks that wait.
 extern BSTArray<PendingCallback60f8d0> gPending60f8d0;  // 0x3220b48
 // Set by a run whose reason is zero.

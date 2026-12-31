@@ -1,41 +1,16 @@
-// Source exposure: mixed (community headers; the sibling part of reconstruction/bscore/BSTArray_3aa130.h is not used; the pinned image listing and its run-time type information; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; the array base and functor come from reconstruction/bscore/BSTArray_3aa130.h.
+// Source exposure: mixed (community headers; the sibling name QBuffer, fo4-private, through SmallArrayStorage5e9f70.h, while the sibling part of reconstruction/bscore/BSTArray_3aa130.h is not used; the pinned image listing and its run-time type information; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing; the array base and functor come from reconstruction/bscore/BSTArray_3aa130.h, the storage from SmallArrayStorage5e9f70.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SmallStorage7dbc80: GUESS(low) STANDIN; stands for BSTSmallArrayHeapAllocator, the name in the run-time type information
+// SmallArrayStorage5e9f70: from the included header, labelled there; it stands for BSTSmallArrayHeapAllocator, the name in the run-time type information
 // Obj7dbc80: GUESS(low); no owner evidence, named by address
-// Obj7dbc80::Obj7dbc80, Element7dbc80, Element7dbc80::Element7dbc80, Table7dbc80, Table7dbc80::Table7dbc80, Singleton7dbc80, Singleton7dbc80::Singleton7dbc80, Singleton7dbc80::~Singleton7dbc80, SmallStorage7dbc80::SmallStorage7dbc80, Allocate, Reallocate, Deallocate, ItemBlock, g_obj7dbc80, g_invalid7dbc80, kCount, capacity, heap, local, items, i, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, N, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
+// Obj7dbc80::Obj7dbc80, Element7dbc80, Element7dbc80::Element7dbc80, Table7dbc80, Table7dbc80::Table7dbc80, Singleton7dbc80, Singleton7dbc80::Singleton7dbc80, Singleton7dbc80::~Singleton7dbc80, g_obj7dbc80, g_invalid7dbc80, kCount, items, i, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <new>
 
 #include "../../bscore/BSTArray_3aa130.h"
-
-// The storage of a small array (run-time type information calls the class BSTSmallArrayHeapAllocator): N bytes in place, or a heap block.
-template <std::uint32_t N>
-class SmallStorage7dbc80
-{
-public:
-    // Marks the storage as in place.
-    SmallStorage7dbc80() :
-        capacity(0x80000000)
-    {}
-
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
-    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
-    void Deallocate();
-
-    // The element block: in place while the capacity is negative, else on the heap.
-    void* ItemBlock() { return capacity < 0 ? local : heap; }
-
-    std::int32_t capacity;  // 00
-    std::uint32_t unk04;    // 04
-    union
-    {
-        void* heap;
-        std::uint8_t local[N];
-    };  // 08
-};
+#include "SmallArrayStorage5e9f70.h"
 
 extern const std::uint32_t g_invalid7dbc80;
 
@@ -58,7 +33,7 @@ struct Element7dbc80
 };
 
 // The small array and its element count.
-struct Table7dbc80 : SmallStorage7dbc80<0xA0>, BSTArrayBase
+struct Table7dbc80 : SmallArrayStorage5e9f70<0xA0>, BSTArrayBase
 {
     static constexpr std::uint32_t kCount = 5;
 
@@ -66,8 +41,8 @@ struct Table7dbc80 : SmallStorage7dbc80<0xA0>, BSTArrayBase
     Table7dbc80()
     {
         iSize = 0;
-        if (InitialReserve(BSTArrayAllocatorFunctor<SmallStorage7dbc80<0xA0>>(this), kCount, sizeof(Element7dbc80))) {
-            Element7dbc80* const items = static_cast<Element7dbc80*>(ItemBlock());
+        if (InitialReserve(BSTArrayAllocatorFunctor<SmallArrayStorage5e9f70<0xA0>>(this), kCount, sizeof(Element7dbc80))) {
+            Element7dbc80* const items = static_cast<Element7dbc80*>(QBuffer());
             for (std::uint32_t i = 0; i < kCount; ++i) {
                 new (items + i) Element7dbc80;
             }
@@ -88,7 +63,8 @@ public:
     ~Singleton7dbc80() { g_obj7dbc80 = nullptr; }
 };
 
-// The singleton that owns the table.
+// The singleton that owns the table. The merged SmallArrayHolder7dbdc0_7dbdc0.h (destructor) and Owner7dbc80 in FreeFunction_7d9890.h (caller) are the same class;
+// neither can be included here, because they declare BSTArrayBase again or give the table no element type.
 class Obj7dbc80 : public Singleton7dbc80
 {
 public:

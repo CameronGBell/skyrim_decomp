@@ -26,7 +26,7 @@ inline void DestroyAll(BSTArray<PendingCallback60f8d0>& a_array)
 // callback with a_reason, drops them all and clears gFlag60f8d0.
 void Schedule60fa00(unsigned a_reason)
 {
-    BSAutoLock<BSCriticalSection> lock(gCallbackLock60f8d0);
+    BSAutoLock<BSCriticalSection> lock(g_lock3220b20);
     handle60fa00 = -1;
     if (a_reason == 0) {
         gZeroReasonSeen60f8d0 = true;

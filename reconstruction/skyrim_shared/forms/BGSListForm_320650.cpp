@@ -25,25 +25,23 @@ inline std::uint32_t FindFrom(const BSTArray<TESForm*, BSTArrayHeapAllocator>& a
 // forms at the end of the list. Does nothing without a form or without script added forms.
 void BGSListForm::Function320650(TESForm* a_form)
 {
-    if (!a_form || !(scriptAddedFormCount > 0)) {
-        return;
-    }
+    if (a_form && scriptAddedFormCount > 0) {
+        if (scriptAddedTempForms) {
+            const FormID formID = a_form->formID;
+            const std::uint32_t index = scriptAddedTempForms->Find(formID);
+            if (index != kNotFound) {
+                scriptAddedTempForms->Erase(index, 1);
+                --scriptAddedFormCount;
+                AddChange(kAddedForm);
+                return;
+            }
+        }
 
-    if (scriptAddedTempForms) {
-        const FormID formID = a_form->formID;
-        const std::uint32_t index = scriptAddedTempForms->Find(formID);
+        const std::uint32_t index = FindFrom(forms, forms.iSize - scriptAddedFormCount, a_form);
         if (index != kNotFound) {
-            scriptAddedTempForms->Erase(index, 1);
+            forms.Erase(index, 1);
             --scriptAddedFormCount;
             AddChange(kAddedForm);
-            return;
         }
-    }
-
-    const std::uint32_t index = FindFrom(forms, forms.iSize - scriptAddedFormCount, a_form);
-    if (index != kNotFound) {
-        forms.Erase(index, 1);
-        --scriptAddedFormCount;
-        AddChange(kAddedForm);
     }
 }

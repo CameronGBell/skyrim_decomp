@@ -9,10 +9,10 @@
 
 #include "../../bscore/BSTArray_3aa130.h"
 
-extern std::uint8_t g_setting20b09d8;
-extern std::uint8_t g_setting20b09f0;
-extern std::uint8_t g_setting20b0a08;
-extern float g_setting20d6798;
+extern std::uint8_t g_setting20b09d8;  // data at 0x20b09d8
+extern std::uint8_t g_setting20b09f0;  // data at 0x20b09f0
+extern std::uint8_t g_setting20b0a08;  // data at 0x20b0a08
+extern float g_setting20d6798;  // data at 0x20d6798
 
 struct Item43e330_38;
 struct Item43e330_50;

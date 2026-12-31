@@ -6,12 +6,10 @@
 // Adapted bodies: none
 #include "BGSCreatedObjectManager_63e520.h"
 
-// The base records the instance; builds two empty arrays and three empty tables, then zeroes the lock.
+// The base records the instance; builds two empty arrays and three empty tables; the lock starts free.
 BGSCreatedObjectManager::BGSCreatedObjectManager() :
     potions(g_potionSentinel),
     poisons(g_potionSentinel),
     unk98(g_queuedSentinel)
 {
-    lock.owningThread = 0;
-    lock.lockCount = 0;
 }

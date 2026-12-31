@@ -8,7 +8,7 @@
 
 #include "Global32049c0.h"
 
-// Keeps a_arg, sets unk10 to null, zeroes unk30 and unk50, builds three empty arrays, then calls 0x5f3ce0 with the pointer in Global32049c0::unk.
+// Keeps a_arg, starts without a counted object, zeroes unk30 and unk50, builds three empty arrays, then calls 0x5f3ce0 with the pointer in Global32049c0::unk.
 MarketplaceDataProducer::MarketplaceDataProducer(void* a_arg) :
     unk08(a_arg),
     unk10(),
