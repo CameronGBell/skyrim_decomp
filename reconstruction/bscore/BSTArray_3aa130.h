@@ -109,9 +109,13 @@ public:
     }
 
     // The first element, or nothing when the array is empty.
-    const T* begin() const { return iSize ? static_cast<const T*>(A::pBuffer) : nullptr; }
+    T* begin() { return iSize ? static_cast<T*>(A::pBuffer) : nullptr; }
 
     // One past the last element, or nothing when the array is empty.
+    T* end() { return iSize ? static_cast<T*>(A::pBuffer) + iSize : nullptr; }
+
+    // The same two for an array that must not change.
+    const T* begin() const { return iSize ? static_cast<const T*>(A::pBuffer) : nullptr; }
     const T* end() const { return iSize ? static_cast<const T*>(A::pBuffer) + iSize : nullptr; }
 
     // Appends an element built from a_arg; returns its index, or 0xFFFFFFFF when there is no room.
